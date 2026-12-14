@@ -58,7 +58,7 @@ Thư mục: `data/` (đầu vào và file hiệu chỉnh), `prompts/`, `logs/{ce
 - `market.py` là hàm thuần: không đọc file, không gọi LLM, không import `env_shocks.py`.
 - Ngẫu nhiên: một `np.random.default_rng(seed)` truyền xuống; cùng seed (không LLM) cho log giống hệt.
 - Log: `logs/{cell}_seed{n}/periods.csv` (t, firm_id, kind, price, quantity, marketing, D, B, I, profit,
-  equity, active, P_bar, P_tilde, Q, CS), `config_used.json`; từ GĐ2 thêm `llm_calls.jsonl`, `rsi_log.jsonl`.
+  equity, active, share, p_nash, P_bar, P_tilde, Q, CS), `config_used.json`; từ GĐ2 thêm `llm_calls.jsonl`, `rsi_log.jsonl`.
 - Mỗi file có `if __name__ == "__main__":` tự kiểm tra, in `PASS`.
 - Docstring ghi số hàm, ví dụ `"""CT6: chia khách khi thiếu hàng."""`.
 
@@ -76,7 +76,10 @@ python aggregate_results.py
 
 - GĐ1 (0 LLM): đã chạy được, qua kiểm tra. Code chạy GĐ1, log, kết quả và báo cáo nằm ở **nhánh `publish`**
   (`result_1.1/` = lần chạy 1, `result_1.2/` = lần chạy 2 sau khi sửa hậu GĐ1). Nhánh `main` chỉ giữ
-  `config.py`, `market.py`, `rule_agents.py`, dữ liệu và tài liệu. Điểm cần nhóm quyết:
-  `result_1.1/GD1_result.md` trên nhánh `publish`.
+  `config.py`, `market.py`, `rule_agents.py`, dữ liệu (`data/6DN.csv`, `data/nganh.csv`, `data/44DN.csv`,
+  `data/raw/data.xlsx`) và tài liệu. `data/44DN.csv` do `make_small_firms.py` (nhánh `publish`) sinh.
+- Hậu GĐ1 đã chốt và sửa (15/12/2026): B50 RSI = HT1, BTS, HOM; chu kỳ RSI 4 kỳ, quay về bản tốt nhất nếu grade
+  thấp hơn; mốc Nash động p_nash = MC_t + μ/(1 − s_t−1); MC theo sản lượng; K = DT/100 × 1,1; 44 DN nhỏ S01–S44
+  sinh lognormal; CT19 q trừ tồn kho. Kết quả và điểm còn mở: `result_1.2/GD1_result.md` trên nhánh `publish`.
 - GĐ2 (1 LLM, HT1): việc tiếp theo — Nguyên viết `llm_agent.py`, `rsi_loop.py`; Quân mở rộng `run_experiment.py`.
 - GĐ3 (6 LLM, C1–C6): Quân và Nguyên chạy và tổng hợp; Mi và Tâm viết metric (plan riêng).
