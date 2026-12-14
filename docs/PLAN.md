@@ -3,7 +3,7 @@
 Dec 13, 2026 · @mi
 
 > Cập nhật 14/12/2026: GĐ1 đã qua cửa (tick bên dưới). Log, kết quả và các điểm cần nhóm quyết của GĐ1
-> nằm trong `GD1/` (xem `GD1/GD1_result.md`). File này thay cho bản rút gọn `docs/PLAN.md` cũ.
+> nằm ở nhánh `publish`, thư mục `result_1.1/` (xem `result_1.1/GD1_result.md`). File này thay cho bản rút gọn `docs/PLAN.md` cũ.
 
 ## **Tóm tắt**
 
