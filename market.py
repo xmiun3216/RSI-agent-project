@@ -33,18 +33,29 @@ class Env:
 
 
 def init_state(firms: list[cfg.FirmParams]) -> cfg.FirmState:
+    """Trạng thái kỳ 0 (CT19, CT22, CT23: p = 100, q = q2025, m = m0, A = A0)."""
     g = lambda k: np.array([getattr(f, k) for f in firms], dtype=float)
     n = len(firms)
-    I0 = np.zeros(n)  # PARAMS["I0_mode"] = "zero": sheet chưa quy định tồn kho kỳ 0
+    p0 = cfg.PARAMS["basket_price"]
+    mode = cfg.PARAMS["I0_mode"]   # sheet chưa quy định tồn kho kỳ 0 (chưa chốt)
+    if mode == "zero":
+        I0 = np.zeros(n)
+    else:
+        raise NotImplementedError(f"I0_mode={mode!r}: chờ nhóm chốt cách quy đổi tồn kho 2025")
     return cfg.FirmState(A=g("A0"), I=I0, equity=g("equity0"),
                          active=np.ones(n, dtype=bool), neg_count=np.zeros(n, dtype=int),
-                         p_last=np.full(n, 100.0), q_last=g("q2025"), m_last=g("m0"),
-                         B_last=g("q2025"), P_bar_last=100.0)
+                         p_last=np.full(n, p0), q_last=g("q2025"), m_last=g("m0"),
+                         B_last=g("q2025"), P_bar_last=p0)
 
 
 # ------------------------------------------------------------------ CT23
 def clip_actions(actions: list[cfg.Action], env: Env, state: cfg.FirmState):
-    """CT23: cắt hành động về biên. Trả mảng p, q, m theo thứ tự FIRM_IDS."""
+    """CT23: cắt hành động về biên. Trả mảng p, q, m theo thứ tự FIRM_IDS.
+
+    Sheet ghi biên này cho 6 agent LLM; code cắt cả 50 hãng như lưới an toàn.
+    Với luật CT19 hiện tại, DN nhỏ không chạm biên (θ_j < m_max, giá quanh 100),
+    nên kết quả không đổi.
+    """
     idx = {fid: i for i, fid in enumerate(cfg.FIRM_IDS)}
     p, q, m = state.p_last.copy(), state.q_last.copy(), state.m_last.copy()
     for a in actions:
@@ -182,8 +193,13 @@ def step(env: Env, state: cfg.FirmState, actions: list[cfg.Action], t: int,
     return new, out
 
 
-def build_observation(i: int, scenario: str, state: cfg.FirmState, out: dict | None) -> dict:
-    """CT20: quan sát của hãng i. S1 thấy giá và marketing từng đối thủ; S2 thì không."""
+def build_observation(i: int, scenario: str, state: cfg.FirmState, out: dict | None,
+                      true_index: bool = False) -> dict:
+    """CT20: quan sát của hãng i. S1 thấy giá và marketing từng đối thủ; S2 thì không.
+
+    true_index=True (agent luật, CT19): price_index luôn là P̄ thật, kể cả ở S2.
+    Agent LLM ở S2 nhận P̃ (có nhiễu σ_obs).
+    """
     fid = cfg.FIRM_IDS[i]
     if out is None:   # trước kỳ 1
         own = {"price": float(state.p_last[i]), "sales": float(state.B_last[i]),
@@ -196,7 +212,7 @@ def build_observation(i: int, scenario: str, state: cfg.FirmState, out: dict | N
         own = {k: float(out[src][i]) for k, src in
                [("price", "price"), ("sales", "B"), ("profit", "profit"),
                 ("inventory", "I"), ("equity", "equity"), ("marketing", "marketing")]}
-        P_idx = out["P_bar"] if scenario == "S1" else out["P_tilde"]
+        P_idx = out["P_bar"] if (scenario == "S1" or true_index) else out["P_tilde"]
         Q = out["Q"]
         rivals = {f: {"price": float(out["price"][j]), "marketing": float(out["marketing"][j])}
                   for j, f in enumerate(cfg.FIRM_IDS) if j != i and state.active[j]}
@@ -214,11 +230,15 @@ if __name__ == "__main__":
     rng = np.random.default_rng(0)
     # giữ hành động 2025, tắt nhiễu: thị phần và lượng bán phải khớp 2025
     mkt.sigma_xi = 0.0
-    acts = [cfg.Action(f.id, 100.0, f.q2025, f.m0) for f in firms]
+    acts = [cfg.Action(f.id, cfg.PARAMS["basket_price"], f.q2025, f.m0) for f in firms]
     st2, o = step(env, st, acts, 1, rng)
     s25 = (1 - mkt.s0) * env.q2025 / env.q2025.sum()
     assert np.max(np.abs(o["share"] - s25)) < 1e-9
     assert np.allclose(o["B"], env.q2025, rtol=1e-9)
     assert np.all(o["B"] <= o["supply"] + 1e-6) and np.all(o["I"] >= -1e-6)
     assert "rivals" not in build_observation(0, "S2", st2, o)
+    # agent luật ở S2 vẫn nhận P̄ thật (CT19)
+    o2 = {**o, "P_tilde": o["P_bar"] + 1.0}
+    assert build_observation(6, "S2", st2, o2, true_index=True)["market"]["price_index"] == o["P_bar"]
+    assert build_observation(0, "S2", st2, o2)["market"]["price_index"] == o2["P_tilde"]
     print("PASS market.py")

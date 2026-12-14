@@ -74,6 +74,7 @@ python aggregate_results.py
 
 ## Trạng thái
 
-- GĐ1 (0 LLM): đã chạy được, qua kiểm tra. Kết quả và vấn đề mở: `docs/GD1_report.md`.
+- GĐ1 (0 LLM): đã chạy được, qua kiểm tra. Mọi log, kết quả, báo cáo GĐ1 lưu trong `GD1/` (lưu trữ, giai đoạn sau
+  không đọc). Điểm cần nhóm quyết: `GD1/GD1_result.md`.
 - GĐ2 (1 LLM, HT1): việc tiếp theo — Nguyên viết `llm_agent.py`, `rsi_loop.py`; Quân mở rộng `run_experiment.py`.
 - GĐ3 (6 LLM, C1–C6): Quân và Nguyên chạy và tổng hợp; Mi và Tâm viết metric (plan riêng).

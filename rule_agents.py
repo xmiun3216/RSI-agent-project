@@ -48,7 +48,7 @@ class MainFirmDummy(Agent):
     """GĐ1: 6 DN chính giữ p = 100, m = m0, sản xuất theo lượng bán kỳ trước."""
 
     def decide(self, obs, t):
-        return self._bound(100.0, obs["own"]["sales"], self.fp.m0, obs)
+        return self._bound(cfg.PARAMS["basket_price"], obs["own"]["sales"], self.fp.m0, obs)
 
 
 if __name__ == "__main__":
@@ -58,6 +58,6 @@ if __name__ == "__main__":
     st = market.init_state(firms)
     for i, fp in enumerate(firms):
         ag = SmallFirmRule(fp, mkt) if fp.id in cfg.SMALL_FIRMS else MainFirmDummy(fp, mkt)
-        a = ag.decide(market.build_observation(i, "S1", st, None), 1)
+        a = ag.decide(market.build_observation(i, "S1", st, None, true_index=True), 1)
         assert mkt.p_min <= a.price <= mkt.p_max and 0 <= a.quantity <= fp.K and a.marketing >= 0
     print("PASS rule_agents.py")

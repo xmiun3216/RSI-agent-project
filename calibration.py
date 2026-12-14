@@ -34,9 +34,9 @@ def shares_2025(q, s0):
     return (1 - s0) * q / q.sum()
 
 
-def mu(mc, s):
+def mu(mc, s, p=cfg.PARAMS["basket_price"]):
     """CT13: μ = trung bình_i[(100 − MC_i)·(1 − s_i)]."""
-    return float(np.mean((100 - mc) * (1 - s)))
+    return float(np.mean((p - mc) * (1 - s)))
 
 
 def elasticity(p, s, mu_):
@@ -52,7 +52,12 @@ def init_marketing(df, theta, lam):
     return m0, F, A0
 
 
-def quality_a(s, s0, mu_, beta, A0, A_ref, p=100.0):
+def a_ref(A0) -> float:
+    """CT2: A_ref = trung bình A_i,0 của các hãng (VND/quý)."""
+    return float(np.mean(A0))
+
+
+def quality_a(s, s0, mu_, beta, A0, A_ref, p=cfg.PARAMS["basket_price"]):
     """CT15: a_i = p_i + μ·ln(s_i/s0) − μ·β·ln(1 + A_i,0/A_ref)."""
     return p + mu_ * np.log(s / s0) - mu_ * beta * np.log(1 + A0 / A_ref)
 
@@ -71,7 +76,7 @@ def model_shares(a, p, A, mu_, beta, A_ref, a0=0.0):
 
 def nash_prices(a, mc, A, mu_, beta, A_ref, iters=1000, tol=1e-9):
     """CT13: giải lặp p_i = MC_i + μ/(1 − s_i)."""
-    p = np.full_like(a, 100.0)
+    p = np.full_like(a, cfg.PARAMS["basket_price"])
     for _ in range(iters):
         s = model_shares(a, p, A, mu_, beta, A_ref)
         p_new = mc + mu_ / (1 - s)
@@ -93,7 +98,7 @@ def calibrate(df: pd.DataFrame | None = None, seasonality=None):
     s = shares_2025(q, pr["s0"])
     mu_ = mu(mc, s)
     m0, F, A0 = init_marketing(df, pr["theta"], pr["lam"])
-    A_ref = float(A0.mean())                       # CT2: A_ref = trung bình A_i,0
+    A_ref = a_ref(A0)                              # CT2
     a = quality_a(s, pr["s0"], mu_, pr["beta"], A0, A_ref)
     M = market_size_M(q, pr["s0"])
     revenue_q = df["revenue"].to_numpy()
@@ -112,7 +117,7 @@ def calibrate(df: pd.DataFrame | None = None, seasonality=None):
         tax_rate=pr["tax_rate"], N_exit=pr["N_exit"], p_min=pr["p_min"],
         p_max=pr["p_max"], m_max=pr["m_max"])
 
-    s_check = model_shares(a, np.full(50, 100.0), A0, mu_, pr["beta"], A_ref)
+    s_check = model_shares(a, np.full(cfg.N_FIRMS, pr["basket_price"]), A0, mu_, pr["beta"], A_ref)
     p_nash, conv = nash_prices(a, mc, A0, mu_, pr["beta"], A_ref)
     s_nash = model_shares(a, p_nash, A0, mu_, pr["beta"], A_ref)
     profit_nash = (p_nash - mc) * M * s_nash

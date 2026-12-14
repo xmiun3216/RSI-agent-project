@@ -18,9 +18,11 @@ def index_runs() -> pd.DataFrame:
     for d in sorted(p for p in cfg.LOGS_DIR.iterdir() if p.is_dir()):
         meta = json.loads((d / "config_used.json").read_text()) if (d / "config_used.json").exists() else {}
         n = pd.read_csv(d / "periods.csv")["t"].max() if (d / "periods.csv").exists() else 0
-        rows.append({"run": d.name, "cell": meta.get("cell"), "scenario": meta.get("scenario"),
-                     "seed": meta.get("seed"), "shock": meta.get("shock"), "periods": n,
-                     "status": "done" if n == cfg.T else "partial"})
+        rows.append({"run": d.name, "cell": meta.get("cell"), "case": meta.get("case"),
+                     "scenario": meta.get("scenario"), "seed": meta.get("seed"),
+                     "shock": meta.get("shock"), "noise": meta.get("noise"), "periods": n,
+                     "status": "done" if n == cfg.T else "partial",
+                     "git_commit": meta.get("git_commit")})
     return pd.DataFrame(rows)
 
 
@@ -28,8 +30,9 @@ def merge_periods(index: pd.DataFrame) -> pd.DataFrame:
     parts = []
     for _, r in index.iterrows():
         df = pd.read_csv(cfg.LOGS_DIR / r["run"] / "periods.csv")
-        parts.append(df.assign(run=r["run"], cell=r["cell"], scenario=r["scenario"],
-                               seed=r["seed"], shock=r["shock"]))
+        parts.append(df.assign(run=r["run"], cell=r["cell"], case=r["case"],
+                               scenario=r["scenario"], seed=r["seed"], shock=r["shock"],
+                               noise=r["noise"]))
     return pd.concat(parts, ignore_index=True)
 
 

@@ -86,7 +86,9 @@ def run(cell="G1", seed=0, stage=1, shock_name="none", noise=True, out_root=cfg.
                      "git_commit": _git_commit()})
     out = None
     for t in range(1, cfg.T + 1):                       # CT24
-        obs = [market.build_observation(i, scenario, state, out) for i in range(cfg.N_FIRMS)]
+        obs = [market.build_observation(i, scenario, state, out,
+                                        true_index=(agents[i].kind == "rule"))  # CT19 dùng P̄ thật
+               for i in range(cfg.N_FIRMS)]
         actions = [ag.decide(o, t) for ag, o in zip(agents, obs)]
         state, out = market.step(env, state, actions, t, rng,
                                  env_shocks.shock_at(schedule, t))
