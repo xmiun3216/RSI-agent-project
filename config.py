@@ -15,6 +15,9 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent
 DATA_XLSX = ROOT / "data" / "raw" / "data.xlsx"
 DATA_DIR = ROOT / "data"
+MAIN_CSV = DATA_DIR / "6DN.csv"          # BCTC 2025 của 6 DN chính
+INDUSTRY_CSV = DATA_DIR / "nganh.csv"    # cả ngành, 6 DN chính, phần còn lại
+SMALL_CSV = DATA_DIR / "44DN.csv"        # 44 DN nhỏ, do make_small_firms.py sinh
 LOGS_DIR = ROOT / "logs"
 RESULTS_DIR = ROOT / "results"
 PROMPTS_DIR = ROOT / "prompts"
@@ -26,7 +29,7 @@ T = 20         # số kỳ mỗi lần chạy (5 năm)
 # ---------------------------------------------------------------- hãng
 MAIN_FIRMS = ["HT1", "BCC", "BTS", "QNC", "HOM", "SCJ"]
 N_SMALL = 44
-SMALL_FIRMS = [f"F{i:02d}" for i in range(1, N_SMALL + 1)]
+SMALL_FIRMS = [f"S{i:02d}" for i in range(1, N_SMALL + 1)]   # S01 = DN nhỏ có doanh thu lớn nhất
 FIRM_IDS = MAIN_FIRMS + SMALL_FIRMS        # thứ tự cố định của mọi mảng
 N_FIRMS = len(FIRM_IDS)
 
@@ -40,12 +43,16 @@ CELLS = {
     "G1": (None, "S1"),   # giai đoạn 1: 0 LLM
     "G2": (None, "S1"),   # giai đoạn 2: 1 LLM
 }
-RSI_FIRMS_B50: list[str] = []   # chưa chốt: 3 mã dùng RSI ở B50
+# B50: xếp 6 DN chính theo revenue_2025 (HT1 > BCC > BTS > QNC > HOM > SCJ).
+# Hạng 1, 3, 5 dùng RSI; hạng 2, 4, 6 dùng chiến lược tĩnh. check_gd1.py kiểm lại thứ hạng từ 6DN.csv.
+RSI_FIRMS_B50 = ["HT1", "BTS", "HOM"]
+STATIC_FIRMS_B50 = ["BCC", "QNC", "SCJ"]
 
 # ---------------------------------------------------------------- tham số mô hình
 PARAMS = {
     "basket_price": 100.0,     # giá giỏ chuẩn (data.xlsx)
-    "capacity_factor": 1.2,    # hệ số công suất (data.xlsx)
+    "capacity_factor": 1.1,    # K = doanh thu/100 × 1,1 (hệ số hiệu suất ngành, theo tin ngành);
+                               # data.xlsx/6DN.csv ghi sẵn K theo 1,2 -> data_loader.py bỏ cột đó, tính lại
     "lam": 0.80,               # CT1  λ: tốc độ giữ lại marketing
     "beta": 0.05,              # CT2  β: hiệu quả marketing
     "a0": 0.0,                 # CT2  a₀: sức hấp dẫn của "không mua"
@@ -66,7 +73,13 @@ PARAMS = {
     "p_max": 150.0,            # CT23
     "m_max": 0.03,             # CT23 marketing tối đa / doanh thu kỳ trước
     "max_retries": 10,         # CT23 gọi lại LLM tối đa
-    "I0_mode": "zero",         # tồn kho đầu kỳ 0: chưa có trong sheet -> tạm = 0 (cần nhóm chốt)
+    "I0_mode": "zero",         # tồn kho đầu kỳ 0 = 0 (nhóm đã chốt)
+    # RSI (GĐ2–3, GĐ1 không dùng). Mỗi chu kỳ 4 kỳ (1 năm) -> 5 lần viết lại trong 20 kỳ.
+    # Grade = lợi nhuận trung bình chu kỳ. Chiến lược mới chạy 1 chu kỳ; nếu grade thấp hơn
+    # bản tốt nhất từng có thì chu kỳ sau quay về bản tốt nhất đó.
+    "rsi_cycle": 4,
+    "rsi_grade": "mean_profit_cycle",
+    "rsi_rule": "revert_to_best",
 }
 
 # Lịch biến động (env_shocks.py). Mức độ là ◇.
@@ -133,6 +146,7 @@ class FirmState:
     q_last: np.ndarray
     m_last: np.ndarray
     B_last: np.ndarray
+    s_last: np.ndarray          # thị phần (CT3) kỳ trước; kỳ 0 = thị phần 2025 (CT15). Dùng cho Nash động (CT13)
     P_bar_last: float = 100.0
 
 
@@ -147,4 +161,5 @@ class Action:
 if __name__ == "__main__":
     assert len(FIRM_IDS) == 50 and len(set(FIRM_IDS)) == 50
     assert P == 4 and T == 20
+    assert sorted(RSI_FIRMS_B50 + STATIC_FIRMS_B50) == sorted(MAIN_FIRMS)
     print("PASS config.py")

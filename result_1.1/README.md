@@ -4,8 +4,9 @@
 
 ## Đọc theo thứ tự
 
-1. `GD1_result.md`: tình trạng GĐ1 và 15 điểm cần nhóm quyết định.
-2. `GD1_report.md`: báo cáo kiểm tra ban đầu, kết quả từng tiêu chí.
+1. `GD1_giai_thich.md`: GĐ1 đã chạy những gì, chạy thế nào, đã kiểm tra môi trường ra sao (không cần đọc code).
+2. `GD1_result.md`: tình trạng GĐ1 và 15 điểm cần nhóm quyết định.
+3. `GD1_report.md`: báo cáo kiểm tra ban đầu, kết quả từng tiêu chí.
 
 ## Số liệu
 
@@ -33,5 +34,6 @@ Cột của `periods.csv`: `t` (kỳ), `firm_id`, `kind`, `price`, `quantity` (s
 
 ## Ghi chú về code
 
-Log ở đây được tạo bằng bản code tối giản lúc qua GĐ1. Sau đó code được sửa một số lỗi kỹ thuật (đã ghi
-trong `GD1_result.md`). Chạy lại bằng code hiện tại ở gốc nhánh này cho `periods.csv` giống hệt.
+Log ở đây được tạo bằng code lúc qua GĐ1 lần 1 (DN nhỏ F01–F44 chia đều, K theo hệ số 1,2). Code ở gốc nhánh
+đã được sửa hậu GĐ1, nên chạy lại bây giờ sẽ ra kết quả của lần 2 (`../result_1.2/`), không ra lại bản này.
+Muốn tái tạo đúng lần 1 thì lấy code ở commit `cc39b4f` của nhánh `publish`.

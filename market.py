@@ -1,6 +1,6 @@
 """market.py — môi trường thị trường (Mi). Bản thật, dùng cho cả 3 giai đoạn.
 
-Hàm dùng: CT1–11, CT20, CT23, CT24 trong docs/cong_thuc.tsv.
+Hàm dùng: CT1–11, CT13 (mốc Nash động), CT20, CT23, CT24 trong docs/cong_thuc.tsv.
 Hàm thuần: không đọc file, không gọi LLM, không import env_shocks.py.
 Mọi mảng dài 50, theo thứ tự config.FIRM_IDS.
 """
@@ -42,10 +42,12 @@ def init_state(firms: list[cfg.FirmParams]) -> cfg.FirmState:
         I0 = np.zeros(n)
     else:
         raise NotImplementedError(f"I0_mode={mode!r}: chờ nhóm chốt cách quy đổi tồn kho 2025")
+    q25 = g("q2025")
+    s25 = (1 - cfg.PARAMS["s0"]) * q25 / q25.sum()          # CT15: thị phần 2025
     return cfg.FirmState(A=g("A0"), I=I0, equity=g("equity0"),
                          active=np.ones(n, dtype=bool), neg_count=np.zeros(n, dtype=int),
-                         p_last=np.full(n, p0), q_last=g("q2025"), m_last=g("m0"),
-                         B_last=g("q2025"), P_bar_last=p0)
+                         p_last=np.full(n, p0), q_last=q25, m_last=g("m0"),
+                         B_last=q25, s_last=s25, P_bar_last=p0)
 
 
 # ------------------------------------------------------------------ CT23
@@ -148,6 +150,21 @@ def consumer_surplus(M, S_t, mu, v, active, a0):
     return float(M * S_t * mu * np.log(ev.sum() + np.exp(a0 / mu)))
 
 
+# ------------------------------------------------------------------ CT13
+def marginal_cost(c, q, K, kappa):
+    """CT13: MC = c + κ·q/K, theo sản lượng thực sản xuất (q đã cắt về [0, K])."""
+    return c + kappa * q / K
+
+
+def nash_reference(c, q, K, kappa, mu, s_prev, active):
+    """CT13, mốc Nash động: p_nash_t = MC_t + μ/(1 − s_t−1).
+
+    MC theo sản lượng kỳ t, s là thị phần kỳ trước (kỳ 1: thị phần 2025), μ cố định.
+    Chỉ là mốc tham chiếu để so giá, không ảnh hưởng thị trường.
+    """
+    return np.where(active, marginal_cost(c, q, K, kappa) + mu / (1 - s_prev), np.nan)
+
+
 # ------------------------------------------------------------------ CT20
 def price_index(p, B, rng, sigma_obs):
     """CT20: P̄ = ΣB·p/ΣB, P̃ = P̄·exp(σz − σ²/2), Q = ΣB."""
@@ -182,11 +199,12 @@ def step(env: Env, state: cfg.FirmState, actions: list[cfg.Action], t: int,
         state.equity, state.neg_count, act, Pi, env.interest, mk.tax_rate, mk.N_exit)
     P_bar, P_tilde, Q = price_index(p, B, rng, mk.sigma_obs)            # 8
     CS = consumer_surplus(mk.M, S_t, mk.mu, v, act, mk.a0)
+    p_nash = nash_reference(env.c, q, env.K, mk.kappa, mk.mu, state.s_last, act)   # CT13
 
     new = cfg.FirmState(A=A, I=I, equity=eq, active=still, neg_count=neg,
                         p_last=np.where(act, p, state.p_last), q_last=q, m_last=m,
-                        B_last=B, P_bar_last=P_bar)
-    out = {"t": t, "price": p, "quantity": q, "marketing": m, "share": s, "D": D,
+                        B_last=B, s_last=s, P_bar_last=P_bar)
+    out = {"t": t, "price": p, "quantity": q, "marketing": m, "share": s, "p_nash": p_nash, "D": D,
            "E": E, "R": R, "B": B, "supply": sup, "I": I, "C": C, "profit": Pi,
            "interest": interest, "tax": tax, "equity": eq, "active": still,
            "P_bar": P_bar, "P_tilde": P_tilde, "Q": Q, "CS": CS}
@@ -237,6 +255,10 @@ if __name__ == "__main__":
     assert np.allclose(o["B"], env.q2025, rtol=1e-9)
     assert np.all(o["B"] <= o["supply"] + 1e-6) and np.all(o["I"] >= -1e-6)
     assert "rivals" not in build_observation(0, "S2", st2, o)
+    # Nash động kỳ 1 (giữ sản lượng 2025) = MC_2025 + μ/(1 − s_2025)
+    mc25 = np.array([f.mc2025 for f in firms])
+    assert np.allclose(o["p_nash"], mc25 + mkt.mu / (1 - s25))
+    assert np.allclose(st2.s_last, o["share"])
     # agent luật ở S2 vẫn nhận P̄ thật (CT19)
     o2 = {**o, "P_tilde": o["P_bar"] + 1.0}
     assert build_observation(6, "S2", st2, o2, true_index=True)["market"]["price_index"] == o["P_bar"]

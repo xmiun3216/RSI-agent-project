@@ -29,7 +29,11 @@ class Agent:
 
 
 class SmallFirmRule(Agent):
-    """CT19: p = max(p_prev + α(P̄_prev − p_prev), MC); q = min(B_prev(1+φ), K); m = θ_j·p_prev·B_prev."""
+    """CT19:
+    q = min(max(B_prev·(1+φ) − I_prev, 0), K)       sản xuất bù phần thiếu, trừ tồn kho đang có
+    p = max(p_prev + α(P̄_prev − p_prev), MC),  MC = c + κ·q/K (CT13, theo sản lượng kỳ này)
+    m = θ_j·p_prev·B_prev
+    """
 
     def __init__(self, fp, mkt, alpha=cfg.PARAMS["alpha"], phi=cfg.PARAMS["phi"]):
         super().__init__(fp, mkt)
@@ -37,15 +41,17 @@ class SmallFirmRule(Agent):
 
     def decide(self, obs, t):
         own, P_idx = obs["own"], obs["market"]["price_index"]
-        p_prev, B_prev = own["price"], own["sales"]
-        p = max(p_prev + self.alpha * (P_idx - p_prev), self.fp.mc2025)
-        q = min(B_prev * (1 + self.phi), self.fp.K)
+        p_prev, B_prev, I_prev = own["price"], own["sales"], own["inventory"]
+        q = min(max(B_prev * (1 + self.phi) - I_prev, 0.0), self.fp.K)
+        mc = self.fp.c + self.mkt.kappa * q / self.fp.K
+        p = max(p_prev + self.alpha * (P_idx - p_prev), mc)
         m = self.fp.theta_j * p_prev * B_prev
         return self._bound(p, q, m, obs)
 
 
 class MainFirmDummy(Agent):
     """GĐ1: 6 DN chính giữ p = 100, m = m0, sản xuất theo lượng bán kỳ trước."""
+    kind = "dummy"
 
     def decide(self, obs, t):
         return self._bound(cfg.PARAMS["basket_price"], obs["own"]["sales"], self.fp.m0, obs)

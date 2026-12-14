@@ -23,7 +23,7 @@ import market
 from rule_agents import MainFirmDummy, SmallFirmRule
 
 LOG_COLS = ["t", "firm_id", "kind", "price", "quantity", "marketing", "D", "B", "I",
-            "profit", "equity", "active", "P_bar", "P_tilde", "Q", "CS"]
+            "profit", "equity", "active", "share", "p_nash", "P_bar", "P_tilde", "Q", "CS"]
 
 
 def make_agents(case, scenario, stage, firms, mkt):
@@ -46,7 +46,8 @@ class Logger:
                 "price": out["price"][i], "quantity": out["quantity"][i],
                 "marketing": out["marketing"][i], "D": out["D"][i], "B": out["B"][i],
                 "I": out["I"][i], "profit": out["profit"][i], "equity": out["equity"][i],
-                "active": bool(out["active"][i]), "P_bar": out["P_bar"],
+                "active": bool(out["active"][i]), "share": out["share"][i],
+                "p_nash": out["p_nash"][i], "P_bar": out["P_bar"],
                 "P_tilde": out["P_tilde"], "Q": out["Q"], "CS": out["CS"]})
         pd.DataFrame(self.rows, columns=LOG_COLS).to_csv(self.dir / "periods.csv", index=False)
 

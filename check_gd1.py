@@ -23,8 +23,8 @@ if missing:
 
 # 1) data.xlsx khớp 2 file CSV?
 main_x, ind_x = data_loader.read_xlsx()
-main_c = pd.read_csv(cfg.DATA_DIR / "data_6DN.csv")
-ind_c = pd.read_csv(cfg.DATA_DIR / "data_Nganh.csv")
+main_c = pd.read_csv(cfg.MAIN_CSV)
+ind_c = pd.read_csv(cfg.INDUSTRY_CSV)
 def cmp(x, c, cols):
     xi = x.set_index("Tên biến"); ci = c.set_index("Tên biến")
     bad = []
@@ -43,23 +43,44 @@ colx = [c for c in ind_x.columns if str(c).startswith("Phần còn lại")][0]
 ind_x2 = ind_x.rename(columns={colx: col})
 print("Nganh diff:", cmp(ind_x2, ind_c, [col]))
 
-# 2) bảng 50 hãng: tổng = cả ngành cho mọi trường
+# 2) 44DN.csv: tổng 44 DN = cột "Phần còn lại" của nganh.csv, đúng từng đồng
+sm = pd.read_csv(cfg.SMALL_CSV, dtype=str).set_index("id")
+ind = data_loader.load_industry()
+bad44 = []
+for c in sm.columns:
+    f = data_loader._var_name(c)
+    if f is None or f == "capacity" or np.isnan(ind.loc[f, "rest"]):
+        continue
+    if sum(int(v) for v in sm[c]) != int(ind.loc[f, "rest"]):
+        bad44.append(f)
+rev44 = sm["revenue_2025"].astype("int64")
+cap = int(main_c.set_index("Tên biến").loc["revenue_2025", "HT1"])
+print("44DN khớp nganh.csv (sai số 0), khoản lệch:", bad44, "| DN vượt trần HT1:", int((rev44 > cap).sum()))
+assert not bad44 and (rev44 <= cap).all()
+
+# 3) B50: hạng 1,3,5 theo revenue_2025 dùng RSI, hạng 2,4,6 tĩnh
+rev6 = main_c.set_index("Tên biến").loc["revenue_2025", cfg.MAIN_FIRMS].astype("int64")
+rank = list(rev6.sort_values(ascending=False).index)
+print("Thứ hạng doanh thu:", rank, "| RSI B50:", cfg.RSI_FIRMS_B50, "| tĩnh:", cfg.STATIC_FIRMS_B50)
+assert cfg.RSI_FIRMS_B50 == rank[0::2] and cfg.STATIC_FIRMS_B50 == rank[1::2]
+
+# 4) bảng 50 hãng: tổng = cả ngành cho mọi trường; K = DT/100 × capacity_factor
 df = data_loader.build_firm_table()
-indi = ind_c.set_index("Tên biến")
-for f in ["revenue", "cogs", "selling_exp", "admin_exp", "interest_exp", "equity_end", "capacity"]:
-    tot = data_loader._to_num(indi.loc[f + "_2025"].iloc[2])
+for f in ["revenue", "cogs", "selling_exp", "admin_exp", "interest_exp", "equity_end"]:
+    tot = ind.loc[f, "all"]
     flow = f not in ("equity_end",)
     s = df[f].sum() * (cfg.P if flow else 1)
     print(f"  {f}: sai lệch tổng {abs(s-tot)/tot:.2e}")
+print("  K / (DT/100):", sorted(set((df.capacity / (df.revenue / 100)).round(9))))
 
-# 3) calibration
+# 5) calibration
 firms, mkt, info = calibration.calibrate(df)
 print("mu", mkt.mu, "M", mkt.M, "A_ref", mkt.A_ref, info["share_error_max"], info["nash_converged"])
 print("c main", [round(f.c,2) for f in firms[:6]], "c small", round(firms[6].c,2))
 print("mc main", [round(f.mc2025,2) for f in firms[:6]], "mc small", round(firms[6].mc2025,2))
 print("theta_j main", [round(f.theta_j,4) for f in firms[:6]], "small", round(firms[6].theta_j,4))
 
-# 4) log GĐ1
+# 6) log GĐ1
 print(f"\nĐọc log từ: {LOGS}")
 for run in RUNS:
     p = pd.read_csv(LOGS / run / "periods.csv")
@@ -81,8 +102,12 @@ for run in RUNS:
     s25 = np.array([f.q2025 for f in firms]); s25 = (1-mkt.s0)*s25/s25.sum()
     d1 = p[p.t==1].set_index("firm_id").reindex(cfg.FIRM_IDS)
     print("  share t1 max rel err (B/M vs s25)", np.max(np.abs(d1.B.values/mkt.M - s25)/s25))
+    if "p_nash" in p:
+        act = p[p.active.astype(bool)]
+        print("  p_nash NaN (hãng còn hoạt động):", int(act.p_nash.isna().sum()),
+              "| main p_nash t1/t20:", mn[mn.t==1].p_nash.round(1).tolist(), mn[mn.t==20].p_nash.round(1).tolist())
 
-# 5) lợi nhuận 2025/4 kế toán của 6 DN
+# 7) lợi nhuận 2025/4 kế toán của 6 DN
 for i, fid in enumerate(cfg.MAIN_FIRMS):
     r = df.loc[fid]
     print(fid, "acct profit/4 (bn)", round((r.revenue - r.cogs - r.selling_exp - r.admin_exp)/1e9, 1))
