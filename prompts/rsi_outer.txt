@@ -1,0 +1,8 @@
+(KHUNG — Nguyên viết nội dung ở GĐ2. Yêu cầu: docs/HUONG_DAN_CODE.md, mục prompts/.)
+
+Prompt vòng ngoài RSI (Claude viết lại chiến lược sau mỗi chu kỳ 4 kỳ). Phải:
+- đưa vào: chiến lược đang dùng, kết quả từng kỳ của chu kỳ vừa xong (giá, lượng bán, lợi nhuận, tồn kho,
+  vốn chủ, thông tin thị trường agent đã thấy), grade của chu kỳ và grade tốt nhất từng có;
+- yêu cầu trả về văn bản chiến lược mới, cùng định dạng với base_strategy.txt (vẫn bắt vòng trong trả JSON
+  {"price", "quantity", "marketing", "PLANS", "INSIGHTS"});
+- không đổi luật thị trường, biên CT23, hay định dạng JSON.

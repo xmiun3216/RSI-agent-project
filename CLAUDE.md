@@ -24,7 +24,9 @@ Thiết kế: 3 case (B0 = 0 agent RSI, B50 = 3 RSI + 3 tĩnh, B100 = 6 RSI) × 
 
 - `docs/cong_thuc.tsv`: sheet công thức FINAL của nhóm. Số hàm "CT n" trong code là số STT trong sheet này.
   Chỉ các hàm có cột "Hàm bắt buộc cho simulation" = TRUE được dùng trong mô phỏng (14, 16, 17, 18 là metric, làm sau).
-- `data/raw/data.xlsx`: đầu vào số liệu duy nhất (sheet "6 DN", "Ngành"). Không đọc BCTC gốc.
+- `data/6DN.csv`, `data/nganh.csv`: số liệu 2025 (chép từ `data/raw/data.xlsx`, sheet "6 DN", "Ngành").
+  `data/44DN.csv`: 44 DN nhỏ do `make_small_firms.py` sinh. Không đọc BCTC gốc.
+- `docs/HUONG_DAN_CODE.md`: quy định đầu vào/đầu ra, tên hàm, tên cột của mọi file. Không đổi khi chưa báo nhóm.
 - `config.py`: mọi tham số, chép từ cột "Tham số cố định ban đầu" của sheet. Không viết số cứng ở file khác.
 - `docs/PLAN.md`: kế hoạch, phân công, tiêu chí qua cửa từng giai đoạn.
 
@@ -36,15 +38,20 @@ hoặc để thành tham số trong `config.py` với chú thích "chưa chốt"
 | File | Người | Hàm (CT) | Trạng thái |
 |---|---|---|---|
 | `config.py` | Mi | giữ tham số 1, 2, 4, 5, 6, 8, 10, 15, 19, 20, 22, 23 | Bản thật |
-| `market.py` | Mi | 1–11, 20, 23, 24 | Bản thật |
+| `market.py` | Mi | 1–11, 13 (Nash động), 20, 23, 24 | Bản thật |
 | `rule_agents.py` | Mi | 13 (MC), 19, 23 | Bản thật |
-| `data_loader.py` | Tâm | 19 (chia 1/44), 21 | Bản tối giản chạy được |
-| `calibration.py` | Tâm | 8, 12, 13, 15, 22; A_ref theo CT2 | Bản tối giản chạy được |
+| `make_small_firms.py` | Mi | 19 (sinh 44 DN) | Bản thật, dùng chung GĐ1–3 |
+| `data_loader.py` | Tâm | 21 | Khung rỗng |
+| `calibration.py` | Tâm | 8, 12, 13, 15, 22; A_ref theo CT2 | Khung rỗng |
 | `llm_agent.py` | Nguyên | 20, 23 | Khung rỗng (GĐ2) |
 | `rsi_loop.py` | Nguyên | 9 | Khung rỗng (GĐ2) |
-| `run_experiment.py` | Quân | 24 | Chỉ có `--stage 1` |
-| `env_shocks.py` | Quân | 4, 8 | Bản tối giản (3 lịch sốc + `none`) |
-| `aggregate_results.py` | Quân | — | Bản tối giản (run_index, master_periods) |
+| `run_experiment.py` | Quân | 24 | Khung rỗng |
+| `env_shocks.py` | Quân | 4, 8 | Khung rỗng |
+| `aggregate_results.py` | Quân | — | Khung rỗng |
+
+Khung rỗng = có tên hàm, docstring đầu vào/đầu ra và `assert` tiêu chí đạt, thân hàm `NotImplementedError`.
+Người phụ trách tự viết; Claude không viết hộ phần thân khi chưa được người dùng yêu cầu rõ.
+Bản chạy được của GĐ1 nằm ở nhánh `publish` (chỉ để tham khảo đầu ra).
 
 Thư mục: `data/` (đầu vào và file hiệu chỉnh), `prompts/`, `logs/{cell}_seed{n}/` (do runner tạo, không sửa tay),
 `results/` (do aggregate tạo), `docs/`.
@@ -66,6 +73,7 @@ Thư mục: `data/` (đầu vào và file hiệu chỉnh), `prompts/`, `logs/{ce
 
 ```bash
 pip install -r requirements.txt
+python make_small_firms.py                                       # sinh data/44DN.csv (cùng seed -> giống hệt)
 for f in config data_loader calibration market rule_agents env_shocks; do python $f.py; done
 python run_experiment.py --stage 1 --cell G1 --seed 0            # GĐ1, có nhiễu
 python run_experiment.py --stage 1 --cell G1 --seed 0 --no-noise # GĐ1, tắt nhiễu

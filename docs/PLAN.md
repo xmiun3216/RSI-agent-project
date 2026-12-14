@@ -4,6 +4,8 @@ Dec 13, 2026 · @mi
 
 > Cập nhật 14/12/2026: GĐ1 đã qua cửa (tick bên dưới). Log, kết quả và các điểm cần nhóm quyết của GĐ1
 > nằm ở nhánh `publish`, thư mục `result_1.1/` (xem `result_1.1/GD1_result.md`). File này thay cho bản rút gọn `docs/PLAN.md` cũ.
+> Cập nhật 15/12/2026: GĐ1 lần 2 xong (`result_1.2/` trên `publish`). Quy định đầu vào/đầu ra, tên hàm, tên cột của
+> mọi file cho GĐ2–3 nằm ở `docs/HUONG_DAN_CODE.md`; khi khác với bảng file trong doc này thì theo HUONG_DAN_CODE.md.
 
 ## **Tóm tắt**
 
