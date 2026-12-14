@@ -1,21 +1,30 @@
 """Kiểm tra chỉ đọc: data.xlsx vs CSV, log GĐ1 vs tiêu chí PLAN.
 
-Chạy từ gốc repo:  python GD1/check_gd1.py
+Chạy từ gốc repo:
+    python check_gd1.py                    # kiểm tra log vừa chạy trong logs/
+    python check_gd1.py result_1.1/logs    # kiểm tra log đã lưu của một lần chạy
 """
-import sys, json
+import sys
 from pathlib import Path
-import numpy as np, pandas as pd
 
-HERE = Path(__file__).resolve().parent          # GD1/
-R = HERE.parent                                 # gốc repo
+import numpy as np
+import pandas as pd
+
+R = Path(__file__).resolve().parent             # gốc repo
 sys.path.insert(0, str(R))
 import config as cfg
 import data_loader, calibration
 
+LOGS = Path(sys.argv[1]) if len(sys.argv) > 1 else cfg.LOGS_DIR
+RUNS = ["G1_seed0", "G1_seed0_nonoise"]
+missing = [r for r in RUNS if not (LOGS / r / "periods.csv").exists()]
+if missing:
+    sys.exit(f"Thiếu log {missing} trong {LOGS}. Chạy run_experiment.py (có và không --no-noise) trước.")
+
 # 1) data.xlsx khớp 2 file CSV?
 main_x, ind_x = data_loader.read_xlsx()
-main_c = pd.read_csv(R / "data_6DN.csv")
-ind_c = pd.read_csv(R / "data_Nganh.csv")
+main_c = pd.read_csv(cfg.DATA_DIR / "data_6DN.csv")
+ind_c = pd.read_csv(cfg.DATA_DIR / "data_Nganh.csv")
 def cmp(x, c, cols):
     xi = x.set_index("Tên biến"); ci = c.set_index("Tên biến")
     bad = []
@@ -51,8 +60,9 @@ print("mc main", [round(f.mc2025,2) for f in firms[:6]], "mc small", round(firms
 print("theta_j main", [round(f.theta_j,4) for f in firms[:6]], "small", round(firms[6].theta_j,4))
 
 # 4) log GĐ1
-for run in ["G1_seed0", "G1_seed0_nonoise"]:
-    p = pd.read_csv(HERE / "logs" / run / "periods.csv")
+print(f"\nĐọc log từ: {LOGS}")
+for run in RUNS:
+    p = pd.read_csv(LOGS / run / "periods.csv")
     print(f"\n== {run}: rows={len(p)} NaN={int(p.isna().sum().sum())} neg(D,B,I)={(p[['D','B','I']]<-1e-6).sum().to_dict()}")
     g = p.groupby("t")
     print("  P_bar range", p.P_bar.min(), p.P_bar.max())
