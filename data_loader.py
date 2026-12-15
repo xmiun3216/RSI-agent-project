@@ -32,11 +32,15 @@ FIELDS: list[str] = ["revenue", "capacity", "cogs", "inventory_begin", "inventor
 # CT21: khoản dòng (flow) chia cho P; khoản tồn (stock) giữ nguyên.
 FLOW_FIELDS: list[str] = ["revenue", "capacity", "cogs", "interest_exp", "ads_promo_exp",
                           "revenue_deductions", "selling_exp", "admin_exp"]
+# inventory_provision = dòng mã 149 (dự phòng giảm giá hàng tồn kho) trên bảng cân đối: số dư, không chia P.
+# BCTC ghi ≤ 0 (khoản giảm trừ); 0 nghĩa là DN không có dòng này. Mô hình không dùng khoản này (I0 = 0).
 STOCK_FIELDS: list[str] = ["inventory_begin", "inventory_end", "inventory_provision",
                           "cash_end", "equity_end"]
 
-# Không được âm. equity_end được phép âm (CT10: vốn chủ âm là điều kiện rời thị trường).
-NONNEG_FIELDS: list[str] = [f for f in FIELDS if f != "equity_end"]
+# Không được âm. Ngoại lệ được phép âm:
+#   equity_end          (CT10: vốn chủ âm là điều kiện rời thị trường);
+#   inventory_provision (dòng mã 149 trên bảng cân đối, ghi âm theo quy ước; giữ nguyên dấu gốc).
+NONNEG_FIELDS: list[str] = [f for f in FIELDS if f not in ("equity_end", "inventory_provision")]
 POSITIVE_FIELDS: list[str] = ["revenue", "cogs"]     # nằm ở mẫu số của c_i (CT8) và q_2025
 # Khoản BCTC có trong file nhưng mô hình không dùng (vd. delivery_exp): bỏ qua, không báo lỗi.
 
@@ -87,7 +91,8 @@ def _clean(df: pd.DataFrame, source: str) -> pd.DataFrame:
     """Chuẩn hóa một bảng vừa đọc: đủ cột theo FIELDS, xử lý khoản trống và dấu.
 
     - ads_promo_exp trống (BCTC không tách quảng cáo/khuyến mãi) → 0.
-    - inventory_provision: BCTC ghi số âm (khoản giảm trừ tồn kho) → lấy giá trị tuyệt đối.
+    - inventory_provision: dòng mã 149 trên bảng cân đối, số dư ≤ 0 (0 = không có dòng này).
+      GIỮ NGUYÊN DẤU GỐC; chỉ cảnh báo nếu có số dương (trái quy ước của mã 149).
     - Các khoản khác để nguyên (NaN sẽ bị validate_firm_table báo).
     """
     out = df.reindex(columns=FIELDS).copy()
@@ -96,11 +101,10 @@ def _clean(df: pd.DataFrame, source: str) -> pd.DataFrame:
         warnings.warn(f"{source}: ads_promo_exp trống ở {int(blank.sum())} hãng "
                       f"({_ids(out.index[blank])}) → coi là 0", UserWarning, stacklevel=2)
         out["ads_promo_exp"] = out["ads_promo_exp"].fillna(0.0)
-    neg = out["inventory_provision"] < 0
-    if neg.any():
-        warnings.warn(f"{source}: inventory_provision âm ở {int(neg.sum())} hãng → lấy trị tuyệt đối",
-                      UserWarning, stacklevel=2)
-        out["inventory_provision"] = out["inventory_provision"].abs()
+    prov = out["inventory_provision"].dropna()
+    if (prov > 0).any():
+        warnings.warn(f"{source}: inventory_provision dương ở {_ids(prov.index[prov > 0])}; "
+                      "mã 149 thường ≤ 0, kiểm tra dòng BCTC và quy ước dấu", UserWarning, stacklevel=2)
     return out
 
 
@@ -194,8 +198,6 @@ def check_totals(df: pd.DataFrame, ind: pd.DataFrame, rtol: float = 1e-9) -> lis
         if f == "capacity" or f not in ind.index:
             continue
         ref = {k: ind.loc[f, k] for k in ("all", "main", "rest")}
-        if f == "inventory_provision":
-            ref = {k: abs(v) for k, v in ref.items()}
         mine = {"main": df.loc[cfg.MAIN_FIRMS, f].sum(),
                 "rest": df.loc[cfg.SMALL_FIRMS, f].sum(),
                 "all": df[f].sum()}
@@ -313,6 +315,43 @@ def check_output(df: pd.DataFrame, S: np.ndarray | None = None) -> None:
         raise DataError("Bảng đầu ra không đạt:\n  - " + "\n  - ".join(errs))
 
 
+def check_saved(df: pd.DataFrame | None = None) -> None:
+    """Đọc lại hai file đã ghi trong data/ và kiểm tra thứ tự cột, thứ tự hãng, NaN, S_t.
+
+    firms_2025_quarter.csv: tiêu đề đúng ['id', 'kind'] + FIELDS; cột id đúng FIRM_IDS (50 dòng);
+    không NaN; nếu truyền df thì số liệu đọc lại phải trùng df.
+    seasonality.csv: tiêu đề ['quarter', 'S_t'], quarter = 1..P, S_t trung bình 1.
+    """
+    p1, p2 = cfg.DATA_DIR / "firms_2025_quarter.csv", cfg.DATA_DIR / "seasonality.csv"
+    for p in (p1, p2):
+        if not p.exists():
+            raise DataError(f"Không thấy {p}")
+    errs: list[str] = []
+    head = pd.read_csv(p1, nrows=0).columns.tolist()
+    want = ["id", "kind"] + FIELDS
+    if head != want:
+        errs.append(f"{p1.name}: thứ tự cột sai.\n      hiện có: {head}\n      cần có:  {want}")
+    else:
+        f = pd.read_csv(p1, index_col="id")
+        if list(f.index) != cfg.FIRM_IDS:
+            errs.append(f"{p1.name}: cột id phải đúng 50 hãng theo thứ tự FIRM_IDS")
+        if f[FIELDS].isna().any().any():
+            errs.append(f"{p1.name}: còn NaN")
+        if df is not None and list(df.index) == list(f.index) and \
+                not np.allclose(f[FIELDS].to_numpy(float), df[FIELDS].to_numpy(float), rtol=1e-9, atol=0):
+            errs.append(f"{p1.name}: số liệu đọc lại khác bảng trong bộ nhớ")
+    s = pd.read_csv(p2)
+    if s.columns.tolist() != ["quarter", "S_t"]:
+        errs.append(f"{p2.name}: tiêu đề phải là ['quarter', 'S_t'], hiện là {s.columns.tolist()}")
+    else:
+        if s["quarter"].tolist() != list(range(1, cfg.P + 1)):
+            errs.append(f"{p2.name}: quarter phải là 1..{cfg.P}")
+        if not np.isclose(s["S_t"].mean(), 1.0):
+            errs.append(f"{p2.name}: S_t không có trung bình 1")
+    if errs:
+        raise DataError("File đã ghi không đạt:\n  - " + "\n  - ".join(errs))
+
+
 def save(df: pd.DataFrame) -> None:
     """Ghi data/firms_2025_quarter.csv (index id) và data/seasonality.csv (quarter, S_t)."""
     cfg.DATA_DIR.mkdir(exist_ok=True)
@@ -325,5 +364,6 @@ if __name__ == "__main__":
     table = build_firm_table()
     check_output(table)
     save(table)
-    print("PASS data_loader.py (50 hãng đúng thứ tự; tổng khớp cả ngành; "
+    check_saved(table)
+    print("PASS data_loader.py (50 hãng đúng thứ tự; cột đúng thứ tự; tổng khớp cả ngành; "
           f"K = DT/100 × {cfg.PARAMS['capacity_factor']}; S_t trung bình 1)")
