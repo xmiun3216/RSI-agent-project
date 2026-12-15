@@ -3,7 +3,7 @@
 BẢN TỐI GIẢN cho GĐ1 (Mi viết để chạy thử): chỉ có --stage 1 (0 LLM).
 Quân thêm C1–C6, agent LLM/RSI và log LLM ở GĐ2. Hàm dùng: CT24 (thứ tự gọi).
 
-Chạy:  python run_experiment.py --stage 1 --cell G1 --seed 0 [--shock none] [--no-noise]
+Chạy:  python run_experiment.py --stage 1 --cell G1 --seed 0 [--no-noise]
 """
 from __future__ import annotations
 
@@ -18,7 +18,6 @@ import pandas as pd
 import calibration
 import config as cfg
 import data_loader
-import env_shocks
 import market
 from rule_agents import MainFirmDummy, SmallFirmRule
 
@@ -64,7 +63,7 @@ def _git_commit():
         return None
 
 
-def run(cell="G1", seed=0, stage=1, shock_name="none", noise=True, out_root=cfg.LOGS_DIR):
+def run(cell="G1", seed=0, stage=1, noise=True, out_root=cfg.LOGS_DIR):
     case, scenario = cfg.CELLS[cell]
     df = data_loader.build_firm_table()
     data_loader.save(df)
@@ -75,13 +74,11 @@ def run(cell="G1", seed=0, stage=1, shock_name="none", noise=True, out_root=cfg.
     env = market.Env.from_params(firms, mkt)
     state = market.init_state(firms)
     agents = make_agents(case, scenario, stage, firms, mkt)
-    schedule = env_shocks.make_schedule(shock_name)
     rng = np.random.default_rng(seed)
-    tag = f"{cell}_seed{seed}" + ("" if shock_name == "none" else f"_{shock_name}") \
-        + ("" if noise else "_nonoise")
+    tag = f"{cell}_seed{seed}" + ("" if noise else "_nonoise")
     log = Logger(Path(out_root) / tag)
     log.save_config({"cell": cell, "case": case, "scenario": scenario, "seed": seed,
-                     "stage": stage, "shock": shock_name, "noise": noise, "T": cfg.T,
+                     "stage": stage, "noise": noise, "T": cfg.T,
                      "P": cfg.P, "PARAMS": cfg.PARAMS, "market": mkt.__dict__,
                      "calibration_check": {k: info[k] for k in ("share_error_max", "nash_converged")},
                      "git_commit": _git_commit()})
@@ -91,8 +88,7 @@ def run(cell="G1", seed=0, stage=1, shock_name="none", noise=True, out_root=cfg.
                                         true_index=(agents[i].kind == "rule"))  # CT19 dùng P̄ thật
                for i in range(cfg.N_FIRMS)]
         actions = [ag.decide(o, t) for ag, o in zip(agents, obs)]
-        state, out = market.step(env, state, actions, t, rng,
-                                 env_shocks.shock_at(schedule, t))
+        state, out = market.step(env, state, actions, t, rng, shock=None)   # chưa chốt sốc
         log.log_period(out, agents)
     return log.dir
 
@@ -102,7 +98,6 @@ if __name__ == "__main__":
     ap.add_argument("--stage", type=int, default=1)
     ap.add_argument("--cell", default="G1")
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--shock", default="none", choices=list(cfg.SHOCKS))
     ap.add_argument("--no-noise", action="store_true")
     a = ap.parse_args()
-    print("Log:", run(a.cell, a.seed, a.stage, a.shock, noise=not a.no_noise))
+    print("Log:", run(a.cell, a.seed, a.stage, noise=not a.no_noise))
