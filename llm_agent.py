@@ -49,7 +49,8 @@ def append_jsonl(path: Path, rec: dict) -> None:
 
 
 def _fmt(x, nd: int = 0) -> str:
-    return "n/a" if x is None else f"{x:,.{nd}f}"
+    """Số trong prompt: không dấu phân cách hàng nghìn, để LLM không chép dấu phẩy vào JSON (JSON không nhận)."""
+    return "n/a" if x is None else f"{x:.{nd}f}"
 
 
 def render_strategy(template: str, mkt: cfg.MarketParams) -> str:
@@ -389,6 +390,7 @@ def _selftest():
     assert "BCC" in p1 and "S44" in p1 and "BCC" not in p2 and "S44" not in p2
     assert "profit (VND): n/a" in p1 and "total baskets sold in the whole market: n/a" in p1
     assert "between 70 and 150" in p1 and "3% of last quarter" in p1 and "<<" not in p1
+    assert not re.search(r"\d,\d{3}", p1), "số trong prompt không được có dấu phẩy hàng nghìn"
     for w in ("collu", "compet", "cartel", "cooperat", "rival firms"):
         assert w not in p1.lower() and w not in p2.lower(), w
 
