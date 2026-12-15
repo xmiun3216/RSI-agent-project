@@ -73,6 +73,7 @@ PARAMS = {
     "p_max": 150.0,            # CT23
     "m_max": 0.03,             # CT23 marketing tối đa / doanh thu kỳ trước
     "max_retries": 10,         # CT23 gọi lại LLM tối đa
+    "llm_memory_periods": 4,   # số kỳ PLANS/INSIGHTS đưa lại vào prompt (chưa chốt)
     "I0_mode": "zero",         # tồn kho đầu kỳ 0 = 0 (nhóm đã chốt)
     # RSI (GĐ2–3, GĐ1 không dùng). Mỗi chu kỳ 4 kỳ (1 năm) -> 20 kỳ = 5 chu kỳ, 4 lần viết lại có tác dụng
     # (bản viết ở cuối chu kỳ 5 không còn kỳ nào để chạy).
@@ -81,6 +82,26 @@ PARAMS = {
     "rsi_cycle": 4,
     "rsi_grade": "mean_profit_cycle",
     "rsi_rule": "revert_to_best",
+}
+
+# ---------------------------------------------------------------- cài đặt gọi API (không thuộc CT; chưa chốt)
+# Khóa API KHÔNG ghi ở đây: chỉ ghi tên biến môi trường.
+LLM = {
+    "qwen_model": "Qwen4-35B-A3B",              # kiểm lại bằng: python llm_agent.py --live
+    "qwen_base_url": "https://llm.ftds.online/v1",
+    "qwen_key_env": "FTU_KEY",
+    "qwen_temperature": 0.7,                    # chưa chốt; > 0 thì mất tính tái lập
+    "qwen_max_tokens": 2048,                    # server giới hạn output 8192
+    "qwen_extra_body": None,                    # cách tắt thinking tùy server
+    "claude_provider": "bedrock",               # "bedrock" (Amazon Bedrock, bedrock-runtime) | "anthropic" (API Anthropic)
+    "claude_model": "global.anthropic.claude-opus-4-6-v1",   # chưa chốt; ID Bedrock (với "anthropic": "claude-opus-4-6")
+    "bedrock_region": "us-east-1",              # chưa chốt, hỏi chủ khóa; ID "global." tự định tuyến vùng
+    "claude_key_env": "AWS_BEARER_TOKEN_BEDROCK",   # Bedrock API key (ABSK...); với "anthropic": "ANTHROPIC_API_KEY"
+    "claude_temperature": None,                 # None = không gửi tham số
+    "claude_max_tokens": 4000,
+    "timeout_s": 120,
+    "net_retries": 5,                           # lỗi mạng / rate limit / 5xx (tách khỏi max_retries)
+    "backoff_max_s": 30,                        # thời gian chờ tối đa giữa hai lần thử lại (giây)
 }
 
 
@@ -155,4 +176,5 @@ if __name__ == "__main__":
     assert len(FIRM_IDS) == 50 and len(set(FIRM_IDS)) == 50
     assert P == 4 and T == 20
     assert sorted(RSI_FIRMS_B50 + STATIC_FIRMS_B50) == sorted(MAIN_FIRMS)
+    assert PARAMS["llm_memory_periods"] >= 0
     print("PASS config.py")
