@@ -30,6 +30,7 @@ from llm_agent import StaticLLMAgent, _fmt, append_jsonl, make_claude_client
 OUTER_TOKENS = {"<<VERSION>>", "<<STRATEGY>>", "<<START_T>>", "<<END_T>>", "<<RESULTS>>",
                 "<<GRADE>>", "<<BEST_VERSION>>", "<<BEST_GRADE>>"}
 REQUIRED_IN_STRATEGY = ("price", "quantity", "marketing", "PLANS", "INSIGHTS", "JSON")
+BAD_STOP = ("max_tokens", "refusal")       # stop_reason của Claude khiến chiến lược không dùng được
 LOG_FIELDS = ("firm_id", "cycle", "version", "grade", "best_version", "best_grade",
               "accepted", "next_version", "strategy_path", "start_t", "end_t")
 
@@ -155,7 +156,11 @@ class RSIAgent(StaticLLMAgent):
             resp = self.call_claude(prompt)
             latency = time.perf_counter() - t0
             text = _clean_strategy(resp.get("text"))
-            err = check_strategy(text, self.mkt)
+            stop = resp.get("stop_reason")
+            if stop in BAD_STOP:                    # chiến lược bị cắt hoặc bị từ chối: không dùng, gọi lại
+                err = f"Claude dừng vì {stop} (claude_max_tokens = {cfg.LLM['claude_max_tokens']})"
+            else:
+                err = check_strategy(text, self.mkt)
             self._log_call(end_t, attempt, prompt, resp, None if err else {"strategy_chars": len(text)},
                            err, latency)
             if err is None:
@@ -171,8 +176,9 @@ class RSIAgent(StaticLLMAgent):
         ran = self.version
         self.cycle += 1
         accepted = self.accept_or_rollback(ran, grade)
-        if end_t >= cfg.T:
-            next_version = None                                    # không còn kỳ nào để chạy bản mới
+        gone = self.exited or not bool(rows[-1].get("active", True))   # CT10: hãng đã rời thị trường
+        if end_t >= cfg.T or gone:
+            next_version = None                                    # không còn kỳ nào (hoặc hãng đã rời) để chạy bản mới
         elif accepted:
             self._outer_base = ran
             text = self._rewrite(self._build_outer_prompt(rows, ran, grade, start_t, end_t), end_t)
@@ -298,6 +304,26 @@ def _selftest():
     ag = RSIAgent(fp, mkt, claude_client=lambda p: {"text": next(seq), "model": "m"})
     r = ag.end_of_cycle(_cycle(1, [100] * 4))
     assert r["next_version"] == 1 and ag.versions[1].endswith("Lower prices a bit.") and "```" not in ag.versions[1]
+    # --- Claude bị cắt (max_tokens) hoặc từ chối: không dùng chiến lược đó, gọi lại
+    full = ag.versions[0] + "\nKeep prices stable."
+    seq = iter([{"text": full, "stop_reason": "max_tokens"}, {"text": full, "stop_reason": "refusal"},
+                {"text": full, "stop_reason": "end_turn"}])
+    with tempfile.TemporaryDirectory() as d:
+        ag = RSIAgent(fp, mkt, log_dir=d, claude_client=lambda p: next(seq))
+        r = ag.end_of_cycle(_cycle(1, [100] * 4))
+        outer = jl(Path(d) / "llm_calls.jsonl")
+        assert r["next_version"] == 1 and len(outer) == 3
+        assert "max_tokens" in outer[0]["error"] and "refusal" in outer[1]["error"] and outer[2]["error"] is None
+
+    # --- hãng đã rời thị trường (active = False cuối chu kỳ): ghi grade, không gọi Claude
+    def _no_claude(p):
+        raise AssertionError("hãng đã rời không được gọi Claude")
+    ag = RSIAgent(fp, mkt, claude_client=_no_claude)
+    rows_gone = _cycle(1, [100] * 4)
+    rows_gone[-1]["active"] = False
+    r = ag.end_of_cycle(rows_gone)
+    assert r["next_version"] is None and r["accepted"]
+
     import os
     saved = os.environ.pop(cfg.LLM["claude_key_env"], None)
     try:

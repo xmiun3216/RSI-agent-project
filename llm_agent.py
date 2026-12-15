@@ -151,13 +151,23 @@ def make_claude_client(anthropic_client=None):
         r = _backoff(lambda: anthropic_client.messages.create(**kw))
         return {"text": "".join(b.text for b in r.content if getattr(b, "type", "") == "text"),
                 "tokens_in": r.usage.input_tokens, "tokens_out": r.usage.output_tokens,
-                "model": getattr(r, "model", model)}
+                "model": getattr(r, "model", model),
+                "stop_reason": getattr(r, "stop_reason", None)}   # "max_tokens" = bị cắt; "refusal" = từ chối
     return client
 
 
 def _obs_is_live(obs: dict) -> bool:
     """CT10: False nếu kết quả kỳ trước của hãng không hữu hạn (hãng đã rời thị trường: market.step ghi giá NaN)."""
     return all(v is None or math.isfinite(v) for v in obs["own"].values())
+
+
+def _update_neg_streak(streak: int, obs: dict) -> int:
+    """CT10: số kỳ liên tiếp Equity < 0, đếm từ obs như market.finance_exit.
+    Kỳ 1 (profit = None) là vốn chủ kỳ 0, market không đếm nên cũng không đếm ở đây."""
+    own = obs["own"]
+    if own["profit"] is None:
+        return streak
+    return streak + 1 if own["equity"] < 0 else 0
 
 
 # ------------------------------------------------------------------ parse
@@ -226,6 +236,8 @@ class StaticLLMAgent(Agent):
         self.strategy = load_base_strategy(mkt)
         self.memory: list[dict] = []        # PLANS/INSIGHTS từng kỳ
         self._last_obs: dict | None = None
+        self._neg_streak = 0                # CT10: số kỳ liên tiếp Equity < 0 (theo obs)
+        self.exited = False                 # CT10: hãng đã rời thị trường
 
     # ---- prompt
     def build_prompt(self, obs: dict, t: int) -> str:
@@ -297,7 +309,12 @@ class StaticLLMAgent(Agent):
     # ---- quyết định
     def decide(self, obs: dict, t: int) -> cfg.Action:
         """CT20, CT23: gọi lại khi sai định dạng, tối đa max_retries lần gọi lại."""
-        if not _obs_is_live(obs):                  # hãng đã rời thị trường: không gọi API, runner bỏ qua hành động này
+        # Hãng đã rời thị trường (CT10): không gọi API, market bỏ qua hành động này.
+        # Kỳ ngay sau khi rời, obs vẫn hữu hạn, nên đếm thêm số kỳ Equity < 0 liên tiếp như market.
+        if not self.exited:
+            self._neg_streak = _update_neg_streak(self._neg_streak, obs) if _obs_is_live(obs) else 0
+            self.exited = not _obs_is_live(obs) or self._neg_streak >= self.mkt.N_exit
+        if self.exited:
             return self._bound(self.mkt.p_min, 0.0, 0.0, {"own": {"price": 0.0, "sales": 0.0}})   # CT23
         self._last_obs = obs
         prompt = self.build_prompt(obs, t)
@@ -480,6 +497,27 @@ def _selftest():
         assert (a_off.price, a_off.quantity, a_off.marketing) == (mkt.p_min, 0.0, 0.0)
         assert ag_off.memory == [] and not (Path(d) / "llm_calls.jsonl").exists()
 
+    # --- kỳ ngay sau khi rời (obs còn hữu hạn): Equity < 0 đủ N_exit kỳ liên tiếp thì không gọi API nữa
+    def _obs_eq(eq, profit=1.0):
+        o = json.loads(json.dumps(obs1["S2"]))
+        o["own"]["equity"], o["own"]["profit"] = eq, profit
+        return o
+    calls_x = []
+    ag_x = StaticLLMAgent(fp, mkt, client=lambda p: calls_x.append(1) or {"text": good})
+    ag_x.decide(_obs_eq(-1.0, None), 1)                  # kỳ 1: vốn chủ kỳ 0, không đếm
+    seq_eq = [-1.0, 5.0] + [-1.0] * mkt.N_exit             # âm, dương (đặt lại), rồi âm N_exit kỳ liền
+    for k, eq in enumerate(seq_eq, start=2):
+        ag_x.decide(_obs_eq(eq), k)
+    assert ag_x.exited and len(calls_x) == 1 + len(seq_eq) - 1     # lần cuối (đủ N_exit kỳ âm) không gọi
+    n_before = len(calls_x)
+    ag_x.decide(_obs_eq(10.0), 99)                         # đã rời thì không quay lại
+    assert len(calls_x) == n_before
+    calls_y = []
+    ag_y = StaticLLMAgent(fp, mkt, client=lambda p: calls_y.append(1) or {"text": good})
+    for k in range(2, 2 + mkt.N_exit - 1):                # âm N_exit − 1 kỳ: vẫn hoạt động
+        ag_y.decide(_obs_eq(-1.0), k)
+    assert not ag_y.exited and len(calls_y) == mkt.N_exit - 1
+
     # --- trần backoff lấy từ cfg.LLM
     old_cap, waits8 = cfg.LLM["backoff_max_s"], []
     cfg.LLM["backoff_max_s"] = 3
@@ -523,9 +561,10 @@ def _selftest():
     def mcreate(**kw):
         seen.update(kw)
         return NS(content=[NS(type="text", text="a"), NS(type="thinking", text="zz"), NS(type="text", text="b")],
-                  usage=NS(input_tokens=5, output_tokens=2), model="c")
+                  usage=NS(input_tokens=5, output_tokens=2), model="c", stop_reason="max_tokens")
     out = make_claude_client(NS(messages=NS(create=mcreate)))("hi")
     assert out["text"] == "ab" and (out["tokens_in"], out["tokens_out"]) == (5, 2)
+    assert out["stop_reason"] == "max_tokens"
     assert (cfg.LLM.get("claude_temperature") is None) == ("temperature" not in seen)
     # client giả của Qwen đi qua decide() như client thường, kể cả khi model in khối <think>
     wrapped = make_qwen_client(NS(chat=NS(completions=NS(create=lambda **kw: NS(
