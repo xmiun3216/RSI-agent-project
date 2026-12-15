@@ -28,7 +28,7 @@ Thiết kế: 3 case (B0 = 0 agent RSI, B50 = 3 RSI + 3 tĩnh, B100 = 6 RSI) × 
   `data/44DN.csv`: 44 DN nhỏ do `make_small_firms.py` sinh. Không đọc BCTC gốc.
 - `docs/HUONG_DAN_CODE.md`: quy định đầu vào/đầu ra, tên hàm, tên cột của mọi file. Không đổi khi chưa báo nhóm.
 - `config.py`: mọi tham số, chép từ cột "Tham số cố định ban đầu" của sheet. Không viết số cứng ở file khác.
-- `docs/PLAN.md`: kế hoạch, phân công, tiêu chí qua cửa từng giai đoạn.
+- Kế hoạch, phân công và tiêu chí qua cửa từng giai đoạn: nhóm giữ ngoài repo; bản GĐ1 ở `docs/PLAN.md` nhánh `publish`.
 
 **Không tự thêm công thức, tham số hay giả định ngoài sheet.** Chỗ nào sheet chưa quy định thì hỏi người dùng,
 hoặc để thành tham số trong `config.py` với chú thích "chưa chốt" (ví dụ `I0_mode`).
@@ -37,7 +37,7 @@ hoặc để thành tham số trong `config.py` với chú thích "chưa chốt"
 
 | File | Người | Hàm (CT) | Trạng thái |
 |---|---|---|---|
-| `config.py` | Mi | giữ tham số 1, 2, 4, 5, 6, 8, 10, 15, 19, 20, 22, 23 | Bản thật |
+| `config.py` | Mi | giữ tham số 1, 2, 4, 5, 6, 8, 10, 13, 15, 19, 20, 22, 23 | Bản thật |
 | `market.py` | Mi | 1–11, 13 (Nash động), 20, 23, 24 | Bản thật |
 | `rule_agents.py` | Mi | 13 (MC), 19, 23 | Bản thật |
 | `make_small_firms.py` | Mi | 19 (sinh 44 DN) | Bản thật, dùng chung GĐ1–3 |
@@ -73,11 +73,16 @@ Thư mục: `data/` (đầu vào và file hiệu chỉnh), `prompts/`, `logs/{ce
 
 ## Lệnh
 
+Chạy được ngay trên main:
 ```bash
 pip install -r requirements.txt
-python make_small_firms.py                                       # sinh data/44DN.csv (cùng seed -> giống hệt)
-for f in config data_loader calibration market rule_agents env_shocks; do python $f.py; done
-python run_experiment.py --stage 1 --cell G1 --seed 0            # GĐ1, có nhiễu
+python config.py                 # PASS
+python make_small_firms.py       # sinh lại data/44DN.csv (cùng seed -> giống hệt), PASS
+```
+Khi người phụ trách đã thêm các file còn lại (theo `docs/HUONG_DAN_CODE.md`):
+```bash
+for f in data_loader calibration market rule_agents env_shocks; do python $f.py; done
+python run_experiment.py --stage 1 --cell G1 --seed 0            # GĐ1, có nhiễu (phải khớp result_1.2 trên publish)
 python run_experiment.py --stage 1 --cell G1 --seed 0 --no-noise # GĐ1, tắt nhiễu
 python aggregate_results.py
 ```
