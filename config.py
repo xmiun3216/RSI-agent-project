@@ -74,7 +74,8 @@ PARAMS = {
     "m_max": 0.03,             # CT23 marketing tối đa / doanh thu kỳ trước
     "max_retries": 10,         # CT23 gọi lại LLM tối đa
     "I0_mode": "zero",         # tồn kho đầu kỳ 0 = 0 (nhóm đã chốt)
-    # RSI (GĐ2–3, GĐ1 không dùng). Mỗi chu kỳ 4 kỳ (1 năm) -> 5 lần viết lại trong 20 kỳ.
+    # RSI (GĐ2–3, GĐ1 không dùng). Mỗi chu kỳ 4 kỳ (1 năm) -> 20 kỳ = 5 chu kỳ, 4 lần viết lại có tác dụng
+    # (bản viết ở cuối chu kỳ 5 không còn kỳ nào để chạy).
     # Grade = lợi nhuận trung bình chu kỳ. Chiến lược mới chạy 1 chu kỳ; nếu grade thấp hơn
     # bản tốt nhất từng có thì chu kỳ sau quay về bản tốt nhất đó.
     "rsi_cycle": 4,
