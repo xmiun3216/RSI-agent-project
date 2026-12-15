@@ -2,8 +2,9 @@
 
 Chạy từ gốc repo:
     python check_gd1.py                    # kiểm tra log vừa chạy trong logs/
-    python check_gd1.py result_1.1/logs    # kiểm tra log đã lưu của một lần chạy
+    python check_gd1.py result_1.2/logs    # kiểm tra log đã lưu của lần chạy hiện tại
 """
+import json
 import sys
 from pathlib import Path
 
@@ -54,8 +55,11 @@ for c in sm.columns:
     if sum(int(v) for v in sm[c]) != int(ind.loc[f, "rest"]):
         bad44.append(f)
 rev44 = sm["revenue_2025"].astype("int64")
-cap = int(main_c.set_index("Tên biến").loc["revenue_2025", "HT1"])
-print("44DN khớp nganh.csv (sai số 0), khoản lệch:", bad44, "| DN vượt trần HT1:", int((rev44 > cap).sum()))
+meta = json.loads((cfg.DATA_DIR / "44DN_meta.json").read_text(encoding="utf-8"))
+cap = int(meta["r_max"])
+print("44DN khớp nganh.csv (sai số 0), khoản lệch:", bad44,
+      f"| trần R_max = {cap:,} ({meta['cap_rule']}), σ = {meta['sigma']:.4f}",
+      "| DN vượt trần:", int((rev44 > cap).sum()))
 assert not bad44 and (rev44 <= cap).all()
 
 # 3) B50: hạng 1,3,5 theo revenue_2025 dùng RSI, hạng 2,4,6 tĩnh

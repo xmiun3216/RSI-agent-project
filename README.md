@@ -21,7 +21,7 @@ trường đã hiệu chỉnh đúng theo số liệu 2025 hay chưa.
 | `run_experiment.py` | Vòng chạy 20 kỳ và ghi log *(bản tối giản, chỉ có `--stage 1`)* |
 | `aggregate_results.py` | Gộp log thành bảng kết quả *(bản tối giản)* |
 | `check_gd1.py` | Kiểm tra chỉ đọc: dữ liệu và log so với tiêu chí qua cửa GĐ1 |
-| `data/` | Dữ liệu đầu vào: `raw/data.xlsx` (bản gốc), `6DN.csv`, `nganh.csv`, `44DN.csv` |
+| `data/` | Dữ liệu đầu vào: `raw/data.xlsx` (bản gốc), `6DN.csv`, `nganh.csv`, `44DN.csv`, `44DN_meta.json` (σ, trần, seed của lần sinh 44 DN) |
 | `docs/PLAN.md` | Kế hoạch chạy model và phân công |
 | `docs/cong_thuc.tsv` | Sheet công thức; số "CT n" trong code là STT trong sheet này |
 | `result_1.1/` | Kết quả lần chạy GĐ1 thứ nhất (14/12/2026). Đọc `GD1_giai_thich.md` trước nếu chưa quen code |
