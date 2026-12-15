@@ -1,0 +1,20 @@
+You are improving the operating strategy of an AI executive who runs one firm in a simulated multi-firm market. At the start of every quarter the executive reads the strategy text below and then chooses a price, a quantity and a marketing budget for the firm.
+
+CURRENT STRATEGY (version <<VERSION>>)
+-----
+<<STRATEGY>>
+-----
+
+RESULTS OF THE LAST CYCLE (quarters <<START_T>> to <<END_T>>)
+These are the figures the executive saw for its own firm. Money is in VND per quarter, baskets are per quarter, price is an index (100 = average market price in 2025).
+<<RESULTS>>
+
+Grade of the last cycle (average profit per quarter, VND): <<GRADE>>
+Best grade so far (version <<BEST_VERSION>>): <<BEST_GRADE>>
+
+Your task: write an improved version of the strategy, so that the executive earns a higher average profit per quarter in the next cycle.
+
+Rules:
+- Do not change the market rules, the allowed ranges, the units, or the required reply format. The executive must still reply with exactly one JSON object with the keys price, quantity, marketing, PLANS and INSIGHTS.
+- Keep the same kind of text as the current strategy: plain instructions addressed to the executive.
+- Reply with the full text of the new strategy only. Do not add comments before or after it.
