@@ -41,17 +41,19 @@ hoặc để thành tham số trong `config.py` với chú thích "chưa chốt"
 | `market.py` | Mi | 1–11, 13 (Nash động), 20, 23, 24 | Bản thật |
 | `rule_agents.py` | Mi | 13 (MC), 19, 23 | Bản thật |
 | `make_small_firms.py` | Mi | 19 (sinh 44 DN) | Bản thật, dùng chung GĐ1–3 |
-| `data_loader.py` | Tâm | 21 | Khung rỗng |
-| `calibration.py` | Tâm | 8, 12, 13, 15, 22; A_ref theo CT2 | Khung rỗng |
-| `llm_agent.py` | Nguyên | 20, 23 | Khung rỗng (GĐ2) |
-| `rsi_loop.py` | Nguyên | 9 | Khung rỗng (GĐ2) |
-| `run_experiment.py` | Quân | 24 | Khung rỗng |
-| `env_shocks.py` | Quân | 4, 8 | Khung rỗng |
-| `aggregate_results.py` | Quân | — | Khung rỗng |
+| `data_loader.py` | Tâm | 21 | Chưa có trên main |
+| `calibration.py` | Tâm | 8, 12, 13, 15, 22; A_ref theo CT2 | Chưa có trên main |
+| `llm_agent.py` | Nguyên | 20, 23 | Chưa có trên main (GĐ2) |
+| `rsi_loop.py` | Nguyên | 9 | Chưa có trên main (GĐ2) |
+| `run_experiment.py` | Quân | 24 | Chưa có trên main |
+| `env_shocks.py` | Quân | 4, 8 | Chưa có trên main |
+| `aggregate_results.py` | Quân | — | Chưa có trên main |
+| `prompts/` | Nguyên | — | Chưa có trên main (GĐ2) |
 
-Khung rỗng = có tên hàm, docstring đầu vào/đầu ra và `assert` tiêu chí đạt, thân hàm `NotImplementedError`.
-Người phụ trách tự viết; Claude không viết hộ phần thân khi chưa được người dùng yêu cầu rõ.
-Bản chạy được của GĐ1 nằm ở nhánh `publish` (chỉ để tham khảo đầu ra).
+Các file "chưa có" do người phụ trách tự tạo, theo đặc tả trong `docs/HUONG_DAN_CODE.md` (tên hàm, đầu vào/đầu ra,
+tên cột, tiêu chí đạt). Claude không viết hộ khi chưa được người dùng yêu cầu rõ. Bản chạy được của GĐ1 nằm ở
+nhánh `publish` (chỉ để tham khảo đầu ra). Tự kiểm tra của `market.py`, `rule_agents.py` cần `calibration.py`,
+nên trên main chưa chạy được cho tới khi Tâm thêm file đó.
 
 Thư mục: `data/` (đầu vào và file hiệu chỉnh), `prompts/`, `logs/{cell}_seed{n}/` (do runner tạo, không sửa tay),
 `results/` (do aggregate tạo), `docs/`.
@@ -84,8 +86,8 @@ python aggregate_results.py
 
 - GĐ1 (0 LLM): đã chạy được, qua kiểm tra. Code chạy GĐ1, log, kết quả và báo cáo nằm ở **nhánh `publish`**
   (`result_1.1/` = lần chạy 1, `result_1.2/` = lần chạy 2 sau khi sửa hậu GĐ1). Nhánh `main` chỉ giữ
-  `config.py`, `market.py`, `rule_agents.py`, dữ liệu (`data/6DN.csv`, `data/nganh.csv`, `data/44DN.csv`,
-  `data/raw/data.xlsx`) và tài liệu. `data/44DN.csv` do `make_small_firms.py` (nhánh `publish`) sinh.
+  `config.py`, `market.py`, `rule_agents.py`, `make_small_firms.py`, dữ liệu (`data/6DN.csv`, `data/nganh.csv`,
+  `data/44DN.csv`, `data/44DN_meta.json`, `data/raw/data.xlsx`), `docs/`, `CLAUDE.md`, `requirements.txt`.
 - Hậu GĐ1 đã chốt và sửa (15/12/2026): B50 RSI = HT1, BTS, HOM; chu kỳ RSI 4 kỳ, quay về bản tốt nhất nếu grade
   thấp hơn; mốc Nash động p_nash = MC_t + μ/(1 − s_t−1); MC theo sản lượng; K = DT/100 × 1,1; 44 DN nhỏ S01–S44
   sinh lognormal; CT19 q trừ tồn kho. Kết quả và điểm còn mở: `result_1.2/GD1_result.md` trên nhánh `publish`.

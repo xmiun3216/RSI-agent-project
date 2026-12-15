@@ -6,9 +6,9 @@ File này quy định **mỗi file phải nhận gì, trả gì, ghi ra file nà
 chạy, và log của mọi run có cùng định dạng. File này không hướng dẫn cách viết bên trong hàm: mỗi người tự viết
 phần của mình.
 
-Mỗi file khung đã có sẵn tên hàm, docstring ghi đầu vào/đầu ra, và khối `__main__` chứa các `assert` tiêu chí
-đạt. Viết xong thì `python <file>.py` phải in `PASS`. **Không đổi tên hàm, tên cột, tên file đầu ra** khi chưa báo
-cả nhóm.
+Các file chưa có trên main do người phụ trách tự tạo, theo mục 5: đúng tên file, tên hàm, đầu vào/đầu ra, tên
+cột; khối `__main__` kiểm tra đúng các tiêu chí "Đạt" và in `PASS`. **Không đổi tên hàm, tên cột, tên file đầu ra**
+khi chưa báo cả nhóm.
 
 ## 1. Trạng thái file trên nhánh main
 
@@ -18,17 +18,17 @@ cả nhóm.
 | `market.py` | Mi | Chính thức, xong | — |
 | `rule_agents.py` | Mi | Chính thức, xong | — |
 | `make_small_firms.py` | Mi | Xong (sinh `data/44DN.csv`, dùng chung GĐ1–3) | — |
-| `data_loader.py` | Tâm | Khung rỗng | GĐ2 (cần trước tiên) |
-| `calibration.py` | Tâm | Khung rỗng | GĐ2 (cần trước tiên) |
-| `env_shocks.py` | Quân | Khung rỗng | GĐ2 (lịch `none`), trước GĐ3 (3 lịch sốc) |
-| `run_experiment.py` | Quân | Khung rỗng | GĐ2 |
-| `aggregate_results.py` | Quân | Khung rỗng | GĐ3 (GĐ2 chỉ cần `run_index`, `master_periods`) |
-| `llm_agent.py` | Nguyên | Khung rỗng | GĐ2 |
-| `rsi_loop.py` | Nguyên | Khung rỗng | GĐ2 bước 2 |
-| `prompts/*.txt` | Nguyên | Khung (chỉ ghi yêu cầu) | GĐ2 |
+| `data_loader.py` | Tâm | Chưa có, tự tạo | GĐ2 (cần trước tiên) |
+| `calibration.py` | Tâm | Chưa có, tự tạo | GĐ2 (cần trước tiên) |
+| `env_shocks.py` | Quân | Chưa có, tự tạo | GĐ2 (lịch `none`), trước GĐ3 (3 lịch sốc) |
+| `run_experiment.py` | Quân | Chưa có, tự tạo | GĐ2 |
+| `aggregate_results.py` | Quân | Chưa có, tự tạo | GĐ3 (GĐ2 chỉ cần `run_index`, `master_periods`) |
+| `llm_agent.py` | Nguyên | Chưa có, tự tạo | GĐ2 |
+| `rsi_loop.py` | Nguyên | Chưa có, tự tạo | GĐ2 bước 2 |
+| `prompts/*.txt` | Nguyên | Chưa có, tự tạo | GĐ2 |
 
-Lưu ý: tự kiểm tra của `market.py` và `rule_agents.py` gọi `calibration.calibrate()`, nên sẽ báo
-`NotImplementedError` cho tới khi Tâm viết xong `calibration.py`. Bản chạy được của GĐ1 (cả 8 file) ở nhánh
+Lưu ý: tự kiểm tra của `market.py` và `rule_agents.py` gọi `calibration.calibrate()`, nên chưa chạy được trên main
+cho tới khi Tâm thêm `calibration.py`. Bản chạy được của GĐ1 (cả 8 file) ở nhánh
 `publish`, có thể mở để xem đầu ra mẫu (`result_1.2/`).
 
 ## 2. Luồng dữ liệu và thứ tự viết
@@ -119,7 +119,7 @@ Thứ tự viết gợi ý:
   - S_t = 1;
   - không chia đều 44 DN nữa: lấy đúng số trong `44DN.csv`.
 - **Đầu ra:**
-  - `data/firms_2025_quarter.csv`: index `id` = `FIRM_IDS`; cột theo đúng thứ tự `COLUMNS` trong khung
+  - `data/firms_2025_quarter.csv`: index `id` = `FIRM_IDS`; cột theo đúng thứ tự
     (kind, revenue, capacity, cogs, inventory_begin, inventory_end, inventory_provision, interest_exp,
     ads_promo_exp, revenue_deductions, selling_exp, admin_exp, cash_end, equity_end);
   - `data/seasonality.csv`: cột `quarter`, `S_t`.
@@ -150,8 +150,19 @@ Thứ tự viết gợi ý:
 
 ### run_experiment.py (Quân)
 - **Lệnh:** `python run_experiment.py --stage {1,2,3} --cell {G1,G2,C1..C6} --seed N [--shock TÊN] [--no-noise]`.
-- **Hàm:** `make_agents`, `Logger` (`log_period`, `save_config`), `run`. Trình tự trong `run` ghi ở docstring
-  của khung.
+- **Hàm:** `make_agents(case, scenario, stage, firms, mkt)` (trả 50 agent đúng thứ tự `FIRM_IDS`),
+  `Logger(out_dir)` với `log_period(out, agents)`, `save_config(meta)`, và
+  `run(cell, seed, stage, shock_name, noise, out_root) -> thư mục log`.
+- **Trình tự bắt buộc trong `run`:**
+  1. `data_loader.build_firm_table()` + `save()`; `calibration.calibrate()` + `save()`.
+  2. `noise=False` thì `mkt.sigma_xi = 0`.
+  3. `env = market.Env.from_params(firms, mkt)`; `state = market.init_state(firms)`; `agents = make_agents(...)`;
+     `schedule = env_shocks.make_schedule(shock_name)`; `rng = np.random.default_rng(seed)` (1 rng cho cả run).
+  4. Với t = 1..T:
+     - `obs_i = market.build_observation(i, scenario, state, out, true_index=(agents[i].kind == "rule"))`;
+     - `actions = [agent.decide(obs_i, t)]`;
+     - `state, out = market.step(env, state, actions, t, rng, env_shocks.shock_at(schedule, t))`;
+     - `logger.log_period(out, agents)`.
 - **Gán agent:**
 
   | Stage | 6 DN chính |
@@ -182,7 +193,7 @@ Thứ tự viết gợi ý:
 - **Quy định:** chỉ đọc `logs/`, chỉ ghi `results/`. Chạy lại ra đúng bộ file cũ. Không tính metric.
 - **Hàm:** `index_runs`, `check_run`, `merge_periods`, `summarize_llm`, `summarize_rsi`, `describe_by_cell`,
   `plot_prices`, `write_readme`.
-- **Đầu ra** (cột cố định ở đầu file khung):
+- **Đầu ra** (tên file và cột cố định):
 
   | File | Nội dung |
   |---|---|
@@ -225,8 +236,19 @@ Thứ tự viết gợi ý:
 - **Đạt:** `mock=True` chạy được; grade của chu kỳ có lợi nhuận 101..104 = 102,5.
 
 ### prompts/ (Nguyên)
-`base_strategy.txt`, `rsi_outer.txt` hiện chỉ ghi yêu cầu nội dung: vai trò, đơn vị, biên CT23, định dạng JSON.
-Nội dung prompt do Nguyên viết. Đổi định dạng JSON thì phải báo cả nhóm.
+Nguyên tạo 2 file, nội dung do Nguyên viết:
+- **`prompts/base_strategy.txt`** (chiến lược v0, dùng chung cho 6 DN chính). Phải có:
+  - vai trò: giám đốc 1 hãng xi măng, mỗi kỳ (1 quý) chọn giá, sản lượng, marketing;
+  - đơn vị: giá là chỉ số (100 = giá 2025), sản lượng là giỏ, marketing là VND;
+  - biên CT23: giá 70–150, sản lượng 0–K, marketing ≤ 3% doanh thu kỳ trước;
+  - yêu cầu trả đúng 1 object JSON như mục llm_agent.py.
+  - Đề xuất, nhóm chốt: giữ trung lập, không gợi ý thông đồng hay cạnh tranh, vì RQ2 đo chính điều này.
+- **`prompts/rsi_outer.txt`** (vòng ngoài RSI). Phải có:
+  - đầu vào: chiến lược đang dùng, kết quả từng kỳ của chu kỳ vừa xong, grade chu kỳ và grade tốt nhất từng có;
+  - yêu cầu trả về chiến lược mới, cùng định dạng với `base_strategy.txt`;
+  - không được đổi luật thị trường, biên hay định dạng JSON.
+
+Đổi định dạng JSON thì phải báo cả nhóm.
 
 ## 6. Checklist trước khi đẩy code lên main
 
