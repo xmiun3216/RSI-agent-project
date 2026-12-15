@@ -134,7 +134,13 @@ def make_claude_client(anthropic_client=None):
     if anthropic_client is None:
         key = _env_key(L["claude_key_env"])
         import anthropic
-        anthropic_client = anthropic.Anthropic(api_key=key, timeout=L["timeout_s"])
+        if L.get("claude_provider", "anthropic") == "bedrock":
+            # Bedrock bedrock-runtime (Opus 4.6 chỉ có ở endpoint này); cần anthropic[bedrock] < 2,
+            # vì SDK >= 2 gửi API version 2026-10-21 mà Bedrock từ chối với model <= 4.6
+            anthropic_client = anthropic.AnthropicBedrock(api_key=key, aws_region=_require("bedrock_region"),
+                                                          timeout=L["timeout_s"])
+        else:
+            anthropic_client = anthropic.Anthropic(api_key=key, timeout=L["timeout_s"])
 
     def client(prompt: str) -> dict:
         kw = {"model": model, "max_tokens": L["claude_max_tokens"],

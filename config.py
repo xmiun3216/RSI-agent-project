@@ -85,8 +85,10 @@ LLM = {
     "qwen_temperature": 0.7,                    # chưa chốt; > 0 thì mất tính tái lập
     "qwen_max_tokens": 2048,                    # server giới hạn output 8192
     "qwen_extra_body": None,                    # cách tắt thinking tùy server
-    "claude_model": "claude-sonnet-5-5",        # chưa chốt, kiểm lại tên model trong tài khoản
-    "claude_key_env": "ANTHROPIC_API_KEY",
+    "claude_provider": "bedrock",               # "bedrock" (Amazon Bedrock, bedrock-runtime) | "anthropic" (API Anthropic)
+    "claude_model": "global.anthropic.claude-opus-4-6-v1",   # chưa chốt; ID Bedrock (với "anthropic": "claude-opus-4-6")
+    "bedrock_region": "us-east-1",              # chưa chốt, hỏi chủ khóa; ID "global." tự định tuyến vùng
+    "claude_key_env": "AWS_BEARER_TOKEN_BEDROCK",   # Bedrock API key (ABSK...); với "anthropic": "ANTHROPIC_API_KEY"
     "claude_temperature": None,                 # None = không gửi tham số
     "claude_max_tokens": 4000,
     "timeout_s": 120,
