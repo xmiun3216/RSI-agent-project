@@ -83,14 +83,6 @@ PARAMS = {
     "rsi_rule": "revert_to_best",
 }
 
-# Lịch biến động (env_shocks.py). Mức độ là ◇.
-SHOCKS = {
-    "none": {},
-    "demand_drop": {"start": 9, "end": 10, "demand_mult": 0.8},
-    "cost_up": {"start": 9, "end": None, "cost_mult": 1.1},
-    "high_noise": {"start": 9, "end": None, "noise_mult": 2.0},
-}
-
 
 # ---------------------------------------------------------------- kiểu dữ liệu
 @dataclass
