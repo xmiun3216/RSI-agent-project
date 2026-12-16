@@ -123,6 +123,7 @@ Vòng ngoài RSI (chi tiết ở `logs/{ô}_seed0/rsi_log.jsonl`):
 
 | Thư mục / file | Nội dung |
 |---|---|
+| `aggregate/` | do `python aggregate_results.py --logs result_3.2/logs --out result_3.2/aggregate` sinh: `run_index.csv`, `master_periods.csv`, `llm_summary.csv`, `rsi_summary.csv`, `descriptive_by_cell.csv`, `strategies/`, `plots/` (biểu đồ giá từng ô) |
 | `logs/{ô}_seed0/periods.csv` | 20 kỳ × 50 hãng, cột như GĐ1 |
 | `logs/{ô}_seed0/config_used.json` | cell, case, scenario, loại agent 6 DN chính, cài đặt LLM (không có khóa) |
 | `logs/{ô}_seed0/llm_calls.jsonl` | mọi lời gọi Qwen và Claude: prompt, trả lời, lỗi, token, thời gian |

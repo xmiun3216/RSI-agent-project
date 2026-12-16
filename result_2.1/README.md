@@ -74,6 +74,7 @@ Lợi nhuận HT1 theo chu kỳ 4 kỳ (tỷ/quý), so với Dummy cùng kỳ (t
 
 | Thư mục / file | Nội dung |
 |---|---|
+| `aggregate/` | do `python aggregate_results.py --logs result_2.1/logs --out result_2.1/aggregate` sinh: `run_index.csv`, `master_periods.csv`, `llm_summary.csv`, `rsi_summary.csv`, `descriptive_by_cell.csv`, `strategies/`, `plots/` (biểu đồ giá từng ô) |
 | `logs/{run}/periods.csv` | 20 kỳ × 50 hãng, cột như GĐ1 |
 | `logs/{run}/config_used.json` | cell, scenario, `g2_step`, loại agent 6 DN chính, cài đặt LLM (không có khóa) |
 | `logs/{run}/llm_calls.jsonl` | mọi lời gọi LLM: prompt, trả lời, lỗi, token, thời gian |

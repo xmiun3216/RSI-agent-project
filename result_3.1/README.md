@@ -69,4 +69,5 @@ LN = lợi nhuận TB, tỷ VND/quý. Mọi giá đều dưới mốc Nash CT13 
 
 | Thư mục / file | Nội dung |
 |---|---|
+| `aggregate/` | do `python aggregate_results.py --logs result_3.1/logs --out result_3.1/aggregate` sinh: `run_index.csv`, `master_periods.csv`, `llm_summary.csv`, `rsi_summary.csv`, `descriptive_by_cell.csv`, `strategies/`, `plots/` (biểu đồ giá từng ô) |
 | `logs/C1_seed0/`, `logs/C2_seed0/` | `periods.csv`, `config_used.json`, `llm_calls.jsonl`, `memory/` (PLANS / INSIGHTS từng DN chính) |
