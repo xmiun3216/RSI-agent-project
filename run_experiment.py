@@ -185,6 +185,7 @@ def run(cell="G1", seed=0, stage=1, noise=True, out_root=cfg.LOGS_DIR, *,
         meta["git_commit_resume"] = _git_commit()
         prev_runtime = meta.get("runtime_s") or 0.0
         _trim_jsonl(run_dir / "rsi_log.jsonl", lambda r: r["end_t"] <= t0)
+        _trim_jsonl(run_dir / "llm_calls.jsonl", lambda r: r["t"] <= t0)   # C1 (review): không đếm trùng lời gọi
         for f in (run_dir / "memory").glob("*.jsonl"):
             _trim_jsonl(f, lambda r: r["t"] <= t0)
         print(f"  chạy tiếp từ kỳ {t0 + 1}", flush=True)
@@ -217,6 +218,11 @@ def run(cell="G1", seed=0, stage=1, noise=True, out_root=cfg.LOGS_DIR, *,
         log.save_config(meta)
 
     t = t0
+    small_mean = {}                                      # LN TB 1 DN nhỏ theo kỳ (grade tương đối, A2)
+    for r in log.rows:
+        if r["firm_id"] in cfg.SMALL_FIRMS:
+            small_mean.setdefault(r["t"], []).append(r["profit"])
+    small_mean = {k: float(np.mean(v)) for k, v in small_mean.items()}
     try:
         for t in range(t0 + 1, cfg.T + 1):              # CT24
             obs = [market.build_observation(i, scenario, state, out,
@@ -224,12 +230,14 @@ def run(cell="G1", seed=0, stage=1, noise=True, out_root=cfg.LOGS_DIR, *,
                    for i in range(cfg.N_FIRMS)]
             actions = [ag.decide(o, t) for ag, o in zip(agents, obs)]
             state, out = market.step(env, state, actions, t, rng, shock=None)   # chưa chốt sốc
+            small_mean[t] = float(np.mean(out["profit"][len(cfg.MAIN_FIRMS):]))   # TB 44 DN nhỏ (đã rời: LN 0)
             cyc = cfg.PARAMS["rsi_cycle"]
             if t % cyc == 0:                             # vòng ngoài RSI (CT9)
                 for i, ag in enumerate(agents):
                     if ag.kind == "llm_rsi":
                         hist = [r for r in log.rows if r["firm_id"] == cfg.FIRM_IDS[i] and r["t"] > t - cyc] \
                             + log.period_rows(out, agents, only=i)
+                        hist = [dict(r, small_mean_profit=small_mean[r["t"]]) for r in hist]   # grade tương đối (A2)
                         if all(r["active"] for r in hist):   # hãng đã rời: không viết lại chiến lược
                             ag.end_of_cycle(hist)
             log.log_period(out, agents)                  # ghi sau vòng ngoài: kỳ t trong log <=> kỳ t xong hẳn
