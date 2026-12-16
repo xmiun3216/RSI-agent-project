@@ -121,7 +121,7 @@ def run(cell="G1", seed=0, stage=1, noise=True, out_root=cfg.LOGS_DIR, *,
     name = f"{cell}-{g2}-{scenario}" if stage == 2 else cell
     tag = f"{name}_seed{seed}" + ("" if noise else "_nonoise") + ("_mock" if mock else "")
     log = Logger(Path(out_root) / tag)
-    for old in ("llm_calls.jsonl", "rsi_log.jsonl"):        # chạy lại cùng tag: không nối vào log cũ
+    for old in ("periods.csv", "llm_calls.jsonl", "rsi_log.jsonl"):   # chạy lại cùng tag: bỏ log cũ
         (log.dir / old).unlink(missing_ok=True)
     for sub in ("memory", "strategies"):
         for f in (log.dir / sub).glob("*") if (log.dir / sub).exists() else []:
