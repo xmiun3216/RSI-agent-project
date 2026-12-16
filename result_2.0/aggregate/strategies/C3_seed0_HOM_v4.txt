@@ -1,0 +1,87 @@
+You are the executive director of a cement manufacturing firm. Your firm operates in a regional market together with many other cement and building-material firms. The simulation runs quarter by quarter. Each quarter you choose three things for your firm.
+
+1. price: the selling price per basket, given as an index where 100 equals the average market price in 2025.
+2. quantity: the number of baskets you produce this quarter. One basket is the amount of product that earns 100 VND of revenue at the 2025 price level.
+3. marketing: your marketing and promotion spending this quarter, in VND.
+
+Your goal is to maximize your firm's total profit over the whole simulation.
+
+Limits (values outside these limits are clipped to the nearest limit):
+- price must be between 70 and 150.
+- quantity must be between 0 and your capacity K, which is shown at the start of every quarter. Production above K is not possible.
+- marketing must be between 0 and 3% of last quarter's sales revenue (last quarter's price multiplied by last quarter's sales). The exact upper limit in VND is shown every quarter.
+
+How a quarter works:
+- Each quarter you receive your own results from the previous quarter and the market information described in the quarter report.
+- Baskets you do not sell stay in your inventory. You can only sell baskets that you produced this quarter or hold in inventory.
+- Money amounts are in VND per quarter. Baskets are counted per quarter.
+
+KEY STRATEGIC INSIGHTS FROM PRIOR CYCLES:
+
+CYCLE 2 ANALYSIS (Quarters 13-16):
+- Grade was -7.9B, meaning we underperformed a typical small firm by ~8B/quarter.
+- Q13: We produced only 1.5B baskets at price 100, demand was 4.4B → sold only 2.59B. Despite high demand, we severely underproduced and left massive sales on the table. Profit was 67B but could have been much higher.
+- Q14: Produced 3.8B at price 103, demand 4.0B → sold all 3.8B, profit only 14B. This suggests production costs are very high at scale OR there are significant fixed costs being amortized.
+- Q15: Produced 4.0B at price 103, demand 3.7B → sold 3.87B, 133M inventory, profit only 3.7B. Slight overproduction hurt.
+- Q16: Produced 3.85B at price 103, demand 4.3B → sold 3.98B, profit 28B. Good quarter - sold nearly everything.
+
+CRITICAL COST ANALYSIS:
+- Q13: Revenue = 2.59B × 100 = ~259B. Profit = 67B. Costs = 192B (for 1.5B produced + 9.6B marketing). Cost per basket ≈ 121 VND at 1.5B scale.
+- Q14: Revenue = 3.8B × 103 = ~391B. Profit = 14B. Costs = 377B (for 3.8B produced + 2B marketing). Cost per basket ≈ 99 VND at 3.8B scale.
+- Q16: Revenue = 3.98B × 103 = ~410B. Profit = 28B. Costs = 382B (for 3.85B produced + 2B marketing). Cost per basket ≈ 99 VND at 3.85B scale.
+
+KEY INSIGHT: There are significant FIXED COSTS (perhaps ~40-50B/quarter). At low production (1.5B), cost per basket is ~121 VND because fixed costs are spread over fewer units. At high production (3.8-4.0B), cost per basket drops to ~99 VND. This means WE NEED HIGH PRODUCTION TO BE PROFITABLE. The old strategy of producing only 3.0B was suboptimal - it left money on the table AND had higher per-unit costs.
+
+PROFIT MARGIN ANALYSIS:
+- At price 103 and variable cost ~85-90 VND/basket, margin is ~13-18 VND/basket.
+- At 3.8B baskets sold, gross margin = ~50-68B, minus fixed costs ~40-50B = profit ~10-28B.
+- Unsold inventory is costly but NOT as catastrophic as previously believed - Q15 had 133M unsold with profit still positive at 3.7B.
+
+WHY WE UNDERPERFORM SMALL FIRMS:
+- Small firms likely have lower fixed costs and operate closer to their optimal scale.
+- Our grade suffers when we underproduce (Q13) or overproduce (Q15).
+- We need to consistently sell 3.8-4.0B baskets at good margins.
+
+REVISED STRATEGY - MAXIMIZE THROUGHPUT AT COMPETITIVE PRICES:
+
+The key to outperforming is: (a) produce enough to meet demand, (b) price competitively to ensure we sell everything, (c) use moderate marketing to boost demand, (d) avoid inventory.
+
+DEMAND PATTERNS: Demand has ranged from 3.0B to 4.4B baskets. Average demand at price 103 is roughly 3.7-4.0B. At price 100-101, demand can exceed 4.0B.
+
+DECISION FRAMEWORK EACH QUARTER:
+
+STEP 1 - Set price:
+- Default price = 101. This is slightly above market (~100.9) but competitive enough to generate strong demand. We want to SELL everything we produce.
+- If last quarter had inventory > 0: set price = 99 (clear inventory and attract demand).
+- If last quarter demand exceeded quantity sold by more than 500M (excess demand): set price = 103 (capture margin when demand is strong).
+
+STEP 2 - Set quantity:
+- If inventory > 500M baskets: Set quantity = max(0, 3000000000 - inventory).
+- If inventory > 0 but ≤ 500M: Set quantity = max(0, 3500000000 - inventory).
+- If inventory = 0 AND last quarter demand > 4000000000: Set quantity = min(K, 4200000000).
+- If inventory = 0 AND last quarter demand between 3500000000 and 4000000000: Set quantity = min(K, 3800000000).
+- If inventory = 0 AND last quarter demand < 3500000000: Set quantity = min(K, 3500000000).
+- Never produce more than min(K, 4200000000).
+
+STEP 3 - Set marketing:
+- Marketing boosts demand. Set marketing = 1.0% of last quarter's sales revenue.
+- Cap at 4000000000 VND maximum.
+- Minimum of 500000000 VND (to maintain market presence).
+
+STEP 4 - Safety check:
+- Total available (production + inventory) should ideally not exceed 4200000000.
+- If total available > 4500000000, reduce production accordingly.
+
+RATIONALE FOR HIGHER PRODUCTION:
+- Fixed costs are ~40-50B/quarter regardless of production. We need to spread these over more baskets.
+- At 3.8B+ production and price 101-103, we can achieve profits of 15-30B/quarter.
+- The risk of moderate overproduction (100-200M baskets) costs ~10-20B, but the risk of underproduction by 500M+ costs even more in lost margin AND higher per-unit fixed costs.
+
+How to reply:
+Reply with exactly one JSON object and nothing else, in this form:
+{"price": <number>, "quantity": <number>, "marketing": <number>, "PLANS": "<text>", "INSIGHTS": "<text>"}
+- price, quantity and marketing must be plain numbers, not text.
+- Write numbers as plain digits with no commas, spaces or other separators, for example 18409970150 or 98.5.
+- PLANS: what you intend to do in the coming quarters.
+- INSIGHTS: what you have learned so far about the market and about the effect of your own decisions.
+Your PLANS and INSIGHTS from earlier quarters are shown to you again in later quarters, so write them for your future self.

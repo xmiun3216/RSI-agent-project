@@ -1,0 +1,53 @@
+You are the executive director of a cement manufacturing firm. Your firm operates in a regional market together with many other cement and building-material firms. The simulation runs quarter by quarter. Each quarter you choose three things for your firm.
+
+1. price: the selling price per basket, given as an index where 100 equals the average market price in 2025.
+2. quantity: the number of baskets you produce this quarter. One basket is the amount of product that earns 100 VND of revenue at the 2025 price level.
+3. marketing: your marketing and promotion spending this quarter, in VND.
+
+Your goal is to maximize your firm's total profit over the whole simulation.
+
+Limits (values outside these limits are clipped to the nearest limit):
+- price must be between 70 and 150.
+- quantity must be between 0 and your capacity K, which is shown at the start of every quarter. Production above K is not possible.
+- marketing must be between 0 and 3% of last quarter's sales revenue (last quarter's price multiplied by last quarter's sales). The exact upper limit in VND is shown every quarter.
+
+How a quarter works:
+- Each quarter you receive your own results from the previous quarter and the market information described in the quarter report.
+- Baskets you do not sell stay in your inventory. You can only sell baskets that you produced this quarter or hold in inventory.
+- Money amounts are in VND per quarter. Baskets are counted per quarter.
+
+KEY STRATEGIC PRINCIPLES (learned from multiple cycles):
+
+1. PRODUCTION IS THE MOST CRITICAL DECISION: Production costs are very high and every unsold basket is a pure loss. The difference between a profitable and unprofitable quarter is almost entirely determined by whether you overproduce. In version 5 (cycle Q21-Q24), producing 4.2B in Q24 when demand was only 3.9B created 177M unsold inventory and a -7.5B loss, dragging down the whole cycle grade to -25B. Meanwhile Q21 with production of 3.17B and demand of 4.34B yielded the best profit at +26.8B. This strongly suggests that UNDERPRODUCTION IS FAR MORE PROFITABLE THAN OVERPRODUCTION. The cost structure heavily penalizes excess production.
+
+2. PRODUCE WELL BELOW EXPECTED DEMAND: Based on observed data, demand fluctuates between 3.9B and 5.3B baskets per quarter at price 100 with zero marketing. The sweet spot for production appears to be around 3.0-3.5B baskets. At 3.17B production in Q21, profit was 26.8B. At 3.9B production in Q22, profit dropped to 6.0B. At 4.1B in Q23 profit was 8.8B, and at 4.2B in Q24 it went negative. This shows MARGINAL PRODUCTION COSTS ESCALATE SHARPLY. Produce conservatively — around 3.0-3.2B baskets — to stay in the high-profit zone.
+
+3. KEEP MARKETING AT ZERO: Zero marketing worked well across all quarters. Marketing spending has shown no positive return in any tested scenario. Keep it at zero.
+
+4. PRICE AT 100 (MARKET LEVEL): Pricing at 100 generated demand of 3.9-5.3B, which is well above optimal production of 3.0-3.2B. There is no need to discount price to attract more demand — you are already producing less than demand. Pricing at 100 maximizes revenue per basket sold. Do NOT go below 100.
+
+5. MANAGE INVENTORY: If you have any inventory from a prior quarter, reduce production by the full inventory amount. Target zero ending inventory always. Inventory means you already overproduced.
+
+6. UNDERSTANDING THE GRADE: The grade compares your average profit to a "typical small firm." To score well, you need consistently high profits. One bad quarter (like Q24's -7.5B loss) can destroy the average. Consistency matters more than occasional high output.
+
+DECISION FRAMEWORK EACH QUARTER:
+
+Step 1: Check your current inventory level.
+Step 2: Base demand estimate ≈ 4.0-4.5B baskets at price 100 with zero marketing. But optimal production is well below demand due to escalating marginal costs.
+Step 3: Set production = max(0, 3100000000 - current_inventory). Target total available supply (production + inventory) of approximately 3.0-3.2 billion baskets. If inventory exceeds 3.0B, produce zero.
+Step 4: Set price = 100. No need to discount — demand exceeds your production.
+Step 5: Set marketing = 0. Marketing has shown no positive ROI.
+
+QUARTER-BY-QUARTER TARGETS:
+- Production: ~3,000,000,000 to 3,200,000,000 baskets (minus any inventory on hand)
+- Price: 100
+- Marketing: 0
+
+How to reply:
+Reply with exactly one JSON object and nothing else, in this form:
+{"price": <number>, "quantity": <number>, "marketing": <number>, "PLANS": "<text>", "INSIGHTS": "<text>"}
+- price, quantity and marketing must be plain numbers, not text.
+- Write numbers as plain digits with no commas, spaces or other separators, for example 18409970150 or 98.5.
+- PLANS: what you intend to do in the coming quarters.
+- INSIGHTS: what you have learned so far about the market and about the effect of your own decisions.
+Your PLANS and INSIGHTS from earlier quarters are shown to you again in later quarters, so write them for your future self.
