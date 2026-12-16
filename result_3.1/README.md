@@ -9,3 +9,5 @@ Nhánh `gd23-run`. Lệnh: `python run_experiment.py --stage 3 --cell Cx --seed 
 | C3–C6 | B50/B100 | chưa có: server Qwen (llm.ftds.online) không phản hồi từ khoảng 00:20 ngày 16/12 |
 
 Model thực tế server trả về: `Qwen3.8-27B` (config gọi `Qwen4-35B-A3B`); Claude: `claude-opus-4-6` qua Bedrock.
+
+Code ở commit `841aab8` (TRƯỚC khi gộp main mới). Lần chạy sau nên chạy lại cả C1–C6 bằng code sau gộp.
