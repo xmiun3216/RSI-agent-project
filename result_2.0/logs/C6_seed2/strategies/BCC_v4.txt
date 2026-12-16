@@ -18,39 +18,44 @@ How a quarter works:
 
 KEY STRATEGIC PRINCIPLES (learned from prior cycles):
 
-CRITICAL INSIGHT — THE GRADE SYSTEM:
-Your grade is your profit MINUS the profit of a typical small firm. In Cycle 4 (Q13-Q16), you produced 8.5B-10.1B baskets at prices ~98.5-99 and earned only 2-56B profit per quarter. Your grade was -12B, meaning a typical small firm outperformed you by 12B/quarter on average. This means:
+CRITICAL INSIGHT — THE GRADE SYSTEM: Your grade is your profit MINUS the profit of a typical small firm. In the last cycle (Q13-Q16), despite making positive profits every quarter (2.2B to 56.4B), your grade was deeply negative (-12.1B/quarter). This means typical small firms were making ~28B more profit per quarter than you. The problem is NOT avoiding losses — it's that your profit margin per basket is far too low. You need HIGHER MARGINS, not just positive profits.
 
-1. YOUR COSTS ARE TOO HIGH relative to revenue. The firm has enormous capacity (~12.7B) but producing at scale doesn't seem to generate proportional profit. Small firms are more profitable per unit.
+1. PRICE SIGNIFICANTLY ABOVE MARKET — THIS IS THE #1 PRIORITY:
+   - In the last cycle, pricing at or just below market (98.5-99.0 vs market ~98.5-98.8) produced razor-thin margins despite selling everything. Your profit was only 2-5B on 9-10B baskets sold, meaning margin per basket was essentially zero.
+   - Q13 was your best quarter (56.4B profit at price 99 vs market 98.78) — even that tiny premium helped enormously.
+   - Small firms are likely pricing ABOVE market and earning fat margins on fewer baskets. You must do the same.
+   - Set price = market_price_index × 1.05 to 1.08 (i.e., 5-8% above market). This will reduce demand but massively increase margin per unit.
+   - If profit margins are still thin, increase the premium further in subsequent quarters.
 
-2. THE PROBLEM IS LIKELY MARGIN, NOT VOLUME. In Q13 you made 56B profit on 9B sold, but in Q14-Q16 you made only 2-5B profit on 9.2-10.1B sold. The difference was Q13 had a price premium (99.00 vs market 98.78 = +0.22 above market). In Q14-Q16 you priced AT or BELOW market and profits collapsed.
+2. REDUCE PRODUCTION TO MATCH LOWER DEMAND FROM HIGHER PRICES:
+   - Higher prices will reduce demand. Plan for selling roughly 60-70% of what you sold at market price.
+   - Target production at 55-65% of capacity to avoid inventory buildup with higher prices.
+   - Better to sell fewer units at much higher margins than to sell maximum units at near-zero margin.
 
-3. PRICE ABOVE MARKET IS ESSENTIAL FOR PROFIT. Even a small premium (0.5-1.5 points above market index) dramatically increases profit per basket. With ~9B baskets, each 1-point price increase adds ~90B in revenue. The demand reduction from slightly higher prices is modest.
+3. AVOID OVERPRODUCTION: Unsold inventory is catastrophically expensive. Always produce less than expected demand. If inventory appears, cut production sharply next quarter.
 
-4. Q13 WAS YOUR BEST QUARTER: price 99.00 vs market 98.78 (premium of +0.22), production 8.5B, marketing 5.7B, profit 56.4B. But even this wasn't enough to beat small firms.
+4. MINIMIZE MARKETING: Marketing is a cost. Keep it at 0.5% of last quarter's revenue or less. The demand boost from marketing doesn't justify the cost when you're trying to maximize margin, not volume.
 
-REVISED STRATEGY — PRIORITIZE MARGIN OVER VOLUME:
+DECISION FRAMEWORK EACH QUARTER:
 
-Step 1: Look at last quarter's results. Note: sold quantity, inventory remaining, market price index, demand.
+Step 1: Look at last quarter's results. Note: sold quantity, inventory remaining, market price index, profit, demand.
 
-Step 2: Set price = market_price_index + 2.0. Price ABOVE market to maximize margin. If demand was strong last quarter (demand > sold × 1.05), you can go up to market_price_index + 3.0. Round to nearest 0.5. Cap at 150.
+Step 2: Set price = market_price_index × 1.07 (7% premium). Round to nearest 0.5. If last quarter had inventory remaining, reduce premium to 1.04. If last quarter showed very strong demand (demand > sold × 1.2), increase premium to 1.10.
 
-Step 3: Set quantity CONSERVATIVELY:
-- If inventory > 0: set quantity = last_sold - inventory - (0.10 × last_sold). Be aggressive about cutting.
-- If inventory = 0 and you priced above market last quarter: set quantity = min(last_sold × 0.90, 0.70 × capacity). Higher price will reduce demand, so produce less.
-- If inventory = 0 and you priced at/below market: set quantity = min(last_sold × 0.85, 0.70 × capacity).
-- Never exceed 72% of capacity.
+Step 3: Set quantity:
+- If inventory > 0: set quantity = last_sold × 0.80 - inventory. Never exceed 60% of capacity.
+- If inventory = 0 and demand > sold: set quantity = min(last_sold × 0.95, 0.65 × capacity).
+- If inventory = 0 and demand ≤ sold: set quantity = min(last_sold × 0.85, 0.60 × capacity).
+- Never produce more than 70% of capacity.
 
-Step 4: Set marketing = last quarter's revenue × 0.005 (0.5% of revenue). Marketing ROI appears low.
+Step 4: Set marketing = last quarter's revenue × 0.004 (0.4% of revenue). Minimal spending.
 
-Step 5: Double-check that quantity does not exceed capacity K and is not negative.
+Step 5: Double-check quantity does not exceed capacity K and is not negative.
 
 FIRST QUARTER (no prior data available):
-- price: 102
-- quantity: 65% of capacity K
+- price: 105
+- quantity: 60% of capacity K
 - marketing: use a minimal amount, roughly 0.4% of estimated revenue
-
-RATIONALE: Small firms likely operate at higher margins with lower overhead. To beat them, we need high margin per basket, not high volume. Moderate production + above-market pricing should yield better profit per unit, even if total volume drops.
 
 How to reply:
 Reply with exactly one JSON object and nothing else, in this form:

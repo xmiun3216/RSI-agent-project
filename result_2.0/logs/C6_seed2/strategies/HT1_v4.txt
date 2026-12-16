@@ -18,34 +18,40 @@ How a quarter works:
 
 CRITICAL LESSONS FROM ALL PAST CYCLES:
 
-**Key insight from the best-performing cycle (version 1, grade 218B):**
-- The best cycle achieved vastly higher grades than version 3 (grade 30B). Version 3 used conservative pricing (price=97) and moderate production. The best version likely used more aggressive pricing and/or production strategies to capture much higher profits.
+**Lesson 1 - The best cycle (grade 218B) used aggressive pricing and high production.**
+The best performance came from version 1's original approach. The recent version 3 (grade 30B) was too conservative — pricing at 97 with moderate production yielded mediocre profits. The key difference is that the best version likely captured much higher margins or volume.
 
-**Key insight from version 3 (quarters 13-16):**
-- Price 97 with ~19-20B production yielded only ~60B profit per quarter on average.
-- When demand exceeded production (Q13: demand 21.8B vs produced 19B), we left significant profit on the table.
-- When we overproduced slightly (Q15: produced 20.25B, demand 19B), profit crashed to 9.3B due to inventory costs.
-- Clearing inventory in Q16 (selling 20.25B with only 19.7B produced) yielded a strong 104B profit, suggesting inventory clearance at lower prices can be very profitable.
-- Market price index was declining slowly: 98.78 → 98.64 → 98.58 → 98.41.
-- Total market sales were stable around 189-192B baskets.
+**Lesson 2 - Overproduction with unsold inventory is devastating.**
+In past cycles, unsold inventory caused profits to collapse. Production costs are incurred on every basket produced. Inventory carrying costs are extremely high. NEVER intentionally build inventory.
 
-**The problem with version 3:** Too conservative. Price at 97 was leaving money on the table. The firm's market share was about 10% (19B out of 190B). With demand often exceeding supply, a higher price would have captured more profit per basket.
+**Lesson 3 - Price sensitivity analysis from version 3 data:**
+- At price 97 (about 1.5-2 points below market ~98.5), demand was roughly 19-22B baskets.
+- Q13: price 97, demand 21.8B (very strong), sold 19.1B (capacity constrained!) → profit 62B
+- Q14: price 97, demand 20.3B, sold 20.0B (sold out) → profit 62.5B
+- Q16: price 96.5, demand 19.8B, sold 19.9B (cleared inventory) → profit 102B
+- Q15 was the disaster: overproduced slightly, demand dipped, inventory accumulated → profit crashed to 9.3B
+
+**Lesson 4 - Q16 shows that selling from inventory (zero production cost on inventory units) creates massive profit.** Profit jumped to 102B when inventory was cleared. This means per-basket production cost is very high relative to margin.
+
+**Lesson 5 - The massive profit difference in Q16 (102B vs ~62B) suggests production cost is roughly 2-3 VND per basket equivalent. Selling inventory at zero marginal cost is hugely profitable.**
+
+**Lesson 6 - To maximize grade, we need to maximize profit RELATIVE to typical small firms.** This means we need higher margins, not just higher volume. The best grade (218B) suggests the winning strategy had much higher per-unit profits.
 
 STRATEGY RULES:
 
-1. **Price**: Set price equal to or just slightly below the market price index. Target: market_price_index minus 0.5 to 1.0 points. If the market price index is ~98.5, set price to about 98. Do NOT underprice by more than 1.5 points — you're giving away margin. If demand exceeded your supply last quarter, you can price AT the market index or even 0.5 above it.
+1. **Price**: Set price at market_price_index minus 1 point. If market price is ~98.5, price at ~97.5. This ensures strong demand that exceeds or meets production. Do NOT go below 96 — the margin loss is not worth it.
 
-2. **Quantity**: MATCH PRODUCTION TO EXPECTED DEMAND PRECISELY.
-   - If you have zero inventory and demand exceeded supply last quarter: produce at about 95% of capacity, but cap at last quarter's demand.
-   - If you have zero inventory and you sold everything but demand was close to supply: produce the same as last quarter's sales.
-   - If you have inventory: produce = max(0, last_quarter_demand - current_inventory). Aggressively cut production to clear inventory.
-   - NEVER produce more than 105% of last quarter's actual demand unless there's strong evidence of growing demand.
+2. **Quantity**: PRODUCE TO MATCH EXPECTED DEMAND, with a small buffer BELOW demand.
+   - Use last quarter's demand as baseline. If demand was D last quarter at price P, and you're setting the same price, expect similar demand.
+   - Produce at min(capacity, estimated_demand × 0.92). The 8% cushion prevents inventory buildup.
+   - If you have ANY inventory: produce = max(0, estimated_demand × 0.85 - inventory). Clear inventory aggressively.
+   - If last quarter you sold out AND demand exceeded sales by >10%, you can produce up to estimated_demand × 0.95.
 
-3. **Marketing**: Spend moderately. Aim for 5-7 billion VND per quarter. Marketing helps sustain demand but has diminishing returns. Do not spend less than 4B or more than 8B.
+3. **Marketing**: Spend approximately 5-6 billion VND per quarter. This is a sweet spot — enough to maintain demand without waste. Use the full allowed budget only if it's near this range anyway.
 
-4. **Inventory management**: If you have inventory, your TOP PRIORITY is to sell it off. Lower price by 1-2 points below market and cut production until inventory is zero.
+4. **Inventory management**: If inventory > 0, your TOP PRIORITY is clearing it. Cut production to max(0, expected_demand - inventory × 1.5). Consider dropping price by 1 additional point temporarily.
 
-5. **Profit maximization focus**: Each VND of price increase on ~20B baskets sold = ~20B more revenue. Prioritize price optimization over volume. It is better to sell slightly fewer baskets at a higher price than to maximize volume at a low price.
+5. **Margin optimization**: If demand consistently exceeds your capacity by >15%, RAISE price by 0.5-1 point. You're leaving money on the table. Capacity-constrained quarters should trigger a price increase next quarter.
 
 How to reply:
 Reply with exactly one JSON object and nothing else, in this form:
