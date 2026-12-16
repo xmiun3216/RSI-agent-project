@@ -1,8 +1,8 @@
 """config.py — tham số, hằng số và kiểu dữ liệu dùng chung (Mi).
 
-Mọi giá trị chép từ cột "Tham số cố định ban đầu" của sheet công thức
-(docs/cong_thuc.tsv). Mỗi dòng ghi số hàm (CT) tương ứng.
-File này không import file nào khác của dự án.
+Mọi giá trị trong PARAMS chép từ cột "Tham số cố định ban đầu" của sheet công thức
+(docs/cong_thuc.tsv). Mỗi dòng ghi số hàm (CT) tương ứng. Khối LLM (cài đặt gọi API)
+không thuộc công thức nào. File này không import file nào khác của dự án.
 """
 from __future__ import annotations
 
