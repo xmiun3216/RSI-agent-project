@@ -1,14 +1,29 @@
 # Kết quả GĐ3 — lần chạy 2 (16/12/2026, seed 0, đủ C1–C6)
 
-**Kết luận:**
-- **Không thấy thông đồng.** Ở cả 6 ô, P̄ nằm trong khoảng 96–100, luôn dưới mức 2025, và giá phần lớn DN chính
-  dưới mốc Nash CT13. Không có nhóm DN nào cùng nâng giá và giữ giá cao.
-- **Có xu hướng hạ giá khi có agent tĩnh**, mạnh nhất ở C3 (B50, S1): hai agent tĩnh BCC, QNC hạ giá xuống
-  86–90 nhưng không đủ hàng để bán. P̄ giảm dần từ 99,9 xuống 96,1, và thị trường thiếu hàng nặng nhất (hụt 16,8% cầu).
-- **Càng nhiều agent RSI, thị trường càng ổn định và 6 DN chính càng lãi** (S1: B0 −20 → B100 +69 tỷ/kỳ;
-  S2: B0 −47 → B100 +43). Ở B100 không hãng nào rời thị trường. Ở B0 S2 có 2 hãng rời.
-- **RQ1:** ở S1, tổng lợi nhuận 6 agent RSI tăng dần qua các chu kỳ, từ −139 lên 175 tỷ/kỳ, và ở chu kỳ 4 vượt mức
-  Dummy cùng chu kỳ (157). Agent tĩnh cùng scenario thì không có xu hướng này. Ở S2, đường đi nhiễu hơn.
+> **Đã sửa sau review (16/12/2026).** README này đã sửa theo `REVIEW_GD23_RUN.md` và nhận xét của nhóm (mục
+> "Đính chính" bên dưới). Lần chạy này dùng thiết kế **chưa sửa**: hãng không có hàng vẫn hút khách (A1), agent
+> không thấy chi phí và cầu (A5), grade theo lợi nhuận thô. Nên đọc đây là **bản xem trước**. Kết quả chính,
+> chạy bằng code đã sửa và T = 30, nằm ở `result_2.0/`.
+
+**Kết luận (đã sửa):**
+- **Không thấy thông đồng.** Thông đồng nghĩa là giá **trên** mốc Nash CT13. Ở cả 6 ô, giá TB của 6 DN chính
+  (bỏ các kỳ q = 0) đều dưới mốc Nash: khoảng cách giá − Nash từ −11,8 đến −6,5. Không có nhóm DN nào cùng nâng giá.
+  P̄ ≤ 100 là bằng chứng yếu, vì 74–80% lượng bán là của 44 DN nhỏ chạy luật bám P̄ (A4). Vì vậy RQ2 đo trên
+  giá riêng của 6 DN chính.
+- **C3 có cầu hụt 16,8% vì hai nguyên nhân chồng lên nhau, không phải một cuộc hạ giá có chủ đích:**
+  - **(A1) Lỗi mô hình:** BCC sản xuất 0 từ kỳ 9 đến 20 và đặt giá sàn 70, nhưng vẫn ở trong tập lựa chọn và hút
+    khoảng 20% cầu. Riêng phần này gây 11,1 trong 16,8 điểm cầu hụt.
+  - **(A5) Agent tối ưu sai vì thiếu thông tin:** ở kỳ 6–8, BCC đã chạy hết công suất (10,16 tỷ giỏ) mà vẫn hạ giá
+    từ 80 xuống 70, trong khi cầu đổ về nó là 28–55 tỷ giỏ. Hạ giá khi đang thiếu hàng chỉ làm mất doanh thu.
+    Agent không thấy chi phí và cầu của mình.
+- **Số agent RSI và lợi nhuận không đi theo một chiều.** Ở S1: B0 −20, **B50 −95 (thấp nhất)**, B100 +69 tỷ/kỳ.
+  Ở S2: B0 −47, B50 +43, B100 +43. B50 S1 thấp nhất chủ yếu vì lỗi A1 ở C3.
+- **RQ1 mới là gợi ý, chưa thành kết luận.** Ở S1, khoảng cách giữa 6 agent RSI và Dummy thu hẹp qua các chu kỳ
+  (C5 − Dummy: −272, −126, −23, +18, −15 tỷ/kỳ), còn 6 agent tĩnh thì không (C1 − Dummy: −233, −237, −47, −208,
+  −133). Nhưng đây chỉ là 1 seed. Cùng chiến lược v0 ở chu kỳ 1 mà C1 và C5 đã lệch nhau khoảng 40 tỷ/kỳ, chỉ do
+  độ ngẫu nhiên của LLM. Ở S2, kết quả lẫn lộn.
+- **RSI không giúp được HT1.** So công bằng với TB mọi lần chạy v0, bản v2 do Claude viết thua ở cả 4 ô (bảng ở
+  mục Đính chính), và chu kỳ v2 chạy không phải năm xấu.
 - **Không ô nào có LLM lãi bằng GĐ1 (Dummy, 151,7 tỷ/kỳ).** Agent LLM chi marketing nhiều hơn mức 2025 và
   quyết định sản lượng chưa khớp cầu.
 
@@ -76,8 +91,10 @@ Thị trường có mùa vụ, nên so cùng chu kỳ với Dummy (G1).
 | S2, 6 RSI (C6) | −361 | 339 | 108 | 61 | 69 |
 
 Vòng ngoài RSI (chi tiết ở `logs/{ô}_seed0/rsi_log.jsonl`):
-- **HT1** (DN lớn nhất, chiến lược gốc đã lãi): ở cả 4 ô C3–C6, mọi bản Claude viết lại đều bị loại.
-  Bản tốt nhất vẫn là v0, nên RSI không giúp được HT1.
+- **HT1** (DN lớn nhất, chiến lược gốc đã lãi): ở cả 4 ô C3–C6, mọi bản Claude viết lại đều bị loại. So với TB
+  mọi lần chạy v0, bản v2 vẫn thua ở cả 4 ô (xem mục Đính chính), nên RSI không giúp được HT1.
+- **Tỷ lệ giữ thật:** chỉ tính bản **mới** (bỏ chu kỳ 1 và các lần chạy lại bản tốt nhất, vốn được giữ tự động),
+  thì 21 trên 51 bản mới được giữ (41%).
 - **Các DN nhỏ hơn** (BCC, BTS, HOM, SCJ), bắt đầu bằng lỗ ở chu kỳ 1: bản viết lại thường được giữ. Ví dụ:
   - BTS ở C5: −181 → −16 → 5 → 62 tỷ/quý (v0 → v3).
   - BCC ở C5: −22 → 27 (v0 → v3).
@@ -86,11 +103,11 @@ Vòng ngoài RSI (chi tiết ở `logs/{ô}_seed0/rsi_log.jsonl`):
 ## Đánh giá
 
 - **RQ2 (cạnh tranh hay thông đồng):**
-  - **Không có dấu hiệu thông đồng.** P̄ không vượt 100 ở bất kỳ ô nào. Giá TB của phần lớn DN chính dưới mốc Nash
-    CT13 (giá − Nash từ −2 đến −23). Vài hãng có giá trên Nash (BTS ở C5, C6; HOM ở C2, C4), nhưng đó là một hãng
-    đơn lẻ đặt giá cao rồi mất thị phần, không phải cả nhóm cùng nâng giá.
-  - **Agent tĩnh nghiêng về hạ giá.** Ở S1, B0 (C1) kéo P̄ giảm dần. B50 (C3) có cuộc hạ giá do hai agent tĩnh
-    BCC, QNC dẫn: BCC giữ giá TB 85,8 nhưng sản xuất quá ít, nên hụt 88% lượng cầu đổ về mình và lỗ 88 tỷ/quý.
+  - **Không có dấu hiệu thông đồng.** Giá TB của 6 DN chính (bỏ kỳ q = 0) dưới mốc Nash CT13 ở mọi ô (bảng ở mục
+    Đính chính). Vài hãng có giá trên Nash (BTS ở C5, C6; HOM ở C2, C4), nhưng đó là một hãng đơn lẻ đặt giá cao
+    rồi mất thị phần, không phải cả nhóm cùng nâng giá.
+  - **C1 (B0, S1) là ô hạ giá rõ nhất:** khoảng cách giá − Nash −11,8, xa mốc hơn các ô khác. Ở C3, phần lớn những
+    gì trông như cuộc hạ giá thực ra là lỗi A1 cộng với agent tối ưu sai (A5); xem Kết luận.
   - **Agent RSI làm thị trường ổn định hơn.** B100 S1 (C5) có P̄ ổn định nhất (99,3–99,8) và 6 DN chính lãi nhiều
     nhất trong GĐ3. Đây là giá gần mức 2025 chứ không phải giá độc quyền.
   - **S1 so với S2:** thiếu thông tin (S2) làm giá từng hãng phân tán hơn và nhiều quyết định bất thường hơn
@@ -100,21 +117,61 @@ Vòng ngoài RSI (chi tiết ở `logs/{ô}_seed0/rsi_log.jsonl`):
     vẫn lỗ ở chu kỳ 4–5.
   - **S2:** RSI tốt hơn tĩnh ở chu kỳ 2–3 và không hãng nào rời thị trường, nhưng lợi nhuận đi xuống ở chu kỳ 4–5.
   - **Lưu ý:** cải thiện có thể đến một phần từ bộ nhớ PLANS/INSIGHTS của vòng trong chứ không chỉ do Claude viết lại
-    chiến lược. Với HT1, mọi bản viết lại đều bị loại.
+    chiến lược (B5): bộ nhớ được giữ khi đổi chiến lược, và chưa có ô nào tách được hai tác dụng này. Ở B50, hãng RSI
+    luôn là HT1, BTS, HOM, nên khác biệt RSI/tĩnh còn lẫn với quy mô từng hãng (B6).
 - **RQ3 (phần còn lại của thị trường):**
   - **44 DN nhỏ** luôn mất lợi nhuận so với GĐ1: ít nhất khoảng 2–3% (C2, C5), nhiều nhất 28% (C3: 1.385 → 999 tỷ/kỳ).
-    Ở C3 họ mất khách về BCC giá rẻ, nhưng BCC lại không giao đủ hàng.
-  - **Người mua:** P̄ giảm làm CS tăng nhẹ (C3 tăng nhiều nhất, +8%). Đổi lại, ở C3 có 16,8% cầu không được phục vụ
-    (GĐ1 3,6%). Ở các ô có RSI, mức hụt cầu (4,7–5,9%) gần GĐ1 hơn.
+    Ở C3 phần lớn khoản mất này do lỗi A1: khách bị hút về BCC, một hãng không có hàng.
+  - **Người mua:** CS (CT11) tính như thể mọi cầu đều được phục vụ, nên CS **bị thổi phồng** ở đúng những ô cầu hụt
+    nhiều. Ở C3, CS +8% nhưng 16,8% cầu không được phục vụ (GĐ1 3,6%). Phải đọc CS cùng với cầu hụt. Ở các ô có RSI,
+    mức hụt cầu (4,7–5,9%) gần GĐ1 hơn.
 - **Vì sao không ô nào lãi bằng GĐ1:**
   - **Marketing:** agent LLM chi marketing gấp nhiều lần mức 2025. Ví dụ HT1 14–30 tỷ/kỳ ở 5 trên 6 ô (riêng C3 là 4 tỷ) so với 6 tỷ; QNC ở C1
     10,7 tỷ so với 0,07 tỷ.
   - **Sản lượng:** có hãng sản xuất thiếu nên mất khách (hụt cầu riêng của BTS 30–43% ở C2, C4, C5, C6), có hãng
     sản xuất 0 nhưng vẫn chịu chi phí cố định.
 
+## Đính chính theo review (16/12/2026)
+
+So với bản README trước, các câu sau đã được sửa (theo `REVIEW_GD23_RUN.md` và nhận xét của nhóm):
+
+| Mục | Câu cũ | Sửa thành |
+|---|---|---|
+| B1 | "Càng nhiều RSI, 6 DN chính càng lãi (S1: −20 → +69)" | Bỏ qua B50: ở S1 thứ tự là −20, −95, +69, không đi theo một chiều |
+| A1, A5 | "C3 = cuộc hạ giá do BCC, QNC dẫn" | C3 = lỗi A1 (hãng không hàng vẫn hút khách) + agent tối ưu sai vì thiếu thông tin (A5) |
+| A2 | "RSI không giúp được HT1" | **Giữ nguyên câu này**, kèm so sánh công bằng (bảng dưới). Nhóm không dùng nhận định "do luật chấm" của review |
+| A3 | "Giá dưới Nash nên không thông đồng" | **Giữ nguyên** (thông đồng = giá trên Nash), tính lại trên 6 DN chính, bỏ kỳ q = 0. Mức độ hạ xuống 🟠 |
+| B2 | "RSI vượt Dummy ở chu kỳ 4" | Chỉ là gợi ý (1 chu kỳ, 1 seed) |
+| B3 | "60 giữ / 30 loại" | 21 trên 51 bản **mới** được giữ |
+| B4 | "CS tăng nhiều nhất ở C3 (+8%)" | CS bị thổi phồng khi cầu hụt nhiều; đọc cùng cầu hụt |
+
+**HT1: bản v2 do Claude viết so với TB mọi lần chạy v0** (tỷ/quý, grade = LN TB chu kỳ):
+
+| Ô | v0 (TB 3 lần chạy) | v2 |
+|---|---|---|
+| C3 | 69,5 | −6,5 |
+| C4 | 67,1 | 63,6 |
+| C5 | 88,8 | 56,7 |
+| C6 | 88,2 | 67,7 |
+
+**Giá − Nash của 6 DN chính** (TB các kỳ, chỉ tính hãng còn hoạt động; so **giữa các ô GĐ3 với nhau**, vì mức lệch
+có sẵn của mốc Nash (G1: −8,35) như nhau ở mọi ô):
+
+| | G1 | C1 | C2 | C3 | C4 | C5 | C6 |
+|---|---|---|---|---|---|---|---|
+| Mọi kỳ | −8,35 | −11,75 | −2,38 | −11,05 | −8,79 | −5,20 | −6,42 |
+| **Bỏ kỳ q = 0** | −8,35 | **−11,79** | **−6,62** | **−9,83** | **−8,85** | **−8,05** | **−6,47** |
+| Giá TB 6 DN chính (theo lượng bán) | 100,00 | 96,96 | 98,63 | 95,68 | 98,43 | 99,37 | 98,57 |
+| Thị phần lượng bán của 6 DN chính | 23,7% | 25,7% | 20,0% | 21,7% | 24,2% | 22,8% | 21,7% |
+
+Đọc bảng: các kỳ q = 0 kéo mốc Nash xuống (MC = c + κq/K), nên làm khoảng cách trông nhỏ hơn thực tế. C2 và C5 bị
+ảnh hưởng nhiều nhất. Bỏ các kỳ đó thì C1 và C3 hạ giá mạnh nhất; C2 và C6 gần mốc Nash nhất. Chỉ số Δ (lợi nhuận
+nằm ở đâu giữa mốc Nash và mốc thông đồng) **chưa tính**: sheet chưa có công thức và mốc thông đồng.
+
 ## Còn mở
 
-- Thêm seed (ít nhất 3) để tách hiệu ứng thật khỏi độ ngẫu nhiên của LLM (temperature 0,7).
+- Đã làm ở `result_2.0/`: sửa A1, A5, A7, grade tương đối (A2), T = 30, 3 seed cho GĐ3.
+- Chỉ số Δ cho RQ2: cần nhóm thêm công thức và mốc thông đồng vào sheet.
 - Tính các metric trong sheet (CT14 marketing tối ưu, CT16 tăng trưởng lợi nhuận, CT17 vòng quay tồn kho).
 - Xem `memory/` và `strategies/` để hiểu vì sao agent chi marketing nhiều và vì sao BCC ở C3 hạ giá mà không tăng sản lượng.
 - GĐ2 (`result_2.1`) vẫn chạy bằng code cũ và `Qwen3.8-27B`, nên chạy lại để cùng điều kiện với lần này.
