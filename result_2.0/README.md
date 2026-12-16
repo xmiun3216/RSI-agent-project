@@ -12,11 +12,11 @@ Lần chạy này dùng code đã sửa theo `REVIEW_GD23_RUN.md` và nhận xé
 | Seed | GĐ3 chạy 3 seed (0, 1, 2); GĐ2 chạy 1 seed (0) |
 
 Mô hình LLM giữ như `result_3.2`: Qwen `Qwen4-35B-A3B` cho vòng trong (temperature 0,7) và Claude Opus 4.6
-(Bedrock) cho vòng ngoài. Có 3.660 lời gọi LLM, trong đó 53 lời gọi lỗi định dạng (1,4%).
+(Bedrock) cho vòng ngoài. Có 3.770 lời gọi LLM, trong đó 55 lời gọi lỗi định dạng (1,5%).
 
-> **C6 seed 2 mới chạy được 15/30 kỳ:** Claude báo hết hạn mức token trong ngày (lỗi 429). Run này đang được chạy
-> tiếp bằng `--resume`. Các số của C6 dưới đây dùng TB của 3 seed, trong đó seed 2 chỉ có 15 kỳ đầu (so với
-> G1 cùng 15 kỳ đó). README sẽ cập nhật khi run chạy xong.
+> C6 seed 2 dừng ở kỳ 15 vì Claude báo hết hạn mức token trong ngày (lỗi 429), rồi được chạy tiếp bằng `--resume`
+> lúc 06:57 khi hạn mức được làm mới. Bộ nhớ, chiến lược và trạng thái thị trường được nạp lại từ checkpoint kỳ 15
+> (cách chạy tiếp đã kiểm tra bằng mock: ra kết quả giống hệt chạy liền).
 
 **Kết luận:**
 - **Không thấy thông đồng.** Ở cả 6 ô và cả 3 seed, giá của 6 DN chính đều **dưới** mốc Nash CT13. Agent RSI
@@ -71,16 +71,16 @@ về thứ tự giữa ô dựa trên TB 3 seed, nên đọc cùng cột [min; m
 
 | Chỉ số | C1 B0·S1 | C2 B0·S2 | C3 B50·S1 | C4 B50·S2 | C5 B100·S1 | C6 B100·S2 |
 |---|---|---|---|---|---|---|
-| P̄ (giá chung, TB 30 kỳ) | 99,1 | 98,4 | 100,1 | 98,6 | 99,8 | 99,1 |
-| Giá 6 DN chính (theo lượng bán) | 98,6 | 97,6 | 100,1 | 98,0 | 99,8 | 98,6 |
-| **Giá − Nash, 6 DN chính, bỏ kỳ q = 0** (G1: −8,3) | −10,0 [−10,7; −8,6] | −10,4 [−11,5; −9,2] | **−8,1** [−9,9; −6,4] | −9,6 [−10,6; −9,1] | **−8,3** [−9,5; −7,6] | −9,5 [−9,9; −8,9] |
-| LN 6 DN chính (tỷ/kỳ) | 66,7 | 19,8 | 104,8 | 36,1 | 112,0 | 64,2 |
-| **so với G1 cùng seed** | −84 [−120; −36] | −131 [−142; −119] | −46 [−79; −27] | −115 [−141; −66] | **−39** [−86; +8] | −87 [−93; −79] |
-| LN 44 DN nhỏ so với G1 (tỷ/kỳ; G1 ≈ 1.405) | −145 | −221 | −9 | −175 | −18 | −118 |
-| CS so với G1 | +1,9% | +3,1% | +0,2% | +2,6% | +0,5% | +1,9% |
-| Cầu không được phục vụ (G1 3,7–3,8%) | 3,5% | 3,9% | 4,0% | 4,3% | 4,5% | 4,4% |
-| Marketing 6 DN chính (tỷ/kỳ; G1 18,7) | 51,7 | 34,3 | 68,5 | 28,2 | 34,8 | 38,9 |
-| Thị phần lượng bán 6 DN chính (G1 23,5–23,7%) | 25,3% | 24,9% | 23,9% | 24,0% | 23,1% | 23,9% |
+| P̄ (giá chung, TB 30 kỳ) | 99,1 | 98,4 | 100,1 | 98,6 | 99,8 | 99,0 |
+| Giá 6 DN chính (theo lượng bán) | 98,6 | 97,6 | 100,1 | 98,0 | 99,8 | 98,5 |
+| **Giá − Nash, 6 DN chính, bỏ kỳ q = 0** (G1: −8,3) | −10,0 [−10,7; −8,6] | −10,4 [−11,5; −9,2] | **−8,1** [−9,9; −6,4] | −9,6 [−10,6; −9,1] | **−8,3** [−9,5; −7,6] | −9,6 [−10,1; −8,9] |
+| LN 6 DN chính (tỷ/kỳ) | 66,7 | 19,8 | 104,8 | 36,1 | 112,0 | 60,8 |
+| **so với G1 cùng seed** | −84 [−120; −36] | −131 [−142; −119] | −46 [−79; −27] | −115 [−141; −66] | **−39** [−86; +8] | −90 [−93; −89] |
+| LN 44 DN nhỏ so với G1 (tỷ/kỳ; G1 ≈ 1.405) | −145 | −221 | −9 | −175 | −18 | −135 |
+| CS so với G1 | +1,9% | +3,1% | +0,2% | +2,6% | +0,5% | +2,1% |
+| Cầu không được phục vụ (G1 3,7–3,8%) | 3,5% | 3,9% | 4,0% | 4,3% | 4,5% | 4,5% |
+| Marketing 6 DN chính (tỷ/kỳ; G1 18,7) | 51,7 | 34,3 | 68,5 | 28,2 | 34,8 | 37,1 |
+| Thị phần lượng bán 6 DN chính (G1 23,5–23,7%) | 25,3% | 24,9% | 23,9% | 24,0% | 23,1% | 23,7% |
 | Hãng rời thị trường | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Biểu đồ giá từng ô: `aggregate/plots/`.
@@ -89,12 +89,12 @@ Biểu đồ giá từng ô: `aggregate/plots/`.
 
 | DN | C1 | C2 | C3 | C4 | C5 | C6 |
 |---|---|---|---|---|---|---|
-| HT1 | −25,8 | −53,6 | −19,7ᴿ | −45,1ᴿ | −24,8ᴿ | −38,8ᴿ |
-| BCC | −18,6 | −20,4 | −9,9 | −37,2 | +1,0ᴿ | −7,9ᴿ |
-| BTS | −9,8 | −13,9 | +1,4ᴿ | −5,8ᴿ | +1,0ᴿ | −16,1ᴿ |
-| QNC | −15,0 | −23,0 | −11,6 | −15,0 | −9,2ᴿ | −12,8ᴿ |
-| HOM | −7,9 | −10,2 | −0,4ᴿ | −3,8ᴿ | −3,2ᴿ | −5,4ᴿ |
-| SCJ | −7,3 | −10,2 | −6,1 | −8,0 | −3,9ᴿ | −5,6ᴿ |
+| HT1 | −25,8 | −53,6 | −19,7ᴿ | −45,1ᴿ | −24,8ᴿ | −42,8ᴿ |
+| BCC | −18,6 | −20,4 | −9,9 | −37,2 | +1,0ᴿ | −7,4ᴿ |
+| BTS | −9,8 | −13,9 | +1,4ᴿ | −5,8ᴿ | +1,0ᴿ | −15,1ᴿ |
+| QNC | −15,0 | −23,0 | −11,6 | −15,0 | −9,2ᴿ | −12,5ᴿ |
+| HOM | −7,9 | −10,2 | −0,4ᴿ | −3,8ᴿ | −3,2ᴿ | −6,5ᴿ |
+| SCJ | −7,3 | −10,2 | −6,1 | −8,0 | −3,9ᴿ | −5,9ᴿ |
 
 **Tổng LN 6 DN chính so với G1 theo chu kỳ 4 kỳ** (tỷ/kỳ, TB 3 seed; chu kỳ 8 chỉ có kỳ 29–30):
 
@@ -105,7 +105,7 @@ Biểu đồ giá từng ô: `aggregate/plots/`.
 | C5 (6 RSI, S1) | −199 | +35 | −12 | −6 | −56 | −19 | −16 | −40 |
 | C2 (6 tĩnh, S2) | −305 | −118 | −120 | −40 | −86 | −153 | −82 | −160 |
 | C4 (B50, S2) | −447 | −13 | +60 | −83 | −118 | −82 | −138 | −80 |
-| C6 (6 RSI, S2) | −387 | +137 | −50 | −70 | −147 | −17 | −68 | −104 |
+| C6 (6 RSI, S2) | −387 | +137 | −50 | −68 | −131 | −42 | −75 | −121 |
 
 **Vòng ngoài RSI** (chi tiết ở `logs/{ô}_seed{n}/rsi_log.jsonl`): chỉ tính bản **mới**, tức bỏ chu kỳ 1.
 
@@ -114,7 +114,7 @@ Biểu đồ giá từng ô: `aggregate/plots/`.
 | C3 | 5/18 | 4/18 | 6/18 | v2 / v1 / v2 |
 | C4 | 5/18 | 5/18 | 3/18 | v2 / v3 / v1 |
 | C5 | 11/36 | 8/36 | 10/36 | v2 / v5 / v3 |
-| C6 | 9/36 | 8/36 | 7/12 (15 kỳ) | v2 / v1 / v1 |
+| C6 | 9/36 | 8/36 | 8/36 | v2 / v1 / v1 |
 
 Khác `result_3.2` (HT1 luôn giữ v0), lần này ở mọi run HT1 đều có một bản do Claude viết thắng v0. Grade lần
 này là grade tương đối (đã trừ LN của DN nhỏ), nên một chu kỳ trúng mùa không còn tự làm bản đó thắng.
@@ -137,12 +137,12 @@ này là grade tương đối (đã trừ LN của DN nhỏ), nên một chu k�
   - **Nhưng lợi thế không tăng dần.** Trong bảng chu kỳ, các ô RSI tốt hơn B0 ngay từ chu kỳ 2. Sau đó chênh lệch
     đi ngang, đến chu kỳ 7–8 cũng không thu hẹp thêm khoảng cách với G1. Vậy RSI giúp nhanh ở lần viết lại đầu, rồi
     không tiến thêm.
-  - **Chỉ khoảng 1/4 bản mới được giữ** (24–28% tùy ô, chưa tính C6 seed 2 dở dang). Khi bản mới thua, Claude viết lại ngay từ bản tốt nhất, nên
+  - **Chỉ khoảng 1/4 bản mới được giữ** (23–28% tùy ô). Khi bản mới thua, Claude viết lại ngay từ bản tốt nhất, nên
     chiến lược đang chạy thường là bản chưa thử. Nhiều chu kỳ cuối thực chất là "thử bản mới rồi thua".
   - **Còn lẫn với bộ nhớ vòng trong (B5)** và với quy mô từng hãng ở B50 (B6), như đã nêu ở `result_3.2`.
 - **RQ3 (phần còn lại của thị trường):**
   - **44 DN nhỏ** theo luật bám P̄, nên giá chung càng thấp thì họ càng mất. Ở B0 họ mất 145–221 tỷ/kỳ so với G1
-    (10–16%). Ở C3, C5 họ gần như không mất (−9, −18). Ở S2, họ mất ít dần từ B0 đến B100 (−221, −175, −118).
+    (10–16%). Ở C3, C5 họ gần như không mất (−9, −18). Ở S2, họ mất ít dần từ B0 đến B100 (−221, −175, −135).
   - **Người mua** được lợi khi giá thấp: CS cao nhất ở C2 (+3,1%), gần G1 ở C3, C5. Cầu hụt ở mọi ô chỉ cao hơn G1
     từ −0,3 đến +0,8 điểm, nên lần này CS không bị thổi phồng đáng kể như ở C3 cũ.
   - Vậy agent tĩnh chuyển lợi ích từ hãng sang người mua (hạ giá), còn agent RSI giữ thị trường gần mức 2025.
@@ -150,7 +150,7 @@ này là grade tương đối (đã trừ LN của DN nhỏ), nên một chu k�
   - **Chu kỳ 1 lỗ nặng ở mọi ô** (−148 đến −447 tỷ/kỳ so với G1). Agent mới vào thường đổi sản lượng và marketing
     mạnh ngay từ đầu.
   - **Marketing vẫn cao.** Ở S1, các ô có agent tĩnh (C1, C3) chi 51,7–68,5 tỷ/kỳ, gấp 2,8–3,7 lần G1. Ô toàn RSI
-    (C5) chi 34,8, vẫn gần gấp 2. Ở S2, mọi ô chi 28–39 tỷ/kỳ, không khác nhiều theo số agent RSI.
+    (C5) chi 34,8, vẫn gần gấp 2. Ở S2, mọi ô chi 28–37 tỷ/kỳ, không khác nhiều theo số agent RSI.
   - **Giá thấp hơn mức 2025** ở hầu hết ô, trong khi chi phí không đổi.
 
 ## So với `result_3.2` (seed 0, T = 20, code chưa sửa)
@@ -168,7 +168,6 @@ Grade tương đối (A2) cũng làm bản viết lại của HT1 có cơ hội 
 
 ## Còn mở
 
-- **C6 seed 2:** chạy nốt 15 kỳ còn lại khi hạn mức token Claude được làm mới, rồi cập nhật bảng C6.
 - **A7 chưa chốt:** nhóm cần quyết cách tính trần marketing khi kỳ trước bán 0.
 - **Chỉ số Δ:** cần nhóm thêm công thức và mốc thông đồng vào sheet.
 - Thêm seed cho GĐ2 (hiện chỉ có seed 0).

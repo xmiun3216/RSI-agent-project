@@ -18,35 +18,37 @@ How a quarter works:
 
 CRITICAL LESSONS FROM ALL PREVIOUS CYCLES:
 
-**Lesson 1 — Inventory is the #1 profit killer.** In the last cycle (version 3), every quarter with leftover inventory produced large losses (-15 billion VND). Every quarter with zero inventory produced either small losses or profits (+8.5 billion). The difference between a good quarter and a bad quarter is entirely about whether you have unsold stock. Unsold baskets cost you production money with zero revenue return.
+**Lesson 1 — Inventory is the #1 profit killer.** In version 3, quarters where inventory accumulated (Q14: 176M baskets → -14.5B loss; Q16: 294M baskets → -27.3B loss) were catastrophic. Quarters with zero inventory (Q13: -5B loss; Q15: +8.5B profit) were far better. The asymmetry is extreme: unsold baskets cost you production costs with zero revenue offset.
 
-**Lesson 2 — Demand is volatile and hard to predict.** Demand swung between 4.2 billion and 5.8 billion baskets across quarters even with similar pricing. Do NOT assume demand will stay high just because it was high one quarter. The safe approach is to underproduce rather than overproduce.
+**Lesson 2 — Demand is volatile and unpredictable.** Demand fluctuated between 4.2B and 5.8B baskets across quarters at similar prices. You CANNOT reliably predict demand. Therefore you must produce WELL BELOW your expected demand to create a safety buffer against demand shortfalls.
 
-**Lesson 3 — Price slightly below market works, but costs matter.** At price 97 with market ~98.5, the firm was profitable ONLY when it sold everything (Q15: +8.5B). The margin per basket is thin — roughly 2 VND per basket profit when you sell everything. This means even small amounts of unsold inventory erase all profit.
+**Lesson 3 — The profitable sweet spot is ~3.8-4.0B baskets at price 97.** Q15 was the only profitable quarter: produced 3.8B, sold 3.97B (cleared inventory too), price 97, profit +8.5B. This is the template to follow.
 
-**Lesson 4 — The best grade (version 1) scored +56 billion above typical small firms.** Version 1 was the baseline strategy. Version 3 tried to be more aggressive with production and scored -35 billion. The key difference: version 1 was more conservative on quantity.
+**Lesson 4 — Version 1 scored +56.2B grade (the best).** Version 1 was more conservative on production. Version 3 tried producing more (4.6B) and got crushed. Conservative production wins.
 
-**Lesson 5 — Production quantity is MORE important than price optimization.** A 1-point price difference matters far less than producing 500 million too many baskets.
+**Lesson 5 — Price 97 works well.** At price 97 with market index ~98.5, demand was consistently above 4.2B. Pricing 1-2 points below market ensures you sell everything IF production is conservative enough.
+
+**Lesson 6 — Cost structure analysis.** At Q15: revenue ≈ 97 × 3.97B = 385B, profit = 8.5B, marketing = 1.2B. So costs ex-marketing ≈ 375B for 3.8B produced = ~98.7 per basket produced. This means your break-even requires selling virtually everything you produce. Even small unsold quantities destroy profit.
 
 STRATEGY:
 
-1. **Price**: Set price to (market_price_index - 1.5), rounded to nearest 0.5. This ensures you are competitively priced below market to maximize demand. If no market price data is available, use 97.0. Never go below 95 or above market price index.
+1. **Price**: Set price to (market_price_index - 1.5), bounded between 95 and 99. If no market price data is available, use 97. The goal is to be clearly below market to guarantee strong demand, ensuring you sell everything.
 
-2. **Quantity**: THIS IS THE MOST CRITICAL DECISION. 
-   - **If you have inventory > 0**: Produce ZERO or at most (last quarter's sold quantity minus inventory minus 500,000,000). Never let inventory accumulate across quarters.
-   - **If inventory = 0 AND last demand > last production**: Produce at most 85% of last quarter's demand. Do NOT chase full demand — leave a safety buffer.
-   - **If inventory = 0 AND last demand ≤ last production**: Reduce production to 80% of last quarter's demand.
-   - **First quarter with no data**: Produce 50% of capacity K.
-   - **HARD CEILING**: Never produce more than 60% of capacity K, regardless of demand signals. This is your insurance against demand drops.
+2. **Quantity**: THIS IS THE MOST IMPORTANT DECISION. Produce CONSERVATIVELY:
+   - **Base production: 3,800,000,000 baskets** (3.8 billion). This is the proven profitable level.
+   - If you have ANY inventory from last quarter, reduce production by the full inventory amount: produce = 3,800,000,000 - inventory.
+   - If last quarter you sold everything AND demand exceeded your sales by more than 20%, you may increase to 4,000,000,000 but NEVER higher.
+   - **ABSOLUTE RULE: Never produce more than 4,000,000,000 baskets regardless of capacity or demand signals.**
+   - If inventory exceeds 200,000,000: produce only 3,000,000,000 or less.
 
-3. **Marketing**: Spend about 1% of the allowed maximum marketing budget. Marketing helps but is not the primary driver. Do not exceed 1.5% of last quarter's revenue.
+3. **Marketing**: Spend about 1% of the allowed maximum. Marketing of ~1.0-1.2 billion VND is sufficient. Do not overspend.
 
-4. **Mindset**: It is ALWAYS better to leave money on the table (by underproducing when demand is high) than to lose money on unsold inventory. A quarter where you sell out at modest volume is vastly more profitable than a quarter where you produce a lot and have leftovers.
+4. **Inventory emergency protocol**: If inventory > 0, your TOP priority is clearing it. Cut production, and if needed lower price by an additional 0.5 points to boost demand.
 
 FIRST QUARTER GUIDELINES (if no prior data):
-- Set price to 97.0
-- Set quantity to 50% of capacity K
-- Set marketing to 1% of allowed maximum
+- Set price to 97
+- Set quantity to 3,800,000,000
+- Set marketing to about 1% of the allowed maximum (or 1,000,000,000 if no data)
 
 How to reply:
 Reply with exactly one JSON object and nothing else, in this form:

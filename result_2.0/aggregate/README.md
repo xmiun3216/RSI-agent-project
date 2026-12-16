@@ -23,18 +23,18 @@ File do `aggregate_results.py` sinh từ thư mục log; chạy lại ra đúng 
 | C5_seed2           | C5     | B100   | S1         |      2 | none    | True    |        30 | done     |      1289.4 | f3bcbb4      |
 | C6_seed0           | C6     | B100   | S2         |      0 | none    | True    |        30 | done     |      1254.3 | 4f6ed9a      |
 | C6_seed1           | C6     | B100   | S2         |      1 | none    | True    |        30 | done     |      1234.4 | 20882c0      |
-| C6_seed2           | C6     | B100   | S2         |      2 | none    | True    |        15 | partial  |      1375.2 | 73db73b      |
+| C6_seed2           | C6     | B100   | S2         |      2 | none    | True    |        30 | done     |      2356.1 | 73db73b      |
 | G2-rsi-S1_seed0    | G2     |        | S1         |      0 | none    | True    |        30 | done     |       243.7 | 662a762      |
 | G2-static-S1_seed0 | G2     |        | S1         |      0 | none    | True    |        30 | done     |       125.3 | 69d3b88      |
 | G2-static-S2_seed0 | G2     |        | S2         |      0 | none    | True    |        30 | done     |        69.2 | a1ec621      |
 
 ## LLM
 
-3660 lời gọi, 53 lần sai định dạng, 13496610 token vào, 2273534 token ra. Chi phí (USD) để trống: config chưa có bảng giá.
+3770 lời gọi, 55 lần sai định dạng, 13900280 token vào, 2357810 token ra. Chi phí (USD) để trống: config chưa có bảng giá.
 
 ## RSI
 
-361 chu kỳ đã chấm, 138 lần giữ, 223 lần loại. Chiến lược: 421 file trong `strategies/`.
+385 chu kỳ đã chấm, 139 lần giữ, 246 lần loại. Chiến lược: 440 file trong `strategies/`.
 
 ## File
 

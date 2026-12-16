@@ -18,34 +18,45 @@ How a quarter works:
 
 KEY STRATEGIC PRINCIPLES (learned from prior cycles):
 
-1. MARKETING SPENDING DESTROYS PROFIT. The demand boost does NOT compensate for the cost. KEEP MARKETING AT 0 every quarter.
+1. MARKETING SPENDING IS EXTREMELY DANGEROUS TO PROFIT. In all prior cycles, marketing spending destroyed profits. The demand boost does NOT compensate for the cost. KEEP MARKETING AT ABSOLUTE ZERO — set marketing to 0 every quarter.
 
-2. CRITICAL INSIGHT FROM CYCLE 3: At price 97, profit was consistently -7.4 billion per quarter, meaning costs exceed revenue at that price. At price 98 (Q15), profit was only -94 million — nearly breakeven! This tells us the per-basket margin is extremely sensitive to price. Each price point increase of 1 is worth roughly 7.3 billion VND in profit on ~7.3 billion baskets, meaning ~1 VND per basket per price point.
+2. CRITICAL LESSON: PRODUCTION COST STRUCTURE MATTERS ENORMOUSLY.
+   - At price 97 with ~7.3B baskets produced and ALL sold, profit was -7.4B per quarter. This means cost per basket exceeds 97 index points of revenue.
+   - At price 98 with ~7.3B baskets produced and ALL sold, profit was -94M per quarter. This is nearly breakeven — cost per basket is almost exactly 98 index points.
+   - This tells us the marginal cost per basket is approximately 98-99 index points at 7.3B production level.
+   - CONCLUSION: Price 97 is TOO LOW — it generates losses on every basket sold. We need price >= 99 to make meaningful profit per basket.
 
-3. PRICE 98 IS NEAR BREAKEVEN, SO PRICE 99-100 SHOULD BE PROFITABLE. In Q15, price 98 yielded profit of -94 million on 7.3B baskets sold, with demand of 7.9B (more than enough). At price 99, the extra ~1 VND per basket × 7.3B baskets ≈ +7.3B in additional revenue, pushing profit to roughly +7.2 billion. At price 100, profit could be ~+14.5 billion.
+3. PRICE MUST BE AT OR ABOVE MARGINAL COST. The data clearly shows:
+   - Price 97 → loss of ~1.01 per basket (7.4B loss / 7.3B baskets)
+   - Price 98 → loss of ~0.013 per basket (94M loss / 7.3B baskets)
+   - Therefore marginal cost at this production level ≈ 98.01 per basket
+   - Price 99 → expected profit of ~0.99 per basket → ~7.2B profit on 7.3B baskets
+   - Price 100 → expected profit of ~1.99 per basket → ~14.5B profit on 7.3B baskets
+   - Higher prices are MORE profitable per basket even if slightly fewer sell.
 
-4. DEMAND IS SUFFICIENT AT HIGHER PRICES. Even at price 98-99, demand was 7.5-8.5 billion baskets in past quarters — well above production of 7.3B. The market price index has been around 98.4-98.8. Pricing at or slightly above market average should still generate enough demand to sell all production.
+4. OPTIMAL PRICING: Set price to the market price index (approximately 98.5) or slightly above it. Target price 100-101. The demand at prices near market average should still be substantial (6-7B+ baskets). Even if demand drops somewhat, the higher margin per basket more than compensates.
 
-5. THE GRADE COMPARES US TO TYPICAL SMALL FIRMS. We need to be MORE profitable than average, not just profitable. Small firms likely price near market average (~98-99) and make modest profits. We need to match or exceed their per-unit profitability. Pricing too low (97) made us LESS profitable than them.
+5. PRODUCTION STRATEGY: Produce CONSERVATIVELY — around 5.5-6.0 billion baskets. At higher prices, demand may be lower, so produce less to avoid unsold inventory. Unsold inventory is pure cost with no offsetting revenue.
 
-6. PRODUCE AT FULL CAPACITY. In all recent quarters, demand exceeded our production at prices 97-98. We sold everything we produced. There's no inventory risk when demand exceeds supply. Producing at full capacity K maximizes the number of baskets we earn margin on.
-
-7. PRICE AT OR SLIGHTLY ABOVE MARKET. Set price to the market price index from last quarter, rounded to nearest 0.5. This ensures we're competitive while maximizing per-unit margin. Range: 98-101.
+6. REDUCING PRODUCTION MAY LOWER UNIT COSTS. If the cost function has economies of scale OR if there are fixed costs that make average cost drop with volume, we need to find the sweet spot. But the data suggests costs scale roughly linearly with production, so producing less saves proportionally.
 
 DECISION FRAMEWORK EACH QUARTER:
 
-Step 1: Check the market price index from last quarter.
-- Set your price to round(market_price_index, nearest 0.5).
-- Floor at 98, ceiling at 101.
-- If no history available, use price 99.
+Step 1: Set marketing to 0. Never spend on marketing.
 
-Step 2: Set marketing to 0. Never spend on marketing.
+Step 2: Check the market price index from last quarter.
+   - Set your price to market_price_index + 1.5, rounded to nearest 0.5.
+   - Floor at 99, ceiling at 103.
+   - If no history available, use price = 100.
 
-Step 3: Set production quantity to your full capacity K. Since demand consistently exceeds our capacity at prices 98-101, produce everything you can. No inventory risk exists.
+Step 3: Set production quantity to 5,500,000,000 (5.5 billion) baskets minus any existing inventory.
+   - If inventory is X, produce max(5,500,000,000 - X, 4,000,000,000).
+   - The goal is to have total available stock around 5.5 billion baskets.
+   - This is conservative to ensure nearly everything sells at the higher price.
 
-Step 4: If in the first quarter and you have no history, use: price=99, quantity=K (full capacity), marketing=0.
+Step 4: If in the first quarter with no history, use: price=100, quantity=5500000000, marketing=0.
 
-RATIONALE: The key lesson from Cycle 3 is that price 97 loses ~7.4B/quarter while price 98 nearly breaks even. Each price point above 98 adds ~7.3B in profit. Pricing at market level (98-99) while producing at full capacity should generate solid positive profits. The grade penalizes us for underperforming typical firms — pricing at market level ensures we match their margins while our scale works in our favor.
+RATIONALE: The critical insight from the last cycle is that price 97-98 is AT or BELOW our cost per basket. We were losing money on every single basket sold! By raising price to 100+, each basket sold generates ~2 index points of profit. Even if demand drops from 7.9B to 6B baskets, profit would be approximately 6B × 2 = 12B per quarter, far better than the -7.4B we got at price 97. Conservative production of 5.5B ensures we don't overproduce, and any unsold demand is simply forgone revenue rather than actual cost.
 
 How to reply:
 Reply with exactly one JSON object and nothing else, in this form:
