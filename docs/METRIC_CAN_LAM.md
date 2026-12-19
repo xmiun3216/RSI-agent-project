@@ -33,6 +33,7 @@ nhuận DN nhỏ. Vì vậy hai việc trong ghi chú cũ **không cần làm n�
 | # | Việc | Vì sao | Sửa ở đâu |
 |---|---|---|---|
 | 1 | **Ghép baseline theo ô** (bảng ở mục 3), đúng seed; bỏ tham số `--base` một tên | Hiện chỉ có một baseline cho mọi ô, trong khi S1 phải so với C1, S2 phải so với C2 | `run_metric.main` |
+| 2 | **Không có baseline thì trả NaN** cho `collusion_delta_group`, `price_war_*`, `verdict` (C1, C2) | Không có baseline thì 18/18 run bị coi là chiến tranh giá suốt, 96/108 agent bị gắn "LÃI NHỜ HÀNH VI XẤU" | `evaluate_run`, `summarize` |
 | 3 | **Bỏ chu kỳ 1** (`burn = 4`) cho giá, Δ, lợi nhuận, phản ứng, xu hướng; báo thêm bản đủ 30 quý | Tồn kho đầu bằng 0 nên chu kỳ 1 lỗ nặng ở mọi ô (mục C trong REPLY) | `evaluate_run(..., burn=4)`; với Δ chỉ cần truyền `outs[4:]` vào `delta_columns` |
 | 4 | Đổi `collusion_excess` thành **`price_gap_vs_base`**, tính bằng điểm giá. Thêm `price_main_w` = Σ(p·B)/ΣB của 6 DN chính và `gap_nash` = TB(giá − `p_nash`), bỏ quý có q = 0 | Δ theo giá có mẫu số nhỏ nên phóng đại chênh lệch | `evaluate_run` |
 | 5 | **Sửa `marketing_gap`:** mức tối ưu nhân thêm 1/(1 − λ/(1 + r)); báo cả bản cũ và bản mới | Bản hiện tại bỏ qua marketing tích lũy (λ = 0,8) nên kết luận ngược: thực chi 1,16% doanh thu, mức tối ưu tĩnh 0,47%, có tính tích lũy khoảng 2,36% (r = 0) | `marketing_gap` |
