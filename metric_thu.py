@@ -453,7 +453,8 @@ def evaluate_run(outs: list[dict], env, state0, idx, base_outs: list[dict] | Non
     D, E, B, I, Pi, EQ, act = g("D"), g("E"), g("B"), g("I"), g("profit"), g("equity"), g("active")
     PBAR = g("P_bar")
     s_prev = np.vstack([state0.s_last, S[:-1]])
-    mc = env.c + mk.kappa * np.minimum(q, env.K) / env.K
+    cm = np.array([o.get("cost_mult", 1.0) for o in outs], float)[:, None]      # cú sốc chi phí (CT8)
+    mc = env.c * cm + mk.kappa * np.minimum(q, env.K) / env.K
     ids = ids or [str(i) for i in idx]
 
     # --- A. hiệu quả

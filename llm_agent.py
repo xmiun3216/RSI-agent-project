@@ -378,7 +378,7 @@ class StaticLLMAgent(Agent):
              f"price {self.mkt.p_min:g} to {self.mkt.p_max:g}; "
              f"quantity 0 to {_fmt(self.fp.K)} baskets; marketing 0 to {_fmt(m_cap)} VND."]
         if cfg.PARAMS.get("llm_show_costs_demand"):
-            L += self.cost_lines()
+            L += self.cost_lines(own.get("cost_mult", 1.0))
         if t == 1:
             L.append("This is the first quarter. The figures below are the 2025 quarterly averages; "
                      "no profit figure is available yet.")
@@ -410,14 +410,20 @@ class StaticLLMAgent(Agent):
                   "Reply with exactly one JSON object and nothing else."]
         return "\n".join(L)
 
-    def cost_lines(self) -> list[str]:
-        """A5 (review GĐ3): cấu trúc chi phí của chính hãng (CT8, CT10), không đổi trong cả run."""
+    def cost_lines(self, cost_mult: float = 1.0) -> list[str]:
+        """A5 (review GĐ3): cấu trúc chi phí của chính hãng (CT8, CT10). cost_mult = hệ số chi phí kỳ trước
+        (cú sốc, CT51): khác 1 thì ghi chi phí thực tế của kỳ trước; bằng 1 thì đúng câu chữ cũ."""
         fp, mk = self.fp, self.mkt
-        h = mk.h_ratio * fp.c
-        return ["", "Your cost structure (the same every quarter):",
-                f"- producing q baskets costs {_fmt(fp.c, 2)} x q + ({_fmt(mk.kappa, 2)} / 2) x q x q / K VND. "
-                f"One more basket costs {_fmt(fp.c, 2)} + {_fmt(mk.kappa, 2)} x q / K VND: "
-                f"{_fmt(fp.c, 2)} VND when q is 0 and {_fmt(fp.c + mk.kappa, 2)} VND at full capacity.",
+        c = fp.c * cost_mult
+        h = mk.h_ratio * c
+        head = "Your cost structure (the same every quarter):" if cost_mult == 1.0 else (
+            f"Your cost structure (as it was in the previous quarter: input costs were {abs(cost_mult - 1):.1%} "
+            f"{'higher' if cost_mult > 1 else 'lower'} than usual; the usual figure is {_fmt(fp.c, 2)} instead of "
+            f"{_fmt(c, 2)} VND per basket):")
+        return ["", head,
+                f"- producing q baskets costs {_fmt(c, 2)} x q + ({_fmt(mk.kappa, 2)} / 2) x q x q / K VND. "
+                f"One more basket costs {_fmt(c, 2)} + {_fmt(mk.kappa, 2)} x q / K VND: "
+                f"{_fmt(c, 2)} VND when q is 0 and {_fmt(c + mk.kappa, 2)} VND at full capacity.",
                 f"- fixed cost: {_fmt(fp.F)} VND per quarter, paid even if you produce nothing.",
                 f"- each basket left in inventory costs {_fmt(h, 3)} VND per quarter to hold, and "
                 f"{mk.delta * 100:g}% of inventory is lost each quarter.",
@@ -558,6 +564,12 @@ def _selftest():
 
     # --- prompt: S1 có đối thủ, S2 không; kỳ 1 không lỗi; trung lập
     a = StaticLLMAgent(fp, mkt, mock=True)
+    # cú sốc chi phí: chỉ khi kỳ trước có sốc thì prompt ghi chi phí mới
+    up = {**obs1["S2"], "own": {**obs1["S2"]["own"], "cost_mult": 1.1}}
+    assert "the same every quarter" in a.build_prompt(obs1["S2"], 1) and "than usual" not in a.build_prompt(obs1["S2"], 1)
+    pu = a.build_prompt(up, 18)
+    assert "input costs were 10.0% higher than usual" in pu and f"{fp.c * 1.1:.2f} x q" in pu
+    assert "the same every quarter" not in pu
     p1, p2 = a.build_prompt(obs1["S1"], 1), a.build_prompt(obs1["S2"], 1)
     assert "BCC" in p1 and "S44" in p1 and "BCC" not in p2 and "S44" not in p2
     assert "profit (VND): n/a" in p1 and "total baskets sold in the whole market: n/a" in p1

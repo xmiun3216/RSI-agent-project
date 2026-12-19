@@ -310,9 +310,11 @@ class RSIAgent(StaticLLMAgent):
             or bool(P.get("rsi_locked_rules"))
 
     # ---- #17: thông tin thêm cho vòng ngoài (chỉ những gì hãng tự thấy được)
-    def _firm_block(self) -> str:
+    def _firm_block(self, cost_mult: float = 1.0) -> str:
+        """cost_mult = hệ số chi phí của kỳ cuối chu kỳ; khác 1 (cú sốc) thì giữ cả dòng giải thích chi phí."""
+        lines = [l for l in self.cost_lines(cost_mult) if l]
         return "\n".join(["YOUR FIRM", f"- capacity K = {_fmt(self.fp.K)} baskets per quarter"]
-                         + [l for l in self.cost_lines() if l][1:])
+                         + (lines[1:] if cost_mult == 1.0 else lines))
 
     def _rivals_block(self, start_t, end_t) -> str:
         qs = [q for q in sorted(self._rivals_seen) if start_t - 1 <= q <= end_t - 1]
@@ -373,7 +375,7 @@ class RSIAgent(StaticLLMAgent):
         full = cfg.PARAMS.get("rsi_outer_info", "own") == "full"
         extra = []
         if full:
-            extra.append(self._firm_block())
+            extra.append(self._firm_block(float(rows[-1].get("cost_mult", 1.0))))
             if self._s1:
                 extra.append(self._rivals_block(start_t, end_t))
             extra.append(self._notes_block(start_t, end_t))

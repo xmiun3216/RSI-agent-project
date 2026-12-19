@@ -1,5 +1,8 @@
 # Kết quả 2.0 — GĐ2 + GĐ3 chạy lại bằng code sau review (17/12/2026, T = 30, 3 seed)
 
+> **Thí nghiệm thử (pilot).** Ở lần chạy này Claude viết lại chiến lược và 44 DN nhỏ giữ 76% lượng bán. Các run sau dùng
+> Qwen viết lại, chấm bằng chạy lại và 44 DN nhỏ còn 50% (preset `qwen_fixed`), nên không so trực tiếp được với số ở đây.
+
 Lần chạy này dùng code đã sửa theo `REVIEW_GD23_RUN.md` và nhận xét của nhóm (commit `535fd69`):
 
 | Mục | Thay đổi so với `result_3.2` |

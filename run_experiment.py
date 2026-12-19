@@ -61,7 +61,7 @@ from llm_agent import _is_transient, run_parallel
 from rule_agents import MainFirmDummy, SmallFirmRule
 
 LOG_COLS = ["t", "firm_id", "kind", "price", "quantity", "marketing", "D", "B", "I",
-            "profit", "equity", "active", "share", "p_nash", "P_bar", "P_tilde", "Q", "CS"]
+            "profit", "equity", "active", "share", "p_nash", "P_bar", "P_tilde", "Q", "CS", "cost_mult"]
 
 
 # #6: nhánh đối chứng GĐ2 -> (loại agent của HT1, khóa ghi đè)
@@ -128,7 +128,7 @@ class Logger:
                 "I": out["I"][i], "profit": out["profit"][i], "equity": out["equity"][i],
                 "active": bool(out["active"][i]), "share": out["share"][i],
                 "p_nash": out["p_nash"][i], "P_bar": out["P_bar"],
-                "P_tilde": out["P_tilde"], "Q": out["Q"], "CS": out["CS"]})
+                "P_tilde": out["P_tilde"], "Q": out["Q"], "CS": out["CS"], "cost_mult": out["cost_mult"]})
         return rows
 
     def save_config(self, meta: dict):
@@ -341,7 +341,7 @@ def _run(cell, seed, stage, noise, out_root, *, g2, scenario, mock, resume, run_
             ck = pickle.load(f)
         t0, state, out, agents, rng = ck["t"], ck["state"], ck["out"], ck["agents"], ck["rng"]
         buf = ck.get("buf")
-        log.rows = ck["rows"]
+        log.rows = [{"cost_mult": 1.0, **r} for r in ck["rows"]]       # checkpoint cũ chưa có cột cost_mult
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
         meta["resumed_from_t"] = meta.get("resumed_from_t", []) + [t0 + 1]
         meta["git_commit_resume"] = _git_commit()
@@ -504,7 +504,11 @@ def _selftest():
         assert m["rewrite_model"].startswith("qwen:") and m["server_models"] == ["mock"]
         reps = rj(fx.name, "rsi_replay.jsonl")
         assert len(reps) == 6 * 2 and len(rj(fx.name, "rsi_log.jsonl")) == 6 * 3
-        assert m["replay_calls"] == 6 * 2 * 2 * cfg.PARAMS["rsi_replay_runs"] * cfg.PARAMS["rsi_replay_window"]
+        n_cand = cfg.PRESETS["qwen_fixed"]["rsi_n_candidates"]
+        assert n_cand == 3 and all(len(r["candidates"]) == n_cand for r in reps)
+        assert m["replay_calls"] == 6 * 2 * (1 + n_cand) * cfg.PARAMS["rsi_replay_runs"] * cfg.PARAMS["rsi_replay_window"]
+        p1 = pd.read_csv(fx / "periods.csv").query("t == 1")           # CT52: 44 DN nhỏ <= 50% thị phần
+        assert p1[p1.firm_id.isin(cfg.SMALL_FIRMS)].share.sum() < 0.5
         assert all(not r["accepted"] for r in reps)     # mock: bản mới quyết định y như cũ -> hiệu = 0, không giữ
         assert cfg.T == 30 and cfg.PARAMS["rsi_grade"] == "relative_small_mean"     # ghi đè đã trả lại
         # chạy tiếp từ checkpoint giữa chừng: kết quả trùng run liền mạch
@@ -621,8 +625,16 @@ def _selftest():
         p0, p1 = pd.read_csv(a0 / "periods.csv"), pd.read_csv(a1 / "periods.csv")
         main = p0.firm_id.isin(cfg.MAIN_FIRMS)
         assert (p0[p0.t < sp["start"]].profit.values == p1[p1.t < sp["start"]].profit.values).all()
-        hit = main & p0.t.between(sp["start"], sp["end"])
+        hit = main & (p0.t == sp["start"])                      # kỳ đầu bị sốc: DN nhỏ chưa kịp tăng giá
         assert (p1[hit].profit.values < p0[hit].profit.values).all()
+        assert (p1.cost_mult == np.where(p1.t.between(sp["start"], sp["end"]), sp["cost_mult"], 1.0)).all()
+        assert (p1[p0.t == sp["start"]].p_nash.values > p0[p0.t == sp["start"]].p_nash.values).all()
+        sm = lambda p, t: p[(p.t == t) & ~main].price.values
+        assert (sm(p1, sp["start"]) == sm(p0, sp["start"])).all()      # chỉ biết chi phí sau khi kỳ kết thúc
+        up = 0.9 * (sp["cost_mult"] - 1) * min(f.c for f in calibration.calibrate()[0])
+        assert (sm(p1, sp["start"] + 1) > sm(p0, sp["start"] + 1) + up).all()     # CT19: chuyển chi phí vào giá
+        calls = [c for c in rj(a1.name, "llm_calls.jsonl") if "than usual" in c["prompt"]]
+        assert {c["t"] for c in calls} == set(range(sp["start"] + 1, sp["end"] + 2))
         sr = run("C5", 0, 3, noise=False, out_root=d, mock=True, preset="qwen_fixed", shock="cost_up")
         for r in rj(sr.name, "rsi_replay.jsonl"):                 # mock tất định, không nhiễu: chạy lại = LN thật
             assert abs(r["base_mean"] - r["live_profit_mean"]) <= 1e-6 * abs(r["live_profit_mean"]) + 1

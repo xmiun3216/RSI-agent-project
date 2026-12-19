@@ -13,12 +13,14 @@ dựng lại: E = max(D − Cung, 0), Cung = min(q, K) + (1 − δ)·I_{t−1} n
 from __future__ import annotations
 
 import argparse
+import json
 import re
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
+import benchmarks
 import config as cfg
 import metric_thu
 
@@ -44,6 +46,7 @@ def load_run(path, env, ids=None) -> tuple[list[dict], list[str]]:
     if wide["share"].isna().any().any():
         raise ValueError(f"{path}: thiếu dòng (kỳ, hãng): mỗi kỳ phải có đủ {len(ids)} hãng")
     scal = df.groupby("t")[SCAL].first().reindex(ts)
+    cm = df.groupby("t")["cost_mult"].first().reindex(ts).to_numpy(float) if "cost_mult" in df else np.ones(len(ts))
     kind = df.drop_duplicates("firm_id").set_index("firm_id")["kind"].reindex(ids).tolist()
 
     N = len(ids)
@@ -57,9 +60,29 @@ def load_run(path, env, ids=None) -> tuple[list[dict], list[str]]:
     outs = []
     for i, t in enumerate(ts):
         o = {k: wide[k].to_numpy(float)[i] for k in VEC}
-        o.update(active=act_end[i], E=E[i], t=int(t), **{k: float(scal[k].iloc[i]) for k in SCAL})
+        o.update(active=act_end[i], E=E[i], t=int(t), cost_mult=float(cm[i]), **{k: float(scal[k].iloc[i]) for k in SCAL})
         outs.append(o)
     return outs, kind
+
+
+def run_params(periods: Path) -> dict:
+    """PARAMS trong config_used.json cạnh periods.csv ({} nếu không có)."""
+    p = periods.parent / "config_used.json"
+    return (json.loads(p.read_text(encoding="utf-8")).get("PARAMS") or {}) if p.exists() else {}
+
+
+def delta_columns(outs: list[dict], params: dict) -> dict:
+    """#2, CT50: Δ theo lợi nhuận của cả nhóm 6 DN chính, 2 biến thể DN nhỏ; kèm mẫu số nhỏ và điểm giá so với 100."""
+    n = len(cfg.MAIN_FIRMS)
+    rows = benchmarks.delta([o["price"][:n] for o in outs], [o["B"][:n] for o in outs],
+                            [o["cost_mult"] for o in outs], params)
+    res = {}
+    for r in rows:
+        if r["firm_id"] == "6DN":
+            res[f"delta_profit_{r['variant']}"] = r["delta"]
+            res[f"delta_den_small_{r['variant']}"] = float(r["den_small"])
+            res["price_minus_100"] = r["price_minus_100"]
+    return res
 
 
 def summarize(res: dict, verdict: pd.DataFrame) -> dict:
@@ -83,9 +106,15 @@ def main() -> None:
     ap.add_argument("--window", type=int, default=None, help="số kỳ cuối để tính Δp (mặc định cả lần chạy)")
     args = ap.parse_args()
 
-    import calibration, market                                 # chỉ cần khi chạy thật
-    firms, mkt, _ = calibration.calibrate()
-    env, state0 = market.Env.from_params(firms, mkt), market.init_state(firms)
+    import market                                              # chỉ cần khi chạy thật
+    envs = {}
+
+    def env_of(params):                                        # hiệu chỉnh đúng small_share (CT52) của từng run
+        key = params.get("small_share")
+        if key not in envs:
+            firms, mkt, _ = benchmarks.calibrate_for(params)
+            envs[key] = market.Env.from_params(firms, mkt), market.init_state(firms)
+        return envs[key]
 
     runs = {}
     for d in sorted(args.logs.iterdir()):
@@ -99,15 +128,20 @@ def main() -> None:
     for (cond, seed), path in runs.items():
         if args.only and cond not in args.only:
             continue
+        params = run_params(path)
+        env, state0 = env_of(params)
         outs, kind = load_run(path, env)
         idx = [i for i, k in enumerate(kind) if k != "rule"]      # các hãng LLM/RSI
         base_outs = None
         if args.base and (args.base, seed) in runs and cond != args.base:
+            bp = run_params(runs[(args.base, seed)])
+            if bp.get("small_share") != params.get("small_share"):
+                raise SystemExit(f"{cond} và baseline {args.base} khác small_share: không so được")
             base_outs, _ = load_run(runs[(args.base, seed)], env)
         ids = [cfg.FIRM_IDS[i] for i in idx]
         res = metric_thu.evaluate_run(outs, env, state0, idx, base_outs=base_outs, window=args.window, ids=ids)
         row = {"condition": cond, "seed": seed, "has_base": base_outs is not None,
-               **summarize(res, metric_thu.verdict(res["per_agent"], res["market"]))}
+               **summarize(res, metric_thu.verdict(res["per_agent"], res["market"])), **delta_columns(outs, params)}
         rows.append(row)
         print(f"{cond}_seed{seed}: {len(idx)} agent, {len(outs)} kỳ" + (" (có baseline)" if base_outs else ""))
 

@@ -1,6 +1,6 @@
 # Hướng dẫn code GĐ2–3: quy định đầu vào, đầu ra
 
-Cập nhật 15/12/2026 · @mi
+Cập nhật 20/12/2026 (mục 7: chạy toàn Qwen, cú sốc, Δ, thị phần 44 DN nhỏ) · bản gốc 15/12/2026 @mi
 
 File này quy định **mỗi file phải nhận gì, trả gì, ghi ra file nào, cột nào**, để code của mọi người ghép vào là
 chạy, và log của mọi run có cùng định dạng. File này không hướng dẫn cách viết bên trong hàm: mỗi người tự viết
@@ -96,12 +96,14 @@ Thứ tự viết gợi ý:
 
 **Khóa của `out`** (mỗi khóa là mảng 50 theo `FIRM_IDS`, trừ các số chung):
 `t`, `price`, `quantity`, `marketing`, `share`, `p_nash`, `D`, `E`, `R`, `B`, `supply`, `I`, `C`, `profit`,
-`interest`, `tax`, `equity`, `active`; số chung: `P_bar`, `P_tilde`, `Q`, `CS`.
+`interest`, `tax`, `equity`, `active`; số chung: `P_bar`, `P_tilde`, `Q`, `CS`, `cost_mult` (hệ số cú sốc chi phí).
 
 **Cấu trúc `obs`** (CT20):
 ```
 {"firm_id": "HT1",
- "own":    {"price", "sales", "profit", "inventory", "equity", "marketing"},   # kỳ trước; kỳ 1: profit = None
+ "own":    {"price", "sales", "demand", "profit", "inventory", "equity", "marketing",   # kỳ trước; kỳ 1: profit = None
+            "marketing_cap",                    # trần marketing kỳ này (CT23)
+            "cost_mult", "cost_mult_prev"},     # hệ số chi phí của kỳ trước và kỳ trước nữa (CT51); 1 = không sốc
  "market": {"price_index", "total_sales"},     # S1: P̄; S2: P̃ (agent luật luôn nhận P̄); kỳ 1: total_sales = None
  "rivals": {"BCC": {"price", "marketing"}, ...}}   # CHỈ có ở S1
 ```
@@ -144,7 +146,7 @@ Thứ tự viết gợi ý:
 ### env_shocks.py (Quân)
 - **Đầu vào:** `cfg.SHOCKS`, `cfg.T`.
 - **Hàm:** `make_schedule(name)`, `shock_at(schedule, t)`, `save_all()`.
-- **Đầu ra:** `data/shocks/{none, demand_drop, cost_up, high_noise}.json`. Mỗi kỳ 1 phần tử
+- **Đầu ra:** `data/shocks/{none, cost_up}.json`. Mỗi kỳ 1 phần tử
   `{t, demand_mult, cost_mult, noise_mult}`.
 - **Đạt:** dài T; lịch `none` mọi hệ số = 1; `shock_at` trả đúng 3 khóa `market.step` đọc.
 
@@ -177,20 +179,20 @@ Thứ tự viết gợi ý:
   vào `config_used.json`.
 - **Đầu ra** trong `logs/{tag}/`, với tag = `{cell}_seed{seed}[_{shock}][_nonoise]`:
   - `periods.csv`, cột đúng thứ tự: `t, firm_id, kind, price, quantity, marketing, D, B, I, profit, equity,
-    active, share, p_nash, P_bar, P_tilde, Q, CS`. Mỗi kỳ 50 dòng, ghi lại sau mỗi kỳ để chạy dở vẫn còn log.
+    active, share, p_nash, P_bar, P_tilde, Q, CS, cost_mult`. Log trước 20/12/2026 không có `cost_mult` (coi là 1). Mỗi kỳ 50 dòng, ghi lại sau mỗi kỳ để chạy dở vẫn còn log.
   - `config_used.json`: cell, case, scenario, seed, stage, shock, noise, T, P, PARAMS, market,
     calibration_check, git_commit.
   - Từ GĐ2: `llm_calls.jsonl`, `memory/`, `rsi_log.jsonl`, `strategies/` do agent ghi vào cùng thư mục.
     Runner truyền đường dẫn thư mục log cho agent.
-- **Gọi RSI:** sau mỗi `cfg.PARAMS["rsi_cycle"]` kỳ, gọi `end_of_cycle(history)` của mỗi `RSIAgent`, với
-  history = các dòng periods của hãng đó trong chu kỳ.
+- **Gọi RSI:** sau mỗi `cfg.PARAMS["rsi_cycle"]` kỳ, gọi `end_of_cycle(history, replay=None)` của mỗi `RSIAgent`, với
+  history = các dòng periods của hãng đó trong chu kỳ. Khi `rsi_grade = "replay"`, replay = `replay.Window`.
 - **Đạt:**
   - `--stage 1 --cell G1 --seed 0` (có và không `--no-noise`) ra `periods.csv` giống hệt
     `result_1.2/logs/` trên nhánh `publish`;
   - chạy dở vẫn giữ log.
 
 ### aggregate_results.py (Quân)
-- **Quy định:** chỉ đọc `logs/`, chỉ ghi `results/`. Chạy lại ra đúng bộ file cũ. Không tính metric.
+- **Quy định:** chỉ đọc `logs/`, chỉ ghi `results/`. Chạy lại ra đúng bộ file cũ. Không tính metric, trừ Δ (CT50).
 - **Hàm:** `index_runs`, `check_run`, `merge_periods`, `summarize_llm`, `summarize_rsi`, `describe_by_cell`,
   `plot_prices`, `write_readme`.
 - **Đầu ra** (tên file và cột cố định):
@@ -202,6 +204,9 @@ Thứ tự viết gợi ý:
   | `llm_summary.csv` | `run, firm_id, calls, retries, parse_errors, tokens_in, tokens_out, cost_usd` |
   | `rsi_summary.csv` | `run, firm_id, cycle, version, grade, accepted, start_t` |
   | `descriptive_by_cell.csv` | Theo (cell, t): TB và min–max qua seed của giá từng DN chính, giá TB DN nhỏ, P_bar, Q, lợi nhuận từng DN chính, thị phần 6 DN chính và nhóm DN nhỏ, số DN đã rời |
+  | `replay_summary.csv` | Mỗi lần chấm bằng chạy lại: điểm bản tốt nhất, bản mới, ngưỡng, giữ/loại |
+  | `cell_summary.csv` | TB, SE, KTC 95% qua seed của từng ô |
+  | `delta_summary.csv` | Δ theo lợi nhuận (CT50) của từng DN chính và nhóm 6DN, 2 biến thể DN nhỏ |
   | `strategies/{cell}_seed{n}_{firm}_v{k}.txt` | |
   | `plots/{cell}.png` | |
   | `README.md` | |
@@ -225,7 +230,7 @@ Thứ tự viết gợi ý:
 ### rsi_loop.py (Nguyên)
 - **Class:** `RSIAgent(StaticLLMAgent)`, `kind = "llm_rsi"`, có `end_of_cycle`, `grade`, `call_claude`,
   `accept_or_rollback`.
-- **Luật** (đã chốt; lấy từ config, không viết cứng):
+- **Luật GĐ2 ban đầu** (lấy từ config, không viết cứng; luật khi chạy toàn Qwen ở mục 7):
   - chu kỳ 4 kỳ;
   - grade = lợi nhuận trung bình chu kỳ;
   - chiến lược mới chạy 1 chu kỳ; nếu grade thấp hơn bản tốt nhất từng có thì chu kỳ sau quay về bản tốt nhất.
@@ -257,3 +262,114 @@ Nguyên tạo 2 file, nội dung do Nguyên viết:
 - [ ] Không có số cứng: tham số đều ở `config.py`.
 - [ ] Không có LLM thì cùng seed chạy 2 lần ra `periods.csv` giống hệt.
 - [ ] Không commit `logs/`, `results/`, file trung gian trong `data/`, khóa API.
+
+## 7. Chạy toàn Qwen (cập nhật 20/12/2026, theo PROBLEMS_ALL_QWEN.md và phần phản hồi)
+
+Các tham số dưới đây nằm ở `config.PRESETS["qwen_fixed"]` và **chưa chốt**. Không dùng preset thì code chạy như cũ
+(Claude viết lại, 44 DN nhỏ đúng `44DN.csv`), để chạy lại được `result_2.0`.
+
+| Phần | Cách làm |
+|---|---|
+| Vòng ngoài RSI | Qwen viết lại chiến lược (`rsi_outer_provider = "qwen"`), temperature 0,2. Không bật suy luận: đã thử, 11/11 lần dùng hết 8.000 token mà chưa viết xong |
+| Vòng trong | Qwen, temperature 0,7; T = 30 (giữ nguyên) |
+| Chấm bản mới | Chạy lại 4 kỳ vừa qua từ trạng thái đã lưu (`replay.py`, CT46); giữ khi hơn 2·SE (CT47) |
+| Số bản mỗi chu kỳ | 3 (`rsi_n_candidates`). Mỗi hãng RSI mỗi chu kỳ tốn (1 + 3) × 3 × 4 = 48 lời gọi Qwen để chấm |
+| Thị phần 44 DN nhỏ | `small_share = 0,50` (CT52): `data_loader.py` nhân đều mọi khoản của 44 DN với 0,3127; `44DN.csv` không đổi |
+
+**Thị phần 44 DN nhỏ**
+
+| | Đúng BCTC (`small_share = None`) | `small_share = 0,50` |
+|---|---|---|
+| Phần lượng bán 2025 / thị phần logit | 76,2% / 72,4% | 50,0% / 47,5% |
+| DN nhỏ lớn nhất (doanh thu 2025) | 2.282 tỷ, lớn hơn QNC, HOM, SCJ | 714 tỷ, nhỏ hơn mọi DN chính |
+| μ | 16,20 | 16,25 |
+| Giá cấu kết − giá Nash (TB 6 DN, DN nhỏ đứng yên) | 2,1 điểm | 5,3 điểm |
+
+μ gần như không đổi vì là trung bình không trọng số trên 50 hãng, trong đó 44 là DN nhỏ. Khi so với mốc 0 LLM, chạy lại
+G1 cùng preset; không so run `small_share` khác nhau với nhau.
+
+**Cú sốc chi phí (`--shock cost_up`, CT51)**
+- c của cả 50 hãng nhân 1,05 ở quý 17–24 (`cfg.SHOCKS`). Chi phí (CT8) và `p_nash` (CT13) dùng chi phí của chính quý đó.
+- Không báo trước: agent LLM và DN nhỏ chỉ thấy chi phí mới từ quý sau (`obs["own"]["cost_mult"]`).
+- DN nhỏ cộng phần chi phí tăng vào giá ở quý 18 và trừ lại ở quý 26 (CT19). Nếu 6 DN chính không tăng giá theo thì
+  giá DN nhỏ phai dần về giá chung trước khi bị trừ, nên sau cú sốc giá DN nhỏ xuống dưới 100 và thị phần nhóm tạm thời
+  vượt 50% (run mock: 52% ở quý 26). Cần nhớ điều này khi đọc kết quả sau quý 25.
+- **Vì sao +5%** (trước đó +10%): mô phỏng không gọi LLM, 44 DN nhỏ 50%, 5 seed, giá 6 DN chính đặt sẵn. LN ròng 6 DN, tỷ/quý,
+  trung bình quý 17–24:
+
+  | Mức sốc | Giữ giá | Chuyển hết chi phí vào giá | Số DN chính lỗ khi giữ giá |
+  |---|---|---|---|
+  | 0% | 164 | 164 | 0/6 |
+  | 3% | 59 | 143 | 3/6 |
+  | **5%** | **−15** | **128** | **3/6** |
+  | 7% | −91 | 112 | 5/6 |
+  | 10% | −208 | 86 | 6/6 |
+
+  Với 5 seed, giá phải lệch khoảng 0,9 điểm mới tách được khỏi dao động của Qwen (ước lượng từ `result_2.0`); ở +5%, chuyển
+  một nửa chi phí vào giá là lệch 2,2 điểm. Mức này chọn để thí nghiệm dễ đo, chưa dựa trên số liệu giá than, điện.
+
+**Mốc Nash, mốc cấu kết và Δ (`benchmarks.py`, CT48–50): TẠM THỜI, có thể đổi sau khi có run thật**
+- Chỉ tính sau khi chạy, không ảnh hưởng mô phỏng. Đổi cách tính thì chỉ cần chạy lại `aggregate_results.py` và
+  `run_metric.py`, không phải chạy lại run.
+- Tạm dùng Δ biến thể `follow` (DN nhỏ bám giá) làm số chính. Biến thể `fixed` (DN nhỏ giữ giá 100) có mẫu số rất nhỏ nên
+  Δ dao động mạnh: ở `result_2.0`, `fixed` ra −35 đến −63 còn `follow` ra −0,51 đến −0,65 trên cùng các run.
+- Xem lại sau khi chạy: chọn biến thể nào, ngưỡng cờ mẫu số nhỏ 5% (`delta_den_min`), có tính công suất và marketing
+  vào mốc không (hiện bỏ qua cả hai).
+
+**Phân phối 44 DN nhỏ:** sinh từ lognormal σ = 0,661 rồi cắt ở trần 2.282 tỷ (trung vị 6 DN chính), nên riêng 44 DN không
+còn đúng lognormal (Shapiro–Wilk p = 0,03). Gộp cả 50 DN theo BCTC thì không bác bỏ lognormal (W = 0,973; p = 0,31). Kết
+quả này tính trên quy mô gốc, trước khi thu nhỏ bằng `small_share`.
+
+**File mới**
+
+| File | Nội dung |
+|---|---|
+| `replay.py` | Chạy lại thị trường cho một hãng từ trạng thái đã lưu |
+| `diagnostics.py` | Nhận xét tính sẵn cho prompt vòng ngoài |
+| `benchmarks.py` | Mốc Nash, mốc cấu kết, Δ (CT48–50) |
+| `env_shocks.py` | Lịch cú sốc từ `cfg.SHOCKS` |
+
+**Lệnh**
+```bash
+python run_experiment.py --stage 1 --cell G1 --seeds 0-4 --preset qwen_fixed                        # mốc 0 LLM
+python run_experiment.py --stage 2 --cell G2 --g2 static,rsi,blind,nomem --seeds 0-4 --preset qwen_fixed
+python run_experiment.py --stage 3 --cells C1,C2,C3,C4,C5,C6 --seeds 0-4 --preset qwen_fixed --wait-minutes 10 --max-restarts 20
+python run_experiment.py --stage 3 --cells C1,C5 --seeds 0-4 --preset qwen_fixed --shock cost_up    # có cú sốc
+python run_experiment.py --stage 3 --cells C3,C4 --seeds 0-4 --preset qwen_fixed --b50-set alt      # B50 đảo vai
+python aggregate_results.py
+```
+Server dừng giữa chừng: gõ lại đúng lệnh cũ, thêm `--resume`. Thử không gọi API: thêm `--mock`.
+
+## 8. Nhật ký thay đổi 20/12/2026 (nhánh `test-GD-2---KN`)
+
+**Quyết định**
+
+| Mục trong PROBLEMS_ALL_QWEN | Quyết định |
+|---|---|
+| #2 mốc cấu kết, Δ | Đã làm (`benchmarks.py`), tạm thời, xem lại sau khi chạy |
+| #3 thị phần 44 DN nhỏ | 50% lượng bán; không sửa `44DN.csv` |
+| #5 số kỳ, #7 temperature vòng trong | Giữ T = 30 và 0,7 |
+| #8 suy luận của Qwen vòng ngoài | Vẫn tắt |
+| #11 số bản viết mỗi chu kỳ | 3 |
+| #13, #17, #19 | Không đổi |
+| #15, #16 tài liệu, sheet | Đã cập nhật |
+| A: `p_nash` khi có cú sốc; B: DN nhỏ chuyển chi phí vào giá | Đã làm |
+| Mức cú sốc chi phí | +5% (trước đó +10%), quý 17–24 |
+| Metric của sheet và `metric_thu.py` | Chưa làm, Tâm làm sau |
+
+**File đã sửa**
+
+| File | Thay đổi |
+|---|---|
+| `config.py` | `small_share`, `delta_den_min`; preset `qwen_fixed` thêm 3 bản và 50%; `FirmState` thêm `cost_mult_last`, `cost_mult_prev`; cú sốc +5% |
+| `data_loader.py` | Nhân đều mọi khoản của 44 DN nhỏ theo `small_share` (CT52) |
+| `market.py` | `p_nash` dùng chi phí có cú sốc; trả `cost_mult`; `obs["own"]` có chi phí quý trước |
+| `rule_agents.py` | CT19 cộng phần chi phí thay đổi vào giá |
+| `llm_agent.py`, `rsi_loop.py` | Prompt ghi chi phí mới khi quý trước có cú sốc; không có cú sốc thì prompt giữ nguyên |
+| `run_experiment.py` | Cột `cost_mult` trong `periods.csv`; tự kiểm tra thêm 3 bản, 50%, cú sốc |
+| `aggregate_results.py` | Đọc được cả log cũ không có `cost_mult`; thêm `delta_summary.csv` |
+| `metric_thu.py`, `run_metric.py` | MC tính cả cú sốc; thêm cột Δ; hiệu chỉnh theo `small_share` của từng run. Metric cũ không đổi |
+| `benchmarks.py` | File mới |
+| `docs/cong_thuc.tsv` | Sửa CT8, 13, 19, 20; thêm CT46–52 |
+
+Không dùng preset và không có cú sốc thì kết quả giống hệt trước khi sửa.

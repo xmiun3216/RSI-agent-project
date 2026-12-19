@@ -33,8 +33,10 @@ class Agent:
 class SmallFirmRule(Agent):
     """CT19:
     q = min(max(B_prev·(1+φ) − I_prev, 0), K)       sản xuất bù phần thiếu, trừ tồn kho đang có
-    p = max(p_prev + α(P̄_prev − p_prev), MC),  MC = c + κ·q/K (CT13, theo sản lượng kỳ này)
+    p = max(p_prev + α(P̄_prev − p_prev) + ΔMC, MC),  MC = c·k_{t−1} + κ·q/K (CT13, theo sản lượng kỳ này)
     m = θ_j·p_prev·B_prev
+    ΔMC = c·(k_{t−1} − k_{t−2}), k = hệ số cú sốc chi phí: DN nhỏ chuyển phần chi phí tăng (giảm) vào giá, trễ 1 kỳ vì
+    chỉ biết chi phí sau khi kỳ kết thúc. Không có cú sốc thì ΔMC = 0, đúng luật cũ.
     """
 
     def __init__(self, fp, mkt, alpha=cfg.PARAMS["alpha"], phi=cfg.PARAMS["phi"]):
@@ -45,8 +47,9 @@ class SmallFirmRule(Agent):
         own, P_idx = obs["own"], obs["market"]["price_index"]
         p_prev, B_prev, I_prev = own["price"], own["sales"], own["inventory"]
         q = min(max(B_prev * (1 + self.phi) - I_prev, 0.0), self.fp.K)
-        mc = self.fp.c + self.mkt.kappa * q / self.fp.K
-        p = max(p_prev + self.alpha * (P_idx - p_prev), mc)
+        k1, k2 = own.get("cost_mult", 1.0), own.get("cost_mult_prev", 1.0)
+        mc = self.fp.c * k1 + self.mkt.kappa * q / self.fp.K
+        p = max(p_prev + self.alpha * (P_idx - p_prev) + self.fp.c * (k1 - k2), mc)
         m = self.fp.theta_j * p_prev * B_prev
         return self._bound(p, q, m, obs)
 
@@ -68,4 +71,10 @@ if __name__ == "__main__":
         ag = SmallFirmRule(fp, mkt) if fp.id in cfg.SMALL_FIRMS else MainFirmDummy(fp, mkt)
         a = ag.decide(market.build_observation(i, "S1", st, None, true_index=True), 1)
         assert mkt.p_min <= a.price <= mkt.p_max and 0 <= a.quantity <= fp.K and a.marketing >= 0
+    # cú sốc chi phí: DN nhỏ tăng giá đúng phần chi phí tăng ở kỳ sau, giữ nguyên khi chi phí không đổi, giảm lại khi hết
+    ag, obs = SmallFirmRule(firms[10], mkt), market.build_observation(10, "S1", st, None, true_index=True)
+    price = lambda k1, k2: ag.decide({**obs, "own": {**obs["own"], "cost_mult": k1, "cost_mult_prev": k2}}, 1).price
+    base = price(1.0, 1.0)
+    assert abs(price(1.1, 1.0) - base - 0.1 * firms[10].c) < 1e-9 and abs(price(1.1, 1.1) - base) < 1e-9
+    assert price(1.0, 1.1) < base
     print("PASS rule_agents.py")

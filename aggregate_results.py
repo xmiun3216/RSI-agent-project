@@ -6,7 +6,7 @@ Chỉ đọc thư mục log, chỉ ghi thư mục kết quả. Chạy lại ra �
 Thêm 19/12/2026 (PROBLEMS_ALL_QWEN.md #1, #6, #7, #15, #21; CHƯA CHỐT): run_index.csv thêm cột nhánh, preset,
 bộ B50, ép giá, T, model viết lại / model server, thời điểm, số lời gọi chạy lại; llm_summary.csv thêm lời gọi chạy
 lại; file mới replay_summary.csv (chấm bằng chạy lại) và cell_summary.csv (TB, SE, KTC 95% qua seed của từng ô).
-Vẫn không tính metric của sheet.
+Thêm 20/12/2026: cột cost_mult của periods.csv; delta_summary.csv (#2, CT50). Metric khác của sheet vẫn không tính ở đây.
 
 Chạy:  python aggregate_results.py                       # logs/ -> results/, bỏ run --mock
        python aggregate_results.py --logs result_3.2/logs --out result_3.2/aggregate
@@ -21,10 +21,12 @@ from pathlib import Path
 
 import pandas as pd
 
+import benchmarks
 import config as cfg
 
 LOG_COLS = ["t", "firm_id", "kind", "price", "quantity", "marketing", "D", "B", "I",
-            "profit", "equity", "active", "share", "p_nash", "P_bar", "P_tilde", "Q", "CS"]
+            "profit", "equity", "active", "share", "p_nash", "P_bar", "P_tilde", "Q", "CS", "cost_mult"]
+OLD_LOG_COLS = LOG_COLS[:-1]          # log trước 20/12/2026 chưa có cost_mult (coi là 1: không có cú sốc)
 INDEX_COLS = ["run", "cell", "case", "scenario", "seed", "shock", "noise", "periods", "status",
               "runtime_s", "api_cost_usd", "git_commit", "log_dir",
               "arm", "preset", "b50_set", "deviate", "T", "rewrite_model", "server_models", "started_at",
@@ -36,6 +38,8 @@ RSI_COLS = ["run", "firm_id", "cycle", "version", "grade", "accepted", "start_t"
 REPLAY_COLS = ["run", "firm_id", "cycle", "start_t", "end_t", "window_start", "live_profit_mean", "base",
                "base_mean", "base_se", "n_candidates", "chosen", "chosen_mean", "chosen_se", "diff", "threshold",
                "accepted"]
+DELTA_COLS = ["run", "cell", "seed", "firm_id", "variant", "delta", "den_small", "profit", "profit_nash",
+              "profit_joint", "price_minus_100"]
 CELL_COLS = ["cell", "n_seeds", "variable", "mean", "se", "ci95_low", "ci95_high"]
 # t(0,975; df) cho KTC 95% qua seed; df > 30 dùng 1,96
 _T975 = [12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.201, 2.179, 2.160, 2.145, 2.131,
@@ -58,7 +62,7 @@ def check_run(d: Path) -> tuple[int, list[str]]:
         return 0, ["không có periods.csv"]
     df = pd.read_csv(p)
     issues = []
-    if list(df.columns) != LOG_COLS:
+    if list(df.columns) not in (LOG_COLS, OLD_LOG_COLS):
         issues.append("cột periods.csv sai thứ tự")
     n = int(df.t.max()) if len(df) else 0
     if sorted(df.t.unique()) != list(range(1, n + 1)):
@@ -107,7 +111,10 @@ def merge_periods(index: pd.DataFrame) -> pd.DataFrame:
     for _, r in index.iterrows():
         p = Path(r["log_dir"]) / "periods.csv"
         if p.exists():
-            parts.append(pd.read_csv(p).assign(**{c: r[c] for c in RUN_COLS}))
+            df = pd.read_csv(p)
+            if "cost_mult" not in df:
+                df["cost_mult"] = 1.0
+            parts.append(df.assign(**{c: r[c] for c in RUN_COLS}))
     if not parts:
         return pd.DataFrame(columns=LOG_COLS + RUN_COLS)
     return pd.concat(parts, ignore_index=True)[LOG_COLS + RUN_COLS]
@@ -190,6 +197,22 @@ def summarize_cells(master: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(out, columns=CELL_COLS)
 
 
+def summarize_delta(index: pd.DataFrame, master: pd.DataFrame) -> pd.DataFrame:
+    """#2, CT50: Δ theo lợi nhuận của từng DN chính và cả nhóm "6DN", mỗi run, 2 biến thể DN nhỏ (benchmarks.py).
+    Mốc tính theo small_share trong config_used.json của run đó."""
+    rows = []
+    for _, r in index.iterrows():
+        g = master[(master.run == r["run"]) & master.firm_id.isin(cfg.MAIN_FIRMS)]
+        if g.empty:
+            continue
+        meta = json.loads((Path(r["log_dir"]) / "config_used.json").read_text(encoding="utf-8"))
+        wide = {c: g.pivot(index="t", columns="firm_id", values=c)[cfg.MAIN_FIRMS].to_numpy(float) for c in ("price", "B")}
+        cm = g.groupby("t").cost_mult.first().to_numpy(float)
+        rows += [{"run": r["run"], "cell": _label(r["run"]), "seed": r["seed"], **x}
+                 for x in benchmarks.delta(wide["price"], wide["B"], cm, meta.get("PARAMS"))]
+    return pd.DataFrame(rows, columns=DELTA_COLS)
+
+
 def describe_by_cell(master: pd.DataFrame) -> pd.DataFrame:
     """Theo (cell, t): TB, min, max qua seed. cell = nhãn run bỏ seed."""
     if master.empty:
@@ -259,7 +282,7 @@ def write_readme(out: Path, idx: pd.DataFrame, llm: pd.DataFrame, rsi: pd.DataFr
     v = idx[INDEX_COLS].copy()
     lines = ["# Kết quả gộp (aggregate_results.py)", "",
              "File do `aggregate_results.py` sinh từ thư mục log; chạy lại ra đúng bộ file này. "
-             "Không có metric của sheet (CT14, 16, 17, 18). Đánh giá kết quả viết tay ở README của thư mục result.", "",
+             "Ngoài Δ (CT50), không có metric của sheet (CT14, 16, 17, 18). Đánh giá kết quả viết tay ở README của thư mục result.", "",
              "## Các run", "", v.drop(columns=["log_dir", "api_cost_usd"]).to_markdown(index=False), ""]
     bad = idx[idx._issues != ""]
     if len(bad):
@@ -283,6 +306,8 @@ def write_readme(out: Path, idx: pd.DataFrame, llm: pd.DataFrame, rsi: pd.DataFr
               "giá TB DN nhỏ, P̄, Q, thị phần, số DN đã rời |",
               "| `replay_summary.csv` | mỗi lần chấm bằng chạy lại (#1): grade bản tốt nhất, bản mới, hiệu, ngưỡng, giữ/loại |",
               "| `cell_summary.csv` | mỗi (ô, biến): TB, SE, KTC 95% qua seed của giá trị TB theo kỳ mỗi run |",
+              "| `delta_summary.csv` | mỗi (run, DN chính hoặc 6DN, biến thể DN nhỏ): Δ theo lợi nhuận (CT50), mốc Nash và "
+              "cấu kết (VND/quý), cờ mẫu số nhỏ, điểm giá so với 100 |",
               "| `strategies/` | văn bản chiến lược RSI `{ô}_seed{n}_{DN}_v{k}.txt` |",
               "| `plots/{ô}.png` | giá 6 DN chính, giá TB DN nhỏ và P̄ theo kỳ |", ""]
     (out / "README.md").write_text("\n".join(lines), encoding="utf-8")
@@ -302,6 +327,7 @@ def aggregate(logs: Path = cfg.LOGS_DIR, out: Path = cfg.RESULTS_DIR, include_mo
     rep = summarize_replay(idx)
     rep.to_csv(out / "replay_summary.csv", index=False)
     summarize_cells(master).to_csv(out / "cell_summary.csv", index=False)
+    summarize_delta(idx, master).to_csv(out / "delta_summary.csv", index=False)
     desc = describe_by_cell(master)
     desc.to_csv(out / "descriptive_by_cell.csv", index=False)
     n_strat = copy_strategies(idx, out)
@@ -342,6 +368,13 @@ def _selftest():
                    - (one.drop_duplicates("t").P_bar.mean()
                       + pd.read_csv(out / "master_periods.csv").query("run == 'C3_seed1_mock'")
                       .drop_duplicates("t").P_bar.mean()) / 2) < 1e-9
+        ds = pd.read_csv(out / "delta_summary.csv")
+        assert list(ds.columns) == DELTA_COLS and len(ds) == 3 * 2 * 7 and ds[ds.firm_id == "6DN"].delta.notna().all()
+        old = Path(d) / "old"                             # log cũ chưa có cost_mult: vẫn đọc được, coi là 1
+        shutil.copytree(logs / "G1_seed0", old / "G1_seed0")
+        pd.read_csv(old / "G1_seed0/periods.csv").drop(columns="cost_mult").to_csv(old / "G1_seed0/periods.csv", index=False)
+        assert (aggregate(old, Path(d) / "old_out")._issues == "").all()
+        assert (pd.read_csv(Path(d) / "old_out/master_periods.csv").cost_mult == 1.0).all()
         # preset qwen_fixed: bảng chạy lại, nhãn ô riêng, cột mới của run_index
         rx.run("C3", 0, 3, out_root=logs, mock=True, preset="qwen_fixed", overrides={"T": 8})
         idx = aggregate(logs, out, include_mock=True)

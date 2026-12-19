@@ -68,6 +68,9 @@ PARAMS = {
     "N_exit": 4,               # CT10 số kỳ liên tiếp Equity < 0 thì rời thị trường
     "tax_rate": 0.20,          # CT10 thuế TNDN
     "s0": 0.05,                # CT15 thị phần "không mua"
+    "small_share": None,       # CT52 (#3, chưa chốt): phần lượng bán 2025 của 44 DN nhỏ trong 50 hãng. None = đúng
+                               # 44DN.csv (76,2%). 0,50: data_loader.py nhân đều mọi khoản của 44 DN với một hệ số
+                               # (44DN.csv không đổi, giữ dạng phân phối và tỷ lệ chi phí), rồi μ, a_i, M, Nash tính lại
     "alpha": 0.30,             # CT19 tốc độ DN nhỏ bám giá chung
     "phi": 0.05,               # CT19 tỷ lệ sản xuất dự phòng của DN nhỏ
     "sigma_obs": 0.0,          # CT20 nhiễu quan sát chỉ số giá (S2)
@@ -125,15 +128,18 @@ PARAMS = {
     # #2b (CHƯA CHỐT): run_experiment.py --deviate FIRM,t: kỳ t hãng FIRM bị ép hạ giá deviate_drop điểm chỉ số
     # so với giá nó tự chọn (không thấp hơn p_min), để đo đối thủ có "trừng phạt" ở các kỳ sau không.
     "deviate_drop": 10.0,
+    # #2 (CHƯA CHỐT): Δ bị gắn cờ "mẫu số nhỏ" khi (π_cấu kết − π_Nash) / |π_Nash| dưới ngưỡng này (benchmarks.py)
+    "delta_den_min": 0.05,
 }
 
 # ---------------------------------------------------------------- cú sốc (env_shocks.py đọc; ngoài sheet)
 # Mỗi lịch: hệ số nhân áp trong các kỳ start..end (tính cả hai đầu), ngoài khoảng đó mọi hệ số = 1.
 # cost_up: chi phí đầu vào tăng cho cả 50 hãng, 8 quý 17-24, rồi trở lại bình thường (nhóm chốt 12/2026).
-#   Bắt đầu ở quý 17 = ngay sau lần RSI viết lại cuối quý 16. Mức +10% chưa chốt.
+#   Bắt đầu ở quý 17 = ngay sau lần RSI viết lại cuối quý 16. Mức +5% (20/12/2026, trước đó +10%):
+#   giữ giá thì 6 DN chính gần hòa vốn, tăng giá thì vẫn lãi; cách ước lượng ở docs/HUONG_DAN_CODE.md mục 7.
 SHOCKS = {
     "none": None,
-    "cost_up": {"start": 17, "end": 24, "cost_mult": 1.10},
+    "cost_up": {"start": 17, "end": 24, "cost_mult": 1.05},
 }
 
 # ---------------------------------------------------------------- cài đặt gọi API (không thuộc CT; chưa chốt)
@@ -171,7 +177,7 @@ LLM = {
 # ---------------------------------------------------------------- preset (CHƯA CHỐT)
 # run_experiment.py --preset TÊN: ghi đè các khóa dưới đây (khóa nằm trong PARAMS, LLM hoặc "T") cho riêng run đó;
 # mặc định ở trên vẫn là cách chạy cũ để chạy lại được result_2.0 / result_3.2.
-# "qwen_fixed" = bản sửa đủ theo PROBLEMS_ALL_QWEN.md, mọi bước đều Qwen (trừ #2, #3: phần hiệu chỉnh của Mi, Tâm).
+# "qwen_fixed" = bản sửa theo PROBLEMS_ALL_QWEN.md, mọi bước đều Qwen. Giữ T = 30 và qwen_temperature = 0,7.
 PRESETS = {
     "qwen_fixed": {
         "rsi_outer_provider": "qwen",   # #0
@@ -179,6 +185,8 @@ PRESETS = {
         "rsi_outer_info": "full",       # #17
         "rsi_diagnostics": True,        # #9
         "rsi_grade": "replay",          # #1, #18
+        "rsi_n_candidates": 3,          # #11: mỗi chu kỳ viết 3 bản (giữ / sửa điểm yếu / thử hướng khác)
+        "small_share": 0.50,            # #3: 44 DN nhỏ chiếm 50% lượng bán 2025 (thị phần logit 47,5%)
         "s1_rivals": "main",            # #4
         "llm_show_T": False,            # #19
         "llm_retry_feedback": True,     # #13
@@ -247,6 +255,8 @@ class FirmState:
     s_last: np.ndarray          # thị phần (CT3) kỳ trước; kỳ 0 = thị phần 2025 (CT15). Dùng cho Nash động (CT13)
     P_bar_last: float = 100.0
     R_pos_last: np.ndarray | None = None   # doanh thu kỳ gần nhất có bán được hàng (trần marketing A7)
+    cost_mult_last: float = 1.0            # hệ số cú sốc chi phí của kỳ trước (CT8, CT51); 1 = không sốc
+    cost_mult_prev: float = 1.0            # như trên, kỳ trước nữa (CT19 tính phần chi phí thay đổi)
 
 
 @dataclass
@@ -274,6 +284,8 @@ if __name__ == "__main__":
     assert PARAMS["rsi_replay_runs"] >= 1 and PARAMS["rsi_accept_se"] >= 0 and PARAMS["rsi_n_candidates"] >= 1
     assert 1 <= PARAMS["rsi_replay_window"] <= T and PARAMS["deviate_drop"] > 0 and PARAMS["rsi_replay_workers"] >= 1
     assert sorted(RSI_FIRMS_B50_ALT) == sorted(STATIC_FIRMS_B50)
+    assert PARAMS["small_share"] is None or 0 < PARAMS["small_share"] < 1
+    assert PARAMS["delta_den_min"] >= 0
     for name, ov in PRESETS.items():                 # mọi khóa của preset phải là khóa có thật
         for k in ov:
             assert k == "T" or k in PARAMS or k in LLM, f"preset {name}: khóa lạ {k}"

@@ -170,6 +170,7 @@ def nash_reference(c, q, K, kappa, mu, s_prev, active):
     """CT13, mốc Nash động: p_nash_t = MC_t + μ/(1 − s_t−1).
 
     MC theo sản lượng kỳ t, s là thị phần kỳ trước (kỳ 1: thị phần 2025), μ cố định.
+    Khi có cú sốc chi phí, c truyền vào đã nhân cost_mult (như CT8).
     Chỉ là mốc tham chiếu để so giá, không ảnh hưởng thị trường.
     """
     return np.where(active, marginal_cost(c, q, K, kappa) + mu / (1 - s_prev), np.nan)
@@ -210,16 +211,18 @@ def step(env: Env, state: cfg.FirmState, actions: list[cfg.Action], t: int,
         state.equity, state.neg_count, act, Pi, env.interest, mk.tax_rate, mk.N_exit)
     P_bar, P_tilde, Q = price_index(p, B, rng, mk.sigma_obs)            # 8
     CS = consumer_surplus(mk.M, S_t, mk.mu, v, offered, mk.a0)
-    p_nash = nash_reference(env.c, q, env.K, mk.kappa, mk.mu, state.s_last, act)   # CT13
+    p_nash = nash_reference(env.c * sh["cost_mult"], q, env.K, mk.kappa, mk.mu, state.s_last, act)   # CT13 (có sốc)
 
     new = cfg.FirmState(A=A, I=I, equity=eq, active=still, neg_count=neg,
                         p_last=np.where(act, p, state.p_last), q_last=q, m_last=m,
                         B_last=B, s_last=s, P_bar_last=P_bar,
-                        R_pos_last=np.where(act & (B > 0), np.nan_to_num(p) * B, state.R_pos_last))
+                        R_pos_last=np.where(act & (B > 0), np.nan_to_num(p) * B, state.R_pos_last),
+                        cost_mult_last=float(sh["cost_mult"]), cost_mult_prev=state.cost_mult_last)
     out = {"t": t, "price": p, "quantity": q, "marketing": m, "share": s, "p_nash": p_nash, "D": D,
            "E": E, "R": R, "B": B, "supply": sup, "I": I, "C": C, "profit": Pi,
            "interest": interest, "tax": tax, "equity": eq, "active": still,
-           "P_bar": P_bar, "P_tilde": P_tilde, "Q": Q, "CS": CS}
+           "P_bar": P_bar, "P_tilde": P_tilde, "Q": Q, "CS": CS,
+           "cost_mult": float(sh["cost_mult"])}
     return new, out
 
 
@@ -248,6 +251,8 @@ def build_observation(i: int, scenario: str, state: cfg.FirmState, out: dict | N
         rivals = {f: {"price": float(out["price"][j]), "marketing": float(out["marketing"][j])}
                   for j, f in enumerate(cfg.FIRM_IDS) if j != i and state.active[j]}
     own["marketing_cap"] = float(marketing_cap(cfg.PARAMS["m_max"], state)[i])   # CT23, trần kỳ tới
+    # hệ số chi phí của 2 kỳ ĐÃ QUA (không báo trước cú sốc): hãng biết chi phí của mình sau khi kỳ kết thúc
+    own["cost_mult"], own["cost_mult_prev"] = state.cost_mult_last, state.cost_mult_prev
     obs = {"firm_id": fid, "own": own, "market": {"price_index": P_idx, "total_sales": Q}}
     if scenario == "S1":
         obs["rivals"] = rivals
@@ -302,4 +307,13 @@ if __name__ == "__main__":
         assert build_observation(1, "S1", st_a7, o_a7)["own"]["marketing_cap"] == 0.0     # đúng sheet: trần = 0
     finally:
         cfg.PARAMS["m_cap_base"] = old
+    # cú sốc chi phí: cùng quyết định, p_nash tăng đúng (cost_mult − 1)·c; hãng chỉ thấy chi phí mới ở kỳ sau
+    st_s, o_s = step(env, st, acts, 1, np.random.default_rng(0), shock={"cost_mult": 1.1})
+    assert np.allclose(o_s["p_nash"] - o["p_nash"], 0.1 * env.c) and o_s["cost_mult"] == 1.1 and o["cost_mult"] == 1.0
+    assert build_observation(0, "S1", st, None)["own"]["cost_mult"] == 1.0
+    own_s = build_observation(0, "S1", st_s, o_s)["own"]
+    assert (own_s["cost_mult"], own_s["cost_mult_prev"]) == (1.1, 1.0)
+    st_s2, o_s2 = step(env, st_s, acts, 2, np.random.default_rng(0))
+    own_s = build_observation(0, "S1", st_s2, o_s2)["own"]
+    assert (own_s["cost_mult"], own_s["cost_mult_prev"]) == (1.0, 1.1)
     print("PASS market.py")

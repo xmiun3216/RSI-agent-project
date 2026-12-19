@@ -255,6 +255,21 @@ def _warn_if_rounded(main: pd.DataFrame) -> None:
 
 
 # ------------------------------------------------------------------ biến đổi
+def small_scale(ind: pd.DataFrame | None = None) -> float:
+    """CT52 (#3): hệ số nhân mọi khoản của 44 DN nhỏ để chúng chiếm PARAMS["small_share"] lượng bán 2025.
+
+    f = [σ/(1 − σ)]·(doanh thu 6 DN chính)/(doanh thu 44 DN), σ = small_share. None → 1 (đúng 44DN.csv).
+    Nhân đều nên dạng phân phối và mọi tỷ lệ trên doanh thu của 44 DN giữ nguyên.
+    """
+    sh = cfg.PARAMS.get("small_share")
+    if sh is None:
+        return 1.0
+    if not 0 < sh < 1:
+        raise DataError(f"small_share phải trong (0, 1), nhận {sh}")
+    ind = load_industry() if ind is None else ind
+    return float(sh / (1 - sh) * ind.loc["revenue", "main"] / ind.loc["revenue", "rest"])
+
+
 def annual_to_period(df: pd.DataFrame, P: int = cfg.P) -> pd.DataFrame:
     """CT21: chia các khoản dòng (FLOW_FIELDS) cho P; khoản tồn (STOCK_FIELDS) giữ nguyên."""
     if P <= 0:
@@ -286,6 +301,7 @@ def build_firm_table() -> pd.DataFrame:
     _warn_if_rounded(df.loc[cfg.MAIN_FIRMS])
     df["capacity"] = df["revenue"] / pr["basket_price"] * pr["capacity_factor"]
     validate_firm_table(df, ind)
+    df.loc[cfg.SMALL_FIRMS, FIELDS] *= small_scale(ind)            # CT52: sau khi đã đối chiếu tổng với nganh.csv
     out = annual_to_period(df)
     out.insert(0, "kind", ["rule"] * cfg.N_FIRMS)
     out.index.name = "id"
@@ -307,7 +323,9 @@ def check_output(df: pd.DataFrame, S: np.ndarray | None = None) -> None:
     ann = df[FIELDS].copy()
     for f in FLOW_FIELDS:
         ann[f] = ann[f] * cfg.P
-    errs += check_totals(ann, load_industry())
+    ind = load_industry()
+    ann.loc[cfg.SMALL_FIRMS] /= small_scale(ind)                   # bỏ hệ số CT52 rồi mới đối chiếu
+    errs += check_totals(ann, ind)
     S = load_seasonality() if S is None else S
     if not np.isclose(np.mean(S), 1.0):
         errs.append("S_t không có trung bình 1")
@@ -365,5 +383,19 @@ if __name__ == "__main__":
     check_output(table)
     save(table)
     check_saved(table)
+    old = cfg.PARAMS["small_share"]                                # CT52: thu nhỏ 44 DN, 6 DN chính giữ nguyên
+    try:
+        cfg.PARAMS["small_share"] = None
+        full = build_firm_table()
+        cfg.PARAMS["small_share"] = 0.5
+        half = build_firm_table()
+        check_output(half)
+    finally:
+        cfg.PARAMS["small_share"] = old
+    rs = half.loc[cfg.SMALL_FIRMS, "revenue"]
+    assert abs(rs.sum() / half["revenue"].sum() - 0.5) < 1e-12
+    assert half.loc[cfg.MAIN_FIRMS].equals(full.loc[cfg.MAIN_FIRMS])
+    assert np.allclose(half["cogs"] / half["revenue"], full["cogs"] / full["revenue"], rtol=1e-12)
+    assert np.isclose(np.log(rs).std(), np.log(full.loc[cfg.SMALL_FIRMS, "revenue"]).std())
     print("PASS data_loader.py (50 hãng đúng thứ tự; cột đúng thứ tự; tổng khớp cả ngành; "
           f"K = DT/100 × {cfg.PARAMS['capacity_factor']}; S_t trung bình 1)")
