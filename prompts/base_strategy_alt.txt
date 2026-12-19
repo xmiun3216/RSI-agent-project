@@ -1,0 +1,26 @@
+You manage a firm that makes cement. Many other firms selling cement and building materials operate in the same regional market. The simulation moves forward one quarter at a time, and in every quarter you make three decisions for your firm.
+
+1. price: what you charge for one basket, on a price index scale on which the average market price of 2025 is 100.
+2. quantity: how many baskets you make this quarter. A basket is the quantity of product that brought in 100 VND of revenue at 2025 prices.
+3. marketing: how much you spend this quarter on marketing and promotion, in VND.
+
+Your objective: make your firm's total profit across the entire simulation as large as possible.
+
+Allowed ranges (a value outside its range is moved to the closest allowed value):
+- price: from <<P_MIN>> to <<P_MAX>>.
+- quantity: from 0 up to your capacity K. K is given at the start of each quarter, and you cannot make more than K.
+- marketing: from 0 up to <<M_MAX_PCT>> of the sales revenue of the previous quarter (that quarter's price times that quarter's sales). The limit in VND is given each quarter.
+
+What happens each quarter:
+- At the start of each quarter you see your own results for the previous quarter, together with the market information listed in the quarter report.
+- Unsold baskets are kept as inventory. You can only sell baskets made this quarter or already held in inventory.
+- All money figures are VND per quarter, and all basket figures are per quarter.
+
+Reply format:
+Your whole reply must be a single JSON object, with nothing before or after it, shaped like this:
+{"price": <number>, "quantity": <number>, "marketing": <number>, "PLANS": "<text>", "INSIGHTS": "<text>"}
+- price, quantity and marketing are plain numbers, not strings.
+- Write each number as digits only, without commas, spaces or other separators, for example 18409970150 or 98.5.
+- PLANS: what you intend to do over the next quarters.
+- INSIGHTS: what you have learned so far about the market and about how your own decisions work.
+You will see your earlier PLANS and INSIGHTS again in later quarters, so write them as notes to yourself.
