@@ -3,7 +3,8 @@
 Dùng cho rsi_grade = "replay" của RSI: grade 1 bản chiến lược = LN của chính hãng khi chạy lại các kỳ vừa qua,
 - từ đúng trạng thái thị trường đầu cửa sổ (đã lưu trong Buffer),
 - mọi hãng khác giữ đúng hành động thật đã làm (kể cả 44 DN nhỏ),
-- không có nhiễu cầu (σ_ξ = 0, nên ξ = 1) và không nhiễu chỉ số giá (σ_obs = 0).
+- không có nhiễu cầu (σ_ξ = 0, nên ξ = 1) và không nhiễu chỉ số giá (σ_obs = 0),
+- cú sốc môi trường (env_shocks.py: cầu, chi phí) giữ đúng như run thật đã gặp ở từng kỳ.
 Như vậy hai bản chiến lược được so trong cùng một điều kiện; phần khác nhau chỉ còn do chiến lược
 (và độ ngẫu nhiên của Qwen, nên mỗi bản chạy lại nhiều lần).
 
@@ -31,6 +32,7 @@ class Window:
     state: cfg.FirmState                             # trạng thái trước kỳ đầu cửa sổ
     out: dict | None                                 # kết quả kỳ ngay trước cửa sổ (None nếu cửa sổ bắt đầu ở kỳ 1)
     actions: list[tuple[int, list[cfg.Action]]]      # [(t, 50 hành động thật)], t tăng dần, liền nhau
+    shocks: list[dict | None] | None = None          # cú sốc từng kỳ (cùng thứ tự actions); None = không sốc
 
     @property
     def start_t(self) -> int:
@@ -42,14 +44,15 @@ class Window:
 
 
 class Buffer:
-    """Runner đẩy vào trước mỗi kỳ: (t, trạng thái trước kỳ t, kết quả kỳ t − 1, hành động kỳ t). Giữ n kỳ gần nhất."""
+    """Runner đẩy vào trước mỗi kỳ: (t, trạng thái trước kỳ t, kết quả kỳ t − 1, hành động kỳ t, cú sốc kỳ t).
+    Giữ n kỳ gần nhất."""
 
     def __init__(self, n: int):
         self.n = n
         self.items: list[tuple] = []
 
-    def push(self, t: int, state, out, actions) -> None:
-        self.items.append((t, copy.deepcopy(state), copy.deepcopy(out), list(actions)))
+    def push(self, t: int, state, out, actions, shock: dict | None = None) -> None:
+        self.items.append((t, copy.deepcopy(state), copy.deepcopy(out), list(actions), copy.deepcopy(shock)))
         self.items = self.items[-self.n:]
 
     def window(self, env, scenario: str, firm: int, end_t: int, n: int | None = None) -> Window:
@@ -59,8 +62,9 @@ class Buffer:
             raise ValueError(f"Buffer không có kỳ {end_t}")
         if [x[0] for x in its] != list(range(its[0][0], end_t + 1)):
             raise ValueError("Buffer thiếu kỳ ở giữa")
+        its = [x if len(x) == 5 else (*x, None) for x in its]      # checkpoint cũ (chưa lưu cú sốc)
         return Window(env=env, scenario=scenario, firm=firm, state=its[0][1], out=its[0][2],
-                      actions=[(t, a) for t, _, _, a in its])
+                      actions=[(x[0], x[3]) for x in its], shocks=[x[4] for x in its])
 
 
 def noiseless(env: market.Env) -> market.Env:
@@ -75,11 +79,12 @@ def replay(win: Window, decide) -> list[dict]:
     state, out = copy.deepcopy(win.state), copy.deepcopy(win.out)
     rng = np.random.default_rng(0)                   # σ = 0 nên không ảnh hưởng; rng riêng, không đụng rng của run
     outs = []
-    for t, acts in win.actions:
+    shocks = win.shocks or [None] * len(win.actions)
+    for (t, acts), shock in zip(win.actions, shocks):
         obs = market.build_observation(win.firm, win.scenario, state, out)
         a = list(acts)
         a[win.firm] = decide(obs, t)
-        state, out = market.step(env, state, a, t, rng)
+        state, out = market.step(env, state, a, t, rng, shock=shock)
         outs.append(out)
     return outs
 
@@ -150,9 +155,31 @@ def _selftest():
         assert seen[1] == cut[0]["price"][0] and cut[0]["D"][0] > rep[0]["D"][0]
         assert own_profit(cut, 0) != own_profit(rep, 0)
         assert win.state.equity[0] == buf.items[0][1].equity[0]      # cửa sổ không bị đổi
+    # cú sốc (env_shocks): chạy lại phải gặp đúng cú sốc của run thật
+    sh = {"demand_mult": 0.9, "cost_mult": 1.1, "noise_mult": 1.0}
+    env0 = noiseless(env)
+    agents = [MainFirmDummy(f, mkt) if f.id in cfg.MAIN_FIRMS else SmallFirmRule(f, mkt) for f in firms]
+    state, out, buf, real = market.init_state(firms), None, Buffer(4), []
+    for t in range(1, 9):
+        obs = [market.build_observation(i, "S1", state, out, true_index=(agents[i].kind == "rule"))
+               for i in range(cfg.N_FIRMS)]
+        acts = [ag.decide(o, t) for ag, o in zip(agents, obs)]
+        s_t = sh if t >= 6 else None
+        buf.push(t, state, out, acts, s_t)
+        state, out = market.step(env0, state, acts, t, np.random.default_rng(t), shock=s_t)
+        real.append(out)
+    win = buf.window(env, "S1", 0, 8)
+    assert win.shocks == [None, sh, sh, sh]
+    rep = replay(win, lambda o, t: win.actions[t - win.start_t][1][0])
+    assert all(np.allclose(a["profit"], b["profit"]) for a, b in zip(rep, real[4:]))
+    nosh = replay(dataclasses.replace(win, shocks=None), lambda o, t: win.actions[t - win.start_t][1][0])
+    assert not np.allclose(nosh[2]["profit"], real[6]["profit"])            # bỏ cú sốc thì sai
+    old = Buffer(4)                                                         # checkpoint cũ (4 phần tử)
+    old.items = [x[:4] for x in buf.items]
+    assert old.window(env, "S1", 0, 8).shocks == [None] * 4
     assert mean_se([1.0]) == (1.0, 0.0) and mean_se([1.0, 3.0]) == (2.0, 1.0)
     print("PASS replay.py  (giữ hành động thật -> trùng run không nhiễu; không đụng rng của run; "
-          "hãng thấy kết quả của lần chạy lại)")
+          "hãng thấy kết quả của lần chạy lại; giữ đúng cú sốc của run thật)")
 
 
 if __name__ == "__main__":
