@@ -22,7 +22,9 @@ import math
 import os
 import re
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import config as cfg
@@ -41,11 +43,64 @@ def _json_default(o):
     raise TypeError(f"không ghi được kiểu {type(o)}")
 
 
+_tls = threading.local()          # sink log của luồng đang chạy trong run_parallel
+
+
 def append_jsonl(path: Path, rec: dict) -> None:
-    """Ghi 1 dòng, mở/đóng mỗi lần để chạy dở vẫn còn log."""
+    """Ghi 1 dòng, mở/đóng mỗi lần để chạy dở vẫn còn log.
+    Trong run_parallel: gom lại, ghi sau theo thứ tự cố định (file giống hệt chạy lần lượt)."""
+    sink = getattr(_tls, "sink", None)
+    if sink is not None:
+        sink.append((Path(path), rec))
+        return
+    path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "a", encoding="utf-8") as f:
         f.write(json.dumps(rec, ensure_ascii=False, default=_json_default) + "\n")
+
+
+def run_parallel(fns: list, workers: int) -> list:
+    """Chạy các hàm độc lập (mỗi hãng 1 hàm) song song, tối đa workers cùng lúc; trả kết quả đúng thứ tự.
+    Dòng log append_jsonl của hàm i được ghi sau, theo thứ tự i = 0, 1, …: file giống hệt chạy lần lượt.
+    Hàm i lỗi: ghi log các hàm 0..i rồi báo lỗi đó (như chạy lần lượt dừng ở hàm i).
+    workers <= 1: chạy lần lượt như cũ."""
+    if workers <= 1 or len(fns) <= 1:
+        return [f() for f in fns]
+    sinks = [[] for _ in fns]
+
+    def wrap(i):
+        _tls.sink = sinks[i]
+        try:
+            return fns[i]()
+        finally:
+            _tls.sink = None
+    results, errors = [None] * len(fns), [None] * len(fns)
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = [ex.submit(wrap, i) for i in range(len(fns))]
+        for i, fu in enumerate(futs):
+            try:
+                results[i] = fu.result()
+            except BaseException as e:          # noqa: BLE001 — báo lại sau khi ghi log
+                errors[i] = e
+    for i in range(len(fns)):
+        for p, rec in sinks[i]:
+            append_jsonl(p, rec)
+        if errors[i] is not None:
+            raise errors[i]
+    return results
+
+
+_slot_lock = threading.Lock()
+_slot = {"n": None, "sem": None}
+
+
+def llm_slot():
+    """#14: giới hạn số lời gọi LLM đang chờ server cùng lúc (cfg.LLM["max_concurrent"]), cho mọi luồng."""
+    n = int(cfg.LLM.get("max_concurrent", 8))
+    with _slot_lock:
+        if _slot["n"] != n:
+            _slot["n"], _slot["sem"] = n, threading.BoundedSemaphore(n)
+        return _slot["sem"]
 
 
 def _fmt(x, nd: int = 0) -> str:
@@ -381,7 +436,8 @@ class StaticLLMAgent(Agent):
             return {"text": text, "tokens_in": 0, "tokens_out": 0, "model": "mock"}
         if self.client is None:
             self.client = make_qwen_client()          # tạo 1 lần từ cfg.LLM; thiếu khóa thì RuntimeError
-        resp = self.client(prompt)
+        with llm_slot():                              # #14: giới hạn số lời gọi cùng lúc
+            resp = self.client(prompt)
         if not isinstance(resp, dict) or "text" not in resp:
             raise TypeError("client phải trả dict có khóa 'text'")
         return resp
@@ -737,8 +793,48 @@ def _selftest():
                            overrides={"max_tokens": 99, "temperature": None, "extra_body": {"a": 1}})("hi")
     assert seen["max_tokens"] == 99 and "temperature" not in seen and seen["extra_body"] == {"a": 1}
     assert out["stop_reason"] == "max_tokens" and out["reasoning"] == "why" and out["text"] == "x"
+    # chạy song song: kết quả đúng thứ tự, log ghi theo thứ tự như chạy lần lượt, lỗi thì dừng đúng chỗ
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        f = Path(d) / "x.jsonl"
+        def job(i):
+            def g():
+                time.sleep(0.02 * (5 - i))                    # hàm sau xong trước
+                append_jsonl(f, {"i": i, "k": 0})
+                append_jsonl(f, {"i": i, "k": 1})
+                return i * i
+            return g
+        assert run_parallel([job(i) for i in range(5)], 5) == [0, 1, 4, 9, 16]
+        lines = [json.loads(l) for l in open(f, encoding="utf-8")]
+        assert [(x["i"], x["k"]) for x in lines] == [(i, k) for i in range(5) for k in (0, 1)]
+        f.unlink()
+        def bad():
+            append_jsonl(f, {"i": "bad"})
+            raise ValueError("x")
+        try:
+            run_parallel([job(0), bad, job(2)], 3)
+            raise AssertionError
+        except ValueError:
+            pass
+        assert [json.loads(l)["i"] for l in open(f, encoding="utf-8")] == [0, 0, "bad"]
+    # giới hạn số lời gọi cùng lúc
+    old = cfg.LLM.get("max_concurrent")
+    cfg.LLM["max_concurrent"] = 2
+    st, lk = {"now": 0, "peak": 0}, threading.Lock()
+    def call():
+        with llm_slot():
+            with lk:
+                st["now"] += 1
+                st["peak"] = max(st["peak"], st["now"])
+            time.sleep(0.02)
+            with lk:
+                st["now"] -= 1
+    run_parallel([call] * 8, 8)
+    assert st["peak"] == 2
+    cfg.LLM["max_concurrent"] = old
     print("PASS llm_agent.py  (parse, <think>, biên CT23, gọi lại, client API, S1/S2, log, mock = Dummy trong T kỳ; "
-          "cờ 19/12: ẩn T, 5 DN chính, gọi lại có lý do, prompt thay thế, luật khóa, client vòng ngoài)")
+          "cờ 19/12: ẩn T, 5 DN chính, gọi lại có lý do, prompt thay thế, luật khóa, client vòng ngoài; "
+          "chạy song song giữ thứ tự log, giới hạn lời gọi cùng lúc)")
 
 
 def _live():
