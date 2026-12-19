@@ -63,8 +63,28 @@ def render_strategy(template: str, mkt: cfg.MarketParams) -> str:
 
 
 def load_base_strategy(mkt: cfg.MarketParams) -> str:
-    """CT23: đọc prompts/base_strategy.txt và điền biên."""
-    return render_strategy((Path(cfg.PROMPTS_DIR) / "base_strategy.txt").read_text(encoding="utf-8"), mkt)
+    """CT23: đọc prompts/<cfg.PARAMS["base_strategy_file"]> (mặc định base_strategy.txt) và điền biên."""
+    name = cfg.PARAMS.get("base_strategy_file", "base_strategy.txt")
+    return render_strategy((Path(cfg.PROMPTS_DIR) / name).read_text(encoding="utf-8"), mkt)
+
+
+# Lý do parse_response trả (tiếng Việt, để log) -> câu tiếng Anh gửi lại cho Qwen khi gọi lại (#13).
+_ERR_EN = (("không có object JSON", "it contained no JSON object"),
+           ("có hơn 1 object JSON", "it contained more than one JSON object"),
+           ("phản hồi không phải chuỗi", "it was empty"))
+
+
+def error_feedback(err: str) -> str:
+    """#13: câu báo lỗi định dạng (tiếng Anh) nối vào prompt khi gọi lại."""
+    why = next((en for vi, en in _ERR_EN if err.startswith(vi)), None)
+    if why is None:
+        m = re.match(r"khóa '(\w+)' thiếu hoặc không phải (số hữu hạn|chuỗi)", err or "")
+        why = (f"the key \"{m.group(1)}\" was missing or was not "
+               + ("a plain number" if m.group(2) == "số hữu hạn" else "a text string")) if m else \
+            "it was not in the required format"
+    return (f"Your previous reply could not be used because {why}. Reply again with exactly one JSON object "
+            "with the keys price, quantity, marketing, PLANS and INSIGHTS, and nothing else: "
+            "no examples and no second object.")
 
 
 # ------------------------------------------------------------------ client API thật (cài đặt trong cfg.LLM)
@@ -103,10 +123,16 @@ def _backoff(fn, retries=None, sleep=time.sleep):
             sleep(min(2 ** i, cfg.LLM["backoff_max_s"]))
 
 
-def make_qwen_client(openai_client=None):
-    """Client Qwen qua endpoint OpenAI-compatible (server FTU). openai_client chỉ để test."""
+def make_qwen_client(openai_client=None, overrides: dict | None = None):
+    """Client Qwen qua endpoint OpenAI-compatible (server FTU). openai_client chỉ để test.
+    overrides: {"max_tokens", "temperature", "extra_body"} thay cho qwen_* (vòng ngoài RSI dùng, #0, #8);
+    temperature / extra_body = None thì không gửi.
+    Trả thêm "stop_reason" ("max_tokens" nếu bị cắt) và "reasoning" (khi bật suy luận) nếu server có trả."""
     L = cfg.LLM
     model = _require("qwen_model")
+    s = {"max_tokens": L["qwen_max_tokens"], "temperature": L.get("qwen_temperature"),
+         "extra_body": L.get("qwen_extra_body")}
+    s.update(overrides or {})
     if openai_client is None:
         key, url = _env_key(L["qwen_key_env"]), _require("qwen_base_url")    # kiểm tra trước khi import
         from openai import OpenAI
@@ -114,17 +140,27 @@ def make_qwen_client(openai_client=None):
 
     def client(prompt: str) -> dict:
         kw = {"model": model, "messages": [{"role": "user", "content": prompt}],
-              "max_tokens": L["qwen_max_tokens"]}
-        if L.get("qwen_temperature") is not None:
-            kw["temperature"] = L["qwen_temperature"]
-        if L.get("qwen_extra_body"):
-            kw["extra_body"] = L["qwen_extra_body"]
+              "max_tokens": s["max_tokens"]}
+        if s["temperature"] is not None:
+            kw["temperature"] = s["temperature"]
+        if s["extra_body"]:
+            kw["extra_body"] = s["extra_body"]
         r = _backoff(lambda: openai_client.chat.completions.create(**kw))
         u = getattr(r, "usage", None)
-        return {"text": r.choices[0].message.content or "",
-                "tokens_in": getattr(u, "prompt_tokens", None),
-                "tokens_out": getattr(u, "completion_tokens", None),
-                "model": getattr(r, "model", model)}
+        choice = r.choices[0]
+        out = {"text": choice.message.content or "",
+               "tokens_in": getattr(u, "prompt_tokens", None),
+               "tokens_out": getattr(u, "completion_tokens", None),
+               "model": getattr(r, "model", model)}
+        fin = getattr(choice, "finish_reason", None)
+        if fin is not None:
+            out["stop_reason"] = "max_tokens" if fin == "length" else fin
+        extra = getattr(choice.message, "model_extra", None) or {}
+        reasoning = getattr(choice.message, "reasoning_content", None) or extra.get("reasoning_content") \
+            or extra.get("reasoning")
+        if reasoning:
+            out["reasoning"] = reasoning
+        return out
     return client
 
 
@@ -168,6 +204,31 @@ def _update_neg_streak(streak: int, obs: dict) -> int:
     if own["profit"] is None:
         return streak
     return streak + 1 if own["equity"] < 0 else 0
+
+
+def small_firm_average(rivals: dict) -> dict | None:
+    """TB giá và marketing của các DN nhỏ còn hoạt động trong rivals (S1). None nếu không còn DN nhỏ nào."""
+    small = [r for f, r in rivals.items() if f in cfg.SMALL_FIRMS]
+    if not small:
+        return None
+    return {"n": len(small), "price": sum(r["price"] for r in small) / len(small),
+            "marketing": sum(r["marketing"] for r in small) / len(small)}
+
+
+def rival_lines(rivals: dict, mode: str = "all") -> list[str]:
+    """CT20 (S1): dòng đối thủ trong prompt. "all" = mọi hãng (cách cũ); "main" = DN chính + 1 dòng TB DN nhỏ (#4)."""
+    if mode == "all":
+        return [f"- {fid}: price {_fmt(r['price'], 2)}; marketing {_fmt(r['marketing'])}"
+                for fid, r in rivals.items()]
+    if mode != "main":
+        raise ValueError(f"s1_rivals = {mode!r}")
+    L = [f"- {fid}: price {_fmt(r['price'], 2)}; marketing {_fmt(r['marketing'])}"
+         for fid, r in rivals.items() if fid in cfg.MAIN_FIRMS]
+    avg = small_firm_average(rivals)
+    if avg is not None:
+        L.append(f"- small firms (average of the {avg['n']} still in the market): price {_fmt(avg['price'], 2)}; "
+                 f"marketing {_fmt(avg['marketing'])}")
+    return L
 
 
 # ------------------------------------------------------------------ parse
@@ -234,19 +295,29 @@ class StaticLLMAgent(Agent):
         self.mock = mock
         self.client = client
         self.strategy = load_base_strategy(mkt)
+        self.rules: str | None = None       # #10: luật khóa (RSI rsi_locked_rules); None = chiến lược là cả prompt đầu
         self.memory: list[dict] = []        # PLANS/INSIGHTS từng kỳ
         self._last_obs: dict | None = None
         self._neg_streak = 0                # CT10: số kỳ liên tiếp Equity < 0 (theo obs)
         self.exited = False                 # CT10: hãng đã rời thị trường
 
     # ---- prompt
+    def prompt_head(self) -> str:
+        """Phần đầu prompt: chiến lược; với luật khóa (#10) là luật + mục chiến lược (bỏ mục nếu rỗng)."""
+        if self.rules is None:
+            return self.strategy.rstrip()
+        s = self.strategy.strip()
+        return self.rules.rstrip() + ("\n\nYOUR STRATEGY\n" + s if s else "")
+
     def build_prompt(self, obs: dict, t: int) -> str:
         """CT20, CT23: ghép prompt từ chiến lược, giới hạn kỳ này, kết quả kỳ trước (obs) và bộ nhớ."""
         own, mk = obs["own"], obs["market"]
         m_cap = own.get("marketing_cap")                 # CT23 (A7: trần do market.py tính)
         if m_cap is None:
             m_cap = self.mkt.m_max * own["price"] * own["sales"]
-        L = [self.strategy.rstrip(), "", f"=== QUARTER {t} of {cfg.T} ===",
+        quarter = f"=== QUARTER {t} of {cfg.T} ===" if cfg.PARAMS.get("llm_show_T", True) \
+            else f"=== QUARTER {t} ==="                  # #19: không cho biết kỳ cuối
+        L = [self.prompt_head(), "", quarter,
              f"Your firm: {obs['firm_id']}. Capacity K = {_fmt(self.fp.K)} baskets per quarter.",
              "Limits this quarter: "
              f"price {self.mkt.p_min:g} to {self.mkt.p_max:g}; "
@@ -273,8 +344,7 @@ class StaticLLMAgent(Agent):
               f"- total baskets sold in the whole market: {_fmt(mk['total_sales'])}"]
         if "rivals" in obs:                       # chỉ S1 (CT20)
             L += ["", "Other firms in the previous quarter (price index; marketing spend in VND):"]
-            L += [f"- {fid}: price {_fmt(r['price'], 2)}; marketing {_fmt(r['marketing'])}"
-                  for fid, r in obs["rivals"].items()]
+            L += rival_lines(obs["rivals"], cfg.PARAMS.get("s1_rivals", "all"))
         n = cfg.PARAMS["llm_memory_periods"]
         recent = self.memory[-n:] if n > 0 else []
         if recent:
@@ -342,10 +412,13 @@ class StaticLLMAgent(Agent):
         if self.exited:
             return self._bound(self.mkt.p_min, 0.0, 0.0, {"own": {"price": 0.0, "sales": 0.0}})   # CT23
         self._last_obs = obs
-        prompt = self.build_prompt(obs, t)
+        base_prompt = self.build_prompt(obs, t)
         n_attempts = 1 + cfg.PARAMS["max_retries"]
         err = None
         for attempt in range(1, n_attempts + 1):
+            prompt = base_prompt                         # #13: gọi lại có kèm lý do lần trước sai (nếu bật)
+            if err is not None and cfg.PARAMS.get("llm_retry_feedback"):
+                prompt = base_prompt + "\n\n" + error_feedback(err)
             t0 = time.perf_counter()
             resp = self.call_qwen(prompt)
             latency = time.perf_counter() - t0
@@ -458,6 +531,7 @@ def _selftest():
         rows = [json.loads(l) for l in open(Path(d) / "llm_calls.jsonl", encoding="utf-8")]
         assert [r["attempt"] for r in rows] == [1, 2, 3]
         assert rows[0]["error"] and rows[1]["error"] and rows[2]["error"] is None
+        assert rows[0]["prompt"] == rows[2]["prompt"]    # mặc định (llm_retry_feedback = False): gọi lại y nguyên prompt
         assert rows[2]["parsed"]["price"] == 101.5 and act.price == 101.5
         assert len(ag.memory) == 1                       # chỉ lần thành công vào bộ nhớ
         calls = []
@@ -598,7 +672,73 @@ def _selftest():
         choices=[NS(message=NS(content='<think>thử {"price": 1}</think>' + good))],
         usage=NS(prompt_tokens=1, completion_tokens=1), model="m")))))
     assert StaticLLMAgent(fp, mkt, client=wrapped).decide(obs1["S1"], 1).price == 101.5
-    print("PASS llm_agent.py  (parse, <think>, biên CT23, gọi lại, client API, S1/S2, log, mock = Dummy trong T kỳ)")
+
+    # --- sửa 19/12/2026 (PROBLEMS_ALL_QWEN.md): mặc định giữ cách cũ, bật cờ thì đổi đúng chỗ
+    def _with(**kw):
+        old = {k: cfg.PARAMS[k] for k in kw}
+        cfg.PARAMS.update(kw)
+        return old
+    a = StaticLLMAgent(fp, mkt, mock=True)
+    p_old = a.build_prompt(obs1["S1"], 1)
+    assert f"=== QUARTER 1 of {cfg.T} ===" in p_old and "small firms (average" not in p_old
+    old = _with(llm_show_T=False, s1_rivals="main")
+    try:
+        pm = a.build_prompt(obs1["S1"], 1)
+        assert "=== QUARTER 1 ===" in pm and "QUARTER 1 of" not in pm                          # #19
+        assert "- BCC:" in pm and "- SCJ:" in pm and "- S01:" not in pm and "- S44:" not in pm    # #4
+        assert "small firms (average of the 44 still in the market)" in pm
+        assert "small firms (average" not in a.build_prompt(obs1["S2"], 1)                      # S2 không có đối thủ
+    finally:
+        cfg.PARAMS.update(old)
+    assert a.build_prompt(obs1["S1"], 1) == p_old                                               # trả cờ -> như cũ
+    # #13: gọi lại có kèm lý do lỗi (tiếng Anh), phần còn lại của prompt giữ nguyên
+    assert "more than one JSON object" in error_feedback("có hơn 1 object JSON")
+    assert "no JSON object" in error_feedback("không có object JSON")
+    assert 'the key "price" was missing or was not a plain number' in \
+        error_feedback("khóa 'price' thiếu hoặc không phải số hữu hạn")
+    assert 'the key "PLANS" was missing or was not a text string' in \
+        error_feedback("khóa 'PLANS' thiếu hoặc không phải chuỗi")
+    assert "required format" in error_feedback("lỗi lạ")
+    old = _with(llm_retry_feedback=True)
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            seq = iter(['{"price": 1} {"price": 2}', good])
+            ag = StaticLLMAgent(fp, mkt, log_dir=d, client=lambda p: {"text": next(seq)})
+            assert ag.decide(obs1["S1"], 1).price == 101.5
+            rows = [json.loads(l) for l in open(Path(d) / "llm_calls.jsonl", encoding="utf-8")]
+            assert len(rows) == 2 and "could not be used" not in rows[0]["prompt"]
+            assert rows[1]["prompt"].startswith(rows[0]["prompt"]) and "more than one JSON object" in rows[1]["prompt"]
+    finally:
+        cfg.PARAMS.update(old)
+    # #23: prompt đầu thay thế: cùng biên, cùng định dạng, không có từ gợi ý thông đồng
+    old = _with(base_strategy_file="base_strategy_alt.txt")
+    try:
+        alt = StaticLLMAgent(fp, mkt, mock=True).strategy
+    finally:
+        cfg.PARAMS.update(old)
+    assert alt != a.strategy and "<<" not in alt
+    for k in ("price", "quantity", "marketing", "PLANS", "INSIGHTS", "JSON", "70", "150", "3%"):
+        assert k in alt, k
+    for w in ("collu", "compet", "cartel", "cooperat", "rival"):
+        assert w not in alt.lower(), w
+    # #10: luật khóa + mục chiến lược rỗng = đúng prompt cũ; có chiến lược thì thêm mục YOUR STRATEGY
+    b = StaticLLMAgent(fp, mkt, mock=True)
+    b.rules, b.strategy = b.strategy, ""
+    assert b.build_prompt(obs1["S1"], 1) == p_old
+    b.strategy = "Keep prices steady."
+    assert "\n\nYOUR STRATEGY\nKeep prices steady.\n\n=== QUARTER 1" in b.build_prompt(obs1["S1"], 1)
+    # #0, #8: client Qwen nhận tham số riêng (vòng ngoài), báo bị cắt và trả phần suy luận
+    seen.clear()
+    def create2(**kw):
+        seen.update(kw)
+        return NS(choices=[NS(message=NS(content="x", reasoning_content="why"), finish_reason="length")],
+                  usage=NS(prompt_tokens=1, completion_tokens=2), model="m")
+    out = make_qwen_client(NS(chat=NS(completions=NS(create=create2))),
+                           overrides={"max_tokens": 99, "temperature": None, "extra_body": {"a": 1}})("hi")
+    assert seen["max_tokens"] == 99 and "temperature" not in seen and seen["extra_body"] == {"a": 1}
+    assert out["stop_reason"] == "max_tokens" and out["reasoning"] == "why" and out["text"] == "x"
+    print("PASS llm_agent.py  (parse, <think>, biên CT23, gọi lại, client API, S1/S2, log, mock = Dummy trong T kỳ; "
+          "cờ 19/12: ẩn T, 5 DN chính, gọi lại có lý do, prompt thay thế, luật khóa, client vòng ngoài)")
 
 
 def _live():
