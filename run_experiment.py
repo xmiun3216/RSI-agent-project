@@ -20,6 +20,8 @@ Thêm 19/12/2026 theo PROBLEMS_ALL_QWEN.md (CHƯA CHỐT; không dùng cờ nào
   --b50-set alt             #21: ô B50 với RSI = BCC, QNC, SCJ (config.RSI_FIRMS_B50_ALT); tên ô thêm "-b50alt"
   --deviate HÃNG,t          #2b: kỳ t hãng đó bị ép hạ giá PARAMS["deviate_drop"] điểm; tên thêm "-devHÃNGt"
   --tag CHỮ                 thêm hậu tố vào tên run (để không ghi đè run khác cùng ô)
+  --shock cost_up           lịch cú sốc của env_shocks.py (Quân; config.SHOCKS), mặc định none; tên run thêm
+                            "-cost_up". Agent không được báo trước. Chấm bằng chạy lại cũng gặp đúng cú sốc này
   --out THƯ_MỤC             thư mục gốc chứa log (mặc định logs/)
   Server sập:
   --resume                  với 1 run: chạy tiếp từ checkpoint. Với nhiều run: run đã xong thì bỏ qua, run dở thì
@@ -52,6 +54,7 @@ import pandas as pd
 import calibration
 import config as cfg
 import data_loader
+import env_shocks
 import market
 import replay
 from llm_agent import _is_transient, run_parallel
@@ -210,12 +213,14 @@ def overridden(ov: dict):
 
 
 def run_name(cell, stage, *, g2="static", scenario=None, preset=None, b50_set="main", deviate=None,
-             tag=None) -> str:
+             tag=None, shock="none") -> str:
     """Tên run (không có seed). aggregate_results.py gộp các seed theo tên này."""
     scenario = scenario or cfg.CELLS[cell][1]
     name = f"{cell}-{g2}-{scenario}" if stage == 2 else cell
     if b50_set == "alt":
         name += "-b50alt"
+    if shock and shock != "none":
+        name += f"-{shock}"
     if deviate:
         name += f"-dev{deviate[0]}t{deviate[1]}"
     if preset:
@@ -251,7 +256,7 @@ def run_batch(specs: list[dict], *, out_root=cfg.LOGS_DIR, resume=False, wait_mi
         cell, seed, stage = spec.pop("cell"), spec.pop("seed"), spec.pop("stage")
         d = Path(out_root) / run_dir_name(cell, seed, stage, spec.get("noise", True), spec.get("mock", False),
                                           **{k: spec.get(k) for k in ("g2", "scenario", "preset", "b50_set",
-                                                                      "deviate", "tag") if k in spec})
+                                                                      "deviate", "tag", "shock") if k in spec})
         if resume and run_status(d) == "done":
             print(f"Bỏ qua (đã xong): {d.name}", flush=True)
             out.append(d)
@@ -274,7 +279,7 @@ def run_batch(specs: list[dict], *, out_root=cfg.LOGS_DIR, resume=False, wait_mi
 
 def run(cell="G1", seed=0, stage=1, noise=True, out_root=cfg.LOGS_DIR, *,
         g2="static", scenario=None, mock=False, resume=False, preset=None, overrides=None,
-        b50_set="main", deviate=None, tag=None):
+        b50_set="main", deviate=None, tag=None, shock="none"):
     """Một run. preset / overrides / nhánh g2 ghi đè cấu hình chỉ trong run này (#6, preset, --set).
     deviate = (hãng, t) (#2b). b50_set = "main" | "alt" (#21). Chạy tiếp (--resume) dùng lại đúng phần ghi đè cũ."""
     if g2 not in G2_ARMS:
@@ -285,13 +290,15 @@ def run(cell="G1", seed=0, stage=1, noise=True, out_root=cfg.LOGS_DIR, *,
         deviate = (str(deviate[0]), int(deviate[1]))
         if deviate[0] not in cfg.FIRM_IDS:
             raise ValueError(f"--deviate: hãng lạ {deviate[0]}")
+    if shock not in cfg.SHOCKS:
+        raise ValueError(f"--shock lạ {shock}; có: {sorted(cfg.SHOCKS)}")
     if preset is not None and preset not in cfg.PRESETS:
         raise ValueError(f"preset lạ {preset}; có: {list(cfg.PRESETS)}")
     ov = {**(cfg.PRESETS[preset] if preset else {}), **(overrides or {})}
     if stage == 2:
         ov = {**ov, **G2_ARMS[g2][1]}
     tag_dir = run_dir_name(cell, seed, stage, noise, mock, g2=g2, scenario=scenario, preset=preset,
-                           b50_set=b50_set, deviate=deviate, tag=tag)
+                           b50_set=b50_set, deviate=deviate, tag=tag, shock=shock)
     meta_path = Path(out_root) / tag_dir / "config_used.json"
     if resume and meta_path.exists():                    # chạy tiếp: đúng phần ghi đè đã dùng lúc đầu
         ov = json.loads(meta_path.read_text(encoding="utf-8")).get("overrides") or {}
@@ -299,7 +306,7 @@ def run(cell="G1", seed=0, stage=1, noise=True, out_root=cfg.LOGS_DIR, *,
         return _run(cell, seed, stage, noise, out_root, g2=g2, scenario=scenario, mock=mock, resume=resume,
                     run_dir=Path(out_root) / tag_dir, extra_meta={"preset": preset, "overrides": ov,
                                                                   "b50_set": b50_set, "deviate": deviate,
-                                                                  "tag": tag})
+                                                                  "tag": tag, "shock": shock})
 
 
 def _run(cell, seed, stage, noise, out_root, *, g2, scenario, mock, resume, run_dir, extra_meta):
@@ -318,6 +325,8 @@ def _run(cell, seed, stage, noise, out_root, *, g2, scenario, mock, resume, run_
         mkt.sigma_xi = 0.0
     env = market.Env.from_params(firms, mkt)
     deviate = extra_meta["deviate"]
+    schedule = env_shocks.make_schedule(extra_meta["shock"])     # sau ghi đè: đúng cfg.T của run
+    shock_of = (lambda t: None) if extra_meta["shock"] == "none" else (lambda t: env_shocks.shock_at(schedule, t))
     if deviate is not None and not 1 <= deviate[1] <= cfg.T:
         raise ValueError(f"--deviate: kỳ {deviate[1]} ngoài 1..{cfg.T}")
     ckpt = run_dir / CKPT
@@ -406,8 +415,8 @@ def _run(cell, seed, stage, noise, out_root, *, g2, scenario, mock, resume, run_
                 meta["deviation_applied"] = {"firm": deviate[0], "t": t, "chosen_price": a.price,
                                              "forced_price": actions[j].price}
             if buf is not None:                              # #1: trạng thái + hành động thật để chạy lại
-                buf.push(t, state, out, actions)
-            state, out = market.step(env, state, actions, t, rng, shock=None)   # chưa chốt sốc
+                buf.push(t, state, out, actions, shock_of(t))
+            state, out = market.step(env, state, actions, t, rng, shock=shock_of(t))   # env_shocks.py (Quân)
             small_mean[t] = float(np.mean(out["profit"][len(cfg.MAIN_FIRMS):]))   # TB 44 DN nhỏ (đã rời: LN 0)
             cyc = cfg.PARAMS["rsi_cycle"]
             if t % cyc == 0:                             # vòng ngoài RSI (CT9)
@@ -604,6 +613,19 @@ def _selftest():
         r7 = run_batch([specs[0], specs[0] | {"seed": 7}], out_root=bd, resume=True)
         assert run_status(r7[1]) == "done" and \
             json.loads((r7[1] / "config_used.json").read_text(encoding="utf-8"))["resumed_from_t"] == [6]
+        # cú sốc chi phí (env_shocks.py): chỉ quý trong lịch bị ảnh hưởng; chạy lại gặp đúng cú sốc
+        sp = cfg.SHOCKS["cost_up"]
+        a0 = run("C1", 0, 3, out_root=d, mock=True)
+        a1 = run("C1", 0, 3, out_root=d, mock=True, shock="cost_up")
+        assert a1.name == "C1-cost_up_seed0_mock" and meta(a1.name)["shock"] == "cost_up"
+        p0, p1 = pd.read_csv(a0 / "periods.csv"), pd.read_csv(a1 / "periods.csv")
+        main = p0.firm_id.isin(cfg.MAIN_FIRMS)
+        assert (p0[p0.t < sp["start"]].profit.values == p1[p1.t < sp["start"]].profit.values).all()
+        hit = main & p0.t.between(sp["start"], sp["end"])
+        assert (p1[hit].profit.values < p0[hit].profit.values).all()
+        sr = run("C5", 0, 3, noise=False, out_root=d, mock=True, preset="qwen_fixed", shock="cost_up")
+        for r in rj(sr.name, "rsi_replay.jsonl"):                 # mock tất định, không nhiễu: chạy lại = LN thật
+            assert abs(r["base_mean"] - r["live_profit_mean"]) <= 1e-6 * abs(r["live_profit_mean"]) + 1
         # #6 nhánh đối chứng GĐ2; #2b ép hạ giá; #21 B50 đảo vai
         bl = run("G2", 0, 2, out_root=d, mock=True, g2="blind", overrides={"T": 8})
         assert bl.name == "G2-blind-S1_seed0_mock" and meta(bl.name)["PARAMS"]["rsi_blind"]
@@ -619,7 +641,7 @@ def _selftest():
         assert meta(al.name)["rsi_firms"] == cfg.RSI_FIRMS_B50_ALT
     print("PASS run_experiment.py  (mặc định như cũ; preset qwen_fixed chấm bằng chạy lại; chạy tiếp từ checkpoint "
           "trùng run liền mạch; server sập thì chờ rồi tự chạy tiếp, --resume bỏ qua run đã xong; "
-          "hỏi song song ra đúng log như lần lượt; nhánh blind/nomem; ép hạ giá; B50 đảo vai; "
+          "hỏi song song ra đúng log như lần lượt; cú sốc chi phí (env_shocks) cả khi chạy lại; nhánh blind/nomem; ép hạ giá; B50 đảo vai; "
           "ghi đè được trả lại)")
 
 
@@ -640,6 +662,7 @@ if __name__ == "__main__":
     ap.add_argument("--b50-set", default="main", choices=["main", "alt"])
     ap.add_argument("--deviate", metavar="HÃNG,t", help="ép hãng hạ giá ở kỳ t (#2b)")
     ap.add_argument("--tag", help="hậu tố thêm vào tên run")
+    ap.add_argument("--shock", default="none", choices=sorted(cfg.SHOCKS), help="lịch cú sốc (env_shocks.py)")
     ap.add_argument("--out", default=str(cfg.LOGS_DIR), help="thư mục gốc chứa log (mặc định logs/)")
     ap.add_argument("--wait-minutes", type=float, default=0.0, help="lỗi server: chờ bấy nhiêu phút rồi chạy tiếp")
     ap.add_argument("--max-restarts", type=int, default=0, help="số lần chờ-chạy-tiếp tối đa cho cả loạt")
@@ -654,7 +677,7 @@ if __name__ == "__main__":
             dev = (f.strip(), int(t))
         specs = [dict(cell=cell.strip(), seed=seed, stage=a.stage, noise=not a.no_noise, g2=g2.strip(),
                       scenario=a.scenario, mock=a.mock, preset=a.preset, overrides=parse_set(a.set),
-                      b50_set=a.b50_set, deviate=dev, tag=a.tag)
+                      b50_set=a.b50_set, deviate=dev, tag=a.tag, shock=a.shock)
                  for cell in (a.cells.split(",") if a.cells else [a.cell])
                  for g2 in a.g2.split(",")
                  for seed in (parse_seeds(a.seeds) if a.seeds else [a.seed])]
