@@ -95,6 +95,17 @@ PARAMS = {
     "m_cap_base": "last_positive_revenue",
     # A5: agent LLM thấy chi phí của chính mình (c, κ, F, lãi vay, h, δ) và cầu D kỳ trước (CT20 mở rộng).
     "llm_show_costs_demand": True,
+    # Sửa theo PROBLEMS_ALL_QWEN.md (19/12/2026). Tất cả CHƯA CHỐT; giá trị mặc định = cách chạy cũ.
+    "base_strategy_file": "base_strategy.txt",  # #23: "base_strategy_alt.txt" = cùng nghĩa, khác lời (kiểm độ vững)
+    "llm_show_T": True,          # #19: False = prompt chỉ ghi "QUARTER t", không cho biết kỳ cuối
+    "s1_rivals": "all",          # #4: "all" = mọi đối thủ còn hoạt động; "main" = 5 DN chính + 1 dòng TB DN nhỏ
+    "llm_retry_feedback": False, # #13: True = khi gọi lại, báo cho Qwen biết lần trước sai định dạng ở đâu
+    "rsi_locked_rules": False,   # #10: True = luật + định dạng khóa (base_strategy_file), vòng ngoài chỉ viết phần chiến lược
+    "rsi_outer_info": "own",     # #17: "own" = chỉ số liệu của hãng; "full" = thêm đối thủ (S1), chi phí, ghi chú, lịch sử bản
+    "rsi_diagnostics": False,    # #9: True = thêm khối nhận xét tính sẵn (diagnostics.py) vào prompt vòng ngoài
+    "rsi_blind": False,          # #6: True = đối chứng "viết lại mù": vòng ngoài không thấy kết quả và grade
+    "rsi_archive_size": 6,       # #17: số bản gần nhất trong lịch sử bản (khi rsi_outer_info = "full")
+    "rsi_notes_chars": 400,      # #17: cắt mỗi PLANS/INSIGHTS còn tối đa bấy nhiêu ký tự trong prompt vòng ngoài
 }
 
 # ---------------------------------------------------------------- cài đặt gọi API (không thuộc CT; chưa chốt)
@@ -112,6 +123,14 @@ LLM = {
     "claude_key_env": "AWS_BEARER_TOKEN_BEDROCK",   # Bedrock API key (ABSK...); với "anthropic": "ANTHROPIC_API_KEY"
     "claude_temperature": None,                 # None = không gửi tham số
     "claude_max_tokens": 4000,
+    # #0, #8 (PROBLEMS_ALL_QWEN.md, chưa chốt): model viết lại chiến lược (vòng ngoài RSI).
+    "rsi_outer_provider": "claude",             # "claude" (cách cũ) | "qwen" (cùng server/model với vòng trong)
+    "rsi_outer_max_tokens": 8000,               # chỉ dùng khi "qwen"; gồm cả token suy luận; server tối đa 8192
+    "rsi_outer_temperature": 0.2,               # chỉ dùng khi "qwen"; None = không gửi
+    "rsi_outer_extra_body": {"chat_template_kwargs": {"enable_thinking": False}},  # chỉ khi "qwen"
+                                                # Thử thật 19/12/2026: bật suy luận (True) thì 11/11 lần viết lại
+                                                # dùng hết 8000 token mà chưa viết xong (server tối đa 8192) -> tắt.
+                                                # Tắt: 3/3 lần xong trong 2–5 giây, 650–1300 token.
     "timeout_s": 120,
     "net_retries": 5,                           # lỗi mạng / rate limit / 5xx (tách khỏi max_retries)
     "backoff_max_s": 30,                        # thời gian chờ tối đa giữa hai lần thử lại (giây)
@@ -194,4 +213,9 @@ if __name__ == "__main__":
     assert PARAMS["m_cap_base"] in ("last_revenue", "last_positive_revenue")
     assert sorted(RSI_FIRMS_B50 + STATIC_FIRMS_B50) == sorted(MAIN_FIRMS)
     assert PARAMS["llm_memory_periods"] >= 0
+    assert (PROMPTS_DIR / PARAMS["base_strategy_file"]).exists()
+    assert PARAMS["s1_rivals"] in ("all", "main")
+    assert PARAMS["rsi_outer_info"] in ("own", "full")
+    assert PARAMS["rsi_archive_size"] >= 1 and PARAMS["rsi_notes_chars"] >= 1
+    assert LLM["rsi_outer_provider"] in ("claude", "qwen")
     print("PASS config.py")
