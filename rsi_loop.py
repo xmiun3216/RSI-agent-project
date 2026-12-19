@@ -38,17 +38,29 @@ Sửa 19/12/2026 theo PROBLEMS_ALL_QWEN.md (đều là cờ trong config, CHƯA 
 - #9 rsi_diagnostics: thêm nhận xét tính sẵn (diagnostics.py).
 - #6 rsi_blind: đối chứng "viết lại mù": vòng ngoài chỉ thấy chiến lược, không thấy kết quả, grade, lịch sử.
 Khi bật #10, #17 hoặc #9: dùng prompts/rsi_outer_v2.txt; #6: prompts/rsi_outer_blind.txt; còn lại: rsi_outer.txt.
+- #1, #18, #11 rsi_grade = "replay": bản đang chạy luôn là bản tốt nhất. Cuối mỗi chu kỳ:
+  (1) chạy lại (replay.py) bản tốt nhất rsi_replay_runs lần trên rsi_replay_window kỳ vừa qua (hãng khác giữ hành
+  động thật, không nhiễu cầu); (2) vòng ngoài viết rsi_n_candidates bản mới từ bản tốt nhất; (3) chạy lại mỗi bản
+  mới như (1); (4) bản mới có TB cao nhất được giữ nếu TB(mới) − TB(tốt nhất) > rsi_accept_se × SE của hiệu,
+  rồi chạy thật ở chu kỳ sau; không thì bản tốt nhất chạy tiếp. Grade = LN TB của chính hãng (không trừ DN nhỏ).
+  Runner phải truyền end_of_cycle(history, replay=Window). Lần chạy lại không ghi vào bộ nhớ, llm_calls.jsonl
+  hay memory/ của agent; lời gọi của nó ghi riêng vào replay_calls.jsonl, kết quả vào rsi_replay.jsonl.
+  Dòng rsi_log ở chế độ này: version/grade = bản MỚI được chấm (bản chọn, nếu nhiều bản), rewrite_base = bản tốt
+  nhất lúc đó, accepted = bản mới có được giữ không.
 """
 from __future__ import annotations
 
+import copy
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import config as cfg
 import diagnostics
-from llm_agent import (StaticLLMAgent, _fmt, _json_objects, append_jsonl, make_claude_client, make_qwen_client,
-                       small_firm_average)
+import replay as rp
+from llm_agent import (StaticLLMAgent, _fmt, _json_objects, append_jsonl, llm_slot, make_claude_client,
+                       make_qwen_client, small_firm_average)
 
 OUTER_TOKENS = {"<<VERSION>>", "<<STRATEGY>>", "<<START_T>>", "<<END_T>>", "<<RESULTS>>",
                 "<<GRADE>>", "<<BEST_VERSION>>", "<<BEST_GRADE>>", "<<GRADE_DEF>>", "<<NOTE>>"}
@@ -62,7 +74,13 @@ FORMAT_RULES_LOCKED = ("- The fixed rules above are added automatically every qu
                        "Write only the strategy section: plain instructions addressed to the executive on how to "
                        "choose price, quantity and marketing.")
 EMPTY_STRATEGY = "(empty: there is no strategy yet; the executive follows only the fixed rules)"
-GRADES = ("mean_profit_cycle", "relative_small_mean")
+GRADES = ("mean_profit_cycle", "relative_small_mean", "replay")
+# #11: hướng viết của từng bản khi rsi_n_candidates > 1 (bản thứ k dùng hướng k mod 3); 1 bản thì không thêm câu nào
+CANDIDATE_MODES = (
+    "Approach for this version: keep what works in the current strategy and make small, careful improvements.",
+    "Approach for this version: find the biggest weakness shown by the results and change the strategy to fix it.",
+    "Approach for this version: try a clearly different approach from the current strategy.",
+)
 RULES = ("revert_to_best", "rewrite_from_best")
 REQUIRED_IN_STRATEGY = ("price", "quantity", "marketing", "PLANS", "INSIGHTS", "JSON")
 BAD_STOP = ("max_tokens", "refusal")       # stop_reason của Claude khiến chiến lược không dùng được
@@ -165,6 +183,7 @@ class RSIAgent(StaticLLMAgent):
         self.version_info: dict[int, dict] = {0: {"base": None, "changes": "starting strategy"}}   # #17
         self.rejected: set[int] = set()                          # #17: các bản đã bị loại
         self._rivals_seen: dict[int, dict] = {}                  # #17: đối thủ agent đã thấy (S1), theo kỳ
+        self._snap: dict[int, tuple] = {}                        # #1: (_neg_streak, exited) trước kỳ t, cho replay
         self._write_strategy(0)
 
     # ---- tệp chiến lược
@@ -179,6 +198,9 @@ class RSIAgent(StaticLLMAgent):
 
     # ---- vòng trong
     def decide(self, obs, t):
+        self._snap[t] = (self._neg_streak, self.exited)          # #1: trạng thái trước kỳ t để chạy lại
+        keep_t = t - max(cfg.PARAMS["rsi_replay_window"], cfg.PARAMS["rsi_cycle"]) - 1
+        self._snap = {q: v for q, v in self._snap.items() if q >= keep_t}
         self._s1 = self._s1 or ("rivals" in obs)
         if "rivals" in obs:                                      # #17: obs kỳ t cho biết đối thủ ở kỳ t − 1
             rv = obs["rivals"]
@@ -251,7 +273,13 @@ class RSIAgent(StaticLLMAgent):
             for r in rows)
 
     def _fill_scalars(self, tpl, rows, version, grade, start_t, end_t, base) -> str:
-        if cfg.PARAMS["rsi_grade"] == "relative_small_mean":
+        if cfg.PARAMS["rsi_grade"] == "replay":
+            P = cfg.PARAMS
+            gdef = (f"average profit per quarter of your firm (VND) when the executive replays the last "
+                    f"{P['rsi_replay_window']} quarters with this strategy, starting from the same position: the other "
+                    f"firms do exactly what they really did and there are no random changes in demand; averaged over "
+                    f"{P['rsi_replay_runs']} replays. A new version is kept only if it beats the best version clearly")
+        elif cfg.PARAMS["rsi_grade"] == "relative_small_mean":
             gdef = ("average profit per quarter of your firm minus the average profit per quarter of one "
                     "typical small firm in the same market and the same quarters (VND); this removes market-wide "
                     "ups and downs such as seasons")
@@ -316,13 +344,15 @@ class RSIAgent(StaticLLMAgent):
         vs = sorted(self.grades)[-cfg.PARAMS["rsi_archive_size"]:]
         if self.best_version is not None and self.best_version not in vs:
             vs = [self.best_version] + vs
-        L = ["VERSION HISTORY (every version that has run, with its grade)"]
+        L = ["VERSION HISTORY (every version tested so far, with its replay grade)"
+             if cfg.PARAMS["rsi_grade"] == "replay" else "VERSION HISTORY (every version that has run, with its grade)"]
         for v in vs:
             g = self.grades[v]
             status = "best so far" if v == self.best_version else ("rejected" if v in self.rejected else "kept")
             info = self.version_info.get(v, {"base": None, "changes": ""})
             src = "starting strategy" if info["base"] is None else f"written from version {info['base']}"
-            L.append(f"- version {v} ({status}): grade {_fmt(sum(g) / len(g))} (mean of {len(g)} cycle(s)); "
+            unit = "replay test(s)" if cfg.PARAMS["rsi_grade"] == "replay" else "cycle(s)"
+            L.append(f"- version {v} ({status}): grade {_fmt(sum(g) / len(g))} (mean of {len(g)} {unit}); "
                      f"{src}; changes: {info['changes'] or 'not stated'}")
         return "\n".join(L)
 
@@ -386,7 +416,8 @@ class RSIAgent(StaticLLMAgent):
             return {"text": text, "tokens_in": 0, "tokens_out": 0, "model": "mock"}
         if self.claude_client is None:
             self.claude_client = make_outer_client()      # tạo 1 lần từ cfg.LLM (#0); thiếu khóa thì RuntimeError
-        resp = self.claude_client(prompt)
+        with llm_slot():                              # #14: giới hạn số lời gọi cùng lúc
+            resp = self.claude_client(prompt)
         if not isinstance(resp, dict) or "text" not in resp:
             raise TypeError("claude_client phải trả dict có khóa 'text'")
         return resp
@@ -423,9 +454,130 @@ class RSIAgent(StaticLLMAgent):
         raise RuntimeError(f"{self.fp.id} sau kỳ {end_t}: LLM vòng ngoài trả chiến lược sai định dạng "
                            f"{n_attempts} lần. Lỗi cuối: {err}")
 
-    def end_of_cycle(self, history) -> dict:
-        """CT9: chấm chu kỳ vừa xong, quyết định bản chạy chu kỳ sau. Trả dòng rsi_log."""
+    # ---- #1: chấm bằng chạy lại
+    def _replay_agent(self, text: str, start_t: int, tag: dict, sink: list):
+        """Bản sao chỉ để chạy lại: chiến lược text, bộ nhớ như đầu cửa sổ, không ghi log/bộ nhớ của agent thật.
+        Dòng log lời gọi gom vào sink (ghi ra file sau, theo thứ tự cố định)."""
+        if not self.mock and self.client is None:
+            self.client = make_qwen_client()                     # dùng chung 1 client với agent thật
+        rep = copy.copy(self)
+        rep.strategy = text
+        rep.log_dir = None
+        rep.memory = [m for m in self.memory if m["t"] < start_t]
+        rep._last_obs = None
+        rep._neg_streak, rep.exited = self._snap.get(start_t, (0, False))
+
+        def log(t, attempt, prompt, resp, parsed, error, latency):
+            sink.append({**tag, "t": t, "firm_id": self.fp.id, "attempt": attempt, "response": resp.get("text"),
+                         "parsed": parsed, "error": error, "tokens_in": resp.get("tokens_in"),
+                         "tokens_out": resp.get("tokens_out"), "latency_s": round(latency, 6),
+                         "model": resp.get("model")})
+        rep._log_call = log
+        return rep
+
+    def replay_many(self, versions: list[int], win: "rp.Window", end_t: int) -> dict[int, list[float]]:
+        """#1: grade replay của các bản: mỗi bản rsi_replay_runs lần, mỗi lần = LN TB của hãng trên cửa sổ.
+        Các lần chạy lại độc lập nên gửi song song, tối đa rsi_replay_workers lần cùng lúc (1 = lần lượt như cũ);
+        trong 1 lần, các kỳ vẫn đi tuần tự. Log ghi sau, theo thứ tự (bản, lần), nên file giống hệt chạy lần lượt."""
+        jobs = [(v, k) for v in versions for k in range(cfg.PARAMS["rsi_replay_runs"])]
+        sinks = {j: [] for j in jobs}
+        reps = {j: self._replay_agent(self.versions[j[0]], win.start_t,     # tạo ở luồng chính (client dùng chung)
+                                      {"end_t": end_t, "version": j[0], "run": j[1] + 1}, sinks[j]) for j in jobs}
+
+        def one(j):
+            outs = rp.replay(win, lambda obs, t, a=reps[j]: StaticLLMAgent.decide(a, obs, t))
+            return rp.own_profit(outs, win.firm)
+        n = min(cfg.PARAMS.get("rsi_replay_workers", 1), len(jobs))
+        try:
+            if n <= 1:
+                scores = [one(j) for j in jobs]
+            else:
+                with ThreadPoolExecutor(max_workers=n) as ex:
+                    scores = list(ex.map(one, jobs))
+        finally:                                                 # ghi cả khi lỗi (để biết lời gọi nào đã chạy)
+            if self.log_dir is not None:
+                for j in jobs:
+                    for rec in sinks[j]:
+                        append_jsonl(self.log_dir / "replay_calls.jsonl", rec)
+        out: dict[int, list[float]] = {v: [] for v in versions}
+        for (v, _), sc in zip(jobs, scores):
+            out[v].append(sc)
+        return out
+
+    def replay_scores(self, version: int, win: "rp.Window", end_t: int) -> list[float]:
+        return self.replay_many([version], win, end_t)[version]
+
+    def _end_of_cycle_replay(self, rows, win) -> dict:
+        P = cfg.PARAMS
+        start_t, end_t = int(min(r["t"] for r in rows)), int(max(r["t"] for r in rows))
+        self.cycle += 1
+        base = self.version                                       # luôn là bản tốt nhất
+        if self.best_version is None:
+            self.best_version = base
+        gone = self.exited or not bool(rows[-1].get("active", True))
+        live = sum(float(r["profit"]) for r in rows) / len(rows)
+        rec = {"firm_id": self.fp.id, "cycle": self.cycle, "version": base, "grade": None,
+               "best_version": self.best_version, "best_grade": self.best_grade, "accepted": True,
+               "next_version": None, "rewrite_base": None, "strategy_path": self._strategy_path(base),
+               "start_t": start_t, "end_t": end_t}
+        if not (end_t >= cfg.T or gone):                           # còn kỳ để chạy bản mới
+            if win is None:
+                raise ValueError("rsi_grade = replay: runner phải truyền end_of_cycle(history, replay=Window)")
+            if win.end_t != end_t:
+                raise ValueError(f"cửa sổ replay kết thúc ở kỳ {win.end_t}, chu kỳ ở kỳ {end_t}")
+            b_runs = self.replay_scores(base, win, end_t)
+            b_mean, b_se = rp.mean_se(b_runs)
+            self.grades.setdefault(base, []).append(b_mean)
+            self.best_grade = b_mean
+            self._outer_base = base
+            prompt = self.outer_prompt(rows, base, b_mean, start_t, end_t, base)
+            n = P["rsi_n_candidates"]
+            new = []                                              # viết hết các bản trước, rồi chạy lại cùng lúc
+            for k in range(n):
+                text, changes = self._rewrite(prompt if n == 1 else prompt + "\n\n" + CANDIDATE_MODES[k % 3], end_t)
+                v = max(self.versions) + 1
+                self.versions[v] = text
+                self.version_info[v] = {"base": base, "changes": changes}
+                self._write_strategy(v)
+                if changes and self.log_dir is not None:
+                    append_jsonl(self.log_dir / "rsi_changes.jsonl",
+                                 {"firm_id": self.fp.id, "version": v, "base": base, "end_t": end_t,
+                                  "changes": changes})
+                new.append(v)
+            scores = self.replay_many(new, win, end_t)
+            cands = [(v, scores[v]) + rp.mean_se(scores[v]) for v in new]
+            v, runs, c_mean, c_se = max(cands, key=lambda c: c[2])
+            diff, thr = c_mean - b_mean, P["rsi_accept_se"] * (b_se ** 2 + c_se ** 2) ** 0.5
+            accepted = diff > thr
+            for cv, _, cm, _ in cands:
+                self.grades[cv] = [cm]
+                if cv != v or not accepted:
+                    self.rejected.add(cv)
+            if accepted:
+                self.best_version, self.best_grade = v, c_mean
+            nxt = self.best_version
+            self.version, self.strategy = nxt, self.versions[nxt]
+            rec.update({"version": v, "grade": c_mean, "best_version": self.best_version,
+                        "best_grade": self.best_grade, "accepted": accepted, "next_version": nxt,
+                        "rewrite_base": base, "strategy_path": self._strategy_path(v)})
+            if self.log_dir is not None:
+                append_jsonl(self.log_dir / "rsi_replay.jsonl", {
+                    "firm_id": self.fp.id, "cycle": self.cycle, "start_t": start_t, "end_t": end_t,
+                    "window_start": win.start_t, "live_profit_mean": live,
+                    "base": base, "base_runs": b_runs, "base_mean": b_mean, "base_se": b_se,
+                    "candidates": [{"version": cv, "runs": cr, "mean": cm, "se": cs} for cv, cr, cm, cs in cands],
+                    "chosen": v, "diff": diff, "threshold": thr, "accepted": accepted, "next_version": nxt})
+        self.rsi_log.append(rec)
+        if self.log_dir is not None:
+            append_jsonl(self.log_dir / "rsi_log.jsonl", rec)
+        return rec
+
+    def end_of_cycle(self, history, replay: "rp.Window | None" = None) -> dict:
+        """CT9: chấm chu kỳ vừa xong, quyết định bản chạy chu kỳ sau. Trả dòng rsi_log.
+        replay: cửa sổ chạy lại (chỉ cần khi rsi_grade = "replay", #1)."""
         rows = _as_rows(history)
+        if cfg.PARAMS["rsi_grade"] == "replay":
+            return self._end_of_cycle_replay(rows, replay)
         grade = self.grade(rows)
         start_t, end_t = int(min(r["t"] for r in rows)), int(max(r["t"] for r in rows))
         ran = self.version
@@ -916,14 +1068,161 @@ def _selftest_fixes():
     assert ag.outer_prompt(rows, 0, 115.0, 1, 4) == ag._build_outer_prompt(rows, 0, 115.0, 1, 4)
 
 
+def _selftest_replay():
+    """#1, #11, #18: chấm bằng chạy lại. Qwen giả: giá = số sau "SET PRICE" trong chiến lược (không có thì 100)."""
+    import json
+    import tempfile
+    import numpy as np
+    import calibration
+    import market
+    from rule_agents import MainFirmDummy, SmallFirmRule
+    firms, mkt0, _ = calibration.calibrate()
+    jl = lambda p: [json.loads(l) for l in open(p, encoding="utf-8")] if Path(p).exists() else []
+
+    def sim(d, outer_texts, noise=True, scen="S1", slow=None, **flags):
+        mkt = copy.copy(mkt0)
+        if not noise:
+            mkt.sigma_xi = 0.0
+        env = market.Env.from_params(firms, mkt)
+        fp = firms[0]
+        inner_prompts, outer_prompts = [], []
+        def inner(prompt):
+            if slow is not None:
+                slow()
+            inner_prompts.append(prompt)
+            m = re.search(r"SET PRICE (\d+)", prompt)
+            price = float(m.group(1)) if m else 100.0
+            mq = re.search(r"SET QTY ([0-9.]+)", prompt)                  # hệ số × sản lượng 2025
+            qty = fp.q2025 * (float(mq.group(1)) if mq else 1.0)
+            return {"text": json.dumps({"price": price, "quantity": qty, "marketing": 0.0,
+                                        "PLANS": "p", "INSIGHTS": "i"}), "model": "fake"}
+        it = iter(outer_texts)
+        def outer(prompt):
+            outer_prompts.append(prompt)
+            return {"text": next(it), "model": "fake-outer"}
+        with _Params(rsi_grade="replay", rsi_locked_rules=True, rsi_outer_info="full", **flags):
+            ag = RSIAgent(fp, mkt, log_dir=d, client=inner, claude_client=outer)
+            agents = [ag] + [MainFirmDummy(f, mkt) if f.id in cfg.MAIN_FIRMS else SmallFirmRule(f, mkt)
+                             for f in firms[1:]]
+            state, out, rng = market.init_state(firms), None, np.random.default_rng(1)
+            buf, hist, live = rp.Buffer(cfg.PARAMS["rsi_replay_window"]), [], []
+            for t in range(1, cfg.T + 1):
+                obs = [market.build_observation(i, scen, state, out, true_index=(agents[i].kind == "rule"))
+                       for i in range(cfg.N_FIRMS)]
+                acts = [a.decide(o, t) for a, o in zip(agents, obs)]
+                buf.push(t, state, out, acts)
+                state, out = market.step(env, state, acts, t, rng)
+                live.append(out["profit"][0])
+                hist.append(_row(t, out["profit"][0], active=bool(out["active"][0])))
+                if t % cfg.PARAMS["rsi_cycle"] == 0:
+                    ag.end_of_cycle(hist[-4:], replay=buf.window(env, scen, 0, t))
+        return ag, live, inner_prompts, outer_prompts
+
+    lose = "CHANGES: cut price\nSET PRICE 70"                       # bán đúng lượng cũ ở giá 70: chắc chắn lỗ hơn
+    better = "CHANGES: produce less\nSET QTY 0.95"                 # thử trước: hơn bản đang chạy rõ
+    texts = [lose, better, lose, "CHANGES: produce more\nSET QTY 1.1"] + [lose] * 10
+    with tempfile.TemporaryDirectory() as d:
+        ag, live, inner_p, outer_p = sim(Path(d), texts, noise=False, rsi_replay_runs=2)
+        reps = jl(Path(d) / "rsi_replay.jsonl")
+        n_cyc = (cfg.T - 1) // cfg.PARAMS["rsi_cycle"]
+        assert len(reps) == n_cyc == len(outer_p)
+        for r in reps:
+            assert r["base_se"] == 0 and len(set(r["base_runs"])) == 1      # Qwen giả tất định: 2 lần như nhau
+            assert r["accepted"] == (r["diff"] > 0) and r["threshold"] == 0
+            assert r["next_version"] == (r["chosen"] if r["accepted"] else r["base"])
+            # không nhiễu cầu: chạy lại bản đang chạy = đúng LN thật của chu kỳ đó
+            assert abs(r["base_mean"] - r["live_profit_mean"]) <= 1e-6 * abs(r["live_profit_mean"])
+        assert not reps[0]["accepted"] and reps[0]["candidates"][0]["mean"] < reps[0]["base_mean"]
+        assert reps[1]["accepted"] and reps[1]["next_version"] == reps[1]["chosen"] == 2
+        assert not reps[3]["accepted"] and ag.best_version == 2
+        # bản được giữ chạy thật ở chu kỳ sau; bản bị loại không bao giờ chạy thật
+        for r in reps:
+            nxt = [p for p in inner_p if f"=== QUARTER {r['end_t'] + 1} " in p]
+            body = ag.versions[r["next_version"]]
+            assert nxt and (body.strip() == "" or body.strip() in nxt[0])      # [0] = lần chạy thật (trước replay)
+        live_p = [c["prompt"] for c in jl(Path(d) / "llm_calls.jsonl") if c["model"] == "fake"]
+        assert not any("SET PRICE 70" in p or "SET QTY 1.1" in p for p in live_p)     # bản thua không chạy thật
+        assert sum("SET QTY 0.95" in p for p in live_p) == cfg.T - 8                 # bản 2 chạy từ kỳ 9
+        assert any("SET PRICE 70" in p for p in inner_p)                              # nhưng đã được chạy lại
+        log = jl(Path(d) / "rsi_log.jsonl")
+        assert [tuple(x) for x in log] == [LOG_FIELDS] * len(log) and len(log) == cfg.T // cfg.PARAMS["rsi_cycle"]
+        assert [x["accepted"] for x in log[:n_cyc]] == [r["accepted"] for r in reps]
+        # lần chạy lại không vào bộ nhớ, llm_calls.jsonl, memory/ của agent
+        assert len(ag.memory) == cfg.T and len(jl(Path(d) / "memory" / "HT1.jsonl")) == cfg.T
+        calls = jl(Path(d) / "llm_calls.jsonl")
+        assert sum(1 for c in calls if c["model"] == "fake") == cfg.T
+        rc = jl(Path(d) / "replay_calls.jsonl")
+        assert len(rc) == n_cyc * 2 * 2 * cfg.PARAMS["rsi_replay_window"] and "prompt" not in rc[0]
+        assert "replay test(s)" in outer_p[1] and "replays the last 4 quarters" in outer_p[0]
+        assert "(rejected): grade" in outer_p[1] and "SET PRICE" not in outer_p[0].split("CURRENT STRATEGY")[0]
+    # có nhiễu cầu, Qwen giả tất định: chạy lại vẫn ra 1 số (SE = 0), nhưng khác LN thật (thật có nhiễu)
+    with tempfile.TemporaryDirectory() as d:
+        sim(Path(d), texts, noise=True, rsi_replay_runs=1)
+        reps = jl(Path(d) / "rsi_replay.jsonl")
+        assert any(abs(r["base_mean"] - r["live_profit_mean"]) > 1e-3 * abs(r["live_profit_mean"]) for r in reps)
+    # #11: 3 bản mỗi chu kỳ, mỗi bản 1 hướng viết; chọn bản có TB cao nhất
+    with tempfile.TemporaryDirectory() as d:
+        many = ["CHANGES: a\nSET PRICE 70", "CHANGES: b\nSET QTY 0.95", "CHANGES: c\nSET QTY 0.9"] * 10
+        ag, _, _, outer_p = sim(Path(d), many, noise=False, rsi_replay_runs=1, rsi_n_candidates=3)
+        reps = jl(Path(d) / "rsi_replay.jsonl")
+        assert len(outer_p) == 3 * len(reps)
+        assert [m in p for m, p in zip(CANDIDATE_MODES, outer_p[:3])] == [True] * 3
+        for r in reps:
+            means = [c["mean"] for c in r["candidates"]]
+            assert len(means) == 3 and r["chosen"] == r["candidates"][int(np.argmax(means))]["version"]
+            assert all(c["version"] in ag.rejected for c in r["candidates"] if c["version"] != r["chosen"])
+        assert reps[0]["accepted"] and reps[0]["chosen"] == 2                # bản "b" (0,95) thắng ở chu kỳ đầu
+    # gửi song song (rsi_replay_workers): cùng kết quả, cùng file log (trừ thời gian), và thật sự chạy cùng lúc
+    import threading
+    state = {"now": 0, "peak": 0}
+    lock = threading.Lock()
+    def slow():
+        with lock:
+            state["now"] += 1
+            state["peak"] = max(state["peak"], state["now"])
+        time.sleep(0.003)
+        with lock:
+            state["now"] -= 1
+    strip = lambda rows: [{k: v for k, v in r.items() if k != "latency_s"} for r in rows]
+    got = {}
+    for w in (1, 4):
+        state["peak"] = 0
+        with tempfile.TemporaryDirectory() as d:
+            t0 = time.perf_counter()
+            _, live, _, _ = sim(Path(d), many, noise=True, slow=slow, rsi_replay_runs=3, rsi_n_candidates=2,
+                                rsi_replay_workers=w)
+            got[w] = (live, jl(Path(d) / "rsi_replay.jsonl"), strip(jl(Path(d) / "replay_calls.jsonl")),
+                      strip(jl(Path(d) / "llm_calls.jsonl")), jl(Path(d) / "rsi_log.jsonl"),
+                      state["peak"], time.perf_counter() - t0)
+    assert got[1][:5] == got[4][:5], "song song phải ra đúng kết quả và log như lần lượt"
+    assert got[1][5] == 1 and 1 < got[4][5] <= 4, (got[1][5], got[4][5])
+    # chu kỳ kết thúc đúng ở kỳ T: không viết, không chạy lại
+    with tempfile.TemporaryDirectory() as d, _Params(T=8):
+        sim(Path(d), texts, noise=False, rsi_replay_runs=1)
+        log = jl(Path(d) / "rsi_log.jsonl")
+        assert len(log) == 2 and len(jl(Path(d) / "rsi_replay.jsonl")) == 1
+        assert log[-1]["grade"] is None and log[-1]["next_version"] is None and log[-1]["end_t"] == 8
+    # thiếu cửa sổ: báo lỗi rõ
+    with _Params(rsi_grade="replay"):
+        ag = RSIAgent(firms[0], mkt0, mock=True)
+        try:
+            ag.end_of_cycle(_cycle(1, [100] * 4))
+            raise AssertionError
+        except ValueError as e:
+            assert "replay=Window" in str(e)
+
+
 def _selftest():
     with _Params(T=20, rsi_grade="mean_profit_cycle", rsi_rule="revert_to_best"):
         _selftest_old()
     _selftest_new()
     _selftest_fixes()
+    _selftest_replay()
     print("PASS rsi_loop.py  (luật cũ: grade 102,5, quay về bản tốt nhất, 20 kỳ S1/S2; "
           "luật mới: grade tương đối, TB thay max, bản thua thì viết ngay từ bản tốt nhất; "
-          "cờ 19/12: Qwen vòng ngoài, luật khóa, thông tin đủ, nhận xét, lịch sử bản, viết mù)")
+          "cờ 19/12: Qwen vòng ngoài, luật khóa, thông tin đủ, nhận xét, lịch sử bản, viết mù; "
+          "chấm bằng chạy lại: bản chạy lại = LN thật khi không nhiễu, giữ khi hơn > k·SE, nhiều bản, "
+          "gửi song song ra đúng kết quả như lần lượt)")
 
 
 if __name__ == "__main__":
