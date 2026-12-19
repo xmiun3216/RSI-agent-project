@@ -127,6 +127,15 @@ PARAMS = {
     "deviate_drop": 10.0,
 }
 
+# ---------------------------------------------------------------- cú sốc (env_shocks.py đọc; ngoài sheet)
+# Mỗi lịch: hệ số nhân áp trong các kỳ start..end (tính cả hai đầu), ngoài khoảng đó mọi hệ số = 1.
+# cost_up: chi phí đầu vào tăng cho cả 50 hãng, 8 quý 17-24, rồi trở lại bình thường (nhóm chốt 12/2026).
+#   Bắt đầu ở quý 17 = ngay sau lần RSI viết lại cuối quý 16. Mức +10% chưa chốt.
+SHOCKS = {
+    "none": None,
+    "cost_up": {"start": 17, "end": 24, "cost_mult": 1.10},
+}
+
 # ---------------------------------------------------------------- cài đặt gọi API (không thuộc CT; chưa chốt)
 # Khóa API KHÔNG ghi ở đây: chỉ ghi tên biến môi trường.
 LLM = {
