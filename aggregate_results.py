@@ -3,6 +3,11 @@
 Chỉ đọc thư mục log, chỉ ghi thư mục kết quả. Chạy lại ra đúng bộ file cũ. Không tính metric của sheet
 (CT14, 16, 17, 18 làm sau). Tên file và tên cột theo docs/HUONG_DAN_CODE.md.
 
+Thêm 19/12/2026 (PROBLEMS_ALL_QWEN.md #1, #6, #7, #15, #21; CHƯA CHỐT): run_index.csv thêm cột nhánh, preset,
+bộ B50, ép giá, T, model viết lại / model server, thời điểm, số lời gọi chạy lại; llm_summary.csv thêm lời gọi chạy
+lại; file mới replay_summary.csv (chấm bằng chạy lại) và cell_summary.csv (TB, SE, KTC 95% qua seed của từng ô).
+Vẫn không tính metric của sheet.
+
 Chạy:  python aggregate_results.py                       # logs/ -> results/, bỏ run --mock
        python aggregate_results.py --logs result_3.2/logs --out result_3.2/aggregate
 """
@@ -21,10 +26,20 @@ import config as cfg
 LOG_COLS = ["t", "firm_id", "kind", "price", "quantity", "marketing", "D", "B", "I",
             "profit", "equity", "active", "share", "p_nash", "P_bar", "P_tilde", "Q", "CS"]
 INDEX_COLS = ["run", "cell", "case", "scenario", "seed", "shock", "noise", "periods", "status",
-              "runtime_s", "api_cost_usd", "git_commit", "log_dir"]
+              "runtime_s", "api_cost_usd", "git_commit", "log_dir",
+              "arm", "preset", "b50_set", "deviate", "T", "rewrite_model", "server_models", "started_at",
+              "replay_calls"]
 RUN_COLS = ["run", "cell", "case", "scenario", "seed", "shock", "noise"]
-LLM_COLS = ["run", "firm_id", "calls", "retries", "parse_errors", "tokens_in", "tokens_out", "cost_usd"]
+LLM_COLS = ["run", "firm_id", "calls", "retries", "parse_errors", "tokens_in", "tokens_out", "cost_usd",
+            "replay_calls", "replay_tokens_in", "replay_tokens_out"]
 RSI_COLS = ["run", "firm_id", "cycle", "version", "grade", "accepted", "start_t"]
+REPLAY_COLS = ["run", "firm_id", "cycle", "start_t", "end_t", "window_start", "live_profit_mean", "base",
+               "base_mean", "base_se", "n_candidates", "chosen", "chosen_mean", "chosen_se", "diff", "threshold",
+               "accepted"]
+CELL_COLS = ["cell", "n_seeds", "variable", "mean", "se", "ci95_low", "ci95_high"]
+# t(0,975; df) cho KTC 95% qua seed; df > 30 dùng 1,96
+_T975 = [12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.201, 2.179, 2.160, 2.145, 2.131,
+         2.120, 2.110, 2.101, 2.093, 2.086, 2.080, 2.074, 2.069, 2.064, 2.060, 2.056, 2.052, 2.048, 2.045, 2.042]
 
 
 def _jsonl(p: Path) -> list[dict]:
@@ -78,6 +93,11 @@ def index_runs(logs: Path, include_mock: bool = False) -> pd.DataFrame:
                      "status": status, "runtime_s": meta.get("runtime_s"),
                      "api_cost_usd": None,            # chưa có bảng giá API trong config (chưa chốt)
                      "git_commit": meta.get("git_commit"), "log_dir": str(d.as_posix()),
+                     "arm": meta.get("g2_step"), "preset": meta.get("preset"), "b50_set": meta.get("b50_set"),
+                     "deviate": ("{}@{}".format(*meta["deviate"]) if meta.get("deviate") else None),
+                     "T": T, "rewrite_model": meta.get("rewrite_model"),
+                     "server_models": ";".join(meta.get("server_models") or []) or None,
+                     "started_at": meta.get("started_at"), "replay_calls": meta.get("replay_calls"),
                      "_issues": "; ".join(issues)})
     return pd.DataFrame(rows, columns=INDEX_COLS + ["_issues"])
 
@@ -97,14 +117,18 @@ def summarize_llm(index: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for _, r in index.iterrows():
         calls = _jsonl(Path(r["log_dir"]) / "llm_calls.jsonl")
+        reps = _jsonl(Path(r["log_dir"]) / "replay_calls.jsonl")
         for fid in [f for f in cfg.MAIN_FIRMS if any(c["firm_id"] == f for c in calls)]:
             c = [x for x in calls if x["firm_id"] == fid]
+            rc = [x for x in reps if x["firm_id"] == fid]
             rows.append({"run": r["run"], "firm_id": fid, "calls": len(c),
                          "retries": sum(1 for x in c if x["attempt"] > 1),
                          "parse_errors": sum(1 for x in c if x["error"]),
                          "tokens_in": sum(x.get("tokens_in") or 0 for x in c),
                          "tokens_out": sum(x.get("tokens_out") or 0 for x in c),
-                         "cost_usd": None})
+                         "cost_usd": None, "replay_calls": len(rc),
+                         "replay_tokens_in": sum(x.get("tokens_in") or 0 for x in rc),
+                         "replay_tokens_out": sum(x.get("tokens_out") or 0 for x in rc)})
     return pd.DataFrame(rows, columns=LLM_COLS)
 
 
@@ -116,6 +140,54 @@ def summarize_rsi(index: pd.DataFrame) -> pd.DataFrame:
                          "version": x["version"], "grade": x["grade"], "accepted": x["accepted"],
                          "start_t": x["start_t"]})
     return pd.DataFrame(rows, columns=RSI_COLS)
+
+
+def summarize_replay(index: pd.DataFrame) -> pd.DataFrame:
+    """#1: mỗi lần chấm bằng chạy lại: grade bản tốt nhất, bản mới được chọn, hiệu, ngưỡng k·SE, giữ hay không."""
+    rows = []
+    for _, r in index.iterrows():
+        for x in _jsonl(Path(r["log_dir"]) / "rsi_replay.jsonl"):
+            ch = next(c for c in x["candidates"] if c["version"] == x["chosen"])
+            rows.append({"run": r["run"], "firm_id": x["firm_id"], "cycle": x["cycle"], "start_t": x["start_t"],
+                         "end_t": x["end_t"], "window_start": x["window_start"],
+                         "live_profit_mean": x["live_profit_mean"], "base": x["base"], "base_mean": x["base_mean"],
+                         "base_se": x["base_se"], "n_candidates": len(x["candidates"]), "chosen": x["chosen"],
+                         "chosen_mean": ch["mean"], "chosen_se": ch["se"], "diff": x["diff"],
+                         "threshold": x["threshold"], "accepted": x["accepted"]})
+    return pd.DataFrame(rows, columns=REPLAY_COLS)
+
+
+def summarize_cells(master: pd.DataFrame) -> pd.DataFrame:
+    """#7: mỗi run 1 giá trị (TB theo kỳ), rồi TB, SE, KTC 95% (phân phối t) qua các seed của cùng ô.
+    Đây chỉ là thống kê mô tả, không phải metric của sheet."""
+    if master.empty:
+        return pd.DataFrame(columns=CELL_COLS)
+    m = master.assign(label=master.run.map(_label))
+    main = m[m.firm_id.isin(cfg.MAIN_FIRMS)]
+    per_run = []
+    for (run, label), g in m.groupby(["run", "label"], sort=False):
+        gm = main[main.run == run]
+        act = gm[gm.active]
+        byt = g.drop_duplicates("t")
+        rec = {"label": label, "P_bar": byt.P_bar.mean(), "Q": byt.Q.mean(), "CS": byt.CS.mean(),
+               "price_main_mean": act.price.mean(),
+               "price_main_at_100_share": float((act.price.round(6) == 100.0).mean()) if len(act) else float("nan"),
+               "share_small": g[g.firm_id.isin(cfg.SMALL_FIRMS)].groupby("t").share.sum().mean()}
+        for f in cfg.MAIN_FIRMS:
+            rec[f"profit_{f}"] = gm[gm.firm_id == f].profit.mean()
+        per_run.append(rec)
+    pr = pd.DataFrame(per_run)
+    out = []
+    for label, g in pr.groupby("label", sort=True):
+        n = len(g)
+        for var in [c for c in pr.columns if c != "label"]:
+            x = g[var].dropna()
+            mean = float(x.mean()) if len(x) else float("nan")
+            se = float(x.std(ddof=1) / len(x) ** 0.5) if len(x) > 1 else float("nan")
+            tc = _T975[len(x) - 2] if 2 <= len(x) <= 31 else 1.96
+            out.append({"cell": label, "n_seeds": n, "variable": var, "mean": mean, "se": se,
+                        "ci95_low": mean - tc * se, "ci95_high": mean + tc * se})
+    return pd.DataFrame(out, columns=CELL_COLS)
 
 
 def describe_by_cell(master: pd.DataFrame) -> pd.DataFrame:
@@ -181,7 +253,9 @@ def plot_prices(desc: pd.DataFrame, out: Path) -> list[str]:
     return files
 
 
-def write_readme(out: Path, idx: pd.DataFrame, llm: pd.DataFrame, rsi: pd.DataFrame, n_strat: int, plots):
+def write_readme(out: Path, idx: pd.DataFrame, llm: pd.DataFrame, rsi: pd.DataFrame, n_strat: int, plots,
+                 rep: pd.DataFrame | None = None):
+    rep = rep if rep is not None else pd.DataFrame(columns=REPLAY_COLS)
     v = idx[INDEX_COLS].copy()
     lines = ["# Kết quả gộp (aggregate_results.py)", "",
              "File do `aggregate_results.py` sinh từ thư mục log; chạy lại ra đúng bộ file này. "
@@ -197,6 +271,9 @@ def write_readme(out: Path, idx: pd.DataFrame, llm: pd.DataFrame, rsi: pd.DataFr
     if len(rsi):
         lines += ["## RSI", "", f"{len(rsi)} chu kỳ đã chấm, {int(rsi.accepted.sum())} lần giữ, "
                   f"{int((~rsi.accepted).sum())} lần loại. Chiến lược: {n_strat} file trong `strategies/`.", ""]
+    if len(rep):
+        lines += ["## Chấm bằng chạy lại", "", f"{len(rep)} lần chấm, {int(rep.accepted.sum())} bản mới được giữ "
+                  f"(hiệu > ngưỡng k·SE), {int((~rep.accepted).sum())} bị loại. Chi tiết: `replay_summary.csv`.", ""]
     lines += ["## File", "", "| File | Nội dung |", "|---|---|",
               "| `run_index.csv` | mỗi run 1 dòng: trạng thái (done / partial / failed), số kỳ, thời gian, commit |",
               "| `master_periods.csv` | mọi dòng periods.csv, thêm cột run, cell, case, scenario, seed, shock, noise |",
@@ -204,6 +281,8 @@ def write_readme(out: Path, idx: pd.DataFrame, llm: pd.DataFrame, rsi: pd.DataFr
               "| `rsi_summary.csv` | mỗi (run, DN RSI, chu kỳ): bản chạy, grade, giữ/loại |",
               "| `descriptive_by_cell.csv` | theo (ô, kỳ): TB / min / max qua seed của giá, lợi nhuận từng DN chính, "
               "giá TB DN nhỏ, P̄, Q, thị phần, số DN đã rời |",
+              "| `replay_summary.csv` | mỗi lần chấm bằng chạy lại (#1): grade bản tốt nhất, bản mới, hiệu, ngưỡng, giữ/loại |",
+              "| `cell_summary.csv` | mỗi (ô, biến): TB, SE, KTC 95% qua seed của giá trị TB theo kỳ mỗi run |",
               "| `strategies/` | văn bản chiến lược RSI `{ô}_seed{n}_{DN}_v{k}.txt` |",
               "| `plots/{ô}.png` | giá 6 DN chính, giá TB DN nhỏ và P̄ theo kỳ |", ""]
     (out / "README.md").write_text("\n".join(lines), encoding="utf-8")
@@ -220,11 +299,14 @@ def aggregate(logs: Path = cfg.LOGS_DIR, out: Path = cfg.RESULTS_DIR, include_mo
     llm, rsi = summarize_llm(idx), summarize_rsi(idx)
     llm.to_csv(out / "llm_summary.csv", index=False)
     rsi.to_csv(out / "rsi_summary.csv", index=False)
+    rep = summarize_replay(idx)
+    rep.to_csv(out / "replay_summary.csv", index=False)
+    summarize_cells(master).to_csv(out / "cell_summary.csv", index=False)
     desc = describe_by_cell(master)
     desc.to_csv(out / "descriptive_by_cell.csv", index=False)
     n_strat = copy_strategies(idx, out)
     plots = plot_prices(desc, out) if len(desc) else []
-    write_readme(out, idx, llm, rsi, n_strat, plots)
+    write_readme(out, idx, llm, rsi, n_strat, plots, rep)
     return idx
 
 
@@ -251,7 +333,28 @@ def _selftest():
         aggregate(logs, out, include_mock=True)          # chạy lại ra đúng bộ file
         assert snap == {p.name: p.read_bytes() for p in out.iterdir() if p.is_file()}
         assert len(index_runs(logs)) == 1                # mặc định bỏ run --mock
-    print("PASS aggregate_results.py  (cột đúng quy định; gộp seed; chạy lại ra cùng file; bỏ run mock)")
+        cs = pd.read_csv(out / "cell_summary.csv")
+        assert list(cs.columns) == CELL_COLS
+        pb = cs[(cs.cell == "C3_mock") & (cs.variable == "P_bar")].iloc[0]
+        assert pb.n_seeds == 2 and pb.ci95_low <= pb["mean"] <= pb.ci95_high
+        one = pd.read_csv(out / "master_periods.csv").query("run == 'C3_seed0_mock'")
+        assert abs(cs[(cs.cell == "C3_mock") & (cs.variable == "P_bar")]["mean"].iloc[0]
+                   - (one.drop_duplicates("t").P_bar.mean()
+                      + pd.read_csv(out / "master_periods.csv").query("run == 'C3_seed1_mock'")
+                      .drop_duplicates("t").P_bar.mean()) / 2) < 1e-9
+        # preset qwen_fixed: bảng chạy lại, nhãn ô riêng, cột mới của run_index
+        rx.run("C3", 0, 3, out_root=logs, mock=True, preset="qwen_fixed", overrides={"T": 8})
+        idx = aggregate(logs, out, include_mock=True)
+        rep = pd.read_csv(out / "replay_summary.csv")
+        assert list(rep.columns) == REPLAY_COLS and len(rep) == 3 and set(rep.firm_id) == set(cfg.RSI_FIRMS_B50)
+        ri = pd.read_csv(out / "run_index.csv").set_index("run")
+        assert ri.at["C3-qwen_fixed_seed0_mock", "preset"] == "qwen_fixed" and ri.at["C3-qwen_fixed_seed0_mock", "T"] == 8
+        assert ri.at["C3-qwen_fixed_seed0_mock", "rewrite_model"].startswith("qwen:")
+        assert ri.at["C3-qwen_fixed_seed0_mock", "replay_calls"] == pd.read_csv(out / "llm_summary.csv").query(
+            "run == 'C3-qwen_fixed_seed0_mock'").replay_calls.sum() > 0
+        assert "C3-qwen_fixed_mock" in set(pd.read_csv(out / "cell_summary.csv").cell)
+    print("PASS aggregate_results.py  (cột đúng quy định; gộp seed; chạy lại ra cùng file; bỏ run mock; "
+          "KTC 95% qua seed; bảng chấm bằng chạy lại; nhãn preset)")
 
 
 if __name__ == "__main__":
