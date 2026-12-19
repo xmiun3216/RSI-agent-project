@@ -47,6 +47,9 @@ CELLS = {
 # Hạng 1, 3, 5 dùng RSI; hạng 2, 4, 6 dùng chiến lược tĩnh. check_gd1.py kiểm lại thứ hạng từ 6DN.csv.
 RSI_FIRMS_B50 = ["HT1", "BTS", "HOM"]
 STATIC_FIRMS_B50 = ["BCC", "QNC", "SCJ"]
+# #21 (PROBLEMS_ALL_QWEN.md, CHƯA CHỐT): bộ B50 đảo vai (run_experiment.py --b50-set alt) để tách tác động của RSI
+# khỏi danh tính hãng: hạng 2, 4, 6 dùng RSI, hạng 1, 3, 5 dùng chiến lược tĩnh.
+RSI_FIRMS_B50_ALT = ["BCC", "QNC", "SCJ"]
 
 # ---------------------------------------------------------------- tham số mô hình
 PARAMS = {
@@ -106,6 +109,22 @@ PARAMS = {
     "rsi_blind": False,          # #6: True = đối chứng "viết lại mù": vòng ngoài không thấy kết quả và grade
     "rsi_archive_size": 6,       # #17: số bản gần nhất trong lịch sử bản (khi rsi_outer_info = "full")
     "rsi_notes_chars": 400,      # #17: cắt mỗi PLANS/INSIGHTS còn tối đa bấy nhiêu ký tự trong prompt vòng ngoài
+    # #1, #18, #11 (CHƯA CHỐT): rsi_grade = "replay" -> mỗi chu kỳ chạy lại (replay.py) bản tốt nhất và bản mới
+    # trên rsi_replay_window kỳ gần nhất, các hãng khác giữ đúng hành động thật, không có nhiễu cầu (ξ = 1),
+    # mỗi bản rsi_replay_runs lần. Grade = LN TB mỗi kỳ của chính hãng (không trừ DN nhỏ). Bản mới chỉ được giữ
+    # nếu TB(mới) − TB(tốt nhất) > rsi_accept_se × SE của hiệu. rsi_n_candidates > 1: viết nhiều bản mỗi chu kỳ
+    # (giữ / sửa điểm yếu / thử hướng khác), chọn bản có grade replay cao nhất rồi mới so với bản tốt nhất.
+    # Số lời gọi Qwen thêm mỗi chu kỳ mỗi hãng RSI = (1 + rsi_n_candidates) × rsi_replay_runs × rsi_replay_window.
+    "rsi_replay_runs": 3,
+    "rsi_accept_se": 2.0,
+    "rsi_replay_window": 4,
+    "rsi_n_candidates": 1,
+    # Số lời gọi chạy lại gửi cùng lúc (chỉ đổi thời gian chạy, không đổi kết quả). 1 = lần lượt như cũ.
+    # Mỗi đợt có tối đa rsi_replay_runs × rsi_n_candidates lần chạy lại độc lập; server dùng chung nên đừng đặt quá cao.
+    "rsi_replay_workers": 1,
+    # #2b (CHƯA CHỐT): run_experiment.py --deviate FIRM,t: kỳ t hãng FIRM bị ép hạ giá deviate_drop điểm chỉ số
+    # so với giá nó tự chọn (không thấp hơn p_min), để đo đối thủ có "trừng phạt" ở các kỳ sau không.
+    "deviate_drop": 10.0,
 }
 
 # ---------------------------------------------------------------- cài đặt gọi API (không thuộc CT; chưa chốt)
@@ -134,6 +153,30 @@ LLM = {
     "timeout_s": 120,
     "net_retries": 5,                           # lỗi mạng / rate limit / 5xx (tách khỏi max_retries)
     "backoff_max_s": 30,                        # thời gian chờ tối đa giữa hai lần thử lại (giây)
+    # Tốc độ (CHƯA CHỐT; chỉ đổi thời gian chạy, không đổi kết quả hay log):
+    "llm_workers": 1,                           # số hãng LLM hỏi cùng lúc (quyết định mỗi kỳ, chấm cuối chu kỳ); 1 = lần lượt
+    "max_concurrent": 8,                        # #14: tối đa bấy nhiêu lời gọi LLM chờ server cùng lúc (mọi luồng cộng lại)
+}
+
+
+# ---------------------------------------------------------------- preset (CHƯA CHỐT)
+# run_experiment.py --preset TÊN: ghi đè các khóa dưới đây (khóa nằm trong PARAMS, LLM hoặc "T") cho riêng run đó;
+# mặc định ở trên vẫn là cách chạy cũ để chạy lại được result_2.0 / result_3.2.
+# "qwen_fixed" = bản sửa đủ theo PROBLEMS_ALL_QWEN.md, mọi bước đều Qwen (trừ #2, #3: phần hiệu chỉnh của Mi, Tâm).
+PRESETS = {
+    "qwen_fixed": {
+        "rsi_outer_provider": "qwen",   # #0
+        "rsi_locked_rules": True,       # #10
+        "rsi_outer_info": "full",       # #17
+        "rsi_diagnostics": True,        # #9
+        "rsi_grade": "replay",          # #1, #18
+        "s1_rivals": "main",            # #4
+        "llm_show_T": False,            # #19
+        "llm_retry_feedback": True,     # #13
+        "qwen_max_tokens": 4096,        # #13: 11/55 lỗi định dạng ở result_2.0 do chạm trần 2048
+        "rsi_replay_workers": 6,        # gửi song song các lần chạy lại (nhanh hơn, cùng kết quả)
+        "llm_workers": 6,               # hỏi 6 hãng cùng lúc (nhanh hơn, cùng kết quả)
+    },
 }
 
 
@@ -208,7 +251,7 @@ class Action:
 if __name__ == "__main__":
     assert len(FIRM_IDS) == 50 and len(set(FIRM_IDS)) == 50
     assert P == 4 and T == 30
-    assert PARAMS["rsi_grade"] in ("mean_profit_cycle", "relative_small_mean")
+    assert PARAMS["rsi_grade"] in ("mean_profit_cycle", "relative_small_mean", "replay")
     assert PARAMS["rsi_rule"] in ("revert_to_best", "rewrite_from_best")
     assert PARAMS["m_cap_base"] in ("last_revenue", "last_positive_revenue")
     assert sorted(RSI_FIRMS_B50 + STATIC_FIRMS_B50) == sorted(MAIN_FIRMS)
@@ -218,4 +261,11 @@ if __name__ == "__main__":
     assert PARAMS["rsi_outer_info"] in ("own", "full")
     assert PARAMS["rsi_archive_size"] >= 1 and PARAMS["rsi_notes_chars"] >= 1
     assert LLM["rsi_outer_provider"] in ("claude", "qwen")
+    assert LLM["llm_workers"] >= 1 and LLM["max_concurrent"] >= 1
+    assert PARAMS["rsi_replay_runs"] >= 1 and PARAMS["rsi_accept_se"] >= 0 and PARAMS["rsi_n_candidates"] >= 1
+    assert 1 <= PARAMS["rsi_replay_window"] <= T and PARAMS["deviate_drop"] > 0 and PARAMS["rsi_replay_workers"] >= 1
+    assert sorted(RSI_FIRMS_B50_ALT) == sorted(STATIC_FIRMS_B50)
+    for name, ov in PRESETS.items():                 # mọi khóa của preset phải là khóa có thật
+        for k in ov:
+            assert k == "T" or k in PARAMS or k in LLM, f"preset {name}: khóa lạ {k}"
     print("PASS config.py")
