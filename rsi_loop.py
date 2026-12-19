@@ -25,6 +25,19 @@ Khởi tạo: RSIAgent(fp, mkt, *, log_dir=None, mock=False, client=None, claude
   None và mock=False: tự tạo client Claude từ cfg.LLM (khóa lấy từ biến môi trường cfg.LLM["claude_key_env"]).
 Runner gọi end_of_cycle(history) sau mỗi rsi_cycle kỳ; history = list dict các dòng periods.csv của hãng này
 trong chu kỳ (DataFrame cũng được).
+
+Sửa 19/12/2026 theo PROBLEMS_ALL_QWEN.md (đều là cờ trong config, CHƯA CHỐT; mặc định = cách cũ):
+- #0, #8 cfg.LLM["rsi_outer_provider"] = "qwen": vòng ngoài dùng Qwen (make_outer_client), có rsi_outer_max_tokens,
+  rsi_outer_temperature, rsi_outer_extra_body (bật suy luận); phần suy luận ghi vào rsi_reasoning.jsonl.
+  Thuộc tính vẫn tên claude_client để checkpoint của run_experiment.py vẫn bỏ được client khi lưu.
+- #10 rsi_locked_rules: luật + định dạng (base_strategy_file) khóa; vòng ngoài chỉ viết mục chiến lược (v0 rỗng,
+  nên prompt vòng trong của v0 giống hệt cách cũ); kiểm tra chỉ còn "không rỗng".
+- #17 rsi_outer_info = "full": prompt vòng ngoài thêm K và chi phí, đối thủ (chỉ S1: 5 DN chính + TB DN nhỏ, lấy từ
+  chính obs agent đã thấy, nên không cần sửa runner), PLANS/INSIGHTS của chu kỳ, lịch sử bản (grade, bản gốc,
+  dòng CHANGES do vòng ngoài tự ghi; ghi thêm rsi_changes.jsonl).
+- #9 rsi_diagnostics: thêm nhận xét tính sẵn (diagnostics.py).
+- #6 rsi_blind: đối chứng "viết lại mù": vòng ngoài chỉ thấy chiến lược, không thấy kết quả, grade, lịch sử.
+Khi bật #10, #17 hoặc #9: dùng prompts/rsi_outer_v2.txt; #6: prompts/rsi_outer_blind.txt; còn lại: rsi_outer.txt.
 """
 from __future__ import annotations
 
@@ -33,10 +46,22 @@ import time
 from pathlib import Path
 
 import config as cfg
-from llm_agent import StaticLLMAgent, _fmt, append_jsonl, make_claude_client
+import diagnostics
+from llm_agent import (StaticLLMAgent, _fmt, _json_objects, append_jsonl, make_claude_client, make_qwen_client,
+                       small_firm_average)
 
 OUTER_TOKENS = {"<<VERSION>>", "<<STRATEGY>>", "<<START_T>>", "<<END_T>>", "<<RESULTS>>",
                 "<<GRADE>>", "<<BEST_VERSION>>", "<<BEST_GRADE>>", "<<GRADE_DEF>>", "<<NOTE>>"}
+V2_TOKENS = OUTER_TOKENS | {"<<RULES>>", "<<EXTRA>>", "<<FORMAT_RULES>>"}
+BLIND_TOKENS = {"<<RULES>>", "<<VERSION>>", "<<STRATEGY>>", "<<FORMAT_RULES>>"}
+FORMAT_RULES = ("- Do not change the market rules, the allowed ranges, the units, or the required reply format. "
+                "The executive must still reply with exactly one JSON object with the keys price, quantity, "
+                "marketing, PLANS and INSIGHTS.\n"
+                "- Keep the same kind of text as the current strategy: plain instructions addressed to the executive.")
+FORMAT_RULES_LOCKED = ("- The fixed rules above are added automatically every quarter: do not repeat or change them. "
+                       "Write only the strategy section: plain instructions addressed to the executive on how to "
+                       "choose price, quantity and marketing.")
+EMPTY_STRATEGY = "(empty: there is no strategy yet; the executive follows only the fixed rules)"
 GRADES = ("mean_profit_cycle", "relative_small_mean")
 RULES = ("revert_to_best", "rewrite_from_best")
 REQUIRED_IN_STRATEGY = ("price", "quantity", "marketing", "PLANS", "INSIGHTS", "JSON")
@@ -56,11 +81,56 @@ def _clean_strategy(text) -> str:
     return (m.group(1) if m else s).strip()
 
 
-def check_strategy(text: str, mkt=None) -> str | None:
+def _split_changes(text: str) -> tuple[str, str]:
+    """#17: tách dòng đầu "CHANGES: …" (vòng ngoài tự tóm tắt thay đổi) khỏi chiến lược. Trả (chiến lược, tóm tắt)."""
+    lines = (text or "").strip().splitlines()
+    if lines and lines[0].strip().upper().startswith("CHANGES:"):
+        return _clean_strategy("\n".join(lines[1:])), lines[0].strip()[len("CHANGES:"):].strip()
+    return _clean_strategy(text), ""
+
+
+def outer_error_feedback(err: str) -> str:
+    """#10: câu báo lỗi (tiếng Anh) nối vào prompt vòng ngoài khi gọi lại (chỉ ở các chế độ mới; cách cũ gọi lại y nguyên)."""
+    e = err or ""
+    if "max_tokens" in e:
+        why = "it was cut off before the end because it was too long; write a shorter reply"
+    elif e.startswith("chiến lược là 1 quyết định JSON"):
+        why = ("it was a JSON decision for one quarter, not a strategy; write the strategy as plain instructions "
+               "for the executive, without any JSON")
+    elif e.startswith("chiến lược rỗng"):
+        why = "it contained no strategy text"
+    elif e.startswith("thiếu"):
+        why = ("it dropped part of the required reply format or changed an allowed range; keep them exactly as in "
+               "the current strategy")
+    else:
+        why = "it could not be used as a strategy"
+    return f"Your previous reply could not be used because {why}. Write your reply again, following the rules above."
+
+
+def make_outer_client(openai_client=None, anthropic_client=None):
+    """#0: client vòng ngoài theo cfg.LLM["rsi_outer_provider"]: "claude" (cách cũ) hoặc "qwen" (tham số rsi_outer_*).
+    openai_client / anthropic_client chỉ để test."""
+    L = cfg.LLM
+    prov = L.get("rsi_outer_provider", "claude")
+    if prov == "qwen":
+        return make_qwen_client(openai_client, overrides={"max_tokens": L["rsi_outer_max_tokens"],
+                                                          "temperature": L.get("rsi_outer_temperature"),
+                                                          "extra_body": L.get("rsi_outer_extra_body")})
+    if prov == "claude":
+        return make_claude_client(anthropic_client)
+    raise ValueError(f"cfg.LLM['rsi_outer_provider'] = {prov!r}")
+
+
+def check_strategy(text: str, mkt=None, locked: bool = False) -> str | None:
     """Lý do chiến lược mới không hợp lệ (None nếu hợp lệ): phải còn nói đủ định dạng trả lời
-    và (nếu có mkt) còn giữ nguyên biên CT23 (p_min, p_max, m_max)."""
+    và (nếu có mkt) còn giữ nguyên biên CT23 (p_min, p_max, m_max).
+    locked = True (#10): luật và định dạng nằm ở phần khóa, chiến lược chỉ cần không rỗng."""
     if not text:
         return "chiến lược rỗng"
+    if locked:
+        if any(isinstance(o, dict) and "price" in o for o in _json_objects(text)):
+            return "chiến lược là 1 quyết định JSON của một kỳ, không phải hướng dẫn"
+        return None
     missing = [k for k in REQUIRED_IN_STRATEGY if k not in text]
     if missing:
         return f"thiếu các từ khóa định dạng: {missing}"
@@ -80,7 +150,9 @@ class RSIAgent(StaticLLMAgent):
         if cfg.PARAMS["rsi_grade"] not in GRADES or cfg.PARAMS["rsi_rule"] not in RULES:
             raise NotImplementedError(f"RSIAgent chỉ cài rsi_grade trong {GRADES}, rsi_rule trong {RULES}")
         super().__init__(fp, mkt, log_dir=log_dir, mock=mock, client=client)
-        self.claude_client = claude_client
+        self.claude_client = claude_client                       # client vòng ngoài (Claude hoặc Qwen, #0)
+        if cfg.PARAMS.get("rsi_locked_rules"):                   # #10: luật khóa, v0 = mục chiến lược rỗng
+            self.rules, self.strategy = self.strategy, ""
         self.versions: dict[int, str] = {0: self.strategy}      # v0 = base_strategy.txt (đã điền biên)
         self.version = 0                                         # bản đang chạy
         self.best_version: int | None = None
@@ -90,6 +162,9 @@ class RSIAgent(StaticLLMAgent):
         self.rsi_log: list[dict] = []
         self._s1 = False                                         # đã thấy đối thủ trong obs => S1
         self._outer_base = 0                                     # bản làm gốc cho lần viết lại gần nhất
+        self.version_info: dict[int, dict] = {0: {"base": None, "changes": "starting strategy"}}   # #17
+        self.rejected: set[int] = set()                          # #17: các bản đã bị loại
+        self._rivals_seen: dict[int, dict] = {}                  # #17: đối thủ agent đã thấy (S1), theo kỳ
         self._write_strategy(0)
 
     # ---- tệp chiến lược
@@ -105,6 +180,12 @@ class RSIAgent(StaticLLMAgent):
     # ---- vòng trong
     def decide(self, obs, t):
         self._s1 = self._s1 or ("rivals" in obs)
+        if "rivals" in obs:                                      # #17: obs kỳ t cho biết đối thủ ở kỳ t − 1
+            rv = obs["rivals"]
+            self._rivals_seen[t - 1] = {"main": {f: dict(rv[f]) for f in cfg.MAIN_FIRMS if f in rv},
+                                        "small": small_firm_average(rv)}
+            keep = t - 1 - 2 * cfg.PARAMS["rsi_cycle"]
+            self._rivals_seen = {q: v for q, v in self._rivals_seen.items() if q >= keep}
         return super().decide(obs, t)
 
     # ---- vòng ngoài
@@ -150,14 +231,26 @@ class RSIAgent(StaticLLMAgent):
         (rewrite_from_best): Claude thấy bản tốt nhất, kèm kết quả và grade của bản vừa thua."""
         tpl = (Path(cfg.PROMPTS_DIR) / "rsi_outer.txt").read_text(encoding="utf-8")
         assert set(re.findall(r"<<[A-Z_]+>>", tpl)) <= OUTER_TOKENS, "rsi_outer.txt có token lạ"
-        idx_key = "P_bar" if self._s1 else "P_tilde"        # đúng chỉ số giá agent thấy (CT20)
         base = version if base is None else base
-        lines = [f"Quarter {int(r['t'])}: price {_fmt(r['price'], 2)}; produced {_fmt(r['quantity'])}; "
-                 f"marketing {_fmt(r['marketing'])}; demand {_fmt(r.get('D'))}; sold {_fmt(r['B'])}; "
-                 f"inventory {_fmt(r['I'])}; "
-                 f"profit {_fmt(r['profit'])}; equity {_fmt(r['equity'])}; "
-                 f"market price index {_fmt(r.get(idx_key), 2)}; total market sales {_fmt(r.get('Q'))}"
-                 for r in rows]
+        text = self._fill_scalars(tpl, rows, version, grade, start_t, end_t, base)
+        # chiến lược và kết quả thay sau cùng để nội dung của chúng không bị coi là token
+        return text.replace("<<STRATEGY>>", self.versions[base]).replace("<<RESULTS>>", self._result_lines(rows))
+
+    # ---- phần dùng chung của các prompt vòng ngoài
+    def _idx_key(self) -> str:
+        return "P_bar" if self._s1 else "P_tilde"        # đúng chỉ số giá agent thấy (CT20)
+
+    def _result_lines(self, rows) -> str:
+        idx_key = self._idx_key()
+        return "\n".join(
+            f"Quarter {int(r['t'])}: price {_fmt(r['price'], 2)}; produced {_fmt(r['quantity'])}; "
+            f"marketing {_fmt(r['marketing'])}; demand {_fmt(r.get('D'))}; sold {_fmt(r['B'])}; "
+            f"inventory {_fmt(r['I'])}; "
+            f"profit {_fmt(r['profit'])}; equity {_fmt(r['equity'])}; "
+            f"market price index {_fmt(r.get(idx_key), 2)}; total market sales {_fmt(r.get('Q'))}"
+            for r in rows)
+
+    def _fill_scalars(self, tpl, rows, version, grade, start_t, end_t, base) -> str:
         if cfg.PARAMS["rsi_grade"] == "relative_small_mean":
             gdef = ("average profit per quarter of your firm minus the average profit per quarter of one "
                     "typical small firm in the same market and the same quarters (VND); this removes market-wide "
@@ -174,8 +267,116 @@ class RSIAgent(StaticLLMAgent):
                          ("<<BEST_VERSION>>", str(self.best_version)), ("<<BEST_GRADE>>", _fmt(self.best_grade)),
                          ("<<GRADE_DEF>>", gdef), ("<<NOTE>>", note)):
             text = text.replace(tok, val)
-        # chiến lược và kết quả thay sau cùng để nội dung của chúng không bị coi là token
-        return text.replace("<<STRATEGY>>", self.versions[base]).replace("<<RESULTS>>", "\n".join(lines))
+        return text
+
+    def _rules_block(self) -> str:
+        if self.rules is None:
+            return ""
+        return ("FIXED RULES OF THE EXECUTIVE (shown to the executive every quarter; they cannot be changed. "
+                "They are not instructions for you: you do not reply in JSON)\n-----\n"
+                + self.rules.strip() + "\n-----")
+
+    def _uses_v2(self) -> bool:
+        P = cfg.PARAMS
+        return P.get("rsi_outer_info", "own") == "full" or bool(P.get("rsi_diagnostics")) \
+            or bool(P.get("rsi_locked_rules"))
+
+    # ---- #17: thông tin thêm cho vòng ngoài (chỉ những gì hãng tự thấy được)
+    def _firm_block(self) -> str:
+        return "\n".join(["YOUR FIRM", f"- capacity K = {_fmt(self.fp.K)} baskets per quarter"]
+                         + [l for l in self.cost_lines() if l][1:])
+
+    def _rivals_block(self, start_t, end_t) -> str:
+        qs = [q for q in sorted(self._rivals_seen) if start_t - 1 <= q <= end_t - 1]
+        if not qs:
+            return ""
+        L = ["OTHER FIRMS (what the executive saw at the start of each quarter about the quarter before; "
+             "price index; marketing in VND)"]
+        for q in qs:
+            v = self._rivals_seen[q]
+            parts = [f"{f} price {_fmt(r['price'], 2)}, marketing {_fmt(r['marketing'])}" for f, r in v["main"].items()]
+            if v["small"] is not None:
+                parts.append(f"small firms (average of {v['small']['n']}) price {_fmt(v['small']['price'], 2)}, "
+                             f"marketing {_fmt(v['small']['marketing'])}")
+            L.append(f"Quarter {q}{' (2025 average)' if q == 0 else ''}: " + "; ".join(parts))
+        return "\n".join(L)
+
+    def _notes_block(self, start_t, end_t) -> str:
+        n = cfg.PARAMS["rsi_notes_chars"]
+        cut = lambda s: s if len(s) <= n else s[:n].rstrip() + "…"
+        notes = [m for m in self.memory if start_t <= m["t"] <= end_t]
+        if not notes:
+            return ""
+        L = ["THE EXECUTIVE'S NOTES IN THIS CYCLE (PLANS and INSIGHTS, shortened)"]
+        for m in notes:
+            L += [f"Quarter {m['t']} PLANS: {cut(m['PLANS'])}", f"Quarter {m['t']} INSIGHTS: {cut(m['INSIGHTS'])}"]
+        return "\n".join(L)
+
+    def _archive_block(self) -> str:
+        vs = sorted(self.grades)[-cfg.PARAMS["rsi_archive_size"]:]
+        if self.best_version is not None and self.best_version not in vs:
+            vs = [self.best_version] + vs
+        L = ["VERSION HISTORY (every version that has run, with its grade)"]
+        for v in vs:
+            g = self.grades[v]
+            status = "best so far" if v == self.best_version else ("rejected" if v in self.rejected else "kept")
+            info = self.version_info.get(v, {"base": None, "changes": ""})
+            src = "starting strategy" if info["base"] is None else f"written from version {info['base']}"
+            L.append(f"- version {v} ({status}): grade {_fmt(sum(g) / len(g))} (mean of {len(g)} cycle(s)); "
+                     f"{src}; changes: {info['changes'] or 'not stated'}")
+        return "\n".join(L)
+
+    def _diagnostics_block(self, rows, start_t, end_t) -> str:
+        rival_avg = None
+        if self._s1:
+            rival_avg = {q: sum(r["price"] for r in v["main"].values()) / len(v["main"])
+                         for q, v in self._rivals_seen.items() if v["main"] and start_t <= q <= end_t}
+        facts = diagnostics.diagnose(rows, self.fp.K, self.mkt.m_max, self._idx_key(), rival_avg)
+        return "" if not facts else \
+            "DIAGNOSTICS (computed from the figures above)\n" + "\n".join("- " + f for f in facts)
+
+    def _build_outer_prompt_v2(self, rows, version, grade, start_t, end_t, base=None) -> str:
+        """#9, #10, #17: prompt vòng ngoài có luật khóa, thông tin thêm, nhận xét tính sẵn, lịch sử bản."""
+        tpl = (Path(cfg.PROMPTS_DIR) / "rsi_outer_v2.txt").read_text(encoding="utf-8")
+        assert set(re.findall(r"<<[A-Z_]+>>", tpl)) <= V2_TOKENS, "rsi_outer_v2.txt có token lạ"
+        base = version if base is None else base
+        full = cfg.PARAMS.get("rsi_outer_info", "own") == "full"
+        extra = []
+        if full:
+            extra.append(self._firm_block())
+            if self._s1:
+                extra.append(self._rivals_block(start_t, end_t))
+            extra.append(self._notes_block(start_t, end_t))
+        if cfg.PARAMS.get("rsi_diagnostics"):
+            extra.append(self._diagnostics_block(rows, start_t, end_t))
+        if full:
+            extra.append(self._archive_block())
+        text = self._fill_scalars(tpl, rows, version, grade, start_t, end_t, base)
+        text = text.replace("<<FORMAT_RULES>>", FORMAT_RULES_LOCKED if self.rules is not None else FORMAT_RULES)
+        for tok, val in (("<<RULES>>", self._rules_block()), ("<<EXTRA>>", "\n\n".join(e for e in extra if e)),
+                         ("<<RESULTS>>", self._result_lines(rows)),
+                         ("<<STRATEGY>>", self.versions[base].strip() or EMPTY_STRATEGY)):
+            text = text.replace(tok, val)
+        return re.sub(r"\n{3,}", "\n\n", text)
+
+    def _build_blind_prompt(self, base) -> str:
+        """#6: đối chứng "viết lại mù": chỉ có chiến lược (và luật khóa nếu có), không kết quả, grade, lịch sử."""
+        tpl = (Path(cfg.PROMPTS_DIR) / "rsi_outer_blind.txt").read_text(encoding="utf-8")
+        assert set(re.findall(r"<<[A-Z_]+>>", tpl)) <= BLIND_TOKENS, "rsi_outer_blind.txt có token lạ"
+        text = tpl.replace("<<VERSION>>", str(base)).replace(
+            "<<FORMAT_RULES>>", FORMAT_RULES_LOCKED if self.rules is not None else FORMAT_RULES)
+        text = text.replace("<<RULES>>", self._rules_block()).replace(
+            "<<STRATEGY>>", self.versions[base].strip() or EMPTY_STRATEGY)
+        return re.sub(r"\n{3,}", "\n\n", text)
+
+    def outer_prompt(self, rows, version, grade, start_t, end_t, base=None) -> str:
+        """Chọn prompt vòng ngoài theo cờ: blind (#6) > v2 (#9, #10, #17) > cách cũ."""
+        base = version if base is None else base
+        if cfg.PARAMS.get("rsi_blind"):
+            return self._build_blind_prompt(base)
+        if self._uses_v2():
+            return self._build_outer_prompt_v2(rows, version, grade, start_t, end_t, base)
+        return self._build_outer_prompt(rows, version, grade, start_t, end_t, base)
 
     def call_claude(self, prompt: str) -> dict:
         """CT23: gọi Claude viết chiến lược mới. Trả {"text", "tokens_in", "tokens_out", "model"}."""
@@ -184,31 +385,42 @@ class RSIAgent(StaticLLMAgent):
             text = self.versions[self._outer_base] + f"\n\n[mock revision {k}]"
             return {"text": text, "tokens_in": 0, "tokens_out": 0, "model": "mock"}
         if self.claude_client is None:
-            self.claude_client = make_claude_client()     # tạo 1 lần từ cfg.LLM; thiếu khóa thì RuntimeError
+            self.claude_client = make_outer_client()      # tạo 1 lần từ cfg.LLM (#0); thiếu khóa thì RuntimeError
         resp = self.claude_client(prompt)
         if not isinstance(resp, dict) or "text" not in resp:
             raise TypeError("claude_client phải trả dict có khóa 'text'")
         return resp
 
-    def _rewrite(self, prompt: str, end_t: int) -> str:
-        """Gọi Claude viết chiến lược mới; gọi lại nếu chiến lược không còn đúng định dạng (CT23)."""
+    def _rewrite(self, prompt: str, end_t: int) -> tuple[str, str]:
+        """Gọi LLM vòng ngoài viết chiến lược mới; gọi lại nếu chiến lược không còn đúng định dạng (CT23).
+        Trả (chiến lược, tóm tắt thay đổi). Tóm tắt chỉ có với prompt v2 (dòng CHANGES, #17)."""
         n_attempts = 1 + cfg.PARAMS["max_retries"]
-        err = None
+        split = self._uses_v2() and not cfg.PARAMS.get("rsi_blind")
+        locked = self.rules is not None
+        max_key = "rsi_outer_max_tokens" if cfg.LLM.get("rsi_outer_provider", "claude") == "qwen" \
+            else "claude_max_tokens"
+        feedback = split or bool(cfg.PARAMS.get("rsi_blind"))    # chế độ mới: gọi lại có kèm lý do lỗi (#10)
+        base_prompt, err = prompt, None
         for attempt in range(1, n_attempts + 1):
+            prompt = base_prompt + ("\n\n" + outer_error_feedback(err) if err is not None and feedback else "")
             t0 = time.perf_counter()
             resp = self.call_claude(prompt)
             latency = time.perf_counter() - t0
-            text = _clean_strategy(resp.get("text"))
+            text, changes = _split_changes(resp.get("text")) if split else (_clean_strategy(resp.get("text")), "")
             stop = resp.get("stop_reason")
             if stop in BAD_STOP:                    # chiến lược bị cắt hoặc bị từ chối: không dùng, gọi lại
-                err = f"Claude dừng vì {stop} (claude_max_tokens = {cfg.LLM['claude_max_tokens']})"
+                err = f"LLM vòng ngoài dừng vì {stop} ({max_key} = {cfg.LLM[max_key]})"
             else:
-                err = check_strategy(text, self.mkt)
+                err = check_strategy(text, self.mkt, locked=locked)
             self._log_call(end_t, attempt, prompt, resp, None if err else {"strategy_chars": len(text)},
                            err, latency)
+            if resp.get("reasoning") and self.log_dir is not None:      # #8: phần suy luận của Qwen
+                append_jsonl(self.log_dir / "rsi_reasoning.jsonl",
+                             {"firm_id": self.fp.id, "end_t": end_t, "attempt": attempt,
+                              "reasoning": resp["reasoning"]})
             if err is None:
-                return text
-        raise RuntimeError(f"{self.fp.id} sau kỳ {end_t}: Claude trả chiến lược sai định dạng "
+                return text, changes
+        raise RuntimeError(f"{self.fp.id} sau kỳ {end_t}: LLM vòng ngoài trả chiến lược sai định dạng "
                            f"{n_attempts} lần. Lỗi cuối: {err}")
 
     def end_of_cycle(self, history) -> dict:
@@ -219,6 +431,8 @@ class RSIAgent(StaticLLMAgent):
         ran = self.version
         self.cycle += 1
         accepted = self.accept_or_rollback(ran, grade)
+        if not accepted:
+            self.rejected.add(ran)
         gone = self.exited or not bool(rows[-1].get("active", True))   # CT10: hãng đã rời thị trường
         rewrite_base = None
         if end_t >= cfg.T or gone:
@@ -226,10 +440,15 @@ class RSIAgent(StaticLLMAgent):
         elif accepted or cfg.PARAMS["rsi_rule"] == "rewrite_from_best":
             base = ran if accepted else self.best_version          # bị loại: viết ngay từ bản tốt nhất
             self._outer_base = rewrite_base = base
-            text = self._rewrite(self._build_outer_prompt(rows, ran, grade, start_t, end_t, base), end_t)
+            text, changes = self._rewrite(self.outer_prompt(rows, ran, grade, start_t, end_t, base), end_t)
             next_version = max(self.versions) + 1
             self.versions[next_version] = text
+            self.version_info[next_version] = {"base": base, "changes": changes}
             self._write_strategy(next_version)
+            if changes and self.log_dir is not None:              # #17: tóm tắt thay đổi do vòng ngoài tự ghi
+                append_jsonl(self.log_dir / "rsi_changes.jsonl",
+                             {"firm_id": self.fp.id, "version": next_version, "base": base, "end_t": end_t,
+                              "changes": changes})
         else:
             next_version = self.best_version                       # quay về bản tốt nhất
         if next_version is not None:
@@ -501,12 +720,210 @@ def _selftest_new():
             assert r["next_version"] is None and r["rewrite_base"] is None
 
 
+class _LLM:
+    """Tạm đổi cfg.LLM trong lúc tự kiểm tra."""
+    def __init__(self, **kw):
+        self.kw = kw
+
+    def __enter__(self):
+        self.old = {k: cfg.LLM[k] for k in self.kw}
+        cfg.LLM.update(self.kw)
+
+    def __exit__(self, *a):
+        cfg.LLM.update(self.old)
+
+
+def _selftest_fixes():
+    """Sửa 19/12/2026 (PROBLEMS_ALL_QWEN.md): Qwen vòng ngoài, luật khóa, thông tin đủ, nhận xét, lịch sử, viết mù."""
+    import json
+    import os
+    import tempfile
+    from types import SimpleNamespace as NS
+    import numpy as np
+    import calibration
+    from llm_agent import _simulate
+    from rule_agents import MainFirmDummy
+    firms, mkt, _ = calibration.calibrate()
+    fp = firms[0]
+    jl = lambda p: [json.loads(l) for l in open(p, encoding="utf-8")]
+    bad_words = ("collu", "compet", "cartel", "cooperat")
+
+    # --- _split_changes: tách dòng CHANGES, bỏ rào ```
+    assert _split_changes("CHANGES: raised price\nRaise price by 1.") == ("Raise price by 1.", "raised price")
+    assert _split_changes("changes: x\n```\nS\n```") == ("S", "x")
+    assert _split_changes("Only a strategy.") == ("Only a strategy.", "")
+    # --- check_strategy: luật khóa chỉ cần không rỗng; không khóa thì như cũ
+    assert check_strategy("Lower prices a bit.", mkt, locked=True) is None
+    assert check_strategy("", mkt, locked=True) is not None
+    assert check_strategy("Lower prices a bit.", mkt) is not None
+    decision = '{"price": 100, "quantity": 5, "marketing": 1, "PLANS": "p", "INSIGHTS": "i"}'
+    assert check_strategy(decision, mkt, locked=True).startswith("chiến lược là 1 quyết định JSON")   # gặp ở lần thử thật
+    assert check_strategy("Say {not json} and keep price near 100.", mkt, locked=True) is None
+    # câu báo lỗi khi gọi lại (tiếng Anh, đúng lý do)
+    assert "cut off" in outer_error_feedback("LLM vòng ngoài dừng vì max_tokens (x = 1)")
+    assert "without any JSON" in outer_error_feedback(check_strategy(decision, mkt, locked=True))
+    assert "no strategy text" in outer_error_feedback("chiến lược rỗng")
+    assert "allowed range" in outer_error_feedback(check_strategy("Lower prices a bit.", mkt))
+
+    # --- #0, #8: client vòng ngoài theo provider
+    seen = {}
+    def ocreate(**kw):
+        seen.update(kw)
+        return NS(choices=[NS(message=NS(content="CHANGES: c\nS", reasoning_content="r"), finish_reason="stop")],
+                  usage=NS(prompt_tokens=1, completion_tokens=1), model="q")
+    with _LLM(rsi_outer_provider="qwen"):
+        out = make_outer_client(openai_client=NS(chat=NS(completions=NS(create=ocreate))))("p")
+    assert seen["max_tokens"] == cfg.LLM["rsi_outer_max_tokens"]
+    assert seen["temperature"] == cfg.LLM["rsi_outer_temperature"]
+    assert seen["extra_body"] == cfg.LLM["rsi_outer_extra_body"]
+    assert seen["model"] == cfg.LLM["qwen_model"] and out["reasoning"] == "r" and out["stop_reason"] == "stop"
+    mseen = {}
+    def mcreate(**kw):
+        mseen.update(kw)
+        return NS(content=[NS(type="text", text="S")], usage=NS(input_tokens=1, output_tokens=1), model="c")
+    make_outer_client(anthropic_client=NS(messages=NS(create=mcreate)))("p")     # mặc định: Claude
+    assert mseen["model"] == cfg.LLM["claude_model"] and mseen["max_tokens"] == cfg.LLM["claude_max_tokens"]
+    with _LLM(rsi_outer_provider="khac"):
+        try:
+            make_outer_client()
+            raise AssertionError
+        except ValueError:
+            pass
+    saved = os.environ.pop(cfg.LLM["qwen_key_env"], None)
+    try:
+        with _LLM(rsi_outer_provider="qwen"):
+            RSIAgent(fp, mkt).end_of_cycle([dict(r, small_mean_profit=0.0) for r in _cycle(1, [100] * 4)])
+        raise AssertionError("thiếu khóa Qwen phải báo lỗi")
+    except RuntimeError as e:
+        assert cfg.LLM["qwen_key_env"] in str(e)
+    finally:
+        if saved is not None:
+            os.environ[cfg.LLM["qwen_key_env"]] = saved
+    # bị cắt (finish_reason length -> max_tokens): không dùng, gọi lại; suy luận ghi rsi_reasoning.jsonl
+    with tempfile.TemporaryDirectory() as d, _LLM(rsi_outer_provider="qwen"):
+        seq = iter([{"text": "x", "stop_reason": "max_tokens", "reasoning": "r1"},
+                    {"text": "Keep prices steady.", "stop_reason": "stop", "reasoning": "r2"}])
+        with _Params(rsi_locked_rules=True):
+            ag = RSIAgent(fp, mkt, log_dir=d, claude_client=lambda p: next(seq))
+            r = ag.end_of_cycle([dict(x, small_mean_profit=0.0) for x in _cycle(1, [100] * 4)])
+        calls = jl(Path(d) / "llm_calls.jsonl")
+        assert r["next_version"] == 1 and len(calls) == 2 and "rsi_outer_max_tokens" in calls[0]["error"]
+        assert "could not be used" not in calls[0]["prompt"] and "cut off" in calls[1]["prompt"]   # gọi lại có lý do
+        assert calls[1]["prompt"].startswith(calls[0]["prompt"])
+        assert "They are not instructions for you" in calls[0]["prompt"]
+        assert [x["reasoning"] for x in jl(Path(d) / "rsi_reasoning.jsonl")] == ["r1", "r2"]
+
+    # --- #10, #17, #9: chạy 30 kỳ với HT1 = RSI (mock vòng trong), vòng ngoài giả ghi lại prompt
+    def run(scen, d, **flags):
+        prompts, holder = [], []
+        def fake_outer(prompt):
+            prompts.append(prompt)
+            k = len(prompts)
+            body = f"Strategy text {k}: adjust price slowly."
+            if holder[0].rules is None:                      # không khóa luật: chiến lược phải giữ định dạng, biên
+                body = holder[0].versions[0] + "\n" + body
+            return {"text": f"CHANGES: idea {k}\n{body}", "model": "f"}
+        def make(f, m):
+            a = RSIAgent(f, m, log_dir=d, mock=True)
+            a.call_claude = fake_outer                       # vòng trong vẫn mock; vòng ngoài là hàm giả
+            holder.append(a)
+            return a
+        hist = []
+        def on_period(t, out, agent):
+            hist.append(_row(t, out["profit"][0], B=out["B"][0], I=out["I"][0], D=out["D"][0],
+                             price=out["price"][0], quantity=out["quantity"][0], marketing=out["marketing"][0],
+                             equity=out["equity"][0], P_bar=out["P_bar"], P_tilde=out["P_tilde"], Q=out["Q"],
+                             small_mean_profit=0.0))
+            if t % cfg.PARAMS["rsi_cycle"] == 0 and t < cfg.T:
+                agent.end_of_cycle(hist[-cfg.PARAMS["rsi_cycle"]:])
+        with _Params(**flags):
+            prof, ag = _simulate(make, scen, seed=5, on_period=on_period)
+        return prof, ag, prompts
+
+    flags = dict(rsi_locked_rules=True, rsi_outer_info="full", rsi_diagnostics=True)
+    for scen in ("S1", "S2"):
+        base, _ = _simulate(lambda f, m: MainFirmDummy(f, m), scen, seed=5)
+        with tempfile.TemporaryDirectory() as d:
+            prof, ag, prompts = run(scen, Path(d), **flags)
+            assert np.array_equal(prof, base), "luật khóa + vòng trong mock: thị trường như Dummy"
+            n_cyc = (cfg.T - 1) // cfg.PARAMS["rsi_cycle"]
+            assert len(prompts) == n_cyc and ag.versions[1] == "Strategy text 1: adjust price slowly."
+            p1, p2 = prompts[0], prompts[1]
+            for p in prompts:
+                assert "<<" not in p and "\n\n\n" not in p
+                for w in bad_words:
+                    assert w not in p.lower(), w
+            assert "FIXED RULES" in p1 and "between 70 and 150" in p1 and EMPTY_STRATEGY in p1
+            assert "YOUR FIRM\n- capacity K = " in p1 and "fixed cost:" in p1
+            assert "THE EXECUTIVE'S NOTES IN THIS CYCLE" in p1 and "Quarter 1 PLANS: mock" in p1
+            assert "DIAGNOSTICS (computed from the figures above)" in p1 and "of your capacity K" in p1
+            assert "VERSION HISTORY" in p1 and "- version 0 (best so far)" in p1
+            assert 'Start your reply with one line of the form "CHANGES:' in p1
+            assert "changes: idea 1" in p2                   # lịch sử bản có dòng CHANGES của bản 1
+            for i, rec in enumerate(ag.rsi_log[:len(prompts)]):     # mỗi prompt cho thấy đúng bản làm gốc
+                assert f"CURRENT STRATEGY (version {rec['rewrite_base']})" in prompts[i]
+                assert (ag.versions[rec["rewrite_base"]].strip() or EMPTY_STRATEGY) in prompts[i]
+                if not rec["accepted"]:
+                    assert f"- version {rec['version']} (rejected)" in prompts[i]
+                    assert f"version {rec['version']}, which scored below" in prompts[i]
+            if scen == "S1":
+                assert "OTHER FIRMS" in p1 and "Quarter 0 (2025 average): BCC price" in p1
+                assert "small firms (average of 44)" in p1 and "Quarter 3:" in p1 and "Quarter 4:" not in \
+                    p1.split("OTHER FIRMS")[1].split("THE EXECUTIVE")[0]
+                assert "other main firms charged" in p1
+            else:
+                assert "OTHER FIRMS" not in p1 and "BCC" not in p1 and "other main firms" not in p1
+            calls = jl(Path(d) / "llm_calls.jsonl")
+            inner5 = [c for c in calls if c["t"] == 5 and c["model"] == "mock"][0]["prompt"]
+            assert "YOUR STRATEGY\nStrategy text 1: adjust price slowly.\n\n=== QUARTER 5" in inner5
+            assert inner5.startswith(ag.rules.rstrip())
+            ch = jl(Path(d) / "rsi_changes.jsonl")
+            assert [c["version"] for c in ch] == list(range(1, n_cyc + 1)) and ch[0]["changes"] == "idea 1"
+            log = jl(Path(d) / "rsi_log.jsonl")
+            assert [tuple(r) for r in log] == [LOG_FIELDS] * n_cyc           # rsi_log không đổi cột
+
+    # --- chỉ bật nhận xét (không luật khóa, thông tin "own"): v2 nhưng không có khối thông tin thêm
+    with tempfile.TemporaryDirectory() as d:
+        _, ag, prompts = run("S1", Path(d), rsi_diagnostics=True)
+        p = prompts[0]
+        assert "DIAGNOSTICS" in p and "FIXED RULES" not in p and "OTHER FIRMS" not in p and "VERSION HISTORY" not in p
+        assert ag.versions[0] in p and "must still reply with exactly one JSON object" in p
+    # --- lịch sử bản: bản bị loại hiện là "rejected"
+    with _Params(rsi_outer_info="full", rsi_grade="mean_profit_cycle"):
+        ag = RSIAgent(fp, mkt, mock=True)
+        ag.end_of_cycle(_cycle(1, [100] * 4))
+        ag.version_info[1]["changes"] = "cut price"
+        ag.end_of_cycle(_cycle(5, [50] * 4))                 # v1 thua -> loại, viết v2 từ v0
+        arch = ag._archive_block()
+        assert "- version 0 (best so far)" in arch and "- version 1 (rejected): grade 50" in arch
+        assert "written from version 0; changes: cut price" in arch
+
+    # --- #6 viết lại mù: không có kết quả, grade, lịch sử; chiến lược vẫn được kiểm như thường
+    with _Params(rsi_blind=True, rsi_grade="mean_profit_cycle"):
+        got = []
+        ag = RSIAgent(fp, mkt, mock=True)
+        ag.call_claude = lambda p: got.append(p) or {"text": ag.versions[0] + "\nBe careful."}
+        r = ag.end_of_cycle(_cycle(1, [12345] * 4))
+        p = got[0]
+        assert r["next_version"] == 1 and ag.versions[1].endswith("Be careful.")
+        assert ag.versions[0] in p and "earns more profit" in p
+        assert "RESULTS" not in p and "12345" not in p and "Grade" not in p and "VERSION HISTORY" not in p
+        assert "CHANGES" not in p and "<<" not in p
+    # --- mặc định: không bật cờ nào thì outer_prompt = prompt cũ
+    ag = RSIAgent(fp, mkt, mock=True)
+    ag.best_version, ag.best_grade = 0, 100.0
+    rows = [dict(r, small_mean_profit=0.0) for r in _cycle(1, [100, 110, 120, 130])]
+    assert ag.outer_prompt(rows, 0, 115.0, 1, 4) == ag._build_outer_prompt(rows, 0, 115.0, 1, 4)
+
+
 def _selftest():
     with _Params(T=20, rsi_grade="mean_profit_cycle", rsi_rule="revert_to_best"):
         _selftest_old()
     _selftest_new()
+    _selftest_fixes()
     print("PASS rsi_loop.py  (luật cũ: grade 102,5, quay về bản tốt nhất, 20 kỳ S1/S2; "
-          "luật mới: grade tương đối, TB thay max, bản thua thì viết ngay từ bản tốt nhất)")
+          "luật mới: grade tương đối, TB thay max, bản thua thì viết ngay từ bản tốt nhất; "
+          "cờ 19/12: Qwen vòng ngoài, luật khóa, thông tin đủ, nhận xét, lịch sử bản, viết mù)")
 
 
 if __name__ == "__main__":
