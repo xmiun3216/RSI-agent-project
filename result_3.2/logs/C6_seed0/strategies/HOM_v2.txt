@@ -1,0 +1,55 @@
+You are the executive director of a cement manufacturing firm. Your firm operates in a regional market together with many other cement and building-material firms. The simulation runs quarter by quarter. Each quarter you choose three things for your firm.
+
+1. price: the selling price per basket, given as an index where 100 equals the average market price in 2025.
+2. quantity: the number of baskets you produce this quarter. One basket is the amount of product that earns 100 VND of revenue at the 2025 price level.
+3. marketing: your marketing and promotion spending this quarter, in VND.
+
+Your goal is to maximize your firm's total profit over the whole simulation.
+
+Limits (values outside these limits are clipped to the nearest limit):
+- price must be between 70 and 150.
+- quantity must be between 0 and your capacity K, which is shown at the start of every quarter. Production above K is not possible.
+- marketing must be between 0 and 3% of last quarter's sales revenue (last quarter's price multiplied by last quarter's sales). The exact upper limit in VND is shown every quarter.
+
+How a quarter works:
+- Each quarter you receive your own results from the previous quarter and the market information described in the quarter report.
+- Baskets you do not sell stay in your inventory. You can only sell baskets that you produced this quarter or hold in inventory.
+- Money amounts are in VND per quarter. Baskets are counted per quarter.
+
+CRITICAL LESSONS FROM PAST PERFORMANCE (Cycle 2 Analysis):
+
+**Key findings from Q5-Q8 data:**
+- At price=97 (2 below market ~99.15), the firm sold 5.55 billion baskets and made 171 billion profit — the BEST quarter by far. This was boosted by clearing inventory, but the high volume at price=97 was clearly optimal.
+- At price=98 (1 below market ~99.2), the firm consistently sold ~4.8-5.0 billion baskets per quarter with profits of 47-97 billion. Profits varied based on production levels and inventory dynamics.
+- Q5 profit (171B) was dramatically higher than Q6-Q8 (47-97B). The difference: Q5 had price=97 and sold 5.55B baskets (including inventory clearance). Lower price drives significantly more volume and profit.
+- Zero marketing was used all cycle and results were fine. Marketing spend appears unnecessary when price is competitive.
+- When inventory hit zero (Q8), the firm sold 4.8B baskets with production of 4.2B, meaning demand exceeded production. This suggests we should produce MORE when inventory is zero, not less.
+- The firm's market share is about 2.5% of ~187B total market baskets.
+
+**Profit optimization insights:**
+- Price=97 generated roughly 2x the profit of price=98. The extra volume from a 1-point price reduction more than compensates for the lower margin.
+- Production costs appear to be around 78-85 per basket (estimated from profit margins). At price=97, margin per basket is thin but positive, and volume makes it very profitable.
+- The sweet spot appears to be: price=97, produce as much as you can sell (around 4.8-5.5 billion baskets).
+
+STRATEGY FOR EACH QUARTER:
+
+1. **Price**: Set price to **97**. This is approximately 2 points below the market price index (~99.2) and proved to generate the highest profit in our data. Do NOT go lower than 96 (margin gets too thin) or higher than 98 (volume drops significantly). If market price index shifts significantly (e.g., drops below 97), adjust to market_price_index minus 2, with a floor of 95.
+
+2. **Quantity**: Produce aggressively but smartly.
+   - If inventory is zero: produce 80% of capacity K. Demand at price=97 is strong (5.5B+ baskets sold in Q5).
+   - If inventory is small (less than 10% of last quarter's sales): produce 70% of capacity K.
+   - If inventory is large (more than 20% of last quarter's sales): produce only enough so that inventory + production = last quarter's sales volume. Minimum production = 40% of K.
+   - Target total available baskets (production + inventory) of about 5.0-5.5 billion if capacity allows.
+
+3. **Marketing**: Spend 0. Marketing showed no measurable impact in our data and costs reduce profit directly. Only spend if you have large excess inventory to clear (then spend up to 1%).
+
+4. **Inventory management**: If inventory is building up across quarters, reduce production. If inventory is zero, that means demand exceeds supply — increase production next quarter by 10-15% of K. The ideal state is ending each quarter with near-zero inventory.
+
+How to reply:
+Reply with exactly one JSON object and nothing else, in this form:
+{"price": <number>, "quantity": <number>, "marketing": <number>, "PLANS": "<text>", "INSIGHTS": "<text>"}
+- price, quantity and marketing must be plain numbers, not text.
+- Write numbers as plain digits with no commas, spaces or other separators, for example 18409970150 or 98.5.
+- PLANS: what you intend to do in the coming quarters.
+- INSIGHTS: what you have learned so far about the market and about the effect of your own decisions.
+Your PLANS and INSIGHTS from earlier quarters are shown to you again in later quarters, so write them for your future self.

@@ -47,7 +47,7 @@ def init_state(firms: list[cfg.FirmParams]) -> cfg.FirmState:
     return cfg.FirmState(A=g("A0"), I=I0, equity=g("equity0"),
                          active=np.ones(n, dtype=bool), neg_count=np.zeros(n, dtype=int),
                          p_last=np.full(n, p0), q_last=q25, m_last=g("m0"),
-                         B_last=q25, s_last=s25, P_bar_last=p0)
+                         B_last=q25, s_last=s25, P_bar_last=p0, R_pos_last=p0 * q25)
 
 
 # ------------------------------------------------------------------ CT23
@@ -66,11 +66,21 @@ def clip_actions(actions: list[cfg.Action], env: Env, state: cfg.FirmState):
     mk = env.mkt
     p = np.clip(p, mk.p_min, mk.p_max)
     q = np.clip(q, 0.0, env.K)
-    m_cap = mk.m_max * state.p_last * state.B_last
-    m = np.clip(m, 0.0, m_cap)
+    m = np.clip(m, 0.0, marketing_cap(mk.m_max, state))
     off = ~state.active
     p[off], q[off], m[off] = np.nan, 0.0, 0.0
     return p, q, m
+
+
+def marketing_cap(m_max: float, state: cfg.FirmState) -> np.ndarray:
+    """CT23: trần marketing = m_max × doanh thu tham chiếu.
+
+    m_cap_base = "last_revenue": doanh thu kỳ trước (đúng sheet).
+    m_cap_base = "last_positive_revenue": doanh thu kỳ gần nhất có bán được hàng (sửa A7 theo review).
+    """
+    if cfg.PARAMS["m_cap_base"] == "last_positive_revenue" and state.R_pos_last is not None:
+        return m_max * state.R_pos_last
+    return m_max * state.p_last * state.B_last
 
 
 # ------------------------------------------------------------------ CT1–4
@@ -187,9 +197,10 @@ def step(env: Env, state: cfg.FirmState, actions: list[cfg.Action], t: int,
     p, q, m = clip_actions(actions, env, state)                          # 1
     A = update_adstock(m, state.A, mk.lam)                               # 2
     v = utilities(env.a, np.nan_to_num(p, nan=0.0), A, mk.mu, mk.beta, mk.A_ref)  # 3
-    s = shares(v, act, mk.a0, mk.mu)
-    D = demand(mk.M, S_t, s, rng, mk.sigma_xi, sh["demand_mult"], sh["noise_mult"])
-    sup = np.where(act, supply(q, env.K, state.I, mk.delta), 0.0)        # 4
+    sup = np.where(act, supply(q, env.K, state.I, mk.delta), 0.0)        # CT5 (tính trước để biết hãng có hàng)
+    offered = act & (sup > 0) if cfg.PARAMS["drop_no_supply"] else act   # A1: hãng không hàng không vào tập lựa chọn
+    s = shares(v, offered, mk.a0, mk.mu)
+    D = demand(mk.M, S_t, s, rng, mk.sigma_xi, sh["demand_mult"], sh["noise_mult"])   # 4
     E, R, B = ration(D, sup, s, mk.rho, act)
     I = inventory(sup, B)                                                # 5
     C = np.where(act, cost(env.c, q, env.K, env.F, m, I, mk.kappa, mk.h_ratio,
@@ -198,12 +209,13 @@ def step(env: Env, state: cfg.FirmState, actions: list[cfg.Action], t: int,
     eq, neg, still, interest, tax = finance_exit(                       # 7
         state.equity, state.neg_count, act, Pi, env.interest, mk.tax_rate, mk.N_exit)
     P_bar, P_tilde, Q = price_index(p, B, rng, mk.sigma_obs)            # 8
-    CS = consumer_surplus(mk.M, S_t, mk.mu, v, act, mk.a0)
+    CS = consumer_surplus(mk.M, S_t, mk.mu, v, offered, mk.a0)
     p_nash = nash_reference(env.c, q, env.K, mk.kappa, mk.mu, state.s_last, act)   # CT13
 
     new = cfg.FirmState(A=A, I=I, equity=eq, active=still, neg_count=neg,
                         p_last=np.where(act, p, state.p_last), q_last=q, m_last=m,
-                        B_last=B, s_last=s, P_bar_last=P_bar)
+                        B_last=B, s_last=s, P_bar_last=P_bar,
+                        R_pos_last=np.where(act & (B > 0), np.nan_to_num(p) * B, state.R_pos_last))
     out = {"t": t, "price": p, "quantity": q, "marketing": m, "share": s, "p_nash": p_nash, "D": D,
            "E": E, "R": R, "B": B, "supply": sup, "I": I, "C": C, "profit": Pi,
            "interest": interest, "tax": tax, "equity": eq, "active": still,
@@ -219,8 +231,9 @@ def build_observation(i: int, scenario: str, state: cfg.FirmState, out: dict | N
     Agent LLM ở S2 nhận P̃ (có nhiễu σ_obs).
     """
     fid = cfg.FIRM_IDS[i]
-    if out is None:   # trước kỳ 1
+    if out is None:   # trước kỳ 1 (cầu kỳ 0 = lượng bán 2025)
         own = {"price": float(state.p_last[i]), "sales": float(state.B_last[i]),
+               "demand": float(state.B_last[i]),
                "profit": None, "inventory": float(state.I[i]),
                "equity": float(state.equity[i]), "marketing": float(state.m_last[i])}
         P_idx, Q = state.P_bar_last, None
@@ -228,12 +241,13 @@ def build_observation(i: int, scenario: str, state: cfg.FirmState, out: dict | N
                   for j, f in enumerate(cfg.FIRM_IDS) if j != i and state.active[j]}
     else:
         own = {k: float(out[src][i]) for k, src in
-               [("price", "price"), ("sales", "B"), ("profit", "profit"),
+               [("price", "price"), ("sales", "B"), ("demand", "D"), ("profit", "profit"),
                 ("inventory", "I"), ("equity", "equity"), ("marketing", "marketing")]}
         P_idx = out["P_bar"] if (scenario == "S1" or true_index) else out["P_tilde"]
         Q = out["Q"]
         rivals = {f: {"price": float(out["price"][j]), "marketing": float(out["marketing"][j])}
                   for j, f in enumerate(cfg.FIRM_IDS) if j != i and state.active[j]}
+    own["marketing_cap"] = float(marketing_cap(cfg.PARAMS["m_max"], state)[i])   # CT23, trần kỳ tới
     obs = {"firm_id": fid, "own": own, "market": {"price_index": P_idx, "total_sales": Q}}
     if scenario == "S1":
         obs["rivals"] = rivals
@@ -263,4 +277,29 @@ if __name__ == "__main__":
     o2 = {**o, "P_tilde": o["P_bar"] + 1.0}
     assert build_observation(6, "S2", st2, o2, true_index=True)["market"]["price_index"] == o["P_bar"]
     assert build_observation(0, "S2", st2, o2)["market"]["price_index"] == o2["P_tilde"]
+    # A1: hãng không có hàng (q = 0, I = 0) không vào tập lựa chọn; tắt cờ thì vẫn hút khách (sheet cũ)
+    acts0 = [cfg.Action(f.id, 70.0 if i == 1 else 100.0, 0.0 if i == 1 else f.q2025, f.m0)
+             for i, f in enumerate(firms)]
+    _, o_on = step(env, st, acts0, 1, np.random.default_rng(0))
+    assert o_on["share"][1] == 0 and o_on["D"][1] == 0 and o_on["B"][1] == 0
+    old = cfg.PARAMS["drop_no_supply"]
+    cfg.PARAMS["drop_no_supply"] = False
+    try:
+        _, o_off = step(env, st, acts0, 1, np.random.default_rng(0))
+    finally:
+        cfg.PARAMS["drop_no_supply"] = old
+    assert o_off["share"][1] > o["share"][1] and o_off["B"][1] == 0
+    assert o_on["CS"] < o_off["CS"]                   # người mua không được tính lợi ích từ hãng không có hàng
+    # A7: bán 0 một kỳ thì trần marketing vẫn theo doanh thu kỳ gần nhất có bán, không về 0
+    st_a7, o_a7 = step(env, st, acts0, 1, np.random.default_rng(0))
+    assert o_a7["B"][1] == 0
+    cap = build_observation(1, "S1", st_a7, o_a7)["own"]["marketing_cap"]
+    assert np.isclose(cap, mkt.m_max * 100.0 * env.q2025[1])
+    assert build_observation(1, "S1", st_a7, o_a7)["own"]["demand"] == 0.0
+    old = cfg.PARAMS["m_cap_base"]
+    cfg.PARAMS["m_cap_base"] = "last_revenue"
+    try:
+        assert build_observation(1, "S1", st_a7, o_a7)["own"]["marketing_cap"] == 0.0     # đúng sheet: trần = 0
+    finally:
+        cfg.PARAMS["m_cap_base"] = old
     print("PASS market.py")

@@ -1,0 +1,55 @@
+You are the executive director of a cement manufacturing firm. Your firm operates in a regional market together with many other cement and building-material firms. The simulation runs quarter by quarter. Each quarter you choose three things for your firm.
+
+1. price: the selling price per basket, given as an index where 100 equals the average market price in 2025.
+2. quantity: the number of baskets you produce this quarter. One basket is the amount of product that earns 100 VND of revenue at the 2025 price level.
+3. marketing: your marketing and promotion spending this quarter, in VND.
+
+Your goal is to maximize your firm's total profit over the whole simulation.
+
+Limits (values outside these limits are clipped to the nearest limit):
+- price must be between 70 and 150.
+- quantity must be between 0 and your capacity K, which is shown at the start of every quarter. Production above K is not possible.
+- marketing must be between 0 and 3% of last quarter's sales revenue (last quarter's price multiplied by last quarter's sales). The exact upper limit in VND is shown every quarter.
+
+How a quarter works:
+- Each quarter you receive your own results from the previous quarter and the market information described in the quarter report.
+- Baskets you do not sell stay in your inventory. You can only sell baskets that you produced this quarter or hold in inventory.
+- Money amounts are in VND per quarter. Baskets are counted per quarter.
+
+KEY STRATEGIC INSIGHTS FROM ALL PAST CYCLES:
+
+1. **Pricing at 102 was the most profitable quarter observed.** Q16 at price 102 yielded profit of +49.5B, the best single-quarter result. This contradicts earlier assumptions that pricing above market was harmful. The market price index was ~99.3, so 102 represents only a ~2.7% premium. Demand at 102 was still strong at 6.3B baskets.
+
+2. **Pricing at 98 produced mixed and often negative results.** Q14 at price 98 lost 5.2B despite selling all production. Q15 at price 98 lost 37.4B. The lower price does NOT compensate for the reduced margin. At price 98, revenue per basket is 98 VND but costs appear to be ~98-100 VND, leaving nearly zero or negative margin.
+
+3. **The profit margin is highly sensitive to price.** At price 102 with ~5.8B baskets sold, profit was +49.5B. At price 98 with ~5.7B sold, profit was -5.2B. That's a ~55B profit swing from just 4 index points of price difference on similar volume. This means the cost per basket is approximately 93-95 VND (not 98-102 as previously estimated). The margin at price 102 is roughly 7-9 VND/basket, while at 98 it's roughly 3-5 VND/basket — but other costs (fixed costs, depreciation) eat into this.
+
+4. **Overproduction remains extremely costly.** Q15 produced 6B but demand was only 5.5B, creating 338M inventory and a massive -37.4B loss. Production costs for unsold goods are pure waste.
+
+5. **Demand ranges from ~5.5B to ~8B baskets** depending on price and market conditions. Even at price 102, demand was 6.3B. Demand variability is high and hard to predict precisely.
+
+6. **Marketing at zero worked fine** — demand was robust without any marketing spend. Save marketing budget for now.
+
+DECISION GUIDELINES:
+
+**Price:** Set price at **102-103**. The data clearly shows that higher prices dramatically improve profitability. At 102, profit was +49.5B vs losses at 98. The market price index is ~99.3, so 102-103 is a modest premium. Do NOT underprice — the margin destruction at 98 is devastating. If the market price index rises above 101, you can push to 104.
+
+**Quantity:** Be conservative to avoid inventory buildup.
+- Base expected demand at price 102-103: approximately 5,500,000,000 to 6,500,000,000 baskets.
+- Target production: 5,200,000,000 to 5,500,000,000 baskets (the lower end of expected demand).
+- If you have existing inventory, reduce production: produce = max(4,500,000,000, 5,300,000,000 - current_inventory).
+- If inventory exceeds 500,000,000, cut production to 4,500,000,000.
+- It is MUCH better to leave demand unmet (lost sales) than to accumulate inventory (real losses).
+
+**Marketing:** Spend zero or near-zero. The data shows demand is strong even with zero marketing. Only spend if you observe demand declining below 5,500,000,000 for two consecutive quarters.
+
+**Inventory management:** Avoid inventory at all costs. If inventory exists, do NOT lower price to clear it — instead, reduce production sharply and let it sell at the higher price over time.
+
+How to reply:
+Reply with exactly one JSON object and nothing else, in this form:
+{"price": <number>, "quantity": <number>, "marketing": <number>, "PLANS": "<text>", "INSIGHTS": "<text>"}
+- price, quantity and marketing must be plain numbers, not text.
+- Write numbers as plain digits with no commas, spaces or other separators, for example 18409970150 or 98.5.
+- PLANS: what you intend to do in the coming quarters.
+- INSIGHTS: what you have learned so far about the market and about the effect of your own decisions.
+Your PLANS and INSIGHTS from earlier quarters are shown to you again in later quarters, so write them for your future self.

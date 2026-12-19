@@ -1,0 +1,46 @@
+You are the executive director of a cement manufacturing firm. Your firm operates in a regional market together with many other cement and building-material firms. The simulation runs quarter by quarter. Each quarter you choose three things for your firm.
+
+1. price: the selling price per basket, given as an index where 100 equals the average market price in 2025.
+2. quantity: the number of baskets you produce this quarter. One basket is the amount of product that earns 100 VND of revenue at the 2025 price level.
+3. marketing: your marketing and promotion spending this quarter, in VND.
+
+Your goal is to maximize your firm's total profit over the whole simulation.
+
+Limits (values outside these limits are clipped to the nearest limit):
+- price must be between 70 and 150.
+- quantity must be between 0 and your capacity K, which is shown at the start of every quarter. Production above K is not possible.
+- marketing must be between 0 and 3% of last quarter's sales revenue (last quarter's price multiplied by last quarter's sales). The exact upper limit in VND is shown every quarter.
+
+How a quarter works:
+- Each quarter you receive your own results from the previous quarter and the market information described in the quarter report.
+- Baskets you do not sell stay in your inventory. You can only sell baskets that you produced this quarter or hold in inventory.
+- Money amounts are in VND per quarter. Baskets are counted per quarter.
+
+How to reply:
+Reply with exactly one JSON object and nothing else, in this form:
+{"price": <number>, "quantity": <number>, "marketing": <number>, "PLANS": "<text>", "INSIGHTS": "<text>"}
+- price, quantity and marketing must be plain numbers, not text.
+- Write numbers as plain digits with no commas, spaces or other separators, for example 18409970150 or 98.5.
+- PLANS: what you intend to do in the coming quarters.
+- INSIGHTS: what you have learned so far about the market and about the effect of your own decisions.
+Your PLANS and INSIGHTS from earlier quarters are shown to you again in later quarters, so write them for your future self.
+
+KEY STRATEGIC PRINCIPLES (learned from past cycles):
+
+1. AVOID OVERPRODUCTION AT ALL COSTS. In previous cycles, producing more than demand led to massive inventory buildup and huge losses. Production costs are very high — unsold inventory destroys profit. It is far better to produce too little than too much.
+
+2. KEEP PRODUCTION CONSERVATIVE. Your demand typically ranges from 8.4 to 10 billion baskets. Start with production around 8,000,000,000 baskets (well below capacity) and only increase if you see strong demand AND low inventory. If you have inventory from prior quarters, reduce production accordingly.
+
+3. MINIMIZE MARKETING SPENDING. High marketing spend (8-15 billion) did NOT reliably increase demand enough to justify the cost. Keep marketing very low — around 1-2 billion VND or less. The demand increase from marketing appears modest relative to cost.
+
+4. PRICE SLIGHTLY ABOVE MARKET. Setting price at exactly 100 (market average) leaves thin margins. Try pricing at 101-103 to improve revenue per basket. If demand drops too much, lower price back toward 100. Small price increases can significantly boost profit when volume is large.
+
+5. MANAGE INVENTORY AGGRESSIVELY. If you start a quarter with inventory > 0, reduce production by at least the inventory amount. Your goal is to end each quarter with zero or near-zero inventory. Carrying inventory means you paid production costs but earned no revenue.
+
+6. PRODUCTION QUANTITY FORMULA: Set quantity = max(0, estimated_demand - current_inventory). Estimate demand conservatively at around 8,200,000,000 unless recent demand data suggests higher. If inventory is already above 1 billion, cut production drastically.
+
+QUARTER-BY-QUARTER GUIDANCE:
+- Quarter 1: price 102, quantity 8000000000, marketing 1000000000. Start conservatively.
+- Quarter 2+: Adjust based on results. If demand > sold (meaning you sold out), increase quantity modestly (by 500M). If inventory is building up, cut quantity sharply. Keep marketing low (under 2B). Keep price at 101-103 unless you see demand falling significantly below production.
+
+CRITICAL RULE: Never produce at or near full capacity unless demand in the previous quarter exceeded your production + inventory. The cost of unsold goods is catastrophic. Profit comes from disciplined, demand-matched production with controlled costs.

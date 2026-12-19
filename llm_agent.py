@@ -243,18 +243,27 @@ class StaticLLMAgent(Agent):
     def build_prompt(self, obs: dict, t: int) -> str:
         """CT20, CT23: ghép prompt từ chiến lược, giới hạn kỳ này, kết quả kỳ trước (obs) và bộ nhớ."""
         own, mk = obs["own"], obs["market"]
-        m_cap = self.mkt.m_max * own["price"] * own["sales"]
+        m_cap = own.get("marketing_cap")                 # CT23 (A7: trần do market.py tính)
+        if m_cap is None:
+            m_cap = self.mkt.m_max * own["price"] * own["sales"]
         L = [self.strategy.rstrip(), "", f"=== QUARTER {t} of {cfg.T} ===",
              f"Your firm: {obs['firm_id']}. Capacity K = {_fmt(self.fp.K)} baskets per quarter.",
              "Limits this quarter: "
              f"price {self.mkt.p_min:g} to {self.mkt.p_max:g}; "
              f"quantity 0 to {_fmt(self.fp.K)} baskets; marketing 0 to {_fmt(m_cap)} VND."]
+        if cfg.PARAMS.get("llm_show_costs_demand"):
+            L += self.cost_lines()
         if t == 1:
             L.append("This is the first quarter. The figures below are the 2025 quarterly averages; "
                      "no profit figure is available yet.")
         L += ["", "Your results in the previous quarter:",
               f"- price index you set: {_fmt(own['price'], 2)}",
-              f"- baskets sold: {_fmt(own['sales'])}",
+              f"- baskets sold: {_fmt(own['sales'])}"]
+        if cfg.PARAMS.get("llm_show_costs_demand") and own.get("demand") is not None:
+            short = max(own["demand"] - own["sales"], 0.0)
+            L += [f"- baskets customers wanted to buy from you (demand): {_fmt(own['demand'])}",
+                  f"- customers you could not serve because you had no baskets left: {_fmt(short)}"]
+        L += [
               f"- profit (VND): {_fmt(own['profit'])}",
               f"- inventory at end of quarter (baskets): {_fmt(own['inventory'])}",
               f"- equity (VND): {_fmt(own['equity'])}",
@@ -275,6 +284,22 @@ class StaticLLMAgent(Agent):
         L += ["", f"Choose your price, quantity and marketing for quarter {t}. "
                   "Reply with exactly one JSON object and nothing else."]
         return "\n".join(L)
+
+    def cost_lines(self) -> list[str]:
+        """A5 (review GĐ3): cấu trúc chi phí của chính hãng (CT8, CT10), không đổi trong cả run."""
+        fp, mk = self.fp, self.mkt
+        h = mk.h_ratio * fp.c
+        return ["", "Your cost structure (the same every quarter):",
+                f"- producing q baskets costs {_fmt(fp.c, 2)} x q + ({_fmt(mk.kappa, 2)} / 2) x q x q / K VND. "
+                f"One more basket costs {_fmt(fp.c, 2)} + {_fmt(mk.kappa, 2)} x q / K VND: "
+                f"{_fmt(fp.c, 2)} VND when q is 0 and {_fmt(fp.c + mk.kappa, 2)} VND at full capacity.",
+                f"- fixed cost: {_fmt(fp.F)} VND per quarter, paid even if you produce nothing.",
+                f"- each basket left in inventory costs {_fmt(h, 3)} VND per quarter to hold, and "
+                f"{mk.delta * 100:g}% of inventory is lost each quarter.",
+                "- profit = price x baskets sold - production cost - fixed cost - marketing - holding cost. "
+                "Production cost counts in the quarter you produce; revenue counts in the quarter you sell.",
+                f"- interest of {_fmt(fp.interest)} VND per quarter and a {mk.tax_rate * 100:g}% tax on positive "
+                "profit after interest are taken from equity."]
 
     # ---- gọi LLM
     def call_qwen(self, prompt: str) -> dict:
@@ -339,7 +364,7 @@ class StaticLLMAgent(Agent):
 
 
 # ------------------------------------------------------------------ tự kiểm tra
-def _simulate(make_ht1, scenario="S1", seed=0, n_periods=cfg.T, on_period=None):
+def _simulate(make_ht1, scenario="S1", seed=0, n_periods=None, on_period=None):
     """Chạy market.step với HT1 do make_ht1(fp, mkt) tạo; 5 DN chính còn lại là Dummy, 44 DN nhỏ là luật.
     Chỉ dùng để tự kiểm tra. Trả (mảng lợi nhuận [kỳ, hãng], HT1)."""
     import numpy as np
@@ -347,6 +372,7 @@ def _simulate(make_ht1, scenario="S1", seed=0, n_periods=cfg.T, on_period=None):
     import market
     from rule_agents import MainFirmDummy, SmallFirmRule
 
+    n_periods = cfg.T if n_periods is None else n_periods
     firms, mkt, _ = calibration.calibrate()
     env, state = market.Env.from_params(firms, mkt), market.init_state(firms)
     agents = [make_ht1(fp, mkt) if i == 0 else
@@ -417,7 +443,8 @@ def _selftest():
     act = ag.decide(obs1["S1"], 1)
     own = obs1["S1"]["own"]
     assert act.price == mkt.p_max and act.quantity == fp.K
-    assert abs(act.marketing - mkt.m_max * own["price"] * own["sales"]) < 1e-6
+    assert abs(act.marketing - own["marketing_cap"]) <= 1e-9 * own["marketing_cap"]   # CT23 (A7: trần do market.py tính)
+    assert abs(own["marketing_cap"] - mkt.m_max * own["price"] * own["sales"]) <= 1e-9 * own["marketing_cap"]   # kỳ 1 = doanh thu 2025
     low = '{"price": -5, "quantity": -1, "marketing": -1, "PLANS": "", "INSIGHTS": ""}'
     act = StaticLLMAgent(fp, mkt, client=lambda p: {"text": low}).decide(obs1["S1"], 1)
     assert (act.price, act.quantity, act.marketing) == (mkt.p_min, 0.0, 0.0)
@@ -571,7 +598,7 @@ def _selftest():
         choices=[NS(message=NS(content='<think>thử {"price": 1}</think>' + good))],
         usage=NS(prompt_tokens=1, completion_tokens=1), model="m")))))
     assert StaticLLMAgent(fp, mkt, client=wrapped).decide(obs1["S1"], 1).price == 101.5
-    print("PASS llm_agent.py  (parse, <think>, biên CT23, gọi lại, client API, S1/S2, log, mock = Dummy trong 20 kỳ)")
+    print("PASS llm_agent.py  (parse, <think>, biên CT23, gọi lại, client API, S1/S2, log, mock = Dummy trong T kỳ)")
 
 
 def _live():

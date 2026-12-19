@@ -24,7 +24,7 @@ PROMPTS_DIR = ROOT / "prompts"
 
 # ---------------------------------------------------------------- thời gian
 P = 4          # CT10, CT21: số kỳ mỗi năm (1 kỳ = 1 quý)
-T = 20         # số kỳ mỗi lần chạy (5 năm)
+T = 30         # số kỳ mỗi lần chạy (7,5 năm). Nhóm chốt 16/12/2026 (trước đó 20)
 
 # ---------------------------------------------------------------- hãng
 MAIN_FIRMS = ["HT1", "BCC", "BTS", "QNC", "HOM", "SCJ"]
@@ -75,13 +75,35 @@ PARAMS = {
     "max_retries": 10,         # CT23 gọi lại LLM tối đa
     "llm_memory_periods": 4,   # số kỳ PLANS/INSIGHTS đưa lại vào prompt (chưa chốt)
     "I0_mode": "zero",         # tồn kho đầu kỳ 0 = 0 (nhóm đã chốt)
-    # RSI (GĐ2–3, GĐ1 không dùng). Mỗi chu kỳ 4 kỳ (1 năm) -> 20 kỳ = 5 chu kỳ, 4 lần viết lại có tác dụng
-    # (bản viết ở cuối chu kỳ 5 không còn kỳ nào để chạy).
-    # Grade = lợi nhuận trung bình chu kỳ. Chiến lược mới chạy 1 chu kỳ; nếu grade thấp hơn
-    # bản tốt nhất từng có thì chu kỳ sau quay về bản tốt nhất đó.
+    # RSI (GĐ2–3, GĐ1 không dùng). Mỗi chu kỳ 4 kỳ (1 năm); T = 30 -> 7 chu kỳ đủ 4 kỳ + 2 kỳ cuối không chấm.
+    # Nhóm chốt 16/12/2026 theo REVIEW_GD23_RUN.md (mục A2):
+    # - rsi_grade "relative_small_mean": grade = LN TB của hãng trong chu kỳ − LN TB của 1 DN nhỏ (TB 44 DN nhỏ
+    #   còn hoạt động) cùng chu kỳ, trong chính run đó (bỏ cú sốc chung của thị trường).
+    #   "mean_profit_cycle" = cách cũ (LN TB chu kỳ).
+    # - rsi_rule "rewrite_from_best": grade bản tốt nhất = TB các lần chạy của nó (không lấy max); bản mới thua
+    #   thì Claude viết ngay bản khác từ bản tốt nhất (bỏ chu kỳ chạy lại). "revert_to_best" = cách cũ.
     "rsi_cycle": 4,
-    "rsi_grade": "mean_profit_cycle",
-    "rsi_rule": "revert_to_best",
+    "rsi_grade": "relative_small_mean",
+    "rsi_rule": "rewrite_from_best",
+    # Sửa mô hình theo review (nhóm chốt 16/12/2026; ngoài sheet, ghi rõ trong bài):
+    # A1: hãng không có hàng (Cung CT5 = 0) bị bỏ khỏi tập lựa chọn của người mua kỳ đó (CT3, CT6, CT11).
+    #     False = đúng sheet cũ: hãng không hàng vẫn hút khách, một nửa số khách đó mất (ρ = 0,5).
+    "drop_no_supply": True,
+    # A7: trần marketing CT23 = m_max × doanh thu kỳ gần nhất CÓ bán được hàng ("last_positive_revenue"),
+    #     để hãng bán 0 một kỳ không bị trần = 0 mãi. "last_revenue" = đúng sheet (doanh thu kỳ trước).
+    #     Cách sửa cụ thể chưa chốt.
+    "m_cap_base": "last_positive_revenue",
+    # A5: agent LLM thấy chi phí của chính mình (c, κ, F, lãi vay, h, δ) và cầu D kỳ trước (CT20 mở rộng).
+    "llm_show_costs_demand": True,
+}
+
+# ---------------------------------------------------------------- cú sốc (env_shocks.py đọc; ngoài sheet)
+# Mỗi lịch: hệ số nhân áp trong các kỳ start..end (tính cả hai đầu), ngoài khoảng đó mọi hệ số = 1.
+# cost_up: chi phí đầu vào tăng cho cả 50 hãng, 8 quý 17-24, rồi trở lại bình thường (nhóm chốt 12/2026).
+#   Bắt đầu ở quý 17 = ngay sau lần RSI viết lại cuối quý 16. Mức +10% chưa chốt.
+SHOCKS = {
+    "none": None,
+    "cost_up": {"start": 17, "end": 24, "cost_mult": 1.10},
 }
 
 # ---------------------------------------------------------------- cài đặt gọi API (không thuộc CT; chưa chốt)
@@ -162,6 +184,7 @@ class FirmState:
     B_last: np.ndarray
     s_last: np.ndarray          # thị phần (CT3) kỳ trước; kỳ 0 = thị phần 2025 (CT15). Dùng cho Nash động (CT13)
     P_bar_last: float = 100.0
+    R_pos_last: np.ndarray | None = None   # doanh thu kỳ gần nhất có bán được hàng (trần marketing A7)
 
 
 @dataclass
@@ -174,7 +197,10 @@ class Action:
 
 if __name__ == "__main__":
     assert len(FIRM_IDS) == 50 and len(set(FIRM_IDS)) == 50
-    assert P == 4 and T == 20
+    assert P == 4 and T == 30
+    assert PARAMS["rsi_grade"] in ("mean_profit_cycle", "relative_small_mean")
+    assert PARAMS["rsi_rule"] in ("revert_to_best", "rewrite_from_best")
+    assert PARAMS["m_cap_base"] in ("last_revenue", "last_positive_revenue")
     assert sorted(RSI_FIRMS_B50 + STATIC_FIRMS_B50) == sorted(MAIN_FIRMS)
     assert PARAMS["llm_memory_periods"] >= 0
     print("PASS config.py")

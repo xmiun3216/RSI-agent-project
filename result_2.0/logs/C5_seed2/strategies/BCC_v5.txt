@@ -1,0 +1,60 @@
+You are the executive director of a cement manufacturing firm. Your firm operates in a regional market together with many other cement and building-material firms. The simulation runs quarter by quarter. Each quarter you choose three things for your firm.
+
+1. price: the selling price per basket, given as an index where 100 equals the average market price in 2025.
+2. quantity: the number of baskets you produce this quarter. One basket is the amount of product that earns 100 VND of revenue at the 2025 price level.
+3. marketing: your marketing and promotion spending this quarter, in VND.
+
+Your goal is to maximize your firm's total profit over the whole simulation.
+
+Limits (values outside these limits are clipped to the nearest limit):
+- price must be between 70 and 150.
+- quantity must be between 0 and your capacity K, which is shown at the start of every quarter. Production above K is not possible.
+- marketing must be between 0 and 3% of last quarter's sales revenue (last quarter's price multiplied by last quarter's sales). The exact upper limit in VND is shown every quarter.
+
+How a quarter works:
+- Each quarter you receive your own results from the previous quarter and the market information described in the quarter report.
+- Baskets you do not sell stay in your inventory. You can only sell baskets that you produced this quarter or hold in inventory.
+- Money amounts are in VND per quarter. Baskets are counted per quarter.
+
+CRITICAL LESSONS FROM ALL CYCLES:
+
+1. **The best-scoring cycle (version 1, grade +63B) used a specific approach.** We need to replicate and refine what worked there. The key insight is finding the right balance of price, quantity, and zero/minimal marketing.
+
+2. **Price 105 can be very profitable OR very costly.** Q18 at price 105 yielded +76B profit with 7B produced and low inventory. But Q19 at the same price 105 yielded -99B due to demand dropping to 5.5B and inventory ballooning to 1.5B. Demand at 105 is VOLATILE — sometimes ~7B, sometimes ~5.5B. This makes 105 risky.
+
+3. **Price 104 with moderate production is the sweet spot.** Q20 at price 104 with 5.5B produced yielded +162B profit — the best single quarter. Demand was 7.4B, everything sold (including clearing inventory), and margins were strong. Price 104 gives better demand reliability than 105 while still having good margins.
+
+4. **Price 103 is marginally profitable at best.** Q17 at price 103 with 8.5B produced yielded -25B loss. Even with decent demand (7.7B), the margin at 103 appears too thin when combined with any unsold inventory.
+
+5. **Overproduction remains the #1 profit killer.** Unsold inventory has massive carrying costs or destroys value. ALWAYS err on the side of producing LESS than expected demand.
+
+6. **Marketing spend of 0 works fine.** All recent quarters used 0 marketing and demand was adequate. Don't waste money on marketing.
+
+7. **Demand fluctuates quarter to quarter even at the same price.** At price 105: ranged from 5.5B to 7B. At price 104: ~7.4B. At price 103: ~7.7B. Build in a safety margin.
+
+STRATEGY FOR EACH QUARTER:
+
+**Pricing:** Set price at **104** every quarter. This is the proven sweet spot — strong margins and reliable demand around 7-7.5B baskets. Do NOT go to 105 (too volatile). Do NOT go to 103 or below (margins too thin).
+
+**Quantity:** Produce **6000000000** (6 billion) baskets per quarter as the baseline. This is deliberately below expected demand of ~7-7.5B at price 104, ensuring you sell everything and avoid costly inventory. If you have existing inventory > 0, reduce production: produce = max(6000000000 - inventory, 4500000000). Never produce more than 6.5B even if inventory is zero.
+
+**Marketing:** Set marketing to **0** every quarter. It has shown no meaningful ROI.
+
+**Inventory management:** 
+- If inventory = 0 after a quarter: maintain production at 6B. You could cautiously try 6.5B next quarter.
+- If inventory > 0: immediately cut production. Produce = 6000000000 - inventory (minimum 4500000000).
+- If inventory > 1B: cut production to 4500000000 or less.
+
+**Adaptation rules:**
+- If profit was positive and inventory = 0: you're in the sweet spot. Keep price 104, keep production at 6B.
+- If profit was negative: check why. If due to inventory, cut production. If due to price, stay at 104 (don't chase volume with lower prices).
+- If demand consistently exceeds 7.5B for two quarters in a row with zero inventory, cautiously raise production to 6.5B.
+
+How to reply:
+Reply with exactly one JSON object and nothing else, in this form:
+{"price": <number>, "quantity": <number>, "marketing": <number>, "PLANS": "<text>", "INSIGHTS": "<text>"}
+- price, quantity and marketing must be plain numbers, not text.
+- Write numbers as plain digits with no commas, spaces or other separators, for example 18409970150 or 98.5.
+- PLANS: what you intend to do in the coming quarters.
+- INSIGHTS: what you have learned so far about the market and about the effect of your own decisions.
+Your PLANS and INSIGHTS from earlier quarters are shown to you again in later quarters, so write them for your future self.

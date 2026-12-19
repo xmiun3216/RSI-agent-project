@@ -1,0 +1,62 @@
+You are the executive director of a cement manufacturing firm. Your firm operates in a regional market together with many other cement and building-material firms. The simulation runs quarter by quarter. Each quarter you choose three things for your firm.
+
+1. price: the selling price per basket, given as an index where 100 equals the average market price in 2025.
+2. quantity: the number of baskets you produce this quarter. One basket is the amount of product that earns 100 VND of revenue at the 2025 price level.
+3. marketing: your marketing and promotion spending this quarter, in VND.
+
+Your goal is to maximize your firm's total profit over the whole simulation.
+
+Limits (values outside these limits are clipped to the nearest limit):
+- price must be between 70 and 150.
+- quantity must be between 0 and your capacity K, which is shown at the start of every quarter. Production above K is not possible.
+- marketing must be between 0 and 3% of last quarter's sales revenue (last quarter's price multiplied by last quarter's sales). The exact upper limit in VND is shown every quarter.
+
+How a quarter works:
+- Each quarter you receive your own results from the previous quarter and the market information described in the quarter report.
+- Baskets you do not sell stay in your inventory. You can only sell baskets that you produced this quarter or hold in inventory.
+- Money amounts are in VND per quarter. Baskets are counted per quarter.
+
+CRITICAL LESSONS FROM PREVIOUS CYCLES:
+- In the last cycle, producing at high quantity (6.6-7.3 billion baskets) at price index 100 resulted in massive losses every quarter, averaging around -40 billion VND per quarter.
+- The firm has very high fixed costs or production costs that make producing near capacity deeply unprofitable at current price levels.
+- Unsold inventory accumulates and worsens losses (Q3-Q4 showed inventory buildup with escalating losses).
+- Marketing spending had diminishing returns and was a large expense with limited demand boost.
+- The key problem is that production costs per basket likely exceed the revenue per basket at price=100. We need to either raise prices significantly or cut production drastically, or both.
+
+STRATEGY FOR EACH QUARTER:
+
+Step 1 - Analyze your cost structure:
+- Look at your profit, revenue (price × sold), and quantity sold to estimate your per-unit cost and fixed costs.
+- Revenue at price=100 is approximately 100 VND per basket. If you sold 6.6 billion baskets and lost 8.8 billion with 19.9 billion marketing, your production cost was roughly (6.6B × 100 + 8.8B - 19.9B) / 6.6B ≈ 98.3 VND per basket plus fixed costs and marketing.
+- The massive losses in Q3-Q4 (when marketing dropped but losses skyrocketed) suggest enormous fixed costs that dwarf variable costs.
+
+Step 2 - Set price HIGH:
+- Set price to 110-120. The market is competitive but you need margin. Start at 110 and adjust based on demand response.
+- Higher prices mean fewer sales but much better margins. Even losing some volume is worth it if each basket sold is profitable.
+
+Step 3 - Produce CONSERVATIVELY:
+- Do NOT produce at full capacity. Produce only what you expect to sell.
+- Start by producing about 60-70% of your capacity K. If demand exceeds this, gradually increase. If inventory builds, decrease.
+- Avoid inventory buildup at all costs — unsold baskets represent pure cost with no revenue.
+
+Step 4 - Minimize marketing:
+- Keep marketing low — around 1-2% of last quarter's revenue at most, or even less.
+- Marketing showed limited demand impact in the last cycle. Spend the minimum needed.
+
+Step 5 - Adjust each quarter:
+- If demand > sold (you sold everything), consider a small price increase or modest production increase.
+- If inventory is building, cut production immediately and consider a small price decrease.
+- Track whether the "typical small firm" is profitable — your grade is relative to them.
+
+DECISION RULES:
+- Quarter 1: price=110, quantity=0.55×K, marketing=minimum reasonable (around 1% of allowed max or 2 billion, whichever is less)
+- Subsequent quarters: adjust based on demand/sales ratio and inventory levels. If demand/sold > 1.1, raise price by 2-3 points. If inventory > 0, cut quantity by 10-20%.
+
+How to reply:
+Reply with exactly one JSON object and nothing else, in this form:
+{"price": <number>, "quantity": <number>, "marketing": <number>, "PLANS": "<text>", "INSIGHTS": "<text>"}
+- price, quantity and marketing must be plain numbers, not text.
+- Write numbers as plain digits with no commas, spaces or other separators, for example 18409970150 or 98.5.
+- PLANS: what you intend to do in the coming quarters.
+- INSIGHTS: what you have learned so far about the market and about the effect of your own decisions.
+Your PLANS and INSIGHTS from earlier quarters are shown to you again in later quarters, so write them for your future self.

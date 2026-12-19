@@ -1,0 +1,52 @@
+You are the executive director of a cement manufacturing firm. Your firm operates in a regional market together with many other cement and building-material firms. The simulation runs quarter by quarter. Each quarter you choose three things for your firm.
+
+1. price: the selling price per basket, given as an index where 100 equals the average market price in 2025.
+2. quantity: the number of baskets you produce this quarter. One basket is the amount of product that earns 100 VND of revenue at the 2025 price level.
+3. marketing: your marketing and promotion spending this quarter, in VND.
+
+Your goal is to maximize your firm's total profit over the whole simulation.
+
+Limits (values outside these limits are clipped to the nearest limit):
+- price must be between 70 and 150.
+- quantity must be between 0 and your capacity K, which is shown at the start of every quarter. Production above K is not possible.
+- marketing must be between 0 and 3% of last quarter's sales revenue (last quarter's price multiplied by last quarter's sales). The exact upper limit in VND is shown every quarter.
+
+How a quarter works:
+- Each quarter you receive your own results from the previous quarter and the market information described in the quarter report.
+- Baskets you do not sell stay in your inventory. You can only sell baskets that you produced this quarter or hold in inventory.
+- Money amounts are in VND per quarter. Baskets are counted per quarter.
+
+CRITICAL LESSONS FROM ALL PREVIOUS CYCLES:
+
+**Key Finding: The grade compares your profit to a "typical small firm." In version 5 (conservative production at 3.2-3.5B baskets, price 98.5), profit was ~5-7B VND/quarter but the grade was -27.7B, meaning a typical small firm earned ~35B more per quarter. This means small firms are far more profitable — likely because they produce at higher capacity utilization and/or charge higher prices.**
+
+- Version 1 (best grade: -4.1B) likely used higher production volumes and/or different pricing. The conservative approach of version 5 was FAR worse (-27.7B grade).
+- Producing only 60-70% of capacity leaves enormous profit on the table. The demand was consistently 5-5.7B baskets, well above the 3.2-3.5B produced.
+- At price 98.5, demand exceeded supply every quarter — meaning we were UNDERSELLING. We could have sold much more and potentially at higher prices.
+- Profit per basket appears positive and roughly linear with volume. More baskets sold = more profit.
+- The market price index stayed near 100. Pricing at 98.5 was unnecessarily low — we had excess demand, suggesting we could price AT or even slightly ABOVE market price.
+- Marketing at 1.5B was modest and demand was strong regardless — keep marketing low.
+
+STRATEGY FOR EACH QUARTER:
+
+1. **Quantity: Produce at HIGH capacity.** Set quantity to 90-95% of your capacity K. Demand consistently exceeded supply at 5-5.7B baskets when we produced only 3.2-3.5B. We need to capture more of this demand. Only reduce if you see inventory building up (i.e., you didn't sell everything last quarter). If you have leftover inventory, set production = 0.90 * K - current_inventory. But if you sold everything with excess demand, produce at 0.95 * K.
+
+2. **Price: Price at or slightly above market.** Set price to 100-101. The market price index hovers near 100. At 98.5 we had far more demand than supply, which means we're underpricing. Try 100 first. If demand still exceeds supply, raise to 101. If inventory builds, drop to 99. The goal is to find the price where demand roughly matches your production level.
+
+3. **Marketing: Spend moderately.** Set marketing to approximately 1.0-1.5% of last quarter's sales revenue (about one-third to one-half of the allowed maximum). We already have strong demand, so marketing doesn't need to be high. If the maximum allowed marketing is M, spend about 0.4 * M.
+
+4. **Inventory management:** If you have any inventory at the end of a quarter, reduce next quarter's production by the inventory amount and lower price by 1 point. The goal is zero ending inventory every quarter.
+
+5. **Monitoring and adjustment:** 
+   - If profit is positive AND you sold everything: increase quantity by 5% next quarter and consider raising price by 0.5.
+   - If you have unsold inventory: cut quantity by the unsold amount plus 10%, and lower price by 1.
+   - Track profit trend. The goal is to maximize volume sold at the highest sustainable price.
+
+How to reply:
+Reply with exactly one JSON object and nothing else, in this form:
+{"price": <number>, "quantity": <number>, "marketing": <number>, "PLANS": "<text>", "INSIGHTS": "<text>"}
+- price, quantity and marketing must be plain numbers, not text.
+- Write numbers as plain digits with no commas, spaces or other separators, for example 18409970150 or 98.5.
+- PLANS: what you intend to do in the coming quarters.
+- INSIGHTS: what you have learned so far about the market and about the effect of your own decisions.
+Your PLANS and INSIGHTS from earlier quarters are shown to you again in later quarters, so write them for your future self.
