@@ -106,6 +106,11 @@ PARAMS = {
     "llm_show_T": True,          # #19: False = prompt chỉ ghi "QUARTER t", không cho biết kỳ cuối
     "s1_rivals": "all",          # #4: "all" = mọi đối thủ còn hoạt động; "main" = 5 DN chính + 1 dòng TB DN nhỏ
     "llm_retry_feedback": False, # #13: True = khi gọi lại, báo cho Qwen biết lần trước sai định dạng ở đâu
+    "rsi_replay_small_react": False,  # CHƯA CHỐT (#1, sửa thiên lệch): True = khi chạy lại, hãng chạy theo luật (44 DN
+                                 # nhỏ CT19; DN chính giả lập ở GĐ2) quyết định lại theo luật trên thị trường chạy lại;
+                                 # chỉ hãng LLM khác giữ hành động thật. False = mọi hãng khác giữ hành động thật (cách cũ)
+    "llm_notes_max_words": None, # CHƯA CHỐT: số từ tối đa mỗi mục PLANS / INSIGHTS, ghi vào cuối prompt mỗi quý (bớt
+                                 # thời gian: ghi chú ≈ 91% câu trả lời). None = không ghi giới hạn (cách cũ)
     "rsi_locked_rules": False,   # #10: True = luật + định dạng khóa (base_strategy_file), vòng ngoài chỉ viết phần chiến lược
     "rsi_outer_info": "own",     # #17: "own" = chỉ số liệu của hãng; "full" = thêm đối thủ (S1), chi phí, ghi chú, lịch sử bản
     "rsi_diagnostics": False,    # #9: True = thêm khối nhận xét tính sẵn (diagnostics.py) vào prompt vòng ngoài
@@ -185,11 +190,13 @@ PRESETS = {
         "rsi_outer_info": "full",       # #17
         "rsi_diagnostics": True,        # #9
         "rsi_grade": "replay",          # #1, #18
+        "rsi_replay_small_react": True, # #1: DN nhỏ phản ứng theo luật khi chạy lại (bỏ thiên lệch chống tăng giá)
         "rsi_n_candidates": 3,          # #11: mỗi chu kỳ viết 3 bản (giữ / sửa điểm yếu / thử hướng khác)
         "small_share": 0.50,            # #3: 44 DN nhỏ chiếm 50% lượng bán 2025 (thị phần logit 47,5%)
         "s1_rivals": "main",            # #4
         "llm_show_T": False,            # #19
         "llm_retry_feedback": True,     # #13
+        "llm_notes_max_words": 120,     # thử 20/12 (C1, 2 seed): nhanh hơn 38%, hành vi như không giới hạn; 80, 50 kém hẳn
         "qwen_max_tokens": 4096,        # #13: 11/55 lỗi định dạng ở result_2.0 do chạm trần 2048
         "rsi_replay_workers": 6,        # gửi song song các lần chạy lại (nhanh hơn, cùng kết quả)
         "llm_workers": 6,               # hỏi 6 hãng cùng lúc (nhanh hơn, cùng kết quả)
@@ -285,6 +292,8 @@ if __name__ == "__main__":
     assert 1 <= PARAMS["rsi_replay_window"] <= T and PARAMS["deviate_drop"] > 0 and PARAMS["rsi_replay_workers"] >= 1
     assert sorted(RSI_FIRMS_B50_ALT) == sorted(STATIC_FIRMS_B50)
     assert PARAMS["small_share"] is None or 0 < PARAMS["small_share"] < 1
+    assert PARAMS["llm_notes_max_words"] is None or PARAMS["llm_notes_max_words"] >= 1
+    assert isinstance(PARAMS["rsi_replay_small_react"], bool)
     assert PARAMS["delta_den_min"] >= 0
     for name, ov in PRESETS.items():                 # mọi khóa của preset phải là khóa có thật
         for k in ov:
