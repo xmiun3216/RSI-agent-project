@@ -312,6 +312,10 @@ def rival_lines(rivals: dict, mode: str = "all") -> list[str]:
     return L
 
 
+class FormatError(RuntimeError):
+    """CT23: LLM trả sai định dạng ở mọi lần gọi (1 + max_retries). Lỗi của câu trả lời, không phải lỗi code hay server."""
+
+
 # ------------------------------------------------------------------ parse
 def strip_thinking(text: str) -> str:
     """Bỏ khối suy luận <think>...</think> của model (có thể chứa {} làm hỏng parse).
@@ -379,6 +383,7 @@ class StaticLLMAgent(Agent):
         self.rules: str | None = None       # #10: luật khóa (RSI rsi_locked_rules); None = chiến lược là cả prompt đầu
         self.memory: list[dict] = []        # PLANS/INSIGHTS từng kỳ
         self._last_obs: dict | None = None
+        self.retry_client = None            # client cho các lần gọi lại (chạy lại để chấm: temperature lúc chơi thật)
         self._neg_streak = 0                # CT10: số kỳ liên tiếp Equity < 0 (theo obs)
         self.exited = False                 # CT10: hãng đã rời thị trường
 
@@ -464,8 +469,9 @@ class StaticLLMAgent(Agent):
                 "profit after interest are taken from equity."]
 
     # ---- gọi LLM
-    def call_qwen(self, prompt: str) -> dict:
-        """CT23: gọi LLM vòng trong (mock, client truyền vào, hoặc Qwen từ cfg.LLM). Trả {"text", "tokens_in", "tokens_out", "model"}."""
+    def call_qwen(self, prompt: str, retry: bool = False) -> dict:
+        """CT23: gọi LLM vòng trong (mock, client truyền vào, hoặc Qwen từ cfg.LLM). Trả {"text", "tokens_in", "tokens_out", "model"}.
+        retry = True và có retry_client (chỉ khi chạy lại để chấm): lần gọi lại dùng client đó."""
         if self.mock:
             o = self._last_obs["own"]
             text = json.dumps({"price": o["price"], "quantity": o["sales"],
@@ -473,8 +479,11 @@ class StaticLLMAgent(Agent):
             return {"text": text, "tokens_in": 0, "tokens_out": 0, "model": "mock"}
         if self.client is None:
             self.client = make_qwen_client()          # tạo 1 lần từ cfg.LLM; thiếu khóa thì RuntimeError
+        cl = self.client
+        if retry and getattr(self, "retry_client", None) is not None:
+            cl = self.retry_client
         with llm_slot():                              # #14: giới hạn số lời gọi cùng lúc
-            resp = self.client(prompt)
+            resp = cl(prompt)
         if not isinstance(resp, dict) or "text" not in resp:
             raise TypeError("client phải trả dict có khóa 'text'")
         return resp
@@ -513,14 +522,14 @@ class StaticLLMAgent(Agent):
             if err is not None and cfg.PARAMS.get("llm_retry_feedback"):
                 prompt = base_prompt + "\n\n" + error_feedback(err)
             t0 = time.perf_counter()
-            resp = self.call_qwen(prompt)
+            resp = self.call_qwen(prompt, retry=attempt > 1)
             latency = time.perf_counter() - t0
             parsed, err = self.parse(resp.get("text"))
             self._log_call(t, attempt, prompt, resp, parsed, err, latency)
             if parsed is not None:
                 break
         else:
-            raise RuntimeError(f"{self.fp.id} kỳ {t}: phản hồi sai định dạng sau {n_attempts} lần gọi "
+            raise FormatError(f"{self.fp.id} kỳ {t}: phản hồi sai định dạng sau {n_attempts} lần gọi "
                                f"(1 + {cfg.PARAMS['max_retries']} lần gọi lại). Lỗi cuối: {err}")
         rec = {"t": t, "firm_id": self.fp.id, "PLANS": parsed["PLANS"], "INSIGHTS": parsed["INSIGHTS"]}
         self.memory.append(rec)
@@ -665,11 +674,17 @@ def _selftest():
                                 client=lambda p: calls.append(1) or {"text": "sai"})
         try:
             bad_ag.decide(obs1["S1"], 1)
-            raise AssertionError("phải RuntimeError")
-        except RuntimeError:
+            raise AssertionError("phải FormatError")
+        except FormatError:                              # lớp con của RuntimeError: code cũ bắt RuntimeError vẫn đúng
             pass
         assert len(calls) == 1 + cfg.PARAMS["max_retries"]
         assert len(bad_ag.memory) == 0
+        # retry_client (chỉ khi chạy lại để chấm): lần đầu dùng client, các lần gọi lại dùng retry_client
+        first, again = [], []
+        ag2 = StaticLLMAgent(fp, mkt, client=lambda p: first.append(1) or {"text": "sai"})
+        ag2.retry_client = lambda p: again.append(1) or {"text": good}
+        assert ag2.decide(obs1["S1"], 1).price == 101.5 and (len(first), len(again)) == (1, 1)
+        assert StaticLLMAgent(fp, mkt, mock=True).retry_client is None      # mặc định: không dùng
     saved = os.environ.pop(cfg.LLM["qwen_key_env"], None)
     try:
         StaticLLMAgent(fp, mkt).decide(obs1["S1"], 1)     # không client, chưa đặt khóa -> RuntimeError
