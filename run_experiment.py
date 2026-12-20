@@ -155,7 +155,7 @@ def _save_checkpoint(d: Path, t, state, out, agents, rng, rows, buf=None):
     """A2: lưu trạng thái sau kỳ t để chạy tiếp khi server LLM sập. Client API không lưu (tạo lại khi gọi)."""
     saved = []
     for ag in agents:
-        for k in ("client", "claude_client"):
+        for k in ("client", "claude_client", "replay_client"):     # client API (hàm cục bộ) không pickle được
             if getattr(ag, k, None) is not None:
                 saved.append((ag, k, getattr(ag, k)))
                 setattr(ag, k, None)
@@ -475,6 +475,18 @@ def parse_set(items) -> dict:
 def _selftest():
     import tempfile
     assert parse_seeds("0-2,5") == [0, 1, 2, 5] and parse_seeds("3") == [3]
+    # checkpoint phải lưu được khi agent đang giữ client API thật (hàm cục bộ, không pickle được): mock không tạo client
+    # nên phép thử chạy mock không thấy lỗi này
+    import calibration as _cal
+    from rsi_loop import RSIAgent
+    _f, _m, _ = _cal.calibrate()
+    _ag = RSIAgent(_f[0], _m, mock=True)
+    def _local(p):
+        return p
+    _ag.client = _ag.claude_client = _ag.replay_client = _local
+    with tempfile.TemporaryDirectory() as d:
+        _save_checkpoint(Path(d), 4, None, None, [_ag], np.random.default_rng(0), [], None)
+        assert _ag.replay_client is _local and pickle.load(open(Path(d) / CKPT, "rb"))["agents"][0].replay_client is None
     assert parse_set(["T=8", "rsi_blind=true", "s1_rivals=main"]) == {"T": 8, "rsi_blind": True, "s1_rivals": "main"}
     snap = (dict(cfg.PARAMS), dict(cfg.LLM), cfg.T)
     with overridden({"T": 8, "rsi_blind": True, "rsi_outer_provider": "qwen"}):
