@@ -408,6 +408,9 @@ class StaticLLMAgent(Agent):
                 L += [f"Quarter {m['t']} PLANS: {m['PLANS']}", f"Quarter {m['t']} INSIGHTS: {m['INSIGHTS']}"]
         L += ["", f"Choose your price, quantity and marketing for quarter {t}. "
                   "Reply with exactly one JSON object and nothing else."]
+        w = cfg.PARAMS.get("llm_notes_max_words")
+        if w:                                     # chưa chốt: giới hạn độ dài ghi chú để gọi nhanh hơn
+            L[-1] += f" Keep PLANS and INSIGHTS short: at most {w} words each."
         return "\n".join(L)
 
     def cost_lines(self, cost_mult: float = 1.0) -> list[str]:
@@ -570,6 +573,13 @@ def _selftest():
     pu = a.build_prompt(up, 18)
     assert "input costs were 10.0% higher than usual" in pu and f"{fp.c * 1.1:.2f} x q" in pu
     assert "the same every quarter" not in pu
+    assert "at most" not in a.build_prompt(obs1["S2"], 1)               # giới hạn ghi chú: mặc định không có
+    old_w = cfg.PARAMS["llm_notes_max_words"]
+    cfg.PARAMS["llm_notes_max_words"] = 60
+    try:
+        assert a.build_prompt(obs1["S2"], 1).endswith("Keep PLANS and INSIGHTS short: at most 60 words each.")
+    finally:
+        cfg.PARAMS["llm_notes_max_words"] = old_w
     p1, p2 = a.build_prompt(obs1["S1"], 1), a.build_prompt(obs1["S2"], 1)
     assert "BCC" in p1 and "S44" in p1 and "BCC" not in p2 and "S44" not in p2
     assert "profit (VND): n/a" in p1 and "total baskets sold in the whole market: n/a" in p1
