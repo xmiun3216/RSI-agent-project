@@ -109,6 +109,8 @@ PARAMS = {
     "rsi_replay_small_react": False,  # CHƯA CHỐT (#1, sửa thiên lệch): True = khi chạy lại, hãng chạy theo luật (44 DN
                                  # nhỏ CT19; DN chính giả lập ở GĐ2) quyết định lại theo luật trên thị trường chạy lại;
                                  # chỉ hãng LLM khác giữ hành động thật. False = mọi hãng khác giữ hành động thật (cách cũ)
+    "llm_price_anchor": True,    # CHƯA CHỐT (#7): True = prompt nói "100 = giá TB thị trường 2025" (cách cũ). False = bỏ mọi
+                                 # câu gắn 100 với năm 2025 (llm_agent.price_anchor); giá vẫn là chỉ số, số liệu không đổi
     "llm_notes_max_words": None, # CHƯA CHỐT: số từ tối đa mỗi mục PLANS / INSIGHTS, ghi vào cuối prompt mỗi quý (bớt
                                  # thời gian: ghi chú ≈ 91% câu trả lời). None = không ghi giới hạn (cách cũ)
     "rsi_locked_rules": False,   # #10: True = luật + định dạng khóa (base_strategy_file), vòng ngoài chỉ viết phần chiến lược
@@ -166,6 +168,9 @@ LLM = {
     "rsi_outer_provider": "claude",             # "claude" (cách cũ) | "qwen" (cùng server/model với vòng trong)
     "rsi_outer_max_tokens": 8000,               # chỉ dùng khi "qwen"; gồm cả token suy luận; server tối đa 8192
     "rsi_outer_temperature": 0.2,               # chỉ dùng khi "qwen"; None = không gửi
+    "rsi_replay_temperature": None,             # CHƯA CHỐT (#1): temperature riêng cho các lần chạy lại để chấm
+                                                # (rsi_grade "replay"); None = như lúc chơi thật (qwen_temperature).
+                                                # 0 = Qwen luôn ra quyết định "chắc nhất" -> chấm gần tất định, R = 1 đủ
     "rsi_outer_extra_body": {"chat_template_kwargs": {"enable_thinking": False}},  # chỉ khi "qwen"
                                                 # Thử thật 19/12/2026: bật suy luận (True) thì 11/11 lần viết lại
                                                 # dùng hết 8000 token mà chưa viết xong (server tối đa 8192) -> tắt.
@@ -191,6 +196,8 @@ PRESETS = {
         "rsi_diagnostics": True,        # #9
         "rsi_grade": "replay",          # #1, #18
         "rsi_replay_small_react": True, # #1: DN nhỏ phản ứng theo luật khi chạy lại (bỏ thiên lệch chống tăng giá)
+        "rsi_replay_runs": 1,           # #1: chấm ở temperature 0 nên 1 lần chạy lại là đủ (nhanh gấp ≈2 so với 3 lần)
+        "rsi_replay_temperature": 0.0,  # #1: chỉ khi chấm; chơi thật vẫn qwen_temperature = 0,7
         "rsi_n_candidates": 3,          # #11: mỗi chu kỳ viết 3 bản (giữ / sửa điểm yếu / thử hướng khác)
         "small_share": 0.50,            # #3: 44 DN nhỏ chiếm 50% lượng bán 2025 (thị phần logit 47,5%)
         "s1_rivals": "main",            # #4
@@ -293,7 +300,7 @@ if __name__ == "__main__":
     assert sorted(RSI_FIRMS_B50_ALT) == sorted(STATIC_FIRMS_B50)
     assert PARAMS["small_share"] is None or 0 < PARAMS["small_share"] < 1
     assert PARAMS["llm_notes_max_words"] is None or PARAMS["llm_notes_max_words"] >= 1
-    assert isinstance(PARAMS["rsi_replay_small_react"], bool)
+    assert isinstance(PARAMS["rsi_replay_small_react"], bool) and isinstance(PARAMS["llm_price_anchor"], bool)
     assert PARAMS["delta_den_min"] >= 0
     for name, ov in PRESETS.items():                 # mọi khóa của preset phải là khóa có thật
         for k in ov:
