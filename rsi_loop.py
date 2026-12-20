@@ -276,8 +276,11 @@ class RSIAgent(StaticLLMAgent):
         if cfg.PARAMS["rsi_grade"] == "replay":
             P = cfg.PARAMS
             gdef = (f"average profit per quarter of your firm (VND) when the executive replays the last "
-                    f"{P['rsi_replay_window']} quarters with this strategy, starting from the same position: the other "
-                    f"firms do exactly what they really did and there are no random changes in demand; averaged over "
+                    f"{P['rsi_replay_window']} quarters with this strategy, starting from the same position: "
+                    + ("the other main firms do exactly what they really did, the small firms follow their usual "
+                       "pricing and production rules, " if P.get("rsi_replay_small_react") else
+                       "the other firms do exactly what they really did ")
+                    + f"and there are no random changes in demand; averaged over "
                     f"{P['rsi_replay_runs']} replays. A new version is kept only if it beats the best version clearly")
         elif cfg.PARAMS["rsi_grade"] == "relative_small_mean":
             gdef = ("average profit per quarter of your firm minus the average profit per quarter of one "
