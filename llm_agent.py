@@ -117,10 +117,36 @@ def render_strategy(template: str, mkt: cfg.MarketParams) -> str:
     return text
 
 
+# #7 (chưa chốt): bỏ mốc "100 = giá TB 2025" khỏi prompt khi cfg.PARAMS["llm_price_anchor"] = False
+ANCHOR_SWAPS = (
+    ("given as an index where 100 equals the average market price in 2025.", "given as an index number."),
+    ("One basket is the amount of product that earns 100 VND of revenue at the 2025 price level.",
+     "A basket is a fixed amount of product, the same for every firm; revenue in VND equals price multiplied by "
+     "baskets sold."),
+    ("on a price index scale on which the average market price of 2025 is 100.", "given as an index number."),
+    ("A basket is the quantity of product that brought in 100 VND of revenue at 2025 prices.",
+     "A basket is a fixed amount of product, the same for every firm; revenue in VND equals price multiplied by "
+     "baskets sold."),
+    ("price is an index (100 = average market price in 2025)", "price is an index"),
+)
+
+
+def price_anchor(text: str) -> str:
+    """#7: llm_price_anchor = False -> thay các câu gắn giá 100 với năm 2025; còn sót "2025" thì báo lỗi
+    (để không thể tắt mốc mà prompt thực ra không đổi)."""
+    if cfg.PARAMS.get("llm_price_anchor", True):
+        return text
+    for old, new in ANCHOR_SWAPS:
+        text = text.replace(old, new)
+    if re.search(r"\b2025\b", text):
+        raise ValueError("llm_price_anchor = False nhưng prompt vẫn còn '2025': thêm câu đó vào ANCHOR_SWAPS")
+    return text
+
+
 def load_base_strategy(mkt: cfg.MarketParams) -> str:
     """CT23: đọc prompts/<cfg.PARAMS["base_strategy_file"]> (mặc định base_strategy.txt) và điền biên."""
     name = cfg.PARAMS.get("base_strategy_file", "base_strategy.txt")
-    return render_strategy((Path(cfg.PROMPTS_DIR) / name).read_text(encoding="utf-8"), mkt)
+    return render_strategy(price_anchor((Path(cfg.PROMPTS_DIR) / name).read_text(encoding="utf-8")), mkt)
 
 
 # Lý do parse_response trả (tiếng Việt, để log) -> câu tiếng Anh gửi lại cho Qwen khi gọi lại (#13).
@@ -381,7 +407,9 @@ class StaticLLMAgent(Agent):
             L += self.cost_lines(own.get("cost_mult", 1.0))
         if t == 1:
             L.append("This is the first quarter. The figures below are the 2025 quarterly averages; "
-                     "no profit figure is available yet.")
+                     "no profit figure is available yet." if cfg.PARAMS.get("llm_price_anchor", True) else
+                     "This is the first quarter. The figures below are from the quarter before the simulation "
+                     "started; no profit figure is available yet.")
         L += ["", "Your results in the previous quarter:",
               f"- price index you set: {_fmt(own['price'], 2)}",
               f"- baskets sold: {_fmt(own['sales'])}"]
@@ -573,6 +601,26 @@ def _selftest():
     pu = a.build_prompt(up, 18)
     assert "input costs were 10.0% higher than usual" in pu and f"{fp.c * 1.1:.2f} x q" in pu
     assert "the same every quarter" not in pu
+    # #7 bỏ mốc giá 100: không còn "2025" ở cả 2 file luật và prompt quý 1; số liệu không đổi
+    old_a = cfg.PARAMS["llm_price_anchor"]
+    try:
+        cfg.PARAMS["llm_price_anchor"] = False
+        for name in ("base_strategy.txt", "base_strategy_alt.txt"):
+            cfg.PARAMS["base_strategy_file"] = name
+            txt = load_base_strategy(mkt)
+            assert not re.search(r"\b2025\b", txt) and "given as an index number." in txt and "revenue in VND equals price" in txt
+        cfg.PARAMS["base_strategy_file"] = "base_strategy.txt"
+        a_na = StaticLLMAgent(fp, mkt, mock=True)              # agent tạo sau khi đặt cấu hình (như runner)
+        q1 = a_na.build_prompt(obs1["S1"], 1)
+        assert not re.search(r"\b2025\b", q1) and "before the simulation started" in q1
+        try:
+            price_anchor("still 2025 here")
+            raise AssertionError("phải báo lỗi khi còn sót 2025")
+        except ValueError:
+            pass
+    finally:
+        cfg.PARAMS["llm_price_anchor"], cfg.PARAMS["base_strategy_file"] = old_a, "base_strategy.txt"
+    assert "2025 quarterly averages" in a.build_prompt(obs1["S1"], 1)     # mặc định: như cũ
     assert "at most" not in a.build_prompt(obs1["S2"], 1)               # giới hạn ghi chú: mặc định không có
     old_w = cfg.PARAMS["llm_notes_max_words"]
     cfg.PARAMS["llm_notes_max_words"] = 60
