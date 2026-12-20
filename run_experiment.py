@@ -28,8 +28,11 @@ Thêm 19/12/2026 theo PROBLEMS_ALL_QWEN.md (CHƯA CHỐT; không dùng cờ nào
                             chạy tiếp, run chưa có thì chạy mới -> gõ lại đúng lệnh cũ + --resume bao nhiêu lần cũng được
   --wait-minutes 10 --max-restarts 20
                             run dừng vì lỗi server (mất kết nối, timeout, 429, 5xx, đã hết net_retries) thì chờ
-                            rồi tự chạy tiếp từ checkpoint, tối đa bấy nhiêu lần cho cả loạt. Lỗi khác (lỗi code,
-                            sai định dạng 11 lần, thiếu khóa) vẫn dừng ngay
+                            rồi tự chạy tiếp từ checkpoint, tối đa bấy nhiêu lần cho cả loạt. Lỗi code, thiếu khóa
+                            vẫn dừng ngay
+  Qwen sai định dạng 1 + max_retries lần (FormatError, lúc chơi thật hoặc viết lại): chạy tiếp ngay từ checkpoint
+  (temperature 0,7 nên lần sau thường khác), tối đa fmt_retries lần cho mỗi run; vẫn lỗi thì bỏ qua run đó
+  (status partial/failed), chạy run kế tiếp, cuối loạt in danh sách; gõ lại lệnh với --resume để chạy nốt
   rsi_grade = "replay" (#1): runner giữ trạng thái + hành động thật của rsi_replay_window kỳ gần nhất
   (replay.Buffer, lưu cả trong checkpoint) và truyền end_of_cycle(history, replay=Window).
   config_used.json ghi thêm (#15): started_at, preset, overrides, rewrite_model, server_models, b50_set, deviate,
@@ -57,7 +60,7 @@ import data_loader
 import env_shocks
 import market
 import replay
-from llm_agent import _is_transient, run_parallel
+from llm_agent import FormatError, _is_transient, run_parallel
 from rule_agents import MainFirmDummy, SmallFirmRule
 
 LOG_COLS = ["t", "firm_id", "kind", "price", "quantity", "marketing", "D", "B", "I",
@@ -245,12 +248,13 @@ def run_status(d: Path) -> str:
 
 
 def run_batch(specs: list[dict], *, out_root=cfg.LOGS_DIR, resume=False, wait_minutes=0.0, max_restarts=0,
-              sleep=time.sleep) -> list[Path]:
+              sleep=time.sleep, fmt_retries=2) -> list[Path]:
     """Chạy lần lượt nhiều run. specs: list kwargs của run() (cell, seed, stage, ...; không gồm out_root, resume).
     resume: bỏ qua run đã xong, chạy tiếp run có checkpoint, chạy mới run chưa có.
     wait_minutes > 0: run dừng vì lỗi server (llm_agent._is_transient) thì chờ rồi chạy tiếp từ checkpoint,
-    tối đa max_restarts lần cho cả loạt. Lỗi khác: dừng ngay."""
-    out, restarts = [], 0
+    tối đa max_restarts lần cho cả loạt. FormatError (Qwen sai định dạng mọi lần gọi lại): chạy tiếp ngay từ checkpoint,
+    tối đa fmt_retries lần mỗi run, rồi bỏ qua run đó và chạy run kế tiếp. Lỗi khác: dừng ngay."""
+    out, restarts, skipped = [], 0, []
     for spec in specs:
         spec = dict(spec)
         cell, seed, stage = spec.pop("cell"), spec.pop("seed"), spec.pop("stage")
@@ -262,9 +266,20 @@ def run_batch(specs: list[dict], *, out_root=cfg.LOGS_DIR, resume=False, wait_mi
             out.append(d)
             continue
         again = resume and (d / CKPT).exists()
+        fmt_left = fmt_retries
         while True:
             try:
                 out.append(run(cell, seed, stage, out_root=out_root, resume=again, **spec))
+                break
+            except FormatError as e:                     # lỗi của câu trả lời, không phải code: không dừng cả loạt
+                again = (d / CKPT).exists()
+                if fmt_left > 0:
+                    fmt_left -= 1
+                    print(f"Qwen sai định dạng ở {d.name}: chạy tiếp từ checkpoint (còn {fmt_left} lần)", flush=True)
+                    continue
+                print(f"BỎ QUA {d.name} ({e}). Chạy run kế tiếp; chạy nốt run này sau bằng --resume", flush=True)
+                skipped.append(d)
+                out.append(d)
                 break
             except Exception as e:
                 if not (wait_minutes > 0 and _is_transient(e) and restarts < max_restarts):
@@ -274,6 +289,9 @@ def run_batch(specs: list[dict], *, out_root=cfg.LOGS_DIR, resume=False, wait_mi
                       f"(lần {restarts}/{max_restarts})", flush=True)
                 sleep(wait_minutes * 60)
                 again = (d / CKPT).exists()          # chưa xong kỳ 1 thì không có checkpoint: chạy mới
+    if skipped:
+        print(f"{len(skipped)} run chưa xong vì Qwen sai định dạng: " + ", ".join(x.name for x in skipped)
+              + ". Gõ lại đúng lệnh cũ, thêm --resume.", flush=True)
     return out
 
 
@@ -617,6 +635,35 @@ def _selftest():
             raise AssertionError
         except ValueError:
             assert waits == [30]
+        finally:
+            llm_agent.StaticLLMAgent.call_qwen = orig_q
+        # Qwen sai định dạng mọi lần gọi lại: chạy tiếp ngay từ checkpoint (không chờ); quá fmt_retries thì bỏ qua run
+        # đó và chạy run kế tiếp, không dừng cả loạt
+        fmt = {"left": 0}
+        def fmt_q(self, prompt, retry=False):
+            if self._last_obs is not None and fmt["left"] > 0 and self.fp.id == "HT1" and \
+                    json.loads(orig_q(self, prompt)["text"]) and prompt.count("=== QUARTER 2") == 1:
+                fmt["left"] -= 1
+                return {"text": "sai", "model": "mock"}
+            return orig_q(self, prompt)
+        llm_agent.StaticLLMAgent.call_qwen = fmt_q
+        fd = Path(d) / "fmt"
+        n_try = 1 + cfg.PARAMS["max_retries"]
+        try:
+            fmt["left"] = n_try                                   # hỏng 1 lần (11 lời gọi), lần chạy tiếp thì ổn
+            g = run_batch([dict(cell="C1", seed=0, stage=3, mock=True, overrides={"T": 3})], out_root=fd,
+                          sleep=waits.append)
+            assert run_status(g[0]) == "done" and fmt["left"] == 0 and waits == [30]      # không chờ
+            fmt["left"] = 10 ** 6                                 # hỏng mãi: bỏ qua run đó, run sau vẫn chạy
+            g = run_batch([dict(cell="C1", seed=1, stage=3, mock=True, overrides={"T": 3}),
+                           dict(cell="C1", seed=2, stage=3, mock=True, overrides={"T": 3, "max_retries": 0})],
+                          out_root=fd, sleep=waits.append, fmt_retries=1)
+            assert run_status(g[0]) in ("partial", "failed") and "FormatError" in \
+                json.loads((g[0] / "config_used.json").read_text(encoding="utf-8"))["error"]
+            assert len(g) == 2 and run_status(g[1]) in ("partial", "failed")              # run sau vẫn được chạy
+            fmt["left"] = 0                                       # rồi --resume: chạy nốt
+            g = run_batch([dict(cell="C1", seed=1, stage=3, mock=True, overrides={"T": 3})], out_root=fd, resume=True)
+            assert run_status(g[0]) == "done"
         finally:
             llm_agent.StaticLLMAgent.call_qwen = orig_q
         # hết lượt chờ: báo lỗi server
