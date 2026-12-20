@@ -555,7 +555,7 @@ def _selftest():
         import llm_agent
         st, lk = {"now": 0, "peak": 0}, threading.Lock()
         orig_q = llm_agent.StaticLLMAgent.call_qwen
-        def slow_q(self, prompt):
+        def slow_q(self, prompt, retry=False):
             with lk:
                 st["now"] += 1
                 st["peak"] = max(st["peak"], st["now"])
@@ -584,7 +584,7 @@ def _selftest():
         class _Down(Exception):
             status_code = 503                                   # như lỗi 5xx của openai sau khi hết net_retries
         state = {"left": 1}
-        def flaky_q(self, prompt):
+        def flaky_q(self, prompt, retry=False):
             if self.fp.id == "BCC" and self._last_obs is not None and state["left"] and \
                     len([m for m in self.memory]) == 5:         # BCC ở kỳ 6
                 state["left"] -= 1
@@ -608,7 +608,7 @@ def _selftest():
         assert [len(_jsonl(g / "llm_calls.jsonl")) for g in got] == before
         # lỗi không phải server: không chờ, dừng ngay
         state["left"] = 1
-        def broken_q(self, prompt):
+        def broken_q(self, prompt, retry=False):
             raise ValueError("lỗi code")
         llm_agent.StaticLLMAgent.call_qwen = broken_q
         try:
