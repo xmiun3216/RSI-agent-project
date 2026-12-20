@@ -508,7 +508,9 @@ def _selftest():
         assert len(reps) == 6 * 2 and len(rj(fx.name, "rsi_log.jsonl")) == 6 * 3
         n_cand = cfg.PRESETS["qwen_fixed"]["rsi_n_candidates"]
         assert n_cand == 3 and all(len(r["candidates"]) == n_cand for r in reps)
-        assert m["replay_calls"] == 6 * 2 * (1 + n_cand) * cfg.PARAMS["rsi_replay_runs"] * cfg.PARAMS["rsi_replay_window"]
+        assert m["PARAMS"]["rsi_replay_runs"] == 1 and m["llm"]["rsi_replay_temperature"] == 0   # chấm: R=1, temp 0
+        assert m["llm"]["qwen_temperature"] == 0.7                                                # chơi thật: như cũ
+        assert m["replay_calls"] == 6 * 2 * (1 + n_cand) * m["PARAMS"]["rsi_replay_runs"] * m["PARAMS"]["rsi_replay_window"]
         p1 = pd.read_csv(fx / "periods.csv").query("t == 1")           # CT52: 44 DN nhỏ <= 50% thị phần
         assert p1[p1.firm_id.isin(cfg.SMALL_FIRMS)].share.sum() < 0.5
         assert all(not r["accepted"] for r in reps)     # mock: bản mới quyết định y như cũ -> hiệu = 0, không giữ
