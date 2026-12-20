@@ -60,7 +60,7 @@ import config as cfg
 import diagnostics
 import replay as rp
 from llm_agent import (StaticLLMAgent, _fmt, _json_objects, append_jsonl, llm_slot, make_claude_client,
-                       make_qwen_client, small_firm_average)
+                       make_qwen_client, price_anchor, small_firm_average)
 
 OUTER_TOKENS = {"<<VERSION>>", "<<STRATEGY>>", "<<START_T>>", "<<END_T>>", "<<RESULTS>>",
                 "<<GRADE>>", "<<BEST_VERSION>>", "<<BEST_GRADE>>", "<<GRADE_DEF>>", "<<NOTE>>"}
@@ -164,11 +164,13 @@ class RSIAgent(StaticLLMAgent):
     """Agent RSI: vòng trong như StaticLLMAgent (Qwen), vòng ngoài viết lại chiến lược (Claude). CT9."""
     kind = "llm_rsi"
 
-    def __init__(self, fp, mkt, *, log_dir=None, mock: bool = False, client=None, claude_client=None):
+    def __init__(self, fp, mkt, *, log_dir=None, mock: bool = False, client=None, claude_client=None,
+                 replay_client=None):
         if cfg.PARAMS["rsi_grade"] not in GRADES or cfg.PARAMS["rsi_rule"] not in RULES:
             raise NotImplementedError(f"RSIAgent chỉ cài rsi_grade trong {GRADES}, rsi_rule trong {RULES}")
         super().__init__(fp, mkt, log_dir=log_dir, mock=mock, client=client)
         self.claude_client = claude_client                       # client vòng ngoài (Claude hoặc Qwen, #0)
+        self.replay_client = replay_client                       # client chạy lại (rsi_replay_temperature); test
         if cfg.PARAMS.get("rsi_locked_rules"):                   # #10: luật khóa, v0 = mục chiến lược rỗng
             self.rules, self.strategy = self.strategy, ""
         self.versions: dict[int, str] = {0: self.strategy}      # v0 = base_strategy.txt (đã điền biên)
@@ -251,7 +253,7 @@ class RSIAgent(StaticLLMAgent):
     def _build_outer_prompt(self, rows, version, grade, start_t, end_t, base=None) -> str:
         """base = bản đưa cho Claude viết lại (mặc định = bản vừa chạy). Khác bản vừa chạy khi bản đó bị loại
         (rewrite_from_best): Claude thấy bản tốt nhất, kèm kết quả và grade của bản vừa thua."""
-        tpl = (Path(cfg.PROMPTS_DIR) / "rsi_outer.txt").read_text(encoding="utf-8")
+        tpl = price_anchor((Path(cfg.PROMPTS_DIR) / "rsi_outer.txt").read_text(encoding="utf-8"))
         assert set(re.findall(r"<<[A-Z_]+>>", tpl)) <= OUTER_TOKENS, "rsi_outer.txt có token lạ"
         base = version if base is None else base
         text = self._fill_scalars(tpl, rows, version, grade, start_t, end_t, base)
@@ -280,8 +282,12 @@ class RSIAgent(StaticLLMAgent):
                     + ("the other main firms do exactly what they really did, the small firms follow their usual "
                        "pricing and production rules, " if P.get("rsi_replay_small_react") else
                        "the other firms do exactly what they really did ")
-                    + f"and there are no random changes in demand; averaged over "
-                    f"{P['rsi_replay_runs']} replays. A new version is kept only if it beats the best version clearly")
+                    + "and there are no random changes in demand"
+                    + ("; in the replay the executive always makes its most likely decision"
+                       if cfg.LLM.get("rsi_replay_temperature") == 0 else "")
+                    + (f"; averaged over {P['rsi_replay_runs']} replays" if P["rsi_replay_runs"] > 1 else "")
+                    + (". A new version is kept only if it beats the best version clearly" if P["rsi_replay_runs"] > 1
+                       else ". A new version is kept only if it beats the best version"))
         elif cfg.PARAMS["rsi_grade"] == "relative_small_mean":
             gdef = ("average profit per quarter of your firm minus the average profit per quarter of one "
                     "typical small firm in the same market and the same quarters (VND); this removes market-wide "
@@ -331,7 +337,8 @@ class RSIAgent(StaticLLMAgent):
             if v["small"] is not None:
                 parts.append(f"small firms (average of {v['small']['n']}) price {_fmt(v['small']['price'], 2)}, "
                              f"marketing {_fmt(v['small']['marketing'])}")
-            L.append(f"Quarter {q}{' (2025 average)' if q == 0 else ''}: " + "; ".join(parts))
+            q0 = " (2025 average)" if cfg.PARAMS.get("llm_price_anchor", True) else " (before the simulation)"
+            L.append(f"Quarter {q}{q0 if q == 0 else ''}: " + "; ".join(parts))
         return "\n".join(L)
 
     def _notes_block(self, start_t, end_t) -> str:
@@ -402,7 +409,7 @@ class RSIAgent(StaticLLMAgent):
 
     def _build_outer_prompt_v2(self, rows, version, grade, start_t, end_t, base=None) -> str:
         """#9, #10, #17: prompt vòng ngoài có luật khóa, thông tin thêm, nhận xét tính sẵn, lịch sử bản."""
-        tpl = (Path(cfg.PROMPTS_DIR) / "rsi_outer_v2.txt").read_text(encoding="utf-8")
+        tpl = price_anchor((Path(cfg.PROMPTS_DIR) / "rsi_outer_v2.txt").read_text(encoding="utf-8"))
         assert set(re.findall(r"<<[A-Z_]+>>", tpl)) <= V2_TOKENS, "rsi_outer_v2.txt có token lạ"
         base = version if base is None else base
         full = cfg.PARAMS.get("rsi_outer_info", "own") == "full"
@@ -493,9 +500,14 @@ class RSIAgent(StaticLLMAgent):
     def _replay_agent(self, text: str, start_t: int, tag: dict, sink: list):
         """Bản sao chỉ để chạy lại: chiến lược text, bộ nhớ như đầu cửa sổ, không ghi log/bộ nhớ của agent thật.
         Dòng log lời gọi gom vào sink (ghi ra file sau, theo thứ tự cố định)."""
-        if not self.mock and self.client is None:
+        temp = cfg.LLM.get("rsi_replay_temperature")             # None = cùng temperature với lúc chơi thật
+        if not self.mock and temp is None and self.client is None:
             self.client = make_qwen_client()                     # dùng chung 1 client với agent thật
+        if not self.mock and temp is not None and self.replay_client is None:
+            self.replay_client = make_qwen_client(overrides={"temperature": temp})   # chỉ cho lần chạy lại
         rep = copy.copy(self)
+        if not self.mock and temp is not None:
+            rep.client = self.replay_client
         rep.strategy = text
         rep.log_dir = None
         rep.memory = [m for m in self.memory if m["t"] < start_t]
@@ -1117,7 +1129,7 @@ def _selftest_replay():
     firms, mkt0, _ = calibration.calibrate()
     jl = lambda p: [json.loads(l) for l in open(p, encoding="utf-8")] if Path(p).exists() else []
 
-    def sim(d, outer_texts, noise=True, scen="S1", slow=None, **flags):
+    def sim(d, outer_texts, noise=True, scen="S1", slow=None, replay_client=None, **flags):
         mkt = copy.copy(mkt0)
         if not noise:
             mkt.sigma_xi = 0.0
@@ -1139,7 +1151,7 @@ def _selftest_replay():
             outer_prompts.append(prompt)
             return {"text": next(it), "model": "fake-outer"}
         with _Params(rsi_grade="replay", rsi_locked_rules=True, rsi_outer_info="full", **flags):
-            ag = RSIAgent(fp, mkt, log_dir=d, client=inner, claude_client=outer)
+            ag = RSIAgent(fp, mkt, log_dir=d, client=inner, claude_client=outer, replay_client=replay_client)
             agents = [ag] + [MainFirmDummy(f, mkt) if f.id in cfg.MAIN_FIRMS else SmallFirmRule(f, mkt)
                              for f in firms[1:]]
             state, out, rng = market.init_state(firms), None, np.random.default_rng(1)
@@ -1159,6 +1171,36 @@ def _selftest_replay():
     lose = "CHANGES: cut price\nSET PRICE 70"                       # bán đúng lượng cũ ở giá 70: chắc chắn lỗ hơn
     better = "CHANGES: produce less\nSET QTY 0.95"                 # thử trước: hơn bản đang chạy rõ
     texts = [lose, better, lose, "CHANGES: produce more\nSET QTY 1.1"] + [lose] * 10
+    # #1 rsi_replay_temperature: lần chạy lại dùng client riêng (temperature chấm), chơi thật vẫn dùng client cũ
+    rep_prompts = []
+    def rep_client(prompt):
+        rep_prompts.append(prompt)
+        return {"text": json.dumps({"price": 100.0, "quantity": firms[0].q2025, "marketing": 0.0,
+                                    "PLANS": "p", "INSIGHTS": "i"}), "model": "fake-replay"}
+    old_t = cfg.LLM.get("rsi_replay_temperature")
+    try:
+        cfg.LLM["rsi_replay_temperature"] = 0.0
+        with tempfile.TemporaryDirectory() as d:
+            ag, _, inner_p, outer_p = sim(Path(d), texts, noise=False, rsi_replay_runs=1, replay_client=rep_client)
+            n_cyc = (cfg.T - 1) // cfg.PARAMS["rsi_cycle"]
+            assert len(inner_p) == cfg.T                                  # chơi thật: mỗi kỳ 1 lời gọi, client cũ
+            assert len(rep_prompts) == n_cyc * 2 * cfg.PARAMS["rsi_replay_window"]   # (bản tốt nhất + 1 bản mới) × R=1
+            assert all(c["model"] == "fake-replay" for c in jl(Path(d) / "replay_calls.jsonl"))
+            assert "always makes its most likely decision" in outer_p[0] and "averaged over" not in outer_p[0]
+            assert "beats the best version." in outer_p[0]
+        seen = {}                                                        # client thật: chỉ đổi temperature
+        import llm_agent as _la
+        real = _la.make_qwen_client
+        try:
+            globals()["make_qwen_client"] = lambda *a, **k: (seen.update(k), lambda p: None)[1]
+            RSIAgent(firms[0], mkt0)._replay_agent("x", 1, {}, [])
+            assert seen == {"overrides": {"temperature": 0.0}}
+        finally:
+            globals()["make_qwen_client"] = real
+    finally:
+        cfg.LLM["rsi_replay_temperature"] = old_t
+    assert cfg.LLM["rsi_replay_temperature"] is None                     # mặc định như cũ
+    assert cfg.PRESETS["qwen_fixed"]["rsi_replay_runs"] == 1 and cfg.PRESETS["qwen_fixed"]["rsi_replay_temperature"] == 0
     with tempfile.TemporaryDirectory() as d:
         ag, live, inner_p, outer_p = sim(Path(d), texts, noise=False, rsi_replay_runs=2)
         reps = jl(Path(d) / "rsi_replay.jsonl")
@@ -1192,6 +1234,13 @@ def _selftest_replay():
         rc = jl(Path(d) / "replay_calls.jsonl")
         assert len(rc) == n_cyc * 2 * 2 * cfg.PARAMS["rsi_replay_window"] and "prompt" not in rc[0]
         assert "replays the last 4 quarters" in outer_p[0] and "SET PRICE" not in outer_p[0].split("CURRENT STRATEGY")[0]
+        with _Params(rsi_grade="replay", llm_price_anchor=False, rsi_outer_info="full"):     # #7: prompt viết lại
+            ag_na = RSIAgent(firms[0], mkt0, mock=True)             # tạo sau khi đặt cấu hình (như runner)
+            p_na = ag_na.outer_prompt([{"t": t, "price": 100.0, "quantity": 1.0, "marketing": 0.0,
+                                                    "D": 1.0, "B": 1.0, "I": 0.0, "profit": 1.0, "equity": 1.0,
+                                                    "active": True, "P_bar": 100.0, "Q": 1.0}
+                                                   for t in range(1, 5)], ag_na.version, 1.0, 1, 4)
+            assert not re.search(r"\b2025\b", p_na) and "price is an index." in p_na
         # lịch sử bản: so trực tiếp trên cùng các quý, không đặt cạnh nhau điểm tuyệt đối của các bản
         a1 = outer_p[1].split("VERSION HISTORY")[1].split("Grade =")[0]
         d1 = reps[0]["base_mean"] - reps[0]["candidates"][0]["mean"]
