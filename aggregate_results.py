@@ -154,7 +154,7 @@ def summarize_replay(index: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for _, r in index.iterrows():
         for x in _jsonl(Path(r["log_dir"]) / "rsi_replay.jsonl"):
-            ch = next(c for c in x["candidates"] if c["version"] == x["chosen"])
+            ch = next((c for c in x["candidates"] if c["version"] == x["chosen"]), {"mean": None, "se": None})
             rows.append({"run": r["run"], "firm_id": x["firm_id"], "cycle": x["cycle"], "start_t": x["start_t"],
                          "end_t": x["end_t"], "window_start": x["window_start"],
                          "live_profit_mean": x["live_profit_mean"], "base": x["base"], "base_mean": x["base_mean"],
