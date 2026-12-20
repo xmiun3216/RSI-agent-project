@@ -430,7 +430,9 @@ def _run(cell, seed, stage, noise, out_root, *, g2, scenario, mock, resume, run_
                             if buf is None:
                                 jobs.append(lambda ag=ag, h=hist: ag.end_of_cycle(h))
                             else:
-                                win = buf.window(env, scenario, i, t, n=cfg.PARAMS["rsi_replay_window"])
+                                react = {j: a for j, a in enumerate(agents) if a.kind in ("rule", "dummy")} \
+                                    if cfg.PARAMS.get("rsi_replay_small_react") else None     # DN nhỏ theo luật
+                                win = buf.window(env, scenario, i, t, n=cfg.PARAMS["rsi_replay_window"], react=react)
                                 jobs.append(lambda ag=ag, h=hist, w=win: ag.end_of_cycle(h, replay=w))
                 run_parallel(jobs, cfg.LLM.get("llm_workers", 1))   # các hãng độc lập: chấm song song
             log.log_period(out, agents)                  # ghi sau vòng ngoài: kỳ t trong log <=> kỳ t xong hẳn
@@ -638,6 +640,10 @@ def _selftest():
         sr = run("C5", 0, 3, noise=False, out_root=d, mock=True, preset="qwen_fixed", shock="cost_up")
         for r in rj(sr.name, "rsi_replay.jsonl"):                 # mock tất định, không nhiễu: chạy lại = LN thật
             assert abs(r["base_mean"] - r["live_profit_mean"]) <= 1e-6 * abs(r["live_profit_mean"]) + 1
+        # preset: DN nhỏ phản ứng theo luật khi chạy lại (vẫn trùng LN thật ở trên vì luật tất định); prompt nói rõ
+        assert cfg.PRESETS["qwen_fixed"]["rsi_replay_small_react"] is True
+        assert all("the small firms follow their usual pricing and production rules" in c["prompt"]
+                   for c in rj(sr.name, "llm_calls.jsonl") if "Your task: write" in c["prompt"])
         # #6 nhánh đối chứng GĐ2; #2b ép hạ giá; #21 B50 đảo vai
         bl = run("G2", 0, 2, out_root=d, mock=True, g2="blind", overrides={"T": 8})
         assert bl.name == "G2-blind-S1_seed0_mock" and meta(bl.name)["PARAMS"]["rsi_blind"]
