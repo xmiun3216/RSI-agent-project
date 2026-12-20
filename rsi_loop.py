@@ -500,7 +500,7 @@ class RSIAgent(StaticLLMAgent):
                               "reasoning": resp["reasoning"]})
             if err is None:
                 return text, changes
-        raise RuntimeError(f"{self.fp.id} sau kỳ {end_t}: LLM vòng ngoài trả chiến lược sai định dạng "
+        raise FormatError(f"{self.fp.id} sau kỳ {end_t}: LLM vòng ngoài trả chiến lược sai định dạng "
                            f"{n_attempts} lần. Lỗi cuối: {err}")
 
     # ---- #1: chấm bằng chạy lại
