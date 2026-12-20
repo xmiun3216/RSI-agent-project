@@ -346,16 +346,46 @@ class RSIAgent(StaticLLMAgent):
         vs = sorted(self.grades)[-cfg.PARAMS["rsi_archive_size"]:]
         if self.best_version is not None and self.best_version not in vs:
             vs = [self.best_version] + vs
-        L = ["VERSION HISTORY (every version tested so far, with its replay grade)"
-             if cfg.PARAMS["rsi_grade"] == "replay" else "VERSION HISTORY (every version that has run, with its grade)"]
+        if cfg.PARAMS["rsi_grade"] == "replay":
+            return self._archive_block_replay(vs)
+        L = ["VERSION HISTORY (every version that has run, with its grade)"]
         for v in vs:
             g = self.grades[v]
             status = "best so far" if v == self.best_version else ("rejected" if v in self.rejected else "kept")
             info = self.version_info.get(v, {"base": None, "changes": ""})
             src = "starting strategy" if info["base"] is None else f"written from version {info['base']}"
-            unit = "replay test(s)" if cfg.PARAMS["rsi_grade"] == "replay" else "cycle(s)"
+            unit = "cycle(s)"
             L.append(f"- version {v} ({status}): grade {_fmt(sum(g) / len(g))} (mean of {len(g)} {unit}); "
                      f"{src}; changes: {info['changes'] or 'not stated'}")
+        return "\n".join(L)
+
+    def _archive_block_replay(self, vs) -> str:
+        """#17 + sửa 20/12: mỗi bản mới ghi kết quả so trực tiếp với bản tốt nhất lúc đó TRÊN CÙNG CÁC QUÝ (hơn/thua bao
+        nhiêu, cần hơn bao nhiêu). Không đặt cạnh nhau điểm tuyệt đối của các bản: điểm lấy trên các quý khác nhau nên
+        không so được (bản bị loại có thể có điểm cao hơn bản tốt nhất)."""
+        L = ["VERSION HISTORY (every version tested so far. Each new version was replayed on the same quarters as the "
+             "best version of that time and compared with it; amounts are average profit per quarter)"]
+        for v in vs:
+            info = self.version_info.get(v, {"base": None, "changes": ""})
+            status = "best so far" if v == self.best_version else ("rejected" if v in self.rejected else "kept")
+            src = "starting strategy" if info["base"] is None else f"written from version {info['base']}"
+            parts = [f"- version {v} ({status}): {src}"]
+            tst = info.get("test")
+            if tst is not None:
+                q = f"on quarters {tst['start_t']} to {tst['end_t']}"
+                if tst["diff"] > 0:
+                    res = f"beat version {tst['vs']} by {_fmt(tst['diff'])} VND {q}"
+                    res += f", needed more than {_fmt(tst['needed'])} VND" if not tst["accepted"] else ", enough to be kept"
+                elif tst["diff"] < 0:
+                    res = f"lost to version {tst['vs']} by {_fmt(-tst['diff'])} VND {q}"
+                else:
+                    res = f"same result as version {tst['vs']} {q}"
+                parts.append(res)
+            if v == self.best_version and self.grades.get(v):
+                g = self.grades[v]
+                parts.append(f"current grade {_fmt(sum(g) / len(g))} VND (mean of {len(g)} replay test(s))")
+            parts.append(f"changes: {info['changes'] or 'not stated'}")
+            L.append("; ".join(parts))
         return "\n".join(L)
 
     def _diagnostics_block(self, rows, start_t, end_t) -> str:
@@ -551,10 +581,13 @@ class RSIAgent(StaticLLMAgent):
             v, runs, c_mean, c_se = max(cands, key=lambda c: c[2])
             diff, thr = c_mean - b_mean, P["rsi_accept_se"] * (b_se ** 2 + c_se ** 2) ** 0.5
             accepted = diff > thr
-            for cv, _, cm, _ in cands:
+            for cv, _, cm, cs in cands:
                 self.grades[cv] = [cm]
                 if cv != v or not accepted:
                     self.rejected.add(cv)
+                self.version_info[cv]["test"] = {          # cho lịch sử bản: so trực tiếp trên cùng các quý
+                    "vs": base, "start_t": win.start_t, "end_t": win.end_t, "diff": cm - b_mean,
+                    "needed": P["rsi_accept_se"] * (b_se ** 2 + cs ** 2) ** 0.5, "accepted": cv == v and accepted}
             if accepted:
                 self.best_version, self.best_grade = v, c_mean
             nxt = self.best_version
@@ -1155,8 +1188,22 @@ def _selftest_replay():
         assert sum(1 for c in calls if c["model"] == "fake") == cfg.T
         rc = jl(Path(d) / "replay_calls.jsonl")
         assert len(rc) == n_cyc * 2 * 2 * cfg.PARAMS["rsi_replay_window"] and "prompt" not in rc[0]
-        assert "replay test(s)" in outer_p[1] and "replays the last 4 quarters" in outer_p[0]
-        assert "(rejected): grade" in outer_p[1] and "SET PRICE" not in outer_p[0].split("CURRENT STRATEGY")[0]
+        assert "replays the last 4 quarters" in outer_p[0] and "SET PRICE" not in outer_p[0].split("CURRENT STRATEGY")[0]
+        # lịch sử bản: so trực tiếp trên cùng các quý, không đặt cạnh nhau điểm tuyệt đối của các bản
+        a1 = outer_p[1].split("VERSION HISTORY")[1].split("Grade =")[0]
+        d1 = reps[0]["base_mean"] - reps[0]["candidates"][0]["mean"]
+        assert f"- version 1 (rejected): written from version 0; lost to version 0 by {_fmt(d1)} VND on quarters 1 to 4" in a1
+        assert "(rejected): grade" not in a1 and "current grade" in a1.split("- version 1")[0]
+        a2 = outer_p[2].split("VERSION HISTORY")[1].split("Grade =")[0]
+        assert f"- version 2 (best so far): written from version 0; beat version 0 by {_fmt(reps[1]['diff'])} VND " \
+               "on quarters 5 to 8, enough to be kept; current grade" in a2 and "- version 0 (kept)" in a2
+        ag.version_info[3]["test"].update(diff=32.9e9, needed=83.1e9, accepted=False)     # hơn nhưng chưa đủ
+        with _Params(rsi_grade="replay"):
+            assert "beat version 2 by 32900000000 VND on quarters 9 to 12, needed more than 83100000000 VND" \
+                in ag._archive_block()
+            ag.version_info[3]["test"]["diff"] = 0.0                                  # hòa: không ghi "-0"
+            assert "- version 3 (rejected): written from version 2; same result as version 2 on quarters 9 to 12" \
+                in ag._archive_block()
     # có nhiễu cầu, Qwen giả tất định: chạy lại vẫn ra 1 số (SE = 0), nhưng khác LN thật (thật có nhiễu)
     with tempfile.TemporaryDirectory() as d:
         sim(Path(d), texts, noise=True, rsi_replay_runs=1)
