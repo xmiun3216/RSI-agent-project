@@ -47,6 +47,9 @@ Khi bật #10, #17 hoặc #9: dùng prompts/rsi_outer_v2.txt; #6: prompts/rsi_ou
   hay memory/ của agent; lời gọi của nó ghi riêng vào replay_calls.jsonl, kết quả vào rsi_replay.jsonl.
   Dòng rsi_log ở chế độ này: version/grade = bản MỚI được chấm (bản chọn, nếu nhiều bản), rewrite_base = bản tốt
   nhất lúc đó, accepted = bản mới có được giữ không.
+  Khi chạy lại mà Qwen sai định dạng: các lần gọi lại dùng temperature lúc chơi thật (retry_client); vẫn sai sau
+  1 + max_retries lần thì lần chạy lại đó không chấm được (None): bản mới đó bị loại; bản tốt nhất không chấm được thì
+  giữ nó, không đổi bản. Run không dừng vì lỗi này.
 """
 from __future__ import annotations
 
@@ -59,7 +62,7 @@ from pathlib import Path
 import config as cfg
 import diagnostics
 import replay as rp
-from llm_agent import (StaticLLMAgent, _fmt, _json_objects, append_jsonl, llm_slot, make_claude_client,
+from llm_agent import (FormatError, StaticLLMAgent, _fmt, _json_objects, append_jsonl, llm_slot, make_claude_client,
                        make_qwen_client, price_anchor, small_firm_average)
 
 OUTER_TOKENS = {"<<VERSION>>", "<<STRATEGY>>", "<<START_T>>", "<<END_T>>", "<<RESULTS>>",
@@ -383,7 +386,11 @@ class RSIAgent(StaticLLMAgent):
             tst = info.get("test")
             if tst is not None:
                 q = f"on quarters {tst['start_t']} to {tst['end_t']}"
-                if tst["diff"] > 0:
+                if tst.get("failed"):
+                    res = f"could not be tested {q}: the executive's replies in the replay were unusable"
+                elif tst["diff"] is None:
+                    res = f"not compared {q}: version {tst['vs']} could not be replayed"
+                elif tst["diff"] > 0:
                     res = f"beat version {tst['vs']} by {_fmt(tst['diff'])} VND {q}"
                     res += f", needed more than {_fmt(tst['needed'])} VND" if not tst["accepted"] else ", enough to be kept"
                 elif tst["diff"] < 0:
@@ -505,9 +512,11 @@ class RSIAgent(StaticLLMAgent):
             self.client = make_qwen_client()                     # dùng chung 1 client với agent thật
         if not self.mock and temp is not None and self.replay_client is None:
             self.replay_client = make_qwen_client(overrides={"temperature": temp})   # chỉ cho lần chạy lại
+        if not self.mock and temp is not None and self.client is None:
+            self.client = make_qwen_client()                     # client lúc chơi thật, dùng cho lần gọi lại
         rep = copy.copy(self)
         if not self.mock and temp is not None:
-            rep.client = self.replay_client
+            rep.client, rep.retry_client = self.replay_client, self.client   # gọi lại ở temperature chơi thật
         rep.strategy = text
         rep.log_dir = None
         rep.memory = [m for m in self.memory if m["t"] < start_t]
@@ -532,7 +541,10 @@ class RSIAgent(StaticLLMAgent):
                                       {"end_t": end_t, "version": j[0], "run": j[1] + 1}, sinks[j]) for j in jobs}
 
         def one(j):
-            outs = rp.replay(win, lambda obs, t, a=reps[j]: StaticLLMAgent.decide(a, obs, t))
+            try:
+                outs = rp.replay(win, lambda obs, t, a=reps[j]: StaticLLMAgent.decide(a, obs, t))
+            except FormatError:                          # sai định dạng 11 lần: lần chạy lại này không chấm được
+                return None
             return rp.own_profit(outs, win.firm)
         n = min(cfg.PARAMS.get("rsi_replay_workers", 1), len(jobs))
         try:
@@ -546,7 +558,7 @@ class RSIAgent(StaticLLMAgent):
                 for j in jobs:
                     for rec in sinks[j]:
                         append_jsonl(self.log_dir / "replay_calls.jsonl", rec)
-        out: dict[int, list[float]] = {v: [] for v in versions}
+        out: dict[int, list[float | None]] = {v: [] for v in versions}       # None = lần chạy lại không chấm được
         for (v, _), sc in zip(jobs, scores):
             out[v].append(sc)
         return out
@@ -573,9 +585,11 @@ class RSIAgent(StaticLLMAgent):
             if win.end_t != end_t:
                 raise ValueError(f"cửa sổ replay kết thúc ở kỳ {win.end_t}, chu kỳ ở kỳ {end_t}")
             b_runs = self.replay_scores(base, win, end_t)
-            b_mean, b_se = rp.mean_se(b_runs)
-            self.grades.setdefault(base, []).append(b_mean)
-            self.best_grade = b_mean
+            b_ok = [x for x in b_runs if x is not None]
+            b_mean, b_se = rp.mean_se(b_ok) if b_ok else (None, None)     # bản tốt nhất không chấm được: giữ nó
+            if b_ok:
+                self.grades.setdefault(base, []).append(b_mean)
+                self.best_grade = b_mean
             self._outer_base = base
             prompt = self.outer_prompt(rows, base, b_mean, start_t, end_t, base)
             n = P["rsi_n_candidates"]
@@ -592,30 +606,44 @@ class RSIAgent(StaticLLMAgent):
                                   "changes": changes})
                 new.append(v)
             scores = self.replay_many(new, win, end_t)
-            cands = [(v, scores[v]) + rp.mean_se(scores[v]) for v in new]
-            v, runs, c_mean, c_se = max(cands, key=lambda c: c[2])
-            diff, thr = c_mean - b_mean, P["rsi_accept_se"] * (b_se ** 2 + c_se ** 2) ** 0.5
-            accepted = diff > thr
+            cands, failed = [], []
+            for cv in new:
+                ok = [x for x in scores[cv] if x is not None]
+                (cands.append((cv, scores[cv]) + rp.mean_se(ok)) if ok else failed.append(cv))
+            v = runs = c_mean = c_se = diff = thr = None
+            if cands:
+                v, runs, c_mean, c_se = max(cands, key=lambda c: c[2])
+            if cands and b_ok:
+                diff, thr = c_mean - b_mean, P["rsi_accept_se"] * (b_se ** 2 + c_se ** 2) ** 0.5
+            accepted = diff is not None and diff > thr
             for cv, _, cm, cs in cands:
                 self.grades[cv] = [cm]
                 if cv != v or not accepted:
                     self.rejected.add(cv)
                 self.version_info[cv]["test"] = {          # cho lịch sử bản: so trực tiếp trên cùng các quý
-                    "vs": base, "start_t": win.start_t, "end_t": win.end_t, "diff": cm - b_mean,
-                    "needed": P["rsi_accept_se"] * (b_se ** 2 + cs ** 2) ** 0.5, "accepted": cv == v and accepted}
+                    "vs": base, "start_t": win.start_t, "end_t": win.end_t,
+                    "diff": None if b_mean is None else cm - b_mean,
+                    "needed": None if b_mean is None else P["rsi_accept_se"] * (b_se ** 2 + cs ** 2) ** 0.5,
+                    "accepted": cv == v and accepted}
+            for cv in failed:                               # sai định dạng 11 lần khi chạy lại: loại, ghi lại
+                self.grades[cv] = []                        # không có điểm; vẫn hiện trong lịch sử bản
+                self.rejected.add(cv)
+                self.version_info[cv]["test"] = {"vs": base, "start_t": win.start_t, "end_t": win.end_t,
+                                                 "diff": None, "needed": None, "accepted": False, "failed": True}
             if accepted:
                 self.best_version, self.best_grade = v, c_mean
             nxt = self.best_version
             self.version, self.strategy = nxt, self.versions[nxt]
             rec.update({"version": v, "grade": c_mean, "best_version": self.best_version,
                         "best_grade": self.best_grade, "accepted": accepted, "next_version": nxt,
-                        "rewrite_base": base, "strategy_path": self._strategy_path(v)})
+                        "rewrite_base": base, "strategy_path": self._strategy_path(base if v is None else v)})
             if self.log_dir is not None:
                 append_jsonl(self.log_dir / "rsi_replay.jsonl", {
                     "firm_id": self.fp.id, "cycle": self.cycle, "start_t": start_t, "end_t": end_t,
                     "window_start": win.start_t, "live_profit_mean": live,
                     "base": base, "base_runs": b_runs, "base_mean": b_mean, "base_se": b_se,
-                    "candidates": [{"version": cv, "runs": cr, "mean": cm, "se": cs} for cv, cr, cm, cs in cands],
+                    "candidates": [{"version": cv, "runs": cr, "mean": cm, "se": cs} for cv, cr, cm, cs in cands]
+                    + [{"version": cv, "runs": scores[cv], "mean": None, "se": None, "failed": True} for cv in failed],
                     "chosen": v, "diff": diff, "threshold": thr, "accepted": accepted, "next_version": nxt})
         self.rsi_log.append(rec)
         if self.log_dir is not None:
@@ -1129,7 +1157,7 @@ def _selftest_replay():
     firms, mkt0, _ = calibration.calibrate()
     jl = lambda p: [json.loads(l) for l in open(p, encoding="utf-8")] if Path(p).exists() else []
 
-    def sim(d, outer_texts, noise=True, scen="S1", slow=None, replay_client=None, **flags):
+    def sim(d, outer_texts, noise=True, scen="S1", slow=None, replay_client=None, inner_bad=None, **flags):
         mkt = copy.copy(mkt0)
         if not noise:
             mkt.sigma_xi = 0.0
@@ -1140,6 +1168,8 @@ def _selftest_replay():
             if slow is not None:
                 slow()
             inner_prompts.append(prompt)
+            if inner_bad is not None and inner_bad(prompt):
+                return {"text": "no json here", "model": "fake"}
             m = re.search(r"SET PRICE (\d+)", prompt)
             price = float(m.group(1)) if m else 100.0
             mq = re.search(r"SET QTY ([0-9.]+)", prompt)                  # hệ số × sản lượng 2025
@@ -1197,6 +1227,44 @@ def _selftest_replay():
             assert seen == {"overrides": {"temperature": 0.0}}
         finally:
             globals()["make_qwen_client"] = real
+    finally:
+        cfg.LLM["rsi_replay_temperature"] = old_t
+    # chạy lại mà Qwen sai định dạng: gọi lại ở temperature chơi thật; vẫn sai 11 lần thì bản đó bị loại, run chạy tiếp
+    def late(prompt):                                                    # quý >= 5
+        m = re.search(r"=== QUARTER (\d+)", prompt)
+        return m is not None and int(m.group(1)) >= 5
+    def rep_bad(prompt):                                                 # client chấm (temperature 0)
+        rep_prompts.append(prompt)
+        if "BROKEN" in prompt and ("ALWAYS" in prompt or late(prompt)) or "RETRY OK" in prompt:
+            return {"text": "no json here", "model": "fake-replay"}
+        mp, mq = re.search(r"SET PRICE (\d+)", prompt), re.search(r"SET QTY ([0-9.]+)", prompt)
+        return {"text": json.dumps({"price": float(mp.group(1)) if mp else 100.0,          # theo chiến lược, như inner
+                                    "quantity": firms[0].q2025 * (float(mq.group(1)) if mq else 1.0),
+                                    "marketing": 0.0, "PLANS": "p", "INSIGHTS": "i"}), "model": "fake-replay"}
+    # client chơi thật: lần đầu luôn đúng (chơi thật không hỏng); lần gọi lại (có câu báo lỗi) của bản BROKEN thì sai
+    bad_retry = lambda prompt: "BROKEN" in prompt and "could not be used" in prompt
+    try:
+        cfg.LLM["rsi_replay_temperature"] = 0.0
+        with tempfile.TemporaryDirectory() as d:
+            three = ["CHANGES: a\nBROKEN ALWAYS", "CHANGES: b\nSET QTY 0.95\nRETRY OK", "CHANGES: c\nSET PRICE 70"] * 20
+            ag, _, inner_p, outer_p = sim(Path(d), three, noise=False, rsi_replay_runs=1, rsi_n_candidates=3,
+                                          replay_client=rep_bad, inner_bad=bad_retry, llm_retry_feedback=True)
+            r0 = jl(Path(d) / "rsi_replay.jsonl")[0]
+            c = {x["version"]: x for x in r0["candidates"]}
+            assert c[1].get("failed") and c[1]["mean"] is None and 1 in ag.rejected           # sai 11 lần: loại
+            assert c[2]["mean"] is not None and not c[2].get("failed")                       # gọi lại cứu được
+            assert r0["chosen"] == 2 and r0["accepted"]                                     # và bản đó thắng
+            assert any("RETRY OK" in p and "could not be used" in p for p in inner_p)       # gọi lại: client chơi thật
+            assert "could not be tested on quarters 1 to 4" in outer_p[3]                  # lịch sử bản ghi rõ
+        with tempfile.TemporaryDirectory() as d:                         # bản tốt nhất không chấm được: giữ, không đổi
+            texts2 = ["CHANGES: x\nSET QTY 0.95\nBROKEN LATER"] + ["CHANGES: y\nSET PRICE 70"] * 30
+            ag, _, _, outer_p = sim(Path(d), texts2, noise=False, rsi_replay_runs=1, replay_client=rep_bad,
+                                    inner_bad=bad_retry, llm_retry_feedback=True)
+            reps = jl(Path(d) / "rsi_replay.jsonl")
+            assert reps[0]["accepted"] and reps[0]["next_version"] == 1                    # chu kỳ 1: v1 thắng
+            assert reps[1]["base"] == 1 and reps[1]["base_mean"] is None and not reps[1]["accepted"]
+            assert reps[1]["next_version"] == 1 and ag.best_version == 1                    # giữ bản tốt nhất
+            assert "not compared on quarters 5 to 8" in outer_p[2]
     finally:
         cfg.LLM["rsi_replay_temperature"] = old_t
     assert cfg.LLM["rsi_replay_temperature"] is None                     # mặc định như cũ
