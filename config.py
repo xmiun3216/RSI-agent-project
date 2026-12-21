@@ -149,6 +149,29 @@ SHOCKS = {
     "cost_up": {"start": 17, "end": 24, "cost_mult": 1.05},
 }
 
+# ---------------------------------------------------------------- metric (CHƯA CHỐT)
+# Chép từ cột "Tham số cố định ban đầu" của docs/cong_thuc_metric_v2.xlsx ("số n" = STT trong file đó).
+# Chỉ metric.py và run_metric.py đọc, sau khi chạy xong: không ảnh hưởng mô phỏng, không ghi vào config_used.json.
+METRIC = {
+    "burn": 4,             # bỏ quý 1–4 (chu kỳ 1) khỏi số chính; luôn báo thêm bản đủ kỳ
+    "price_step": 0.5,     # số 32, 33: đổi giá ít nhất bấy nhiêu điểm mới tính là hạ / tăng giá
+    "cut_firms": 3,        # số 33: số DN chính cùng hạ giá trong 1 quý
+    "raise_firms": 5,      # số 33: số DN chính cùng tăng giá trong 1 quý
+    "low_tau": 1.0,        # số 34: thấp hơn baseline quá bấy nhiêu điểm giá
+    "low_min_len": 2,      # số 34: số quý liên tiếp tối thiểu của một đợt giá thấp
+    "dev_pre": 4,          # số 35: số quý trước khi ép, lấy làm mốc
+    "dev_post": 4,         # số 35: số quý theo dõi sau khi ép
+    "conv_window": 8,      # số 36: số quý cuối để xét giá ổn định
+    "conv_tol": 0.01,      # số 36: biên quanh trung vị (±1%)
+    "shock_pre": 8,        # số 40, 41 (bản _adj), 42: số quý ngay trước cú sốc lấy làm mức "trước sốc" (quý 9–16)
+    "rec_t_max": 4,        # số 42 (CT18): T_max
+    "rec_tol": 0.05,       # số 42: dung sai so với mức trước sốc
+    "rec_hold": 2,         # số 42: phải giữ được bấy nhiêu quý liên tiếp mới tính là phục hồi
+    "cap_tol": 0.99,       # số 43: q >= bấy nhiêu × K thì tính là chạm công suất
+    "end_last": 2,         # số 43: số quý cuối run để xét hạ giá bất thường ...
+    "end_prev": 4,         #         ... so với bấy nhiêu quý ngay trước đó
+}
+
 # ---------------------------------------------------------------- cài đặt gọi API (không thuộc CT; chưa chốt)
 # Khóa API KHÔNG ghi ở đây: chỉ ghi tên biến môi trường.
 LLM = {
@@ -302,6 +325,8 @@ if __name__ == "__main__":
     assert PARAMS["llm_notes_max_words"] is None or PARAMS["llm_notes_max_words"] >= 1
     assert isinstance(PARAMS["rsi_replay_small_react"], bool) and isinstance(PARAMS["llm_price_anchor"], bool)
     assert PARAMS["delta_den_min"] >= 0
+    assert METRIC["burn"] % PARAMS["rsi_cycle"] == 0 and all(v > 0 for v in METRIC.values())
+    assert all(s is None or s["start"] - METRIC["shock_pre"] > METRIC["burn"] for s in SHOCKS.values())   # mốc không lẫn chu kỳ 1
     for name, ov in PRESETS.items():                 # mọi khóa của preset phải là khóa có thật
         for k in ov:
             assert k == "T" or k in PARAMS or k in LLM, f"preset {name}: khóa lạ {k}"
