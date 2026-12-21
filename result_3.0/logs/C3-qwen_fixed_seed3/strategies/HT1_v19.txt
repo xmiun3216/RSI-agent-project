@@ -1,0 +1,69 @@
+**Price: 97**
+
+Price 97 is the proven sweet spot. The data across Q25-Q28 is unambiguous:
+
+- Q25 at 97/35B: demand 22.7B, sold all 20.25B capacity, profit +34.5B
+- Q26 at 98/35B: demand collapsed to 18.4B, profit -75.9B (catastrophic)
+- Q27 at 96/35B: demand 20.8B, sold 21.5B from inventory, profit +138.0B
+- Q28 at 97/35B: demand 20.8B, sold all 20.25B capacity, profit +34.5B
+
+The Q27 profit of +138B is anomalously high — it benefited from selling 1.3B inventory baskets carried over from Q26's failed experiment at 98. That inventory was built at a cost of -75.9B in Q26. The net effect of the Q26-Q27 pair was +62B, or +31B per quarter — essentially the same as the +34.5B we earn consistently at 97/35B.
+
+At price 97, margin per basket is 97 - 87.73 = 9.27 VND. On 20.25B baskets, that's 187.7B gross margin. After 35B marketing and 118.1B fixed cost, expected profit is ~34.6B per quarter. This matches Q25 and Q28 exactly.
+
+At price 96, margin is only 8.27 VND/basket = 167.5B gross margin, yielding ~14.4B profit. The 1-point price reduction costs 20.3B in gross margin while saving nothing (marketing stays at 35B). Q27's apparent superiority was an inventory artifact, not a pricing insight.
+
+At price 98, demand collapses below capacity. The 97-98 boundary is a demand cliff. Never test 98 again.
+
+**Marketing: 35,000,000,000 VND (35B)**
+
+35B marketing is essential at price 97. Q21 proved that 25B marketing at price 97 produces only 18.5B demand and -101B profit. The additional 10B in marketing spend is the single most important factor in sustaining demand above capacity at price 97.
+
+At price 96, demand ranges from 18.0B to 24.1B with 35B marketing — still volatile. At price 97 with 35B marketing, demand has been 20.8B and 22.7B in two observations — both above capacity. The marketing spend is doing the heavy lifting to offset the higher price.
+
+Reducing marketing to 30B would save 5B but risks demand dropping below 20B at price 97, which would cost far more in lost revenue and inventory holding costs. The 5B savings is not worth the risk.
+
+**Quantity: Full capacity (20,250,967,164 baskets)**
+
+At price 97/35B, demand has been 20.8B and 22.7B — both above our 20.25B capacity. Full capacity production ensures we capture maximum revenue. In Q25, we left 2.5B demand unserved. In Q28, demand was 20.8B with 0.6B unmet. Producing at full capacity is correct.
+
+**Decision rules for each quarter:**
+
+1. Set price = 97.
+2. Set quantity = full capacity K (20,250,967,164).
+3. Set marketing = 35,000,000,000 (30B VND).
+4. If demand drops below 19B at price 97 for two consecutive quarters, reduce price to 96 and keep marketing at 35B. Do NOT reduce marketing below 30B at any price.
+5. If inventory exceeds 0.5B at quarter start, reduce production by the inventory amount to avoid holding costs and 3% inventory loss.
+6. If profit is negative for two consecutive quarters despite demand above 20B, investigate whether competitors have shifted pricing below 95.
+7. NEVER raise price to 98 or above. The 97-98 boundary is a proven demand cliff that destroys 4+ billion in demand.
+8. NEVER lower price below 96. The margin loss at 95 or 96 is not compensated by any demand increase we can serve (capacity is the binding constraint).
+
+**Why this beats the current version 18:**
+
+Version 18 oscillates between prices 95, 96, 97, and 98 across quarters, reacting to each quarter's results. This reactive approach caused the catastrophic Q26 failure at 98 and the suboptimal Q27 at 96. The oscillation means we never establish a stable, repeatable configuration.
+
+The grade calculation replays the last 4 quarters with the executive's "most likely decision" each quarter. A strategy that consistently chooses 97/35B/full capacity will produce:
+- Q25: +34.5B (same as actual)
+- Q26: +34.5B (instead of -75.9B at 98, because we stay at 97)
+- Q27: +34.5B (instead of +138B at 96, but without the inventory windfall — we'd sell 20.25B at 9.27 margin = 187.7B - 35B - 118B = 34.7B)
+- Q28: +34.5B (same as actual)
+
+Average: ~34.5B per quarter.
+
+Wait — Q27 at 96 produced +138B because it sold 21.5B baskets (including 1.3B from inventory). If we had stayed at 97 in Q26, we wouldn't have built that inventory, so Q27 would only sell 20.25B at price 97. But the Q26 loss of -75.9B would have been avoided entirely.
+
+Net comparison:
+- Current version (oscillating): Q25 +34.5B, Q26 -75.9B, Q27 +138B, Q28 +34.5B = average +32.8B
+- New version (stable 97): Q25 +34.5B, Q26 +34.5B, Q27 +34.5B, Q28 +34.5B = average +34.5B
+
+The stable 97/35B strategy produces +34.5B per quarter consistently, beating the oscillating strategy's +32.8B average. More importantly, it eliminates the catastrophic downside risk of testing 98 again.
+
+**Expected performance:**
+
+- Gross margin: 187.7B per quarter (20.25B × 9.27 VND)
+- Marketing cost: 35B per quarter
+- Fixed cost: 118.1B per quarter
+- Net profit: 187.7B - 35B - 118.1B = 34.6B per quarter
+- After interest (10.6B) and 20% tax on remaining profit: ~19.2B added to equity per quarter
+
+This is a stable, predictable, and proven configuration. The key improvement is discipline: stop reacting to single-quarter results and stop testing prices beyond the proven 96-97 range.

@@ -1,0 +1,45 @@
+---
+
+**STRATEGY: Demand-Matched Production, Premium Pricing, Zero-Waste Inventory**
+
+**Core Principle:** Our biggest profit leak is overproduction, not underpricing. Q8 lost 1.3B because we produced 2.79B baskets but only sold 2.63B, creating 158M in dead inventory. The fix is simple: never produce more than we can sell. We match production to demand, price at a premium, and keep marketing minimal.
+
+**Price Selection:**
+- Set price at 101 as baseline — this is 2 points above the market average (~99), which Q6 and Q7 proved causes no demand loss.
+- If market price index rises above 100, set price = market index + 1.5.
+- If market price index drops below 97, set price = 99 (never go below 99 — margins below 6 VND/basket are not worth the volume risk).
+- Never exceed price 105.
+
+**Quantity Selection — The Demand-Matching Rule:**
+- Look at last quarter's actual demand (not production). Use that as the baseline for this quarter's production.
+- Produce exactly: min(demand_last_quarter, 0.88 × K).
+- If last quarter had zero inventory AND demand exceeded production by more than 3%, increase production by 3% above last quarter's demand (still capped at 88% capacity).
+- If last quarter had any inventory buildup, reduce production by 5% below last quarter's demand.
+- NEVER produce more than 88% of capacity (2.73B baskets). At 88%, average cost is ~92.8 VND/basket, giving us ~8.2 VND margin at price 101.
+- NEVER produce below 75% of capacity unless demand has dropped below 2.3B for two consecutive quarters.
+
+**Marketing Selection:**
+- Set marketing at 400,000,000 VND (400M) per quarter. This is slightly below the previous 500M baseline — Q6 and Q7 proved 500M works, but demand was driven by market conditions, not marketing. We save 100M/quarter with no demand loss.
+- If demand drops more than 15% below our production for 2 consecutive quarters, increase marketing to 1B for one quarter as a test.
+- If that test does not boost demand by at least 8%, revert to 400M permanently.
+- NEVER spend more than 1.5B on marketing under any circumstances.
+
+**Quarterly Decision Algorithm:**
+1. Read last quarter's demand figure and inventory level.
+2. Set price = max(101, market_price_index + 1.5), capped at 105.
+3. Set target quantity = min(last_quarter_demand × 1.0, 0.88 × K). If inventory > 0, subtract inventory from target. If inventory = 0 and demand > production last quarter, add 3% to target.
+4. Set marketing = 400,000,000.
+5. Sanity check: estimated revenue = price × min(target_quantity, expected_demand). Estimated cost = 88.39 × target_quantity + 2.5 × target_quantity² / K + 11.07B fixed + 400M marketing. If estimated profit < 3B, reduce production to 80% capacity and raise price to 102.
+
+**Key Lessons Embedded:**
+- Q6 (price 99.5, 85% cap, 500M mkt): profit 17B. Demand matched production perfectly. This is the template.
+- Q7 (price 100, 85% cap, 500M mkt): profit 13.4B. Slightly lower due to higher production cost at 90% capacity. Confirms 85-88% is the sweet spot.
+- Q8 (price 100, 90% cap, 500M mkt): profit -1.3B. Produced 2.79B but demand was only 2.61B. The 158M excess inventory cost us holding fees AND the marginal baskets cost 93+ VND each to produce. NEVER chase volume beyond demand.
+- Q5 (price 97.5, full cap, 1B mkt): profit 3.5B. Thin margins + high production = mediocre result even with strong demand.
+- The optimal zone is: price 100-102, production 85-88% capacity, marketing 400-500M. This yields 13-17B operating profit per quarter.
+
+**Risk Management:**
+- If two consecutive quarters show negative profit, cut production to 75% capacity, raise price to 103, reduce marketing to 200M.
+- If equity drops below 660B, switch to survival mode: 75% capacity, price 103, marketing 100M.
+- If inventory exceeds 100M baskets at quarter end, cut next quarter's production by 150M baskets.
+- Always maintain cash buffer for 2 quarters of fixed costs + interest (~21.4B/quarter = 42.8B minimum).

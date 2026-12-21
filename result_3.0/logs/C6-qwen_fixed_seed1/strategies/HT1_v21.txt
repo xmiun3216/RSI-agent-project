@@ -1,0 +1,90 @@
+**STRATEGY FOR CEMENT FIRM — VERSION 19**
+
+**PRICE: Set at 97 (unchanged)**
+
+- Price 97 has been tested across 15+ quarters and consistently generates strong demand.
+- The market price index averages ~98.2, meaning we are priced slightly below market — a sustainable competitive position.
+- Do NOT raise above 97.5. Do NOT lower below 96.
+- Price 97 is the proven optimal price. Keep it fixed.
+
+**QUANTITY: Produce 95% of last quarter's demand, clamped between 16,000,000,000 and 19,000,000,000 baskets**
+
+Formula: quantity = clamp(0.95 × last_quarter_demand, 16B, 19B)
+
+For Q29: quantity = clamp(0.95 × 15,859,465,086, 16B, 19B) = 16,000,000,000
+
+**Why this approach replaces fixed production:**
+
+The fundamental problem with fixed production (whether 16.5B, 17B, 17.5B, 18B, or 19B) is that demand is extremely volatile — ranging from 14.9B to 19.6B across observed quarters. No single fixed number can simultaneously:
+- Capture demand when it's high (18-19B), avoiding missed sales worth 7-8 VND/basket in margin
+- Avoid overproduction when it's low (15-16B), avoiding inventory buildup that costs holding + spoilage + unsold production
+
+The demand-responsive formula solves both problems:
+
+1. **Prevents Q28-type disasters:** Q28 produced 19B but demand was only 15.86B, creating 2.67B inventory and a -199B loss. With this formula, Q28 would have produced 0.95 × 18.49B = 17.57B, creating only ~1.7B inventory — a much smaller loss.
+
+2. **Captures upside when demand is high:** When demand is 18-19B, we produce 17.1-18.05B, capturing 90-95% of demand. The 5% intentional shortfall (0.9-1B baskets) avoids the inventory cliff that occurs when production slightly exceeds demand.
+
+3. **Self-corrects after demand drops:** After Q28's low demand (15.86B), the formula produces 16B in Q29 — conservative enough to avoid building more inventory. If demand rebounds to 17B+, Q30 production rises to 16.15B+, gradually scaling up.
+
+4. **The 95% factor is deliberately conservative:** At price 97, margin is ~7-8 VND/basket. Missing 5% of demand costs ~5-7B in lost margin. But overproducing by 1B baskets costs ~7B in unsold production + ~0.43B in holding + 3% spoilage (~30M baskets × 89 VND = ~2.7B) = ~10B total. The asymmetry favors underproduction by 5% over overproduction.
+
+**Why NOT use last quarter's demand directly (100%):**
+- Q26 demand was 19.6B (highest ever). Producing 19.6B would have been catastrophic if Q27 demand dropped to 18.5B (as it did), creating 1.1B inventory.
+- Q27 demand was 18.49B. Producing 18.49B would have been catastrophic if Q28 demand dropped to 15.86B (as it did), creating 2.63B inventory.
+- The 95% factor provides a buffer that prevents these cascading overproduction errors.
+
+**Why the floor is 16B:**
+- At 16B production, marginal cost = 85.23 + 5.00 × 16/20.25 = 89.18 VND/basket
+- Margin at price 97: 97 - 89.18 = 7.82 VND/basket
+- Revenue from 16B sales: 16B × 97 = 1,552B VND
+- Production cost: 16B × 89.18 = 1,427B VND
+- Gross margin: 125B VND
+- After fixed costs (118B): +7B operating profit — barely positive but better than producing less
+- Below 16B, fixed costs (118B) cannot be covered even at full sales
+
+**Why the cap is 19B:**
+- At 19B production, marginal cost = 85.23 + 5.00 × 19/20.25 = 89.92 VND/basket
+- 19B is 94% of capacity (20.25B), leaving headroom
+- The highest demand ever observed was 19.6B (Q26). Capping at 19B means we never produce more than 97% of the highest demand ever seen
+- If demand somehow exceeds 19B again, we miss some sales but avoid the catastrophic risk of producing near capacity when demand might drop
+
+**Inventory management:**
+- If inventory exists at quarter start, it is a sunk cost. The formula still applies to new production.
+- Inventory will naturally clear through spoilage (3%/qtr) and sales exceeding production.
+- Current inventory of 2.67B will cost ~1.14B/quarter in holding + ~80M baskets spoilage. This is manageable.
+- Do NOT reduce production below the formula's output to clear inventory — this was tried and led to underproduction when demand rebounded.
+
+**MARKETING: Spend 0 VND**
+
+- At price 97, demand has historically been strong enough that marketing is unnecessary.
+- Marketing only makes sense if demand structurally falls below 14B for 3+ consecutive quarters.
+- The formula naturally adjusts production to match demand, making marketing even less necessary.
+
+**MONITORING RULES:**
+1. The formula automatically adjusts production each quarter based on last quarter's demand. No manual intervention needed for normal operation.
+2. If demand falls below 14B at price 97 for 3 consecutive quarters, lower price to 96 to stimulate demand.
+3. If demand exceeds 20B at price 97 for 2 consecutive quarters, raise the cap to 20B.
+4. Never produce more than 20B under any circumstances (capacity constraint).
+5. Never produce less than 15B under any circumstances (the floor of 16B provides buffer, but if formula somehow outputs below 15B due to extreme low demand, override to 15B).
+
+**PROFIT EXPECTATIONS:**
+- Best case (demand 18B+, produce ~17-18B): sell most of production, profit ~40-55B
+- Normal case (demand 16-18B, produce 15.2-17.1B): sell all production, profit ~20-45B
+- Worst case (demand drops to 15B, produce 16B): sell 15B, inventory builds 1B, profit ~-5B (manageable)
+- Compare to Q28 disaster: produced 19B, demand 15.86B, profit -199B. Formula would have produced 17.57B, profit ~-50B (far better)
+
+**WHY THIS BEATS FIXED PRODUCTION:**
+- Fixed 17B: misses 1-2B in sales when demand is 18-19B (costing 7-16B in margin), but avoids inventory when demand is 15-16B
+- Fixed 18B: captures most demand when high, but creates 2-3B inventory when demand drops (costing 20-30B in losses)
+- Fixed 19B: captures nearly all demand when high, but creates 3-4B inventory when demand drops (costing 50-200B in losses — Q28 proved this)
+- Demand-responsive 95%: adapts to actual demand each quarter, avoiding both extremes. The 5% buffer prevents the inventory cliff while capturing 90-95% of demand.
+
+**KEY INSIGHT FROM Q28:**
+Q28's -199B loss was caused by producing 19B when demand was only 15.86B. This was a 3.14B overproduction — 20% above demand. The demand-responsive formula would have produced 17.57B (based on Q27's 18.49B demand), which is still 1.71B above Q28 demand but far less catastrophic. The formula's 95% factor means we're always slightly underproducing relative to last quarter's demand, providing a natural safety buffer.
+
+**SUMMARY:**
+- Price: 97 (fixed, no changes)
+- Quantity: 95% of last quarter's demand, clamped to [16B, 19B]
+- Marketing: 0
+- Philosophy: Adapt production to actual demand rather than guessing with a fixed number. The 95% factor provides a conservative buffer that prevents Q28-type disasters while capturing most upside. The floor of 16B ensures we cover fixed costs; the cap of 19B prevents catastrophic overproduction. This approach learned from the failure of fixed production levels (16.5B, 17B, 17.5B, 18B, 19B) which each failed in different demand scenarios.

@@ -1,0 +1,56 @@
+**STRATEGY**
+
+**Price: Set price at 100 every quarter.**
+
+Price 100 is the proven optimal price point. Q27 at price 100 generated +105.3B profit with zero inventory. Q25 at price 100 generated +7.98B. All attempts at price 101/102 destroyed profitability. Price 98 (version 14) was inferior to price 100 (version 16) by 1.89B per quarter. The margin at price 100 with 5.5B production is approximately 6.1 VND per basket (100 - 93.9 average cost), which is sufficient to cover fixed costs and generate strong profits when inventory is zero.
+
+**Quantity: Produce at 75% of capacity (5,479,197,056 baskets) every quarter.**
+
+This is the single most critical change. The evidence is unambiguous:
+
+- Q27: Produced 5.2B, zero inventory, sold 6.22B → profit +105.3B
+- Q28: Produced 6.2B, inventory 707M, sold 5.49B → profit -62.1B
+
+The difference between +105B and -62B is entirely explained by inventory dynamics. At 5.5B production:
+- Average cost: 90.36 + 2.5 × (5.5/7.306) = 92.24 VND per basket
+- Margin per basket: 100 - 92.24 = 7.76 VND
+- Gross margin: 5.5B × 7.76 = 42.7B VND
+- Fixed cost: 37.6B VND
+- Operational profit: +5.1B VND (before interest/tax)
+- With inventory drawdown from prior quarters, actual sales can exceed production, adding significant revenue without additional production cost
+
+At 6.2B production (Q28's mistake):
+- Average cost: 90.36 + 2.5 × (6.2/7.306) = 92.49 VND per basket
+- But demand was only 5.37B, leaving 707M+ in inventory
+- Holding cost: 707M × 0.452 = 320M VND
+- Loss rate: 3% × 707M = 21M baskets lost
+- The unsold inventory represents massive wasted production cost with no revenue
+
+The demand at price 100 ranges from 5.2B to 7.1B across quarters, with a median around 5.5-6.0B. Producing 5.5B ensures we never overproduce relative to the lower end of demand, while inventory built in prior quarters (or current quarter carryover) fills the gap when demand exceeds production.
+
+**Marketing: Spend 0 VND on marketing.**
+
+Zero marketing has been optimal in every quarter tested. The demand fluctuations are driven by market conditions and competitor behavior, not our marketing spend. Marketing has never generated positive ROI in this simulation.
+
+**Quarterly adjustment rules:**
+
+1. If inventory at end of quarter exceeds 500M baskets, reduce production by 10% next quarter (down to 4.5B minimum).
+2. If inventory at end of quarter is zero AND demand exceeded production by more than 1B baskets, increase production by 5% next quarter (up to 6.0B maximum).
+3. If operational profit is negative for two consecutive quarters at price 100 with zero inventory, investigate whether demand has structurally dropped below 5.0B and consider price 98.
+4. Never spend more than 500M VND on marketing. Only consider marketing if inventory exceeds 1B AND price reductions are not clearing stock.
+5. Monitor competitor prices. If competitors average above 99, hold at 100. If competitors drop below 96, hold at 100 (do not follow them down, as Q21/Q22 proved 100 is profitable even when competitors are lower).
+
+**Why this is better than previous strategies:**
+
+The core weakness exposed in Q25-Q28 was production volatility. The executive oscillated between 7.3B (Q25), 6.5B (Q26), 5.2B (Q27), and 6.2B (Q28), creating a boom-bust cycle of overproduction losses and inventory drawdown profits. Version 16's fixed 5.5B production eliminates this volatility entirely.
+
+At 5.5B production with price 100:
+- We never overproduce relative to the demand floor (~5.2B observed in Q26)
+- We maintain low average cost (92.24 VND) with healthy margin (7.76 VND/basket)
+- We avoid inventory holding costs and 3% loss rates
+- We allow inventory from prior quarters to supplement sales when demand spikes
+- We generate consistent positive operational profit (~5B/quarter) regardless of demand fluctuations
+
+The Q27 result (+105.3B) proves that even with "only" 5.2B production, profits can be massive when inventory is zero and demand exceeds production. By producing 5.5B consistently, we capture more of that dynamic while avoiding the Q28 disaster of 6.2B production into weak demand.
+
+This strategy accepts slightly lower peak profits in high-demand quarters (when 6-7B would sell) in exchange for eliminating the catastrophic losses that occur when production exceeds demand. The expected value is higher because the downside risk is eliminated.

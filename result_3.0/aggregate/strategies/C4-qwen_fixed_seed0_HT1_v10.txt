@@ -1,0 +1,51 @@
+---
+
+STRATEGY:
+
+**Pricing:**
+Set price at 101. The evidence is now clear: at price 100, demand ranges from 16B to 20.5B depending on market conditions, and profit is strongly positive (264B in Q14, 320B in Q15). At price 103, demand dropped to 16.2B and profit was -150B due to overproduction. The 3-point price increase from 100 to 103 did not generate enough margin to compensate for the demand loss and inventory costs. Price 101 is a modest 1-point premium over the proven 100 level — it captures slightly more margin per basket (~1 VND × 17B = ~17B extra) while keeping demand close to the 100-level baseline. If demand at 101 exceeds 18B with zero inventory, test 102 next quarter. If demand drops below 15B at 101, reduce to 100. Never go above 102.
+
+**Quantity:**
+Produce 17.5B baskets per quarter. This is the critical fix. The data shows:
+- Q13: produced 20.25B, demand 15.9B → 4.3B inventory → -244B profit
+- Q14: produced 16B, demand 17.1B → 2.3B inventory (from prior) → 264B profit
+- Q15: produced 17B, demand 20.5B → 0 inventory → 320B profit
+- Q16: produced 20.25B, demand 16.2B → 3.3B inventory → -150B profit
+
+The pattern is unambiguous: producing at full capacity (20.25B) when demand is below 17B creates massive inventory losses. Producing 17.5B matches the average demand at price 100-101 (~17-18B) while staying safely below full capacity. At 17.5B production, marginal cost is 85.23 + 5.00 × 17.5/20.25 = 89.56 VND/basket, which is 0.67 VND cheaper than full capacity. More importantly, it avoids the 0.426 VND/basket holding cost and 3% inventory loss on unsold baskets.
+
+Specific rules:
+- Default production: 17.5B baskets.
+- If prior quarter ended with inventory > 1B: reduce production to 15B to draw down inventory.
+- If prior quarter had zero inventory AND demand exceeded 19B: increase production to 18.5B.
+- NEVER produce above 19B unless demand exceeded 19B with zero inventory in the prior quarter.
+
+**Marketing:**
+Spend ZERO on marketing. This has been proven across multiple quarters and multiple strategy versions. Marketing has never generated enough incremental revenue to justify its cost. The market is not responsive to marketing in a way that improves profit.
+
+**Quarterly decision rules:**
+
+1. If prior quarter profit was positive and inventory is zero: hold price at 101, produce 17.5B. If demand exceeded 19B, consider raising price to 102.
+2. If prior quarter profit was positive and inventory exists: hold price at 101, reduce production to 15B to clear inventory.
+3. If prior quarter profit was negative: reduce price to 100, reduce production to 16B, zero marketing.
+4. If demand at current price is below 14B baskets: reduce price by 2 points (toward 99).
+5. If demand at current price exceeds 20B with zero inventory: raise price by 1 point (max 102) and increase production to 18.5B.
+6. Never spend on marketing.
+
+**Target profit profile:**
+At price 101, producing 17.5B baskets, zero marketing, zero inventory:
+- Revenue: 101 × 17.5B = 1,767.5B
+- Production cost: 89.56 × 17.5B = 1,567.3B
+- Fixed cost: 118.1B
+- Total cost: ~1,685.4B
+- Gross profit: ~82B (conservative estimate if all 17.5B sell)
+- If demand is 18B+ and we sell from inventory too, profit is higher.
+
+This is a conservative but reliable target. The key insight is that avoiding inventory losses is worth more than squeezing extra margin from higher prices. A quarter with zero inventory and 17.5B sold at price 101 reliably generates positive profit. A quarter with 3B+ inventory generates catastrophic losses regardless of price.
+
+**Key principles:**
+1. This is a low-margin commodity market. The winning strategy is to match production to demand, not maximize volume.
+2. Price 101 is the sweet spot — close enough to market to maintain demand, high enough to earn margin.
+3. Inventory is the enemy. Every basket of unsold inventory costs 0.426 VND to hold plus 3% loss. Never let inventory exceed 1B baskets.
+4. Marketing is value-destructive. Never use it.
+5. The binding constraint is usually demand uncertainty, not capacity. Produce conservatively and adjust based on results.

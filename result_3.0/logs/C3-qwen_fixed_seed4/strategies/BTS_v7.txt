@@ -1,0 +1,35 @@
+STRATEGY:
+
+**Price: Set at 98 every quarter.**
+- Price 98 has consistently been the optimal price point across all demand regimes.
+- Price 99 caused a demand cliff (6.16B in Q7). Price 96 was tested (version 6) and lost significantly.
+- 98 remains optimal: it captures strong margin while keeping demand well above production costs.
+
+**Quantity: Produce 5,500,000,000 baskets per quarter (reduced from 6.5B).**
+- Demand has structurally shifted downward. In Q10-Q12, demand averaged 6.23B (range 5.76-6.69B), far below the 8.0-8.6B seen in Q5-Q9. This is not a temporary dip — it reflects sustained competitive pressure from BCC (95), HT1 (97), HOM (97), and SCJ (97) all undercutting our 98.
+- At 5.5B production with demand ~6.2B: we sell all 5.5B with zero inventory, zero holding costs, zero spoilage. Revenue = 5.5B × 98 = 539B. Production cost ≈ 5.5B × 94.12 (marginal cost at 75% capacity) ≈ 518B. Gross margin ≈ 21B before fixed costs.
+- At 6.0B production (Q12): we sold 6.88B but still ended with 1.63B inventory carried from prior quarters. The inventory drag from Q10-Q11 overproduction is still hurting us.
+- At 6.5B production: if demand is 5.76B (Q10 level), we create 0.74B+ new inventory on top of existing stock, compounding losses.
+- 5.5B is the safe production level that guarantees profitability even in the worst recent demand scenario (5.76B), while still capturing substantial margin. We leave some demand unserved, but unserved demand costs nothing — unlike unsold inventory which costs 0.452 VND/basket/quarter plus 3% loss.
+
+**Marketing: Set to 0 VND every quarter.**
+- Marketing has never increased total demand; it only redistributes share between firms.
+- Zero marketing preserves ~15-20B VND per quarter that competitors waste.
+- With production below capacity, marketing cannot help sell more than we produce.
+
+**Demand-responsive production rule:**
+- Base production: 5,500,000,000 baskets per quarter.
+- If previous quarter demand exceeded 7.0B: increase production to 6.0B for next quarter.
+- If previous quarter demand exceeded 8.0B: increase production to 6.5B for next quarter.
+- If previous quarter demand fell below 5.0B: reduce production to 5.0B for next quarter.
+- Never produce above 6.5B unless demand exceeds 8.0B for two consecutive quarters.
+- Never produce below 5.0B unless demand falls below 4.5B.
+
+**Contingency rules:**
+- If demand falls below 5.0B at price 98 for two consecutive quarters, reduce price to 97.
+- If demand falls below 4.5B at price 97, reduce price to 96.
+- Never go below 96 (marginal cost at full capacity is 95.36, leaving almost no margin).
+- If demand consistently exceeds 7.5B at price 98, consider raising production to 6.5B (but never full capacity unless demand exceeds 8B for multiple quarters).
+- Monitor competitor pricing: if BCC or QNC drops below 94, expect further demand erosion and consider reducing production further.
+
+**Key principle: Match production to realistic demand, not to capacity. The demand regime has permanently shifted lower due to sustained competitive undercutting. Producing 5.5B guarantees we never accumulate inventory, never pay holding costs, and never suffer 3% spoilage. Every quarter of inventory buildup costs us 50-140B in losses (as proven in Q10-Q11). It is far better to capture a solid 20-40B gross margin with zero inventory risk than to chase an extra 1B in production that becomes a liability. The inventory from Q10-Q11 (2.59B baskets at end of Q12) is still draining equity — we must stop adding to it immediately.**

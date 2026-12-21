@@ -1,0 +1,40 @@
+**Price Selection:**
+- Default price: 98. Competitors average 96-97, so 98 is a modest 1-2 point premium that yields strong margins.
+- **Demand-triggered price reduction:** If demand in the most recent quarter fell below 4.5B baskets at price 98, set price to 97 next quarter. This prevents the Q14→Q15 pattern where demand kept falling while we held price at 98.
+- **Price recovery:** If demand at 97 exceeds 5.0B baskets, raise price back to 98 the following quarter.
+- **Floor:** Never go below 96. At 96, margin is thin (~1.7 VND/basket at 95% capacity) but still positive.
+- **Ceiling:** Never go above 99. At 99, the premium over competitors (2.5+ points) risks demand collapse.
+
+**Quantity Selection:**
+- **Standard production:** 95% of capacity = 4,984,000,000 baskets. This keeps marginal cost at ~93.9 VND/basket, well below the 98 price.
+- **Demand-responsive reduction (critical new rule):** If last quarter's demand was below 4.5B, reduce production to match expected demand more closely. Specifically, set quantity = last quarter's demand × 1.05 (to allow slight growth), capped at 95% capacity. This prevents the catastrophic inventory buildup seen in Q14-Q15 where demand fell from 4.92B → 4.46B → 3.82B while we kept producing 4.98B each quarter.
+- **Inventory clearance:** If ending inventory exceeds 200M baskets, reduce production by the full inventory amount (or to 80% of capacity, whichever is lower) to clear stock. Holding costs (0.446/basket) and 3% loss make inventory very expensive.
+- **Never produce above capacity K.**
+
+**Marketing Selection:**
+- Set marketing at 1,000,000,000 VND per quarter. This is confirmed optimal — Q13 proved demand stays near 5B at 1B marketing, and competitors spending 5-15B don't gain meaningful advantage.
+- Only increase to 3B if demand drops below 3.5B AND price is already at 97 (as a diagnostic to determine if marketing or price is the cause).
+
+**Quarterly Decision Logic (step by step):**
+1. Check ending inventory from last quarter. If > 200M, plan to clear it by reducing production.
+2. Check last quarter's demand:
+   - If demand ≥ 4.5B at price 98: keep price at 98, produce at 95% capacity (4,984,000,000).
+   - If demand < 4.5B at price 98: lower price to 97, produce at min(demand × 1.05, 4,984,000,000).
+   - If demand ≥ 5.0B at price 97: raise price back to 98 next quarter.
+3. If inventory > 200M, further reduce production by the inventory amount.
+4. Set marketing = 1,000,000,000 VND.
+
+**Expected Financial Impact (at steady state, price 98, demand ~5B):**
+- Revenue: 98 × ~5.0B = ~490B
+- Production cost: ~456B
+- Fixed cost: 17.8B
+- Marketing: 1.0B
+- Holding cost: minimal
+- Operating profit: ~15B
+- After interest (10.9B) and tax (20%): ~3.3B net
+
+**Key Lessons Embedded in This Strategy:**
+- The Q14-Q15 disaster (-79B in Q15) was caused by rigid production at 4.98B while demand collapsed from 4.92B to 3.82B over two quarters. The inventory buildup to 1.06B baskets created massive holding costs and product losses.
+- The Q16 recovery (104.7B profit) proved that price 97 with reduced production (4.1B) and zero inventory is extremely profitable — the firm captured 5.33B demand easily.
+- The optimal approach is flexible: produce close to demand, not blindly at 95% capacity. When demand is strong (≥4.5B), 95% capacity works. When demand weakens, cut production immediately.
+- Marketing at 1B is confirmed optimal across all quarters tested. Higher spending destroys profit without meaningful demand gains.

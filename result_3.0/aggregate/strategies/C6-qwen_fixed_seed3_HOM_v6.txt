@@ -1,0 +1,66 @@
+---
+
+**STRATEGY: Demand-Matched Production at Premium Pricing**
+
+**Core Principle:** The biggest lesson from Q5-Q8 is that overproduction is catastrophic. Q7 produced 4.64B at price 98, sold only 3.95B, and lost 61B. The quadratic cost function means producing at full capacity costs 388B, but if you can't sell it all, you pay holding costs AND lose 3% to spoilage AND still carry the full production cost. Instead, produce only what you can sell at a price that maximizes profit per basket.
+
+**Why this approach is different from Version 3:**
+Version 3 assumed demand at price 92 would be 5.8B every quarter and tried to price low to capture volume. But Q5-Q8 showed demand is highly variable (3.9B to 6.1B at similar prices) and unpredictable. The safe play is NOT to produce max volume and hope demand is there — it's to produce a moderate quantity at a higher price where even if demand dips, we don't get stuck with massive inventory.
+
+**Price Selection:**
+- Set price at 100 (the market average). This maximizes margin per basket sold.
+- At price 100, margin per basket ≈ 100 - 83 = 17 VND (at moderate production levels).
+- At price 100, historical demand was 3.5-4.0B. We will produce only 3.5B to match.
+- If demand consistently exceeds production (we sell out), raise price to 102-103.
+- If demand falls below production (inventory builds), lower price to 97-98 next quarter.
+- NEVER go below 95 — the margin is too thin to cover fixed costs at any realistic volume.
+
+**Quantity Selection:**
+- Produce 3,500,000,000 baskets per quarter (approximately 75% of capacity).
+- Rationale: At q=3.5B, marginal cost = 81.26 + 5.00 × 3.5B/4.64B = 85.03 VND.
+- Average cost at 3.5B = 81.26 + 2.5 × 3.5B/4.64B = 83.14 VND.
+- At price 100, margin = 100 - 83.14 = 16.86 VND per basket.
+- Revenue: 100 × 3.5B = 350B. Production cost: 83.14 × 3.5B = 291B. Fixed: 59B.
+- Expected profit: 350 - 291 - 59 = 0B (break-even at worst, positive if demand > production).
+- But if demand is 3.5-4.0B at price 100, we sell all 3.5B with zero inventory risk.
+- If demand is only 3.0B, we have 500M inventory (manageable holding cost of 203M).
+
+**Why NOT full capacity:**
+- At full capacity (4.64B), production cost = 388B. At price 100, we need to sell ALL 4.64B to break even.
+- Historical demand at price 100 was only 3.5-4.0B — we CANNOT reliably sell 4.64B at price 100.
+- The Q7 disaster (-61B) proved this: producing 4.64B at price 98 when demand was only 3.92B.
+- By producing 3.5B, we eliminate the risk of massive inventory buildup.
+
+**Marketing:**
+- Set marketing to 0 every quarter. Proven ineffective in Q2, Q3, Q5, Q6, Q7, Q8.
+
+**Inventory Management:**
+- Target: zero inventory every quarter.
+- If ending inventory > 200M: reduce next quarter's production to 3.0B.
+- If ending inventory > 500M: reduce next quarter's production to 2.5B and lower price to 96.
+- If ending inventory = 0 and we sold out: raise price by 2 next quarter.
+
+**Adaptive Rules:**
+1. If profit is positive AND inventory = 0 (sold out): raise price by 2 next quarter.
+2. If profit is negative OR inventory > 200M: lower price by 2 next quarter.
+3. If profit is positive AND inventory = 0 for two consecutive quarters: raise price by 3.
+4. If demand drops below 3.0B for two consecutive quarters: lower price to 95 and reduce production to 3.0B.
+5. If market price index drops below 95: lower our price to match (market_index - 2).
+
+**Expected Outcome:**
+At price 100, quantity 3.5B, zero marketing:
+- Revenue: 350B (if all sold)
+- Production cost: 291B
+- Fixed cost: 59B
+- Net: ~0B to +5B depending on exact demand
+- Key advantage: ZERO inventory risk. No holding costs, no 3% spoilage.
+- If we can push price to 102-103 while still selling 3.5B, profit jumps to 15-20B per quarter.
+
+**The real play:** Start at price 100 with 3.5B production. If demand exceeds 3.5B (we sell out), we know we can raise price. Each quarter, find the price where demand exactly equals 3.5B. That's our profit-maximizing point. The margin at that price × 3.5B minus 59B fixed cost is our profit.
+
+**Comparison to Version 3:**
+- Version 3: Price 88-90, produce 4.64B. If demand is low, catastrophic inventory losses (Q7: -61B).
+- This version: Price 100, produce 3.5B. Even if demand dips to 3.0B, we only hold 500M inventory (cost: 203M holding + 15M spoilage = trivial).
+- Version 3's best case (Q8: +62B) required demand of 6.05B at price 96 — an outlier.
+- This version's expected case: 0 to +10B per quarter with minimal downside risk.
+- The grade measures average profit over 4 quarters. Consistency beats volatility.

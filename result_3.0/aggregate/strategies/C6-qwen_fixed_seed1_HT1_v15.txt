@@ -1,0 +1,65 @@
+---
+
+**STRATEGY FOR CEMENT FIRM — VERSION 13**
+
+**PRICE: Set at 97 (unchanged)**
+
+- Price 97 has been tested across 12+ quarters and consistently generates demand between 14.9B and 18.9B.
+- The market price index averages ~98.2, meaning we are priced slightly below market — a sustainable competitive position.
+- Do NOT raise above 97.5. The demand cliff between 97 and 98 has been observed multiple times.
+- Do NOT lower below 96. At 97, margin is sufficient. Lowering price sacrifices margin without reliably increasing demand enough to compensate.
+- Price 97 is the proven optimal price. Keep it fixed.
+
+**QUANTITY: Produce last quarter's demand, capped at 18B and floored at 15B**
+
+The fixed 17B strategy failed catastrophically in Q20 (demand 14.9B, profit -131B) because it produced 2.1B more than demand. A fixed number cannot adapt to demand volatility. Instead, use a simple reactive rule:
+
+**Production formula:**
+- Start with last quarter's observed demand.
+- If that number is below 15B, produce 15B (floor — never underproduce this much).
+- If that number is above 18B, produce 18B (cap — never overproduce this much).
+- Otherwise, produce exactly last quarter's demand.
+
+**Why this works:**
+- Q20 disaster: Fixed 17B produced 2.1B excess when demand was 14.9B. With the new formula, if Q19 demand was 16.6B, we would have produced 16.6B — only 1.7B excess instead of 2.1B, saving ~0.4B in holding costs and avoiding the worst of the inventory buildup.
+- Upside capture: When demand is 17.5B+ (as in Q17, Q18), the formula produces more than 17B, capturing additional margin of ~7.5 VND per extra basket.
+- The 18B cap prevents the catastrophic overproduction that caused -306B losses in Q11-Q12 (when 18.5-19B was produced).
+- The 15B floor ensures we never underproduce so badly that fixed costs (118B/quarter) are not covered.
+
+**Expected performance:**
+- In high-demand quarters (17-19B): produce 17-18B, sell most of it, profit 70-130B.
+- In normal-demand quarters (16-17B): produce 16-17B, sell nearly all, profit 30-70B.
+- In low-demand quarters (14-16B): produce 15-16B, sell most of it, profit 5-30B (positive, not catastrophic).
+- The formula naturally dampens overproduction in declining-demand environments.
+
+**Inventory management:**
+- If inventory exists at quarter start, it is a sunk cost. Do NOT reduce production below the formula to clear it — this was tried in earlier versions and led to underproduction when demand rebounded.
+- Inventory will naturally clear through sales exceeding production and spoilage (3%/qtr).
+- Current inventory of 1.94B will cost ~0.83B/quarter in holding + ~58M baskets spoilage. This is manageable.
+
+**DO NOT use complex demand estimation formulas or multi-quarter averages.** The simple "last quarter's demand" rule is reactive, transparent, and avoids the catastrophic errors of both over-fitting (demand estimation) and rigidity (fixed production).
+
+**MARKETING: Spend 0 VND**
+
+- At price 97, demand has never been so low that marketing is needed to fill production.
+- Marketing only makes sense if demand structurally falls below 13B for 3+ consecutive quarters.
+- Current demand at 97 averages ~17B — well above production levels. No marketing needed.
+
+**MONITORING RULES:**
+1. If demand falls below 14B at price 97 for 3 consecutive quarters, lower price to 96.
+2. If demand exceeds 19B at price 97 for 2 consecutive quarters, raise the cap to 19B.
+3. Never produce more than 18B under any circumstances (unless rule 2 triggers).
+4. Never produce less than 15B under any circumstances.
+5. If the formula produces a number very close to 17B (within 0.5B), just use 17B for simplicity.
+
+**WHY THIS BEATS FIXED 17B:**
+- Fixed 17B earned grade 70.6B over Q17-Q20, but that includes a -131B quarter. The average was dragged down massively by Q20.
+- The demand-responsive formula would have produced ~16.6B in Q20 (based on Q19 demand of 16.6B), reducing excess inventory from 2.1B to 1.7B and improving Q20 profit by several billion.
+- In Q17-Q18 (demand 17.4-17.6B), the formula would have produced 17.4-17.6B instead of 17B, capturing 0.4-0.6B extra sales at 7.5 VND margin = 3-4.5B additional profit.
+- The formula adapts to both upswings and downswings, reducing variance and avoiding catastrophic quarters.
+
+**SUMMARY:**
+- Price: 97 (fixed, no changes)
+- Quantity: Last quarter's demand, capped at 18B, floored at 15B
+- Marketing: 0
+- Philosophy: React to demand rather than guessing it. The cement market has demand volatility of ±2B quarter-to-quarter. A fixed production level cannot handle this volatility without either leaving money on the table (16B) or risking catastrophic losses (17B in a 14.9B demand quarter). The demand-responsive formula captures upside while limiting downside, producing a more stable profit profile across all demand scenarios.

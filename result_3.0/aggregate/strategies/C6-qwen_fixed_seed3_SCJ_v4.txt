@@ -1,0 +1,44 @@
+---
+
+**STRATEGY VERSION 4**
+
+**Core principle: Price at 99, produce at full capacity, zero marketing, and NEVER carry inventory into the next quarter.**
+
+**Evidence-based pricing rule:**
+- Set price at 99. This is the proven sweet spot:
+  - Q5 at price 99: demand 3.28B, sold 3.23B, profit +101.5B
+  - Q6 at price 101: demand 2.68B, profit -12.1B (price too high)
+  - Q7 at price 99: demand 2.42B, profit -51.4B (but this was due to massive inventory drag, not pricing)
+  - Q8 at price 98: demand 2.99B, sold 2.42B, profit +93.2B
+- At price 99, margin is approximately 99 - 93.39 = 5.61 VND/basket at full capacity. With 3.1B baskets sold, gross margin ≈ 17.4B. Combined with the fact that demand at 99 has been 2.4-3.3B, this comfortably covers fixed costs.
+- At price 95, margin is only ~1.6 VND/basket at full capacity — far too thin. The earlier strategy of pricing at 95 was based on flawed break-even analysis that underestimated actual profitability. Q5 proved 99 works brilliantly.
+- Do NOT raise price above 99. The demand elasticity between 99 and 101 is steep (600M baskets lost). Stay at 99.
+- Only lower price if market price index drops below 97 (indicating severe market downturn). In that case, set price to market_index - 1.
+
+**Quantity rule:**
+- Produce at FULL CAPACITY (3,102,549,447 baskets) every quarter.
+- Rationale: At price 99, demand has been 2.4-3.3B. Even in the worst quarter (Q7 at 2.42B), we still sold 2.45B. Producing at full capacity ensures we never miss sales opportunity. The marginal cost at full capacity is 93.39 VND, giving margin of 5.61 VND at price 99 — every basket produced is profitable.
+- CRITICAL INVENTORY PROTOCOL: If inventory is positive at the start of a quarter, reduce production by the amount of inventory. Specifically: production = max(0, 3,102,549,447 - current_inventory). This ensures we clear inventory as fast as possible without overproducing.
+- If inventory exceeds 200M after a quarter, cut production to 2.0B next quarter to force clearance.
+- NEVER let inventory exceed 300M. If projected inventory would exceed this, cut production immediately.
+
+**Marketing rule:**
+- Set marketing to 0 VND every quarter. No exceptions.
+- Marketing has been proven catastrophic: Q3/Q4 with 8-9B marketing destroyed profits. Zero marketing quarters (Q5, Q8) generated +93-101B profit. Demand is strong without marketing.
+
+**Quarter-by-quarter execution:**
+1. Start at price 99, produce at full capacity (or capacity minus inventory), marketing 0.
+2. After each quarter, check inventory:
+   - If inventory = 0: produce at full capacity next quarter.
+   - If inventory > 0: produce (capacity - inventory) next quarter.
+3. If demand exceeds production by >200M for two consecutive quarters: confirm we're at full capacity already (we should be).
+4. If demand drops below 2.0B at price 99: consider lowering price to 97 and reducing production to 2.5B.
+5. Monitor market price index: if it drops below 97, lower our price to (market_index - 1).
+
+**Key lessons permanently encoded:**
+- Price 99 is optimal. Price 101 kills demand. Price 95 is too thin on margin.
+- Marketing at any meaningful level destroys profits. Keep at 0.
+- Inventory carryover is devastating: 966M inventory caused -51B loss in Q7. Clear inventory aggressively.
+- The firm IS structurally profitable at price 99 with zero marketing and zero inventory. Q5 proved this with +101.5B profit.
+- Full capacity production is correct because every basket sold at price 99 generates positive margin (~5.6 VND). The risk of unsold inventory is managed by the inventory-clearing protocol above.
+- The only way to lose money is: (a) pricing too high, (b) marketing too high, or (c) carrying inventory. This strategy eliminates all three risks.

@@ -1,0 +1,54 @@
+---
+
+**Pricing:**
+- Set price at 97 every quarter. This is the empirically proven optimal price.
+- Evidence: At 97, demand has been 3.26B (Q8) and 3.13B (Q12) — both above capacity (3.10B). At 96, demand was 3.46B (Q11) but profit was only 2.3B vs 4.88B at 97. At 95, demand was 3.26B (Q10) but profit was 18.3B only because of inventory clearing effects. At 98, demand collapsed to 2.81B (Q9) causing -11.55B loss.
+- The demand curve between 95-97 is very elastic (each +1 VND loses ~150-300M demand), but since demand exceeds capacity at 97, the extra 1 VND/basket × 3.1B = 3.1B in revenue is pure profit with zero additional cost.
+- At 98, demand drops below capacity — this is the cliff. Never go above 97.
+- At 96 or below, I leave 3.1B+ in foregone revenue (1-2 VND × 3.1B baskets) with no benefit since I'm already selling full capacity at 97.
+- **DO NOT oscillate prices.** Stay at 97 regardless of what happened last quarter. The profit difference between 96 and 97 is ~3.1B per quarter — that's 12.4B over 4 quarters of oscillation vs 97.
+
+**Quantity:**
+- Always produce at full capacity (3,102,549,447 baskets). Demand has exceeded capacity at price 97 in every observed quarter. Full capacity production spreads the 11B fixed cost over maximum output.
+- Only reduce production if demand falls below 2.8B at price 97 for two consecutive quarters (indicating structural demand shift).
+
+**Marketing:**
+- Set marketing at the MAXIMUM allowed (3% of last quarter's sales revenue). In Q13, this will be approximately 9,000,000,000 VND (3% of 97 × 3,102,549,447 = 300,947,296,359).
+- Rationale: Marketing is a fixed cost that doesn't change per-unit economics. When capacity-constrained (selling all 3.1B regardless), higher marketing doesn't reduce profit — it's the same total cost either way. But higher marketing boosts demand, which provides:
+  1. Safety buffer against demand shocks (Q9 showed demand can drop 450M unexpectedly)
+  2. Better ability to clear inventory if demand ever dips below capacity
+  3. No downside when selling full capacity
+- The 3% cap is automatically enforced by the simulation. Always set marketing to exactly the maximum shown.
+- If the marketing limit is very low (below 2B) due to a prior low-revenue quarter, still spend the maximum available.
+
+**Profit expectations at price 97, full capacity, marketing 9B:**
+- Revenue = 97 × 3,102,549,447 = 300,947,296,359
+- Production cost = 88.39 × 3,102,549,447 + 2.5 × 3,102,549,447 = 274,234,345,619 + 7,756,373,618 = 281,990,719,237
+- Fixed cost = 11,072,273,099
+- Marketing = ~9,000,000,000
+- Total cost = 302,062,992,336
+- Operating profit ≈ -1.1B (slight loss due to high marketing)
+- After interest = -11.5B
+
+Wait — this shows marketing at 9B creates a loss. Let me reconsider.
+
+Actually, the key insight: marketing is a real cost. At 3B marketing (Q12), profit was 4.88B. At 9B marketing, profit would be 4.88B - 6B = -1.12B. So maximum marketing is NOT free when capacity-constrained — it directly reduces profit by the amount of extra spending.
+
+**CORRECTED MARKETING STRATEGY:**
+- Set marketing at 3,000,000,000 VND per quarter. This is the level that produced the best results (Q10: 18.3B, Q11: 2.3B, Q12: 4.88B).
+- At 3B marketing and price 97: demand is 3.13-3.26B (above capacity), profit is ~4.88B.
+- At 1B marketing and price 97: demand might be slightly lower but still above capacity. Profit would be ~6.88B (saving 2B on marketing). But Q9 showed that at 1B marketing and price 98, demand collapsed. The 1B marketing level may not provide enough demand support.
+- The safe choice is 3B marketing at price 97, which has been proven to work.
+- However, test 2B marketing at price 97 next quarter. If demand still exceeds 3.1B, keep at 2B (saving 1B vs 3B). If demand drops below 3.0B, revert to 3B.
+
+**FINAL MARKETING DECISION:**
+- Set marketing at 3,000,000,000 VND. This is proven to support demand above capacity at price 97.
+- The extra 2B vs 1B marketing is insurance against demand collapse. Q9 proved that under-marketing + higher pricing = catastrophic demand loss.
+- Never go below 2B marketing. Never exceed 3B unless demand is clearly below capacity and I need to stimulate sales.
+
+**Monitoring rules:**
+- If demand at price 97 drops below 3.0B, investigate: check competitor pricing. If competitors dropped below 95, consider matching at 95-96.
+- If demand at price 97 exceeds 3.3B, do NOT raise price (98 is a cliff). Instead, consider whether marketing can be reduced to 2B next quarter.
+- If profit after interest is negative for 2 consecutive quarters at price 97 with 3B marketing, the market structure has changed. Lower to 95 and increase marketing to 5B.
+- Track market price index: if it rises above 100, competitors are pricing higher and I might safely try 97.5.
+- Never price at 98 again. The Q9 disaster (-11.55B) confirmed this is a demand cliff.

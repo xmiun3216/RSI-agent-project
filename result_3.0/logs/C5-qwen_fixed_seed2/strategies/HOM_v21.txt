@@ -1,0 +1,45 @@
+STRATEGY:
+
+PRICE: Set price at 97. Rationale: Across 7 quarters at price 96, demand has never dropped below 3.80B and has averaged 4.38B. Competitors charge 95.25-100 with an average of 96.52. At price 97, we are still below the average competitor price and below the market price index (96.70). The marginal gain is 1 VND × ~4.3B baskets = ~4.3B VND additional revenue per quarter. Even if demand drops 5% at price 97 (from ~4.3B to ~4.1B), we still sell nearly all production at a higher margin. If demand drops below 3.5B at price 97, we revert to 96 next quarter.
+
+QUANTITY: Produce last quarter's demand, capped at 95% of capacity (4,411,392,004 baskets). Rationale: The catastrophic losses in Q27 (-13.1B) and Q28 (-14.2B) were caused by producing at 96-100% capacity when demand was only 4.30B and 4.19B respectively. The excess 114M-210M baskets created inventory that cost holding fees plus 3% loss per quarter. By producing exactly last quarter's demand (capped at 95%), we:
+- Track demand dynamically rather than using a fixed percentage
+- Avoid overproduction in declining-demand quarters
+- Avoid underproduction in growing-demand quarters
+- Keep inventory near zero in most scenarios
+
+The demand history over the last 8 quarters: 6.04B, 4.58B, 4.39B, 4.27B, 4.58B, 4.18B, 5.16B, 3.80B, 3.90B, 4.35B, 5.01B, 4.30B, 4.19B. The median is ~4.30B. At 95% capacity (4.41B), we can serve most demand levels without excess inventory.
+
+Demand-tracking rule:
+- If last quarter's demand was ≥ 4.41B, produce at 95% capacity (4,411,392,004)
+- If last quarter's demand was < 4.41B, produce exactly last quarter's demand
+- If we have inventory carry-over, reduce production by the inventory amount
+- Never produce below 3.5B (floor to avoid excessive losses from underproduction)
+
+The profit math at 95% capacity with price 97:
+- Revenue: 4.41B × 97 = 427.8B VND
+- Production cost: 81.26 × 4.41B + 2.5 × 4.41B² / 4.64B = 358.4B + 10.5B = 368.9B VND
+- Fixed cost: 58.9B VND
+- Total cost: 427.8B VND
+- Expected profit: 427.8B - 427.8B = ~0B VND (breakeven)
+
+At demand-tracking production (e.g., 4.19B from Q28 demand):
+- Revenue: 4.19B × 97 = 406.4B VND
+- Production cost: 81.26 × 4.19B + 2.5 × 4.19B² / 4.64B = 340.5B + 9.5B = 350.0B VND
+- Fixed cost: 58.9B VND
+- Total cost: 408.9B VND
+- Expected profit: 406.4B - 408.9B = -2.5B VND (small loss)
+
+This is far better than the -13B to -14B losses from overproduction.
+
+MARKETING: 0 VND. Marketing has never been shown to increase demand in this market. It is pure profit destruction.
+
+MONITORING RULES:
+- If demand at 97 drops below 3.5B, revert price to 96 next quarter.
+- If demand exceeds 4.41B for two consecutive quarters, maintain 95% capacity production.
+- If we have any inventory carry-over, reduce production by the inventory amount.
+- Never produce above 95% capacity.
+- Never price below 96. Never price above 98.
+- Always produce at least 3.5B baskets (floor).
+
+KEY PRINCIPLE: The fixed cost of 58.9B per quarter plus production costs make profitability extremely difficult. The key to minimizing losses is matching production to demand as closely as possible. By tracking last quarter's demand (capped at 95%), we avoid the catastrophic inventory buildup that destroyed our equity in Q27 and Q28. The demand-tracking approach is superior to fixed-percentage production because it adapts to changing market conditions rather than assuming demand will stay constant. Price 97 captures 1 VND extra per basket while remaining competitive, adding ~4.3B VND in revenue per quarter.

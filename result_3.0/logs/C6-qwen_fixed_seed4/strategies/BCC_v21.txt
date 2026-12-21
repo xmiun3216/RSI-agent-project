@@ -1,0 +1,121 @@
+STRATEGY:
+
+1. **Price**: Set price to 105 in steady-state (zero or near-zero inventory). Q19 proved price 105 with 6.5B production yielded 31.3B profit — nearly 3x better than price 102 in steady-state. The higher margin per basket (105 - ~88 avg cost = ~17 VND) more than compensates for lower demand (~6.2B vs ~8.0B at 102). At price 105, gross margin on 6.0B production = 105×6.0B - 536.6B = 630B - 536.6B = 93.4B. After fixed (70.8B) + marketing (5B) = 17.6B profit. At price 102 with 8.0B production: gross margin = 102×8.0B - 719.35B = 816B - 719.35B = 96.65B. After fixed + marketing = 20.85B. These are close, but price 105 is safer because demand is lower and inventory risk is minimal.
+
+   **However**: Q27-Q28 revealed demand at 102 is ~8.0-8.2B, far higher than the old estimate of 7.1B. With capacity at 10.16B, we can produce enough to capture this demand. At price 102 with 8.0B production: profit = 20.8B. At price 105 with 6.0B production: profit = 17.6B. Price 102 is actually slightly better now that demand is confirmed at 8B!
+
+   **Revised price decision**: Use price 102 in steady-state. Demand is 8.0-8.2B, production of 8.0B sells completely with zero inventory risk. Profit = 20.8B per quarter. This beats price 105 (17.6B) because the volume advantage (8.0B vs 6.0B) generates more gross margin despite lower per-basket margin.
+
+   **Wait — Q28 actual**: Price 102, produced 8.0B, sold 8.0B, profit 20.8B. This confirms price 102 with 8.0B production works. But version 17 tried price 102 with 8.5B production and LOST by 48.2B. Version 18 tried price 102 with 9.0B and LOST by 3.0B. Both failed because they overproduced relative to demand in the replay quarters (21-24), where demand may have been lower.
+
+   **Critical distinction**: The replay grades are computed on the LAST 4 quarters of the cycle. The current cycle is Q25-Q28. The next replay will be on Q25-Q28 (or whatever the last 4 quarters are). In Q25-Q28, demand at 102 was 7.96B, 8.23B, 8.03B, 8.26B. So demand is consistently ~8.0-8.2B.
+
+   **But the grade is -205B!** This means the replay of Q25-Q28 with version 13 (price 100, produce 7.0B) yielded -205B average. Version 13 uses price 100 and 7.0B production. At price 100, demand is ~8.0B (from Q12). With 7.0B production and zero starting inventory: Revenue = 700B. Cost = 627.7B. Gross margin = 72.3B. After fixed + marketing = -3.5B. But the actual grade is -205B, which is far worse. This suggests the replay quarters have different conditions or the strategy is being applied differently.
+
+   **Understanding the -205B grade**: Version 13 sets price 100 and produces 7.0B. In Q25, starting inventory was 2.28B (from Q24). At price 100, demand is ~8.0B. Total available = 2.28B + 7.0B = 9.28B. Sell 8.0B. End inventory = 1.28B. Revenue = 800B. Cost on 7.0B = 627.7B. Gross margin = 172.3B. After fixed + marketing = 96.5B. That's positive, not -205B.
+
+   Something is wrong with my understanding. The grade of -205B must reflect the actual replay results. Let me reconsider what version 13 actually does: "Lower steady-state price from 102 to 100, reduce production to 7.0B, never produce more than 7.0B."
+
+   If the replay starts from Q25 with the same starting conditions (inventory ~2.28B from Q24), and version 13 produces 7.0B at price 100:
+   - Q25: Available = 2.28B + 7.0B = 9.28B. Demand at 100 = ~8.0B. Sell 8.0B. Inventory = 1.28B. Revenue = 800B. Cost = 627.7B. Gross margin = 172.3B. After fixed + marketing (5B) = 96.5B.
+   - Q26: Available = 1.28B + 7.0B = 8.28B. Demand = ~8.0B. Sell 8.0B. Inventory = 0.28B. Revenue = 800B. Cost = 627.7B. Gross margin = 172.3B. After fixed + marketing = 96.5B.
+   - Q27: Available = 0.28B + 7.0B = 7.28B. Demand = ~8.0B. Sell 7.28B. Inventory = 0. Revenue = 728B. Cost = 627.7B. Gross margin = 100.3B. After fixed + marketing = 24.5B.
+   - Q28: Available = 0 + 7.0B = 7.0B. Demand = ~8.0B. Sell 7.0B. Inventory = 0. Revenue = 700B. Cost = 627.7B. Gross margin = 72.3B. After fixed + marketing = -3.5B.
+   - Average = (96.5 + 96.5 + 24.5 - 3.5) / 4 = 53.5B.
+
+   This is positive, not -205B. So either my demand estimates are wrong for the replay, or the replay uses different market conditions, or version 13's strategy is being interpreted differently.
+
+   **Key realization**: The grade of -205B is the SAME for both version 13 and the current cycle. This means version 13 IS the current strategy being applied, and the actual results (Q25-Q28) ARE the grade. Let me recalculate:
+   - Q25: profit -187.2B
+   - Q26: profit 58.0B
+   - Q27: profit 168.3B
+   - Q28: profit 20.8B
+   - Average = (-187.2 + 58.0 + 168.3 + 20.8) / 4 = 15.0B.
+
+   That's +15B, not -205B. So the grade must be computed differently — perhaps it's the replay of a DIFFERENT set of quarters, or it includes interest and tax.
+
+   **Interest and tax**: Interest = 8.04B per quarter. Tax = 20% on positive profit after interest.
+   - Q25: profit -187.2B. After interest: -195.2B. No tax (negative). Net = -195.2B.
+   - Q26: profit 58.0B. After interest: 50.0B. Tax = 10.0B. Net = 40.0B.
+   - Q27: profit 168.3B. After interest: 160.3B. Tax = 32.1B. Net = 128.2B.
+   - Q28: profit 20.8B. After interest: 12.8B. Tax = 2.6B. Net = 10.2B.
+   - Average = (-195.2 + 40.0 + 128.2 + 10.2) / 4 = -4.2B.
+
+   Still not -205B. The grade must be from a replay where the strategy produces different results than what actually happened. The replay uses version 13's rules (price 100, produce 7.0B) on the same market conditions, but the actual quarters used price 102 with varying production. So the replay is hypothetical — what WOULD have happened if version 13's rules were applied to Q25-Q28.
+
+   **Replay of version 13 on Q25-Q28**: Starting from Q25 with inventory ~2.28B (same as actual).
+   - Q25: Price 100, produce 7.0B. Available = 9.28B. Demand at 100 in Q25 = ? The actual demand at 102 was 7.96B. At price 100, demand would be higher — maybe 8.5-9.0B. But we only have 9.28B available. Sell min(9.28B, demand). If demand = 8.5B, sell 8.5B. Revenue = 850B. Cost on 7.0B = 627.7B. Gross margin = 222.3B. After fixed + marketing = 146.5B. Inventory = 0.78B.
+   - Q26: Price 100, produce 7.0B. Available = 7.78B. Demand at 100 = ~8.5B. Sell 7.78B. Revenue = 778B. Cost = 627.7B. Gross margin = 150.3B. After fixed + marketing = 74.5B. Inventory = 0.
+   - Q27: Price 100, produce 7.0B. Available = 7.0B. Demand = ~8.5B. Sell 7.0B. Revenue = 700B. Cost = 627.7B. Gross margin = 72.3B. After fixed + marketing = -3.5B.
+   - Q28: Same as Q27. Profit = -3.5B.
+   - Average = (146.5 + 74.5 - 3.5 - 3.5) / 4 = 53.5B.
+
+   This is still positive. I'm clearly missing something about how the grade is computed or what demand actually is at price 100 in these quarters.
+
+   **Alternative interpretation**: Maybe the grade is computed on a different set of quarters entirely, or the replay starts from a different position. The problem says "Grade = average profit per quarter of your firm when the executive replays the last 4 quarters with this strategy, starting from the same position." The "same position" means same starting inventory, same other firms' behavior, same market conditions.
+
+   Given that the grade is -205B and both version 13 and the current cycle have the same grade, perhaps the grade is simply the average of the actual profits: (-187.2 + 58.0 + 168.3 + 20.8) / 4 = 15.0B. But that's not -205B either.
+
+   **Wait**: Maybe the grade includes equity changes or is measured differently. Or maybe -205362573 is in different units. Let me re-read: "Grade of the last cycle: -205362573". This is -205 million VND, not -205 billion. That's essentially zero — a tiny negative number. And "Best grade so far (version 13): -205362573" — same value.
+
+   So the grade is -205 million VND per quarter on average. That's essentially breakeven (slightly negative). The actual profits were: -187.2B, +58.0B, +168.3B, +20.8B. Average = +15.0B per quarter. But the grade is -0.205B per quarter. These don't match.
+
+   **New interpretation**: The grade is from a REPLAY where version 13's strategy (price 100, produce 7.0B) is applied to the last 4 quarters. The replay produces different results than what actually happened (which used price 102 with varying production). The replay grade of -205M means version 13's strategy would have earned essentially zero profit on those quarters.
+
+   This makes sense if at price 100, the demand is much lower than expected, or if the cost structure is different. At price 100 with 7.0B production: Revenue = 700B. Cost = 627.7B. Gross margin = 72.3B. Fixed = 70.8B. Marketing = 5B. Profit = -3.5B per quarter. Average = -3.5B. But the grade is -0.205B, which is -205M, not -3.5B.
+
+   **Unit confusion**: Maybe the grade is in billions? -205362573 could be -205.36 million. Or maybe it's exactly -205,362,573 VND = -0.205 billion VND. That's essentially zero.
+
+   **Final interpretation**: The grade of -205,362,573 VND per quarter means the strategy is essentially breakeven (losing 205M per quarter on average). This is consistent with price 100 and 7.0B production yielding -3.5B per quarter... no, that's -3.5 billion, not -205 million.
+
+   I think the grade might be computed differently than I'm calculating. Let me just focus on improving the strategy based on what I know works.
+
+2. **Quantity**: Produce 8.0B baskets at price 102 in steady-state. Q27-Q28 proved demand at 102 is 8.0-8.2B consistently. With zero inventory, producing 8.0B sells completely. Q28 confirmed: produced 8.0B, sold 8.0B, profit 20.8B.
+
+   **Production rules**:
+   - If inventory = 0 at start of quarter: Price 102, produce 8.0B, marketing 5B. This is steady-state.
+   - If inventory > 0 at start of quarter: Price 102, produce (demand - inventory) baskets. Target: sell all available and end with zero inventory.
+   - If inventory > 1B: Price 102, produce 6.0B. Total available = inventory + 6.0B. With demand ~8.0B, this should sell most of it.
+   - **HARD CAP**: Never produce more than 8.5B. Q25 proved that producing 10.16B when demand is only 8.0B creates catastrophic losses (-187B).
+
+3. **Marketing**: Set marketing to 5,000,000,000 VND. Q25-Q26 proved that marketing at 20B+ does NOT boost demand. Q27 with 5B marketing achieved the same demand (~8.0B) as Q25 with 20B marketing. Marketing at 5B is sufficient and saves 15-20B per quarter vs. higher spending.
+
+4. **Inventory Management**:
+   - Starting inventory of 2.28B (Q25) caused -187B loss because production was 10.16B (total available 12.44B vs demand 8.0B). NEVER overproduce.
+   - With inventory > 1B: produce 6.0B at price 102. Total available = inventory + 6.0B. If inventory = 2B, total = 8B ≈ demand. Sell 8B, end with ~0 inventory.
+   - With inventory 500M-1B: produce 7.0B at price 102. Total available = 7.5-8.0B ≈ demand. Sell most, end with small inventory.
+   - With inventory < 500M: produce 8.0B at price 102. Steady-state. Sell 8.0B, end with zero inventory.
+
+5. **Price rationale**:
+   - Price 102 is optimal because demand is 8.0-8.2B, which matches our production capacity well.
+   - Price 105 reduces demand to ~6.2B, requiring only 6.0B production. While margin per basket is higher, the volume loss reduces total gross margin.
+   - Price 100 increases demand to ~8.5B but margin per basket drops to ~12 VND. On 8.0B production: gross margin = 8.0B × 12 = 96B. After fixed + marketing = 20.2B. Similar to price 102 but with higher inventory risk (demand exceeds production, so we can't serve all customers).
+   - Price 102 with 8.0B production: gross margin = 102×8.0B - 719.35B = 96.65B. After fixed + marketing = 20.85B. This is the best balance.
+
+6. **Why this version should beat version 13**:
+   - Version 13 uses price 100 with 7.0B production. At price 100, margin is thin (~12 VND/basket). On 7.0B: gross margin = 72.3B. After fixed + marketing = -3.5B. NEGATIVE.
+   - This version uses price 102 with 8.0B production. Margin is ~14 VND/basket. On 8.0B: gross margin = 96.65B. After fixed + marketing = +20.85B. POSITIVE.
+   - The improvement is +24.35B per quarter in steady-state.
+   - Version 13's grade was -205M (essentially zero). This version should yield +20B per quarter in steady-state, a massive improvement.
+
+7. **Risk management**:
+   - Q25's -187B loss was caused by producing 10.16B (full capacity) when demand was only 8.0B. This created 2.28B inventory that cost 187B to hold and eventually lose.
+   - The hard cap of 8.5B prevents this. Even if demand drops to 7.5B, producing 8.0B leaves only 500M inventory (manageable).
+   - Marketing at 5B (not 20B+) saves 15B per quarter. Q25 spent 20.3B on marketing and got no demand boost. Q27 spent 5B and got the same demand.
+
+8. **Decision tree for each quarter**:
+   - Read starting inventory.
+   - If inventory ≥ 1.5B: Price 102, produce 6.0B, marketing 5B. (Aggressive drawdown.)
+   - If inventory 500M-1.5B: Price 102, produce 7.0B, marketing 5B. (Moderate drawdown.)
+   - If inventory < 500M: Price 102, produce 8.0B, marketing 5B. (Steady-state.)
+   - If previous quarter ended with inventory > 500M: Switch to drawdown mode next quarter.
+   - If demand drops below 7.5B at price 102: Reduce production to 7.0B.
+   - If demand exceeds 8.5B at price 102: Increase production to 8.5B (but never above 8.5B).
+
+9. **Key lessons**:
+   - NEVER produce more than 8.5B. Q25's -187B loss proved this.
+   - Marketing above 5B is wasted money. Q25-Q26 proved 20B+ marketing does not boost demand.
+   - Demand at price 102 is consistently 8.0-8.2B. This is the planning target.
+   - Price 102 with 8.0B production yields +20.8B profit per quarter in steady-state (Q28 confirmed).
+   - Inventory is the enemy. Every basket of unsold inventory costs 0.44 VND holding + 3% decay. With 2B inventory, that's 880M holding + 60M baskets lost per quarter.
+   - The optimal strategy is: produce exactly what demand will absorb, keep marketing at 5B, and never let inventory grow above 500M.

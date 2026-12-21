@@ -1,0 +1,18 @@
+STRATEGY:
+
+PRICE: Set price at 98. This is the empirically proven optimal price. At price 98 with 5B marketing, demand consistently exceeded or matched full capacity (3.10B) across Q13-Q15, generating 59-62B profit per quarter. At price 99, demand collapsed to 2.61B (Q16), creating massive inventory and a -34B loss. At price 97, while demand is higher, the margin per basket is 1 VND lower (~3.61 vs ~4.61 at full capacity), reducing total profit despite higher volume. The demand curve is highly price-sensitive above 98 — never test 99 again.
+
+QUANTITY: Produce at 100% of capacity (3,102,549,447 baskets). At price 98, demand has exceeded capacity in every observed quarter (Q13: 3.16B, Q14: 3.25B, Q15: 3.11B). Producing at full capacity ensures zero inventory, zero holding costs, and zero inventory losses. The marginal cost at full capacity is 93.39 VND, giving a margin of 4.61 VND per basket × 3.10B = ~14.3B gross margin. This is the configuration that produced the best results in actual play.
+
+MARKETING: Spend 5,000,000,000 VND per quarter. This level has been proven sufficient to sustain demand above 3.1B at price 98 for multiple consecutive quarters. Reducing marketing further risks demand falling below capacity; increasing it wastes money on demand we cannot serve anyway (we're at full capacity). The 5B level represents roughly 1.7% of sales revenue, well within the 3% cap.
+
+INVENTORY MANAGEMENT: At full capacity production with demand exceeding capacity, inventory should remain at or near zero. If any inventory appears (demand drops below 3.10B), do NOT reduce production — instead, absorb it in the next quarter as demand recovers. Only consider reducing production if inventory exceeds 200M baskets.
+
+ADAPTIVE RULES:
+- If demand drops below 3.0B at price 98 for two consecutive quarters: reduce marketing to 4B (not price) to test if marketing is the cause.
+- If demand drops below 2.8B at price 98 for two consecutive quarters: reduce price to 97 as a last resort.
+- NEVER raise price above 98. The Q16 experiment proved that price 99 destroys demand and profit.
+- If competitors drop prices below 95: hold at 98. Our margin at 98 is superior, and demand has proven resilient at this price even when competitors charge less.
+- If profit is positive for two consecutive quarters, maintain current configuration without changes.
+
+MONITORING: Each quarter verify: (1) Did we sell all 3.10B produced? (2) Is inventory zero? (3) Is profit in the 55-65B range? If profit falls below 40B, investigate whether demand dropped (check demand figure) or costs increased. If demand is the issue, reduce marketing before reducing price.

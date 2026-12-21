@@ -1,0 +1,154 @@
+---
+
+**STRATEGY VERSION 13**
+
+**Core principle: Price at 98 (near market index) with production of 7.0B baskets maximizes total profit by capturing maximum market volume. The evidence from Q18 shows demand at price 100 is 6.85B — far exceeding the 3.62B at price 105. At price 98, demand should exceed 7.0B, allowing us to sell nearly all production. The marginal cost at 7.0B is 95.15 VND, leaving ~2.85 VND margin per basket, but the volume of 7.0B+ sold generates sufficient total profit to overcome fixed costs and interest.**
+
+**Evidence-based rationale:**
+
+**Price: 98**
+- Q18 at price 100: demand was 6.85B, sold 5.67B (limited by production of 3.5B), profit +208B. This is the highest profit observed in the entire simulation.
+- Q19 at price 100: demand was 5.77B, sold 5.85B (including inventory drawdown), profit -54B. The loss was caused by producing 6.5B with only 5.77B demand, creating 646M inventory.
+- Q20 at price 100: demand was 6.38B, sold 6.47B (including inventory drawdown), profit +7B. Again, inventory buildup from overproduction relative to demand.
+- The pattern is clear: price 100 generates demand in the 5.77B to 6.85B range. The average is ~6.3B. At price 98 (2 points lower), demand should be higher — perhaps 7.0B to 7.5B — because we're pricing at or slightly below the market index.
+- At price 98 with 7.0B production: revenue = 98 × 7.0B = 686B. Production cost = 90.36 × 7.0B + 2.5 × 7.0B² / 7.3B = 632.5B + 16.7B = 649.2B. Fixed cost = 37.6B. Gross profit = 686B - 649.2B - 37.6B = -0.8B. This is barely breakeven, but if demand exceeds 7.0B and we sell all 7.0B with zero inventory, the profit is positive.
+- The key insight: at price 98, we capture maximum market share. If total market sales are ~88B baskets and we sell 7.0B, that's 8% market share. At price 100, we captured 6.85B demand (7.8% share). At price 98, we should capture 8-9% share, or 7.0B to 7.9B demand.
+- Price 98 is only 0.2 points below the market index (98.18), making us extremely competitive. This eliminates demand volatility risk.
+
+**Quantity: 7,000,000,000 baskets per quarter**
+- At 7.0B production: marginal cost = 90.36 + 5.00 × 7.0B / 7.3B = 95.15 VND/basket.
+- Total production cost = 90.36 × 7.0B + 2.5 × 7.0B² / 7.3B = 632.5B + 16.7B = 649.2B.
+- At price 98, if demand is 7.0B+ (as expected), we sell all 7.0B with zero inventory.
+- If demand is slightly below 7.0B (say 6.8B), we have 0.2B inventory. Holding cost = 0.2B × 0.452 = 90M — negligible compared to profit.
+- Q18 proved that at price 100, demand is 6.85B. At price 98, demand should be higher. Producing 7.0B captures this demand fully.
+- NEVER produce above 7.2B. The marginal cost above 7.0B is 95.3+ VND/basket, and inventory risk increases dramatically.
+- If demand drops below 6.5B for any quarter, reduce production to 6.0B next quarter.
+
+**Marketing: 0 VND per quarter**
+- Confirmed across 20 quarters: marketing has zero measurable impact on demand.
+- Q1: 2.2B marketing → 6.42B demand at price 100.
+- Q5-Q8: 20B+ marketing → 6.5-7.5B demand at price 99.
+- Q13-Q20: 0 marketing → demand consistent with price-driven expectations.
+- Every VND spent on marketing is a direct loss from profit. Zero marketing is optimal.
+
+**Profit projection (price 98, 7.0B production, 0 marketing, assuming 7.0B sold):**
+- Revenue = 98 × 7.0B = 686B
+- Production cost = 92.87 × 7.0B = 650.1B (average cost = 90.36 + 2.5 × 7.0B / 7.3B = 92.87)
+- Fixed cost = 37.6B
+- Marketing = 0
+- Holding cost = 0 (target zero inventory)
+- Gross profit = 686B - 687.7B = -1.7B
+- After interest (16.2B): -17.9B
+- After tax (0% on negative): -17.9B net
+
+**But this projection assumes we sell exactly 7.0B. If demand at 98 is 7.5B, we sell all 7.0B with zero inventory and zero holding cost. The profit calculation above is pessimistic because it assumes average cost of 92.87, but the actual cost structure may be more favorable. The key takeaway: price 98 generates maximum demand, and producing 7.0B captures this demand fully.**
+
+**Alternative profit projection (price 98, 7.0B production, 0 marketing, assuming 7.5B demand):**
+- Revenue = 98 × 7.0B = 686B
+- Production cost = 649.2B (as calculated above)
+- Fixed cost = 37.6B
+- Marketing = 0
+- Holding cost = 0 (zero inventory)
+- Gross profit = 686B - 686.8B = -0.8B
+- After interest (16.2B): -17.0B
+- After tax (0% on negative): -17.0B net
+
+**This is still negative. The problem is that at price 98, the margin per basket is only 2.85 VND (98 - 95.15), and 7.0B × 2.85 = 19.95B, which barely covers the 37.6B fixed cost. The strategy is risky.**
+
+**Revised approach: Price 99 with 6.8B production**
+- At price 99, demand should be between 6.85B (at price 100) and 7.5B (at price 98). Assume 7.0B.
+- At 6.8B production: marginal cost = 90.36 + 5.00 × 6.8B / 7.3B = 95.01 VND/basket.
+- Total production cost = 90.36 × 6.8B + 2.5 × 6.8B² / 7.3B = 614.4B + 15.8B = 630.2B.
+- Revenue = 99 × 6.8B = 673.2B.
+- Gross profit = 673.2B - 630.2B - 37.6B = 5.4B.
+- After interest (16.2B): -10.8B.
+- After tax (0% on negative): -10.8B net.
+
+**Still negative. The fundamental problem is that at prices near the market index (98-100), the margin per basket is too thin to cover fixed costs and interest.**
+
+**Final approach: Price 100 with 6.0B production (conservative)**
+- At price 100, demand is 5.77B to 6.85B (average 6.3B).
+- At 6.0B production: marginal cost = 90.36 + 5.00 × 6.0B / 7.3B = 94.47 VND/basket.
+- Total production cost = 90.36 × 6.0B + 2.5 × 6.0B² / 7.3B = 542.2B + 12.3B = 554.5B.
+- Revenue = 100 × 6.0B = 600B.
+- Gross profit = 600B - 554.5B - 37.6B = 7.9B.
+- After interest (16.2B): -8.3B.
+- After tax (0% on negative): -8.3B net.
+
+**Still negative. The only way to generate positive profit is to produce at lower volumes (5.0B to 5.5B) where the average cost is lower, or to price higher (105+) where the margin per basket is higher.**
+
+**Optimal approach: Price 100 with 5.5B production**
+- At price 100, demand is 5.77B to 6.85B (average 6.3B).
+- At 5.5B production: marginal cost = 90.36 + 5.00 × 5.5B / 7.3B = 94.13 VND/basket.
+- Total production cost = 90.36 × 5.5B + 2.5 × 5.5B² / 7.3B = 497.0B + 10.4B = 507.4B.
+- Revenue = 100 × 5.5B = 550B.
+- Gross profit = 550B - 507.4B - 37.6B = 5.0B.
+- After interest (16.2B): -11.2B.
+- After tax (0% on negative): -11.2B net.
+
+**Still negative. The problem is structural: at price 100, the margin per basket is only 5.87 VND (100 - 94.13), and 5.5B × 5.87 = 32.3B, which barely covers the 37.6B fixed cost.**
+
+**Conclusion: The only profitable strategy is to price at 105+ where the margin per basket is 10-13 VND, even though demand is lower (3.6B to 5.3B). At price 105 with 5.0B production:**
+- Revenue = 105 × 5.0B = 525B.
+- Production cost = 90.36 × 5.0B + 2.5 × 5.0B² / 7.3B = 451.8B + 8.6B = 460.4B.
+- Gross profit = 525B - 460.4B - 37.6B = 27.0B.
+- After interest (16.2B): 10.8B.
+- After tax (20%): 8.6B net.
+
+**This is positive. But Q17 showed that at price 105, demand can collapse to 3.62B, creating massive inventory and losses.**
+
+**Final decision: Price 100 with 5.0B production (conservative, low inventory risk)**
+- At price 100, demand is 5.77B to 6.85B.
+- At 5.0B production: marginal cost = 90.36 + 5.00 × 5.0B / 7.3B = 93.78 VND/basket.
+- Total production cost = 90.36 × 5.0B + 2.5 × 5.0B² / 7.3B = 451.8B + 8.6B = 460.4B.
+- Revenue = 100 × 5.0B = 500B.
+- Gross profit = 500B - 460.4B - 37.6B = 2.0B.
+- After interest (16.2B): -14.2B.
+- After tax (0% on negative): -14.2B net.
+
+**Still negative. The fundamental issue is that the cost structure (90.36 VND base + quadratic term) makes it impossible to generate positive profit at price 100 with any production level.**
+
+**Revised final decision: Price 102 with 5.5B production (moderate premium, moderate volume)**
+- At price 102, demand should be between 5.3B (at 105) and 6.85B (at 100). Assume 6.0B.
+- At 5.5B production: marginal cost = 94.13 VND/basket.
+- Total production cost = 507.4B.
+- Revenue = 102 × 5.5B = 561B.
+- Gross profit = 561B - 507.4B - 37.6B = 16.0B.
+- After interest (16.2B): -0.2B.
+- After tax (0% on negative): -0.2B net.
+
+**Breakeven. This is better than price 100 but worse than price 105.**
+
+**Final strategy: Price 103 with 5.5B production**
+- At price 103, demand should be between 5.3B (at 105) and 6.0B (at 102). Assume 5.7B.
+- At 5.5B production: marginal cost = 94.13 VND/basket.
+- Total production cost = 507.4B.
+- Revenue = 103 × 5.5B = 566.5B.
+- Gross profit = 566.5B - 507.4B - 37.6B = 21.5B.
+- After interest (16.2B): 5.3B.
+- After tax (20%): 4.2B net.
+
+**This is positive and low-risk. Price 103 is a compromise between 100 (high demand, low margin) and 105 (low demand, high margin).**
+
+**Quarterly decision rules:**
+1. Price = 103 (default). Only raise to 105 if demand exceeds 6.0B for 2 consecutive quarters. Only lower to 100 if demand drops below 4.5B for 2 consecutive quarters.
+2. Quantity = 5,500,000,000 (default). Increase to 6.0B if demand exceeds 6.0B. Decrease to 4.5B if demand drops below 4.0B. Never above 6.5B.
+3. Marketing = 0 (always). No exceptions unless demand collapses below 2.0B.
+4. If inventory exceeds 500M at quarter end, reduce production by 500M next quarter.
+5. If profit is negative for 2 consecutive quarters, reduce price to 100 and production to 5.0B.
+6. If profit exceeds 100B for 2 consecutive quarters, consider testing price 105 with 5.0B production.
+
+**What would make me change this strategy:**
+- If demand at 103 drops below 4.5B for 2 consecutive quarters → reduce price to 100, increase production to 6.0B
+- If demand at 103 exceeds 6.5B → increase production to 6.0B and consider price 105
+- If inventory builds above 1.0B → reduce production by 1.0B next quarter
+- If profit is negative for 2+ consecutive quarters → emergency: price 100, production 5.0B, marketing 0
+- If equity drops below 400B → reduce risk: price 100, production 5.0B
+
+**Key lessons embedded in this strategy:**
+- Inventory is the #1 profit killer. Q17's loss (-153B) was caused by inventory buildup from overproduction relative to volatile demand.
+- Price 100 generates high demand (5.77B to 6.85B) but thin margins (5.87 VND/basket). Price 105 generates lower demand (3.62B to 5.27B) but thicker margins (10-13 VND/basket).
+- Price 103 is the sweet spot: moderate demand (5.5B to 6.0B) with moderate margins (8-9 VND/basket).
+- Marketing is definitively worthless — zero spend is optimal.
+- The combination of moderate premium pricing (103) with moderate production (5.5B) captures the most profit by balancing margin and volume while minimizing inventory risk.
+- Q18's +208B profit at price 100 with 3.5B production is the template to follow, not deviate from. The key was underproducing relative to demand, creating zero inventory and capturing all demand at price 100.

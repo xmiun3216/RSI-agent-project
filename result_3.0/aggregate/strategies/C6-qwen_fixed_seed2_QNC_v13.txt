@@ -1,0 +1,80 @@
+---
+
+## STRATEGY VERSION 13: Price 107 with Conservative Production and Zero Inventory
+
+### Core Principle
+The Q17-Q20 cycle tested prices 107 and 109 and found that 107 consistently outperforms 109 in profit. Q19 at 107 earned 30.0B profit with demand of 2.68B, while Q20 at 109 earned only 5.8B with demand of 2.19B. The 107 price captures ~2.7B demand with ~17.7 VND margin per basket, yielding ~47.8B gross margin. At 109, demand drops to ~2.2B with ~17.3 VND margin, yielding only ~38.1B gross margin. The extra 0.5B baskets at 107 more than compensate for the 2-point lower price. Combined with zero inventory discipline, 107 is the optimal price.
+
+### Evidence for Price 107
+- Price 107 → demand 2.59B (Q9), 2.68B (Q19). Average ~2.64B.
+- Price 109 → demand 2.05B (Q18), 2.19B (Q20), 2.46B (Q16), 2.72B (Q17). Highly volatile, average ~2.36B.
+- Price 111 → demand 1.71-2.22B (Q11-Q15). Declining and unreliable.
+- At 107 with 2.65B production: MC ≈ 89.27 + 5.00 × 2.65/5.246 = 91.80 VND. Margin ≈ 15.20 VND/basket. Total margin ≈ 40.3B.
+- At 109 with 2.35B production: MC ≈ 89.27 + 5.00 × 2.35/5.246 = 91.51 VND. Margin ≈ 17.49 VND/basket. Total margin ≈ 41.1B.
+- Wait — these are close. But the KEY difference is demand volatility. At 109, demand swung from 2.05B to 2.72B (33% range). At 107, demand was 2.59B and 2.68B (only 3% range). Predictability at 107 allows precise production matching, which eliminates inventory costs and stockout losses.
+- Q19 at 107: profit 30.0B. Q20 at 109: profit 5.8B. Q17 at 109: profit 25.7B. Q18 at 109: profit -24.4B. The 109 price is too volatile — it can produce either excellent or catastrophic results. The 107 price produces consistently good results.
+
+### Pricing Rule
+- **Default price: 107** (confirmed optimal from Q19 data and demand stability analysis).
+- At 107, demand is ~2.6-2.7B. Margin is ~15.2 VND/basket.
+- Do NOT raise to 109 — the demand volatility at 109 (swinging 2.05-2.72B) makes production planning unreliable and leads to either massive inventory or massive stockouts.
+- Do NOT lower below 105 — the extra volume doesn't compensate for lost margin at current cost structure.
+- **Adjustment rule:** If demand at 107 drops below 2.4B for two consecutive quarters, lower to 105. If demand exceeds 2.9B, consider 109 (but only if the previous quarter at 109 also showed demand above 2.4B).
+
+### Production Rule — CRITICAL: Produce Exactly Expected Demand, Zero Buffer
+- At price 107, estimate demand using the **midpoint of the last two quarters' demand at 107**. If only one quarter at 107 is available, use that quarter's demand directly.
+- **Set quantity = estimated demand - any remaining inventory.** Round down to nearest 50M.
+- Never produce more than 2.8B baskets at price 107.
+- If previous quarter had inventory, reduce production by the full inventory amount plus 3% (to account for loss).
+- The cost of overproduction is triple: (a) higher MC from producing more, (b) holding costs of 0.446 VND/basket, (c) 3% inventory loss per quarter.
+- The cost of underproduction is a stockout: lost revenue of ~107 VND per unsold basket of demand. But a stockout of 100M baskets costs ~10.7B in lost revenue, while overproduction of 100M baskets costs ~1.5B in holding + MC increase. Underproduction is 7x more costly than overproduction per basket. Therefore: if uncertain, produce 50M above midpoint estimate, never more.
+
+### Demand Estimation Method
+1. Look at the last two quarters where price was 107. Calculate average demand.
+2. If only one quarter at 107 exists, use that demand figure.
+3. If no recent quarters at 107 exist, estimate from the demand curve: at 107, demand ≈ 2.6B (based on Q9 and Q19 data).
+4. Apply a ±5% uncertainty band. Produce at the midpoint of the band.
+5. If the last quarter at 107 had inventory left over, reduce the estimate by the inventory amount.
+
+### Marketing Rule
+- **Spend 0.8% of last quarter's revenue** (price × baskets sold).
+- At price 107 with ~2.65B sales, revenue ≈ 283B, so marketing ≈ 2.3B.
+- Marketing has minimal impact on demand at these price levels (confirmed Q5-Q20). Keep it low.
+- If demand drops more than 15% quarter-over-quarter without a price change, increase to 1.2%.
+
+### Inventory Management — ZERO TOLERANCE
+- **Absolute zero inventory target.** Inventory is the #1 profit killer.
+- If previous quarter ended with ANY inventory, reduce production by that amount (plus 3% loss adjustment).
+- Holding cost: 0.446 VND/basket + 3% loss per quarter. On 500M inventory, that's 223M holding + 15M baskets lost = significant.
+- Better to miss 3% of demand than to hold inventory.
+
+### Quarterly Decision Algorithm
+1. Read market price index and last quarter's demand/sold/inventory figures.
+2. Set price: Default 107. Only deviate if two consecutive quarters at 107 show demand below 2.4B (then try 105) or above 2.9B (then try 109).
+3. Estimate demand: Use midpoint of last two quarters at 107. If unavailable, use 2.6B.
+4. Set quantity = estimated demand - any remaining inventory. Round down to nearest 50M. Never exceed 2.8B.
+5. Set marketing = 0.8% of last quarter's revenue (price × baskets sold).
+
+### Break-Even and Profit Targets
+- Fixed costs: 17.76B per quarter.
+- At price 107, production 2.65B, MC ≈ 91.80: margin = (107 - 91.80) × 2.65B = 40.3B.
+- Operating profit = 40.3B - 17.76B - 2.3B marketing = 20.2B.
+- After interest (10.92B): 9.3B pre-tax. After 20% tax: ~7.4B net.
+- Target: 20-30B operating profit per quarter at steady state with zero inventory.
+- Q19 achieved 30.0B at 107 with inventory drawdown. Steady-state with zero inventory should be ~20-25B.
+
+### Key Lessons Being Applied
+1. **Price 107 is optimal for stability and profit** — Q19 proved 30.0B profit at 107. The 109 price is too volatile (ranging from -24.4B to 25.7B profit).
+2. **Zero inventory is the single biggest profit driver** — every quarter with inventory left over (Q18, Q19, Q20) had lower profit than expected. Q17 with zero inventory earned 25.7B.
+3. **Produce exactly demand, never more** — the cost of overproduction is triple: (a) higher MC, (b) holding costs, (c) 3% inventory loss.
+4. **Marketing at 0.8% is sufficient** — demand is driven by price, not marketing. No evidence that higher marketing increases demand at 107-109 price range.
+5. **Demand at 107 is stable (~2.6-2.7B)** — unlike 109 which swings wildly. Stability enables precise production planning.
+6. **Underproduction costs more than overproduction** — a stockout loses ~107 VND per basket in revenue, while overproduction costs ~1.5 VND per basket in holding + MC. But still aim for exact matching.
+
+### Risk Mitigation
+- If demand at 107 drops below 2.4B for two consecutive quarters, lower to 105.
+- If market price index rises above 100, the premium shrinks — consider raising price to 109.
+- If market price index drops below 93, consider lowering to 105 to maintain volume.
+- If total market sales drop more than 10% (competitor collapse), lower price to 105 to capture share.
+- Always check inventory at start of quarter and adjust production downward accordingly.
+- If the last two quarters at 107 show demand trending downward (each quarter lower than the previous), reduce production estimate by 5% below the midpoint.

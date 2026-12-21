@@ -1,0 +1,38 @@
+**STRATEGY**
+
+**Price: 99**
+
+- At 98: demand was 6.36B (Q5), 7.57B (Q6), 7.76B (Q8) — always profitable.
+- At 100: demand dropped to 6.03B (Q7) — unprofitable.
+- At 99: expect demand ~6.8-7.3B. This captures ~1 VND extra margin per basket vs 98 while keeping demand near or above capacity.
+- If market price index drops below 97, lower to 98. If it rises above 100, raise to 100.
+
+**Quantity: Full capacity (7.3B)**
+
+- At price 98, demand consistently exceeded 7B. At 99, demand should still be near 7B.
+- Full capacity production maximizes revenue when demand is near capacity.
+- If inventory exists at quarter start, reduce production by inventory amount to avoid buildup.
+- Never produce more than capacity K.
+
+**Marketing: 2B VND per quarter**
+
+- Proven optimal. Q5 (1.5B) and Q6/Q8 (2B) were highly profitable.
+- Never exceed 3B regardless of limit.
+- Marketing above 3B destroys profit — confirmed by Q2-Q4 losses.
+
+**Inventory Rules:**
+- If inventory > 500M at quarter start, reduce production by inventory amount.
+- Never let inventory exceed 500M.
+
+**Profitability Logic:**
+- At price 99, selling 7.0B: revenue = 693B, production cost ≈ 90.36×7.0B + 2.5×7.0B²/7.3B ≈ 632.5B + 16.7B ≈ 649.2B. Gross margin ≈ 43.8B. After fixed (37.6B) + marketing (2B) = ~4.2B pre-interest profit.
+- At price 99, selling 7.3B (full capacity): revenue = 722.7B, production cost ≈ 660B + 18.1B ≈ 678.1B. Margin ≈ 44.6B. After fixed+marketing = ~5B.
+- The key insight: at 98 with 7.86B sold (Q6), profit was 52.2B. At 99 with ~7.0-7.3B sold, profit should be similar or better due to higher per-unit margin.
+- Interest (16.2B) and tax (20%) reduce net equity growth, but operational profit is positive at 99.
+
+**Decision Rules Each Quarter:**
+1. Check inventory. If > 500M, reduce production to (7.3B - inventory).
+2. Set price to 99 (adjust ±1 based on market index as above).
+3. Set marketing to 2B.
+4. If last quarter lost money at 99, drop to 98 next quarter.
+5. If last quarter demand exceeded 7.5B at 99, consider raising to 100.

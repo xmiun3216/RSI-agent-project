@@ -1,0 +1,17 @@
+STRATEGY:
+
+PRICE: Set price at 95.25 index. This price maintains a 1.63-point advantage over the market average (96.88) and has consistently generated demand near or above capacity. Do not go below 95.0 (margin too thin). Do not go above 95.5 (Q13 proved demand drops ~430M below capacity at 95.5). If market price index drops below 94, reduce our price to match market index minus 0.5 points.
+
+QUANTITY: Produce at 100% of capacity (3,102,549,447 baskets). Demand has exceeded or nearly matched capacity at price 95.25 across all tested quarters. Never reduce below capacity unless ending inventory from prior quarter exceeds 200M baskets, in which case reduce to 90% to draw down stock.
+
+MARKETING: Spend 2,000,000,000 VND per quarter. Evidence that 2B is optimal: Q21 at 2B marketing produced demand of 3.05B (only 53M below capacity), and profit was near-breakeven at -30M. Q22-24 at 3B marketing produced volatile demand (3.35B, 2.88B, 3.17B) with no consistent advantage over 2B — the extra 1B per quarter was pure cost with no reliable demand benefit. Our 1.63-point price advantage over the market is the dominant demand driver, not marketing spend. The 1B savings per quarter directly improves profit by 1B. Never exceed 3B on marketing. Never go below 1.5B.
+
+INVENTORY MANAGEMENT: If ending inventory exceeds 200M baskets, reduce next quarter's production by 10% to draw down stock. Holding costs (0.442/basket/quarter) and 3% loss per quarter make excess inventory expensive. Target zero ending inventory by matching production to expected demand.
+
+ADAPTIVE RULES:
+- If demand falls below 2.8B at price 95.25 with 2B marketing for two consecutive quarters, increase marketing to 3B next quarter.
+- If demand falls below 2.5B at price 95.25 with 3B marketing for two consecutive quarters, increase marketing to 5B and consider reducing price to 95.0.
+- If demand exceeds capacity by more than 500M for three consecutive quarters, test price 95.5 to capture additional margin.
+- If market price index drops below 94, reduce our price to match market index minus 0.5 points.
+- If demand falls below 2.3B at price 95.25 with 5B marketing, reduce price to 94.5 and increase marketing to 7B.
+- Never let marketing exceed 5B VND unless explicitly triggered by adaptive rules above.

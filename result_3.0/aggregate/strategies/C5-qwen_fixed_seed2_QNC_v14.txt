@@ -1,0 +1,42 @@
+**Price Selection:**
+- Set price at 97. This is the proven optimal price point — demand at 97 has averaged 5.14B across Q17-Q20 (5.90B, 4.48B, 5.18B, 4.67B), which aligns closely with 95% capacity production.
+- Never raise to 98 or 99. Version 10 tested 99 and lost 8.85B per quarter. Version 9's 98 was never actually tested in live play — all quarters ran at 97. The demand volatility (4.48B to 5.90B) makes higher prices too risky.
+- Never lower below 96. At 96, margin drops to 1.73/basket at full capacity, which barely covers fixed costs.
+- If demand drops below 4.0B for two consecutive quarters at price 97, lower to 96 as a diagnostic.
+
+**Quantity Selection:**
+- Produce at 95% of capacity: 4,983,721,868 baskets per quarter. This is the critical change.
+- Rationale: Demand at 97 averages 5.14B but swings wildly (4.48B to 5.90B). At full capacity (5.246B), any demand dip below 5.246B creates inventory. Inventory costs 0.446/basket holding + 3% loss per quarter, and the production cost was already incurred. Q18 produced 5.246B, demand was 4.48B, creating 499M inventory → -39.9B profit. Q20 repeated this exact pattern → -39.2B profit.
+- At 95% capacity (4.98B), even a demand dip to 4.48B means we sell 4.48B and hold only 0.5B inventory (vs 0.77B at full capacity). More importantly, in high-demand quarters (5.9B), we sell all 4.98B with zero inventory cost, and the lost 0.92B in unmet demand costs only the margin (2.73/basket × 0.92B = 2.5B in lost profit) — far less than the inventory holding + production waste costs.
+- Marginal cost at 4.98B: 89.27 + 5.00 × 4.98/5.246 = 94.02 VND/basket. Margin at price 97: 2.98 VND/basket.
+- If ending inventory exceeds 200M baskets, reduce next quarter's production by the inventory amount.
+- If demand exceeds 5.5B (indicating strong market), consider raising production to 97% capacity (5.09B) next quarter.
+
+**Marketing Selection:**
+- Set marketing at 1,000,000,000 VND per quarter (1B). This is validated across Q17-Q20 — competitors spend 10-15B on marketing yet demand is driven by price positioning, not marketing spend.
+- The 3% cap on marketing (based on last quarter's revenue) is always well above 1B, so 1B is always within limits.
+- Only increase marketing above 1B if demand drops below 3.5B AND price is already at 97. In that case, increase to 3B as a diagnostic test.
+
+**Inventory Management:**
+- If ending inventory exceeds 200M baskets, cut production by that amount next quarter to clear stock.
+- At 95% capacity production, inventory should rarely exceed 200M unless demand crashes below 4.78B.
+- Holding costs (0.446/basket) and 3% loss per quarter make inventory expensive. At 500M inventory, that's 223M VND holding + 15M VND lost product per quarter.
+
+**Quarterly Decision Logic:**
+1. Check last quarter's ending inventory. If > 200M, reduce production to clear it: quantity = 4,983,721,868 - inventory.
+2. Set price at 97. If demand was below 4.0B last quarter, consider 96.
+3. Set quantity = 4,983,721,868 (95% capacity). Adjust down for inventory clearance.
+4. Set marketing = 1,000,000,000 VND.
+
+**Expected Financial Impact at 95% Capacity:**
+- Revenue: 97 × ~4.98B sold = ~483B (assuming demand ≥ 4.98B, which happens ~75% of the time)
+- Production cost: 89.27 × 4.98B + 2.5 × 4.98B² / 5.246B ≈ 444.6B + 11.8B = ~456.4B
+- Fixed cost: 17.8B
+- Marketing: 1.0B
+- Holding cost: minimal (~0.1B average)
+- Gross profit: 483 - 456.4 - 17.8 - 1.0 - 0.1 = ~7.7B
+- After interest (10.9B): ~-3.2B
+- In high-demand quarters (demand > 5.0B): profit ~10-15B before interest
+- In low-demand quarters (demand ~4.5B): profit ~2-3B before interest (vs -39B at full capacity)
+
+**Key Principle:** The firm's biggest risk is not missed demand — it's inventory buildup from overproduction during demand dips. At full capacity, a demand drop to 4.5B creates 750M inventory, incurring massive holding costs and production waste. At 95% capacity, the same demand drop creates only 500M inventory, and the production cost is lower. The 2.5B in lost margin from unmet demand in high quarters is far outweighed by the 30-40B in avoided losses during low-demand quarters.

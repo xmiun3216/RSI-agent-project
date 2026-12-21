@@ -1,0 +1,28 @@
+---
+
+**Price:** Set price at 100 every quarter. Never deviate. The Q20 experiment at price 101 was catastrophic: demand collapsed from 7.09B (Q19 at price 100) to 5.37B (Q20 at price 101), a 24% drop from a single 1% price increase. This proves demand is extremely elastic around the market average. Even price 101 destroys far more volume than the 1 VND margin gain can compensate. Price 100 is the only viable price. Never go below 98. Never go above 100.
+
+**Quantity:** Produce at 80% of capacity (5,844,476,860 baskets). This is the single most important change from version 4. Here is why:
+
+The Q20 disaster revealed the core vulnerability of the 85% production strategy: when demand swings down (as it did from 7.09B to 5.37B), producing 6.21B leaves 800M+ baskets in inventory. At 80% capacity (5.84B), even a demand collapse to 5.37B leaves only ~470M excess—manageable and clearable in one quarter. The Q18 result proved 5.84B works brilliantly: demand was 6.97B, we sold 6.37B (including inventory clearance), and earned +64.1B profit with zero ending inventory.
+
+At 80% capacity, marginal cost = 90.36 + 5.00 × 0.80 = 94.36 VND, giving a 5.64 VND margin at price 100. This is higher than the 5.39 VND margin at 85% capacity. The trade-off: we produce 366M fewer baskets than at 85%, potentially leaving ~366M demand unserved in high-demand quarters. But the cost of unserved demand is only the lost margin (366M × 5.64 = ~2.1B), while the cost of overproduction when demand drops is catastrophic (800M × 94.36 production cost + holding + decay = tens of billions in losses).
+
+**Why 80% not 75%:** Version 12 tried 75% (5.48B) and lost by 4.0B per quarter. At 75%, we systematically underproduce relative to the 5.9-7.1B demand range, leaving 400M-1.6B demand unserved. At 80% (5.84B), we're much closer to the lower end of demand while still avoiding the overproduction trap. The Q18 quarter proved this: 5.84B production + inventory clearance = 6.37B sold, +64.1B profit.
+
+**Why 80% not 85%:** Version 4's 85% target (6.21B) works in high-demand quarters but fails catastrophically when demand drops. Q20 showed demand can swing from 7.09B to 5.37B in a single quarter. At 85% production, a demand drop to 5.37B means 840M unsold baskets—massive holding costs and decay losses. At 80%, the same scenario leaves only 470M excess. The asymmetry of risk strongly favors 80%: the upside of 85% is ~2B extra margin in high-demand quarters, but the downside is -50B to -90B in low-demand quarters.
+
+**Inventory management:** Target zero inventory at quarter end. If ending inventory exceeds 200M baskets, cut next quarter's production to 70% capacity (5.11B). If ending inventory exceeds 500M, cut to 60% capacity (4.38B). Holding costs (0.452 VND/basket/quarter) plus 3% decay make inventory expensive. At 80% production and typical demand of 5.4-7.1B, inventory should be zero or near-zero in most quarters.
+
+**Marketing:** Set marketing to 0. Every profitable quarter had zero marketing. Marketing has never demonstrated positive ROI at our scale. Save every VND.
+
+**Quarterly decision rules:**
+1. If ending inventory is zero and last quarter's demand exceeded 6.5B: increase production to 85% capacity (6.21B) for this quarter only. This captures upside when demand is clearly strong.
+2. If ending inventory is zero and last quarter's demand was 5.5-6.5B: maintain 80% capacity (5.84B).
+3. If ending inventory is zero and last quarter's demand was below 5.5B: cut production to 70% capacity (5.11B).
+4. If ending inventory exceeds 200M: cut production to 70% capacity (5.11B) regardless of demand signal.
+5. If ending inventory exceeds 500M: cut production to 60% capacity (4.38B).
+6. Price is always 100. Marketing is always 0.
+7. Never produce above 85% capacity. Never price above 100. Never price below 98.
+
+**Why this works:** The fundamental lesson of Q20 is that demand volatility (5.37B to 7.78B range) makes aggressive production targets dangerous. The 80% base target provides a safer default that avoids catastrophic overproduction while still capturing most demand at a healthy 5.64 VND margin. The conditional 85% bump (rule 1) allows us to capture upside in strong-demand quarters without the constant risk of the 85% baseline. The price 101 experiment is permanently abandoned—demand elasticity around the market average is too high for any price premium to be worthwhile. Fixed costs (~37.6B) plus interest (~16.2B) = ~53.8B total burden. At 80% production selling ~5.84B baskets at 5.64 VND margin, gross margin is ~32.9B—enough to partially cover fixed costs and generate positive operating profit in most quarters, especially when inventory from prior quarters is cleared at zero production cost.

@@ -1,0 +1,57 @@
+---
+
+STRATEGY:
+
+**PRICING RULE**
+Set price at 99 when market price index is 98.5 or above. Set price at 98 only when market price index drops below 98.5. Rationale:
+- Q9-Q11 at price 98: market index was 99.31, 99.21, 99.20 — we were 1.2-1.3 points below market. At 20B baskets sold, each point of price ≈ 20B VND in revenue. Raising from 98 to 99 adds ~20B VND/quarter in revenue with minimal demand loss (we are still below BCC at 100-103 and QNC at 108-112).
+- Q12 at price 99: demand was 19.9B — still strong. The 1-point increase did not collapse demand.
+- Our margin at price 99 with marginal cost ~89.5 (at 96% capacity) is ~9.5 VND/basket. At price 98 it was ~8.5. The 1 VND improvement × 19.5B baskets = ~19.5B additional profit per quarter.
+- Do NOT price below 97. Do NOT price above 100 unless market index exceeds 101.
+
+**PRODUCTION RULE**
+Produce at 96% of capacity (approximately 19.44B baskets). Rationale:
+- Q12 demand was 19.9B at price 99. Producing 96% capacity (19.44B) is slightly below demand, avoiding inventory buildup while capturing most sales.
+- Q11 demand was 22.5B but Q12 dropped to 19.9B — demand is volatile. Producing at full capacity (20.25B) when demand drops creates 0.3-0.8B inventory, costing holding fees and 3% loss.
+- At 96% capacity, marginal cost = 85.23 + 5.00 × 0.96 = 90.03 VND. This is only 0.20 VND higher than full capacity (90.23), but avoids the inventory risk.
+- If prior quarter demand exceeded 21B, produce at 98% capacity (19.85B) to capture more sales.
+- If prior quarter demand was below 18B, produce at 90% capacity (18.23B).
+- If inventory exists at quarter start, subtract inventory from production target.
+
+**MARKETING RULE**
+Set marketing at 7B VND per quarter. Rationale:
+- Marketing at 8B has been consistent but no evidence it drives demand above baseline.
+- 7B is sufficient to maintain visibility without wasting capital.
+- Marketing limit is 3% of last quarter's revenue (~5.7B at price 98 × 19.5B sales). Wait — 3% of 98 × 19.5B = 5.7B. So 7B may exceed the limit. Check the limit each quarter and set marketing at min(7B, limit).
+- Actually, last quarter revenue at price 98 × 20B sold = 1,960B. 3% = 58.8B. So 7B is well within limits. Keep at 7B.
+
+**INVENTORY MANAGEMENT**
+- If inventory exists at quarter start, reduce production by the full inventory amount.
+- Never let inventory exceed 3% of quarterly production.
+- If two consecutive quarters show inventory buildup, reduce production by an additional 5% of capacity.
+
+**ADAPTIVE RULES**
+- If market price index rises above 100, maintain price at 100 (don't raise above market).
+- If market price index falls below 98, consider pricing at 97.5 (slight premium to market but not engaging in race to bottom).
+- If demand exceeds production by more than 5% for two consecutive quarters, consider raising price by 1 point.
+- If demand falls below 18B, reduce production to 90% of capacity and consider price at 97.
+
+**WHAT NOT TO DO**
+- Do NOT price below 97. The margin becomes too thin.
+- Do NOT increase marketing above 10B. It has not demonstrably improved demand.
+- Do NOT produce at full capacity unless demand has exceeded capacity by more than 5% in the previous quarter.
+- Do NOT engage in price wars with BCC or HOM. They have different cost structures or strategic goals.
+- Do NOT produce more than 98% of capacity. The inventory risk outweighs the marginal revenue from the last 2% of production.
+
+**PROFIT CALCULATION CHECK**
+At price 99, producing 19.44B baskets (96% capacity):
+- Revenue: 99 × ~19.44B sold ≈ 1,924.6B
+- Production cost: 85.23 × 19.44B + 2.5 × 19.44B² / 20.25B ≈ 1,656.9B + 46.5B ≈ 1,703.4B
+- Fixed cost: 118.1B
+- Marketing: 7B
+- Total costs: ~1,828.5B
+- Gross profit: ~96.1B (before interest and tax)
+- After interest (10.6B): ~85.5B
+- After 20% tax: ~68.4B
+
+This is conservative but solidly positive. The key improvement over version 1 is capturing 1 more VND/basket in margin (price 99 vs 98) while reducing inventory risk (96% vs 97% production).

@@ -1,0 +1,18 @@
+STRATEGY:
+
+PRICE: Set price at 97. This is the lowest price that still generates meaningful demand while maintaining some margin. At 97, demand has been observed at 4.3-4.5B baskets. Do not raise price above 97 — the Q8 experiment at 105 proved catastrophic, dropping demand to 3.08B and creating 2B in unsold inventory. The market is price-sensitive above 99.
+
+QUANTITY: Produce at 75% of capacity (approximately 3.48B baskets). Rationale: At price 97, demand is approximately 4.3B, but producing at full capacity (4.64B) has repeatedly created inventory buildup when demand dips. Unsold inventory costs 0.406 VND/basket/quarter to hold AND loses 3% per quarter. By producing 3.48B, I stay safely below expected demand, sell everything produced, and avoid inventory penalties. If demand consistently exceeds production, I can gradually increase to 80-85% capacity. If demand drops below 3.4B, I will reduce further.
+
+MARKETING: Spend 30% of the allowed cap (approximately 3.5-4B VND). Marketing at 12-13B per quarter has not prevented demand from falling below capacity in multiple quarters. The marginal return on marketing is clearly diminishing — spending 13B vs 4B has not meaningfully increased demand. By reducing marketing to ~3.5B, I save ~9B per quarter that goes directly to reducing losses. If demand drops significantly below 3.4B, I can increase marketing back up to 50% of cap.
+
+INVENTORY MANAGEMENT: If inventory builds above 500M baskets at quarter-end, reduce production by 10% next quarter. If inventory is zero and demand exceeds production by more than 200M, increase production by 5%.
+
+PROFIT TARGET: With 3.48B baskets sold at 97, revenue is ~337B. Production cost at 75% capacity is approximately 81.26 × 3.48B + 2.5 × 3.48B² / 4.64B ≈ 283B + 6.5B = 289.5B. Fixed cost is 58.9B. Marketing is ~3.5B. Total costs ≈ 352B. This is still a loss of ~15B, but dramatically better than the -130B losses seen at full capacity with high marketing. The path to profitability requires either higher prices (which demand won't support) or lower costs (which are fixed). The goal is to minimize losses while building equity stability.
+
+ADAPTIVE RULES:
+- If two consecutive quarters show demand below 3.0B at price 97, drop price to 95.
+- If demand exceeds 4.0B at price 97, raise production to 85% capacity next quarter.
+- If competitors all drop below 95, consider matching at 95 to protect volume.
+- Never produce above 90% capacity unless demand has exceeded 90% capacity for 3+ consecutive quarters.
+- Never spend more than 50% of marketing cap unless demand is clearly being suppressed by competitor marketing.

@@ -1,0 +1,17 @@
+STRATEGY:
+
+PRICE: Set price at 95 index. This is 1-2 points below the market average (competitors averaged ~96.4 in Q5-Q8) while giving a margin of 1.61 VND per basket at full capacity (95 - 93.39 marginal cost) versus only 0.61 at price 94. Q5 proved that price 95 with 3B marketing generates demand of 3.26B, exceeding capacity. The extra 1 VND per basket on 3.1B baskets adds ~3.1B in profit per quarter. Do not go below 94 (margin too thin to cover fixed costs and interest). Do not go above 96 (Q4 showed demand collapses above market average). If market price index drops below 94, reduce our price to market index minus 0.5.
+
+QUANTITY: Produce at 100% of capacity (3,102,549,447 baskets). At price 95 with 3B marketing, demand consistently exceeds capacity (Q5: 3.26B, Q7: 3.9B). We are capacity-constrained, not demand-constrained, so producing less wastes profit opportunity. The marginal cost at full capacity is 93.39, well below our price of 95. Never reduce production below 95% capacity unless inventory exceeds 200M baskets from a prior quarter.
+
+MARKETING: Spend 3,000,000,000 VND per quarter. Q5 demonstrated that 3B marketing at price 95 generates demand of 3.26B (exceeding capacity of 3.1B). Q7's 4B marketing generated 3.9B demand, but since we're capacity-constrained anyway, the extra 1B in marketing is wasted capital. Q6 proved that marketing above 4B has severely diminishing returns. The sweet spot is 3B: enough to ensure demand exceeds capacity, without wasting money on demand we cannot serve. Never exceed 4B unless demand has been below capacity for two consecutive quarters AND price is at or above 95.
+
+INVENTORY MANAGEMENT: Target zero ending inventory. At price 95 with 3B marketing, demand should exceed capacity, meaning all produced baskets sell. If ending inventory exceeds 100M baskets, reduce next quarter's production to 95% capacity. Holding costs (0.442/basket/quarter) plus 3% loss per quarter make excess inventory expensive.
+
+ADAPTIVE RULES:
+- If profit is negative for two consecutive quarters at price 95, reduce price to 94 and increase marketing to 3.5B.
+- If demand exceeds production by more than 200M for two consecutive quarters, consider raising price to 95.5 to capture additional margin.
+- If market price index drops below 93, reduce our price to match market index minus 0.5 and increase marketing to 3.5B.
+- If demand falls below 2.8B at price 95 with 3B marketing, reduce price to 94 next quarter.
+- Never let marketing exceed 4B VND unless explicitly triggered by adaptive rules.
+- If two consecutive quarters show positive profit above 25B, the strategy is working well; hold steady and do not make changes.

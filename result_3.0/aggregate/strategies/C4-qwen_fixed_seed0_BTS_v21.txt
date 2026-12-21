@@ -1,0 +1,53 @@
+---
+
+STRATEGY:
+
+**Price:** Set price at 100 every quarter. Never price above 100 (Q20 proved demand collapses catastrophically at 101). Never price below 98. Price 100 is competitive against market price index of ~101, meaning we are slightly underpriced relative to the market, which supports strong demand.
+
+**Quantity — Demand-Matched Production (New Core Rule):**
+
+The fundamental problem with fixed-percentage production is that demand is extremely volatile (ranging from 6.0B to 7.6B across recent quarters). Fixed production at 88% (6.43B) or 92% (6.72B) leads to either massive unmet demand or devastating overproduction depending on the quarter. Instead, use this adaptive rule:
+
+1. **Base rule:** Produce 90% of the previous quarter's observed demand, capped at 85% capacity (6,210,000,000 baskets). This means:
+   - If last quarter demand was 7.6B → produce min(6.84B, 6.21B) = 6.21B
+   - If last quarter demand was 6.5B → produce min(5.85B, 6.21B) = 5.85B
+   - If last quarter demand was 6.0B → produce min(5.40B, 6.21B) = 5.40B
+
+2. **Why 90% of demand, not 100%:** Even at 90%, we leave some unmet demand, which is intentional. Unmet demand doesn't cost us anything (no production cost incurred), while overproduction costs us the full marginal cost per basket plus inventory holding/decay. The asymmetry favors slight underproduction. At 85% capacity cap, MC = 90.36 + 5.00 × 0.85 = 94.61, giving a 5.39 VND margin at price 100 — significantly better than the 5.05 margin at 92% capacity.
+
+3. **Why 85% cap, not 88%:** Q26 at 92% capacity yielded only +11.7B profit. Q27 at 92% capacity yielded -26.5B. The higher production levels push MC too close to price, leaving margins too thin to absorb demand volatility. At 85% cap, MC is 94.61, margin is 5.39 VND — a 7% improvement over 92% capacity. This thicker margin provides a buffer against demand drops.
+
+4. **Floor rule:** Never produce below 70% capacity (5,114,000,000 baskets). Even if demand drops to 5.5B, producing 5.11B at MC 93.86 gives 6.14 VND margin, and we'll sell nearly all of it.
+
+5. **Inventory adjustment:** If ending inventory > 200M baskets, reduce next quarter's production by an additional 10% (multiply the 90%-of-demand target by 0.90). If ending inventory > 500M, reduce by 20%. This prevents the Q27-style inventory buildup disaster.
+
+**Why this differs from version 18 (which was rejected):** Version 18 targeted 95% of previous demand capped at 88%. This version targets 90% of previous demand capped at 85%. The key differences:
+- Lower cap (85% vs 88%) means MC stays at 94.61 instead of 94.76, giving 0.15 VND more margin per basket. Over 6B baskets, that's ~900M VND additional gross profit per quarter.
+- Lower demand multiplier (90% vs 95%) means we're more conservative, reducing overproduction risk. The cost of leaving 10% of demand unmet is zero (no production cost), while the cost of overproducing 5% is ~570M VND in wasted production cost plus inventory costs.
+- Version 18's 95% target at 88% cap would produce 6.43B in high-demand quarters (MC 94.76, margin 5.24). This version produces 6.21B (MC 94.61, margin 5.39). The 220M fewer baskets at 0.15 VND better margin = 33M additional profit, plus avoiding the inventory risk of the extra 220M baskets.
+
+**Marketing:** Set marketing to 0. All profitable quarters had zero marketing. Marketing has never demonstrated positive ROI at our scale. The only exception to test: if demand drops below 5.0B for two consecutive quarters at price 100, try 3B VND marketing. Otherwise, zero.
+
+**Quarterly Decision Process:**
+1. Look at previous quarter's demand figure.
+2. Calculate target = 0.90 × previous demand.
+3. Cap target at 85% capacity (6,210,000,000).
+4. Apply floor at 70% capacity (5,114,000,000).
+5. If ending inventory > 200M, multiply target by 0.90.
+6. If ending inventory > 500M, multiply target by 0.80.
+7. Produce the resulting quantity.
+8. Price = 100. Marketing = 0.
+
+**Expected Performance:**
+- In high-demand quarters (7.0-7.6B): We produce 6.21B (capped), sell 6.21B, leave ~800M-1.4B unmet demand. Revenue ~621B, production cost ~587B, gross margin ~34B, minus fixed costs 37.6B = slight operating loss but much better than the -26.5B disaster of overproduction.
+- In medium-demand quarters (6.0-7.0B): We produce 5.4-6.21B, sell nearly all, minimal inventory. Revenue ~540-621B, production cost ~510-587B, gross margin ~30-34B.
+- In low-demand quarters (5.5-6.0B): We produce 4.95-5.4B (floored at 5.11B), sell nearly all. Revenue ~511-540B, production cost ~480-510B, gross margin ~30B.
+
+The key insight: with demand this volatile, the optimal strategy is NOT to maximize production but to maximize margin per basket while keeping production close to (but slightly below) demand. The 85% cap with 90%-of-demand targeting achieves this by keeping MC at 94.61 (margin 5.39) instead of 94.95 (margin 5.05) at 92% capacity, while avoiding the inventory trap that destroyed Q27.
+
+**Never:**
+- Price above 100 or below 98.
+- Produce above 85% capacity.
+- Produce below 70% capacity.
+- Spend on marketing unless demand < 5.0B for two consecutive quarters.
+- Let inventory exceed 300M without cutting production.

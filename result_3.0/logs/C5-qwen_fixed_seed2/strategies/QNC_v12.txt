@@ -1,0 +1,34 @@
+**Price Selection:**
+- Default price: 97. This is only 0.3-0.4 points above market average (96.6-96.7), keeping demand strong. Q16 proved 97 generates 5.33B demand vs Q15's 3.82B at 98.
+- If demand at 97 exceeds 5.0B, test 98 next quarter. If demand at 98 drops below 4.5B, revert to 97 immediately.
+- Never go below 96 — at 96 with 97% capacity, margin is ~2.7 VND/basket, barely covering fixed costs.
+- Never go above 98 — the demand elasticity between 97 and 98 is too severe (1.5B basket swing observed).
+
+**Quantity Selection:**
+- Produce at 97% of capacity: approximately 5,088,000,000 baskets. This balances capturing demand (5.0-5.3B at price 97) while keeping marginal cost at ~93.5 VND/basket.
+- If ending inventory exceeds 200M baskets, reduce next quarter's production by the inventory amount.
+- Never produce above capacity K.
+
+**Marketing Selection:**
+- Set marketing at 1,000,000,000 VND per quarter. Marketing beyond 1B has been proven to add negligible demand while destroying profit.
+- Only increase to 3B if demand drops below 4.0B at price 97 (diagnostic test).
+
+**Inventory Management:**
+- If ending inventory exceeds 200M, cut production by that amount next quarter.
+- Holding costs (0.446/basket) and 3% loss make inventory expensive.
+
+**Quarterly Decision Logic:**
+1. Check inventory. If >200M, reduce production to clear it.
+2. Set price at 97. If last quarter demand at 97 exceeded 5.0B, test 98. If demand at 98 was below 4.5B, stay at 97.
+3. Set quantity = capacity × 0.97 (~5,088,000,000). Adjust down for inventory clearance.
+4. Set marketing = 1,000,000,000 VND.
+
+**Expected Financial Impact at price 97, quantity 5.09B:**
+- Revenue: 97 × ~5.1B sold = ~495B
+- Production cost: ~89.27 × 5.09B + 2.5 × 5.09B² / 5.25B ≈ 454B + 12.3B = ~466B
+- Fixed cost: 17.8B, Marketing: 1B, Holding: ~0.1B
+- Gross profit: 495 - 466 - 17.8 - 1.0 - 0.1 = ~10.1B
+- After interest (10.9B): ~-0.8B (breakeven to slightly negative)
+- But if demand is 5.3B and we sell from inventory too, revenue rises to ~514B, profit ~20B, after interest ~9B, after tax ~7B net.
+
+**Key Principle:** Price 97 captures 5.3B demand (proven in Q16) vs 3.8B at 98. The extra 1.5B baskets sold at 97 generate ~145B additional revenue, far outweighing the 1 VND/basket margin loss vs pricing at 98. Volume matters more than margin when demand is elastic to price positioning.

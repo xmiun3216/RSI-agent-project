@@ -1,0 +1,20 @@
+STRATEGY:
+
+PRICE: Set price at 96. This is below the market price index (~96.0-96.4), giving us a competitive edge while capturing significantly more margin per basket than price 95. The demand elasticity analysis shows that dropping from 96 to 95 gains only ~240M baskets but loses ~1 VND per basket on ~3B baskets sold—a net revenue loss of ~720M VND. At price 96 with 3.05B production, marginal cost is ~93.3 VND, yielding ~2.7 VND margin per basket. At price 95 with 3.1B production, marginal cost is ~93.4 VND, yielding only ~1.6 VND margin. The higher margin at price 96 more than compensates for slightly lower volume.
+
+QUANTITY: Produce at 98% of capacity (approximately 3.04B baskets). Do NOT use the demand-matched rule of producing last quarter's demand. That rule caused catastrophic losses in Q13 (produced 3.05B when demand crashed to 2.6B) and Q15 (produced 3.10B when demand was 2.9B). Instead, produce a stable 98% of capacity every quarter. This level is high enough to capture most demand (which ranges 2.6B-3.1B at price 96) while keeping marginal cost lower than at full capacity. At 3.04B production: marginal cost ~93.3 VND, leaving healthy margin at price 96.
+
+MARKETING: Spend 0 VND on marketing. Our demand at price 96 has been strong (2.6B-3.0B range) without marketing support. Marketing only makes sense if demand drops below 2.4B for two consecutive quarters at price 96, indicating a structural demand problem.
+
+INVENTORY MANAGEMENT: Accept that small inventory fluctuations (50-150M) are normal and unavoidable with a fixed production target. The holding cost of 0.442 VND/basket/quarter plus 3% spoilage is acceptable when the alternative (demand-matched production) causes larger losses through either overproduction or missed sales opportunities. If inventory exceeds 200M at quarter-end, reduce next quarter's production by 300M below the 98% capacity target to clear stock.
+
+PROFIT TARGET: Aim for 8-12B VND quarterly profit at price 96 and 3.04B production. Revenue ~292B, production cost ~284B, fixed cost 11.07B. The key insight is that stable high-margin production beats volatile demand-chasing. Version 9's demand-matched rule produced wildly inconsistent results (-26B to +30B) because it reacted to lagged demand signals. A fixed 98% capacity target at price 96 provides stable, predictable profits.
+
+ADAPTIVE RULES:
+- If demand at price 96 exceeds 3.04B (we hit production limit) for two consecutive quarters: raise production to 99% capacity (3.07B).
+- If demand at price 96 is below 2.5B for two consecutive quarters: reduce production to 95% capacity (2.95B) and consider price 95.
+- If market price index drops below 95: reduce price to 94 and production to 95% capacity.
+- If market price index rises above 97: raise price to 97 and maintain 98% capacity production.
+- If profit is negative for two consecutive quarters: cut production to 90% capacity (2.79B) and price to 95.
+- Never let inventory exceed 250M. If it does, cut next quarter's production by 400M below the 98% capacity target.
+- If demand exceeds production by 200M+ for two consecutive quarters: increase production to 99% capacity and consider price 97.

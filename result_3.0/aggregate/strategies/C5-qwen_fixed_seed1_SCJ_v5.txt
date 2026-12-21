@@ -1,0 +1,80 @@
+---
+
+**PRICING STRATEGY**
+
+Set price at 98. This remains the optimal price point. At price 98, demand has stabilized around 2.9B baskets per quarter (Q6: 2.88B, Q7: 2.92B, Q8: 2.92B). The marginal cost at 2.9B production is approximately 93.07 VND, leaving ~4.93 VND margin per basket. Do not go below 97 unless demand drops below 2.6B at price 98. Do not go above 99 unless all major competitors raise prices above 100.
+
+**QUANTITY STRATEGY**
+
+Produce at 2,900,000,000 baskets per quarter — matching the observed demand level rather than full capacity. Rationale:
+- Q6 demand: 2.88B, Q7 demand: 2.92B, Q8 demand: 2.92B — demand has stabilized at ~2.9B
+- Producing at full capacity (3.10B) when demand is only 2.9B creates 200M+ baskets of unsold inventory each quarter
+- Inventory costs 0.442 VND/basket/quarter to hold plus 3% loss per quarter
+- At 2.9B production, marginal cost is ~93.07 VND, still well below price 98
+- This eliminates inventory buildup while capturing nearly all available demand
+
+Adjustment rule: If demand exceeds 2.95B for two consecutive quarters, increase production to 2,950,000,000. If demand drops below 2.7B for two consecutive quarters, reduce production to 2,700,000,000.
+
+**MARKETING STRATEGY**
+
+Spend 5,000,000,000 VND on marketing. Rationale:
+- At 6B marketing, demand was 2.88-2.92B (Q6-Q8)
+- At 8B marketing in Q3, demand was 3.37B — but that was when the market was stronger
+- Current market demand ceiling appears to be ~2.9B regardless of marketing spend
+- Reducing marketing from 6B to 5B saves 1B VND per quarter with minimal demand impact
+- If demand drops below 2.7B at price 98 with 5B marketing, increase to 6B
+
+**INVENTORY MANAGEMENT**
+
+With production at 2.9B and demand at ~2.9B, inventory should remain near zero. If inventory builds above 50M baskets, reduce next quarter's production by the excess amount. The goal is to operate with zero inventory to eliminate holding costs entirely.
+
+**PROFIT CALCULATION AT NEW STRATEGY**
+
+At price 98, production 2.9B, marketing 5B:
+- Revenue: 98 × 2.9B = 284.2B
+- Production cost: 88.39 × 2.9B + 2.5 × 2.9B² / 3.1025B ≈ 256.33B + 13.51B = 269.84B
+- Fixed cost: 11.07B
+- Marketing: 5B
+- Total costs: ~285.91B
+- Operating profit: ~-1.7B (before interest)
+
+Wait — this suggests even at 2.9B production, operating profit is thin. Let me recalculate more carefully:
+- Production cost at q=2.9B: 88.39 × 2,900,000,000 + (5.00/2) × 2,900,000,000 × 2,900,000,000 / 3,102,549,447
+- = 256,331,000,000 + 2.5 × 8,410,000,000,000,000,000 / 3,102,549,447
+- = 256,331,000,000 + 2.5 × 2,710,838,000 ≈ 256,331,000,000 + 6,777,095,000 = 263,108,095,000
+
+Revenue at 98 × 2,900,000,000 = 284,200,000,000
+Gross margin: 284.2B - 263.1B = 21.1B
+Less fixed cost 11.07B, less marketing 5B = 5.03B operating profit
+Less interest 10.36B = -5.33B net
+
+This is still negative after interest. The interest burden (10.36B/quarter) is enormous. The key insight is that we cannot eliminate the interest burden, so we must maximize operating profit.
+
+**REVISED QUANTITY STRATEGY**
+
+The optimal production level maximizes: (price × min(demand, production)) - production_cost(production) - fixed_cost - marketing
+
+At price 98 with demand ~2.9B:
+- Producing at 2.9B: revenue 284.2B, production cost ~263.1B, margin 21.1B, minus fixed 11.07B minus marketing 5B = 5.03B operating profit
+- Producing at 3.1B (full capacity): revenue 284.2B (capped by demand), production cost ~289.7B, margin -5.5B, minus fixed 11.07B minus marketing 5B = -21.57B operating profit
+
+Wait — if demand is 2.9B and we produce 3.1B, we only sell 2.9B but pay production cost for 3.1B. That's why Q6-Q8 were so negative! The production cost for 3.1B is much higher than revenue from selling only 2.9B.
+
+So the critical fix is: **produce only what you can sell**. At demand ~2.9B, produce 2.9B.
+
+**FINAL QUANTITY STRATEGY**
+
+Produce at 2,900,000,000 baskets per quarter. This matches observed demand and avoids the catastrophic mismatch of producing 3.1B when demand is only 2.9B. The excess 200M baskets at full-capacity marginal cost (~93.39 VND each) cost ~18.7B in production but generate zero revenue — this is the primary driver of losses in Q6-Q8.
+
+If demand rises above 2.95B, increase production to match. If demand falls below 2.7B, reduce production to match. Never produce more than expected demand.
+
+**COMPETITOR RESPONSE RULES**
+
+- If HT1 drops price below 95: hold at 98 but monitor demand closely. If demand drops below 2.7B, reduce production to match.
+- If all competitors raise prices above 100: consider raising to 99.
+- Do not engage in price wars below 96.
+- If demand consistently exceeds production by more than 100M for two quarters, increase production.
+
+**PROFIT TARGETS**
+
+Target operating profit of 4-6B per quarter (before interest). After interest (10.36B), net will be negative, but this is unavoidable given the interest burden. The goal is to minimize losses by eliminating the inventory waste that made Q6-Q8 catastrophically negative (-7B to -7.8B per quarter). With production matched to demand, losses should be limited to the interest burden alone.

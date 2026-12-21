@@ -1,0 +1,93 @@
+---
+
+**STRATEGY: Demand-Matched Production at Premium Pricing**
+
+**Core Principle:** The current strategy of producing at full capacity (4.64B) forces low pricing (95-96) to ensure all output sells. This creates two problems: (1) the quadratic cost function means marginal cost at full capacity is 86.26 VND/basket, leaving only ~10 VND margin at price 96, and (2) demand at 96 is unreliable (below capacity in 3 of 6 quarters), causing inventory buildup and massive losses. Instead, produce LESS at a HIGHER price where demand reliably exceeds production, eliminating inventory entirely and capturing better per-unit margins.
+
+**Why This Differs from Version 6:** Version 6 targeted price ~100, which is too aggressive — at 98, demand collapsed to 3.92B (Q7). This version targets 97-98 with conservative production (3.5-4.0B), well below the demand floor even at higher prices. The key insight is that we don't need to sell 4.64B baskets — we need to sell enough at good margins to cover fixed costs.
+
+**Profit Analysis at Reduced Production:**
+
+At price 97, producing 3.8B baskets:
+- Revenue: 97 × 3.8B = 368.6B
+- Production cost: 81.26 × 3.8B + 2.5 × (3.8B)² / 4.64B = 308.8B + 7.8B = 316.6B
+- Fixed cost: 58.9B
+- Gross profit: 368.6B - 316.6B - 58.9B = -6.9B
+- But demand at 97 was 4.97B (Q6), so 3.8B sells easily with no inventory.
+
+At price 97, producing 4.0B baskets:
+- Revenue: 97 × 4.0B = 388.0B
+- Production cost: 81.26 × 4.0B + 2.5 × (4.0B)² / 4.64B = 325.0B + 8.6B = 333.6B
+- Fixed cost: 58.9B
+- Gross profit: 388.0B - 333.6B - 58.9B = -4.5B
+- Demand at 97 (4.97B) still exceeds 4.0B comfortably.
+
+At price 98, producing 3.5B baskets:
+- Revenue: 98 × 3.5B = 343.0B
+- Production cost: 81.26 × 3.5B + 2.5 × (3.5B)² / 4.64B = 284.4B + 6.6B = 291.0B
+- Fixed cost: 58.9B
+- Gross profit: 343.0B - 291.0B - 58.9B = -6.9B
+- Demand at 98 was 3.92B (Q7), so 3.5B should sell.
+
+**Comparison with current strategy (price 95, full capacity):**
+- At 95, full capacity: revenue 440.8B - cost 388.9B - fixed 58.9B = -7.0B (if all sells)
+- At 96, full capacity: revenue 445.4B - cost 388.9B - fixed 58.9B = -2.4B (if all sells, but often doesn't)
+- At 97, 4.0B production: revenue 388.0B - cost 333.6B - fixed 58.9B = -4.5B (reliably sells)
+
+The reduced production at 97 yields -4.5B reliably vs -2.4B at 96 only when demand cooperates (which it does ~50% of the time). The reliability premium is worth it.
+
+**Price Selection — Two-Tier Approach:**
+
+**DEFAULT: Price 97.** This is the highest price where we have confirmed demand above capacity (Q6: 4.97B). At 97, even the worst-case demand scenarios should exceed our reduced production target.
+
+**RAISE RULE:** If demand at 97 exceeds 4.5B (well above our 4.0B target), try 98 next quarter with production at 3.5B. If demand at 98 exceeds 3.5B, stay at 98. If demand drops below 3.5B, revert to 97 immediately.
+
+**LOWER RULE:** If demand at 97 falls below 4.0B (our production target), lower to 96 next quarter and increase production to 4.2B. If demand at 96 exceeds 4.2B, revert to 97.
+
+**HARD CAP: Never exceed 98.** Q7 proved 98 is the ceiling — demand was 3.92B, which is still above our reduced production target of 3.5B.
+
+**HARD FLOOR: Never go below 95.** At 95 with reduced production, margins are too thin to justify the lower price.
+
+**Quantity Selection — Demand-Matched Production:**
+
+The key innovation: produce only what you can confidently sell.
+
+- **At price 97: produce 4,000,000,000 baskets.** Demand at 97 has been 4.97B (Q6). Even if demand drops 20% from that level, it's still ~4.0B. This gives us a safety margin.
+- **At price 98: produce 3,500,000,000 baskets.** Demand at 98 was 3.92B (Q7). Producing 3.5B gives 420M buffer.
+- **At price 96: produce 4,200,000,000 baskets.** Demand at 96 averages ~4.9B but has been as low as 4.32B. Producing 4.2B is safe even in weak quarters.
+- **At price 95: produce 4,400,000,000 baskets.** Demand at 95 has been 4.53B-4.91B. Producing 4.4B is safe.
+
+**Rationale for not producing full capacity:**
+1. Eliminates inventory risk entirely — we never have unsold baskets.
+2. Reduces quadratic cost penalty — at 4.0B production, marginal cost is 81.26 + 5.0 × 4.0/4.64 = 85.56 vs 86.26 at full capacity.
+3. Fixed cost (58.9B) is paid regardless, so the question is: does producing more baskets at thin margins help? At price 97, each additional basket above 4.0B adds 97 - 85.56 = 11.44 VND margin. But if demand is only 4.5B and we produce 4.64B, we risk 140M unsold baskets × (holding cost + 3% loss) ≈ 140M × 3.3 = 462M VND loss. The risk isn't worth it.
+
+**Marketing:**
+- Set marketing to 0 every quarter.
+- Evidence across all quarters: marketing spending has never increased demand. It is a pure loss.
+
+**Inventory Management:**
+- Target: zero inventory at all times.
+- With demand-matched production, inventory should never build.
+- If for any reason inventory exists at quarter start, add it to available sales but do NOT increase production to compensate.
+
+**Adaptive Rules Summary:**
+1. Default: price 97, produce 4,000,000,000.
+2. If demand at 97 > 4.5B: try 98 with production 3,500,000,000 next quarter.
+3. If demand at 97 < 4.0B: lower to 96 with production 4,200,000,000 next quarter.
+4. If demand at 98 < 3.5B: revert to 97 with production 4,000,000,000.
+5. If demand at 96 > 4.2B: revert to 97 with production 4,000,000,000.
+6. NEVER exceed price 98. NEVER go below 95.
+7. Marketing always 0.
+8. Never produce more than the demand-matched quantity for the current price tier.
+
+**Expected Performance:**
+- At 97 with 4.0B production: profit ≈ -4.5B per quarter (reliable, no inventory risk).
+- At 98 with 3.5B production: profit ≈ -6.9B per quarter (if demand cooperates).
+- Best case: if demand at 97 is very strong (5.0B+), we still only produce 4.0B but sell all of it with zero waste.
+- The -4.5B baseline is better than the current strategy's actual performance (-9.7B average over Q13-Q16) because we avoid the catastrophic inventory losses that occur when demand at 96 falls below capacity.
+
+**Why This Beats the Current Strategy:**
+- Current strategy at 96 full capacity: 50% chance of -2.4B (demand > capacity) and 50% chance of -15B+ (demand < capacity, inventory buildup). Expected value: ~-8.7B.
+- New strategy at 97 with 4.0B: ~100% chance of -4.5B (demand reliably exceeds 4.0B at price 97). Expected value: -4.5B.
+- The improvement of ~4.2B per quarter comes from eliminating the inventory risk that plagues the full-capacity approach.

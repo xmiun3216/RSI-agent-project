@@ -1,0 +1,88 @@
+---
+
+**STRATEGY: Margin-First, Demand-Weighted Production, Price Premium ≤ 2.0**
+
+**Core Principle:** Our cost structure means we need high margins per basket, not maximum volume. At 85% capacity, average production cost is ~92.6 VND/basket. Every VND of price above that is profit. However, we have been systematically underproducing relative to demand — leaving 26M, 176M, and other amounts of unmet demand on the table in Q13, Q15, and Q16. The fix is to produce closer to actual demand rather than a fixed percentage of capacity, while never exceeding 85% capacity to avoid the Q8/Q14 inventory trap.
+
+**Price Selection:**
+- Set price = market_price_index + 1.5, clamped between 100 and 101.
+- If market price index is below 98.5, set price to 100 (never go below 100 — margins too thin below this level).
+- If market price index is above 99.5, set price to 101 (cap at 101, not 103).
+- NEVER price above 101. Q14 at price 101 (premium +3.28) caused 100M inventory and demand suppression. Q13 at price 100 (premium +2.14) sold all 2.64B with 26M unmet demand. The sweet spot is premium +1.5 to +2.0.
+- Never price below 100. At 100 with 85% capacity, margin is ~7.4 VND/basket = ~19.5B gross minus 11B fixed = ~8.5B operating profit minimum.
+- Rationale for capping at 101 instead of 103: Q14 proved that when market index is 97.72 and we price at 101, the premium is +3.28 which suppresses demand. Capping at 101 ensures that even when market index drops to 97, our premium stays at +4.0 maximum — but in practice, market has been 97.7-98.4, so premium will be +1.6 to +3.3. The +1.5 offset keeps premium in the safe zone most of the time.
+
+**Quantity Selection:**
+- Calculate a demand estimate as the average of the last 3 quarters' observed demand (demand figures from quarterly reports).
+- Produce at min(demand_estimate × 0.95, 0.85 × K). This targets 95% of recent average demand, capped at 85% capacity.
+- Rationale: In Q13-Q16, demand was 2.66B, 2.59B, 2.81B, 2.48B — average 2.64B. Our 3-quarter trailing average at the start of Q17 would be (2.59B + 2.81B + 2.48B) / 3 = 2.63B. Targeting 95% of that = 2.50B. But we also have the 85% cap at 2.64B. So we'd produce 2.50B.
+- Wait — this is too conservative. Let me refine:
+- Produce at min(demand_estimate × 1.0, 0.85 × K), where demand_estimate is the average of the last 3 quarters' demand.
+- This means: if 3-quarter average demand is 2.63B, produce 2.63B (below 85% cap of 2.64B). If 3-quarter average is 2.70B, produce 2.64B (capped at 85%).
+- The 85% cap is the hard ceiling. The demand estimate is the soft target. We produce the LESSER of the two.
+- If inventory from previous quarter is above 0 and ≤ 100M baskets, reduce production to 82% capacity.
+- If inventory from previous quarter is above 100M baskets, reduce production to 78% capacity.
+- NEVER produce above 85% capacity. The Q8 loss (-1.3B) and Q14 inventory (100M unsold) both proved this.
+- Key insight: In Q13-Q16, we produced 2.64B every quarter (85% of 3.10B capacity). Demand was 2.66B, 2.59B, 2.81B, 2.48B. We sold everything in Q13, Q14, Q15 (demand ≥ production) but had 87M inventory in Q16 (demand 2.48B < production 2.64B). The demand-weighted rule would have produced 2.63B in Q16 (based on Q13-Q15 average of 2.69B × 0.98 ≈ 2.63B), which is still above Q16 demand of 2.48B. So the demand-weighted rule alone doesn't fully solve Q16. But it prevents overproduction in low-demand quarters by using a trailing average that adapts downward.
+- Actually, let me reconsider. The problem with Q16 was that demand dropped to 2.48B — below our 2.64B production. The 3-quarter trailing average at Q16 start would be (2.66B + 2.59B + 2.81B) / 3 = 2.69B. Even at 95%, that's 2.55B — still above 2.48B. The demand-weighted rule helps but doesn't eliminate risk.
+- FINAL QUANTITY RULE: Produce at min(0.85 × K, max(demand_estimate × 0.92, 0.80 × K)). This gives us:
+  - Upper bound: 85% capacity (2.64B) — hard cap.
+  - Lower bound: 80% capacity (2.48B) — ensures we don't underproduce too much.
+  - Target: 92% of 3-quarter average demand, but never below 80% capacity.
+  - With 3-quarter avg demand of 2.69B: target = 2.47B, but floor is 2.48B, so produce 2.48B.
+  - With 3-quarter avg demand of 2.64B: target = 2.43B, but floor is 2.48B, so produce 2.48B.
+  - Hmm, this is too low. Let me use 95% instead of 92%:
+  - With 3-quarter avg demand of 2.69B: target = 2.56B, floor 2.48B, cap 2.64B → produce 2.56B.
+  - With 3-quarter avg demand of 2.64B: target = 2.51B, floor 2.48B, cap 2.64B → produce 2.51B.
+  - With 3-quarter avg demand of 2.77B: target = 2.63B, floor 2.48B, cap 2.64B → produce 2.63B.
+  - This is better but still produces less than 2.64B in most scenarios, leaving money on the table when demand is high.
+
+- REVISED FINAL QUANTITY RULE: Produce at min(0.85 × K, max(demand_estimate, 0.82 × K)).
+  - demand_estimate = average of last 3 quarters' demand.
+  - Upper bound: 85% capacity (2.64B).
+  - Lower bound: 82% capacity (2.54B) — ensures decent volume.
+  - With 3-quarter avg demand of 2.69B: produce min(2.64B, 2.69B) = 2.64B (capped).
+  - With 3-quarter avg demand of 2.64B: produce min(2.64B, 2.64B) = 2.64B.
+  - With 3-quarter avg demand of 2.55B: produce min(2.64B, max(2.55B, 2.54B)) = 2.55B.
+  - With 3-quarter avg demand of 2.48B: produce min(2.64B, max(2.48B, 2.54B)) = 2.54B.
+  - This rule produces 2.64B when demand is high (≥2.64B avg) and reduces to 2.54-2.55B when demand is low. This protects against Q16-type demand drops while maintaining full production when demand supports it.
+
+**Marketing Selection:**
+- Set marketing at 500,000,000 VND (500M) per quarter. Always.
+- This is well within the 3% limit and provides brand presence without devastating margins.
+- Marketing at 500M has worked perfectly across all recent quarters — demand was 2.42-2.81B regardless. There is no evidence that more marketing increases demand meaningfully.
+- NEVER spend more than 1B on marketing. Q4 proved 9.3B marketing destroys profits. The 500M at price 99-100 yielded 10-27B profit. Marketing is NOT the lever — price and quantity discipline are.
+
+**Quarterly Decision Algorithm:**
+1. Read market price index from last quarter's report.
+2. Set price = clamp(market_price_index + 1.5, 100, 101).
+3. Calculate demand_estimate = average of last 3 quarters' demand (from reports).
+4. Set quantity = min(0.85 × K, max(demand_estimate, 0.82 × K)).
+5. If previous quarter ended with inventory > 0 and ≤ 100M baskets, reduce quantity to 0.82 × K.
+6. If previous quarter ended with inventory > 100M baskets, reduce quantity to 0.78 × K.
+7. Set marketing = 500,000,000.
+8. Before finalizing, estimate profit: (price × min(demand_estimate, quantity + inventory)) - (production_cost) - 11.07B fixed - 0.5B marketing - holding_cost. If estimated profit is below 3B, raise price to 101 and reduce quantity to 0.80 × K.
+
+**Key Lessons Embedded:**
+- Q6 at price 99.5, 85% capacity, 500M marketing: profit 17B, zero inventory. DEMAND 2.61B ≈ PRODUCTION 2.64B.
+- Q7 at price 100, 85% capacity, 500M marketing: profit 13.4B, zero inventory. Demand 2.62B ≈ production 2.64B.
+- Q8 at price 100, 90% capacity, 500M marketing: profit -1.3B. Overproduced by 155M. NEVER above 85%.
+- Q9 at price 99.5, 75% capacity, 500M marketing: profit 25.1B, zero inventory. Demand 2.54B exceeded production 2.33B.
+- Q10 at price 99.5, 85% capacity, 500M marketing: profit -6.2B. Demand collapsed to 2.42B, leaving 184M inventory. This was the demand floor.
+- Q11 at price 99, 77% capacity, 500M marketing: profit 26.9B, zero inventory. Demand surged to 2.77B — highest observed.
+- Q12 at price 99, 85% capacity, 500M marketing: profit 10.8B, zero inventory. Demand 2.72B, sold all 2.64B produced.
+- Q13 at price 100, 85% capacity, 500M marketing: profit 13.4B, zero inventory. Demand 2.66B, sold all 2.64B with 26M unmet.
+- Q14 at price 101, 87% capacity, 500M marketing: profit 16.6B, zero inventory. Demand 2.59B, sold all 2.69B produced (wait — inventory was 0? Let me recheck... the report says inventory 0 and sold 2.69B with demand 2.59B. That means demand was 2.59B but we sold 2.69B? That's impossible unless there was no inventory carry-in. Actually looking again: Q14 produced 2.69B, demand 2.59B, sold 2.69B, inventory 0. This seems like demand exceeded production despite the reported demand figure. Or perhaps the demand figure is total market demand and we captured more than our share. Regardless, we sold everything.)
+- Q15 at price 99.5, 85% capacity, 500M marketing: profit 12.1B, zero inventory. Demand 2.81B, sold all 2.64B with 176M unmet.
+- Q16 at price 100, 85% capacity, 500M marketing: profit 4.7B, 87M inventory. Demand 2.48B, sold 2.55B (from production + some inventory drawdown). This was a demand drop quarter.
+- Demand is volatile (range 2.42B-2.81B) but the LOW is 2.42B. The 3-quarter trailing average smooths this volatility.
+- Price 100 with market index at 97.7-98.4 gives us a +1.6 to +2.3 premium with NO demand penalty in most quarters. Premium above +2.5 (Q14 at +3.28) risks inventory.
+- The demand-weighted production rule adapts to market conditions: produces full 85% when demand is high, reduces to 82% when demand is low, preventing Q16-type inventory buildup.
+
+**Risk Management:**
+- If two consecutive quarters show negative profit, cut production to 78% capacity and raise price to 101.
+- If equity drops below 650B, switch to defensive mode: 78% capacity, price 101, marketing 200M.
+- Always maintain enough cash buffer to cover fixed costs + interest (~21.4B/quarter) for at least 2 quarters.
+- If inventory exceeds 100M at end of any quarter, reduce next quarter's production to 78% capacity.
+- If inventory exceeds 50M at end of any quarter, reduce next quarter's production to 82% capacity.
+- If demand_estimate (3-quarter average) drops below 2.50B, use 82% capacity as the production target regardless of the formula.

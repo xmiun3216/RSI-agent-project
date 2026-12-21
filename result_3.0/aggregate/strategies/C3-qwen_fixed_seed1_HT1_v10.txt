@@ -1,0 +1,39 @@
+**STRATEGY: Price 96, Reduced Production (90% Capacity), Marketing 35B**
+
+**Price: 96**
+- At 96, margin is 96 - 88.23 = 7.77 VND/basket at 90% production (marginal cost at 18.2B is 85.23 + 5.00 × 18.2/20.25 = 89.73, so margin = 6.27/basket).
+- Q13-Q16 demand at 96 averaged 19.14B (range 17.86B to 20.74B). At 90% capacity production (18.2B), we produce below average demand, enabling inventory drawdown.
+- Competitors at 95-99 average. At 96, we're mid-range - not the cheapest but not the most expensive.
+- Q14 proved 96 generates strong profit (+91.76B) when demand supports it.
+
+**Quantity: 18225870448 (90% of capacity)**
+- Critical change: Q15-Q16 showed that producing at full capacity (20.25B) while demand drops to 17.86-18.96B causes massive inventory buildup and -69B to -175B losses.
+- At 90% capacity (18.2B), production is below average demand at 96 (19.14B avg), so we draw down the 7.32B inventory rather than adding to it.
+- Inventory clearance math: if demand is 18B and we produce 18.2B, inventory grows by only 0.2B. If demand is 19B, inventory drops by 0.8B. Either way, no catastrophic buildup.
+- The 7.32B inventory at 0.426/basket/quarter holding cost = 3.12B/quarter, plus 3% loss = 0.22B × 88.23 = 19.4B/quarter in lost value. Reducing production stops this bleeding.
+- Revenue at 96 × 18.2B sold = 1,747B. Production cost at 90%: 85.23 × 18.2B + 2.5 × 18.2B² / 20.25B = 1,551B + 408B = 1,959B... wait, let me recalculate.
+- Actually production cost = 85.23 × q + (5.00/2) × q × q / K. At q = 18.2B: 85.23 × 18.2B + 2.5 × 18.2B × 18.2B / 20.25B = 1,551B + 2.5 × 331.24B / 20.25B = 1,551B + 2.5 × 16.36B = 1,551B + 40.9B = 1,592B.
+- Revenue: 96 × 18.2B = 1,747B. Gross margin: 1,747B - 1,592B = 155B. Minus fixed cost 118B, minus marketing 35B, minus holding ~3B = +(-1B). Roughly breakeven but STOPPING the inventory hemorrhage.
+- If demand is 19B (selling from inventory), revenue = 96 × 19B = 1,824B, much better.
+
+**Marketing: 35B VND**
+- 35B has been consistent and effective. Q10 showed 35B at 97 generated 22.2B demand. Q13-Q16 at 96 with 35B generated 17.86-20.74B demand.
+- Marketing cap at Q17: 3% of Q16 revenue = 3% × (96 × 18.3B) = 3% × 1,757B = 52.7B. So 35B is well within cap (66%).
+- Higher marketing (50-55B) was tested in versions 8 and rejected. Keep 35B.
+
+**Monitoring rules:**
+- If inventory drops below 3B and demand exceeds 19B: raise production to 95% capacity (19.24B) next quarter.
+- If inventory stays above 5B: reduce production to 85% capacity (17.2B) next quarter.
+- If demand at 96 drops below 17B for two consecutive quarters: lower price to 95.
+- If demand at 96 exceeds 20B: raise price to 97 next quarter.
+- Never produce above 95% capacity unless demand clearly exceeds capacity.
+- Never exceed 60% of marketing cap.
+
+**Expected outcome:**
+- Revenue: 96 × ~18.5B (sold from production + inventory) = ~1,776B VND
+- Production cost: ~1,592B VND
+- Fixed cost: 118B VND
+- Marketing: 35B VND
+- Holding cost: ~3B VND (declining as inventory clears)
+- Estimated profit: ~28B VND per quarter (positive, with inventory gradually clearing)
+- Key improvement: stopping the inventory accumulation that caused -175B in Q16. By producing 90% of capacity, we align production closer to actual demand levels while drawing down the 7.32B backlog over 4-5 quarters.

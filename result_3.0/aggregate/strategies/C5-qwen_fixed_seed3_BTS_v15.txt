@@ -1,0 +1,33 @@
+**STRATEGY (Version 13):**
+
+**Price: 100**
+Q17 at price 100 yielded +6.76B profit. Q18-Q20 at prices 99-98 yielded much less despite similar volumes. The 1-2 point price reduction destroys margin without meaningfully increasing demand. Competitors at 97-100 don't justify undercutting. Set price at 100 every quarter.
+
+**Quantity: 5,700,000,000 baskets (base level)**
+Demand pattern Q13-Q20: 5.54, 5.51, 6.18, 5.72, 5.72, 6.78, 5.59, 7.12B. Average 5.77B, minimum 5.51B. At 5.7B production:
+- Below minimum demand in most quarters → zero inventory
+- Captures ~95% of average demand
+- Marginal cost at 5.7B: 90.36 + 5.00×5.7/7.31 = 94.25 VND, margin ~5.75 VND at price 100
+- Q19 disaster lesson: producing 6.2B when demand was 5.59B created 389M inventory, costing -35.9B profit. Never chase demand spikes.
+
+**Adaptive rule:** If previous quarter demand exceeded 6.0B, produce 6.0B this quarter (not more). If previous quarter demand was below 5.5B, produce 5.5B. Otherwise stay at 5.7B. This captures upside in high-demand quarters while avoiding overproduction.
+
+**Marketing: 0 VND always.** Historical data conclusively shows marketing destroys profit.
+
+**Quarterly decision rules:**
+1. Price: always 100.
+2. Base production: 5.7B.
+3. If last quarter demand > 6.0B: produce 6.0B this quarter.
+4. If last quarter demand < 5.5B: produce 5.5B.
+5. If inventory > 100M at quarter end: reduce next quarter to 5.4B.
+6. Never produce above 6.0B.
+7. Never spend on marketing.
+
+**Expected outcome at 5.7B, price 100, zero marketing:**
+- Revenue: ~5.7B × 100 = 570B
+- Production cost: 90.36×5.7B + 2.5×5.7B²/7.31B = 515.1B + 11.1B = 526.2B
+- Fixed cost: 37.6B
+- Gross margin: 570 - 526.2 - 37.6 = 6.2B before interest
+- After interest (16.2B): approximately -10B
+
+This is conservative but avoids the catastrophic losses from overproduction. The adaptive rule allows capturing high-demand quarters without risking inventory buildup in low-demand quarters.

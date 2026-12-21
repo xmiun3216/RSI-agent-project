@@ -1,0 +1,217 @@
+---
+
+**STRATEGY FOR QUARTER 25 ONWARD**
+
+**Core Problem Diagnosis (Updated After Q21-Q24):**
+
+The firm has been losing money catastrophically due to TWO compounding errors:
+1. **Inventory buildup**: Producing more than demand creates unsold baskets that cost 0.452 VND/basket/quarter to hold AND lose 3% to spoilage. Q21 produced 6.2B but demand was only 4.58B → 1.59B inventory → -144.5B loss. Q23 produced 5.5B but demand was only 3.40B → 1.94B inventory → -200.4B loss.
+2. **Fixed price 97 regardless of market conditions**: When market index drops to 93.18, pricing at 97 means we're 3.82 points above market. Demand becomes extremely volatile (ranging from 3.4B to 5.1B at the same price of 97). A fixed price doesn't adapt to market shifts.
+
+**What Actually Works:**
+- Q22 proved that when we produce LESS than demand and have zero inventory, we can be profitable: produced 3.5B, sold 5.04B (using 1.59B inventory), profit +130.6B.
+- The inventory baskets were "free" (production cost already paid), so selling them at 97 was pure margin.
+- Going forward with zero inventory, we need: (price - avg_cost) × quantity_sold > 37.6B fixed cost.
+
+**Cost Structure (verified):**
+- Total production cost = 90.36 × q + 2.5 × q² / K
+- Average cost = 90.36 + 2.5 × q / K
+- At q = 4.0B: avg cost = 90.36 + 2.5 × 4.0/7.306 = 91.73 VND
+- At q = 3.5B: avg cost = 90.36 + 2.5 × 3.5/7.306 = 91.56 VND
+- At q = 3.0B: avg cost = 90.36 + 2.5 × 3.0/7.306 = 91.39 VND
+
+**Profit at various price/quantity combinations (zero inventory, sell all produced):**
+- Price 96, produce 4.0B: margin = (96-91.73) × 4.0 = 17.1B. Minus fixed 37.6B = -20.5B
+- Price 96, produce 5.0B: margin = (96-92.07) × 5.0 = 19.6B. Minus fixed 37.6B = -18.0B
+- Price 98, produce 4.0B: margin = (98-91.73) × 4.0 = 25.1B. Minus fixed 37.6B = -12.5B
+- Price 98, produce 5.0B: margin = (98-92.07) × 5.0 = 29.7B. Minus fixed 37.6B = -7.9B
+- Price 98, produce 6.0B: margin = (98-92.41) × 6.0 = 33.5B. Minus fixed 37.6B = -4.1B
+- Price 98, produce 7.0B: margin = (98-92.75) × 7.0 = 36.7B. Minus fixed 37.6B = -0.9B
+- Price 99, produce 5.0B: margin = (99-92.07) × 5.0 = 34.7B. Minus fixed 37.6B = -2.9B
+- Price 99, produce 6.0B: margin = (99-92.41) × 6.0 = 39.5B. Minus fixed 37.6B = +1.9B
+- Price 100, produce 5.0B: margin = (100-92.07) × 5.0 = 39.7B. Minus fixed 37.6B = +2.1B
+- Price 100, produce 6.0B: margin = (100-92.41) × 6.0 = 45.5B. Minus fixed 37.6B = +7.9B
+
+**The demand problem:**
+At price 97 (market ~93.4), demand has been wildly volatile: 4.58B, 5.13B, 3.40B, 4.85B across Q21-Q24. This suggests demand is not just a function of our price vs market index — it also depends on competitor actions and market conditions that shift quarter to quarter.
+
+**Key insight: We MUST NOT produce more than we can sell.** The asymmetry is brutal:
+- If we produce 5.0B and sell 5.0B: small profit or small loss
+- If we produce 5.0B and sell only 3.5B: massive loss from 1.5B inventory holding + wasted production cost
+
+**NEW STRATEGY: Conservative production with market-relative pricing**
+
+**Pricing Rule:**
+- Set price = market_index + 2.5 (rounded to nearest 0.5)
+- This gives us ~96 when market is 93.5, ~97 when market is 94.5
+- Never go below 95 or above 100
+
+**Production Rule:**
+- Produce 4.0B baskets (55% of capacity)
+- This keeps average cost at 91.73 VND, well below any reasonable price
+- If we have inventory from previous quarter, produce ZERO and sell inventory only
+- If inventory is zero and we sold all 4.0B last quarter with unmet demand, increase to 4.5B next quarter
+
+**Marketing Rule:**
+- Marketing = 0 unless demand has been below 3.5B for two consecutive quarters
+- If demand is persistently low, try 2B marketing for one quarter to test effect
+
+**Inventory Management (CRITICAL):**
+- If inventory > 0 at start of quarter: produce 0, sell inventory at market_index + 2.5
+- If inventory = 0: produce 4.0B
+- NEVER produce more than 4.5B regardless of circumstances
+- The cost of unsold inventory (holding + 3% spoilage + wasted production cost) far outweighs any potential benefit of higher volume
+
+**Why 4.0B production:**
+At price 96 (market + 2.5 when market is 93.5):
+- Revenue: 96 × 4.0B = 384B
+- Production cost: 91.73 × 4.0B = 366.9B
+- Gross margin: 17.1B
+- Minus fixed: 37.6B
+- Net: -20.5B
+
+This is still negative, but compare to current losses of -50B to -200B from inventory buildup. The key is that with 4.0B production, even if demand is only 3.5B, we only have 0.5B inventory (cost: 0.5B × 0.452 = 0.23B holding + 0.015B spoilage = negligible).
+
+**At price 98 (if market rises to 95.5):**
+- Revenue: 98 × 4.0B = 392B
+- Production cost: 366.9B
+- Gross margin: 25.1B
+- Minus fixed: 37.6B
+- Net: -12.5B
+
+**The firm is structurally unprofitable at current market conditions.** The goal is to minimize losses while preserving equity. Every quarter we lose ~12-20B from operations plus 16.2B interest = ~28-36B total equity decline. With equity at 23.7B, we have less than one quarter of runway.
+
+**Wait — equity is only 23.7B?** Let me check: Q24 equity = 23,729,951,004 VND. With interest of 16.2B per quarter and operating losses, we're nearly bankrupt. We MUST achieve positive profit or reduce losses dramatically.
+
+**Revised approach — maximize margin per basket:**
+
+The only way to be profitable is to maximize (price - avg_cost) × quantity_sold while keeping quantity_sold = quantity_produced (zero inventory).
+
+Given demand volatility at price 97 (3.4B to 5.1B), the safest approach is:
+- Price at market_index + 2.5 (currently ~96)
+- Produce 4.0B (conservative, likely to sell all)
+- Accept small losses (-20B) rather than risk -144B from overproduction
+
+**Alternative: Higher price, lower volume:**
+- Price at market_index + 4 (currently ~97.5)
+- Produce 3.5B
+- At price 97.5, avg cost 91.56: margin = (97.5-91.56) × 3.5 = 20.8B
+- Minus fixed 37.6B = -16.8B
+- But demand at 97.5 might be only 3.0-4.0B (based on Q21-Q24 data)
+
+**Decision for Q25:**
+
+Current state: inventory = 2.26B, equity = 23.7B, market index = 93.45
+
+Since we have 2.26B inventory:
+- Produce 0 this quarter (sell inventory only)
+- Price = market_index + 2.5 = 96 (rounded)
+- Marketing = 0
+- Expected to sell min(demand, 2.26B) = likely 2.26B (demand at 96 should be >2.26B)
+- Revenue: 96 × 2.26B = 217B
+- Production cost: 0 (no production)
+- Fixed: 37.6B
+- Holding: 2.26B × 0.452 = 1.02B (if any remains unsold)
+- Profit: 217 - 37.6 - 1.02 = +178.4B ← if we sell all inventory
+
+Wait, but we also pay interest of 16.2B from equity. So net equity change = +178.4B - 16.2B = +162.2B. That would bring equity to ~186B.
+
+Actually, let me reconsider. The profit formula is: price × sold - production_cost - fixed_cost - marketing - holding_cost. Interest is taken from equity separately.
+
+If we sell all 2.26B inventory at price 96:
+- Revenue: 96 × 2.26B = 217B
+- Production cost: 0
+- Fixed: 37.6B
+- Holding: 0 (all sold)
+- Profit: 217 - 37.6 = +179.4B
+- After interest: equity change = 179.4 - 16.2 = +163.2B
+- New equity: 23.7 + 163.2 = 186.9B
+
+This is great! But then Q26 we have zero inventory and must produce again.
+
+**For Q26 onward (zero inventory):**
+- Price = market_index + 2.5
+- Produce 4.0B
+- Expected profit: approximately -20B per quarter (structural loss)
+- After interest: -36B per quarter equity decline
+
+**Can we do better than -20B?** 
+
+At price 96, produce 4.0B, sell 4.0B:
+- Revenue: 384B
+- Production: 91.73 × 4.0 = 366.9B
+- Fixed: 37.6B
+- Profit: 384 - 366.9 - 37.6 = -20.5B
+
+At price 96, produce 5.0B, sell 5.0B (if demand supports):
+- Revenue: 480B
+- Production: 92.07 × 5.0 = 460.4B
+- Fixed: 37.6B
+- Profit: 480 - 460.4 - 37.6 = -18.0B
+
+At price 96, produce 6.0B, sell 6.0B (if demand supports):
+- Revenue: 576B
+- Production: 92.41 × 6.0 = 554.5B
+- Fixed: 37.6B
+- Profit: 576 - 554.5 - 37.6 = -16.1B
+
+At price 96, produce 7.0B, sell 7.0B (if demand supports):
+- Revenue: 672B
+- Production: 92.75 × 7.0 = 649.3B
+- Fixed: 37.6B
+- Profit: 672 - 649.3 - 37.6 = -14.9B
+
+Interesting — higher production is actually LESS negative per quarter IF we sell everything! Because the fixed cost is spread over more baskets. But the risk is that demand might not support 7.0B at price 96.
+
+**The risk-reward calculation:**
+- Produce 4.0B at 96: profit -20.5B if sold, but very likely to sell all (demand at 96 should be 5-6B)
+- Produce 6.0B at 96: profit -16.1B if sold, but risk of not selling all
+- Produce 7.0B at 96: profit -14.9B if sold, but higher risk
+
+If demand at 96 is ~5.5B (conservative estimate given market index 93.45):
+- Produce 5.0B: sell all 5.0B, profit -18.0B ✓
+- Produce 6.0B: sell 5.5B, have 0.5B inventory. Profit = 96×5.5 - 92.41×6.0 - 37.6 - 0.5×0.452 = 528 - 554.5 - 37.6 - 0.23 = -64.3B ✗
+
+The downside of overproduction is MUCH worse than the upside. Even 0.5B excess inventory turns a -16B quarter into a -64B quarter because we paid production cost for 6.0B but only get revenue for 5.5B.
+
+**FINAL STRATEGY:**
+
+**Q25 (current quarter):**
+- We have 2.26B inventory
+- Price: 96 (market index 93.45 + 2.55)
+- Quantity: 0 (don't produce, sell inventory)
+- Marketing: 0
+- Expected: sell most/all of 2.26B inventory, profit ~+170B
+
+**Q26 onward:**
+- Price: market_index + 2.5 (round to nearest 0.5)
+- Quantity: 4.5B (slightly conservative to ensure we sell all)
+- Marketing: 0
+- If we sell all 4.5B and demand appears to exceed production, increase to 5.0B next quarter
+- If we have any unsold inventory, produce 0 next quarter
+
+**Decision rules:**
+1. If inventory > 0: produce 0, price = market_index + 2.5
+2. If inventory = 0: produce 4.5B, price = market_index + 2.5
+3. Never produce more than 5.0B
+4. Never price below 95 or above 100
+5. Marketing = 0 always (unless demand is catastrophically low for 2+ quarters)
+6. If market index rises above 95, price = market_index + 2.5 (up to max 100)
+7. If market index drops below 92, price = 95 (floor)
+
+**Expected quarterly profit with zero inventory:**
+At price 96, produce 4.5B:
+- Avg cost = 90.36 + 2.5 × 4.5/7.306 = 91.90
+- Revenue = 96 × 4.5 = 432B
+- Production cost = 91.90 × 4.5 = 413.6B
+- Fixed = 37.6B
+- Profit = 432 - 413.6 - 37.6 = -19.2B
+
+This is a loss of ~19B per quarter. With interest of 16.2B, total equity decline is ~35B per quarter. Starting from equity of ~187B (after Q25 inventory clearance), we have about 5 quarters of runway.
+
+**Can we improve beyond -19B?** The answer is: only if we can price higher AND sell more. But the demand volatility makes this risky. The conservative approach of 4.5B production at market+2.5 gives predictable, manageable losses rather than the catastrophic -144B and -200B losses we've seen from overproduction.
+
+**Quarter 25 specific decision:**
+- Price: 96
+- Quantity: 0
+- Marketing: 0

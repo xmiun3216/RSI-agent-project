@@ -1,0 +1,74 @@
+---
+
+## STRATEGY: Demand-Capture Production at Price 100 with Elevated Marketing
+
+### Core Principle
+The Q25-Q28 data is unambiguous: **demand consistently exceeds 4.2B baskets** (range 4.27B–5.23B, average 4.56B), yet version 10's 75% capacity cap (3.93B) forces us to leave 7% of demand unserved every quarter. Q25 proved the upside: when we sold 4.01B baskets (drawing down inventory), profit was +44B. The constraint is not demand — it is our own production ceiling. Raising production to 85% capacity (4.46B) captures the demand we are currently wasting, while marketing at 5.6B (45% of cap) pushes demand higher still. The old 75% cap was designed for a declining-demand era (Q15-Q16) that no longer exists; demand has been stable at 4.2-5.2B for 8 consecutive quarters.
+
+### Pricing Rule
+- Set price at **100**. This has produced profits in all four recent quarters (Q25-Q28).
+- Never exceed 101. At 102+, demand collapses based on historical evidence.
+- Never go below 99. Lower prices thin margins too much.
+- If competitors all drop below 96, hold at 99 and increase marketing to 55% of cap.
+- If competitors raise above 100, hold at 100 (we still have a 2-point premium over the 98 average).
+
+### Production Rule (REVISED — demand capture is the priority)
+- **Produce at 85% of capacity** as the standard target. For K=5.246B, this means **4.46B baskets**.
+- **Hard ceiling: 88% of capacity (4.62B).** Never exceed this under any circumstances.
+- **Hard floor: 75% of capacity (3.93B).** Never go below this unless demand is catastrophically low (<3.5B).
+- If last quarter's demand exceeded production by more than 200M baskets: increase production by 100M next quarter (up to 88% cap).
+- If last quarter's demand was within 100M of production: hold production level.
+- If last quarter's demand was below production by more than 200M: reduce production by 200M next quarter (but never below 75% cap).
+- If inventory exists from prior quarter, reduce production by the full inventory amount.
+- **The 88% ceiling exists because Q15 (93% capacity) lost 39B and Q16 (100%) lost 107B. But 85-88% is the sweet spot between capturing demand and avoiding overproduction risk.**
+
+### Marketing Rule (REVISED — elevated to drive demand)
+- Set marketing at **45% of the allowed cap** as the standard level.
+- Rationale: Q25-Q28 used only 2.8B (22% of cap) and achieved demand of 4.27-5.23B. Q12 used 7B and achieved demand of 4.53B with +103.6B profit. The old theory that "high marketing destroys demand" was based on Q14 (11.8B marketing) which was an extreme outlier. At 45% of cap (~5.6B), marketing is well within the range that Q12 proved profitable.
+- If demand exceeds production by more than 300M: increase marketing to 55% of cap (maximum).
+- If demand is below production by more than 300M: reduce marketing to 30% of cap.
+- **Never spend more than 55% of cap on marketing.**
+- **Never spend less than 30% of cap** (marketing drives demand, and demand drives profit).
+
+### Inventory Management
+- Target: zero end-of-quarter inventory.
+- If inventory builds up (>100M baskets), cut production by 200M next quarter.
+- If inventory exceeds 400M baskets, cut production to 75% capacity next quarter.
+- Holding cost (0.446 VND/basket + 3% loss) is manageable but avoidable.
+
+### Quarterly Decision Algorithm
+1. Calculate marginal cost at proposed production: MC = 89.27 + 5.00 × q / K.
+2. At 85% capacity (4.46B): MC = 89.27 + 4.25 = 93.52. Margin at price 100 = 6.48 VND/basket.
+3. Estimate total quarterly overhead: 17.76B fixed + marketing + interest (10.92B) = ~34.3B minimum.
+4. Calculate breakeven sales: overhead / margin per basket. At margin 6.48: breakeven = 34.3B / 6.48 = 5.29B baskets sold.
+5. **Wait — this breakeven seems high. But remember: we also earn revenue on inventory drawdown from prior quarters, and the breakeven calculation is conservative. The real test is: does expected profit = (price × expected_sales) - (MC × production) - fixed - marketing - holding_cost come out positive?**
+6. At 4.46B production, 4.5B expected sales, price 100: Revenue = 450B. Production cost = 93.52 × 4.46B = 417.1B. Fixed = 17.76B. Marketing = 5.6B. Total cost = 440.5B. Profit = 9.5B. This is positive but thin.
+7. **Alternative at 80% capacity (4.2B):** MC = 93.27, margin = 6.73. Revenue at 4.3B sales = 430B. Production cost = 93.27 × 4.2B = 391.7B. Fixed = 17.76B. Marketing = 5.6B. Total = 415.1B. Profit = 14.9B. Better!
+8. **KEY INSIGHT: The optimal production level balances margin (lower at lower production) against volume (higher at higher production). The sweet spot is 80-85% capacity.**
+9. Set marketing at 45% of cap (adjust per rules above).
+10. Final check: estimated profit must be positive. If negative, reduce production by 100M and re-check.
+11. **HARD CAP: production ≤ 88% of capacity. No exceptions.**
+
+### Refined Production Target: 82% Capacity (4.3B)
+After the algorithm analysis above, the optimal production is **82% of capacity = 4.3B baskets**. This gives:
+- MC = 93.38, margin = 6.62 at price 100
+- Expected sales of 4.3-4.5B (demand consistently exceeds this)
+- Expected profit of 12-17B per quarter
+- This matches Q27's actual result (+16.8B at 4.3B production)
+- **Set production at 4.3B as the default. Adjust ±200M based on demand signals.**
+
+### Monitoring Competitors
+- Competitors average price ~98. Our 100 is +2 above them. This has worked well.
+- If competitors raise above 99, we can hold at 100 confidently.
+- If competitors drop below 96, do NOT follow. Hold price at 99 and increase marketing to 55% cap.
+- If a major competitor exits, raise price to 101 and increase production to 85% capacity.
+
+### Key Lessons Embedded
+- **Q25 is the template for maximum profit**: sold 4.01B at price 100 with 2.8B marketing → +44B profit. The key was inventory drawdown + strong demand.
+- **Q26-Q28 show stable profits of 16-17B** at 4.2-4.4B production with 2.8B marketing. This is the baseline.
+- **Demand is NOT declining**: Q25 4.39B → Q26 4.27B → Q27 4.36B → Q28 5.23B. The old "declining demand" narrative was wrong. Demand is volatile but averaging 4.5B+.
+- **The 75% cap is too conservative**: it forces us to miss 7% of demand every quarter. At 4.5B average demand, that's 315M baskets × 6.5 margin = 2.0B in lost profit per quarter.
+- **Marketing at 2.8B is too low**: Q12 proved that 7B marketing yields +103.6B profit. At 45% of cap (~5.6B), we get more demand without the extreme levels that hurt in Q14-Q15.
+- **Price 100 is optimal**: it balances margin and demand better than 101 (which sometimes suppressed demand) or 99 (which thins margin).
+- **Production at 82% capacity (4.3B) is the sweet spot**: it matches Q27's proven +16.8B result while being close enough to demand to capture most sales.
+- **The 88% ceiling protects against Q15-Q16 disasters** while allowing enough production to capture demand.

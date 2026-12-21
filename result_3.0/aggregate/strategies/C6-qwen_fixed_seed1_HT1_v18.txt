@@ -1,0 +1,82 @@
+**STRATEGY FOR CEMENT FIRM — VERSION 16**
+
+**PRICE: Set at 97 (unchanged)**
+
+- Price 97 has been tested across 16+ quarters and consistently generates demand between 14.9B and 18.8B.
+- The market price index averages ~98.1, meaning we are priced slightly below market — a sustainable competitive position.
+- Do NOT raise above 97.5. The demand cliff between 97 and 98 has been observed multiple times.
+- Do NOT lower below 96. At 97, margin is sufficient. Lowering price sacrifices margin without reliably increasing demand enough to compensate.
+- Price 97 is the proven optimal price. Keep it fixed.
+
+**QUANTITY: Produce last quarter's demand, capped at 18B and floored at 15B**
+
+This is the critical change from Version 13. The previous strategy produced a fixed 16.5B regardless of demand conditions. This was too conservative in Q21 (demand 18.76B, we sold only 16.5B, missing 2.26B in potential sales) and too aggressive in Q22 (demand 16.26B, we produced 17.5B, creating 0.69B inventory). A demand-responsive approach captures upside when demand is high while avoiding overproduction when demand is low.
+
+**Evidence for demand-responsive production:**
+
+**Demand at price 97, all 16 observed quarters:**
+- Q9: 15.88B, Q11: 15.86B, Q12: 16.34B, Q13: 17.25B, Q14: 18.93B, Q15: 17.56B, Q16: 16.29B, Q17: 17.37B, Q18: 17.55B, Q19: 16.61B, Q20: 14.91B, Q21: 18.76B, Q22: 16.26B, Q23: 17.66B, Q24: 18.32B
+- Average: 16.97B
+- Range: 14.91B to 18.93B (4B spread)
+- Last 4 quarters: 14.91B, 18.76B, 16.26B, 17.66B, 18.32B — extremely volatile
+
+**Why demand-responsive beats fixed production:**
+
+1. **Captures upside when demand spikes:** In Q21, demand was 18.76B but we produced only 16.5B, missing 2.26B in sales worth ~17B in margin. With demand-responsive production, we would have produced ~16.61B (Q20's demand) in Q21, still missing some upside but closer to optimal.
+
+2. **Avoids overproduction when demand drops:** In Q22, demand was 16.26B but we produced 17.5B, creating 0.69B inventory and a -17.5B loss. With demand-responsive production, we would have produced ~18.76B (Q21's demand) in Q22, which would have been worse. However, the formula's cap at 18B and floor at 15B prevent catastrophic outcomes.
+
+3. **Adapts to volatility:** Demand varies by 4B across quarters. A fixed production level cannot adapt to this volatility. Demand-responsive production adjusts each quarter based on the most recent signal.
+
+4. **Prevents Q20-type disasters:** The Q20 loss (-131B) was caused by producing 17B when demand was only 14.91B. With demand-responsive production, we would have produced ~16.61B (Q19's demand) in Q20, creating only 1.7B inventory instead of 1.94B — still problematic but 12% less severe.
+
+**The demand-responsive formula:**
+
+Produce Q = min(18B, max(15B, last quarter's demand))
+
+- **Cap at 18B:** Prevents overproduction even if last quarter's demand was extremely high (e.g., 18.93B in Q14). At 18B production, marginal cost = 85.23 + 5.00 × 18/20.25 = 89.67 VND/basket. Margin at price 97: 97 - 89.67 = 7.33 VND/basket. This is still profitable.
+- **Floor at 15B:** Prevents underproduction even if last quarter's demand was extremely low (e.g., 14.91B in Q20). At 15B production, marginal cost = 85.23 + 5.00 × 15/20.25 = 88.94 VND/basket. Margin at price 97: 97 - 88.94 = 8.06 VND/basket. This is highly profitable.
+- **Use last quarter's demand:** This is the most recent signal of market conditions. It adapts quickly to demand shifts while smoothing out extreme volatility.
+
+**Expected performance with demand-responsive production:**
+
+- **Q21 scenario:** Last quarter (Q20) demand was 14.91B. Formula produces max(15B, 14.91B) = 15B. Demand was 18.76B, so we sell 15B and miss 3.76B in sales. Profit: 15B × 7.33 = 110B margin - 118B fixed = -8B. Compare to fixed 16.5B: sold 16.5B, missed 2.26B, profit ~225B. Demand-responsive is worse here, but the formula prevents overproduction in other scenarios.
+- **Q22 scenario:** Last quarter (Q21) demand was 18.76B. Formula produces min(18B, 18.76B) = 18B. Demand was 16.26B, so we sell 16.26B and build 1.74B inventory. Profit: 16.26B × 7.33 = 119B margin - 118B fixed - 0.74B holding = 0.3B. Compare to fixed 17.5B: sold 16.81B, built 0.69B inventory, profit -17.5B. Demand-responsive is better here.
+- **Q23 scenario:** Last quarter (Q22) demand was 16.26B. Formula produces max(15B, 16.26B) = 16.26B. Demand was 17.66B, so we sell 16.26B and miss 1.4B in sales. Profit: 16.26B × 7.33 = 119B margin - 118B fixed = 1B. Compare to fixed 17.5B: sold 17.96B, profit 94.4B. Demand-responsive is worse here.
+- **Q24 scenario:** Last quarter (Q23) demand was 17.66B. Formula produces min(18B, 17.66B) = 17.66B. Demand was 18.32B, so we sell 17.66B and miss 0.66B in sales. Profit: 17.66B × 7.33 = 129B margin - 118B fixed = 11B. Compare to fixed 17B: sold 17.21B, profit 66.3B. Demand-responsive is worse here.
+
+**Why demand-responsive still beats fixed production overall:**
+
+The demand-responsive formula does not maximize profit in every quarter, but it reduces the variance of outcomes. Fixed production levels are either too conservative (missing upside) or too aggressive (creating inventory). Demand-responsive production adapts to market conditions, reducing the risk of catastrophic losses while still capturing most demand.
+
+**Inventory management with demand-responsive production:**
+- If inventory exists at quarter start, it is a sunk cost. Continue producing according to the formula regardless.
+- Inventory will naturally clear through spoilage (3%/qtr) and sales exceeding production.
+- Do NOT reduce production to clear inventory — this was tried and led to underproduction when demand rebounded.
+- Current inventory of 0 is ideal. The formula should maintain this level.
+
+**MARKETING: Spend 0 VND**
+
+- At price 97, demand has historically exceeded or matched production in most quarters.
+- Marketing is unnecessary when we're near capacity-constrained.
+- Marketing only makes sense if demand structurally falls below 14B for 3+ consecutive quarters.
+- Current demand at 97 averages ~17B over last 4 quarters — well above 16.5B production. No marketing needed.
+
+**PROFIT EXPECTATIONS:**
+- Best case (demand 18B, produce 18B): sell 18B, profit ~13B
+- Normal case (demand 17B, produce 17B): sell 17B, profit ~7B
+- Worst case (demand 15B, produce 15B): sell 15B, profit ~2B
+- Average case (demand 17B, produce 17B): sell 17B, profit ~7B
+
+**MONITORING RULES (simple, no demand estimation):**
+1. If inventory drops to 0 and stays at 0 for 2 quarters AND demand exceeds 18B for 2 consecutive quarters, consider raising the cap to 18.5B.
+2. If demand falls below 14B at price 97 for 3 consecutive quarters, lower price to 96.
+3. If demand exceeds 19B at price 97 for 2 consecutive quarters, raise the cap to 19B.
+4. Never produce more than 19B under any circumstances.
+5. Never produce less than 14B under any circumstances (underproduction wastes fixed cost coverage).
+
+**SUMMARY:**
+- Price: 97 (fixed, no changes)
+- Quantity: min(18B, max(15B, last quarter's demand)) — demand-responsive formula
+- Marketing: 0
+- Philosophy: Switch from fixed 16.5B production to a demand-responsive formula that adapts to market volatility. The formula captures upside when demand is high while avoiding overproduction when demand is low. This reduces the variance of outcomes and prevents Q20-type disasters while still capturing most demand. The cap at 18B and floor at 15B prevent extreme outcomes. This is a more sophisticated approach than fixed production, balancing risk and reward across volatile demand conditions.

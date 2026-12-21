@@ -1,0 +1,64 @@
+---
+
+**STRATEGY (Version 4)**
+
+**Core principle: Match production to actual demand. Never overproduce. Price at 99 with moderate marketing to maximize profit per basket sold.**
+
+**Evidence from Q5-Q8:**
+- Q7 at price 99 with 35B marketing was the most profitable quarter (164.6B profit) despite producing only 17.5B.
+- Q6 at price 103 was catastrophic (-336B) due to demand collapse and massive inventory buildup.
+- Q8 at price 100 with full capacity production lost -31.2B because 4.3B baskets went to inventory (holding costs + 3% loss).
+- Demand at price 99-100 with moderate marketing consistently falls in the 18-19B range, well below capacity of 20.25B.
+- Producing at full capacity when demand is only 18-19B creates 1-4B in unsold inventory, which costs 0.426 VND/basket/quarter to hold and loses 3% per quarter.
+
+**Price:**
+- Set price at 99. This is the sweet spot identified in Q7 (best profit quarter).
+- At price 99, margin per basket is approximately 99 - 85.23 - (5.00 × 18.5B / 20.25B) = 99 - 85.23 - 4.57 = ~9.20 VND per basket at 18.5B production.
+- Do NOT exceed 100. Q6 proved demand collapses above 101.
+- Do NOT go below 97. Q3 showed margins too thin at lower prices.
+- If demand at 99 exceeds 19.5B for two consecutive quarters, raise to 100.
+- If demand at 99 drops below 17B, lower to 97.
+
+**Quantity:**
+- Produce to match expected demand, NOT full capacity. Target production = expected demand for the quarter.
+- Based on observed demand at price 99 with moderate marketing: produce approximately 18,500,000,000 baskets (18.5B).
+- If inventory exists from prior quarter, reduce production by the inventory amount. For example, if inventory is 2B, produce 16.5B.
+- Never produce more than expected demand + 500M buffer. Excess inventory is pure loss.
+- If demand has been consistently below 17B for two quarters, reduce production to 16B.
+
+**Marketing:**
+- Set marketing at 20,000,000,000 VND (20B). This is below the 35B that worked in Q7 but should still support demand near 18-19B.
+- Rationale: Q7 used 35B marketing and got 18.35B demand. Q5 used 58.9B marketing and got 20.05B demand at price 101. The marginal return on marketing above 35B is very low. At 20B, we save 15B vs Q7 while likely maintaining similar demand since demand seems driven more by price than marketing at this level.
+- If demand drops below 17B at 20B marketing, increase to 30B next quarter.
+- If demand stays above 18.5B at 20B marketing, hold at 20B.
+- Never exceed 35B marketing. The extra spend does not generate proportional demand increases.
+
+**Inventory management:**
+- If inventory at start of quarter exceeds 1B baskets, reduce production by that inventory amount (sell from inventory first).
+- If inventory exceeds 3B, reduce production to 15B to aggressively draw down.
+- Holding cost of 0.426 VND/basket/quarter plus 3% loss means every basket of excess inventory costs approximately 0.72 VND total per quarter (holding + expected loss). On 4B excess baskets, that is ~2.9B VND lost per quarter.
+
+**Expected profit calculation:**
+- At price 99, producing 18.5B, selling 18.5B:
+  - Revenue: 99 × 18.5B = 1,831.5B
+  - Production cost: 85.23 × 18.5B + (5.00/2) × 18.5B × 18.5B / 20.25B = 1,576.8B + 42.3B = 1,619.1B
+  - Fixed cost: 118.1B
+  - Marketing: 20B
+  - Holding cost: ~0 (no excess inventory)
+  - Gross profit: 1,831.5 - 1,619.1 - 118.1 - 20 = ~74.3B
+  - After interest (10.6B) and tax (20% of positive profit after interest): ~74.3 - 10.6 = 63.7B, tax = 12.7B, net = ~51B
+- This is conservative but positive. Compare to Q8's -31.2B loss from overproduction.
+
+**Decision rules each quarter:**
+1. Calculate expected demand based on last quarter's demand at similar price/marketing.
+2. Produce min(expected demand, capacity) minus any existing inventory.
+3. Set price at 99 unless rules above trigger a change.
+4. Set marketing at 20B unless rules above trigger a change.
+5. If inventory would be zero and demand exceeded production by more than 1B, increase production by 1B next quarter.
+6. Never let inventory exceed 2B baskets. If projected inventory > 2B, cut production.
+
+**Key differences from Version 1:**
+- Version 1 produced at full capacity (20.25B) assuming demand would fill it. Reality: demand at price 99-101 is only 18-19B.
+- Version 1 used 30B marketing as default. We use 20B to test if less marketing still supports demand.
+- Version 1 targeted price 101. We target 99, which produced the best single-quarter result.
+- Version 1 did not account for inventory holding costs and 3% loss. We actively manage inventory to near zero.

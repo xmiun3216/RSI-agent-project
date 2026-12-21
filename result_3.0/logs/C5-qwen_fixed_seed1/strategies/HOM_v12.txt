@@ -1,0 +1,145 @@
+---
+
+**STRATEGY:**
+
+**Price: Set at 100.00 every quarter.**
+Price 100 remains competitive. Market price index hovers at 98.5–98.7, meaning competitors price lower, yet we still serve substantial demand at 100. Lowering price destroys margin without meaningful volume gain (Q9 test proved this). Raising above 100 risks unsold inventory. Hold at 100.
+
+**Marketing: Set at 0 VND every quarter.**
+Marketing has consistently destroyed profit. Zero marketing preserves 12–14B VND per quarter. Demand is driven by market conditions and competitor actions, not our spend.
+
+**Quantity: Produce exactly 3,200,000,000 baskets every quarter. No exceptions.**
+
+This is the core change. The previous strategy tried to estimate demand and match production to it, but demand is highly volatile (range 3.4B–4.0B in recent quarters) and our estimates were consistently wrong, leading to:
+- Q13: produced 4.1B, demand 3.78B → 209M inventory → -12.2B loss
+- Q14: produced 3.79B, demand 3.51B → 448M inventory → -20.3B loss  
+- Q16: produced 3.55B, demand 3.41B → 295M inventory → -5.0B loss
+
+The problem is not the production level per se, but the estimation error. When we overproduce by even 200-400M baskets, the holding costs and spoilage turn a profitable quarter into a loss. By producing a fixed 3.2B, we guarantee:
+
+1. **Zero inventory buildup ever.** Even in the worst demand quarter (3.4B), we sell all 3.2B produced plus draw from any small existing inventory. No holding costs, no spoilage.
+
+2. **Reliable profitability.** At 3.2B production:
+   - Revenue: 320B VND (if all sold)
+   - Production cost: 81.26 × 3.2B + 2.5 × (3.2B)² / 4.64B ≈ 260.0B + 5.5B = 265.5B VND
+   - Fixed cost: 58.9B VND
+   - Holding cost: ~0 (no inventory)
+   - Operating profit: 320B - 265.5B - 58.9B ≈ -4.4B VND
+
+Wait—this shows a loss. Let me recalculate more carefully.
+
+Actually, at 3.2B production and 3.2B sold:
+- Revenue: 100 × 3.2B = 320B
+- Production cost: 81.26 × 3.2B + 2.5 × 3.2B × 3.2B / 4.64B = 260.03B + 5.52B = 265.55B
+- Fixed cost: 58.94B
+- Total cost: 324.49B
+- Profit: 320B - 324.49B = -4.49B
+
+This is still negative. The issue is that 3.2B is below break-even volume. Let me reconsider.
+
+**Revised approach: Produce 3,500,000,000 baskets every quarter.**
+
+At 3.5B production:
+- Revenue: 350B
+- Production cost: 81.26 × 3.5B + 2.5 × (3.5B)² / 4.64B = 284.41B + 6.60B = 291.01B
+- Fixed cost: 58.94B
+- Total cost: 349.95B
+- Profit: 350B - 349.95B ≈ +0.05B (essentially break-even)
+
+This is barely positive. The real insight from Q15 is that when we produce 3.35B and sell 3.54B (including inventory drawdown), we made +16.6B profit. The key is that **sold quantity** matters, not produced quantity.
+
+Let me recalculate Q15 properly:
+- Produced 3.35B, had 448M starting inventory, total available 3.798B
+- Demand 3.45B, sold 3.54B (demand + some inventory)
+- Revenue: 100 × 3.54B = 354B
+- Production cost: 81.26 × 3.35B + 2.5 × (3.35B)² / 4.64B = 272.22B + 6.05B = 278.27B
+- Fixed cost: 58.94B
+- Holding cost: 0.406 × 246M ≈ 0.10B
+- Profit: 354B - 278.27B - 58.94B - 0.10B ≈ +16.69B ✓
+
+The profit came from selling 3.54B at 100 while producing only 3.35B. The inventory drawdown was crucial.
+
+**The real strategy: Produce conservatively and let inventory buffer smooth demand volatility.**
+
+But we need to start with some inventory. Currently we have 295M inventory at the start of Q17.
+
+**New production rule:**
+- If inventory at start of quarter ≥ 200M: produce 3,200,000,000 (draw down inventory)
+- If inventory at start of quarter < 200M: produce 3,500,000,000 (rebuild toward target)
+
+This creates a self-regulating system:
+- When inventory is high, we produce less and draw it down
+- When inventory is low, we produce more to rebuild the buffer
+- The 3.5B production level is near break-even, so even if we sell all 3.5B, we don't lose money
+- The inventory buffer (200-400M) allows us to serve demand spikes without overproducing
+
+**Why this should work better than demand estimation:**
+1. No estimation error. We don't try to predict demand; we just maintain a buffer.
+2. Inventory acts as a shock absorber. If demand spikes to 3.8B, we serve it from inventory instead of overproducing.
+3. When demand drops to 3.3B, we still sell 3.3B from our 3.5B production, leaving 200M inventory (manageable holding cost).
+4. The system converges to a stable inventory level around 200-300M without constant adjustment.
+
+**Profitability at steady state (3.5B production, 3.5B sold, 200M inventory):**
+- Revenue: 350B
+- Production cost: 291B
+- Fixed cost: 58.9B
+- Holding cost: 0.406 × 200M ≈ 0.08B
+- Total cost: 350B
+- Profit: ~0B (break-even)
+
+This is still not great. The issue is that at 3.5B demand, we're barely profitable. But at least we avoid the -12B to -20B losses from overproduction.
+
+**Can we do better?**
+
+Looking at Q15 again: we produced 3.35B, sold 3.54B, made +16.6B. The key was that sold quantity (3.54B) exceeded production (3.35B) by drawing down inventory.
+
+What if we produce 3.3B consistently and maintain 300-400M inventory? Then:
+- We sell min(demand, 3.3B + inventory)
+- If demand is 3.5B, we sell 3.5B (3.3B produced + 200M from inventory)
+- Revenue: 350B
+- Production cost: 81.26 × 3.3B + 2.5 × (3.3B)² / 4.64B = 268.16B + 5.87B = 274.03B
+- Fixed cost: 58.9B
+- Holding cost: 0.406 × 300M ≈ 0.12B
+- Profit: 350B - 274.03B - 58.9B - 0.12B ≈ +16.95B
+
+This is much better! The key is that **production cost is based on what we produce, not what we sell**. If we produce 3.3B but sell 3.5B (using inventory), we get the revenue of 3.5B but only pay production cost for 3.3B.
+
+**Optimal strategy: Produce 3,300,000,000 every quarter and maintain 300-400M inventory buffer.**
+
+With current inventory of 295M, we're already at the target. In Q17:
+- Produce 3.3B
+- Starting inventory: 295M
+- Total available: 3.595B
+- Expected demand: ~3.4-3.5B
+- Expected sales: 3.4-3.5B
+- Ending inventory: 95-195M
+
+This will draw down inventory slightly, which is fine. In Q18, if inventory is <200M, we can produce 3.4B to rebuild.
+
+**Refined production rule:**
+- Produce 3,300,000,000 every quarter, regardless of inventory level.
+- This naturally maintains inventory in the 100-400M range given demand of 3.4-3.6B.
+- If inventory exceeds 500M for two consecutive quarters, reduce production to 3.1B for one quarter to clear it.
+- Otherwise, stick to 3.3B.
+
+**Why 3.3B is optimal:**
+1. It's below the minimum expected demand (3.4B), so we always sell all we produce.
+2. It leaves room for inventory to buffer demand spikes up to 3.7B.
+3. At 3.3B production, marginal cost is ~84.8 VND, well below price of 100.
+4. The inventory buffer (200-400M) costs only ~0.1B per quarter to hold, which is negligible.
+5. When demand is 3.5B and we sell 3.5B (3.3B produced + 200M inventory), profit is ~17B.
+
+**Monitoring:**
+- If demand consistently exceeds 3.7B, increase production to 3.4B.
+- If demand consistently drops below 3.2B, reduce production to 3.0B.
+- If inventory exceeds 600M, produce 3.0B for one quarter to clear it.
+- Otherwise, produce 3.3B every quarter.
+
+**Summary of quarterly decision procedure:**
+1. Check inventory at start of quarter.
+2. If inventory > 600M, produce 3,000,000,000.
+3. Otherwise, produce 3,300,000,000.
+4. Set price = 100.
+5. Set marketing = 0.
+
+This strategy avoids the estimation errors that caused losses in Q13-Q14 and Q16, while maintaining profitability through the inventory buffer mechanism that worked so well in Q15.

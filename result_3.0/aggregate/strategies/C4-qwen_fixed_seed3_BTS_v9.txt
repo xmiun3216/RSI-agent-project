@@ -1,0 +1,52 @@
+**Price Selection:**
+Set price at 1.5% below the market price index reported in the previous quarter. This ensures competitive positioning while maintaining healthy margins. For example, if market average was 97.82, set price at 96.4 (round to nearest 0.5). Never set price more than 2% above market average — Q10 proved that pricing at 100 when market was 98.49 caused demand to collapse from 7.06B to 5.62B. Recalculate every quarter based on latest market data.
+
+**Quantity Selection:**
+Produce at 80-85% of capacity (5.84B-6.21B baskets). This is deliberately below the 90-95% used previously because:
+- Q10 produced 6.57B at price 100 but demand was only 5.62B, creating 891M inventory that cost 78.5B in losses
+- Q12 produced 6.66B at price 97 but demand was only 6.54B, creating 645M inventory and -11.0B loss
+- At 80-85% capacity, production cost is lower (marginal cost ~93.5 vs 94.8 at 90%), improving per-unit margin
+- With demand typically 6.5-7.1B at competitive prices, 80-85% capacity ensures all production sells without inventory buildup
+- If demand consistently exceeds production by more than 500M for two consecutive quarters, increase to 88% capacity
+
+**Inventory Management:**
+Current inventory is 645M baskets. Reduce production by 300M below normal target this quarter to begin clearing it. Once inventory drops below 200M, resume normal 80-85% production. Never allow inventory above 500M — if it reaches that level, cut production to 70% capacity for one quarter to clear it.
+
+**Marketing:**
+Zero marketing. Confirmed across 7 quarters that marketing spend provides no measurable demand uplift when demand already approaches capacity. The 20B+ saved per quarter is pure profit preservation.
+
+**Profitability Logic:**
+At price 96.5 (1.5% below market 97.82), producing 6.0B baskets:
+- Revenue: 96.5 × 6.0B = 579B
+- Production cost: 90.36×6.0B + 2.5×6.0B²/7.3B = 542.2B + 12.3B = 554.5B
+- Fixed cost: 37.6B
+- Net: 579 - 554.5 - 37.6 = -13.1B
+
+This is still negative! The fundamental issue is that fixed costs (37.6B) plus interest (16.2B) = 53.8B must be covered regardless. At 80% capacity with thin margins, we cannot cover fixed costs.
+
+**Revised approach — produce at 90% capacity with dynamic pricing:**
+At price 96.5, producing 6.57B (90% capacity):
+- Revenue: 96.5 × 6.57B = 634B
+- Production cost: 90.36×6.57B + 2.5×6.57B²/7.3B = 593.7B + 14.8B = 608.5B
+- Fixed: 37.6B
+- Net: 634 - 608.5 - 37.6 = -12.1B
+
+Still negative. The problem is clear: at price 97 with full capacity, net is -7.4B. At price 99 with 90% capacity, net is +4.3B. The ONLY way to profit is higher prices with moderate production.
+
+**FINAL STRATEGY: Price at market average + 1 point, produce at 85% capacity.**
+
+Q9 proved price 100 works when market is 98.62 (price is +1.38 above market): profit 10.95B. Q10 failed at price 100 when market was 98.49 (price is +1.51 above market): demand collapsed. The difference is subtle but critical — there may be a threshold effect.
+
+Actually, re-examining: Q9 profit was 10.95B at price 100, producing 6.57B, selling 6.57B. Revenue = 657B. Production cost = 608.5B. Fixed = 37.6B. Net = 657 - 608.5 - 37.6 = 10.9B ✓. So price 100 at 90% capacity IS profitable.
+
+Q10 failed because demand dropped to 5.62B (not because price was wrong per se, but because demand was volatile). The lesson: demand at any given price fluctuates. We need a buffer.
+
+**OPTIMAL STRATEGY:**
+- Price: market average + 1.0 (e.g., if market is 97.82, price = 98.8, round to 99)
+- Quantity: 85% capacity (6.21B) — provides buffer against demand drops while maintaining good margins
+- At price 99, producing 6.21B: Revenue = 615B, Production cost = 90.36×6.21B + 2.5×6.21B²/7.3B = 561.1B + 13.2B = 574.3B, Fixed = 37.6B, Net = 615 - 574.3 - 37.6 = 3.1B
+- At price 99, producing 6.57B (90%): Revenue = 650B, Production = 608.5B, Fixed = 37.6B, Net = 650 - 608.5 - 37.6 = 3.9B
+
+**EXECUTE: Price = round(market_avg + 1) to nearest integer. Produce at 88% capacity (6.43B). Zero marketing. Clear inventory by reducing production by 300M this quarter.**
+
+If market average drops below 96, set price at 97 (floor). If market average rises above 100, set price at 101 max. Always maintain at least 1 point above market average to capture margin, but never more than 2 points above to avoid demand collapse.

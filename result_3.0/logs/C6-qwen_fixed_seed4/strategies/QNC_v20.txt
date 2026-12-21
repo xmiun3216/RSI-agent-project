@@ -1,0 +1,62 @@
+**STRATEGY:**
+
+**Pricing:**
+Set price at 99. Evidence:
+- Q26 at price 99: demand 5.19B, profit +66.7B — excellent
+- Q28 at price 99: demand 4.44B, profit +77.6B — excellent
+- Q25 at price 99: demand 4.65B, profit +0.6B — positive
+- Q27 at price 101: demand collapsed to 3.86B, profit -61.3B — catastrophic
+- Price 99 is the proven sweet spot: it captures strong demand while maintaining healthy margin (~5.06 VND per basket at 4.9B production)
+- Price 101 is too high: demand drops ~25% and inventory buildup destroys profit
+- Price 97 yields only 3.06 VND margin — insufficient to cover fixed costs
+
+Adjustment rules:
+- Never go above 99 or below 95
+- If demand exceeds 5.2B at price 99 for 2 consecutive quarters, consider raising to 100 (not 101)
+- If demand drops below 3.5B at price 99, reduce price to 97
+
+**Quantity:**
+Default production: 4,900,000,000 baskets per quarter.
+
+Critical demand-adaptive production rule (NEW — prevents Q27 disaster):
+- If last quarter's demand at price 99 was below 4.2B, reduce production by 500M from default (i.e., produce 4.4B)
+- If last quarter's demand at price 99 was below 3.8B, reduce production by 800M from default (i.e., produce 4.1B)
+- If last quarter's demand at price 99 was above 4.8B, maintain 4.9B production
+- If last quarter's demand at price 99 was between 4.2B and 4.8B, maintain 4.9B production
+
+Rationale for the adaptive rule:
+- Q27 showed that when demand drops sharply (to 3.86B), producing 4.8B creates 900M+ inventory, costing ~400M in holding + spoilage and driving profit to -61.3B
+- The adaptive rule catches this: if demand drops below 4.2B, we cut production by 500M, reducing inventory buildup by that amount
+- At 4.4B production, marginal cost = 89.27 + 5.00×(4.4B/5.246B) = 93.47 VND, margin at 99 = 5.53 VND per basket — actually HIGHER margin per unit
+- Better to sell 4.0B at 5.53 VND margin (22.1B gross) than 4.8B at 5.06 VND margin with 800M inventory losses
+
+Inventory management rules:
+- If ending inventory exceeds 200M baskets, reduce next quarter's production by (inventory - 100M)
+- If ending inventory exceeds 500M baskets, reduce next quarter's production by (inventory + 200M)
+- Never produce more than capacity K (5,246,023,019)
+
+Production adjustment rules:
+- If demand exceeds 5.2B at price 99 for 2 consecutive quarters, increase production to 5.1B
+- If demand falls below 3.5B at price 99, reduce production to 3.8B
+- Never produce below 3.0B unless inventory exceeds 1B
+
+**Marketing:**
+Set marketing to 0 VND. Validated across all quarters — zero measurable impact on demand.
+
+**Quarterly adjustment rules:**
+1. If profit is positive for 2 consecutive quarters at price 99, maintain current strategy
+2. If profit is negative, check if inventory buildup caused it: if yes, apply inventory reduction rules; if no, reduce price by 2 points
+3. If inventory builds above 200M baskets, reduce production by (inventory - 100M) next quarter
+4. If demand exceeds 5.2B at price 99 for 2 consecutive quarters, raise price to 100 and increase production to 5.1B
+5. If demand falls below 3.5B at price 99, reduce price to 97 and production to 3.8B
+6. Never produce more than capacity K
+7. If profit is negative for 2 consecutive quarters, reduce price to 97 and production to 4.5B as emergency fallback
+
+**Key principles:**
+1. The Q27 disaster proved that producing 4.8B when demand drops to 3.86B creates 900M inventory — the adaptive production rule prevents this by cutting production when demand signals weakness
+2. Price 99 maximizes margin per basket while maintaining strong demand — never exceed 99 unless demand sustains above 5.2B for multiple quarters
+3. Marketing is a waste of money — set to zero always
+4. Inventory is the enemy — 0.446 VND holding + 3% spoilage per quarter means every unsold basket costs ~0.75 VND in its first quarter alone
+5. Better to sell fewer baskets at high margin than many baskets at thin margin with inventory losses
+6. The adaptive production rule is the critical improvement: it responds to demand signals BEFORE inventory builds, preventing the catastrophic losses seen in Q27
+7. At 4.9B production, margin at price 99 is 5.06 VND per basket; at 4.4B production, margin is 5.53 VND per basket — lower production actually improves per-unit economics

@@ -1,0 +1,46 @@
+**STRATEGY**
+
+**Core principle:** Price 97 is the baseline. Production must closely track actual demand — not capacity, not a fixed buffer. Unsold inventory is pure loss: it costs 0.446 VND/basket/quarter to hold, loses 3% to spoilage, and ties up capital. The goal is to sell what we produce with near-zero inventory at quarter-end.
+
+**Price selection:**
+- Default price: 97.
+- If last quarter's demand exceeded our production by 500M+ baskets (we were capacity-constrained and left significant unmet demand), test price 98 this quarter. Rationale: when demand far exceeds capacity, we have pricing power. At 98, margin is ~8.73 VND/basket at full capacity vs 7.73 at 97 — an extra ~10.5B VND per quarter if demand holds above capacity. If demand at 98 drops below 4.5B, immediately revert to 97 next quarter.
+- If demand at 97 falls below 4.5B for two consecutive quarters, reduce price to 96 to defend volume.
+- If competitor average drops below 95, match at competitor average minus 1.
+- Never price below 95 — margin becomes too thin to cover fixed costs.
+- If we tested 98 and demand collapsed below 4.5B, do NOT test 98 again for at least 3 quarters.
+
+**Quantity selection:**
+- Determine inventory carryover from last quarter's report.
+- Determine last quarter's demand (not sales — demand).
+- **Critical demand-decline rule:** If last quarter's demand was below 5.0B, set target production = last quarter's demand (no buffer, no addition). This prevents overproduction when demand is softening. Rationale: Q24 demand was 4.55B but we produced 5.25B (full capacity), resulting in 595M inventory and -48.6B profit. When demand drops below 5.0B, the market has structurally softened and producing at capacity is catastrophic.
+- If last quarter's demand was 5.0B or above, use the adaptive buffer rule:
+  - If demand exceeded our production (we sold out or nearly sold out): target = last quarter's demand + 500M.
+  - If demand was below our production (we had leftover inventory): target = last quarter's demand + 200M.
+- Set quantity = MIN(capacity, target) minus any inventory carryover. Never produce more than this.
+- If inventory exists at quarter start, prioritize selling inventory first; reduce production accordingly.
+- Target: zero inventory at quarter-end.
+- Rationale for demand-decline rule: The demand trend Q18→Q24 shows clear structural decline (6.09B→5.83B→5.25B→5.78B→5.42B→5.22B→4.55B). When demand falls below 5.0B, it signals the market has entered a soft phase. Producing at full capacity during soft demand creates massive inventory losses. The 5.0B threshold is chosen because Q23 demand (5.22B) was still profitable at full capacity, but Q24 (4.55B) was catastrophic.
+
+**Marketing selection:**
+- Set marketing at 3% of the allowed cap (3% of last quarter's revenue). This is the maximum allowed and tests whether aggressive marketing can stimulate demand during soft periods. Rationale: Q24 demand dropped to 4.55B — if marketing can recover even 200M in demand, the additional revenue (200M × 97 = 19.4B) far exceeds the marketing cost (~150M at 3% of Q23 revenue).
+- If demand drops below 4.5B after a price reduction to 96, do NOT increase marketing further — the demand shift is structural, not marketing-driven.
+- If marketing at 3% of cap shows no demand improvement over 2 quarters, revert to 2% of cap.
+
+**Quarterly decision checklist:**
+1. Calculate competitor average price from the report.
+2. Check if last quarter's demand exceeded production by 500M+. If yes and we haven't tested 98 recently (within last 3 quarters), set price to 98. Otherwise, follow standard price rules: if competitor avg < 95 → competitor avg minus 1; if demand < 4.5B for 2 consecutive quarters → 96; else → 97.
+3. Check inventory from last quarter. Note the amount.
+4. **Check if last quarter's demand was below 5.0B.** If yes, set target = last quarter's demand (no buffer). If no, use adaptive buffer rule (demand + 500M if demand exceeded production, demand + 200M if demand was below production).
+5. Set quantity = MIN(capacity, target) minus inventory carryover.
+6. Set marketing = 3% of the marketing cap.
+7. Record whether we sold out (demand > production) or had excess (demand < production) for next quarter's adaptive buffer calculation.
+
+**What to avoid:**
+- Never produce at full capacity when demand is clearly below 5.0B — inventory costs destroy profit (Q24 proved this: -48.6B profit from 595M excess inventory when demand was only 4.55B).
+- Never use a fixed buffer when demand is below 5.0B — the buffer must be zero or negative (reduce production) to avoid inventory buildup.
+- Never spend more than 3% of marketing cap — this is the maximum allowed and ROI is uncertain.
+- Never let inventory exceed 200M at quarter-end — holding costs and spoilage compound rapidly.
+- Never price below 95 — margin too thin.
+- Never test 98 more than once every 3 quarters — demand elasticity at 98 is severe and unpredictable.
+- Never ignore the demand trend — if demand has been below 5.0B for 2+ consecutive quarters, the market has structurally softened and production must reflect that.

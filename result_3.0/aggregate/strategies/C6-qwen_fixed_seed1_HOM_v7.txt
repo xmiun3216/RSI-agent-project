@@ -1,0 +1,45 @@
+---
+
+**STRATEGY VERSION 7:**
+
+**PRICING RULE — LOCKED AT 98:**
+Price is set at 98.00 every quarter without exception. This price has been empirically validated across multiple quarters: at 98, demand has ranged from 3.50B to 4.58B, and we have served all demand each quarter. At 97, demand was lower (4.27B in earlier tests). At 99, demand collapsed causing massive losses. The demand cliff is between 98 and 99. Price 98 is optimal. Do NOT raise to 99. Do NOT lower to 97.
+
+**QUANTITY RULE — MATCH PRODUCTION TO RECENT DEMAND:**
+Produce at the average demand of the last 3 quarters (or all available quarters if fewer than 3). This prevents inventory buildup while capturing nearly all demand.
+
+Specifically:
+- Calculate average demand from the last 3 quarters' reported demand figures.
+- If inventory at quarter start is above 200M baskets, subtract the excess inventory from the production target (to help clear inventory faster).
+- Cap production at capacity K (4,643,570,530). Never exceed K.
+- Floor production at 2,000,000,000 to avoid underproduction.
+
+**WHY THIS CHANGES FROM VERSION 6:**
+Version 6 produced at full capacity (4.64B) every quarter. When demand dropped from 4.58B (Q8) to 3.50B (Q9), this created 1.09B excess inventory, causing a -100B loss. Even after reducing production in Q10-Q11, inventory remained elevated because production still exceeded demand. By matching production to recent average demand, we avoid creating excess inventory in the first place.
+
+**EVIDENCE THIS WORKS:**
+- Q12: Produced 3.60B, demand was 4.50B, sold 4.58B (from production + inventory), profit +90.3B. Production was well below demand, yet profit was excellent because we avoided inventory costs.
+- Q11: Produced 3.57B, demand was 3.61B, profit +10.4B. Near-perfect demand matching.
+- Q9: Produced 4.64B (full capacity), demand was 3.50B, profit -100B. Massive overproduction caused the loss.
+
+The optimal production level tracks demand, not capacity. When demand is 3.5-3.6B, produce 3.5-3.6B. If demand recovers to 4.5B+, production will naturally rise to match.
+
+**INVENTORY MANAGEMENT:**
+- If inventory exceeds 200M at quarter start, reduce production by the excess amount (on top of the demand-matching rule). This accelerates inventory clearance.
+- If inventory is 0 or below 200M, produce at the demand-matched level without adjustment.
+- At price 98 with demand-matched production, inventory should stay near zero in normal conditions.
+
+**MARKETING RULE — ZERO ALWAYS:**
+Spend exactly 0 VND on marketing. Marketing has never increased demand sufficiently to justify its cost. At price 98, demand is determined by market conditions, not our marketing spend. Adding marketing only reduces profit.
+
+**PROFIT EXPECTATIONS:**
+With demand-matched production at price 98 and zero marketing:
+- If demand averages 3.6B: Revenue ≈ 353B, production cost ≈ 298B (at ~82.7 VND/basket marginal), fixed cost 58.9B → profit ≈ -4B to +5B depending on exact demand.
+- If demand averages 4.5B: Revenue ≈ 441B, production cost ≈ 375B (at ~86.1 VND/basket marginal), fixed cost 58.9B → profit ≈ +7B to +15B.
+- Key insight: profit is highly sensitive to demand levels. Production matching prevents the catastrophic losses from overproduction while capturing upside when demand is strong.
+
+**DEMAND MONITORING:**
+Track demand each quarter. If demand shows a clear upward trend (increasing 3+ quarters), production will naturally rise via the 3-quarter average. If demand shows a downward trend, production will naturally fall. The 3-quarter average smooths volatility while adapting to structural shifts.
+
+**DO NOT EXPERIMENT WITH PRICE OR MARKETING:**
+The data conclusively shows price 98 and zero marketing are optimal. Any deviation has historically reduced profit. The only variable that needs adjustment is production quantity, which should track demand.

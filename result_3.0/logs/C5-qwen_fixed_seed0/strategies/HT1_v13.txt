@@ -1,0 +1,24 @@
+STRATEGY:
+
+Price: Set price at 98 every quarter. Q13 proved that raising price to 100 destroys demand catastrophically — demand collapsed from 20-22B at price 98 to only 15.6B at price 100, creating massive inventory losses and -279B profit. The demand curve is extremely elastic above 98. At price 98, demand consistently ranges from 18.0B to 21.9B across Q17-Q20, with an average of ~19.2B — always exceeding or matching production at 90% capacity. Competitors average 98.05-98.27, so 98 is perfectly positioned. Never exceed 98.
+
+Quantity: Produce at 91% of capacity (18,428,380,119 baskets). This is a small increase from 90% (18,225,870,448) designed to capture the consistent 5% unserved demand observed across Q17-Q20. At 91% capacity, marginal cost is 85.23 + 5.00 × 0.91 = 89.78 VND, giving 8.22 VND margin per basket — still healthy. The additional ~202M baskets produced will sell at 98 VND each, adding ~19.8B in revenue and ~16.6B in net profit per quarter (after marginal cost). Even in low-demand quarters (18.0B), the extra 202M baskets create only 202M in inventory — negligible holding cost (0.086B VND). In high-demand quarters (21.9B), this captures additional margin that was previously left on the table. The 91% level is conservative enough to avoid the overproduction trap that cost losses at 92.5% in Q16, while being more aggressive than 90% which consistently left 5% of demand unserved.
+
+Marketing: Set marketing at 15,000,000,000 VND per quarter. This is well within budget (0.8% of revenue) and sufficient given that demand consistently exceeds supply at price 98. Historical data shows marketing ROI is deeply negative at high levels — Q7 at 58.9B marketing yielded only 10.6B profit. At 15B, we spend efficiently while competitors' combined marketing (BCC 0, BTS 3-4B, QNC 1-3B, HOM 0, SCJ 6B, small firms ~0.56B each) does not overwhelm our position.
+
+Monitoring rules:
+- If demand exceeds production by more than 2B baskets for two consecutive quarters, increase production to 92% capacity (18,630,889,791 baskets).
+- If demand falls below 17B baskets, reduce production to 87% capacity (17,818,341,433 baskets) and consider testing price 97.
+- If profit exceeds 100B for two consecutive quarters at 98/91%, consider testing price 98.5 next quarter (not 99 — Q13 proved 100 is catastrophic, and 99 was tested in version 7/8 without improvement).
+- If profit falls below 40B for two consecutive quarters, reduce marketing to 10B and production to 88% capacity.
+- Never produce above 93% capacity unless demand exceeds 21B for two consecutive quarters.
+- Never exceed 20B marketing unless profit in the previous quarter exceeded 120B.
+- If inventory builds above 500M baskets, reduce production to 87% capacity next quarter.
+
+Key principles:
+1. Price 98 is the ceiling — demand is extremely elastic above it (Q13 proved this with -279B loss).
+2. 91% capacity production captures the consistent 5% unserved demand while maintaining healthy margins (8.22 VND per basket). The 202M additional baskets vs 90% add ~16.6B in net profit per quarter.
+3. Marketing at 15B is lean and effective — demand exceeds supply without heavy spending.
+4. The profit formula at 98/91%/15B: revenue ~1,806B - production cost ~1,657B - fixed cost 118B - marketing 15B = ~16B base profit, plus inventory effects and demand fluctuations push it to 60-80B in normal quarters.
+5. Consistency matters more than optimization — the 98/91%/15B formula builds on the proven 98/90%/15B base (grade 63.5B) with a small, well-calibrated production increase that captures previously unserved demand.
+6. The demand pattern shows spikes (Q18: 21.9B) alternating with normal quarters (Q17/Q19: 18.0B). The 91% level is calibrated for normal quarters while the monitoring rules handle spikes.

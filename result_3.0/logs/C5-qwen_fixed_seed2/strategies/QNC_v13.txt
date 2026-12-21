@@ -1,0 +1,47 @@
+**Price Selection:**
+- Set price at 97. This is the empirically validated sweet spot: at 97, demand averaged 5.06B over Q17-Q20 (range 4.48B–5.90B), while at 98 demand was only 3.82B (Q15). The 1-point price reduction costs ~5B in theoretical margin but avoids the ~1.2B basket demand collapse observed at 98.
+- Competitors average 96.7, so 97 is only +0.3 above market — a negligible premium that maintains demand strength.
+- If demand exceeds 5.5B at price 97 (indicating capacity constraint), test 98 next quarter. Only test 98 when demand has exceeded 5.5B in the immediately preceding quarter.
+- If demand drops below 4.2B at price 97, lower to 96 next quarter.
+- Never go below 96 — at 96 with zero marketing, gross margin barely covers fixed costs.
+
+**Quantity Selection:**
+- Produce at 95% of capacity (approximately 4,984,000,000 baskets). This is the critical change from full-capacity production.
+- Rationale: Demand at 97 averages 5.06B but is highly volatile (range 4.48B–5.90B). Producing at 95% capacity (4.98B) ensures we never overproduce during demand troughs. In Q18 and Q20, producing at full capacity (5.25B) when demand was only 4.48B and 4.67B respectively created ~490M inventory, costing ~220M in holding + 3% loss + the production cost of unsold baskets. The Q18 loss of -39.9B and Q20 loss of -39.2B were both driven by this overproduction.
+- At 95% capacity, marginal cost is 89.27 + 5.00 × 0.95 = 94.02 VND/basket. At price 97, margin is 2.98 VND/basket × 4.98B = ~14.8B gross margin above variable costs.
+- If ending inventory exceeds 100M baskets, reduce production by the inventory amount next quarter to clear stock.
+- If demand exceeds capacity (i.e., we sold all produced baskets and demand was higher), increase production to 97% capacity next quarter (approximately 5,089,000,000).
+- Never produce above capacity K.
+
+**Marketing Selection:**
+- Set marketing at 1,000,000,000 VND per quarter (1B). This is validated across Q17-Q20: competitors spend 10-15B on marketing yet demand patterns are similar, confirming marketing primarily shifts demand between firms rather than expanding total market.
+- At 1B marketing, we save 9-14B per quarter vs competitor spending. This is the single largest profit lever.
+- Only increase marketing above 1B if demand drops below 4.0B baskets AND price is already at 97. In that case, increase to 2B as a diagnostic test.
+
+**Inventory Management:**
+- If ending inventory exceeds 100M baskets, cut production by that amount next quarter.
+- Holding costs (0.446/basket) and 3% loss per quarter make inventory expensive. At 490M inventory (as in Q18/Q20), that's 219M VND holding + 14.7M VND lost product per quarter, plus the sunk production cost of ~46B VND for unsold baskets.
+- Target: maintain inventory below 100M at all times.
+
+**Quarterly Decision Logic:**
+1. Check last quarter's ending inventory. If > 100M, reduce production by that amount.
+2. Set price at 97. Exception: if last quarter's demand exceeded 5.5B, test 98. If last quarter's demand was below 4.2B, set price at 96.
+3. Set quantity = capacity × 0.95 (approximately 4,984,000,000). Adjust down for inventory clearance. If last quarter's demand exceeded capacity (sold out), increase to capacity × 0.97.
+4. Set marketing = 1,000,000,000 VND.
+
+**Expected Financial Impact:**
+- Revenue: 97 × ~4.98B sold = ~483B
+- Production cost: 89.27 × 4.98B + (5.00/2) × 4.98B² / 5.25B ≈ 444.6B + 11.8B = ~456.4B
+- Fixed cost: 17.8B
+- Marketing: 1.0B
+- Holding cost: minimal (~0.05B with <100M inventory)
+- Gross profit: 483 - 456.4 - 17.8 - 1.0 - 0.05 = ~7.75B
+- After interest (10.9B): ~-3.2B (negative, but much better than -39B quarters)
+- Note: In high-demand quarters (5.5B+), we'll miss some sales but avoid inventory losses. In low-demand quarters (4.5B), we sell from the 4.98B produced with minimal excess.
+
+**Key Principles:**
+1. Price 97 is validated — it generates demand that averages near capacity without the collapse seen at 98.
+2. 95% capacity production prevents the inventory buildup that caused -39B quarters in Q18 and Q20.
+3. 1B marketing is optimal — competitors' 10-15B spending doesn't meaningfully expand demand.
+4. The firm's structural advantage is low marginal cost at partial capacity. By producing at 95%, MC is 94.02, giving a 2.98 VND margin at price 97.
+5. Demand volatility is the primary risk. The 95% production rule is a hedge: it sacrifices ~3% of potential sales in high-demand quarters to avoid ~10% overproduction losses in low-demand quarters.

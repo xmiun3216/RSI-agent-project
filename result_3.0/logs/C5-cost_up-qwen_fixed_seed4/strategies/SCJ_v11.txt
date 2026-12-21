@@ -1,0 +1,40 @@
+---
+
+**Pricing:**
+- Set price at 97.5 every quarter. This is the empirically proven optimal price.
+- Evidence: Q13 at 97.5 with 3B marketing yielded 6.43B profit (best recent result). Q14 at 97.5 with 9B marketing yielded only 0.36B (marketing waste). Q15 at 98 with 9B marketing yielded 1.91B (price too high + marketing waste). Q16 at 97.5 with 3B marketing yielded -4.35B (demand collapsed to 2.90B, 200M below capacity).
+- At 97.5, demand has been 3.19B (Q13) and 3.24B (Q14) — both above capacity. The Q16 collapse to 2.90B is an anomaly likely caused by market-wide demand contraction (total market sales fell from 92.4B to 86.0B over Q13-Q16). The price itself was not the problem.
+- Never go above 97.5 — Q15 at 98 showed demand barely meets capacity (3.087B vs 3.103B capacity), creating inventory risk and thin margins.
+- Never go below 96 — at 96, margin is only ~2.61 VND/basket over marginal cost, yielding ~8.1B operating profit minus 11.07B fixed = -3B operating loss before interest. At 97.5, margin is 4.11 VND/basket, yielding ~12.7B operating profit minus 11.07B fixed = 1.6B operating profit (before marketing).
+- If demand falls below 2.8B at 97.5 for two consecutive quarters, lower to 96 as a defensive measure.
+
+**Quantity:**
+- Always produce at full capacity (3,102,549,447 baskets).
+- Rationale: At 97.5, demand has exceeded capacity in 2 of 3 observed quarters (Q13: 3.19B, Q14: 3.24B). Even in the anomalous Q16 (2.90B demand), the 200M shortfall created only 110M inventory (after 3% loss), costing ~49M VND in holding costs — negligible.
+- The cost of producing one extra basket at full capacity is 93.39 VND. At price 97.5, each basket sold yields 4.11 VND margin. If a basket doesn't sell, it costs 0.442 VND/quarter to hold plus 3% depreciation. The expected value of producing at full capacity is strongly positive.
+- Only reduce production if demand falls below 2.7B for two consecutive quarters at price 97.5.
+
+**Marketing:**
+- Set marketing at 0 VND per quarter.
+- Rationale: This is the single biggest improvement over previous strategies. At 97.5 with 3B marketing (Q13), demand was 3.19B — 90M above capacity. Since I'm capacity-constrained, I cannot sell more than 3.103B regardless of marketing. The 3B marketing spend generated zero additional revenue but cost 3B directly from profit. Setting marketing to 0 saves 3B per quarter.
+- Evidence that marketing doesn't meaningfully boost demand when already above capacity: Q13 (3B marketing) demand = 3.19B; Q14 (9B marketing) demand = 3.24B. The extra 6B in marketing added only 50M in demand — worth 50M × 97.5 = 4.875B in potential revenue, but since I'm capacity-constrained, this revenue is unrealizable. Net effect: -6B profit.
+- If demand falls below 2.9B at 97.5 with 0 marketing, increase marketing to 3B next quarter to test whether marketing can recover demand.
+- If demand stays above capacity at 97.5 with 0 marketing, keep marketing at 0 permanently.
+
+**Profit calculation at optimal settings (price 97.5, full capacity, marketing 0):**
+- Revenue = 97.5 × 3,102,549,447 = 302,498,571,083 VND
+- Production cost = 88.39 × 3,102,549,447 + 2.5 × 3,102,549,447 = 274,234,345,619 + 7,756,373,618 = 281,990,719,237 VND
+- Fixed cost = 11,072,273,099 VND
+- Marketing = 0
+- Total cost = 293,062,992,336 VND
+- Operating profit = 9,435,578,747 VND
+- After interest (10,357,908,712) = -922,329,965 VND (roughly breakeven after interest)
+- Compare to Q13 actual: operating profit 6.43B with 3B marketing. Removing 3B marketing → 9.43B operating profit. This is 3B better per quarter.
+
+**Monitoring rules:**
+- Track demand at 97.5 with 0 marketing. If demand ≥ 3.1B (above capacity), the strategy is working perfectly — maintain 97.5/0 marketing.
+- If demand falls to 2.9-3.1B, the strategy is still likely optimal since the inventory cost is minimal. Hold steady.
+- If demand falls below 2.8B, increase marketing to 3B and hold price at 97.5.
+- If demand falls below 2.7B for two consecutive quarters, lower price to 96 and increase marketing to 3B.
+- Track competitor pricing: if major competitors drop below 95, consider matching at 96.
+- Never exceed 3B marketing. Never price above 98. Never price below 95.

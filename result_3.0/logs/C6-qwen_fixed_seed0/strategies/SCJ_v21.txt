@@ -1,0 +1,44 @@
+STRATEGY:
+
+PRICE: Use a market-index-relative pricing rule with a -2.5 offset (not -1.5). Each quarter, observe the market price index from the prior quarter's report. Set your price as follows:
+
+- Default: price = market_price_index - 2.5 (rounded to nearest integer).
+- If market_price_index is between 99.0 and 100.0, set price = 97 (the new proven sweet spot).
+- If market_price_index is above 100.0, set price = market_price_index - 2.5 (e.g., index 101 → price 98.5, index 102 → price 99.5).
+- If market_price_index is below 99.0, set price = market_price_index - 2.5 (e.g., index 98 → price 95.5, index 97 → price 94.5).
+- Floor: never price below 94.
+- Ceiling: never price above 99. If the formula yields above 99, cap at 99.
+- If prior quarter demand fell below 2.80B, cut price by 2 points from the formula result next quarter.
+- If prior quarter demand exceeded 3.50B (massive excess demand), add 0.5 to the formula result next quarter (test upward).
+
+RATIONALE: Q26 at 96 yielded demand 3.80B (695M above capacity). Q27 and Q28 at 98 yielded demand 3.02B and 3.26B respectively — both barely at capacity. The 2-point price cut from 98→96 unlocked ~800M additional demand. Pricing at 97 (index minus 2.5) should capture most of that demand boost while adding ~1 VND/basket margin over 96. At 97 with 3.10B baskets sold, margin is ~3.61 VND/basket = ~11.2B contribution. At 96 with 3.80B demand but only 3.10B capacity, margin is ~2.61 × 3.10B = ~8.1B. The 97 price point dominates 96 when capacity-constrained because we sell the same volume at higher margin. The -2.5 offset adapts if the market index shifts.
+
+QUANTITY: Always produce at full capacity (3,102,549,447 baskets). At the target price offset of -2.5 from market index, demand should exceed capacity based on Q26 evidence (3.80B at 96, and 97 should yield ~3.4-3.6B). Full capacity ensures maximum revenue capture. Only reduce production if:
+- Demand fell below 2.80B in the prior quarter AND inventory exceeds 200M baskets.
+- In that case, reduce production to 2.90B baskets.
+
+MARKETING: Increase marketing to 2,000,000,000 VND per quarter (up from 1B). Rationale:
+- At price 97 with 3.10B baskets sold, revenue is ~301B. The 3% cap allows up to ~9.0B in marketing.
+- 2B VND is only 0.66% of revenue — still conservative but double the previous spend.
+- Q25 showed demand can collapse suddenly (2.67B at 98). Higher marketing provides a demand buffer against structural softening.
+- The demand collapse from Q23 (3.58B) to Q25 (2.67B) at the same price of 98 suggests market conditions are shifting. 2B marketing helps maintain demand floor.
+- If the marketing cap is below 2B, spend the maximum allowed.
+- If prior quarter profit was negative, cut marketing to 500M next quarter.
+
+INVENTORY MANAGEMENT: At the target price offset, inventory should remain near zero. If inventory builds above 100M baskets, cut price by 1 point below the formula next quarter. If inventory exceeds 300M, cut by 2 points. Do not accumulate inventory — holding costs and 3% loss per quarter erode value.
+
+PROFIT PROTECTION RULES:
+- Fixed costs + interest = ~21.4B VND/quarter minimum overhead.
+- At price 97 with index ~99.4, margin is ~3.61 VND/basket. At 3.10B baskets sold, contribution is ~11.2B.
+- At price 98.5 (if index rises to 101), margin is ~5.11 VND/basket. At 3.10B baskets, contribution is ~15.8B.
+- At price 95.5 (if index drops to 98), margin is ~2.11 VND/basket. At 3.10B baskets, contribution is ~6.5B.
+- We need the formula price to reliably cover fixed costs. If formula yields below 95, we're in trouble — cut marketing to 200M and hold price at 95 minimum.
+
+SUMMARY OF KEY RULES:
+1. Price: market_index - 2.5, rounded to nearest integer. Floor 94, ceiling 99. If index is 99.0-100.0, use 97.
+2. Quantity: Full capacity always (3,102,549,447 baskets).
+3. Marketing: 2,000,000,000 VND per quarter (or cap if lower). Cut to 500M if prior profit was negative.
+4. If prior quarter demand exceeded 3.50B, add 0.5 to formula price next quarter.
+5. If prior quarter demand fell below 2.80B, subtract 2 from formula price next quarter.
+6. If inventory exceeds 100M, subtract 1 from formula price. If exceeds 300M, subtract 2.
+7. Never price below 94. Never price above 99.

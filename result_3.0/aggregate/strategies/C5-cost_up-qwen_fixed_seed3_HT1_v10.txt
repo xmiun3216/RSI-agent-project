@@ -1,0 +1,38 @@
+**STRATEGY (Version 10):**
+
+**Price: Set at 96 every quarter, with one exception.**
+At full capacity, average cost is ~87.73 VND/basket. At price 96, margin is ~8.27/basket. Historical data shows demand at 96 averaged ~18.1B across Q13-Q16, with a range of 16.7B to 18.4B. Price 95 yielded same demand as 96 (Q12) — confirming no volume benefit from lower prices. Price 97 previously worked (Q8: 20.3B demand) but the market has softened; 97 now yields only 18.3B (Q10). 
+
+Exception: If inventory is below 1B at the start of a quarter AND demand in the previous quarter exceeded 18.5B at price 96, test price 97 for one quarter. If demand at 97 drops below 17B, immediately revert to 96 next quarter. This test is only safe when inventory is near zero because we won't be stuck with unsold product.
+
+Do NOT go above 97 (demand cliff). Do NOT go below 95 (no demand benefit, lower margin).
+
+**Quantity: Produce 17,500,000,000 baskets per quarter (86% of capacity).**
+This is the key improvement. Inventory is now at 0.83B — nearly cleared after four quarters of disciplined production cuts. With demand averaging ~18.1B at price 96, producing 17.5B means:
+- In strong demand quarters (~18.3B): we sell 17.5B produced + draw ~0.8B from inventory, keeping inventory near zero.
+- In weak demand quarters (~16.7B): we sell 16.7B, producing 0.8B excess that adds modestly to inventory.
+- Average net inventory change is slightly positive but manageable (~0.1-0.3B/quarter in mixed conditions).
+- Marginal cost at 17.5B is 85.23 + 5.00 × 17.5/20.25 = 89.56 VND/basket, well below price 96 (margin ~6.44/basket).
+- This captures more of the demand upside than 16.5B while avoiding the inventory spiral that plagued earlier versions.
+
+Why 17.5B not 18B: Demand is volatile (range 16.7-18.4B). At 18B production, weak quarters create 1.3B+ excess inventory. At 17.5B, weak quarters create only 0.8B excess, which is easily absorbed. The slight underproduction in strong quarters costs ~0.5B in lost sales but saves ~0.3B in holding/spoilage on the excess we would have carried. Net effect is positive.
+
+**Marketing: Set to 0 VND every quarter.**
+Evidence across Q5-Q16 consistently shows marketing has no measurable impact on demand. Zero marketing is correct. Marketing money directly reduces profit with no offsetting demand gain.
+
+**Quarterly decision rules:**
+1. If inventory is below 1B AND previous quarter demand exceeded 18.5B: test price 97 this quarter. Otherwise stay at 96.
+2. If inventory exceeds 2B: cut production to 16.5B next quarter.
+3. If inventory drops below 0.3B for two consecutive quarters: raise production to 18B next quarter.
+4. If demand drops below 16.5B at price 96 for two consecutive quarters: cut production to 16B next quarter.
+5. If demand exceeds 19B at price 96: consider raising production to 18B next quarter (only if inventory is below 1B).
+6. Never price above 97 — the demand cliff is severe and proven.
+7. Never price below 95 — margin becomes too thin to cover fixed costs.
+8. Never spend on marketing.
+
+**Monitoring:**
+- Watch inventory level every quarter. Target: keep inventory between 0.3B and 2B. This is the sweet spot — enough buffer to serve demand spikes, low enough to minimize holding costs and spoilage.
+- Watch competitor prices. If major competitors raise above 97, we have room to push higher. If they drop below 94, demand may shift further.
+- Watch equity. Each quarter we pay ~10.6B in interest. Target: positive profit after interest to stabilize equity.
+- The demand average is ~18.1B at price 96. Production of 17.5B is calibrated to this average. If the structural trend continues downward (below 17B average), cut production accordingly. If demand stabilizes or recovers above 18.5B, raise production.
+- The 97 price test is a calculated risk: only triggered when inventory is near zero (so we won't be stuck with excess) and demand has been strong (suggesting the market can absorb a higher price). The potential gain is ~1.5B extra profit per quarter if demand holds at 17B+ at price 97. The risk is limited to one quarter of lower sales before reverting.

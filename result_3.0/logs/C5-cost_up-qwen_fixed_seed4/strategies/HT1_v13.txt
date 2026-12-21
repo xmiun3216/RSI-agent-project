@@ -1,0 +1,81 @@
+**STRATEGY: Demand-Matched Production with Elevated Price and Market-Condition Guard**
+
+**Core Principle:** The single biggest profit killer is overproduction during demand downturns. Q16 lost -444B because we produced at full capacity (20.25B) while demand collapsed to 14.6B. The fix is to monitor total market sales as a leading indicator and reduce production when the market is contracting. Underproduction costs ~6.77 VND/basket in lost margin; overproduction costs ~88 VND/basket in wasted production + holding + loss. Always err on the side of underproduction.
+
+**Price:**
+- Set price at 97.4 consistently. This captures 0.4 more margin per basket than 97.0 (worth ~8B per quarter at 20B volume) while staying safely below the 97.5 demand cliff observed in Q9.
+- Never exceed 97.5. At 97.5 in Q9, demand crashed to 15.6B. The demand cliff is between 97.0 and 97.5.
+- Do not go below 96.5 unless competitors all drop below 96. At 96.5, margin drops to ~6.27 and the volume gain is marginal.
+- If demand at 97.4 drops below 17B for two consecutive quarters, consider reverting to 97.0 to test whether the demand loss is price-driven or market-driven.
+
+**Marketing:**
+- Set marketing at 25B VND per quarter. This is confirmed optimal: at 25B in Q13-Q15, demand was 19.5B, 21.9B, and 20.3B respectively. Spending more (47-61B in earlier quarters) did not increase demand and directly reduced profit.
+- Only increase marketing above 25B if demand drops below 16B at price 97.4 for two consecutive quarters (indicating a structural demand shift, not noise).
+- Never spend more than 30B on marketing unless demand exceeds capacity by more than 2B.
+
+**Quantity — THE CRITICAL CHANGE:**
+- Use a market-condition-based production formula that accounts for market contraction/expansion.
+- **Step 1: Estimate demand using total market sales.** Total market sales is a reliable leading indicator of our demand. The relationship observed:
+  - Market sales 92.4B → our demand ~19.5B (Q13)
+  - Market sales 92.1B → our demand ~21.9B (Q14)
+  - Market sales 89.2B → our demand ~20.3B (Q15)
+  - Market sales 86.0B → our demand ~14.6B (Q16)
+  - Market sales 90.6B → our demand ~22.4B (Q17)
+  - Market sales 87.7B → our demand ~21.4B (Q18)
+  - Market sales 89.7B → our demand ~22.4B (Q19)
+  - Market sales 89.2B → our demand ~19.6B (Q20)
+  - Rule of thumb: our demand ≈ total market sales × 0.22, but this ratio is unstable during downturns. During contraction, demand falls FASTER than market sales decline.
+
+- **Step 2: Production formula based on market sales trend:**
+  - If total market sales ≥ 90B (healthy/expanding market): produce at full capacity (20.25B). Demand has exceeded or matched capacity in all such quarters.
+  - If total market sales is 88-90B (moderate market): produce 19.5B. This captures most demand while avoiding overproduction risk. In Q18 (87.7B) and Q20 (89.2B), demand was 21.4B and 19.6B respectively — producing 19.5B would have sold all units with zero inventory risk.
+  - If total market sales is 86-88B (weak market): produce 18B. This is conservative but avoids the Q16 disaster. In Q18, market sales were 87.7B and demand was 21.4B, so 18B would have left some demand unserved but guaranteed zero inventory loss.
+  - If total market sales < 86B (contracting market): produce 15B. In Q16, market sales were 86.0B and demand was only 14.6B. Producing 15B would have limited inventory to ~0.4B instead of 5B, saving ~300B in losses.
+
+- **Step 3: Inventory adjustment (always applied):**
+  - Subtract current inventory from the production target.
+  - If inventory > 1B: reduce production by an additional 1.5B below the target.
+  - If inventory > 2B: reduce production to 14B maximum regardless of market conditions.
+  - Never produce more than capacity K.
+
+- **Hard rules (non-negotiable):**
+  - Never produce more than 20.25B (capacity limit).
+  - If market sales dropped more than 3B from the previous quarter, reduce production by at least 2B below normal target. This prevents Q16-type disasters where market sales dropped 3.2B and demand collapsed 28%.
+  - If inventory exceeds 1B at quarter start, produce at most 17B (aggressively clear stock).
+  - If inventory exceeds 2B, produce at most 15B.
+
+**Inventory Management:**
+- Target zero inventory at all times.
+- Each basket held costs 0.447 VND/quarter + 3% loss per quarter. At 5B inventory (Q16), that's ~2.2B holding + ~12.7B in lost product value = ~14.9B per quarter, PLUS the production cost of 5B excess baskets (~430B wasted).
+- The cost asymmetry is extreme: underproducing 1B loses ~6.77B margin. Overproducing 1B costs ~88B. Underproduction is 13x cheaper.
+
+**Monitoring and Adjustments:**
+- Track total market sales each quarter. The trend matters more than the absolute level:
+  - Rising market sales (>90B and increasing): full capacity production is safe.
+  - Flat market sales (88-90B): produce 19-19.5B.
+  - Declining market sales (<88B and dropping): reduce production aggressively.
+- Track demand each quarter. If demand at 97.4 with 25B marketing is consistently below 17B for 2+ quarters, consider:
+  - Reducing price to 97.0 to test if the demand loss is price-driven.
+  - Increasing marketing to 35B (but not beyond 40B).
+- If demand exceeds 20B consistently AND market sales are above 90B, consider testing 97.5 (but only if inventory is zero and for one quarter only).
+- If competitors all price below 96, reduce to 95.5.
+
+**Profit Target:**
+- In healthy market conditions (market sales ≥ 90B): produce 20.25B, sell ~20B, profit 50-110B per quarter.
+- In moderate conditions (market sales 88-90B): produce 19.5B, sell ~19.5B, profit 30-50B per quarter.
+- In weak conditions (market sales 86-88B): produce 18B, sell ~17-18B, profit 10-25B per quarter.
+- In contracting conditions (market sales < 86B): produce 15B, sell ~14-15B, profit 0-10B per quarter (or small loss, but far better than -444B).
+- The key insight: consistent 30-60B profit per quarter in good times, with losses limited to -10B in bad times, beats the boom-bust cycle of 100B followed by -444B.
+
+**Why price 97.4 instead of 97.0:**
+- At 97.0, our average price was 1.93 below market index (98.93). Competitors averaged 97.80. We were underpricing by 0.80 vs competitors.
+- Raising to 97.4 captures 0.4 more margin per basket. At 20B baskets sold, that's 8B additional revenue per quarter with no additional cost.
+- The demand cliff is at 97.5 (Q9 evidence). At 97.4, we are 0.1 below the cliff — safe margin.
+- Version 12 tried 98.0 and lost badly (32B worse per quarter). 97.4 is a much smaller increase that stays within the safe zone.
+- If demand at 97.4 drops significantly (below 17B for 2 quarters), we revert to 97.0 immediately.
+
+**Why production thresholds adjusted:**
+- Q18 had market sales 87.7B but demand 21.4B — producing 19.5B would have been safe and profitable.
+- Q20 had market sales 89.2B but demand only 19.6B — producing 19.5B would have been nearly perfect.
+- The old threshold of "87-90B → produce 18.5B" was too conservative for Q18. The new "88-90B → produce 19.5B" better matches actual demand in that range.
+- The "86-88B → produce 18B" tier provides a middle ground between the old 16B (too conservative for Q18) and 20.25B (too risky for Q16).

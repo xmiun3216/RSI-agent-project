@@ -1,0 +1,45 @@
+**STRATEGY**
+
+**Core principle:** Demand is volatile and oscillates between ~4.4B and ~6.1B at price 97. The average demand across recent quarters is ~5.1B, which is close to capacity (5.25B). Because demand frequently exceeds capacity, the expected profit from producing at full capacity is positive in most quarters. The rare quarters where demand falls well below capacity (e.g., 4.5B) cause inventory losses, but these are outweighed by the high-profit quarters when demand exceeds capacity. Therefore, default to full capacity production unless there is clear evidence demand has structurally dropped.
+
+**Price selection:**
+- Default price: 97.
+- Never test 98 — the demand elasticity between 97 and 98 is severe (~1.3B demand loss for 1 VND increase). Do not test 98 again for at least 5 quarters from Q20.
+- If competitor average drops below 95, match at competitor average minus 1.
+- Never price below 95 — margin becomes too thin.
+- If demand at 97 falls below 4.5B for three consecutive quarters, reduce price to 96 to defend volume.
+
+**Quantity selection:**
+- Determine inventory carryover from last quarter's report.
+- Determine last quarter's demand (not sales — demand).
+- Apply this simple rule:
+  - If last quarter's demand exceeded capacity (demand > 5.2B): produce full capacity (5,246,023,019).
+  - If last quarter's demand was below capacity (demand ≤ 5.2B): produce last quarter's demand rounded to the nearest 100M baskets.
+- Subtract any inventory carryover from the target production. If inventory carryover exceeds the target, produce 0.
+- Never produce more than capacity. Never produce less than 0.
+- Rationale: The demand-adaptive buffer in version 10 tried to add 500M or 200M buffers on top of last quarter's demand, but this overcomplicates the decision and has led to both overproduction (Q17, Q20) and underproduction (Q18). A simpler rule — full capacity when demand signals strength, exact demand match when demand signals weakness — avoids the buffer problem entirely. The key insight is that demand oscillates wildly quarter-to-quarter, so trying to fine-tune production to recent demand is unreliable. Full capacity captures upside when demand spikes; exact matching limits downside when demand is soft.
+
+**Marketing selection:**
+- Set marketing at 3% of the allowed cap (the maximum allowed). This is a significant increase from the previous 2% of cap to test whether marketing spend has a meaningful impact on demand.
+- If marketing at 3% of cap shows no demand improvement over 2 consecutive quarters compared to the 2% period, revert to 1% of cap.
+- If demand drops below 4.5B after a price reduction to 96, do NOT increase marketing further — the demand shift is structural, not marketing-driven.
+
+**Quarterly decision checklist:**
+1. Calculate competitor average price from the report.
+2. Set price: if competitor avg < 95 → competitor avg minus 1; if demand < 4.5B for 3 consecutive quarters → 96; else → 97.
+3. Check inventory from last quarter. Note the amount.
+4. Check last quarter's demand:
+   - If demand > 5.2B → target = full capacity (5,246,023,019).
+   - If demand ≤ 5.2B → target = last quarter's demand rounded to nearest 100M.
+5. Set quantity = MIN(capacity, target) minus inventory carryover. Floor at 0.
+6. Set marketing = 3% of the marketing cap (maximum allowed).
+7. Record whether demand exceeded capacity or not for next quarter's decision.
+
+**What to avoid:**
+- Never produce at full capacity when last quarter's demand was clearly below 4.8B — the risk of inventory accumulation is too high.
+- Never use complex buffer formulas — they have consistently underperformed simple rules.
+- Never spend more than 3% of marketing cap — that is the maximum allowed.
+- Never let inventory exceed 200M at quarter-end — holding costs and spoilage compound rapidly.
+- Never price below 95 — margin too thin.
+- Never test 98 — demand elasticity is severely negative at 98.
+- Never ignore the demand trend — if demand has been below 4.5B for 3+ consecutive quarters, the market has structurally softened and price must be reduced to 96.

@@ -1,0 +1,20 @@
+STRATEGY:
+
+PRICE: Set price at 95. This is approximately 1 point below the market price index (~96), giving us a competitive advantage. The demand curve is highly elastic: at price 96, demand crashed from 3.0B to 2.6B in Q13; at price 95, demand has ranged from 2.9B to 3.34B across Q14-Q16. Price 95 is the sweet spot that maximizes volume while maintaining positive margins.
+
+QUANTITY: Produce the average of the last two quarters' reported demand, rounded to the nearest 50 million. This demand-weighted rule smooths out the oscillation between 2.9B and 3.1B that occurs at price 95. For example, if Q15 demand was 2.9B and Q16 demand was 3.34B, produce (2.9+3.34)/2 = 3.12B, capped at capacity. If inherited inventory exists, subtract it from this quarter's production target. This adapts to market conditions while reducing the risk of overproduction that caused the Q15 loss.
+
+MARKETING: Spend 0 VND on marketing. Our demand at price 95 has been strong without marketing (2.9B-3.34B range). Marketing only makes sense if demand drops below 2.5B for two consecutive quarters at price 95, indicating a demand problem that pricing alone cannot solve.
+
+INVENTORY MANAGEMENT: Target end-of-quarter inventory at zero. The demand-weighted production rule should achieve this naturally. If inventory exceeds 100M at quarter-end (due to demand dropping unexpectedly), reduce next quarter's production by the full inventory amount plus 100M to clear stock and build a small buffer.
+
+PROFIT TARGET: Aim for 15B+ VND quarterly profit. At price 95, production 3.0B, sales 3.0B: revenue ~285B, production cost ~265B (marginal cost ~88.4 VND at 3.0B), fixed cost 11.07B. The key insight is that selling 3.0B baskets at ~2 VND margin beats selling 2.5B baskets at 3.5 VND margin because the demand curve is elastic enough that small price cuts yield large volume gains.
+
+ADAPTIVE RULES:
+- If demand at price 95 exceeds 3.1B (we hit capacity): raise price to 96 next quarter and produce at capacity.
+- If demand at price 95 is below 2.7B for two consecutive quarters: lower price to 94 and produce to match demand. Price 94 provides extra buffer against demand crashes like Q13's collapse at price 96.
+- If market price index drops below 94: reduce price to 93 and produce to match demand.
+- If market price index rises above 98: raise price to 97 and produce to match demand.
+- If profit is negative for two consecutive quarters: cut production to 2.5B and price to 94.
+- Never let inventory exceed 200M. If it does, cut next quarter's production by 500M below demand-matched level to clear stock rapidly.
+- If demand exceeds production by 200M+ for two consecutive quarters: increase production to match demand exactly and consider price 96.

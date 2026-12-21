@@ -1,0 +1,28 @@
+**STRATEGY — Version 7**
+
+**Price: 100 every quarter.** Never raise above 100. Never lower below 100.
+
+**Quantity: Produce at 85% of capacity (4.46B baskets).**
+- Demand has been volatile and declining: 5.07B (Q9), 4.53B (Q10), 4.92B (Q11), 3.96B (Q12). Average of last 4 quarters is 4.62B.
+- At 85% capacity (4.46B), we sell nearly all production even in weak quarters. Q12 demand was 3.96B — we'd still hold 500M inventory at 4.46B production, but at 95% we held 939M.
+- Marginal cost at 4.46B is ~93.5 VND, margin ~6.5 VND/basket.
+- **Adaptive rule:** If previous quarter demand exceeded production (unmet demand), increase to 90% capacity (4.72B). If demand fell below production, reduce to 80% capacity (4.20B). If inventory exists, subtract it from next quarter's production target.
+- **Hard cap: never exceed 90% capacity (4.72B).** The inventory risk at higher levels has caused catastrophic losses (-40.6B in Q10, -63.7B in Q12).
+
+**Marketing: 2B VND per quarter.**
+- No evidence marketing drives demand. Competitors spend 15-40B without affecting our demand.
+- 2B is sufficient. Only increase to 3B if demand drops below 3.5B for two consecutive quarters.
+
+**Inventory management: Target zero inventory.**
+- If inventory exists at quarter start, reduce production by that amount.
+- Never let end-of-quarter inventory exceed 5% of capacity (262M).
+
+**Monitoring:**
+- If market price index drops below 97, reduce production to 75% capacity (3.93B).
+- If demand exceeds 5.0B, increase to 90% capacity next quarter.
+- If demand falls below 3.5B, reduce to 70% capacity (3.67B).
+
+**Profit rationale:**
+- At 4.46B sold at price 100: revenue ~446B, production cost ~417B, fixed ~17.8B, marketing ~2B, holding ~0. Operating profit ~9B. After interest (10.9B): roughly breakeven on equity but avoids catastrophic losses.
+- The key lesson from Q10 and Q12: overproduction in volatile demand causes massive losses. Selling 4.46B with zero inventory is far better than selling 5.0B with 900M inventory.
+- Every basket of unsold inventory costs production cost (~93 VND) + holding (0.446 VND) + 3% spoilage. At 900M excess inventory, that's ~84B wasted. At 85% capacity, this risk is minimized.

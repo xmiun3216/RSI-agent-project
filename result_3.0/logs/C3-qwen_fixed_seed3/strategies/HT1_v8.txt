@@ -1,0 +1,41 @@
+---
+
+**Price: 97**
+
+This remains correct. At price 97, demand has ranged from 18.8B to 21.2B across Q9-Q12, with an average of ~20.0B. The market price index is 98.0-98.6, and competitors average 98-100. Price 97 keeps us below market average, ensuring we capture maximum demand share. Do not raise above 98.
+
+**Quantity: Full capacity (20,250,967,164 baskets)**
+
+Demand at price 97 averages 20.0B, which is very close to capacity. In Q10 and Q11, demand exceeded capacity (21.2B and 21.0B), selling all 20.25B baskets. In Q9 and Q12, demand was below capacity (18.8B and 19.1B), creating inventory. However, the inventory holding cost (0.426 VND/basket) and 3% quarterly loss are small relative to the margin lost by underproducing in good quarters. The expected value of full-capacity production is positive: in half the quarters we sell everything at ~7 VND margin, and in the other half we carry modest inventory that costs ~0.5B to hold. Underproducing would sacrifice 1-2B in margin during strong quarters to save 0.5B in holding costs during weak quarters — a bad trade.
+
+**Marketing: 1.5% of last quarter's revenue (approximately 20-25B VND)**
+
+This is the critical change. The data conclusively shows that high marketing spend destroys profit:
+
+- Q9: 59B marketing → demand 18.8B → profit -103B
+- Q10: 42B marketing → demand 21.2B → profit +129B
+- Q11: 42B marketing → demand 21.0B → profit +27.7B
+- Q12: 43B marketing → demand 19.1B → profit -65B
+
+The Q9 disaster was caused by 59B marketing spend, not by demand weakness alone. Even in Q10 and Q11 where demand was strong, profit was modest (129B and 27.7B) because 42B marketing consumed most of the gross margin. The Q8 experiment proved that 30B marketing at price 99 generated 21.2B demand — more than enough. At price 97 (which is more attractive to customers than 99), 20-25B marketing should sustain demand above 19B.
+
+The math: At full capacity, gross margin is ~7 VND/basket × 20.25B = ~142B. Fixed costs are ~118B. So before marketing, profit is ~24B. Every VND of marketing reduces profit 1:1. At 42B marketing, profit is ~-18B (consistent with Q11's 27.7B after accounting for inventory effects). At 20B marketing, profit would be ~4B. At 15B marketing, profit would be ~9B.
+
+However, we cannot go too low — demand must stay above ~18B to avoid excessive inventory. The Q8 data point (30B marketing at price 99 → 21.2B demand) suggests that even modest marketing sustains healthy demand. At price 97, which is more competitive, 20-25B should be sufficient.
+
+**Specific marketing rule:** Set marketing = min(1.5% of last quarter's revenue, 3% cap). If this is below 18B, set it to 18B. Never exceed 25B under any circumstances.
+
+**Decision rules for each quarter:**
+
+1. Set price = 97. Do not raise above 98.
+2. Set quantity = full capacity K (20,250,967,164).
+3. Set marketing = min(1.5% of last quarter's revenue, 3% cap). Floor at 18B, ceiling at 25B.
+4. If demand drops below 17B at price 97 for two consecutive quarters, reduce price to 96.
+5. Never let inventory accumulate beyond 1B. If inventory exceeds 1B at quarter start, reduce production by the inventory amount.
+6. If profit is negative for two consecutive quarters despite demand above 19B, investigate whether competitors have shifted pricing and consider matching the lowest competitor price.
+
+**Why this beats version 6:**
+
+Version 6 spent 42-43B on marketing (2.4% of revenue) and earned average profit of -10B per quarter across Q9-Q12. The core problem was that marketing consumed nearly all gross margin. By cutting marketing to 20-25B (saving ~18-22B per quarter), we directly add that savings to profit. The risk is that lower marketing reduces demand below 18B, creating inventory costs. But the evidence shows demand is driven primarily by price (97 is competitive) and market conditions, not by marketing spend levels above 20B. The Q9 disaster (59B marketing, 18.8B demand) proves that more marketing does NOT guarantee more demand — it only burns profit.
+
+Expected improvement: +18-22B per quarter in marketing savings, minus potential demand reduction of 1-2B baskets (costing ~7-14B in lost margin). Net expected improvement: +5-15B per quarter, turning the strategy from slightly negative to modestly positive.

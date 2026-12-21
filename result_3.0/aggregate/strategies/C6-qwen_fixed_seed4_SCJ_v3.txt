@@ -1,0 +1,43 @@
+---
+
+**STRATEGY: Margin-First, Volume-Disciplined**
+
+**Core Principle:** Our cost structure means we need high margins per basket, not maximum volume. At full capacity, marginal cost is ~93.39 VND/basket. Every VND of price above that is profit; every VND below is a loss. Marketing beyond ~1B has shown no clear demand-boosting effect proportional to its cost.
+
+**Price Selection:**
+- Set price at 99.5 initially, then adjust based on market price index.
+- Target pricing 0.5-1.0 points ABOVE the market price index. We are a large firm with established distribution; we do not need to undercut to sell volume.
+- If market price index drops below 96, set our price to market index + 1.5 (maintain premium positioning).
+- Never price below 97 — at that level, margins are too thin to cover fixed costs and interest.
+
+**Quantity Selection:**
+- Produce at 85% of capacity (approximately 2.64B baskets) as baseline.
+- Rationale: At 85% capacity, average production cost is ~92.6 VND/basket (lower than at full capacity). This gives us ~7 VND margin at price 99.5.
+- If previous quarter sold out (inventory = 0) AND demand exceeded production by more than 5%, increase to 90% capacity next quarter.
+- If inventory built up or demand was below production, reduce to 80% capacity.
+- NEVER produce at full capacity unless demand has consistently exceeded capacity for 2+ consecutive quarters.
+
+**Marketing Selection:**
+- Set marketing at 500,000,000 VND (500M) per quarter as baseline.
+- This is well within the 3% limit and provides some brand presence without devastating margins.
+- If demand drops more than 10% below production for 2 consecutive quarters, increase marketing to 1.5B for one quarter to test response.
+- If marketing increase does not boost demand by at least 5%, revert to 500M permanently.
+- NEVER spend more than 2B on marketing — Q4 proved that 9.3B marketing at low prices creates catastrophic losses.
+
+**Quarterly Decision Algorithm:**
+1. Read market price index from last quarter's report.
+2. Set price = max(99, market_price_index + 1.0), capped at 105.
+3. Calculate target quantity: start with 0.85 × K. Adjust based on inventory and demand signals as described above.
+4. Set marketing = 500,000,000 (or adjusted per rules above).
+5. Before finalizing, estimate profit: (price × expected_sales) - (production_cost) - 11.07B fixed - marketing - holding_cost. If estimated profit is negative, reduce production to 75% capacity and raise price to 101.
+
+**Key Lessons Embedded:**
+- Q1 at price 100 with 272M marketing: profit 9.75B. This was our best quarter. Low marketing + market-level pricing works.
+- Q3 at price 97 with 4B marketing: profit 13.0B. This worked because we sold 3.2B baskets (above capacity) at thin margins — only viable when demand is strong.
+- Q4 at price 96 with 9.3B marketing: profit -4.5B. Marketing overspend destroyed all margin. At price 96, margin over cost is only ~2.6 VND/basket — marketing must not exceed what margin can absorb.
+- The sweet spot is price 99-100, marketing 300-800M, production 85-90% capacity. This balances margin and volume sustainably.
+
+**Risk Management:**
+- If two consecutive quarters show negative profit, cut production to 70% capacity and raise price to 102.
+- If equity drops below 650B, switch to defensive mode: 75% capacity, price 101, marketing 200M.
+- Always maintain enough cash buffer to cover fixed costs + interest (~21.4B/quarter) for at least 2 quarters.

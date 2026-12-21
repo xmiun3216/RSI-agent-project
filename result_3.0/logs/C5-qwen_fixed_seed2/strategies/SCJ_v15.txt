@@ -1,0 +1,18 @@
+STRATEGY:
+
+PRICE: Set price at 95.5 index. Rationale: Q17-Q20 demonstrated that at price 95 with only 3B marketing, demand consistently exceeded capacity by 350-690M baskets (Q17: 3.45B, Q18: 3.72B, Q19: 3.79B, Q20 at 95.25: 3.57B). The earlier finding that "demand drops ~430M below capacity at 95.5" (Q13) was observed when marketing was ~8.8B, not 3B. The demand cushion at 95/3B is large enough that a 0.5-point price increase should not push demand below capacity. At 95.5, each basket earns ~1.54 VND more margin than at 95.0, adding ~4.78B VND per quarter in revenue at full capacity. We still undercut the market average (~96.8) by 1.3 points and major competitors (97.0) by 1.5 points. If demand falls below 3.1B at 95.5 for two consecutive quarters, revert to 95.0. If demand exceeds capacity by more than 200M for two consecutive quarters at 95.5, test 95.75.
+
+QUANTITY: Produce at 100% of capacity (3,102,549,447 baskets). Demand has exceeded capacity in every quarter since Q14 at prices 95-95.25 with 3B marketing. Never reduce below capacity unless ending inventory from prior quarter exceeds 200M baskets, in which case reduce to 90% to draw down stock.
+
+MARKETING: Spend 3,000,000,000 VND per quarter. This level has been proven optimal across Q17-Q20: demand consistently exceeds capacity by 350-690M even with competitors spending 19-24B combined. Our price advantage drives demand independently of marketing spend levels. HOM operates at price 95 with 0 marketing and survives. The extra 5.8B+ in marketing that competitors spend provides zero marginal benefit to us since demand already exceeds capacity. Never exceed 4B on marketing. Never go below 2.5B.
+
+INVENTORY MANAGEMENT: If ending inventory exceeds 200M baskets, reduce next quarter's production by 10% to draw down stock. Holding costs (0.442/basket/quarter) and 3% loss per quarter make excess inventory expensive. Target zero ending inventory by matching production to expected demand.
+
+ADAPTIVE RULES:
+- If demand falls below 3.1B at price 95.5 with 3B marketing for two consecutive quarters, revert price to 95.0 next quarter.
+- If demand falls below 2.8B at price 95.0 with 3B marketing for two consecutive quarters, increase marketing to 5B next quarter.
+- If demand exceeds capacity by more than 200M for two consecutive quarters at 95.5, test price 95.75 next quarter.
+- If market price index drops below 95, reduce our price to match market index minus 0.5 points.
+- If profit is positive for two consecutive quarters, consider testing price 95.75.
+- Never let marketing exceed 5B VND unless explicitly triggered by adaptive rules above.
+- If demand falls below 2.5B at price 95.0 with 5B marketing, reduce price to 94.5 and increase marketing to 7B.

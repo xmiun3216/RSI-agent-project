@@ -1,0 +1,64 @@
+**STRATEGY: Demand-Matched Production at Price 100 with Conservative Baseline (v13)**
+
+**Core Principle:** The Q17-Q20 results confirm that production at 80-82% capacity (8.13-8.33B) generates consistent positive profit (+7.9B, +7.9B, +9.5B) when demand supports it, but Q20's -77.8B loss proved that exceeding 82% capacity is catastrophically risky. The optimal production range is 75-82% capacity, with 80% as the default and 82% as the maximum justified by sustained high demand.
+
+**Pricing Rule:**
+- Set price at 100. This remains the only profitable price point across all quarters.
+- Never go below 98. Competitor pricing at 97-99 does not justify matching — my cost structure at price 100 is superior.
+- The market price index has been stable at 98.4-98.6 across Q17-Q20, confirming that price 100 is sustainable without losing demand.
+
+**Production Rule — THE CRITICAL FIX:**
+- **HARD CEILING: Never produce above 8,331,730,740 baskets (82% capacity) under any circumstances.** This replaces the previous 85% ceiling. Q20 proved that 84% capacity (8.54B) creates 885M inventory when demand drops to 7.57B, costing -77.8B. At 82% capacity, even if demand drops to 7.5B, inventory would be ~830M — still bad but less catastrophic. At 80% capacity, inventory would be ~500M — manageable.
+- **Baseline production: 80% capacity (8,131,730,740 baskets).** This is the new default. Q17 and Q18 both proved 80% capacity works: demand was 8.18B and 8.86B respectively, with zero inventory and +7.9B profit each quarter. The previous 75% baseline (7.62B) was too conservative — it left 500-700M demand unserved in Q17-Q18, representing 4-5.5B in lost gross margin.
+- **Increase rule:** If demand exceeded 8.5B in TWO consecutive quarters AND inventory is zero at quarter end, increase to 82% capacity (8,331,730,740) for ONE quarter only. Do NOT increase further even if demand stays high. The Q19 result (+9.5B at 82%) shows this level can work, but Q20 shows the risk is too high to go beyond it.
+- **Decrease rule:** If previous quarter demand was below 7.5B, reduce to 75% capacity (7,623,497,569). If demand was below 7.0B, reduce to 70% capacity (7,115,264,398).
+- **Inventory kill-switch:** If inventory exceeds 500M at quarter end, reduce production by 500M from whatever the baseline would be next quarter. If inventory exceeds 800M, reduce production to 75% capacity (7,623,497,569) regardless of demand signals.
+- **NEVER produce above 82% capacity. Period.** The Q20 lesson is absolute: at 84% capacity (8.54B), marginal cost is ~92.16 VND/basket, leaving only 7.84 VND margin. If demand is 7.57B, the 970M excess baskets cost ~89B in production but generate zero revenue, turning a potential 10B profit into a -78B loss. At 82% capacity (8.33B), the same demand drop creates only 750M excess — still bad but the loss is contained. At 80% capacity (8.13B), the loss would be even smaller. The risk-reward at 82%+ is catastrophically asymmetric.
+
+**Why 80% baseline and not 75%:**
+- Demand at price 100 in Q17-Q20 ranged from 7.57B to 8.86B, averaging 8.35B. The previous 75% baseline (7.62B) was calibrated to Q14-Q15 demand (7.76B), but Q17-Q18 demand was 8.18B and 8.86B — both significantly higher.
+- At 80% capacity (8.13B), if demand is 8.18B (Q17), I sell 8.13B with only 50M unmet — near-perfect match. If demand is 8.86B (Q18), I sell 8.13B and miss 730M demand (opportunity cost, not a loss).
+- At 75% capacity (7.62B), if demand is 8.18B, I miss 560M demand — that's 4.4B in lost gross margin at 7.84 VND/basket. Over Q17-Q18, this would have cost ~10B in foregone profit.
+- The Q17-Q18 results prove 80% capacity is the sweet spot: zero inventory, positive profit, minimal unmet demand.
+
+**Why 82% ceiling and not 85%:**
+- Q19 proved 82% capacity (8.33B) can work: demand was 8.80B, I sold 8.33B with 470M unmet, profit +9.5B.
+- Q20 proved 84% capacity (8.54B) is too risky: demand dropped to 7.57B, creating 885M inventory and -77.8B loss.
+- At 82% capacity, the worst-case inventory from a 7.5B demand quarter would be ~830M — still bad but the production cost on excess is lower (8.33B × 92.06 = 767B vs 8.54B × 92.16 = 787B).
+- The marginal gain from 82% to 85% is only 300M more baskets at ~7.8 VND margin = 2.3B extra gross margin in high-demand quarters. The marginal loss from 82% to 85% in low-demand quarters is 200M more excess baskets at 92 VND cost = 18B extra loss. The asymmetry is 8:1 against going above 82%.
+
+**Marketing Rule:**
+- Spend 3B VND per quarter on marketing. This level has been consistent across Q17-Q20 and demand has remained stable at 7.5-8.9B.
+- Do not increase marketing above 3B unless demand drops below 7B at price 100. Marketing is a support tool, not a primary demand driver.
+- Marketing limit is 3% of last quarter's revenue. At 8.13B sold × 100 price = 813B revenue, the limit is 24.4B — far above 3B. No constraint issue.
+
+**Inventory Management:**
+- Target zero inventory at quarter end. Any inventory is a sign of overproduction.
+- If inventory exceeds 500M at quarter end, reduce next quarter's production by 500M baskets.
+- If inventory exceeds 800M, reduce production to 75% capacity (7,623,497,569) and hold price at 100. Do NOT cut price to clear inventory — the holding cost of 800M baskets (352M + 3% loss ≈ 1.5B total) is less than the margin loss from a 4-point price cut on 8B baskets (32B).
+
+**Why This Works:**
+- At price 100 with 8.13B production and 3B marketing: revenue ~813B, production cost ~747B (91.95 avg × 8.13B), fixed cost 70.8B, marketing 3B. Total cost ~821B. Profit before interest/tax: ~-8B VND/quarter. Wait — this doesn't work. Let me recalculate.
+- Actually, production cost formula: 87.95 × q + (5.00/2) × q × q / K. At q = 8.13B, K = 10.16B: 87.95 × 8.13B + 2.5 × 8.13B × 8.13B / 10.16B = 715B + 16.3B = 731.3B. Revenue at 8.13B sold × 100 = 813B. Gross margin = 813B - 731.3B = 81.7B. Minus fixed cost 70.8B = 10.9B. Minus marketing 3B = 7.9B. This matches Q17-Q18 actual profit of +7.9B. ✓
+- At 8.33B production (82%): 87.95 × 8.33B + 2.5 × 8.33B × 8.33B / 10.16B = 732.6B + 17.1B = 749.7B. Revenue 833B. Gross margin = 83.3B. Minus fixed 70.8B = 12.5B. Minus marketing 3B = 9.5B. This matches Q19 actual profit of +9.5B. ✓
+- At 7.62B production (75%): 87.95 × 7.62B + 2.5 × 7.62B × 7.62B / 10.16B = 670.2B + 14.3B = 684.5B. Revenue 762B. Gross margin = 77.5B. Minus fixed 70.8B = 6.7B. Minus marketing 3B = 3.7B. This is lower than 80% capacity profit.
+- So 80% capacity generates +7.9B, 82% generates +9.5B, and 75% generates only +3.7B. The 80% baseline is clearly superior to 75% when demand supports it.
+
+**Monitoring and Adjustment:**
+- Each quarter, check: (1) Did I sell what I produced? (2) Is inventory zero or near-zero? (3) What is demand at price 100?
+- If demand consistently exceeds 8.5B for THREE consecutive quarters AND inventory is zero, increase production to 82% capacity (8.33B) — but never higher.
+- If demand drops below 7.5B for one quarter, reduce production to 75% capacity (7.62B) for the next quarter.
+- If inventory exceeds 500M, cut production by 500M immediately.
+- If inventory exceeds 800M, cut production to 75% capacity immediately.
+
+**Key Lessons from Q5-Q20:**
+1. Price 100 is the only profitable price point. Every price below 98 has produced losses.
+2. Production must NEVER exceed 82% capacity. Q12 (100% capacity, -202B), Q14 (85%, -63B), and Q20 (84%, -78B) all proved that overproduction is catastrophic.
+3. 80% capacity (8.13B) is the optimal baseline. Q17-Q18 proved it generates +7.9B profit with zero inventory when demand is 8.1-8.9B.
+4. 82% capacity (8.33B) is the maximum justified by sustained high demand. Q19 proved it generates +9.5B when demand is 8.8B. But Q20 proved that going to 84% risks -78B when demand drops.
+5. 75% capacity (7.62B) is too conservative. It generates only +3.7B profit and leaves 500-700M demand unserved in typical quarters.
+6. Inventory is a profit killer. Every basket held costs 0.44 VND + 3% loss. At 800M+ inventory, this is 2-3B/quarter in pure losses PLUS the wasted production cost.
+7. One quarter of high demand does not justify increased production beyond 80%. Q18 had 8.86B demand, but Q20 had only 7.57B. Demand is volatile. The safe play is 80% baseline with 82% ceiling.
+8. Moderate marketing (3B) is sufficient. Heavy marketing doesn't prevent losses when the fundamental issue is overproduction.
+9. Competitor price cuts are not worth matching. My advantage is lower cost structure at price 100.
+10. The Q20 decision to produce at 84% based on Q19's high demand was an error. The strategy must have a hard rule that prevents this: NEVER above 82% capacity, and baseline at 80% unless sustained high demand over THREE quarters is proven.

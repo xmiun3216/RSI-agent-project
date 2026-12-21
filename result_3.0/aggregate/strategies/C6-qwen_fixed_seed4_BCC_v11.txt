@@ -1,0 +1,38 @@
+STRATEGY:
+
+1. **Price**: Set price to 105.0 in steady-state. Q14 proved demand at 105 is ~6.65-7.0B with 31.5B profit — triple the 10.5B at price 102. The demand cliff is between 105 and 110 (Q15 at 110 collapsed demand to 3.35B). Never exceed price 105. Use price 97 only for inventory drawdown quarters.
+
+2. **Quantity**: Produce exactly 7.0B baskets in steady-state at price 105. This matched Q14's demand perfectly (sold 7.0B, zero inventory, 31.5B profit). NEVER produce more than 7.0B in steady-state. The marginal cost at 7.0B is 87.95 + 5×7.0/10.16 = 91.40 VND, giving margin of 105 - 91.40 = 13.60 VND per basket. At 7.0B production: revenue = 735B, production cost = 639.8B, gross margin = 95.2B. After fixed (70.8B) + marketing (7B) = 17.4B profit before interest/tax. This is the proven sweet spot.
+
+3. **Marketing**: Set marketing to 7000000000 VND. Q14 used 5B and still achieved 7B demand at price 105. Increasing to 7B provides insurance against demand softness at the higher price point. The extra 2B cost is easily absorbed by the 21B additional profit from price 105 vs 102. Do not exceed 7B.
+
+4. **Inventory Management Rules**:
+   - If inventory > 1B at start of quarter: Price 97, produce 4.0B, marketing 7B. Total available ~5B+. At price 97, demand is ~9B, so all available stock sells. This draws down inventory aggressively while keeping production costs low.
+   - If inventory between 500M and 1B: Price 97, produce 5.0B, marketing 7B. Total available ~5.5-6B, well within demand at 97 (~9B), so everything sells.
+   - If inventory < 500M: Price 105, produce 7.0B, marketing 7B. This is steady-state. Q14 proved this yields 31.5B profit.
+
+5. **Rationale for price 105 over price 102**:
+   - Q13 at price 102: demand 9.2B, sold 7.0B (production-constrained), profit 10.5B.
+   - Q14 at price 105: demand 6.65B, sold 7.0B, profit 31.5B. Revenue 735B vs 714B at 102. The 3-point price increase adds 21B in revenue on 7B baskets while demand barely drops.
+   - At price 105 with 7B production: Revenue = 735B. Production cost = 87.95×7B + 2.5×49B²/10.16B = 615.65B + 12.06B = 627.7B. Gross margin = 107.3B. After fixed (70.8B) + marketing (7B) = 29.5B profit. Even better than Q14's actual 31.5B (which had lower marketing).
+   - At price 102 with 7B production: Revenue = 714B. Gross margin = 86.3B. After fixed + marketing = 8.5B. Price 105 is 3.5x more profitable.
+   - The demand cliff at 110 (3.35B) means 105 is the maximum safe price. Do not test higher.
+
+6. **Decision Rules (Final)**:
+   - If inventory > 1B at start of quarter: Price 97, produce 4B, marketing 7B.
+   - If inventory between 500M and 1B: Price 97, produce 5B, marketing 7B.
+   - If inventory < 500M: Price 105, produce 7B, marketing 7B.
+   - NEVER produce more than 7.0B in steady-state. The hard cap prevents Q15-type disasters.
+   - NEVER set price above 105. The demand cliff between 105-110 is catastrophic.
+   - If demand at price 105 drops below 6.0B for two consecutive quarters: reduce price to 102 and produce 7B.
+   - If inventory grows above 500M after a steady-state quarter: switch to drawdown mode (price 97) next quarter.
+
+7. **Key Lessons Embedded**:
+   - Q15 disaster: price 110 killed demand to 3.35B, creating 3.42B inventory and -311B loss. The demand cliff is between 105 and 110. Price 105 is the absolute maximum.
+   - Q14 proved price 105 with 7B production yields 31.5B profit — the best single-quarter result in steady-state. This is the target.
+   - Q13 proved demand at 102 is 9.2B (far exceeding 7B production), but profit is only 10.5B because margin per basket is lower. Price 105 captures much more value.
+   - Q10 proved that producing 9B at price 100 when demand is only 7.5B creates catastrophic inventory losses (-124B). NEVER overproduce beyond 7B in steady-state.
+   - Q9 and Q11 proved that price 97 with low production and inventory drawdown generates massive profits (180-200B) because inventory was already paid for.
+   - The firm's fixed costs (70.8B) + interest (8B) = 78.8B require gross margin of at least 85.8B (including 7B marketing). At price 105 with 7B production, gross margin is 107.3B — comfortably profitable. At price 102 with 7B, gross margin is 86.3B — barely enough.
+   - Marketing at 7B provides demand insurance at price 105 without significantly eroding profits. The 2B extra spend is trivial compared to the 21B profit gain from the higher price.
+   - Inventory holding costs (0.44 VND/basket/quarter + 3% shrinkage) make any inventory buildup expensive. Target zero inventory every quarter by matching production to demand exactly.

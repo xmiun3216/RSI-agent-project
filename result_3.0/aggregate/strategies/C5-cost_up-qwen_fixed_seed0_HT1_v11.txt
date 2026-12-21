@@ -1,0 +1,108 @@
+---
+
+## STRATEGY (Version 10)
+
+### Core Principle: Price at 97 for demand stability; produce the average of last two quarters' demand, capped at 85% capacity
+
+The evidence across 16 quarters reveals two critical facts:
+
+**Fact 1: Price 98 generates higher margin but more volatile demand.**
+- At price 98: demand ranges from 15.68B (Q13) to 19.79B (Q15) — a 26% swing
+- At price 97: demand ranges from 16B (Q8) to 20.6B (Q7) — a 29% swing, but Q16 at 97 achieved 18.88B demand with only 0.59B inventory
+
+**Fact 2: Overproduction is the single largest profit destroyer.**
+- Q13: produced 19.9B, demand 15.68B → 4.25B inventory → -293B loss
+- Q16: produced 20.25B (full capacity), demand 18.88B → 0.59B inventory → only 5.86B profit
+- Q14: produced 14B, demand 16.46B → sold 16.9B from inventory + production → +315B profit
+- Q15: produced 15.2B, demand 19.79B → sold 16.38B, zero inventory → +156.6B profit
+
+The pattern is clear: conservative production (14-15.2B) yields 150-315B profit. Aggressive production (19.9-20.25B) yields either -293B or +5.86B. The asymmetry is brutal — overproduction costs 100x more than underproduction in expected value.
+
+### Pricing Rule
+
+Set price at **97** as the default.
+
+Evidence:
+- Q16 at price 97: demand 18.88B, sold 19.66B (including inventory), profit +5.86B — demand was strong and inventory minimal despite full-capacity production
+- Q7 at price 97: demand 20.6B, profit +194B — best single-quarter result
+- At price 98: demand is volatile (15.68B to 19.79B), and the 1-point premium yields only ~17B extra margin per quarter (1 VND × 17B baskets) but risks 100B+ in inventory losses when demand drops
+
+Price 97 is more competitive (competitors average 95.93, so 97 is only 1.07 points above vs 2.07 at price 98). This reduces demand volatility because:
+1. At 97, I'm closer to the market average, so fewer customers leave for cheaper rivals
+2. At 98, I'm 2+ points above competitors, making demand more sensitive to competitor pricing moves
+3. Q16 proved 97 can capture 18-19B demand reliably even when competitors are at 94-98
+
+**Adjustment rule:** If market price index drops below 94, lower my price to 95. If market price index rises above 98, I can raise to 98. Never go below 95 or above 98.
+
+### Production Rule — Demand-Weighted Conservative
+
+**Produce the average of the last two quarters' demand, capped at 85% of capacity (17.2B baskets).**
+
+This is the critical improvement. The old rule (produce last quarter's demand) failed because:
+- Q15 demand was 19.79B (surge), so Q16 produced 20.25B → but Q16 demand was only 18.88B → 0.59B inventory
+- Q13 demand was 15.68B (crash), so Q14 produced 14B → but Q14 demand was 16.46B → sold 16.9B from inventory + production → +315B profit
+
+The new rule smooths demand volatility by averaging:
+
+1. Calculate: production target = (last quarter's demand + second-to-last quarter's demand) / 2
+2. Cap at 17.2B (85% capacity) regardless of what the average is
+3. Subtract any existing inventory from the production target
+4. If inventory > 1B at start of quarter, cut production to 12B for one quarter to clear stock
+
+**Why 85% cap instead of 88%?** At 85% capacity, marginal cost = 85.23 + 5.00 × 0.85 = 89.48 VND. At price 97, margin = 7.52 VND/basket. This is still healthy, but the 3% lower cap (0.6B fewer baskets) provides a critical safety buffer. The 0.6B × 7.52 VND margin = 4.5B VND in foregone profit is far less than the 100B+ loss from overproduction.
+
+**Why average two quarters instead of using last quarter only?** Because demand is volatile. If last quarter was a peak (19.79B) and the quarter before was a trough (15.68B), the average is 17.74B — much safer than producing 19.79B. If last quarter was a trough (15.68B) and the quarter before was a peak (19.79B), the average is 17.74B — better than producing only 15.68B and missing demand recovery.
+
+### Marketing Rule
+
+Spend **6,000,000,000 VND** per quarter (6B).
+
+Rationale:
+- At price 97, each additional basket sold earns 7.52 VND margin. 6B marketing that generates even 0.8B extra baskets yields 6B in additional revenue — a 100% return on marketing spend
+- Q16 at 6B marketing achieved 18.88B demand at price 97. This is sufficient to fill 17.2B production (85% capacity) with 1.68B buffer for inventory or demand growth
+- The marketing limit is 3% of last quarter's revenue. At 97 × 17B = 1,649B revenue, the limit is ~49.5B. 6B is well within bounds
+- Competitors spend 0-31B (BCC), 10-15B (QNC), 0.5B (small firms average). My 6B is modest but sufficient given my competitive price position at 97
+
+**Adjustment:** If demand drops more than 20% quarter-over-quarter, increase marketing to 8B for one quarter. If demand is stable or growing, maintain 6B.
+
+### Inventory Management
+
+- If inventory > 0 at start of quarter, reduce production by the full inventory amount (sell from stock first)
+- If inventory exceeds 1B baskets, cut production to 12B for one quarter to clear stock
+- Holding cost (0.426/basket) + 3% spoilage means every basket of unsold inventory costs ~3.4 VND total per quarter — pure loss
+- At 17.2B production and 18.88B demand, I expect to sell 17.2B and have 1.68B unmet demand — this is acceptable. The goal is to never have inventory, not to serve all demand
+
+### Quarterly Decision Protocol
+
+Each quarter, execute these steps in order:
+
+1. **Set price:** Default 97. Check market price index — if below 94, use 95; if above 98, use 98.
+2. **Calculate production target:** Average of last two quarters' demand, capped at 17.2B. Subtract any existing inventory.
+3. **Set marketing:** Default 6B. Increase to 8B only if demand dropped >20% QoQ.
+4. **Sanity check:** If production target would be below 12B (demand collapsed severely), produce 12B minimum to maintain some market presence and avoid fixed-cost-only losses.
+
+### Expected Performance
+
+At price 97, producing 17.2B, selling ~17.2B:
+- Revenue: 97 × 17.2B = 1,668B VND
+- Production cost: 85.23 × 17.2B + 2.5 × (17.2B)² / 20.25B ≈ 1,466B + 365B = 1,466B (approximately)
+- Fixed cost: 118B
+- Marketing: 6B
+- Holding cost: ~0 (minimal inventory)
+- Gross profit: 1,668B - 1,466B - 118B - 6B = ~78B VND per quarter
+- After interest (10.6B) and tax (20%): ~54B net to equity
+
+This is conservative but reliable. The key improvement over version 6 is:
+1. Price 97 instead of 98 reduces demand volatility and improves competitiveness
+2. Demand-weighted production (average of last two quarters) prevents both overproduction (Q13, Q16) and underproduction (Q14)
+3. 85% capacity cap (17.2B) provides a 1.68B safety buffer below typical demand (18-19B)
+
+### What NOT to Do
+
+- Do NOT produce at full capacity — Q16 proved this yields only 5.86B profit even when demand is strong
+- Do NOT price at 98 — demand is too volatile (15.68B to 19.79B), creating inventory risk
+- Do NOT price below 95 — margin becomes too thin (only 5.52 VND/basket at 95)
+- Do NOT produce more than 17.2B under any circumstances
+- Do NOT let inventory exceed 1B baskets — cut production to 12B immediately if approaching this level
+- Do NOT spend more than 8B on marketing — diminishing returns beyond this point
+- Do NOT produce based on a single quarter's demand — always average the last two quarters to smooth volatility

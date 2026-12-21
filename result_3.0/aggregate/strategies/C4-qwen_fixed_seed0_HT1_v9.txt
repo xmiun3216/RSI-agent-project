@@ -1,0 +1,61 @@
+---
+
+**STRATEGY (Version 7):**
+
+**Pricing — Market-Relative Dynamic Pricing:**
+Set price = market price index + 0.5, rounded to nearest integer. The market index is shown each quarter. This replaces the fixed price 105 approach.
+
+Rationale: Q9-Q12 data shows demand is 17.5B-20.2B when price is within 0.5 points of market index. Q8 showed catastrophic demand collapse at 2.25 points above market. Q5 showed similar collapse at 3+ points above market. The sweet spot is 0-1 points above market. At +0.5, we capture maximum margin while keeping demand near capacity. If market index is 99.9, price = 100. If market index is 101, price = 102. This adapts to market conditions rather than fighting them.
+
+Fallback rule: If market index is not available or unclear, default to price 100.
+
+**Quantity — Produce at 95% Capacity with Demand Adjustment:**
+Produce at 95% of capacity (approximately 19.24B baskets) as the baseline. Then adjust:
+
+- If prior quarter had zero inventory AND demand exceeded production: produce at 97% capacity (19.64B).
+- If prior quarter had inventory > 500M: reduce production to prior quarter's actual sales volume.
+- If prior quarter demand was below 17B: produce at 90% capacity (18.23B).
+
+The 95% baseline captures most demand upside (demand has been 17.5B-20.2B in recent quarters) while avoiding the full-capacity marginal cost penalty (90.23 VND/basket) and inventory risk. At 95% capacity, marginal cost is approximately 89.98 VND/basket — still well below price 100+.
+
+**Why not full capacity:** At full capacity (20.25B), marginal cost is 90.23 VND/basket. The last 1B baskets cost 90.23 each but only generate ~100 VND revenue each (margin ~9.77 VND). At 95% capacity, those same baskets would cost ~89.98 (margin ~10.02 VND). The savings are small per basket, but the real benefit is avoiding inventory when demand dips. Q12 proved this: producing 20.25B when demand was 19.3B created 500M inventory, costing holding fees and 3% loss.
+
+**Why not 85% capacity (old strategy):** At 85% capacity (~17.2B), we systematically leave 1-3B baskets of demand unserved. Q11 showed demand of 20.17B with only 18.2B produced — that's 2B lost sales at ~100 VND each = 200B in lost revenue. The margin on those baskets (~10 VND each) is 20B in lost profit per quarter. This is unacceptable.
+
+**Marketing:**
+Spend ZERO on marketing. Permanently. The evidence across Q3-Q4 and all subsequent quarters confirms marketing destroys profit. No exceptions.
+
+**Quarterly Decision Rules:**
+
+1. Calculate target price as market_index + 0.5 (round to nearest integer).
+2. Calculate target quantity based on capacity percentage rules above.
+3. If profit was negative last quarter: reduce price by 1 point from target (market_index - 0.5), reduce production to 88% capacity.
+4. If inventory exists at end of quarter: reduce next quarter's production by 1.5B baskets.
+5. If demand exceeded production by more than 1B with zero inventory: increase production by 1B next quarter (up to 97% capacity cap).
+6. Never exceed 97% capacity under any circumstances.
+7. Never go below 85% capacity unless profit was negative.
+
+**Profit Target Calculation:**
+At price 100 (market ~99.5), producing 19.24B baskets, zero marketing:
+- Revenue: 100 × 19.24B = 1,924B
+- Production cost: 85.23 × 19.24B + 2.5 × 19.24B² / 20.25B ≈ 1,639.8B + 45.6B = 1,685.4B
+- Fixed cost: 118.1B
+- Gross profit: ~120.5B
+- After interest (~10.6B) and tax (20%): ~88B net
+
+At price 101 (market ~100.5), producing 19.24B:
+- Revenue: 101 × 19.24B = 1,943.2B
+- Production cost: same ~1,685.4B
+- Fixed cost: 118.1B
+- Gross profit: ~139.7B
+- After interest and tax: ~103B net
+
+The dynamic pricing ensures we never price so high that demand collapses, while capturing every point of margin the market will bear.
+
+**Key Principles:**
+1. Price must stay within 1 point of market index — never above, never more than 1 below.
+2. Production must be 90-97% of capacity — never full capacity, never below 85%.
+3. Zero marketing, always.
+4. Inventory is the enemy — if it appears, cut production aggressively next quarter.
+5. Unmet demand is also costly — don't underproduce to avoid hypothetical inventory risk.
+6. The optimal balance is 95% capacity production with market-relative pricing.

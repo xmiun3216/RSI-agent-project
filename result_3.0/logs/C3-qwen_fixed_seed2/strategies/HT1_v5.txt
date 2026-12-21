@@ -1,0 +1,34 @@
+---
+
+STRATEGY:
+
+**Price: Set at 97 every quarter.**
+Do not raise price. The Q8 experiment at 98 caused demand to collapse from 25B to 19.7B — a 21% drop for only 1 extra VND of margin. This is catastrophic. At 97, demand consistently exceeds capacity (20.8B–25B), meaning we sell out completely. The extra margin from higher prices is more than offset by lost volume. Price 97 is our optimal point: it maximizes the product of margin and volume.
+
+**Quantity: Produce at full capacity (20,250,967,164 baskets) every quarter.**
+Since demand at price 97 with 30B+ marketing exceeds capacity in every observed quarter, there is zero benefit to producing less. We never accumulate inventory. Full capacity production maximizes revenue.
+
+**Marketing: Set at 30,000,000,000 VND per quarter (30B).**
+This is the single biggest improvement over version 0. Here is the evidence:
+- Q5: 52B marketing → demand 21.9B (barely above capacity)
+- Q6: 50B marketing → demand 20.8B (barely above capacity)  
+- Q7: 60.6B marketing → demand 25B (well above capacity)
+- Q8: 58.9B marketing at price 98 → demand 19.7B (below capacity — disaster)
+
+The demand curve at price 97 is relatively flat near the capacity threshold. Even 30B marketing (matching BCC, our largest competitor) should sustain demand at 20B+ because: (1) BCC achieves strong sales with 30B marketing, (2) our price of 97 is the lowest among major firms, giving us a natural demand advantage, and (3) the marginal demand boost from 30B→60B is likely only 2-4B baskets, which we cannot sell anyway due to capacity constraints.
+
+By cutting marketing from 59B to 30B, we save approximately 29B VND per quarter. At a margin of ~7-12 VND/basket, this is equivalent to selling 2.4-4.1B extra baskets — far more than any marginal demand increase from additional marketing could provide (since we're already capacity-constrained).
+
+**Quarterly decision rules:**
+1. Price = 97 (always, unless market price index drops below 96, in which case consider 96)
+2. Quantity = 20,250,967,164 (full capacity, always)
+3. Marketing = 30,000,000,000 (always, unless demand drops below 18B for two consecutive quarters, in which case increase to 40B)
+
+**Monitoring triggers:**
+- If demand falls below 19B at price 97 with 30B marketing: increase marketing to 45B next quarter.
+- If demand exceeds 22B: maintain 30B marketing (we're already capacity-constrained, extra marketing is wasted).
+- If BCC drops below 97: do NOT follow. Our volume is already capacity-constrained; matching price cuts only destroys margin.
+- If inventory builds up (demand < capacity): reduce production to match demand exactly.
+
+**Expected improvement:**
+Version 0 spent ~59B on marketing per quarter. This strategy spends 30B, saving ~29B per quarter. Over 4 quarters, that's ~116B additional profit, which should improve the grade by approximately 29B per quarter on average — enough to beat version 0's grade of 113.9B.

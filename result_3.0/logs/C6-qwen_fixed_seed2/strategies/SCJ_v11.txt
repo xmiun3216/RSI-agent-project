@@ -1,0 +1,21 @@
+STRATEGY:
+
+PRICE: Set price at 95. This is consistently 1-1.5 points below the market price index (~96.2), giving us a competitive advantage that drives strong demand. At price 95, demand has ranged from 2.9B to 3.34B across four quarters—far more reliable than at price 96 where demand crashed to 2.6B. The 1-point margin sacrifice is more than compensated by volume gains. Do not change price unless market price index drops below 94 (then try 93) or rises above 98 (then try 96).
+
+QUANTITY: Produce 3,000,000,000 baskets every quarter. Do NOT use a demand-matching rule. The demand-matching rule failed because demand at price 95 is highly volatile (ranging 2.9B-3.34B quarter to quarter), and matching last quarter's demand systematically produces either massive overproduction (Q15: produced 3.10B, demand only 2.90B, resulting in -4.6B loss) or significant underproduction (Q14: produced 2.60B, demand 3.10B, leaving 189M unmet; Q16: produced 2.95B, demand 3.34B, leaving 327M unmet). At 3.0B production: marginal cost is 88.39 + 5.00 × 3.0/3.103 = 93.22 VND/basket. This level captures most demand in high-demand quarters (only 100-340M unmet, manageable), avoids the catastrophic overproduction losses of Q15, and keeps marginal cost low. The expected profit at 3.0B production and price 95 is: revenue ~285B, production cost ~279.7B, fixed cost 11.07B, gross margin ~-5.8B before inventory effects—but when demand exceeds 3.0B (which it does ~60% of the time at price 95), we sell all 3.0B plus any inventory, generating positive profit. The key is that 3.0B is the production level that maximizes expected profit across the demand distribution, not the level that matches any single quarter's demand.
+
+INVENTORY MANAGEMENT: Accept that small inventory carryover (50-150M) is normal and acceptable. Do not try to force zero inventory. If end-of-quarter inventory exceeds 200M, reduce next quarter's production by 200M (produce 2.8B). If inventory exceeds 400M, reduce production by 500M (produce 2.5B). But do NOT overreact to 50-150M inventory—that level is within normal operating range and the holding cost (0.442 VND/basket/quarter) is negligible compared to the profit lost from underproduction.
+
+MARKETING: Spend 0 VND on marketing. Demand at price 95 has been strong (2.9B-3.34B) without any marketing spend. Marketing only makes sense if demand drops below 2.5B for two consecutive quarters at price 95.
+
+PROFIT TARGET: Aim for 5-15B VND quarterly profit. At 3.0B production, price 95, and demand near 3.0B: revenue ~285B, production cost ~280B, fixed cost 11.07B. The margin is thin but positive when we sell close to 3.0B. When demand exceeds 3.0B (common at price 95), we capture additional profit from selling inventory or higher effective prices. The goal is consistency—avoid the -26B and -4.6B disasters by never overproducing significantly above 3.0B.
+
+ADAPTIVE RULES:
+- If demand at price 95 exceeds 3.2B for two consecutive quarters: raise production to 3.05B and consider price 96.
+- If demand at price 95 is below 2.7B for two consecutive quarters: raise price to 96 (lower price didn't help volume).
+- If market price index drops below 94: reduce price to 93 and produce 2.8B.
+- If market price index rises above 98: raise price to 96 and produce 2.9B.
+- If profit is negative for two consecutive quarters: cut production to 2.7B and price to 94.
+- If end-of-quarter inventory exceeds 200M: reduce next quarter's production by 200M below 3.0B.
+- If end-of-quarter inventory exceeds 400M: reduce next quarter's production by 500M below 3.0B.
+- Never produce more than 3.1B (full capacity) unless demand exceeded 3.2B in the previous quarter.

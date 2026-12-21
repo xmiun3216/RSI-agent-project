@@ -1,0 +1,54 @@
+**STRATEGY VERSION 19**
+
+**Core principle: Price at 99, produce at 92% of last quarter's demand (capped at capacity), subtract inventory, zero marketing, never carry inventory.**
+
+**Pricing rule:**
+- Set price at 99. This is the proven optimal price.
+- Do NOT raise above 99 (demand drops steeply at 101).
+- Only lower if market price index drops below 96 (set price to market_index - 1).
+
+**Production rule — CONSERVATIVE DEMAND-MATCHING:**
+
+The critical lesson from Q27-Q28: overproduction causes catastrophic losses. Q27 produced 3.10B but demand was only 2.52B, creating 455M inventory and a -31.1B loss. Q28 still had 571M inventory causing -2.5B loss. The asymmetry is stark: 100M overproduction costs ~5-10B in losses, while 100M underproduction costs only ~0.5B in missed margin.
+
+**Algorithm:**
+1. last_demand = last quarter's demand
+2. target = min(capacity, last_demand × 0.92)
+3. If inventory > 0: production = max(0, target - inventory)
+4. Else: production = target
+
+**Rationale for 92%:**
+- The 8% buffer below demand prevents inventory when demand drops even slightly.
+- Q25: demand 2.70B, produced 2.92B (108% of demand) → sold 2.92B, zero inventory, profit +130.6B. This worked because demand was stable, but it's risky.
+- Q26: demand 3.08B, produced 2.70B (88% of demand) → sold 2.70B, zero inventory, profit +117.2B. Conservative production worked perfectly.
+- Q27: demand 2.52B, produced 3.10B (123% of demand) → sold 2.65B, 455M inventory, profit -31.1B. Overproduction was catastrophic.
+- Q28: demand 2.35B, produced 2.52B (107% of demand) → sold 2.39B, 571M inventory, profit -2.5B. Still overproduced.
+
+With 92% rule:
+- Q25: target = 2.70B × 0.92 = 2.48B. Production = 2.48B. (Would have underproduced by 440M, but zero inventory.)
+- Q26: target = 3.08B × 0.92 = 2.83B. Production = 2.83B. (Would have underproduced by 250M, but zero inventory.)
+- Q27: target = 2.52B × 0.92 = 2.32B. Production = 2.32B. (Would have underproduced by 330M, but zero inventory instead of 455M.)
+- Q28: target = 2.35B × 0.92 = 2.16B. Production = 2.16B. (Would have underproduced by 230M, but zero inventory instead of 571M.)
+
+The 92% rule sacrifices ~200-400M in potential sales per quarter (~1-2B in missed margin) but prevents 400-600M in inventory (~20-30B in losses). The 10:1 to 20:1 asymmetry justifies the conservative approach.
+
+**Marketing rule:**
+- Set marketing to 0 VND every quarter. No exceptions.
+- Marketing has been proven catastrophic in early quarters. Zero marketing quarters generated +11-141B profit.
+
+**Quarter-by-quarter execution:**
+1. Start at price 99, marketing 0.
+2. Compute production using the 92% rule above.
+3. After each quarter, check inventory:
+   - If inventory = 0: continue with 92% rule.
+   - If inventory > 0: the rule automatically subtracts inventory from the target.
+4. If demand drops below 2.0B at price 99 for two consecutive quarters: consider lowering price to 97.
+5. Monitor market price index: if below 96, lower price to (market_index - 1).
+
+**Key lessons permanently encoded:**
+- Price 99 is optimal. Price 101 kills demand. Price 95 is too thin on margin.
+- Marketing at any meaningful level destroys profits. Keep at 0.
+- **Inventory carryover is the #1 profit killer.** Q27's 455M inventory caused -31.1B loss. Q28's 571M inventory caused -2.5B loss. The 92% rule prevents this.
+- The firm IS structurally profitable at price 99 with zero marketing and zero inventory. Q25/Q26 proved this with +117-131B profit.
+- **The 8% buffer is essential.** It costs ~1-2B in missed margin but saves ~20-30B in inventory losses. This 10:1 to 20:1 asymmetry is the core insight.
+- Underproduction is acceptable. Overproduction is catastrophic. When in doubt, produce less.

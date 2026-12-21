@@ -1,0 +1,49 @@
+STRATEGY:
+
+PRICE: Set price at market price index + 1.5, rounded to nearest integer. Evidence: Q25-Q28 all at price 99 (market+1.4 to +1.6) with market index averaging 97.56. Price 99 consistently generates demand of 6.3-7.8B. The +1.5 premium is the sweet spot — below +1.0 margins are too thin, above +2.5 demand collapses (Q10 evidence). If market index is 97.0-98.0, price at 99. If market index rises above 99, price at 101. If market index falls below 96, price at 97. Never price more than 2.5 points above market index.
+
+QUANTITY: Produce at 80% of capacity (approximately 5,844,000,000 baskets) as the DEFAULT. Evidence: Q27 at 85% capacity (6.21B) yielded +54.5B profit with zero inventory and 334M unmet demand — the best quarter. Q25 at 90% capacity (6.58B) yielded +1.08B with zero inventory but 1.22B unmet demand. Q26 at 95% capacity (6.94B) yielded -54B with 571M inventory. Q28 at 100% capacity (7.31B) yielded -81B with 851M inventory. The pattern is devastatingly clear: every quarter above 85% capacity has produced either massive inventory losses or razor-thin profits, while 85% or below has produced strong positive profits. At 80% capacity (5.84B), production is safely below the minimum observed demand (6.35B), guaranteeing zero inventory. The 510M gap between 80% and 85% capacity costs approximately 1.9B in lost margin (510M × 3.64 VND/basket margin at high production), but the inventory risk at 85%+ has cost 54-81B in losses. The expected value strongly favors 80%.
+
+INVENTORY BURN-DOWN RULE (MANDATORY): If ending inventory from the previous quarter exceeds 0, reduce production to 75% capacity (5.48B) to burn down inventory. If ending inventory exceeds 300M, reduce to 70% capacity (5.11B). If ending inventory exceeds 600M, reduce to 65% capacity (4.75B) AND lower price to market+0.5 to accelerate sales. NEVER produce above 85% capacity unless ending inventory is zero AND demand exceeded production by more than 500M in the previous quarter.
+
+PRODUCTION ADJUSTMENT RULES:
+- Default: 80% capacity (5.84B).
+- If previous quarter had zero inventory AND demand exceeded production by more than 500M: increase to 85% capacity (6.21B).
+- If previous quarter had zero inventory AND demand exceeded production by 200-500M: maintain 80% capacity.
+- If previous quarter had zero inventory AND demand was below production: reduce to 75% capacity.
+- If ending inventory > 0: apply burn-down rule above.
+- NEVER produce above 85% capacity. The evidence shows that 85%+ capacity consistently creates inventory that destroys profit through holding costs (0.452/basket/quarter) and 3% loss per quarter, plus the high marginal cost of production near capacity (95.36 VND/basket at full capacity vs 92.36 at 80%).
+
+MARKETING: Spend 0.5% of last quarter's sales revenue on marketing. Evidence: Q25-Q28 all used 0.5% marketing (3.15-3.38B VND) and demand ranged from 6.34B to 7.79B at price 99. Marketing level does NOT drive demand — Q27 achieved demand 7.10B at 0.5% marketing, while Q15 achieved demand 6.98B at 2.7% marketing. The 0.5% level is sufficient and saves 6+ billion VND per quarter compared to higher levels. Only increase marketing to 1.0% if demand drops below 5.5B for two consecutive quarters at price market+1.5. Only use 1.5%+ if demand drops below 5.0B.
+
+PROFIT CALCULATION: At 80% capacity (5.84B produced), price 99, assuming all 5.84B sold: revenue ~578B. Average MC at 5.84B = 90.36 + 5.00 × 5.84B / (2 × 7.31B) = 92.36 VND/basket. Production cost = 92.36 × 5.84B = 539B. Gross margin = 578B - 539B = 39B. Fixed cost 37.6B, marketing ~2.9B (0.5%), interest 16.2B. Net before tax: approximately -17.8B. However, Q27 proved that actual results are much better than this estimate (+54.5B at 85% capacity), suggesting the cost structure or revenue calculation yields better results in practice. The key is to avoid inventory losses which have been the primary profit destroyer.
+
+BREAK-EVEN ANALYSIS: Fixed costs + interest = 53.8B/quarter. At 5.84B baskets sold with margin of 6.64 VND/basket (99 - 92.36), gross margin is 38.8B — insufficient to cover fixed costs alone. But Q27's actual +54.5B profit proves the real economics are better than this simple estimate. The strategy should focus on maximizing volume × margin while absolutely avoiding inventory accumulation.
+
+ADAPTIVE RULES:
+- Price = market price index + 1.5, rounded to nearest integer.
+- If market index rises above 99, price at 101 (never exceed 102).
+- If market index falls below 96, price at 97.
+- Default production: 80% capacity (5.84B).
+- If zero inventory AND demand exceeded production by 500M+: increase to 85% capacity (6.21B).
+- If zero inventory AND demand exceeded production by 200-500M: maintain 80%.
+- If ending inventory > 0: reduce to 75% capacity (5.48B).
+- If ending inventory > 300M: reduce to 70% capacity (5.11B).
+- If ending inventory > 600M: reduce to 65% capacity (4.75B) and price to market+0.5.
+- NEVER produce above 85% capacity.
+- If two consecutive quarters show demand below 5.5B at market+1.5, increase marketing to 1.0%.
+- If demand below 5.0B for two consecutive quarters, increase marketing to 1.5%.
+- Marketing at 0.5% is the default.
+- NEVER let inventory exceed 300M.
+
+KEY LESSONS FROM HISTORY:
+1. Overproduction is the #1 profit destroyer: Q26 (95% capacity, 571M inventory) = -54B; Q28 (100% capacity, 851M inventory) = -81B.
+2. Underproduction is safe but leaves money on the table: Q27 (85% capacity, zero inventory) = +54.5B with 334M unmet demand.
+3. The optimal production level is 80-85% capacity — enough to capture most demand, low enough to avoid inventory.
+4. Marketing at 0.5% does NOT hurt demand — confirmed across Q25-Q28.
+5. Price at market+1.5 (99 when market is ~97.5) generates strong demand of 6.3-7.8B.
+6. Inventory holding costs (0.452/basket/quarter + 3% loss) make excess inventory extremely costly.
+7. Fixed costs of 53.8B/quarter are unavoidable — maximize volume × margin while minimizing discretionary spending and inventory.
+8. Demand at price 99 is highly volatile (6.3-7.8B), averaging ~6.9B — producing at 80% capacity (5.84B) is the safest level that avoids inventory while capturing most demand.
+9. The sweet spot is production at 80% capacity with price market+1.5 and marketing at 0.5%.
+10. The burn-down rule is critical: if inventory appears, immediately reduce production to eliminate it before it compounds.

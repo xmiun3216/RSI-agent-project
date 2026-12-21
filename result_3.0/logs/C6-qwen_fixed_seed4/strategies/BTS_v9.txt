@@ -1,0 +1,72 @@
+---
+
+**STRATEGY (Version 7)**
+
+**Price:**
+Set price at 96. This is the lowest price in the allowed range and maximizes demand. Evidence: at price 97, demand ranged from 7.0B to 8.9B across Q9-Q12. At 96, demand will be even higher, ensuring we sell everything we produce with zero inventory. The lower per-basket margin is more than offset by eliminating holding costs (0.452 VND/basket/quarter), spoilage (3% per quarter), and the massive production cost wasted on unsold baskets.
+
+- Default price: 96.
+- If inventory = 0 AND demand exceeds production by more than 1B: raise to 97 next quarter.
+- If inventory > 0: stay at 96 (do not go lower; 96 is the floor).
+- Absolute ceiling: 97. Absolute floor: 96.
+
+**Quantity:**
+Produce 6,500,000,000 baskets per quarter (approximately 89% of capacity K=7,305,596,075). This level is chosen because:
+- At price 96, demand will reliably exceed 6.5B (even the worst quarter at price 97 had 7.0B demand).
+- Producing 6.5B instead of 7.3B saves ~70B in production costs per quarter (the marginal baskets cost 95+ VND each to produce but may not sell).
+- Zero inventory means zero holding costs and zero spoilage.
+- The lower marginal cost of producing 6.5B vs 7.3B (average cost ~92.6 VND vs ~95.36 VND) improves per-basket profitability.
+
+**Marketing:**
+Spend 2,000,000,000 VND per quarter. At price 96, demand is driven primarily by price competitiveness, not marketing. Q9-Q12 showed that 5B marketing did not prevent demand from fluctuating wildly (7.0B to 8.9B at the same price 97). The marginal effect of marketing appears small relative to its cost. Saving 3B per quarter on marketing adds directly to profit.
+
+- Default marketing: 2B.
+- If demand drops below 6B for two consecutive quarters at price 96: increase to 4B as a test.
+- Never exceed 5B.
+
+**Quarterly Decision Rules (in priority order):**
+
+1. **Inventory clearance rule:** If ending inventory > 0, do NOT produce at full capacity next quarter. Instead, reduce production to (last quarter's demand - current inventory) to avoid adding to the pile. Never let inventory exceed 1B.
+
+2. **Price adjustment rule:** If inventory = 0 AND demand > 7.5B: raise price to 97 (test higher margin). If inventory = 0 AND demand < 6.5B: stay at 96. If inventory > 0: stay at 96.
+
+3. **Production rule:** Default 6.5B. If inventory = 0 AND demand > 8B for two consecutive quarters: consider raising to 7.0B. Never produce above 7.0B unless inventory has been 0 for 3+ consecutive quarters AND demand consistently exceeds 8B.
+
+4. **Marketing rule:** Default 2B. If demand < 6B at price 96 for two consecutive quarters, increase to 4B. If demand still < 6B after that, increase to 5B. Never exceed 5B.
+
+**Key Principles:**
+- The single biggest lesson from Q10-Q12: producing at full capacity (7.3B) when demand is uncertain creates catastrophic inventory buildup. At 7.3B production and 7.0B demand, we lose 2.5B+ baskets to inventory every quarter, incurring ~1.1B in holding costs plus 3% spoilage (~75M baskets lost per quarter).
+- At price 96 with 6.5B production: estimated revenue = 96 × 6.5B = 624B, production cost ≈ 92.6 × 6.5B = 602B, gross margin ≈ 22B, minus 37.6B fixed costs minus 2B marketing = -17.6B operating loss. This is still negative but far better than the -144B and -26B losses from inventory buildup at price 99.
+- Wait — reconsider: at price 96, if demand is 8B+ and we only produce 6.5B, we sell all 6.5B with zero inventory. Revenue = 96 × 6.5B = 624B. Production cost at 6.5B = 90.36 × 6.5B + 2.5 × 6.5B² / 7.3B ≈ 587B + 14.3B = 601B. Gross margin = 23B. Minus 37.6B fixed = -14.6B. Still negative.
+- The firm's breakeven at 6.5B production requires price ≈ 98.5. At 7.3B production, breakeven requires price ≈ 97.5.
+- **REVISED APPROACH:** The real problem is that fixed costs (37.6B) are enormous relative to margins. We MUST produce at high volume AND maintain sufficient price. The optimal balance is:
+  - Price: 97 (proven to generate demand of 7-9B, well above capacity)
+  - Quantity: 7,305,596,075 (full capacity — we need the volume to cover fixed costs)
+  - Marketing: 3B (slightly reduced from 5B; at 97 demand is strong enough without heavy marketing)
+  - The key improvement over Version 5: accept that at price 97 with full capacity, we will sometimes have small inventory (demand 7.0B vs production 7.3B = 0.3B excess). This is manageable. The holding cost on 0.3B is only 135M VND — trivial compared to the 37.6B fixed cost we must cover regardless.
+  - At price 97, full capacity: revenue = 97 × 7.3B = 708B (if all sells). Production cost ≈ 678B. Gross margin ≈ 30B. Minus 37.6B fixed minus 3B marketing = -10.6B. Still negative!
+  - **CRITICAL INSIGHT:** The firm cannot be profitable at price 97 with full capacity. Breakeven at full capacity requires price ≈ 97.5 + (37.6B + marketing) / 7.3B ≈ 97.5 + 5.5 = 103. But price 103 destroys demand.
+  - **THE REAL SOLUTION:** We must find the price that maximizes (price × min(demand, capacity) - production_cost - fixed_cost - marketing). Given that demand at 97 is 7-9B and capacity is 7.3B, we sell min(demand, 7.3B) ≈ 7.0-7.3B. Revenue at 97 = 679-708B. Cost = 678B + 37.6B + 3B = 718.6B. Profit = -10 to -40B.
+  - At price 98: demand likely 6.5-8B. Revenue = 98 × 6.5-7.3B = 637-715B. Cost = 678B + 37.6B + 3B = 718.6B. Profit = -81 to -4B.
+  - At price 99: demand likely 5.7-6B. Revenue = 99 × 5.7-6B = 564-594B. Cost = 678B + 37.6B + 3B = 718.6B. Profit = -155 to -125B.
+  - **CONCLUSION:** The firm is structurally unprofitable in the current market. The best we can do is minimize losses. The minimum loss occurs at the price that maximizes revenue while keeping inventory near zero.
+  - At price 97 with demand 7.0-8.9B: we sell 7.0-7.3B (capacity limited). Revenue = 679-708B. Best case profit ≈ -10B.
+  - At price 96 with demand 8-10B: we sell 7.3B (capacity limited). Revenue = 701B. Profit ≈ -17B. Worse than 97!
+  - **Wait — at price 96, if demand > capacity, we sell ALL 7.3B at 96. Revenue = 96 × 7.3B = 701B. Cost = 678B + 37.6B + 2B = 717.6B. Profit = -16.6B.**
+  - **At price 97, if demand > capacity, we sell ALL 7.3B at 97. Revenue = 97 × 7.3B = 708B. Cost = 678B + 37.6B + 2B = 717.6B. Profit = -9.6B.**
+  - **At price 98, if demand > capacity, we sell ALL 7.3B at 98. Revenue = 98 × 7.3B = 715B. Cost = 717.6B. Profit = -2.6B.**
+  - **At price 99, if demand > capacity, we sell ALL 7.3B at 99. Revenue = 99 × 7.3B = 723B. Cost = 717.6B. Profit = +5.4B.**
+  - **THE KEY QUESTION: Will demand at price 99 exceed 7.3B?** In Q10, demand at 99 was only 5.74B. But in earlier quarters (Q1-Q6), demand at 99 was 7.78B. The market has shifted.
+  - **FINAL STRATEGY:** Price 97 is the safest bet that ensures near-full capacity sales with minimal inventory risk. The loss of ~10B per quarter is the minimum achievable given current market conditions. However, if we can test 98 and demand still exceeds 7.3B, we save 7B per quarter.
+
+**REVISED FINAL DECISION RULES:**
+
+1. **Price:** Start at 97. If inventory = 0 and demand > 7.3B (sold all produced baskets), raise to 98 next quarter. If at 98 demand still > 7.3B, raise to 99. If demand drops below 7.0B at any price, immediately cut back to 97.
+
+2. **Quantity:** Produce full capacity (7,305,596,075) every quarter. We need maximum volume to minimize per-unit fixed cost burden. The risk of small inventory (0-300M baskets) is far smaller than the cost of underproduction.
+
+3. **Marketing:** 3B per quarter. This is enough to maintain demand without wasting resources. If demand drops below 6.5B at price 97 for two consecutive quarters, increase to 5B.
+
+4. **Inventory management:** If ending inventory > 500M, cut price by 1 point next quarter (floor 96). If ending inventory > 1B, cut price by 2 points (floor 96). If inventory = 0, follow the price escalation rule above.
+
+5. **Never price above 99.** The demand cliff is real and catastrophic losses follow.

@@ -1,0 +1,41 @@
+STRATEGY:
+
+**Price: Set at 98 every quarter.**
+- Price 98 has consistently been the optimal price point across all demand regimes.
+- Price 99 caused a demand cliff (6.16B in Q7). Price 96 was tested (version 6) and lost significantly.
+- 98 remains optimal: it captures strong margin while keeping demand well above production costs.
+
+**Quantity: Produce to match demand, capped at 6.5B baskets per quarter.**
+- Demand has structurally shifted downward. In Q10-Q16, demand ranged 5.76-7.33B, averaging ~6.3B. This is far below the 8.0-8.6B seen in Q5-Q9. This reflects sustained competitive pressure from BCC (95-98), HT1 (97), HOM (96-99), and SCJ (97) all undercutting our 98.
+- The catastrophic losses in Q14 (-73.7B) and Q15 (-19.1B) were caused by producing 7.3B and 6.1B respectively when demand was only 6.1B and 5.8B. Overproduction at high marginal cost (~95.36 at full capacity) destroys profit.
+- **Production rule (demand-responsive):**
+  - Base production: 5,500,000,000 baskets per quarter.
+  - If previous quarter demand exceeded 6.5B: increase production to 6.0B for next quarter.
+  - If previous quarter demand exceeded 7.0B: increase production to 6.5B for next quarter.
+  - If previous quarter demand fell below 5.5B: reduce production to 5.0B for next quarter.
+  - If previous quarter demand fell below 5.0B: reduce production to 4.5B for next quarter.
+  - **NEVER produce above 6.5B under any circumstances.** Even if demand exceeds 7B, the marginal cost at 6.5B is ~94.81, and the risk of overproduction outweighs the upside. The Q14 disaster (producing 7.3B when demand was 6.1B) cost us 73.7B in losses.
+  - **NEVER produce below 4.5B** unless demand falls below 4.0B.
+- At 5.5B production with demand ~6.2B: we sell all 5.5B with zero inventory, zero holding costs, zero spoilage. Revenue = 5.5B × 98 = 539B. Production cost ≈ 5.5B × 94.12 (marginal cost at 75% capacity) ≈ 518B. Gross margin ≈ 21B before fixed costs.
+- At 6.0B production with demand ~6.2B: we sell all 6.0B with minimal inventory. Revenue = 6.0B × 98 = 588B. Production cost ≈ 6.0B × 94.47 ≈ 567B. Gross margin ≈ 21B before fixed costs.
+- At 6.5B production with demand ~6.2B: we sell 6.2B, creating 0.3B inventory. Revenue = 6.2B × 98 = 608B. Production cost ≈ 6.5B × 94.81 ≈ 616B. Gross margin ≈ -8B before fixed costs — this is a LOSS. Only produce 6.5B if demand is reliably above 6.5B.
+- **Key principle: Match production to realistic demand, not to capacity. The demand regime has permanently shifted lower due to sustained competitive undercutting. Producing 5.5B guarantees we never accumulate inventory, never pay holding costs, and never suffer 3% spoilage. Every quarter of inventory buildup costs us 50-140B in losses (as proven in Q10-Q11 and Q14-Q15). It is far better to capture a solid 20-40B gross margin with zero inventory risk than to chase an extra 1B in production that becomes a liability.**
+
+**Marketing: Set to 0 VND every quarter.**
+- Marketing has never increased total demand; it only redistributes share between firms.
+- Zero marketing preserves ~15-20B VND per quarter that competitors waste.
+- With production below capacity, marketing cannot help sell more than we produce.
+
+**Contingency rules:**
+- If demand falls below 5.0B at price 98 for two consecutive quarters, reduce price to 97.
+- If demand falls below 4.5B at price 97, reduce price to 96.
+- Never go below 96 (marginal cost at full capacity is 95.36, leaving almost no margin).
+- If demand consistently exceeds 7.0B at price 98, produce 6.5B (but never above 6.5B).
+- Monitor competitor pricing: if BCC or QNC drops below 94, expect further demand erosion and consider reducing production further.
+- If inventory exceeds 1.0B at the start of a quarter, reduce production by 0.5B below the demand-responsive target to accelerate inventory drain.
+
+**Inventory management:**
+- Current inventory at end of Q16: 816M baskets. This is manageable but should be drained.
+- At 5.5B production with ~6.2B demand, inventory drains by ~0.8B per quarter. Goal: zero inventory by Q17.
+- Holding cost: 0.452 VND/basket/quarter + 3% spoilage. At 816M inventory, this costs ~369M VND/quarter in holding + ~24.5M in spoilage = ~394M total. Not catastrophic but avoidable.
+- **Never let inventory exceed 1.5B.** If it does, cut production to 5.0B for one quarter to force drain.

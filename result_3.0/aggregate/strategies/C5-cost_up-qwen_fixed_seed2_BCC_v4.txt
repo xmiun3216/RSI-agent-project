@@ -1,0 +1,50 @@
+STRATEGY:
+
+**PRICING**
+Set price at 97.00. This is the critical finding from Q6: at price 97 with 25B marketing, demand reached 10.35B (exceeding capacity) and the firm earned +87.3B profit — the only profitable quarter in the entire simulation. At price 98 (Q7), demand fell to 9.65B, below capacity, and profit was -22.6B. At price 100 (Q5), demand collapsed to 7.98B with -118.9B loss. The demand curve is highly elastic between 97 and 98 — one point of price costs roughly 700M baskets in demand, which at ~5 VND margin is worth far more in volume than the 1 VND price premium.
+
+Competitors HT1, BTS, and SCJ cluster at 93–97. Pricing at 97 keeps us competitive with the majority while still capturing margin. Do not go below 96 unless the market price index drops below 96. Do not go above 98 unless demand at 97 falls below 9.5B for two consecutive quarters.
+
+**PRODUCTION**
+Produce at full capacity: 10,164,663,425 baskets per quarter. At price 97 with 25B marketing, demand consistently exceeds capacity (Q6: 10.35B demand). Producing at full capacity maximizes revenue per quarter since we sell everything we make. The marginal cost at full capacity is 92.95 VND, which is below the price of 97, so every basket produced is profitable on a marginal basis.
+
+If inventory from prior quarter exceeds 200M baskets, reduce production by the excess amount to draw down stock. If demand drops below 9.5B at price 97, reduce production to 9.5B to avoid inventory buildup.
+
+**MARKETING**
+Set marketing at 25,000,000,000 VND per quarter. This is the proven optimal level:
+- Q6 at 25B marketing + price 97: demand 10.35B, profit +87.3B
+- Q7 at 28.5B marketing + price 98: demand 9.65B, profit -22.6B
+- Q8 at 29.9B marketing + price 97: demand 10.35B, profit -34.2B (but Q8 had higher production costs)
+
+The jump from 10B to 25B marketing adds ~2.4B in demand (from Q5's 7.98B to Q6's 10.35B, though price also changed). At 25B, marketing is ~2.5% of revenue — within the 3% cap. Going above 25B yields diminishing returns (Q7 at 28.5B and Q8 at 29.9B did not increase demand beyond Q6's 10.35B).
+
+If the marketing cap allows less than 25B (due to lower prior-quarter revenue), spend the maximum allowed. If demand exceeds capacity by more than 500M and marketing cap is below 25B, consider whether reducing marketing to 20B and saving 5B improves net profit (test one quarter).
+
+**INVENTORY MANAGEMENT**
+Aim for zero end-of-quarter inventory. At full capacity production with demand exceeding capacity, inventory should naturally be zero. If inventory exceeds 300M at quarter start, cut production by the excess amount. Holding cost (0.44/basket/quarter) plus 3% loss makes excess inventory costly.
+
+**PROFIT TARGET**
+At price 97, production 10.16B (full capacity), marketing 25B:
+- Revenue: 10.16B × 97 = 985.5B
+- Production cost: ~904B (avg cost ~89 VND/basket at full capacity)
+- Fixed cost: 70.8B
+- Marketing: 25B
+- Total costs: ~1000B
+- Operating profit: ~-15B to -20B (before interest/tax)
+
+This is a structural loss due to the massive fixed cost (70.8B/quarter) and interest (8B/quarter). However, this is significantly better than the -34B loss at Q8 and dramatically better than -119B at Q5. The key lever is maximizing volume at the lowest viable price to spread fixed costs.
+
+To improve beyond breakeven, we need either:
+1. Higher price without losing demand (unlikely given elasticity)
+2. Lower production cost (not controllable)
+3. Reduced fixed costs (not controllable)
+
+The best achievable outcome is minimizing the loss by maximizing throughput.
+
+**MONITORING RULES**
+- If market price index drops below 96, consider matching at market index minus 0.5.
+- If any major competitor drops price below 93, hold at 97 and increase marketing to 28B to defend share.
+- If demand at 97 with 25B marketing falls below 9.5B for two consecutive quarters, reduce price to 96 and test demand response.
+- If demand consistently exceeds capacity by 500M+, maintain current strategy — the constraint is production, not demand.
+- Track marketing effectiveness: if demand at 97 with 25B marketing is below 10B, the market may be contracting — consider reducing production to match demand exactly.
+- Never exceed 30B marketing unless demand clearly justifies it and the cap allows it.

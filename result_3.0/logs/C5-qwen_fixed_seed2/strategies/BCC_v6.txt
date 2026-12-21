@@ -1,0 +1,38 @@
+STRATEGY:
+
+**Pricing:**
+- Set price at 99 initially. The margin at 99 is approximately 99 - 92.95 = 6.05 VND per basket at full capacity, which is double the margin at 95-96.
+- If demand exceeds capacity (10.16B), raise to 101 next quarter.
+- If demand falls below 8B, lower to 96.
+- If demand is between 8B and 10.16B, hold current price.
+- Never go below 96 - at that price the margin is only ~3 VND which cannot cover overhead.
+
+**Quantity:**
+- Always produce at full capacity (10164663425). Since we are capacity-constrained at most reasonable prices, producing less only wastes fixed cost absorption. The marginal cost at full capacity is 92.95, well below any price we'd charge.
+
+**Marketing:**
+- Set marketing to approximately 20% of the allowed maximum (which is 3% of last quarter's revenue). Specifically, use 0.6% of last quarter's revenue (i.e., 20% of the 3% cap).
+- Rationale: In Q5-Q8, max marketing (~28-30B VND) was spent every quarter. This consumed enormous profit. The demand response to marketing appears modest - competitors spend 10-58B on marketing yet the market price index stays around 96. Reducing marketing to ~6B should barely affect demand while saving ~22B VND per quarter in costs.
+- If demand drops significantly (>1B below capacity) after reducing marketing, gradually increase back to 40% of max, then 60% if needed.
+
+**Key reasoning:**
+- Fixed costs (70.8B) + interest (8.0B) = ~78.8B overhead per quarter regardless of operations.
+- At price 99 with full capacity sold: revenue contribution = 6.05 × 10.16B = ~61.5B gross margin.
+- With marketing at ~6B instead of ~29B, we save ~23B.
+- Net: 61.5B - 6B marketing - 78.8B overhead = -23.3B (much better than -85B at Q8).
+- At price 100: margin = 7.05 × 10.16B = 71.6B; minus 6B marketing minus 78.8B = -13.2B.
+- At price 101: margin = 8.05 × 10.16B = 81.8B; minus 6B marketing minus 78.8B = -3B (near breakeven).
+- The key insight: higher prices with much less marketing is strictly better than low prices with max marketing, because we're capacity-constrained anyway.
+
+**Quarter-by-quarter adjustment rules:**
+1. Start at price 99, marketing at 20% of max, full capacity.
+2. If sold < 9B (demand clearly dropped), reduce marketing to 40% of max next quarter.
+3. If sold < 8B even with 40% marketing, reduce price to 97 and keep marketing at 40%.
+4. If sold = capacity (demand ≥ capacity), raise price by 2 next quarter.
+5. If sold = capacity at price 103+, stop raising - demand may collapse suddenly.
+6. Never let inventory build above 500M baskets - if it does, reduce production next quarter.
+
+**What NOT to do:**
+- Do not price below 96 (margin too thin to matter).
+- Do not spend max marketing (it destroys 28-30B per quarter for minimal demand gain).
+- Do not produce less than capacity unless inventory is already high.

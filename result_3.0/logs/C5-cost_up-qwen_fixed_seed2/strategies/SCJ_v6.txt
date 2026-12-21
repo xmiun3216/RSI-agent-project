@@ -1,0 +1,29 @@
+STRATEGY:
+
+**Price:** Set price at 98.00. The evidence from Q5-Q8 is clear: demand at price 95 (Q8) was 3.89B, at price 96 (Q7) was 3.61B, and at price 97 (Q5) was 3.36B. All of these massively exceed our capacity of 3.10B. We are capacity-constrained regardless of whether we charge 95, 96, 97, or 98. Since we cannot sell more than 3.10B baskets no matter what, we should charge the HIGHEST price that still generates demand above capacity. At price 98, margin per basket is ~4.61 VND (vs only 1.61 at price 95), adding ~9B VND to quarterly profit. Competitors are pricing at 93-102 with an average around 97-98; our price at 98 is competitive. If demand drops below 3.0B at price 98, lower to 97 next quarter. If demand drops below 2.7B at price 97, lower to 96.
+
+**Quantity:** Produce 2,900,000,000 baskets per quarter (93.5% of capacity). This is slightly below full capacity to create a small buffer against inventory buildup. At 2.9B production, marginal cost is 88.39 + 5.00 × 2.9/3.1 = 93.06 VND. If demand exceeds production by more than 200M for two consecutive quarters, increase to 3,000,000,000. If inventory builds above 100M, reduce to 2,700,000,000.
+
+**Marketing:** Spend 500,000,000 VND per quarter. Marketing ROI remains negative at all levels above 500M based on historical evidence. Do not increase marketing unless demand drops below 2.5B for two consecutive quarters at price 98, in which case test 800M. Never exceed 1.5B.
+
+**Key Principles:**
+1. We are capacity-constrained. We sell 3.1B baskets regardless of price (as long as demand > 3.1B). Therefore, maximize price to maximize margin per basket. Every 1 VND increase in price = ~3.1B VND additional revenue per quarter.
+2. The price-cutting spiral (97→96→95) destroyed profit: from 36.6B in Q5 to 1.2B in Q8. This happened because margin per basket collapsed from 3.61 to 1.61 VND while volume was already capped at capacity. NEVER cut price unless demand falls below capacity.
+3. Marketing has negative ROI above 500M. Keep at 500M baseline.
+4. Inventory is expensive: 0.442 VND/basket/quarter holding cost plus 3% loss. Never let inventory exceed 100M baskets.
+5. Fixed cost + interest = ~21.4B per quarter hurdle. At 3.1B baskets sold with ~4.61 VND margin at price 98 = ~14.3B gross margin. Combined with production at 2.9B (cost ~269.9B), revenue at 98 × 3.1B = ~303.8B, minus production 269.9B, minus fixed 11.1B, minus marketing 0.5B = ~22.3B gross profit before interest.
+6. Competitors spending 10-60B on marketing are likely unprofitable. Do NOT follow them. Our lean strategy (500M marketing) is superior.
+7. The market price index has been stable at 97.6-98.8. Pricing at 98 is at or slightly below market average, which is competitive.
+
+**Quarterly Decision Process:**
+- Look at previous quarter's demand and inventory.
+- Set quantity = min(demand_last_quarter + 100M, 3,000,000,000), but never below 2,700,000,000. Default to 2,900,000,000 if demand was above 3.0B.
+- Set marketing = 500,000,000 (unless demand has dropped below 2.5B for 2+ quarters at current price, then test 800M).
+- Set price = 98 as default. Adjust DOWN only if demand falls below capacity:
+  - If demand < 3.0B at price 98: try 97 next quarter.
+  - If demand < 2.7B at price 97: try 96 next quarter.
+  - If demand < 2.5B at price 96: try 95 next quarter.
+- NEVER raise price above 99 unless demand has exceeded capacity by 500M+ for two consecutive quarters.
+- NEVER cut price more than 1 point per quarter. Gradual adjustments only.
+
+**Profit Target:** 20-35B per quarter at price 98 with full capacity utilization. If profit drops below 10B, the issue is likely demand contraction (not price), and marketing increase should be considered rather than price cuts.

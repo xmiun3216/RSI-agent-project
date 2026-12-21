@@ -1,0 +1,45 @@
+---
+
+STRATEGY:
+
+**Price: Set at 97 every quarter.**
+
+Rationale: At price 97, Q2 showed demand of 5.72B baskets — far exceeding our capacity of 5.25B. This means we sell out completely with unmet demand remaining. There is no need to go lower (which sacrifices margin) or higher (which risks demand falling below capacity, as Q4 proved at 105). Price 97 is the sweet spot: it maximizes revenue per basket while keeping demand comfortably above capacity. Do not raise price above 98 under any circumstances. Do not lower below 95.
+
+**Quantity: Produce at full capacity (5,246,023,019 baskets) every quarter.**
+
+Rationale: Demand at price 97 consistently exceeds capacity. Producing less than capacity means leaving revenue on the table. The marginal cost at full capacity is 94.27 VND/basket, and we sell at 97, giving a gross margin of ~2.73 VND per basket on the last unit produced. Since demand exceeds capacity, every basket produced is sold — there is zero inventory risk. Always produce at K.
+
+**Marketing: Spend 0 VND every quarter.**
+
+Rationale: Marketing has never demonstrated positive ROI in our history. In Q3, 5B in marketing was spent and demand rose from 5.72B to 6.6B — but we were already capacity-constrained, so the extra demand was worthless. In Q4, 14.95B in marketing was spent and demand actually collapsed to 2.94B (likely a data anomaly or overreaction), while the massive marketing spend destroyed profitability. Marketing is a pure cost with no benefit when we are capacity-constrained. Set marketing to 0 unconditionally.
+
+**Inventory management: Aim for zero inventory each quarter.**
+
+Since we produce at full capacity and demand exceeds capacity at price 97, we should sell all produced baskets within the quarter. If inventory ever builds (demand drops below capacity), do NOT raise price aggressively. Instead, hold price at 97 and reduce production next quarter to match expected demand. Never carry large inventory — holding costs and 3% loss per quarter erode value.
+
+**Profit calculation guardrails:**
+
+- Revenue at full capacity and price 97: ~509B VND
+- Production cost at full capacity: ~486B VND (89.27 × 5.246B + 2.5 × 5.246B = ~468B + ~13B)
+- Fixed cost: 17.76B VND
+- Interest: 10.92B VND
+- Expected operating profit: ~509B - 486B - 17.76B = ~5.2B before interest
+- After interest (10.92B): ~-5.7B, then no tax since profit is negative
+
+This is tight but positive at the operating level. The key is to NEVER overspend on marketing or misprice. Every VND of marketing is a direct hit to an already thin margin.
+
+**Quarterly decision rules (follow exactly):**
+
+1. If last quarter's demand exceeded capacity → keep price at 97, produce at full capacity, marketing = 0.
+2. If last quarter's demand was below capacity → keep price at 97, reduce production to match demand (not below), marketing = 0. Do NOT raise price above 97 to "fix" this.
+3. If inventory is positive at quarter start → factor it into sales (you can sell inventory + production), but still produce at full capacity if demand exceeds capacity.
+4. NEVER spend on marketing. The limit may be shown as available, but use 0.
+5. NEVER set price above 98 or below 95.
+
+**What NOT to do (learned from Q4 disaster):**
+
+- Do not raise price to 105+ — demand collapses when price exceeds market tolerance.
+- Do not spend billions on marketing — it destroys profit when we're already capacity-constrained.
+- Do not produce beyond capacity — it's impossible anyway.
+- Do not chase demand signals by overreacting to a single quarter's data.

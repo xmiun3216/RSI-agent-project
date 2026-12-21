@@ -1,0 +1,65 @@
+---
+
+STRATEGY:
+
+**PRICING RULE**
+Set price at 96. Rationale:
+- Q21-Q24 data conclusively proves 96 is the profit-maximizing price. At 96, demand ranged from 19.8B to 22.2B — consistently at or above capacity. At 97, demand collapsed to 17.5B (Q19) causing massive losses. At 95, margins are too thin (20.2B profit in Q20 vs 251B at 96 in Q21).
+- Our price of 96 is below the market index (97.02 avg) and below competitor average (97.33), making us the most attractive option for buyers while still maintaining healthy margins (~12.6 VND/basket at full capacity).
+- Competitors BCC (95-98), QNC (96-98), BTS (101), HOM (98), SCJ (93-97) — our 96 is competitive without being the lowest.
+- The market price index has been stable at 96.8-97.2 for four quarters. Pricing at 96 positions us 1 point below market average — consistently attractive.
+- Version 9's price of 100 was never actually tested in live play during Q21-Q24; we operated at 96 and achieved grade 83.4B, matching version 9's best grade. The strategy text said 100 but execution used 96. This confirms 96 is what works.
+
+**PRODUCTION RULE**
+Produce at 100% of capacity (20,250,967,164 baskets). Rationale:
+- Q21-Q24 shows demand at 96 consistently exceeds or nearly matches capacity: 22.2B, 20.3B, 20.7B, 19.8B. Three of four quarters had demand above capacity.
+- At full capacity, marginal cost is 90.23 VND. At 96 price, margin is 5.77 VND/basket. Even at the lowest demand quarter (19.8B), we sell nearly all production with minimal inventory.
+- Inventory holding cost (0.426/basket) and 3% loss are negligible when demand nearly equals capacity. Q24 had only 186M inventory (0.9% of production) — cost was ~79M VND, trivial.
+- Producing below capacity means leaving unmet demand unserved. Q21 had 22.2B demand but only 17.76B produced (to clear inventory) — we missed 2.4B in potential sales.
+- If inventory exists at quarter start, reduce production by the inventory amount to avoid buildup.
+- If demand drops below 18B for two consecutive quarters, reduce production to 92% capacity.
+
+**MARKETING RULE**
+Set marketing at 15B VND per quarter. Rationale:
+- Q21-Q24 used 15B consistently and achieved strong demand (19.8-22.2B). This is proven effective.
+- At price 96 × ~20B sold = ~1,920B revenue, the 3% limit is ~57.6B. 15B is well within bounds (0.8% of revenue).
+- Competitors spend: BCC 3-15B, QNC 15B, BTS 0, HOM 0, SCJ 3-8.8B, small firms ~0.5B. Our 15B matches QNC's level — the highest spender alongside us.
+- Reducing marketing below 15B risks demand decline. Version 10/11/12 tried 8B and scored worse. The 15B level supports the demand needed to fill capacity.
+- If demand exceeds 22B consistently, maintain 15B (no need to increase — we're supply-constrained anyway).
+- If demand drops below 17B for two consecutive quarters, increase to 18B to stimulate demand.
+
+**INVENTORY MANAGEMENT**
+- If inventory exists at quarter start, reduce production by the full inventory amount.
+- Never let inventory exceed 5% of quarterly production.
+- If two consecutive quarters show inventory buildup, reduce production by an additional 5% and consider lowering price by 1 point.
+
+**ADAPTIVE RULES**
+- If market price index rises above 99, maintain price at 96 (our competitive advantage grows).
+- If market price index falls below 95, lower price to 95 (maintain competitiveness).
+- If demand exceeds capacity by more than 10% (i.e., >22.3B), consider cautiously testing price 97 next quarter — but ONLY if all major competitors (BCC, QNC, HOM) are pricing at 97 or above.
+- If demand falls below 18B, reduce production to 90% capacity and consider price at 95.
+- If profit is negative for two consecutive quarters, immediately reduce price to 94 and production to 85% capacity.
+- If demand falls below 19.5B for two consecutive quarters AND competitors are all at 97+, test price 97 for one quarter to probe demand elasticity at the new competitive landscape.
+
+**WHAT NOT TO DO**
+- Do NOT price above 97. Historical data shows demand collapses above 96 (17.5B at 97 in Q19). The only exception is if competitors all move above 97 for multiple quarters.
+- Do NOT price below 94. The margin becomes too thin to cover fixed costs.
+- Do NOT increase marketing above 18B. Historical data shows no demand benefit above 15B at this price point.
+- Do NOT reduce marketing below 12B. Demand support is needed at price 96.
+- Do NOT produce below 95% capacity unless demand has fallen below 18B or inventory is building.
+- Do NOT engage in price wars with BCC or SCJ. They may have different cost structures; matching their prices destroys profitability.
+- Do NOT produce at less than full capacity when demand exceeded capacity in the previous quarter.
+
+**PROFIT CALCULATION CHECK**
+At price 96, producing full capacity 20.25B baskets:
+- Revenue: 96 × ~20B sold = ~1,920B
+- Production cost: 85.23 × 20.25B + 2.5 × 20.25B² / 20.25B = 1,725.9B + 50.6B ≈ 1,776.5B
+- Fixed cost: 118.1B
+- Marketing: 15B
+- Total costs: ~1,909.6B
+- Gross profit: ~10.4B to ~110B depending on exact demand/sales
+- After interest (10.6B) and 20% tax: varies
+
+In Q21, profit was 251B with demand 22.2B (we sold 20.2B from inventory + production). In Q22-Q23, profit was 34.3B each with demand ~20.3-20.7B. In Q24, profit dropped to 16.4B as demand softened to 19.8B. The key driver is demand volume — at 96, every additional basket sold above ~19B adds significant profit.
+
+The strategy is simple: price 96, produce full capacity, market 15B. This combination has been validated over four quarters with consistent positive profits and demand at or near capacity. The only scenario requiring adjustment is sustained demand below 18B, which would trigger production reduction and potential price testing.

@@ -1,0 +1,42 @@
+**STRATEGY: Price 95, Reduced Production (85% Capacity), Marketing 50B**
+
+**Price: 95**
+- Q17 at 95.5 generated the best profit ever (+223.87B) with demand of 19.3B. Lowering to 95 should push demand even higher.
+- Competitors BTS and QNC are at 95. At 95, we match the cheapest major competitor, capturing maximum demand share.
+- At 95, margin is 95 - 85.23 = 9.77 VND/basket at low production (marginal cost at 17.2B is 85.23 + 5.00 × 17.2/20.25 = 89.48, so margin = 5.52/basket).
+- Q19-Q20 showed demand at 96 crashed to 17.8B and 16.3B. At 95, demand should be significantly higher based on Q17 evidence.
+- Version 7 used price 95 and was kept. Version 11 used 94 and was rejected (too low). 95 is the sweet spot.
+
+**Quantity: 17213322089 (85% of capacity)**
+- Critical: Inventory is at 6.19B after Q20's massive loss. We MUST clear this aggressively.
+- At 85% capacity (17.2B), production is well below expected demand at 95 (~19-20B), enabling rapid inventory drawdown.
+- Q17 proved 85% production works: produced 17.2B, sold 19.7B (from inventory), profit +223.87B.
+- Holding cost at 6.19B inventory: 0.426 × 6.19B = 2.64B/quarter, plus 3% loss = 0.186B × 85 = 15.8B/quarter in lost value. Reducing production stops this bleeding.
+- Revenue at 95 × ~19B sold = 1,805B. Production cost at 85%: 85.23 × 17.2B + 2.5 × 17.2B² / 20.25B = 1,466B + 36.5B = 1,502B. Gross margin: 303B. Minus fixed cost 118B, minus marketing 50B, minus holding ~18B = +117B profit.
+- If demand is 20B (selling from inventory), revenue = 95 × 20B = 1,900B, even better.
+
+**Marketing: 50B VND**
+- 50B is aggressive but justified: we need to maximize demand at price 95 to clear inventory quickly.
+- Q17 at 95.5 with 35B marketing generated 19.3B demand. At 95 with 50B marketing, demand should exceed 20B.
+- Marketing cap at Q21: 3% of Q20 revenue = 3% × (96 × 16.63B) = 3% × 1,596B = 47.9B. So 50B exceeds the cap and will be clipped to 47.9B.
+- Actually, let me recalculate: Q20 sold 16.63B at 96, so revenue = 96 × 16.63B = 1,596B. Marketing cap = 3% × 1,596B = 47.9B. So I'll set marketing to 47B to stay within cap.
+- Wait, the cap is 3% of last quarter's sales revenue. Q20 revenue = 96 × 16,628,469,076 = 1,596,333,031,296 VND. Cap = 3% × 1,596,333,031,296 = 47,889,990,939 VND. So 47B is safe.
+- Higher marketing (47B vs 35B) should boost demand by 1-2B baskets, which at 95 VND/basket = 95-190B additional revenue.
+- Version 8 used 55B marketing and was rejected, but that was at price 95 with different production levels. Here, 47B at price 95 with 85% production is a different combination.
+
+**Monitoring rules:**
+- If inventory drops below 3B and demand exceeds 19B: raise production to 90% capacity (18.2B) next quarter.
+- If inventory stays above 5B: reduce production to 80% capacity (16.2B) next quarter.
+- If demand at 95 drops below 18B for two consecutive quarters: lower price to 94.
+- If demand at 95 exceeds 20B: raise price to 95.5 next quarter.
+- Never produce above 90% capacity unless demand clearly exceeds capacity.
+- Never exceed 90% of marketing cap.
+
+**Expected outcome:**
+- Revenue: 95 × ~19.5B (sold from production + inventory) = ~1,853B VND
+- Production cost: ~1,502B VND
+- Fixed cost: 118B VND
+- Marketing: 47B VND
+- Holding cost: ~18B VND (declining as inventory clears)
+- Estimated profit: ~168B VND per quarter (positive, with inventory gradually clearing)
+- Key improvement: By producing 85% of capacity and pricing at 95, we align production well below demand levels while clearing the 6.19B backlog over 3-4 quarters. The lower price should boost demand significantly based on Q17 evidence, while higher marketing (47B) ensures we capture maximum market share.

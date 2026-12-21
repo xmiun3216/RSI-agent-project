@@ -1,0 +1,129 @@
+---
+
+**PRICING STRATEGY**
+
+Set price at 98. This is the proven optimal price point.
+
+Evidence:
+- At 98: demand was 3.40B (Q25), 3.32B (Q26), 3.83B (Q28) — all exceeding capacity of 3.10B
+- At 99: demand dropped to 2.95B (Q27) — an 11% decline from just 1 VND increase, creating inventory and a loss
+- At 97: margin drops from 4.61 to 3.61 VND/basket — a 22% reduction that costs ~11B when selling 3B baskets
+
+Hold at 98 permanently. Do NOT raise to 99 — the demand elasticity at this price point is too steep. Do NOT lower to 97 — the margin sacrifice is not compensated by volume gains since demand already exceeds capacity at 98.
+
+**QUANTITY STRATEGY — ALWAYS PRODUCE AT FULL CAPACITY**
+
+This is the critical change from version 17. The demand-forecast production rule was designed for a period when demand was 2.7-2.9B (Q21-Q24), but the market has structurally recovered. Demand now consistently exceeds capacity at price 98.
+
+**The rule: Produce at full capacity (3,102,549,447) every quarter.**
+
+Why this is correct:
+- Q25: demand 3.40B, produced 2.76B → missed 321M in sales → lost ~31.5B in revenue
+- Q26: demand 3.32B, produced 3.10B → sold all, zero inventory → profit 5.0B
+- Q28: demand 3.83B, produced 3.10B → missed 93M in sales → lost ~9.1B in revenue
+
+The cost of producing at full capacity when demand is below capacity is modest:
+- 100M unsold baskets × 93.39 VND production cost = 9.3B extra cost
+- Holding cost: 100M × 0.442 = 44M per quarter (negligible)
+- Loss: 3% × 100M × 93.39 = 280M (negligible)
+- Total downside: ~9.6B
+
+The cost of NOT producing at full capacity when demand exceeds capacity is severe:
+- 300M unmet demand × 98 VND = 29.4B in lost revenue
+- This is 3× worse than the downside of overproduction
+
+**Expected value calculation:**
+- P(demand > capacity) ≈ 75% based on recent quarters (3 of 4 at price 98)
+- Expected profit from full capacity: 0.75 × (sell all, profit ~14B) + 0.25 × (some inventory, profit ~5B) = 11.75B
+- Expected profit from reduced capacity (2.8B): 0.75 × (sell 2.8B, profit ~3.5B) + 0.25 × (sell 2.8B, profit ~3.5B) = 3.5B
+
+Full capacity dominates by ~8B per quarter in expected value.
+
+**When to reduce production (the ONLY exception):**
+If demand falls below 2.7B at price 98 for TWO consecutive quarters, reduce production to the weighted demand estimate + 50M buffer. This signals a structural demand decline similar to Q21-Q24. Until that happens, always produce full capacity.
+
+**Inventory management:**
+If entering a quarter with inventory > 200M baskets (which should be rare), reduce production by the inventory amount to clear it. But with full capacity production and demand > 3.0B, inventory should remain at zero.
+
+**MARKETING STRATEGY**
+
+Spend 6,000,000,000 VND on marketing. This is firmly established:
+- 6B marketing produced demand of 3.40B, 3.32B, and 3.83B in recent quarters
+- Marketing above 6B provides NO measurable demand benefit
+- Marketing below 6B risks reducing demand below capacity
+
+Do NOT increase marketing above 6B. Do NOT decrease below 6B.
+
+**COMPETITOR RESPONSE RULES**
+
+- Maintain price at 98 regardless of competitor pricing
+- Competitors are stable: HT1 at 98/3B, QNC at 97/0.3B, BCC at 100/3B, BTS at 99/0, HOM at 100/0
+- Do NOT engage in price cuts below 98
+- Do NOT raise price above 98 (Q27 proved 99 destroys demand)
+- Marketing stays at 6B regardless of competitor spending
+
+**BREAK-EVEN ANALYSIS**
+
+At price 98 with full capacity production:
+- Revenue: 98 × 3.10B = 304B
+- Production cost: 88.39 × 3.10B + 2.5 × 3.10B = 274B + 7.76B = 281.8B
+- Fixed cost: 11.07B
+- Marketing: 6B
+- Total cost: 298.9B
+- Break-even sales: 298.9B / 98 = 3.05B baskets
+
+Since demand has been 3.3-3.8B at price 98, we sell all 3.10B produced with room to spare. Profit per quarter: 304B - 298.9B = ~5B minimum, up to 14B+ when demand is very high (lower marginal cost at reduced production doesn't apply since we produce full capacity, but the key is we sell everything).
+
+Wait — let me recalculate. At full capacity production:
+- Marginal cost at full capacity: 88.39 + 5.00 × 3.10B/3.10B = 93.39 VND
+- Total production cost: integral from 0 to 3.10B of (88.39 + 5.00 × q/3.10B) dq = 88.39 × 3.10B + 5.00 × 3.10B / 2 = 274.0B + 7.76B = 281.8B
+- Revenue at full capacity sold: 98 × 3.10B = 303.8B
+- Gross profit: 303.8B - 281.8B = 22.0B
+- Minus fixed cost: 22.0B - 11.07B = 10.9B
+- Minus marketing: 10.9B - 6B = 4.9B
+
+So profit at full capacity with all sold = ~4.9B. But Q25 showed 34.8B profit with only 2.76B produced. Let me recheck...
+
+Actually, the production cost formula is: 88.39 × q + (5.00/2) × q × q / K. At q = 2.76B:
+- Production cost = 88.39 × 2.76B + 2.5 × 2.76B² / 3.10B = 244.0B + 2.5 × 7.62B²/3.10B = 244.0B + 6.14B = 250.1B
+- Revenue = 98 × 2.76B = 270.5B (sold all 2.76B since demand was 3.40B)
+- Wait, Q25 sold 3.08B — that includes inventory from Q24 (331M). So revenue = 98 × 3.08B = 301.9B
+- Production cost = 250.1B
+- Fixed + marketing = 17.07B
+- Profit = 301.9B - 250.1B - 17.07B = 34.7B ✓
+
+So the key insight: producing LESS reduces the quadratic cost component significantly. At 2.76B production, marginal cost is 88.39 + 5.00 × 2.76/3.10 = 92.85 VND. At 3.10B, it's 93.39 VND. The difference is small per basket, but the total quadratic term saves: 7.76B - 6.14B = 1.6B.
+
+However, the revenue loss from not producing enough is massive: 321M × 98 = 31.5B in lost revenue. Even after accounting for the 1.6B in saved production costs, producing at full capacity is 30B better.
+
+**REVISED PROFIT TARGETS**
+
+Full capacity (3.10B produced, 3.10B sold at 98):
+- Revenue: 303.8B
+- Production cost: 281.8B
+- Fixed + marketing: 17.07B
+- Profit: ~4.9B per quarter
+
+This is the floor. If demand is 3.3-3.8B, we still only sell 3.10B (capacity limited), so profit is consistently ~4.9B.
+
+But wait — Q26 showed profit of only 5.0B with full capacity sold. Q28 showed 14.0B. Let me recheck Q28...
+
+Q28: sold 3.19B (includes 94M inventory from Q27), produced 3.10B. Revenue = 98 × 3.19B = 312.6B. Production cost = 281.8B. Fixed + marketing = 17.07B. Holding cost on 94M = 42M. Profit = 312.6B - 281.8B - 17.07B - 0.04B = 13.7B ≈ 14.0B ✓
+
+So when we have inventory carryover AND produce full capacity, profit is higher because we sell more than we produce in that quarter.
+
+Going forward with zero inventory entering Q29:
+- Produce 3.10B, sell 3.10B (demand > 3.1B)
+- Profit ≈ 4.9B per quarter
+
+This is positive and consistent. The alternative (reduced production) would yield less because we'd sell fewer baskets.
+
+**SUMMARY OF KEY RULES**
+
+1. Price: always 98
+2. Marketing: always 6B
+3. Production: ALWAYS full capacity (3,102,549,447) UNLESS demand has been below 2.7B for two consecutive quarters at price 98
+4. If inventory > 200M entering a quarter: reduce production by inventory amount (rare occurrence)
+5. Never reduce price below 98
+6. Never raise price above 98
+7. Never spend more than 6B on marketing

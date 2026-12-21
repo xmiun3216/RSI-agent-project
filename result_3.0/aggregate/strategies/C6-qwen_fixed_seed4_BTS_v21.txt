@@ -1,0 +1,52 @@
+---
+
+**STRATEGY (Version 19)**
+
+**Price:**
+Set price at 97 as the default. This is the proven optimal price: demand at 97 has been 7.28B, 7.28B, 9.68B, and 8.60B across Q25-Q28 — always at or above our 7.31B capacity. At 98, demand is dangerously volatile (ranging from 4.72B to 7.14B), creating inventory risk that destroys profit.
+
+- Default price: 97.
+- If ending inventory = 0 AND last quarter demand exceeded 9B: raise price to 98 (test higher margin when demand is very strong).
+- If ending inventory > 0: cut price to 96 immediately.
+- If ending inventory > 1.5B: cut price to 95.
+- Absolute ceiling: 99. Absolute floor: 95.
+
+Rationale: At 97 with full capacity, we sell all 7.31B baskets with zero inventory risk because demand has NEVER been below 7.28B at this price in our data. The margin per basket is 97 - 95.36 = 1.64 VND at full capacity, yielding 12B gross margin. At 98 with 90% capacity, margin is 98 - 92.61 = 5.39 VND per basket on 6.575B = 35.5B gross margin, but demand at 98 can collapse to 4.7B (Q23), creating massive inventory and catastrophic losses. The expected value of 97/full capacity is far more reliable.
+
+**Quantity:**
+Produce at FULL capacity (7,305,596,075 baskets) as the default. Reasoning:
+- At 97, demand has been 7.28B, 7.28B, 9.68B, and 8.60B in the last 4 quarters. Even the minimum (7.28B) nearly equals capacity (7.31B), meaning we sell essentially all production.
+- Full capacity production cost = 90.36 × 7.31B + 2.50 × 7.31B = 660.1B + 18.3B = 678.4B. Revenue at 97 × 7.31B = 708.6B. Gross margin = 30.2B.
+- At 90% capacity (6.575B): production cost = 90.36 × 6.575B + 2.50 × 6.575B × 0.9 = 594.1B + 14.8B = 608.9B. Revenue at 97 × 6.575B = 637.8B. Gross margin = 28.9B.
+- Full capacity yields 1.3B MORE gross margin than 90% at price 97, because the extra 730M baskets generate 70.8B revenue at only 69.7B marginal cost (95.36 × 730M).
+- Exception: If inventory > 2B: produce 80% capacity (5,844,476,860) to stop feeding inventory.
+- Exception: If inventory > 0 AND demand < 6.5B: produce 85% capacity (6,209,756,664).
+
+**Marketing:**
+Spend 5,000,000,000 VND per quarter. This level has consistently supported demand at 7.3-9.7B at price 97. Keep at 5B unless demand drops below 6.5B for two consecutive quarters at price ≤ 97, in which case test 7B.
+
+**Quarterly Decision Rules (in priority order):**
+
+1. **Inventory emergency rule:** If ending inventory > 1.5B, cut price to 95 and produce 80% capacity. If ending inventory > 0 but ≤ 1.5B, cut price to 96 and produce 85% capacity.
+
+2. **Price adjustment rule:** If inventory = 0 AND demand > 9B: raise price to 98 (aggressive margin capture). If inventory = 0 AND demand ≤ 9B: maintain 97. If inventory > 0: do NOT raise price.
+
+3. **Production rule:** Default FULL capacity (7,305,596,075). If inventory > 2B: produce 80% capacity (5,844,476,860). If inventory > 0 AND demand < 6.5B: produce 85% capacity (6,209,756,664).
+
+4. **Marketing rule:** Default 5B. If demand < 6.5B for two consecutive quarters at price ≤ 97, increase to 7B. Never exceed 8B.
+
+5. **Never produce below 80% capacity** unless inventory exceeds 5B AND demand has been below 5B for two consecutive quarters.
+
+**Key Principles:**
+- The fundamental insight from Q25-Q28: at price 97, demand is ALWAYS ≥ capacity (minimum 7.28B vs capacity 7.31B). We are effectively capacity-constrained at 97, meaning we should produce at full capacity to maximize revenue.
+- At 98, demand is volatile and can collapse (4.72B in Q23, 6.37B in Q16). The risk of inventory buildup at 98 far outweighs the 1-point margin gain.
+- Full capacity at 97 generates 30.2B gross margin vs 28.9B at 90% capacity — the extra production is profitable because marginal cost (95.36) is well below price (97).
+- The structural challenge: fixed costs (37.6B) + interest (16.2B) + marketing (5B) = 58.8B overhead. At 97/full capacity, gross margin of 30.2B means operating loss of -28.6B before interest. After interest: -44.8B. This is the reality of the margin squeeze.
+- The ONLY path to consistent profit is either (a) higher prices with reliable demand, or (b) significantly lower production costs. Since we cannot change cost structure, we must find the price-quantity combination that maximizes gross margin while avoiding inventory.
+- At 97/full capacity: gross margin 30.2B, overhead 42.6B (fixed + marketing), operating loss -12.4B. After interest: -28.6B. This matches Q26-Q27 actual results.
+- At 96/full capacity: gross margin = (96-95.36) × 7.31B = 4.7B. Much worse.
+- At 98/90% capacity: gross margin 35.5B, overhead 42.6B, operating loss -7.1B. Better than 97/full BUT demand risk can create inventory.
+- The optimal expected-value strategy: 97/full capacity is the SAFEST configuration with predictable results. It avoids the catastrophic downside of 98 (inventory buildup) while capturing more volume than 90%.
+- Interest (16.2B) and tax (20% of positive profit after interest) are unavoidable. They are manageable when the firm is profitable.
+- The target is to minimize losses at 97/full capacity while opportunistically testing 98 when demand signals are strong (>9B), and to capture the Q25-style windfall profits when demand spikes.
+- Do NOT produce at 90% capacity at price 97 — this leaves 730M baskets of profitable demand unserved. The marginal basket at 97 costs 95.36 and earns 97, so every basket sold at full capacity adds 1.64 VND of profit.

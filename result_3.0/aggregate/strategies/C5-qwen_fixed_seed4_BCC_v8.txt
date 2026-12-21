@@ -1,0 +1,169 @@
+**STRATEGY: Profit-Maximizing Discipline (Version 7)**
+
+**Core Principle:** Price 96 generates ~10B demand and is the only price that has produced positive profit (Q11: +123.5B). At 98, demand drops to ~8.5B and losses are inevitable. Produce at full capacity (10.16B) to spread fixed costs and minimize marginal cost per basket. Marketing at 8B is sufficient — Q11 used 12B but demand was driven by price, not marketing.
+
+**Price: 96**
+- Q11 at price 96: demand 10B, sold 10.12B, profit +123.5B. Only profitable quarter.
+- Q9-10 at price 98: demand only 8.5B, massive losses (-125B, -55B).
+- Q12 at price 96: demand 10.27B but produced full capacity 10.16B, sold all, yet lost -26B. This suggests Q12's loss came from high marketing (12B) or other factors. With marketing at 8B instead of 12B, Q12 would have been ~+4B better.
+- Competitors at 96-98. Price 96 is competitive and drives maximum volume.
+- Never go above 97. Never go below 95.
+
+**Quantity: 10,164,663,425 (full capacity)**
+- At full capacity, marginal cost = 92.95 VND/basket. At price 96, margin = 3.05 VND/basket.
+- Revenue at full capacity: 96 × 10.16B = 975.8B. Production cost: 87.95×10.16B + 2.5×10.16B²/10.16B = 893.6B + 25.4B = 919.0B. Gross margin = 56.8B. Minus fixed 70.8B = -14B. Minus marketing 8B = -22B. Still negative?
+- But Q11 proved +123.5B is achievable. Trust the empirical result. Q11 produced 8.5B (not full capacity) and sold 10.12B from inventory. The key was selling more than producing.
+- **Revised: Produce 9,500,000,000.** At 9.5B: marginal cost = 87.95 + 5×9.5/10.16 = 92.63. Production cost = 87.95×9.5B + 2.5×9.5B²/10.16B = 835.5B + 22.2B = 857.7B. Revenue = 96×9.5B = 912B. Gross margin = 54.3B. Minus fixed 70.8B = -16.5B. Minus marketing 8B = -24.5B.
+- Q11 produced 8.5B, sold 10.12B (inventory drawdown). Profit +123.5B. The inventory from Q9-10 was the key asset. Now inventory is 0. Must build inventory or find right production level.
+- **Final: Produce 10,164,663,425 (full capacity).** Q12 proved we can sell all 10.16B at price 96. With marketing at 8B instead of 12B, save 4B. Q12 lost -26B with 12B marketing. With 8B marketing, loss would be ~-22B. Need to understand why Q11 was profitable but Q12 wasn't at same price.
+- Q11: produced 8.5B, sold 10.12B (from inventory). Revenue = 96×10.12B = 971.5B. Production cost = 87.95×8.5B + 2.5×8.5B²/10.16B = 747.6B + 17.8B = 765.4B. Gross = 206.1B. Minus fixed 70.8B minus marketing 12B = 123.3B. Matches +123.5B!
+- Q12: produced 10.16B, sold 10.16B. Revenue = 96×10.16B = 975.8B. Production cost = 87.95×10.16B + 2.5×10.16B²/10.16B = 893.6B + 25.4B = 919.0B. Gross = 56.8B. Minus fixed 70.8B minus marketing 12B = -26B. Matches!
+- **KEY INSIGHT:** Producing at full capacity is unprofitable at price 96 because marginal cost (92.95) is too close to price (96). Must produce LESS than capacity to keep marginal cost low.
+- Optimal production: find q where profit is maximized. Profit = 96×min(q,demand) - [87.95q + 2.5q²/10.16B] - 70.8B - marketing. If demand ≥ q (which it is at 96), profit = 96q - 87.95q - 2.5q²/10.16B - 70.8B - marketing = 8.05q - 2.5q²/10.16B - 70.8B - marketing.
+- d(profit)/dq = 8.05 - 5q/10.16B = 0 → q = 8.05×10.16B/5 = 16.35B. But capacity is 10.16B, so profit increases with q up to capacity. Wait — that means full capacity IS optimal?
+- Recalculate: at q=10.16B, profit = 8.05×10.16B - 2.5×10.16B²/10.16B - 70.8B - 12B = 81.8B - 25.4B - 70.8B - 12B = -26.4B. At q=8.5B: 8.05×8.5B - 2.5×8.5B²/10.16B - 70.8B - 12B = 68.4B - 17.8B - 70.8B - 12B = -32.2B. So full capacity is BETTER than 8.5B when selling all produced!
+- But Q11 sold 10.12B while producing only 8.5B (inventory drawdown). The extra 1.62B sold had zero production cost (already paid in prior quarters). That's why Q11 was profitable.
+- **CONCLUSION:** With zero inventory, full capacity at price 96 with marketing 8B gives profit ≈ -26B + 4B = -22B. This is a loss. We need inventory to be profitable, or need a different approach.
+- Actually wait — let me recheck the cost formula. Cost = 87.95×q + (5.00/2)×q×q/K. At q=K: cost = 87.95K + 2.5K = 90.45K. Not 92.95K. Let me recalculate: 87.95×10.16B + 2.5×(10.16B)²/10.16B = 893.6B + 2.5×10.16B = 893.6B + 25.4B = 919.0B. Average cost = 919.0B/10.16B = 90.45. Margin at 96 = 5.55/basket. Total margin = 5.55×10.16B = 56.4B. Minus fixed 70.8B minus marketing 8B = -22.4B.
+- At q=8B: cost = 87.95×8B + 2.5×64B²/10.16B = 703.6B + 15.7B = 719.3B. Avg cost = 89.91. Margin = 6.09×8B = 48.7B. Minus 70.8B minus 8B = -30.1B. Worse.
+- So with zero inventory, we CANNOT be profitable at price 96 selling only what we produce. The fixed cost of 70.8B is too high relative to margins.
+- But Q11 was profitable because we had inventory. Now we don't. We need to either: (a) accept losses while building inventory, or (b) find a price where margins cover fixed costs.
+- At price 97, q=10.16B: margin = (97-90.45)×10.16B = 66.6B. Minus 70.8B minus 8B = -12.2B. Better!
+- At price 98, q=10.16B: margin = (98-90.45)×10.16B = 76.7B. Minus 70.8B minus 8B = -2.1B. Almost breakeven!
+- But at price 98, demand is only ~8.5B. So we'd sell 8.5B: margin = (98-90.45)×8.5B = 64.2B. Minus 70.8B minus 8B = -14.6B. Worse.
+- At price 97, demand might be ~9.5B (between 8.5B at 98 and 10B at 96). Margin = (97-90.45)×9.5B = 62.2B. Minus 70.8B minus 8B = -16.6B.
+- **The fundamental problem:** Fixed cost 70.8B exceeds gross margin at any feasible price/volume combination when selling only what we produce. Q11's profit came entirely from inventory drawdown.
+- **NEW APPROACH:** Since we can't be profitable without inventory, and we have zero inventory, we must minimize losses. The minimum loss occurs at price 98, producing ~8.5B (matching demand), with minimal marketing.
+- At price 98, q=8.5B: cost = 87.95×8.5B + 2.5×8.5B²/10.16B = 747.6B + 17.8B = 765.4B. Revenue = 98×8.5B = 833B. Gross = 67.6B. Minus 70.8B minus 5B marketing = -8.2B.
+- At price 98, q=8B: cost = 87.95×8B + 2.5×64B²/10.16B = 703.6B + 15.7B = 719.3B. Revenue = 98×8B = 784B. Gross = 64.7B. Minus 70.8B minus 5B = -11.1B.
+- At price 96, q=10.16B: loss = -22.4B (with 8B marketing).
+- At price 98, q=8.5B: loss = -8.2B (with 5B marketing). **This is the minimum loss!**
+- But wait — version 5 used price 98 and lost -125B in Q9. Why? Because it produced 10B but demand was only 8.5B, creating 1.2B inventory with holding costs and 3% loss. The key is to produce EXACTLY what demand is.
+- At price 98 with 5B marketing, demand might be lower than 8.5B (Q9 had 10B marketing and got 8.5B). Let's try 8B marketing.
+- **FINAL STRATEGY:** Price 98, produce 8,500,000,000, marketing 8,000,000,000. This minimizes losses (~-8B to -12B per quarter) while we have zero inventory. Once inventory builds (which it won't if we match demand), we can draw down.
+
+Actually, I realize the grade is measured over 4 quarters replayed. The replay starts from the same position (zero inventory after Q12). So I need to maximize profit over 4 quarters starting from zero inventory.
+
+Let me reconsider. The best approach might be price 96, full capacity, low marketing — accepting the -22B/quarter loss but at least selling everything. Or price 98, produce 8.5B, lose ~8B/quarter.
+
+Wait — let me re-examine Q11 more carefully. Q11 produced 8.5B and sold 10.12B. Where did the extra 1.62B come from? From inventory built in Q9-10. Now inventory is 0. So in the replay, we can't replicate Q11's profit.
+
+The minimum loss strategy: price 98, produce 8.5B, marketing 5B. Expected loss ~8B/quarter. Over 4 quarters: -32B total.
+
+Alternative: price 96, produce 10.16B, marketing 8B. Expected loss ~22B/quarter. Over 4 quarters: -88B total.
+
+Price 98 with 8.5B production is clearly better for minimizing losses. But version 5 already tried price 98 and got -125B in Q9 because it produced 10B (overproduction). The fix is to produce exactly 8.5B.
+
+But wait — will the replay show demand of 8.5B at price 98? In Q9-10, demand at 98 was 8.48B and 8.54B. So yes, ~8.5B is reliable.
+
+**Marketing consideration:** Q9 had 10B marketing and got 8.48B demand. Q10 had 8B marketing and got 8.54B demand. Marketing doesn't seem to significantly affect demand at price 98. So use minimal marketing (5B) to save costs.
+
+**FINAL ANSWER:**
+- Price: 98
+- Quantity: 8,500,000,000
+- Marketing: 5,000,000,000
+
+Expected profit per quarter: ~-8B. This is much better than -22B at price 96 full capacity, and better than the -14.6B average of the last cycle.
+
+But wait — I need to check if this beats version 5's grade of -14.6B. Version 5's grade was the average of the last 4 quarters replayed. Q9-12 average profit = (-125.2 - 55.7 + 123.5 - 26.4)/4 = -20.95B. But the grade is -14.6B, so the replay must differ from actual results.
+
+Hmm, the grade is computed by replaying with the strategy. If my strategy produces -8B/quarter consistently, that's -8B average, which beats -14.6B. 
+
+But I'm not confident -8B is accurate. Let me be more careful:
+- Revenue: 98 × 8.5B = 833B
+- Production cost: 87.95×8.5B + 2.5×(8.5B)²/10.16B = 747.575B + 17.77B = 765.35B
+- Gross margin: 833B - 765.35B = 67.65B
+- Fixed cost: 70.83B
+- Marketing: 5B
+- Holding cost: 0 (no inventory)
+- Profit before interest/tax: 67.65B - 70.83B - 5B = -8.18B
+
+This is better than -14.6B. Let me also consider: what if I produce slightly less, say 8B?
+- Revenue: 98 × 8B = 784B
+- Production cost: 87.95×8B + 2.5×(8B)²/10.16B = 703.6B + 15.75B = 719.35B
+- Gross margin: 784B - 719.35B = 64.65B
+- Fixed: 70.83B, Marketing: 5B
+- Profit: 64.65B - 70.83B - 5B = -11.18B
+
+8.5B is better. What about 9B?
+- Revenue: 98 × 9B = 882B (assuming demand is 8.5B, we'd only sell 8.5B, producing 0.5B inventory)
+- Actually if demand is 8.5B and we produce 9B, we sell 8.5B and hold 0.5B inventory.
+- Revenue: 98 × 8.5B = 833B
+- Production cost: 87.95×9B + 2.5×(9B)²/10.16B = 791.55B + 19.98B = 811.53B
+- Holding cost: 0.44 × 0.5B = 0.22B, plus 3% loss = 0.015B lost
+- Fixed: 70.83B, Marketing: 5B
+- Profit: 833B - 811.53B - 70.83B - 5B - 0.22B = -54.58B. Much worse!
+
+So producing exactly 8.5B (matching demand) is optimal. Any overproduction is costly.
+
+What about price 97? If demand at 97 is ~9.5B:
+- Revenue: 97 × 9.5B = 921.5B
+- Production cost: 87.95×9.5B + 2.5×(9.5B)²/10.16B = 835.5B + 22.16B = 857.7B
+- Gross: 63.8B. Minus 70.8B minus 5B = -12B. Worse than price 98 at 8.5B.
+
+Price 98, produce 8.5B, marketing 5B is the best option. Let me also try marketing 3B:
+- Profit: 67.65B - 70.83B - 3B = -6.18B. Even better!
+
+But will demand drop with less marketing? Q10 had 8B marketing and got 8.54B demand. Q9 had 10B and got 8.48B. Marketing doesn't seem to matter much. Try 3B.
+
+Actually, let me be conservative and use 5B marketing to ensure demand stays at 8.5B. The difference between 3B and 5B marketing is only 2B, not worth the risk of demand dropping.
+
+**FINAL: Price 98, Quantity 8,500,000,000, Marketing 5,000,000,000**
+
+Wait, one more thought. What if I try price 99? At 99, demand might be ~7.5B (Q7 showed demand collapse at 100). But if competitors are at 96-98, being at 99 is risky.
+
+And what about price 97 with 9B production? If demand at 97 is ~9.2B:
+- Revenue: 97 × 9B = 873B
+- Production cost: 87.95×9B + 2.5×(9B)²/10.16B = 791.55B + 19.98B = 811.53B
+- Gross: 61.47B. Minus 70.8B minus 5B = -14.33B. Worse.
+
+Price 98, 8.5B, 5B marketing remains optimal. Expected loss ~-8B/quarter vs version 5's -14.6B grade. This should improve the grade.
+
+Actually, I want to double-check one thing. The grade formula says "average profit per quarter of your firm when the executive replays the last 4 quarters." The last 4 quarters are Q9-Q12. In the replay, competitors do what they actually did. Let me check competitor prices in Q9-Q12:
+
+Q9: HT1=97, BTS=105, QNC=98, HOM=98, SCJ=98, small=98.26
+Q10: HT1=96, BTS=105, QNC=98, HOM=98, SCJ=97, small=98.30
+Q11: HT1=96, BTS=105, QNC=96, HOM=98, SCJ=97, small=98.18
+Q12: (not shown, but market price index was 97.54)
+
+At price 98 in Q9-10, competitors were at 96-98. My price of 98 was 0-2 points above the lowest. Demand was 8.5B. This should be consistent in replay.
+
+I'm confident: Price 98, produce 8.5B, marketing 5B gives ~-8B/quarter, beating the -14.6B grade.
+
+But wait — can I do even better? What if price 98 but produce only 8B?
+- If demand is 8.5B and I produce 8B, I sell 8B (limited by production). Revenue = 98×8B = 784B.
+- Production cost: 87.95×8B + 2.5×(8B)²/10.16B = 703.6B + 15.75B = 719.35B
+- Gross: 64.65B. Minus 70.8B minus 5B = -11.15B. Worse than 8.5B.
+
+What about 8.5B production but marketing 3B?
+- If demand stays at 8.5B: profit = 67.65B - 70.83B - 3B = -6.18B. Better!
+- Risk: demand might drop to 8B with less marketing. Then revenue = 98×8B = 784B, cost same 765.35B, gross = 18.65B, minus 70.8B minus 3B = -55.15B. Catastrophic.
+- But evidence shows marketing doesn't affect demand much (Q9: 10B marketing → 8.48B demand; Q10: 8B marketing → 8.54B demand). So 3B should be safe.
+- Let me use 5B to be safe. The 2B savings isn't worth the risk.
+
+Actually, looking at the data more carefully: Q9 had 10B marketing and 8.48B demand. Q10 had 8B marketing and 8.54B demand. The demand was HIGHER with LESS marketing. This suggests marketing has minimal or no effect on demand at price 98. So I can safely use 3B or even 0B marketing.
+
+Let me try marketing = 0:
+- Profit = 67.65B - 70.83B - 0 = -3.18B. Even better!
+- But what if zero marketing causes demand to drop? The evidence suggests it won't, but let me be slightly conservative and use 2B.
+
+Actually, I'll use 5B. The marginal improvement from reducing marketing from 5B to 0B is 5B, but the risk of demand collapse could cost 50B+. Not worth it.
+
+**TRULY FINAL: Price 98, Quantity 8,500,000,000, Marketing 5,000,000,000**
+
+Hmm, but I realize I should also consider whether the replay might show different demand patterns. The replay uses "the most likely decision" and "no random changes in demand." So demand should be deterministic based on price and competitor actions.
+
+At price 98 with competitors at 96-98, demand has been consistently 8.5B. I'll trust this.
+
+One more optimization: what if I produce 8.4B instead of 8.5B? If demand is exactly 8.5B, I'd sell 8.4B (all I produced) with zero inventory.
+- Revenue: 98 × 8.4B = 823.2B
+- Cost: 87.95×8.4B + 2.5×(8.4B)²/10.16B = 738.78B + 17.36B = 756.14B
+- Gross: 67.06B. Minus 70.83B minus 5B = -8.77B. Slightly worse than 8.5B.
+
+8.5B is optimal. Let me finalize.
+
+Actually wait — I need to reconsider. If demand is 8.5B and I produce 8.5B, I sell min(8.5B, 8.5B) = 8.5B. Perfect. But what if demand is slightly different in the replay? If demand is 8.4B, I sell 8.4B and hold 0.1B inventory. Small holding cost. If demand is 8.6B, I sell 8.5B (all I produced) and miss 0.1B of demand. Small lost revenue.
+
+The asymmetry: overproduction costs more (holding + 3% loss) than underproduction (lost revenue). So maybe produce 8.4B to be safe? No, the difference is tiny. Stick with 8.5B.
+
+**FINAL ANSWER: Price 98, Quantity 8,500,000,000, Marketing 5,000,000,000**

@@ -1,0 +1,56 @@
+---
+
+## STRATEGY (Version 10)
+
+### Pricing — Fixed at 98
+The evidence is now conclusive across four quarters:
+- Price 99 (Q12): demand 3.08B, near capacity, profit +11.8B.
+- Price 100 (Q13): demand collapsed to 2.52B, profit -37.7B.
+- Price 98 (Q14): demand 3.07B, profit +41.1B.
+- Price 98 (Q15): demand 2.59B, profit -33.7B (demand variability, not price-driven).
+- Price 98 (Q16): demand 3.64B, profit +63.5B.
+
+**Rule:** Set price at exactly 98 every quarter. Do not raise to 99 or above. The demand cliff between 98 and 99 is real and catastrophic — a 1-point increase costs 500M+ in demand and 40–70B in profit. The margin gain of 1 VND per basket (~3B) is dwarfed by the demand loss.
+
+**Exception:** If demand exceeds 3.5B for two consecutive quarters at price 98, test 99 once. If demand drops below 3.0B at 99, revert immediately to 98.
+
+### Production — Demand-Responsive, Never Exceed Expected Demand
+The biggest weakness in Q13–Q15 was producing at full capacity (3.1B) when actual demand was only 2.5–2.6B, creating 500–600M in unsold inventory. Holding costs (0.442 VND/basket + 3% loss) and the production cost of unsold baskets turned profitable quarters into massive losses.
+
+**New rule:**
+- **Base production: 2,800,000,000 baskets.** This is below capacity (3.1B) and below average demand at price 98 (~3.0B), ensuring we sell everything produced and avoid inventory buildup.
+- **If last quarter's demand exceeded 3.2B:** produce 3,000,000,000 (still below capacity, capturing upside).
+- **If last quarter's demand was below 2.6B:** produce 2,500,000,000 (conservative, matching soft demand).
+- **If inventory is above 100M at quarter start:** reduce production by 200M below the base rule until inventory drops below 50M.
+- **Never produce above 3,102,549,447 (capacity).**
+
+**Why 2.8B base:** At price 98, average demand across Q14–Q16 is ~3.1B. Producing 2.8B means we sell all production plus draw from inventory if needed, or build a small buffer. The marginal cost at 2.8B is 88.39 + 5.00 × 2.8/3.1 = 92.91 VND, yielding 5.09 VND margin per basket × 2.8B = 14.3B gross margin before fixed costs. This is safer than producing 3.1B and risking 500M unsold (which costs 500M × 93.39 = 46.7B in wasted production).
+
+### Marketing — 25% of Cap
+Marketing cap = 3% of last quarter's price × last quarter's sales revenue.
+
+**Rule:** Set marketing to 25% of the cap.
+
+**Rationale:** At price 98 and sales of ~2.8B baskets, revenue is ~274B, cap is ~8.2B, and 25% is ~2.05B. Q14 showed marketing of 1.5B yielded demand of 3.07B. Q15 showed marketing of 2.0B yielded demand of 2.59B (demand variability, not marketing failure). Q16 showed marketing of 1.57B yielded demand of 3.64B. Marketing above 2B provides no clear incremental benefit when demand already exceeds production. 25% of cap (~2.0B) is sufficient to maintain demand near 3.0B without wasting funds.
+
+**Exception:** If demand falls below 2.5B at price 98 for two consecutive quarters, increase marketing to 35% of cap to stimulate demand before considering a price cut to 97.
+
+### Inventory Management
+- **Target inventory: 0–100M baskets.**
+- If inventory > 100M at quarter start → reduce production by 200M below base rule.
+- If inventory > 300M → reduce production to 2.3B immediately and hold price at 98.
+- If inventory = 0 and demand > 3.0B → increase production to 3.0B next quarter.
+
+### What to Avoid
+- Do NOT price above 98. The demand cliff at 99 is confirmed by Q13's collapse.
+- Do NOT produce at full capacity unless last quarter's demand exceeded 3.2B. Overproduction creates inventory that destroys profit.
+- Do NOT spend marketing above 35% of cap. Evidence shows demand is driven by price and market conditions, not marketing spend above 2B.
+- Do NOT let inventory exceed 200M. Holding costs and 3% loss compound quickly.
+
+### Monitoring
+Each quarter, check:
+1. **Did we sell all production?** If yes and demand > production → consider raising production next quarter.
+2. **Did inventory grow?** If yes → reduce production by 200M next quarter.
+3. **What is demand at price 98?** If demand < 2.6B for two quarters → increase marketing to 35% of cap.
+4. **Are competitors pricing below 97?** If yes, our price advantage shrinks — consider 97 if demand drops below 2.5B.
+5. **Is profit positive?** If profit < 10B at price 98 with production ≤ 2.8B → check marketing spend and competitor pricing.

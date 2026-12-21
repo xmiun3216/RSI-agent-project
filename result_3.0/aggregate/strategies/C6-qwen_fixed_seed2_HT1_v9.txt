@@ -1,0 +1,54 @@
+---
+
+**STRATEGY: Demand-Safe Margin Strategy (Version 7)**
+
+**Core Principle:** The #1 profit killer is inventory. Q9 (-16B) and Q12 (-72B) both resulted from producing more than demand could absorb. Version 6's 95% capacity (19.24B) still exceeded demand in soft quarters (18.1B, 18.3B). The fix is to produce at 90% capacity (18.23B), which stays below even the weakest observed demand, guaranteeing zero inventory in every scenario. The 1B basket reduction costs ~10B in foregone profit but avoids the 30-70B losses from inventory.
+
+**Price Selection:**
+- Set price at 95 as baseline. At 95, demand should be ~21B (interpolating between 94→21.9B and 96→20.2B), well above our 18.23B production.
+- If demand exceeds 20B: raise price by 1 (to 96).
+- If demand exceeds 21B: raise price by 2 (to 97).
+- If demand drops below 18B: lower price by 1 (to 94).
+- If demand drops below 17B: lower price by 2 (to 93).
+- Never go below 92 or above 99.
+
+**Quantity:**
+- Produce at 90% of capacity (18,225,870,448 baskets) as default.
+- This is below the lowest observed demand (17.76B in Q8 at price 98; ~18.1B at price 96), ensuring we never accumulate inventory.
+- If last quarter demand exceeded 20B: produce at 93% capacity (18,833,399,463).
+- If last quarter demand was below 17B: produce at 85% capacity (17,213,322,089).
+- If inventory exists from prior quarter, reduce production by the full inventory amount.
+- Never let inventory exceed 200M baskets.
+
+**Marketing:**
+- Spend 0 VND always. Every quarter with zero marketing has shown demand is driven by price and market conditions, not advertising. Marketing only destroys margins.
+- No exceptions. Even if demand drops below 17B, the solution is lower pricing, not marketing.
+
+**Inventory Management:**
+- At 90% capacity production, inventory should be zero every quarter.
+- If inventory somehow appears, reduce next quarter's production by the full inventory amount.
+- Target: zero inventory at all times.
+
+**Profit Optimization Logic:**
+- At price 95, producing 18.23B baskets: revenue ≈ 1,732B, production cost ≈ 1,560B, fixed cost = 118B → profit ≈ 54B.
+- At price 96, producing 18.23B baskets: revenue ≈ 1,750B, same costs → profit ≈ 72B.
+- At price 97, producing 18.23B baskets: revenue ≈ 1,768B, same costs → profit ≈ 90B.
+- Compare to Version 6 at price 96, producing 19.24B: profit ≈ 85B IF all sells, but -16B to -72B if inventory builds.
+- The 90% capacity approach trades ~13B in best-case profit for eliminating 30-70B worst-case losses. Expected value is strongly positive.
+
+**Quarter-by-Quarter Decision Rules:**
+1. Start at price 95, produce 90% capacity, zero marketing.
+2. If demand > 21B: raise price by 2, produce 93% capacity.
+3. If demand > 20B: raise price by 1, produce 93% capacity.
+4. If demand between 18-20B: hold price, produce 90% capacity.
+5. If demand between 17-18B: lower price by 1, produce 88% capacity.
+6. If demand < 17B: lower price by 2, produce 85% capacity.
+7. Marketing stays at 0 always.
+
+**Key Lessons:**
+- Inventory is the single biggest profit risk. One quarter of 1.5B unsold baskets costs 30-70B.
+- Demand is volatile (range 17.8B-21.9B) and unpredictable quarter-to-quarter.
+- Price 94 generates massive demand (21.9B) but lower margins. Price 97-98 generates higher margins but risks demand falling below production.
+- The optimal approach is moderate price (95) with conservative production (90% capacity) to ensure we always sell everything we make.
+- Zero marketing is always correct. Marketing has never demonstrably boosted demand.
+- Better to leave 2-3B baskets of unmet demand than to risk 1-2B baskets of unsold inventory.

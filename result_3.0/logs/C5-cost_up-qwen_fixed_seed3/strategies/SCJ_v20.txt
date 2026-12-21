@@ -1,0 +1,39 @@
+**Price:** Set price at 98.0 as the default. This is the proven optimal price from Q24-Q27: demand at 98 averaged 3.06B (3.56B, 3.34B, 2.79B, 3.34B across Q24-Q27), consistently exceeding 2.8B production. At 98 with 2.8B production, marginal cost is 88.39 + 5.00 × 2.8B/3.10B = 92.91, giving margin of 5.09 VND/basket — a massive improvement over the 0.19 VND margin at full capacity. The Q28 disaster at price 99 with 3.10B production (-45.4B) proved that higher prices reduce demand enough to create inventory buildup when production is at capacity. Price 98 keeps demand high while 2.8B production keeps marginal cost low. Only raise price to 99 if demand exceeds 3.2B for two consecutive quarters at 98 with 2.8B production. Never go below 97 or above 100.
+
+**Quantity:** Produce at 2,800,000,000 baskets per quarter. This is the critical fix. Full capacity (3.10B) has repeatedly caused inventory disasters: Q23 left 570M unsold, Q28 left 605M unsold, both resulting in massive losses. At 2.8B production:
+- Marginal cost: 88.39 + 5.00 × 2.8B/3.10B = 92.91 VND
+- At price 98: margin = 5.09 VND/basket × 2.8B = 14.25B gross margin
+- Production cost: 92.91 × 2.8B = 260.1B
+- Fixed cost: 11.07B
+- Marketing: 1.5B
+- Net profit before interest: 274.4B - 260.1B - 11.07B - 1.5B = 1.73B (plus inventory carryover sales)
+
+Wait — let me recalculate more carefully. Revenue = 98 × 2.8B = 274.4B. Production cost = 260.1B. Fixed cost = 11.07B. Marketing = 1.5B. Gross profit = 274.4 - 260.1 - 11.07 - 1.5 = 1.73B. This is positive and safe.
+
+Compare to full capacity at 98: Revenue = 98 × 3.10B = 303.8B. Production cost = 93.39 × 3.10B = 289.5B. Fixed = 11.07B. Marketing = 1.5B. Gross = 303.8 - 289.5 - 11.07 - 1.5 = 1.73B. Same gross profit but with zero inventory buffer. If demand drops even slightly below 3.10B, we're stuck with expensive inventory.
+
+The real advantage of 2.8B is that it eliminates inventory risk entirely while maintaining similar profitability. Demand at 98 has been 3.06B on average — we sell all 2.8B with 260M demand to spare.
+
+If demand consistently exceeds 3.0B at 98 for three consecutive quarters, increase production to 2.9B (marginal cost 93.07, margin 4.93 at price 98). If demand falls below 2.5B, cut production to 2.6B. Never produce above 2.9B unless demand has exceeded 3.2B for two consecutive quarters.
+
+**Marketing:** Maintain 1.5B per quarter as default. At price 98 with demand exceeding production, marketing beyond 1.5B cannot increase sales (we're capacity-constrained at 2.8B). The demand-responsive rules:
+- If last quarter's demand exceeded production (sold out): spend 1.5B (demand already exceeds supply).
+- If last quarter's demand was between 2.5B and 2.8B: spend 2.5B (moderate boost to fill production).
+- If last quarter's demand fell below 2.5B: spend 4.0B (aggressive recovery).
+- Never exceed 3% of last quarter's revenue cap.
+
+**Inventory management:** This is the top priority. Inventory is the single largest source of losses.
+- If ending inventory exceeds 100M at quarter end, cut production to 2.5B next quarter.
+- If ending inventory exceeds 300M, cut production to 2.2B next quarter.
+- Never let inventory exceed 200M at quarter end under normal conditions.
+- Inventory costs 0.442 VND/basket/quarter holding + 3% loss per quarter. At 600M inventory, that's 265M holding + 18M lost value = ~283M wasted per quarter, plus the production cost already spent on those unsold baskets.
+
+**Monitoring rules:**
+- If demand at 98 falls below 2.5B for two consecutive quarters, reduce price to 97 (not lower — preserve margin at 2.8B production where marginal cost is 92.91, giving 4.09 VND margin at 97).
+- If demand at 98 exceeds 3.2B for two consecutive quarters, increase production to 2.9B next quarter.
+- If profit is negative for two consecutive quarters at 98 with 2.8B production, the problem is structural — check if competitors dropped below 95 and consider holding at 97 rather than following them down.
+- Track input costs — if they normalize below 88.39, margins improve automatically at 2.8B production.
+- If equity drops below 350B, reduce marketing to 1.0B and production to 2.5B to preserve capital.
+- If equity drops below 300B, reduce marketing to 0.5B and production to 2.3B — survival mode.
+
+**Why this fixes the biggest weakness:** The Q28 catastrophe (-45.4B) was caused by producing 3.10B at price 99 when demand was only 2.46B. This left 605M baskets in inventory (19.5% of capacity), incurring holding costs and 3% losses. The root cause was producing at full capacity when demand had dropped. By reducing production to 2.8B, we create a 260M+ demand buffer even in weak quarters (Q27 demand at 98 was 2.79B — still above 2.8B). The lower production also reduces marginal cost from 93.39 to 92.91, improving per-basket margin by 0.48 VND. Combined with price 98 (which generates 3.06B average demand vs 2.46B at 99), this strategy eliminates inventory risk while maintaining positive profit of ~1.7B per quarter even in moderate-demand scenarios.

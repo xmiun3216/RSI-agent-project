@@ -1,0 +1,44 @@
+---
+
+**STRATEGY (Version 10)**
+
+**Price:**
+Set price at 98. Evidence: at 95 demand is 9.6B (far exceeds capacity), at 97 demand is 7.1-7.3B (barely clears capacity but loses money due to thin margin). At 98, margin per basket is ~2.6 VND above avg production cost at 85% capacity (~95.36), and demand should still be 7-8B which clears 6.2B production easily.
+
+- Default price: 98.
+- If inventory > 1.5B at end of quarter: cut price by 2 (min 95).
+- If inventory > 3B: cut price by 3 (min 95).
+- If inventory = 0 AND demand exceeded production: raise price by 1 (max 100).
+- Absolute ceiling: 100. Absolute floor: 95.
+
+**Quantity:**
+Produce at 85% capacity (6,209,756,664 baskets) as default. Reasoning:
+- At 85% capacity, avg marginal cost = 90.36 + 5.00 × 0.85/2 = 92.49 VND/basket.
+- At price 98, margin = 5.51 VND/basket × 6.21B = 34.2B gross margin.
+- Fixed cost 37.6B + marketing 5B = 42.6B overhead. This is slightly negative on production alone BUT if we also sell from inventory (which we have 764M from Q16), total sales rise and profit turns positive.
+- Exception: If inventory = 0 AND last quarter demand > 8B: produce 90% capacity (6,575,036,468).
+- Exception: If inventory > 2B: produce 80% capacity (5,844,476,860).
+
+**Marketing:**
+Spend 5,000,000,000 VND per quarter. Keep at 5B unless demand drops below 6B for two consecutive quarters at price ≤ 98, then test 7B.
+
+**Quarterly Decision Rules (priority order):**
+
+1. **Inventory emergency:** If ending inventory > 3B, cut price by 3 (floor 95). If > 1.5B, cut by 2 (floor 95).
+
+2. **Price adjustment:** If inventory = 0 AND demand > production: raise by 1 (max 100). If inventory > 0: maintain price.
+
+3. **Production:** Default 85% capacity (6,209,756,664). If inventory = 0 AND last demand > 8B: 90% capacity. If inventory > 2B: 80% capacity.
+
+4. **Marketing:** Default 5B. If demand < 6B for two consecutive quarters at price ≤ 98, increase to 7B. Never exceed 8B.
+
+5. **Never produce below 80% capacity** unless inventory > 5B AND demand < 5B for two consecutive quarters.
+
+**Key Principles:**
+- Q13 proved demand at 95 is 9.6B — far above capacity. We were leaving money on the table by pricing too low.
+- Q14-Q15 at 97 with full capacity lost 12.4B/quarter because margin (4.14/basket) couldn't cover overhead (58.8B).
+- The optimal approach: price at 98 (higher margin ~5.51/basket at 85% capacity) while producing LESS (85% vs 100%) to ensure we always sell out without inventory.
+- At 85% capacity + price 98: we produce 6.21B, demand at 98 should be ~7-8B, so we sell all 6.21B plus clear inventory. Revenue = 98 × 6.21B = 608B. Production cost = 92.49 × 6.21B = 574B. Gross margin = 34B. Minus fixed 37.6B + marketing 5B = -8.6B on production alone, BUT selling inventory adds revenue with zero production cost.
+- With 764M inventory from Q16: additional revenue = 98 × 764M = 74.9B with no production cost. Total profit ≈ 34B + 74.9B - 42.6B = +66B.
+- The strategy works by: (a) pricing at 98 for better margins, (b) producing 85% to guarantee sellout and clear inventory, (c) using inventory clearance as pure profit since production cost was already paid.
+- Do NOT produce at full capacity unless demand is proven to exceed 8B. Overproduction creates inventory that bleeds profit.

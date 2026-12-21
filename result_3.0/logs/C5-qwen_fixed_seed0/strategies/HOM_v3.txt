@@ -1,0 +1,33 @@
+STRATEGY:
+
+**Price: Set at 99-100 (near market average)**
+- Rationale: At price 95 in Q3, demand was 5298M baskets but capacity is only 4644M. We cannot serve all demand anyway, so there's no benefit to pricing below market. Higher prices improve per-unit margins significantly. At price 99, marginal cost at full capacity is 86.26, giving ~12.74 VND margin per basket vs only ~8.74 at price 95.
+- Monitor competitors: if market price index drops below 95, consider adjusting down to 96-97. But generally stay at 99-100 since we're capacity-constrained.
+
+**Quantity: Always produce at full capacity (4643570530)**
+- Rationale: Demand has exceeded capacity in 3 of 4 quarters. Producing less than capacity wastes the opportunity to spread fixed costs. At full capacity, marginal cost is 86.26 VND - still well below any reasonable price point. Never leave baskets unsold since we can't produce enough to meet demand anyway.
+- Exception: If demand drops below 4.0B for two consecutive quarters, reduce production to match demand minus 5%.
+
+**Marketing: Set at 5-7% of last quarter's sales revenue (roughly 20-30B VND)**
+- Rationale: Q3 showed 10B marketing drove demand to 5298M (far exceeding capacity). Q4 showed 13B marketing still couldn't prevent losses because price was too low (93). Marketing is most effective when combined with reasonable pricing. Use moderate marketing (not maximum) to maintain demand above capacity without overspending.
+- Calculate: marketing = min(0.06 × last_quarter_revenue, marketing_cap). This keeps spending proportional to revenue while staying well within the 3% cap.
+- If demand falls below capacity, increase marketing to 8-10% of revenue to stimulate demand.
+
+**Key Principles:**
+1. We are capacity-constrained, not demand-constrained. Price high to maximize margin per basket.
+2. Fixed costs (59B/quarter) are unavoidable. Maximize revenue per basket sold rather than chasing volume we can't deliver.
+3. At price 99 and full capacity sales of ~4644M baskets: revenue ≈ 460B, production cost ≈ 394B, leaving ~66B gross margin before fixed costs and marketing. After 59B fixed costs and ~25B marketing, profit should be positive (~-18B to -5B range, much better than current -29B).
+4. At price 100: revenue ≈ 464B, gross margin ≈ 70B, profit after costs ≈ -14B to +5B depending on marketing.
+5. The break-even price at full capacity is approximately: (59B + marketing + production_cost) / quantity. With 25B marketing: (59B + 25B + 394B) / 4644M ≈ 103.6. So we need price near 100+ to break even. Consider pricing at 100-102 if competitors allow it.
+
+**Quarterly Decision Rules:**
+- If last quarter profit was positive: maintain current price, consider raising by 1 point.
+- If last quarter profit was negative and demand > capacity: raise price by 1-2 points (we're leaving margin on the table by pricing too low).
+- If demand < capacity: lower price by 1-2 points AND increase marketing to 8-10% of revenue.
+- Always produce at full capacity unless demand has been below 4.0B for 2+ quarters.
+- Never let inventory build above 200M baskets - if it does, reduce production by 500M next quarter.
+
+**Monitoring Competitors:**
+- HT1 is the biggest threat (55B marketing, aggressive pricing). Don't engage in price wars with them.
+- If all competitors price below 95, we can still stay at 98-99 since our demand exceeds capacity regardless.
+- Focus on our own margin optimization rather than matching competitor prices.

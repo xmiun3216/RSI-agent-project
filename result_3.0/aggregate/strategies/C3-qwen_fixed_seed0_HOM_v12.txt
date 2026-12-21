@@ -1,0 +1,36 @@
+STRATEGY:
+
+PRICE: Use a demand-responsive pricing rule based on the most recent quarter's demand at the current price:
+- If last quarter's demand exceeded capacity (4,643,570,530), raise price to 99 for this quarter. Rationale: at 99, the per-basket margin is 1 VND higher (18 vs 17). Even if demand drops 10-15% from the 98 level, demand at 99 still likely exceeds capacity in strong quarters, and the extra margin on 4.64B baskets adds ~4.6B VND in revenue.
+- If last quarter's demand was below capacity, lower price to 97 for this quarter. Rationale: at 97, demand increases by an estimated 5-10%, helping sell more baskets and reducing inventory holding costs. The 1 VND margin reduction costs ~4.6B on full capacity, but avoiding inventory losses (0.406 VND/basket holding + 3% quarterly loss) on 500M+ baskets saves 2-4B VND.
+- If last quarter's price was already 99 and demand was below capacity, revert to 98.
+- If last quarter's price was already 97 and demand was still below capacity, hold at 97 (do not go below 97).
+- Never price above 99. Never price below 97.
+- Exception: if inventory exceeds 500M at quarter start, set price to 97 regardless of last quarter's demand, to accelerate sell-through.
+
+QUANTITY: Use a 3-quarter moving average demand rule with a 2-quarter consecutive trigger:
+- Calculate avg_demand_3Q = average of demand from the last 3 quarters (regardless of price those quarters were at).
+- If avg_demand_3Q ≥ capacity (4,643,570,530): produce at full capacity.
+- If avg_demand_3Q < capacity AND the last 2 consecutive quarters both had demand below capacity: produce at avg_demand_3Q × 0.95.
+- If avg_demand_3Q < capacity but only 1 of the last 2 quarters was below capacity: produce at full capacity (single-quarter dips are noise, not trend).
+- Inventory adjustment: if inventory exceeds 500M at quarter start, reduce production by the inventory amount (or to avg_demand_3Q × 0.95, whichever is lower).
+- Rationale: The 3-quarter average smooths out the volatile demand pattern (range 4.0B-5.2B at price 98). The 2-quarter consecutive trigger prevents overreacting to single-quarter dips while still catching genuine demand declines within 2 quarters.
+
+MARKETING: Set marketing to 1.5% of last quarter's sales revenue (0.015 × last quarter's price × last quarter's sold quantity). This level has been sufficient across all observed quarters. Do not increase marketing unless demand drops below 3.5B for two consecutive quarters regardless of price, which would indicate a structural demand shift.
+
+INVENTORY MANAGEMENT:
+- If inventory exceeds 500M at quarter start, reduce production to clear it over 1-2 quarters.
+- Do NOT raise price above 99 to clear inventory — this causes demand collapse.
+- Holding cost is 0.406 VND/basket/quarter plus 3% loss. For 1B baskets, that is ~406M + ~1.2B per quarter. Production reduction is always cheaper than holding.
+
+MONITORING RULES:
+- Track demand at whatever price is set each quarter. Record the demand-to-capacity ratio.
+- If demand exceeds capacity by 10%+ (above 5.1B) at price 98 or 99, the pricing rule will naturally push to 99 next quarter.
+- If demand drops below 3.5B at price 97, investigate competitor pricing. If competitors are all at 96 or below, consider matching at 96.
+- If the 3-quarter average demand drops below 4.0B, consider whether the market is structurally shrinking and whether to cut production more aggressively.
+
+PROFIT TARGET: With demand-responsive pricing (97-99), 3-quarter moving average production, and marketing at 1.5% of revenue:
+- In high-demand quarters (demand > capacity at 98): price at 99 captures extra margin, profit ~80B+.
+- In medium-demand quarters (demand near capacity): price at 98, produce at capacity, profit ~20-30B.
+- In low-demand quarters (demand < capacity): price at 97 stimulates demand, production cut prevents inventory buildup, loss limited to -5B to -10B instead of -58B.
+- The key improvement over version 8 is capturing higher margins in strong quarters (price 99 when demand is robust) and better demand stimulation in weak quarters (price 97), while maintaining the production discipline that prevents inventory disasters.

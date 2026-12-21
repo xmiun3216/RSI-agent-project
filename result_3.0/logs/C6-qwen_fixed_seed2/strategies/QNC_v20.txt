@@ -1,0 +1,94 @@
+---
+
+## STRATEGY VERSION 19: Price 109 with Demand-Spike Recognition and Higher Production
+
+### Core Principle
+Price 109 remains optimal. The biggest weakness in Q25-Q28 was **underproduction**: Q28 revealed demand of 3.15B at price 109, but we only produced 2.3B, leaving 9% of demand unserved across the cycle. The demand-decline guard was too conservative — it prevented overproduction (good) but also prevented capturing upside demand spikes (bad). The fix is to produce closer to the maximum observed demand rather than the minimum, accepting a small inventory risk in exchange for capturing high-demand quarters.
+
+### Evidence for Price 109
+- Q21 at 109: demand 2.71B, profit 83.5B (excellent)
+- Q23 at 109: demand 2.66B, profit 29.3B (solid)
+- Q25 at 109: demand 2.26B, profit 35.3B (good, inventory drawdown helped)
+- Q26 at 109: demand 2.40B, profit 31.5B (solid)
+- Q27 at 109: demand 2.22B, profit 22.6B (decent)
+- Q28 at 109: demand 3.15B, profit 22.6B (constrained by production — could have earned much more)
+- At 109, margin ≈ 17.5 VND/basket at 2.3B production. At 107, margin ≈ 15.1 VND/basket. The 2.4 VND/basket advantage at 109 on ~2.5B baskets = ~6B extra gross margin per quarter.
+- Price 109 has delivered the highest profits consistently.
+
+### Pricing Rule
+- **Default price: 109.**
+- Do NOT lower to 107 — the margin loss is not recovered by extra volume.
+- Do NOT raise to 111 — demand drops too steeply.
+- **Exception:** If market price index rises above 100, consider 111. If market price index drops below 94, consider 107.
+
+### Production Rule — Demand-Spike Recognition
+The key lesson from Q28: demand at 109 can spike to 3.15B even when recent quarters showed 2.2-2.4B. Underproduction in high-demand quarters is as costly as overproduction in low-demand quarters, because unserved demand represents pure lost profit (17.5 VND/basket × 850M unserved = ~15B lost in Q28).
+
+**Step 1: Estimate demand for this quarter.**
+- Use the MAXIMUM of the last 3 quarters' observed demand at price 109 as the primary estimate.
+- Rationale: demand is volatile (range 2.2B-3.15B at price 109). The maximum captures upside potential. The cost of missing a demand spike (lost margin on unserved baskets) exceeds the cost of slight overproduction (holding cost of 0.446 VND/basket + 3% loss).
+
+**Step 2: Apply the inventory adjustment.**
+- If previous quarter ended with ANY inventory, reduce production by that inventory amount.
+- Never produce more than (estimated demand - inventory).
+
+**Step 3: Apply the overproduction safety cap.**
+- Cap production at 110% of the maximum of last 3 quarters' demand (to prevent extreme overproduction).
+- Never exceed 3.2B at price 109 (observed maximum demand is 3.15B).
+
+**Step 4: Set quantity.**
+- quantity = min(estimated demand after spike recognition, 110% of max recent demand, 3.2B)
+- Then subtract any inventory from the result.
+- Round down to nearest 50M.
+
+### Why This Fixes the Underproduction Problem
+In Q28, demand was 3.15B but we produced only 2.3B. With the new rule:
+- Max of last 3 quarters (Q25: 2.26B, Q26: 2.40B, Q27: 2.22B) = 2.40B... but wait, Q28 itself showed 3.15B.
+- Better approach: use the max of last 4 quarters. After seeing Q28's 3.15B, the next quarter would use max(2.40B, 2.22B, 3.15B) = 3.15B as estimate.
+- Produce 3.15B → capture full demand → margin = (109 - 92.27) × 3.15B = 52.8B gross margin
+- Operating profit = 52.8B - 17.76B - 2.5B marketing = 32.5B (vs 22.6B actual)
+- This adds ~10B per quarter when demand spikes occur.
+
+### Risk Mitigation for Overproduction
+- If we produce 3.15B and demand drops to 2.2B, we'd have 950M inventory. Holding cost = 950M × 0.446 = 424M. Loss = 950M × 3% × 109 = 3.1B. Total cost of overproduction ≈ 3.5B.
+- But if we produce 2.3B and demand is 3.15B, we lose 850M × 17.5 = 14.9B in foregone margin.
+- The asymmetry favors higher production: the cost of overproduction (3.5B) is much less than the cost of underproduction (14.9B).
+
+### Marketing Rule
+- **Spend 1.0% of last quarter's revenue.**
+- At price 109 with ~2.5B sales, revenue ≈ 272B, so marketing ≈ 2.7B.
+- Marketing has minimal impact on demand at 109. Keep it at 1%.
+
+### Inventory Management
+- Target zero inventory, but accept small inventory (up to 200M) as acceptable risk.
+- If previous quarter ended with inventory > 200M, reduce production by that amount.
+- If previous quarter ended with inventory ≤ 200M, do NOT reduce production — the holding cost is small relative to the risk of underproduction.
+
+### Quarterly Decision Algorithm
+1. Read market price index and last quarter's demand/sold/inventory figures.
+2. Set price: Default 109. Adjust only if market price index is extreme (>100 or <94).
+3. Estimate demand: Use the MAXIMUM of the last 4 quarters' observed demand at 109.
+4. Set quantity = estimated demand minus any inventory > 200M. Round down to nearest 50M. Cap at 3.2B.
+5. Set marketing = 1.0% of last quarter's revenue (price × baskets sold).
+
+### Break-Even and Profit Targets
+- Fixed costs: 17.76B per quarter.
+- At price 109, production 2.5B, MC ≈ 91.68: margin = (109 - 91.68) × 2.5B = 43.3B.
+- At price 109, production 3.0B, MC ≈ 92.13: margin = (109 - 92.13) × 3.0B = 50.6B.
+- Operating profit = margin - 17.76B - 2.7B marketing.
+- Target: 25-35B operating profit per quarter.
+
+### Key Lessons Being Applied
+1. **Price 109 is optimal** — confirmed across all quarters.
+2. **Underproduction is the new biggest profit killer** — Q28 showed 9% unserved demand, costing ~15B in foregone profit.
+3. **Use maximum recent demand, not minimum** — demand is volatile and can spike. The asymmetry of costs (overproduction costs 3.5B, underproduction costs 15B) favors higher production.
+4. **Marketing at 1% is sufficient** — no evidence higher marketing helps.
+5. **Accept small inventory risk** — up to 200M inventory is acceptable if it prevents underproduction.
+
+### Risk Mitigation
+- If demand at 109 drops below 2.0B for two consecutive quarters, lower to 107.
+- If market price index rises above 100, consider raising to 111.
+- If market price index drops below 94, consider lowering to 107.
+- If total market sales drop more than 10% (competitor collapse), lower price to 107 to capture share.
+- If we overproduce and end with >500M inventory, the NEXT quarter must produce significantly less to clear it.
+- The demand-spike recognition rule is the primary profit maximizer — never ignore demand spikes.

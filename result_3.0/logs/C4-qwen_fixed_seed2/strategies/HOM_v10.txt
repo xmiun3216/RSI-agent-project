@@ -1,0 +1,106 @@
+---
+
+## STRATEGY (Version 10)
+
+### Core Principles
+
+1. **NEVER overproduce beyond demand.** Q12 produced 4.64B but demand was only 3.43B, creating 1.06B in inventory and a -90B loss. Q14 produced 4.64B against demand of 4.10B, creating 364M inventory and a -23.7B loss. The rule is absolute: production must never exceed the PREVIOUS quarter's actual demand.
+
+2. **Produce at 100% of last quarter's demand, not 95%.** The 95% rule caused systematic underproduction. Q13 had demand of 5.53B but we produced only 2.9B (due to inventory drawdown rules), leaving 1.6B unserved. Q15 had demand of 4.36B but produced 3.9B, leaving 111M unserved. At price 100, demand has been 4.1B-5.5B in recent quarters. Producing at 100% of last quarter's demand (capped at 4.3B) captures far more revenue with minimal inventory risk.
+
+3. **Price at 100.** This matches the market average and generates stable demand of 4.0B-4.4B. Do not deviate unless demand signals are extreme.
+
+4. **Marketing at 3.6B is fine.** It has shown no negative impact. Do not change it.
+
+5. **Inventory is poison.** Every basket in inventory costs 0.406 VND/quarter to hold and loses 3% per quarter. Target zero inventory.
+
+### Pricing Rules
+
+- **Set price at 100.** This matches the market average and maximizes demand stability.
+- **If demand exceeds 4.5B for two consecutive quarters**, raise price to 101.
+- **If demand falls below 3.2B at price 100**, lower price to 98.
+- **Never go above 102 or below 96.**
+
+### Production Rules (CRITICAL - follow exactly)
+
+- **Production = min(4.3B, last quarter's actual demand).** This is the hard cap.
+- **If inventory at quarter start exceeds 200M**, subtract 400M from production target.
+- **If inventory at quarter start exceeds 600M**, subtract 800M from production target.
+- **Floor production at 3.5B** (unless inventory exceeds 800M, in which case floor drops to 2.5B).
+- **NEVER produce more than 4.3B baskets under any circumstance.** At 4.3B production, marginal cost is ~85.9 VND and the risk of unsold inventory is manageable given recent demand levels of 4.0B+.
+- **If last quarter's demand was above 4.3B**, produce 4.3B (capped). Do not chase demand above 4.3B.
+
+### Marketing Rules
+
+- **Spend 3.6B VND per quarter.**
+- **Do not increase marketing above 4.0B** unless demand drops below 3.0B and price is already at 98.
+- **Do not decrease marketing below 3.0B.**
+
+### Inventory Management
+
+- **At the start of every quarter, check inventory level.**
+  - Inventory < 200M: normal production rules apply.
+  - Inventory 200M-600M: reduce production by 400M below normal target.
+  - Inventory 600M-1.0B: reduce production by 800M below normal target.
+  - Inventory > 1.0B: reduce production to 2.5B and consider price cut to 98 to accelerate sales.
+- **Target: zero inventory at end of every quarter.** This is non-negotiable.
+
+### Profit Calculation Awareness
+
+- Fixed cost is 58.9B/quarter regardless of production.
+- At price 100 and 4.3B baskets sold:
+  - Revenue: 100 × 4.3B = 430B
+  - Production cost: 81.26 × 4.3B + 2.5 × 4.3B² / 4.64B ≈ 349.4B + 9.97B = 359.4B
+  - Marketing: 3.6B
+  - Fixed cost: 58.9B
+  - Gross profit: 430 - 359.4 - 3.6 - 58.9 = 8.1B
+  - After interest (1.67B) and tax: ~5.1B net
+
+- At price 100 and 4.1B baskets sold:
+  - Revenue: 410B
+  - Production cost: 81.26 × 4.1B + 2.5 × 4.1B² / 4.64B ≈ 333.2B + 9.05B = 342.2B
+  - Marketing: 3.6B
+  - Fixed cost: 58.9B
+  - Gross profit: 410 - 342.2 - 3.6 - 58.9 = 5.3B
+  - After interest and tax: ~2.9B net
+
+- At price 100 and 3.5B baskets sold:
+  - Revenue: 350B
+  - Production cost: 81.26 × 3.5B + 2.5 × 3.5B² / 4.64B ≈ 284.4B + 6.6B = 291B
+  - Marketing: 3.6B
+  - Fixed cost: 58.9B
+  - Gross profit: 350 - 291 - 3.6 - 58.9 = -3.5B (loss)
+
+- **Break-even volume at price 100 is approximately 3.6B baskets.** We MUST sell at least 3.6B to be profitable.
+
+### Key Insight: Why 4.3B Cap Instead of 4.0B
+
+Q13-Q16 demand at price 100: 5.53B, 4.10B, 4.36B, 4.10B. Average: 4.52B. Even the lowest (4.10B) exceeds 4.0B. The old 4.0B cap systematically left 100-300M baskets of demand unserved every quarter. At price 100, each unserved basket costs ~18.7 VND in lost margin (100 - 81.26). Leaving 300M unserved costs ~5.6B in lost profit per quarter. Raising the cap to 4.3B captures this lost revenue while still providing a buffer against demand dropping to 3.4B (worst case observed). At 4.3B production with demand of 3.4B, excess inventory is 900M — manageable with the inventory drawdown rules.
+
+### Monitoring and Adjustment
+
+- **Every quarter, compare actual demand to production.** If demand > production by more than 200M, we underproduced. Increase production toward 4.3B next quarter.
+- **If demand < production**, we overproduced. Reduce production by the excess next quarter.
+- **Track inventory every quarter.** The goal is zero inventory. If inventory grows two quarters in a row, cut production aggressively.
+- **Watch market price index.** If it drops below 98, consider matching it at 99.
+
+### What We've Learned So Far
+
+- Q12 disaster: produced 4.64B (full capacity) when demand was only 3.43B. Created 1.06B inventory. Loss of -90B.
+- Q14 loss: produced 4.64B when demand was 4.10B. Created 364M inventory. Loss of -23.7B.
+- Q13 success: demand was 5.53B but we only produced 2.9B (inventory drawdown). Profit +90.2B. This shows that even with massive unmet demand, we can still profit if we sell from inventory at good prices.
+- Q15 success: demand 4.36B, produced 3.9B, sold 4.25B (from inventory + production). Profit +37.7B.
+- Q16: demand 4.10B, produced 4.15B, sold 4.15B. Profit +5.9B. Tight match but lower profit due to higher production cost at 4.15B.
+- Demand at price 100 is consistently 4.0B-4.4B (excluding the Q13 spike of 5.53B). The 4.0B cap was too conservative.
+- Marketing at 3.6B is stable and has no negative effects. Keep it.
+- Fixed cost of 58.9B requires at least 3.6B baskets sold at price 100 to break even.
+
+### Decision Tree for Each Quarter
+
+1. Check inventory level → determine production adjustment.
+2. Check last quarter's demand → set base production at 100% of that demand.
+3. Apply inventory adjustment (subtract 400M if inventory > 200M, etc.).
+4. Cap production at 4.3B. Floor at 3.5B (or 2.5B if inventory > 800M).
+5. Set price at 100 (or adjust per pricing rules).
+6. Set marketing at 3.6B.
+7. Execute.

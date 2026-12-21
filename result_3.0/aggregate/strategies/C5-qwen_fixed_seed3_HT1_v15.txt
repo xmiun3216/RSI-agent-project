@@ -1,0 +1,24 @@
+STRATEGY:
+
+PRICE: Set price at 99. This remains the empirically optimal price point across 6+ quarters of data. At 99, demand has ranged 17.55-21.15B with an average of 19.55B. The per-basket margin at 99 is superior to 98 (which was tested in versions 7, 8, 9, and 12, all rejected). Do NOT raise to 100 or 101 — version 6's price of 101 was never validated in live play, and the demand data consistently shows 99 captures the best balance. If demand drops below 17B at price 99 for two consecutive quarters, reduce to 98. If demand exceeds 20B at price 99 with zero inventory, hold at 99.
+
+QUANTITY: Produce at 95% of capacity (approximately 19.24B baskets) as the default. This is a deliberate reduction from the previous 98% (full capacity) approach. Rationale: demand has been in a clear declining trend over the last 4 quarters (21.15B → 20.53B → 19.91B → 19.35B), and the next quarter's demand is likely to be around 19.0-19.5B. Producing at 95% capacity aligns production with the expected demand midpoint while providing a small buffer. The marginal cost at 19.24B production is approximately 89.98 VND/basket, yielding a margin of ~9.02 VND per basket at price 99 — still healthy. At full capacity (20.25B), the marginal cost rises to 90.23 VND, and the last ~1B baskets produced carry only ~8.77 VND margin each, which barely covers the risk of inventory holding costs (0.426 VND/basket/quarter + 3% loss).
+
+CRITICAL INVENTORY RULES:
+- If ending inventory from last quarter exceeds 500M baskets, reduce production to 88% of capacity (~17.8B) to aggressively clear stock.
+- If ending inventory exceeds 1B, reduce production to 78% of capacity (~15.8B).
+- If ending inventory is zero AND demand exceeded production by more than 1B, increase to 97% capacity (~19.64B).
+- If ending inventory is zero AND demand was within 500M of production, maintain 95% capacity.
+- NEVER produce above 97% capacity unless inventory is zero AND demand clearly signals excess above 20B.
+
+The Q20 lesson: producing 20.25B when demand was only 19.35B created 410M in inventory, costing approximately 175M in holding costs plus 12.3M in product loss, and more importantly, the unsold baskets represent capital tied up with zero return. At 95% capacity, this risk is dramatically reduced.
+
+MARKETING: Set marketing at 25B VND (approximately 1.3% of revenue). This has been validated across multiple quarters as sufficient to sustain demand at price 99. The 10B saved per quarter versus 35B adds directly to profit with no observed demand penalty. Only increase marketing above 25B if demand drops below 16B at price 99 for two consecutive quarters, indicating a structural demand shock.
+
+INVENTORY MANAGEMENT: Target zero ending inventory every quarter. The holding cost (0.426 VND/basket/quarter) plus 3% loss per quarter makes inventory extremely expensive relative to the thin margins at high production levels. Every basket of unsold inventory is a basket that earned nothing but still cost money to hold. If inventory is zero and unserved demand exceeds production by 1B+, increase production by 2% next quarter. If inventory exceeds 500M, cut production by 7% next quarter regardless of demand forecast.
+
+COMPETITOR RESPONSE: Monitor HOM's pricing closely. HOM has been volatile (97→98→100→96). If HOM drops below 95, consider reducing price to 97 to protect volume. If competitors raise prices above 100, hold at 99 to capture margin advantage. BCC and BTS at 99-100 with minimal marketing are not significant threats. SCJ at 98 with high marketing (9B) is the most aggressive competitor — monitor their demand impact.
+
+PROFIT TARGET: With price 99, production 19.24B, and marketing 25B, expected quarterly profit is approximately 100-130B VND (revenue ~1905B, production cost ~1730B, fixed cost 118B, marketing 25B, minimal holding cost). This is a realistic target that prioritizes consistent profitability over chasing volume that leads to inventory losses. The key improvement over the previous approach is eliminating the inventory risk that eroded profit from 117.8B in Q17 to 44.3B in Q20.
+
+DEMAND MONITORING FRAMEWORK: Track demand each quarter and compare to the 19.24B production target. If demand exceeds 19.5B for two consecutive quarters with zero inventory, increase production to 97% capacity. If demand falls below 18.5B for two consecutive quarters, reduce production to 90% capacity (~18.2B). This adaptive approach prevents both underproduction (lost sales) and overproduction (inventory losses).

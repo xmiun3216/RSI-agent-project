@@ -1,0 +1,58 @@
+Looking at the results, the biggest weakness is clear: **the strategy repeatedly produces at full capacity (7.31B) when demand is far lower, creating massive inventory and catastrophic losses.** Q23 and Q24 both produced 7.31B but sold only 4.87B and 6.74B respectively, building 2.44B and 2.93B in inventory. The strategy's "default full capacity" rule is the root cause.
+
+The second weakness: **price 98 is dangerously unstable.** At 97 (Q22), demand was 7.36B. At 98 (Q23), demand collapsed to 4.72B. The strategy needs to recognize that 98 is a cliff edge and default to 97, which reliably clears capacity.
+
+CHANGES: Lower default price from 98 to 97 (proven reliable at 7B+ demand), cap default production at 85% capacity to avoid inventory buildup, and add a hard rule to never produce more than last quarter's sales volume when inventory exists.
+
+---
+
+**STRATEGY (Version 16)**
+
+**Price:**
+Set default price at 97. The evidence is now definitive: at 97, demand is reliably 7B+ (Q22: 7.36B). At 98, demand can collapse to 4.7B (Q23). The 1-point difference costs ~7B in revenue per quarter but avoids the catastrophic inventory risk of demand collapse.
+
+- Default price: 97.
+- If ending inventory = 0 AND last quarter demand exceeded 7.5B at price 97: raise price to 98 for one quarter only. If demand drops below 6.5B at 98, immediately revert to 97.
+- If ending inventory > 0: cut price by 1 (min 95).
+- If ending inventory > 1.5B: cut price by 2 (min 95).
+- Absolute ceiling: 98. Absolute floor: 95.
+
+Rationale: At 97 with 85% capacity (6.21B): revenue = 602B, production cost = 6.21B × 92.5 = 574B, gross margin = 28B. Fixed cost 37.6B + marketing 5B = 42.6B overhead. This is slightly negative (-14.6B) but avoids the inventory trap. At 97 with full capacity and demand 7.36B: revenue = 709B, cost = 695B, margin = 14B, overhead 42.6B → loss -28.6B. Wait — Q22 at 97 full capacity made +122B profit. Let me recalculate: Q22 sold 7.26B at 97 = 704B revenue. Production 5.84B at avg cost ~93.3 = 545B. Fixed 37.6B + marketing 5B = 42.6B. Profit = 704 - 545 - 42.6 = 116.4B ≈ matches Q22's +122B. So at 97 with reduced production and inventory clearance, profit is strongly positive.
+
+The key insight: at 97, demand is 7B+ reliably. We should produce at 85-90% capacity to avoid overproduction risk while still capturing strong margins.
+
+**Quantity:**
+Produce at 85% capacity (6,209,756,664 baskets) as the default. Reasoning:
+- At 85% capacity, average production cost = 90.36 + 5.00 × 0.425 = 92.49 VND per basket.
+- At 85% with price 97: margin = 4.51/basket × 6.21B = 28B gross margin.
+- This is below overhead (42.6B), but the critical advantage is: at 85% production with demand 7B+, we sell ALL production with zero inventory risk, and if we have any inventory from prior quarters, we clear it.
+- The Q22 success (+122B) came from producing 80% capacity (5.84B) at price 97 with 1.46B inventory to clear — total sales 7.26B. The high profit came from selling inventory (already-produced baskets with sunk cost) at 97.
+
+- If inventory = 0 AND last quarter demand > 7.5B: produce 90% capacity (6,575,036,468).
+- If inventory > 0: produce 75% capacity (5,479,197,056) to accelerate inventory clearance.
+- If inventory > 2B: produce 65% capacity (4,748,637,449).
+- NEVER produce at full capacity unless inventory = 0 AND demand has exceeded 7.5B for two consecutive quarters.
+
+**Marketing:**
+Spend 5,000,000,000 VND per quarter. This has consistently supported demand at 7B+ at price 97. No change needed.
+
+**Quarterly Decision Rules (in priority order):**
+
+1. **Inventory emergency rule:** If ending inventory > 2B, cut price by 2 (floor 95) and produce 65% capacity. If ending inventory > 1B but ≤ 2B, cut price by 1 (floor 95) and produce 75% capacity. If ending inventory > 0 but ≤ 1B, maintain price and produce 75% capacity.
+
+2. **Price adjustment rule:** Default 97. Only raise to 98 if inventory = 0 AND last quarter demand > 7.5B. Never go above 98. If inventory > 0, never raise price.
+
+3. **Production rule:** Default 85% capacity (6,209,756,664). If inventory = 0 AND demand > 7.5B: produce 90% (6,575,036,468). If inventory > 0: produce 75% (5,479,197,056). If inventory > 2B: produce 65% (4,748,637,449). NEVER produce at full capacity unless inventory = 0 AND demand > 7.5B for two consecutive quarters.
+
+4. **Marketing rule:** Default 5B. If demand < 5B for two consecutive quarters at price ≤ 97, increase to 7B. Never exceed 8B.
+
+5. **Hard constraint:** Never produce more than (last quarter's sales + 500M) when inventory > 0. This prevents the Q23-Q24 disaster of producing 7.31B when sales were only 4.87B.
+
+**Key Principles:**
+- The fundamental lesson from Q21-Q24: overproduction at full capacity is catastrophic. Q23 produced 7.31B, sold 4.87B, built 2.44B inventory, lost -245B. Q24 produced 7.31B, sold 6.74B, built 2.93B inventory, lost -61.6B.
+- At 97, demand is reliably 7B+ (Q22 proved this). At 98, demand is unstable (4.7B-7.3B range). Price 97 is the safe, profitable choice.
+- Production should NEVER exceed expected demand. With 85% capacity (6.21B) and demand 7B+, we sell everything with zero inventory. The margin per basket at 85% capacity is 4.51 VND × 6.21B = 28B gross, which partially offsets overhead.
+- The Q22 profit of +122B was achieved by: (a) price 97, (b) reduced production 80%, (c) clearing 1.46B inventory. The inventory clearance was the key profit driver — selling already-paid-for baskets at 97 with near-zero marginal cost.
+- Current situation: 2.93B inventory at end of Q24. Must clear this over 2-3 quarters at 97 with reduced production. Target: zero inventory by Q27, then resume stable profitable operation.
+- Interest (16.2B) and tax (20% of positive profit after interest) are unavoidable. Focus on maximizing gross margin to cover these.
+- The path to profitability: clear inventory at 97 with 75% production, then stabilize at 85% capacity and price 97 for consistent 10-30B quarterly profit.

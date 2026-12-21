@@ -1,0 +1,83 @@
+**Price Selection:**
+Set price at 101. Evidence from Q15 and Q16 shows price 100 is clearly profitable (+44.9B and +25.9B), while prices 97-99 consistently produced losses (-43B, -46B). The profit function is dominated by per-unit margin, not volume. At price 100, margin ≈ 100 - 93.9 = 6.1 VND/basket at 5.2B production. At 101, margin ≈ 7.1 VND/basket. Demand at 100 averaged 5.67B across Q15-Q16; at 101, expect ~5.0-5.5B — still well above 4.8B production. Price 101 has NEVER been tested, so there is upside potential. If demand at 101 drops below 4.5B, lower to 100 next quarter. NEVER go below 99 — prices 97-99 are unprofitable with current cost structure.
+
+**Quantity Selection:**
+Produce 4,800,000,000 baskets (66% capacity). This is deliberately below expected demand (~5.0-5.5B at price 101) to allow inventory drawdown. Current inventory is 810M baskets. With production at 4.8B and demand at ~5.0B, we sell ~5.0B total (4.8B produced + 200M from inventory), reducing inventory to ~300M. By Q18, inventory should be near zero.
+
+At 4.8B production:
+- Marginal cost at 4.8B: 90.36 + 5.00 × 4.8/7.3 = 93.64 VND
+- Production cost: 90.36 × 4.8B + 2.5 × 4.8B² / 7.3B = 433.7B + 7.88B = 441.6B
+- Revenue at 101 × 5.0B sold: 505.0B
+- Fixed cost: 37.6B
+- Net: 505.0 - 441.6 - 37.6 = +25.8B (before interest/tax)
+
+This is comparable to Q16's +25.9B but with higher margin per basket and declining inventory costs.
+
+**Once inventory reaches zero (target Q18):**
+Maintain production at 5.0-5.2B (68-71% capacity) at price 101. This optimizes the margin-volume tradeoff:
+- At 5.2B: marginal cost = 93.91, margin at 101 = 7.09 VND
+- Gross margin: 7.09 × 5.2B = 36.9B, minus fixed 37.6B ≈ breakeven before interest
+- But selling 5.2B at 101 = 525.2B revenue vs production cost 470.4B + fixed 37.6B = +17.2B
+
+Actually, the sweet spot is producing where marginal cost equals price:
+90.36 + 5q/K = 101 → q = (101-90.36) × K/5 = 10.64 × 7.3B/5 = 5.54B
+
+At 5.5B production with price 101:
+- Production cost: 90.36×5.5B + 2.5×5.5B²/7.3B = 497.0B + 10.38B = 507.4B
+- Revenue: 101 × 5.5B = 555.5B (if demand ≥ 5.5B)
+- Fixed: 37.6B
+- Net: 555.5 - 507.4 - 37.6 = +10.5B
+
+Hmm, that's less than at 4.8B. The issue is that at lower production, the quadratic cost term is smaller. Let me recalculate at 4.8B:
+- Production cost: 90.36×4.8B + 2.5×(4.8B)²/7.3B = 433.7B + 7.88B = 441.6B
+- Revenue: 101 × 4.8B = 484.8B (selling all 4.8B produced)
+- Fixed: 37.6B
+- Net: 484.8 - 441.6 - 37.6 = +5.6B
+
+Wait — if demand is 5.0B but we only produce 4.8B, we sell min(demand, production + inventory). With 810M inventory:
+- Available to sell: 4.8B + 810M = 5.61B
+- Demand: ~5.0B
+- Sold: 5.0B (all from production + some inventory)
+- Revenue: 101 × 5.0B = 505B
+- Production cost: 441.6B (only for 4.8B produced)
+- Fixed: 37.6B
+- Holding cost: 0.452 × 810M = 0.37B
+- Net: 505 - 441.6 - 37.6 - 0.37 = +25.4B ✓
+
+So the key insight: produce LESS than demand, sell from both production and inventory, and the inventory was already paid for. This is why Q15-Q16 were profitable — they sold inventory at high margins.
+
+**Production rule going forward:**
+- While inventory > 0: produce at 65-70% capacity (4.75-5.1B) to clear inventory
+- Once inventory = 0: produce at 70-75% capacity (5.1-5.5B) for optimal margin
+- NEVER produce above expected demand — unsold inventory destroys profit through holding costs and 3% loss
+
+**Marketing:**
+ZERO. Conclusive evidence across 10+ quarters: marketing has never improved demand enough to justify its cost. At price 100-101, demand of 5.0-6.0B exceeds production of 4.8-5.2B without any marketing. The 20B+ that would be spent on marketing goes directly to profit by not spending it.
+
+**Inventory Management:**
+Current inventory: 810M baskets. Target: zero by Q18.
+- Q17: Produce 4.8B. Expected demand ~5.0B. Sell 5.0B (4.8B new + 200M from inventory). Remaining inventory: ~590M (after 3% loss on remaining).
+- Q18: Produce 5.0B. Expected demand ~5.0B. Sell 5.0B + draw 590M from inventory = sell 5.0B (demand-limited). Inventory clears.
+- Q19+: Produce 5.2-5.5B with zero inventory.
+
+If inventory somehow exceeds 1B, reduce production to 4.5B for one quarter to clear faster.
+
+**Price Adjustment Rules:**
+- If demand at 101 < 4.5B for one quarter: lower to 100
+- If demand at 100 < 4.5B for one quarter: lower to 99
+- If demand at 101 > 5.5B: consider raising to 102 next quarter
+- NEVER return to 97-98 — those prices are structurally unprofitable given 37.6B fixed costs and 90.36 base production cost
+
+**Profitability Framework (price 101, produce 4.8B, inventory 810M):**
+- Revenue: 101 × 5.0B = 505B
+- Production cost: 441.6B
+- Fixed cost: 37.6B
+- Holding cost: 0.37B
+- Marketing: 0
+- Operating profit: +25.4B
+- Interest: -16.2B
+- Pre-tax: +9.2B
+- Tax (20%): -1.8B
+- Net to equity: +7.4B
+
+This is positive and sustainable. The strategy prioritizes margin over volume, clears inventory efficiently, and avoids the catastrophic losses of Q13-Q14 (prices 98-99 with high production).

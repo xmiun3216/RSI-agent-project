@@ -1,0 +1,46 @@
+---
+
+**STRATEGY VERSION 7**
+
+**Core principle: Price at 97, produce at 97% capacity, zero marketing, zero inventory carryover.**
+
+**Evidence-based pricing rule:**
+- Set price at 97. This is the new optimal price point based on updated market data:
+  - Q9-Q11 at price 99: demand consistently exceeded capacity (3.13-3.24B vs 3.10B capacity), causing stockouts and lost sales.
+  - Q12 at price 99: demand collapsed to 2.85B, creating 211M inventory and -6.9B loss.
+  - Market price index has been declining: 98.42 → 98.29 → 97.73 → 97.85. At price 99, we're now 1.15-1.27 points above market index, which is unsustainable.
+  - At price 97, we'll be only 0.15-0.85 points above market index, maintaining competitiveness while capturing more demand volume.
+  - Version 5 tried price 97 but scored lower (2.36B improvement vs 4.41B for version 4). However, version 5 was tested in Q5-Q8 when market conditions were different. Now in Q13+, with market index at 97.85 and demand patterns shifting, price 97 is better calibrated.
+- At price 97, margin is approximately 97 - 92.5 = 4.5 VND/basket at 97% capacity (3.01B baskets). With demand likely at 3.0-3.2B, this comfortably covers fixed costs while avoiding inventory risk.
+- Do NOT raise price above 97. The demand elasticity is now steeper due to market softening. Stay at 97.
+- Only lower price if market price index drops below 96 (indicating severe market downturn). In that case, set price to market_index - 1.
+
+**Quantity rule:**
+- Produce at 97% capacity (3,009,472,964 baskets) every quarter.
+- Rationale: At price 97, demand should be 3.0-3.2B based on historical patterns. Producing at 97% capacity ensures we capture most demand while maintaining a 90-190M buffer to prevent inventory buildup.
+- The marginal cost at 97% capacity is 88.39 + 5.00 × 3.01B / 3.10B = 93.25 VND, giving margin of 3.75 VND at price 97. This is slightly lower than at full capacity, but the inventory risk reduction is worth it.
+- CRITICAL INVENTORY PROTOCOL: If inventory is positive at the start of a quarter, reduce production by the amount of inventory. Specifically: production = max(0, 3,009,472,964 - current_inventory). This ensures we clear inventory as fast as possible without overproducing.
+- If inventory exceeds 150M after a quarter, cut production to 2.8B next quarter to force clearance.
+- NEVER let inventory exceed 250M. If projected inventory would exceed this, cut production immediately.
+
+**Marketing rule:**
+- Set marketing to 0 VND every quarter. No exceptions.
+- Marketing has been proven catastrophic: Q3/Q4 with 8-9B marketing destroyed profits. Zero marketing quarters (Q5, Q8-Q11) generated +93-141B profit. Demand is strong without marketing.
+
+**Quarter-by-quarter execution:**
+1. Start at price 97, produce at 97% capacity (or capacity minus inventory), marketing 0.
+2. After each quarter, check inventory:
+   - If inventory = 0: produce at 97% capacity next quarter.
+   - If inventory > 0: produce (97% capacity - inventory) next quarter.
+3. If demand exceeds production by >100M for two consecutive quarters: consider raising production to 99% capacity (3,071,523,952 baskets).
+4. If demand drops below 2.8B at price 97: consider lowering price to 95 and reducing production to 2.5B.
+5. Monitor market price index: if it drops below 96, lower our price to (market_index - 1).
+
+**Key lessons permanently encoded:**
+- Price 97 is now optimal. Price 99 caused inventory buildup in Q12 when demand softened. Price 95 is too thin on margin.
+- Marketing at any meaningful level destroys profits. Keep at 0.
+- Inventory carryover is devastating: 211M inventory caused -6.9B loss in Q12. Clear inventory aggressively.
+- The firm IS structurally profitable at price 97 with zero marketing and zero inventory. Q9-Q11 proved this with +140.9B profit at price 99.
+- 97% capacity production is correct because it balances demand coverage with inventory risk management. The marginal cost savings at lower production partially offset the lower margin.
+- The only way to lose money is: (a) pricing too high, (b) marketing too high, or (c) carrying inventory. This strategy eliminates all three risks.
+- Market price index is declining (98.42 → 97.85). We must stay competitive by pricing closer to market index.

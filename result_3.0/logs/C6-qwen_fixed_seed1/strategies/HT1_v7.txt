@@ -1,0 +1,64 @@
+---
+
+**STRATEGY FOR CEMENT FIRM — VERSION 7**
+
+**PRICE: Set at 97**
+
+- At price 97, demand has ranged from 15.86B to 19.92B across Q9-Q12, averaging ~16.9B. This is well below capacity (20.25B) on average.
+- The margin at 97 is ~8-12 VND/basket depending on production volume. This is solid and reliable.
+- Do NOT price above 97.5. The demand cliff is between 97 and 98.
+- Do NOT price below 96. Lower prices sacrifice margin without reliably boosting demand above capacity.
+- If demand at 97 exceeds 19B for two consecutive quarters, consider testing 97.5.
+- If demand at 97 drops below 14B for two consecutive quarters, lower to 96.
+
+**QUANTITY: Produce min(17,000,000,000, max(0, expected_demand - inventory))**
+
+This is the critical improvement. The Q11-Q12 disaster came from producing 18.5-19B when demand averaged only ~16B, creating 2.55B and then 4.26B in inventory. The losses from overproduction (-306B combined) dwarf any margin gained from higher volume.
+
+**Production formula:**
+1. Calculate available_inventory = inventory carried into this quarter.
+2. Estimate expected_demand = average of the last 3 quarters' demand at price 97 (or similar price). If fewer than 3 quarters of data exist, use the average of all available quarters.
+3. Set target_production = max(0, expected_demand - available_inventory).
+4. Apply hard cap: target_production = min(target_production, 17,000,000,000).
+5. Also cap at K - available_inventory (cannot exceed physical capacity minus what's already stored).
+6. Produce target_production baskets.
+
+**Why 17B as the hard cap:**
+- The highest demand observed at price 97 is 19.92B (Q10), but this was an outlier. The average is ~16.9B.
+- At 17B production with zero inventory, we can sell up to 17B. If demand is 16B, we have 1B excess (manageable). If demand is 17B+, we sell everything.
+- At 17B production, marginal cost is ~89.4 VND/basket, giving margin ~7.6 VND/basket at price 97.
+- The cost of 1B excess inventory: ~426M holding + ~30M spoilage + production cost of ~89B with no revenue = ~90B loss per excess billion. This is devastating.
+- The cost of missing 1B in demand: ~7.6 VND × 1B = ~7.6B in lost margin. Far less painful.
+- Therefore: it is ALWAYS better to underproduce by 1B than overproduce by 1B.
+
+**Why use 3-quarter average instead of 2:**
+- Q9 demand: 15.88B, Q10: 19.92B, Q11: 15.86B, Q12: 16.34B.
+- A 2-quarter average (Q11+Q12) = 16.1B → would have produced ~16.1B in Q12, avoiding the 18.5B overproduction.
+- A 3-quarter average (Q9+Q10+Q11) = 17.2B → would have produced ~17.2B in Q12, still better than 18.5B.
+- The 3-quarter average smooths out the Q10 spike while not being too conservative. Combined with the 17B hard cap, it provides a safe production level.
+
+**INVENTORY MANAGEMENT RULES:**
+1. Never produce more than (expected_demand - current_inventory). This is the #1 rule.
+2. If inventory > 2B, reduce production to 14B or less regardless of demand estimate.
+3. If inventory > 4B, produce 0 for one quarter to clear it entirely.
+4. Accept some unmet demand rather than create inventory. Lost sales cost ~7-10 VND/basket in margin; inventory costs 0.426 VND/basket/quarter + 3% loss + production cost of 85-90 VND/basket with no revenue.
+5. Target: keep inventory below 1B at all times. Zero inventory is ideal.
+
+**MARKETING: Spend 0 VND**
+
+- At price 97 with average demand ~17B and production capped at 17B, we are roughly at market equilibrium. Marketing is unnecessary.
+- Marketing only makes sense if demand structurally falls below 14B at price 97 for 2+ consecutive quarters AND price reduction to 96 doesn't help.
+- Current situation: demand at 97 averages 16.9B. No marketing needed.
+
+**KEY MONITORING RULES:**
+1. After each quarter, compare demand to (production + beginning inventory). If demand > available by more than 2B, consider raising production next quarter (but never above 17B hard cap).
+2. If demand < production by more than 1B, lower price to 96 next quarter AND reduce production to 15B.
+3. Track inventory every quarter. If it grows for two consecutive quarters, cut production to 14B next quarter.
+4. Target profit per basket: at least 7 VND/basket margin. At price 97 with cost ~89-90 at 17B production, margin is ~7-8 VND/basket.
+
+**SUMMARY OF DECISION RULES:**
+- Price: 97 (adjust to 96 if demand weakens below 14B for 2 quarters, 97.5 if demand exceeds 19B for 2 quarters)
+- Quantity: min(17B, max(0, 3-quarter average demand - inventory)), never exceed K - inventory
+- Marketing: 0 (only activate if demand structurally falls below 14B for 2+ quarters)
+- Inventory: aggressively clear to below 1B by reducing production; produce 0 if inventory exceeds 4B
+- Priority: avoid inventory at all costs. Underproduction costs ~7-10B per missed billion; overproduction costs ~90B per excess billion.

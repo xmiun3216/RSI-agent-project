@@ -1,0 +1,86 @@
+---
+
+**STRATEGY — VERSION 10:**
+
+**PRICING RULE — LOCKED AT 98:**
+Price is set at 98.00 every quarter without exception. This price has been empirically validated across 16 quarters: at 98, demand has consistently exceeded or matched production when production was properly sized. At 97, demand was lower. At 99, demand collapsed. The demand cliff is between 98 and 99. There is no scenario where experimenting with price improves profit. Do NOT raise to 99. Do NOT lower to 97. Price 98 is optimal.
+
+**MARKETING RULE — ZERO ALWAYS:**
+Spend exactly 0 VND on marketing. Marketing has never been shown to increase demand sufficiently to justify its cost across 16 quarters of data. At price 98, demand is what it is — marketing does not reliably shift it enough to overcome its expense.
+
+**QUANTITY RULE — WEIGHTED DEMAND FORECAST WITH 5% BUFFER:**
+
+The critical insight from Q16: we produced 3.70B but demand was 3.82B, meaning we left 225M baskets of potential sales on the table. The 2-quarter averaging rule was too conservative — it underweighted the most recent quarter's signal and over-weighted older, less relevant data. The fix is a weighted forecast that emphasizes recency and adds a small buffer.
+
+NEW PRODUCTION FORMULA:
+1. Calculate weighted demand forecast:
+   - forecast = 0.50 × (most recent quarter demand) + 0.30 × (second most recent quarter demand) + 0.20 × (third most recent quarter demand)
+2. Add 5% buffer to forecast:
+   - target_demand = forecast × 1.05
+3. Subtract current inventory:
+   - production_needed = target_demand - current_inventory
+4. Produce: min(capacity K, max(0, production_needed))
+
+In simpler terms:
+- If inventory is 0 and the last 3 quarters' demands were 3.82B, 3.90B, 3.97B:
+  - forecast = 0.50×3.82 + 0.30×3.90 + 0.20×3.97 = 1.91 + 1.17 + 0.794 = 3.874B
+  - target = 3.874 × 1.05 = 4.068B
+  - produce = min(4.64B, 4.068B) = 4.068B
+- If inventory is 400M and forecast is 3.87B:
+  - target = 4.068B, produce = 4.068 - 0.400 = 3.668B
+- If inventory is 0 and demand is surging (last 3: 4.30B, 4.50B, 4.32B):
+  - forecast = 0.50×4.30 + 0.30×4.50 + 0.20×4.32 = 2.15 + 1.35 + 0.864 = 4.364B
+  - target = 4.364 × 1.05 = 4.582B
+  - produce = min(4.64B, 4.582B) = 4.582B
+
+**WHY 50/30/20 WEIGHTING:**
+- The most recent quarter is the strongest signal of current demand conditions. Giving it 50% weight ensures rapid response to demand shifts.
+- The second and third quarters provide stability against single-quarter noise.
+- This is more responsive than the old 2-quarter equal average, which gave only 50% weight to the most recent quarter and included quarters that may be 3-4 periods old.
+
+**WHY 5% BUFFER:**
+- Q16 proved that undershooting demand by even 5-6% leaves significant profit on the table. At 98 VND/basket with ~12.5 VND margin, 225M missed sales = ~2.8B in lost gross margin.
+- A 5% buffer means we produce slightly more than forecast demand. If demand matches forecast, we add ~5% to inventory (manageable at ~200M baskets). If demand exceeds forecast (as it did in Q16), we capture more sales.
+- The cost of 5% excess inventory is small: 200M baskets × 0.406 VND holding = 81M VND, plus 3% decay = 6M baskets × 85 VND = 510M. Total ~591M. The benefit of capturing 200M+ extra sales at 12.5 VND margin = 2.5B. The buffer is clearly worth it.
+
+**INVENTORY CLEARING OVERRIDE:**
+When inventory exceeds 600M baskets, switch to clearing mode:
+- production = max(0, forecast × 0.95 - current_inventory)
+- This reduces the buffer to -5% (produce below forecast) to actively draw down inventory.
+- At 600M+ inventory, holding costs (243M/quarter) and decay (18M baskets × 85 VND = 1.5B/quarter) become significant enough to justify underproduction.
+- Return to normal 5% buffer mode once inventory drops below 300M.
+
+**DEMAND TREND ADJUSTMENT:**
+If the most recent quarter's demand is more than 10% different from the 3-quarter average (excluding most recent), the market may be in a structural shift:
+- If demand dropped >10%: use only the most recent quarter's demand × 1.05 (ignore older quarters entirely).
+- If demand rose >10%: use the most recent quarter's demand × 1.05 (capture upside quickly).
+- This prevents the forecast from being dragged by stale data during regime changes.
+
+**PROFIT EXPECTATIONS WITH NEW RULE:**
+At demand ~3.9B with 5% buffer and zero inventory:
+- Produce ~4.1B, sell ~3.9B (if demand holds), inventory ~200M
+- Revenue = 98 × 3.9B = 382B
+- Production cost = 81.26 × 4.1B + 2.5 × 4.1B² / 4.64B ≈ 333B + 9.1B = 342B
+- Fixed cost = 59B, holding = 81M, interest = 1.67B
+- Profit ≈ 382 - 342 - 59 - 0.08 - 1.67 ≈ -21B (barely negative at 3.9B demand)
+
+At demand ~4.2B with 5% buffer and zero inventory:
+- Produce ~4.4B, sell ~4.2B, inventory ~200M
+- Revenue = 98 × 4.2B = 412B
+- Production cost = 81.26 × 4.4B + 2.5 × 4.4B² / 4.64B ≈ 358B + 10.4B = 368B
+- Fixed cost = 59B, holding = 81M, interest = 1.67B
+- Profit ≈ 412 - 368 - 59 - 0.08 - 1.67 ≈ -17B
+
+At demand ~4.5B with 5% buffer and zero inventory:
+- Produce ~4.64B (capped), sell ~4.5B, inventory ~140M
+- Revenue = 98 × 4.5B = 441B
+- Production cost = 81.26 × 4.64B + 2.5 × 4.64B² / 4.64B ≈ 377B + 11.6B = 389B
+- Fixed cost = 59B, holding = 57M, interest = 1.67B
+- Profit ≈ 441 - 389 - 59 - 0.06 - 1.67 ≈ -8B
+
+**CRITICAL REALIZATION:** At current cost structure (fixed cost 59B, marginal cost ~85 VND), profit requires demand consistently above 4.0B. The 5% buffer helps capture upside when demand is high but doesn't solve the fundamental breakeven challenge. The strategy's job is to maximize profit in good quarters and minimize losses in bad quarters. The buffer achieves this by:
+- In high-demand quarters (4.3B+): capturing every sale possible, maximizing the thin margin.
+- In low-demand quarters (3.5-3.9B): the buffer adds modest inventory cost but prevents the catastrophic overproduction of the old strategy.
+
+**SIMPLICITY PRINCIPLE:**
+The optimal strategy is: price 98, zero marketing, produce at weighted_demand_forecast × 1.05 (capped at capacity), with inventory clearing override above 600M. This is version 8's demand-matching philosophy refined with better weighting and a deliberate buffer to avoid leaving profit on the table.

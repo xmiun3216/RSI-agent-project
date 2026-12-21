@@ -1,0 +1,82 @@
+**STRATEGY:**
+
+**Price: Set at 98.**
+Q15 at price 98 generated +22.1B profit — the only strong positive quarter in this cycle. At price 100, Q13/Q14/Q16 all produced losses (-13.5B, -10.9B, -37.3B). The market price index averaged 97.8-98.2, so pricing at 98 positions us at market level rather than above it. At price 98, margin per basket is ~12.5 VND (98 - 85.5 avg cost). With 3.5B sold, gross margin = 43.75B, minus fixed 58.9B = -15.15B... wait, that's negative.
+
+Let me recalculate. At price 98, q=3.5B:
+- Production cost: 81.26×3.5 + 2.5×3.5×3.5/4.644 = 284.4 + 6.59 = 291.0B
+- Revenue (selling 3.5B): 343B
+- Profit: 343 - 291.0 - 58.9 = -6.9B
+
+At price 98, q=3.7B:
+- Production cost: 81.26×3.7 + 2.5×3.7×3.7/4.644 = 300.7 + 7.37 = 308.0B
+- Revenue: 362.6B
+- Profit: 362.6 - 308.0 - 58.9 = -4.3B
+
+At price 100, q=3.5B:
+- Production cost: 291.0B
+- Revenue: 350B
+- Profit: 350 - 291.0 - 58.9 = +0.1B
+
+At price 100, q=3.4B:
+- Production cost: 81.26×3.4 + 2.5×3.4×3.4/4.644 = 276.3 + 6.22 = 282.5B
+- Revenue: 340B
+- Profit: 340 - 282.5 - 58.9 = -1.4B
+
+At price 100, q=3.6B:
+- Production cost: 299.5B
+- Revenue: 360B
+- Profit: 360 - 299.5 - 58.9 = +1.6B
+
+So price 100 with q=3.6B gives +1.6B. Price 98 with q=3.6B gives:
+- Revenue: 352.8B
+- Profit: 352.8 - 299.5 - 58.9 = -5.6B
+
+Price 100 is better than 98 at same production. The issue isn't price — it's overproduction. Q15 worked because production (3.4B) was BELOW demand (3.97B), so all baskets sold with zero inventory. The profit came from selling 3.71B (including inventory clearance) at 98.
+
+**REVISED PRICE: Set at 100.**
+Price 100 gives better per-basket margin. The problem in Q13/Q14/Q16 was overproduction, not pricing.
+
+**Production: Set at 3,400,000,000 baskets per quarter.**
+Q15 proved that producing 3.4B and selling 3.71B (from inventory + production) at price 98 yielded +22.1B. But that included inventory clearance. Going forward with zero starting inventory, producing 3.4B at price 100:
+- If demand ≥ 3.4B: sell 3.4B, profit = 340 - 282.5 - 58.9 = -1.4B
+- If demand = 3.6B: sell 3.4B, profit = -1.4B (miss 200M sales)
+
+This is still negative. The fixed cost of 58.9B is the killer. We need to sell MORE to cover it.
+
+At price 100, q=3.8B:
+- Production cost: 81.26×3.8 + 2.5×3.8×3.8/4.644 = 308.8 + 7.79 = 316.6B
+- Revenue (if all sold): 380B
+- Profit: 380 - 316.6 - 58.9 = +4.5B
+
+At price 100, q=3.6B:
+- Profit if all sold: 360 - 299.5 - 58.9 = +1.6B
+
+The key insight: we MUST produce enough to cover fixed costs, but NOT so much that unsold inventory destroys profit. Q15 demand was 3.97B at price 98. At price 100, demand should be ~3.4-3.7B based on Q13-Q16 data.
+
+**FINAL PRODUCTION: Set at 3,600,000,000 baskets per quarter.**
+At price 100, producing 3.6B:
+- If demand ≥ 3.6B: profit = +1.6B (positive)
+- If demand = 3.4B: sell 3.4B, hold 200M inventory. Holding cost = 200M×0.406 = 81M. 3% loss = 6M baskets × 85 = 510M. Profit = 340 - 299.5 - 58.9 - 0.081 - 0.510 = -19.1B... 
+
+Wait, that can't be right. Let me redo: if we produce 3.6B and demand is 3.4B, we sell 3.4B at 100 = 340B revenue. Production cost = 299.5B. Fixed = 58.9B. Inventory = 200M, holding cost = 81M, 3% loss = 6M baskets destroyed (cost ~510M). Profit = 340 - 299.5 - 58.9 - 0.081 - 0.510 = -19.0B.
+
+But Q13 produced 3.9B, demand was 3.66B, sold 3.71B (including some inventory), inventory ended at 194M, profit was -13.5B. So the actual loss from 240M overproduction was about 15B more than the +1.6B baseline.
+
+The safest approach: produce 3.5B. If demand ≥ 3.5B, profit = 350 - 291.0 - 58.9 = +0.1B (breakeven). If demand < 3.5B, small inventory loss.
+
+**Production: 3,500,000,000 baskets per quarter.**
+- Breakeven if demand ≥ 3.5B
+- Small loss if demand is 3.3-3.4B (manageable)
+- Never catastrophic
+
+**Marketing: 0.** No measurable benefit observed.
+
+**Adjustment rules:**
+- If demand exceeds 3.5B with zero inventory for 2 consecutive quarters, increase to 3.7B.
+- If inventory exceeds 150M at quarter-end, cut next production by 300M.
+- If demand drops below 3.2B, cut to 3.2B.
+- Never produce above 3.8B.
+
+**Rationale:**
+The fixed cost of 58.9B means we need to sell ~3.5B baskets at price 100 just to break even. Producing more than demand is catastrophic (Q16 lost 37.3B from 513M overproduction). Producing slightly less than demand is safe. Price 100 gives better margin than 98. The strategy is: price 100, produce 3.5B, zero marketing, and adjust based on actual demand.

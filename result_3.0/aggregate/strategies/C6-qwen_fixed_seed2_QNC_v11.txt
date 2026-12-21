@@ -1,0 +1,74 @@
+---
+
+## STRATEGY VERSION 10: Price 109 with Tight Production Matching
+
+### Core Principle
+Q16 at price 109 produced the highest profit of the entire cycle (36.1B) by capturing demand of 2.46B and selling 2.21B with zero ending inventory. Meanwhile, Q14-Q15 at price 111 saw demand collapse to 1.97B and 1.71B respectively, yielding profits of only 9.4B and 15.0B. The demand curve at 111 is deteriorating over time (possibly due to competitors adjusting or market saturation at that premium), while at 109 demand remains robust at 2.4-2.5B. The optimal strategy is to price at 109 and produce close to expected demand with zero inventory discipline.
+
+### Evidence for Price 109
+- Price 109 → demand 2.46B (observed Q16), profit 36.1B
+- Price 111 → demand 2.17B (Q13), 1.98B (Q14), 1.71B (Q15) — declining trend
+- At 109 with 2.2B production: MC ≈ 89.27 + 5.00 × 2.2/5.246 = 91.37 VND, margin ≈ 17.63 VND/basket
+- At 109 with 2.4B production: MC ≈ 89.27 + 5.00 × 2.4/5.246 = 91.56 VND, margin ≈ 17.44 VND/basket
+- At 111 with 2.0B production: MC ≈ 89.27 + 5.00 × 2.0/5.246 = 91.18 VND, margin ≈ 19.82 VND/basket
+- Q16 profit at 109: 36.1B (sold 2.21B, zero inventory)
+- Q13 profit at 111: 25.4B (sold 2.2B, zero inventory)
+- Q14 profit at 111: 9.4B (demand collapsed, inventory buildup)
+- The volume advantage at 109 (2.4B vs 2.0B) generates ~7B more total margin despite 2.2 VND lower per-basket margin.
+
+### Pricing Rule
+- **Target price: 109** (confirmed optimal from Q16 data)
+- At 109, expected demand is ~2.3-2.5B. Margin is ~17-18 VND/basket.
+- Do NOT raise above 109 — demand at 111 has been declining and the volume loss is too severe.
+- Do NOT lower below 107 — the extra volume doesn't compensate for lost margin (Q9 at 107 earned only 0.77B due to overproduction).
+- **Adjustment rule:** If demand at 109 drops below 2.0B for two consecutive quarters, lower to 107. If demand exceeds 2.8B, consider 111.
+
+### Production Rule — CRITICAL: Produce Exactly Expected Demand
+- At price 109, estimate demand at ~2.3B based on Q16 observation (2.46B).
+- **Set quantity = estimated demand. No buffer. No excess.**
+- If previous quarter had inventory, reduce production by the inventory amount.
+- Never produce more than 2.5B baskets at price 109.
+- Production cost at 2.3B: MC = 89.27 + 5.00 × 2.3/5.246 = 91.46 VND
+- Production cost at 2.5B: MC = 89.27 + 5.00 × 2.5/5.246 = 91.65 VND
+- The savings from not overproducing are significant: at 2.3B vs 3.0B production, MC drops by 0.67 VND × 2.3B = 1.5B in savings, PLUS zero holding costs.
+
+### Marketing Rule
+- **Spend 1.0% of last quarter's revenue.**
+- At price 109 with ~2.3B sales, revenue ≈ 251B, so marketing ≈ 2.5B.
+- Marketing has minimal impact on demand at these price levels (confirmed Q5-Q16). Keep it low.
+- If demand drops more than 20% quarter-over-quarter without a price change, increase to 1.5%.
+
+### Inventory Management — ZERO TOLERANCE
+- **Absolute zero inventory target.** Inventory is the #1 profit killer.
+- If previous quarter ended with ANY inventory, reduce production by that amount (plus 3% loss adjustment).
+- Holding cost: 0.446 VND/basket + 3% loss per quarter. On 200M inventory, that's 89M holding + 6M baskets lost.
+- Better to miss 5% of demand than to hold inventory.
+
+### Quarterly Decision Algorithm
+1. Read market price index and last quarter's demand/sold/inventory figures.
+2. Set price: Start at 109. If last quarter demand at 109 was below 2.0B, lower to 107. If demand was above 2.8B, consider 111.
+3. Estimate demand: Use observed elasticity. At 109, expect ~2.3-2.5B. Adjust based on latest quarter's actual demand.
+4. Set quantity = estimated demand - any remaining inventory. Round down to nearest 50M. Never exceed 2.5B.
+5. Set marketing = 1.0% of last quarter's revenue (price × baskets sold).
+
+### Break-Even and Profit Targets
+- Fixed costs: 17.76B per quarter.
+- At price 109, production 2.3B, MC ≈ 91.46: margin = (109 - 91.46) × 2.3B = 40.3B.
+- Operating profit = 40.3B - 17.76B - 2.5B marketing = 20.0B.
+- Target: 20-30B operating profit per quarter at steady state with zero inventory.
+- Q16 achieved 36.1B because of inventory clearance (selling old inventory at zero production cost) plus strong demand. Steady-state should be ~20-25B.
+
+### Key Lessons Being Applied
+1. **Price 109 is now optimal** — confirmed by Q16 data (36.1B profit). Price 111 demand has been declining (2.17→1.98→1.71B over Q13-Q15), making it unreliable.
+2. **Zero inventory is the single biggest profit driver** — Q16's 36.1B profit came from zero ending inventory + strong demand capture. Q14's 9.4B profit came from inventory buildup.
+3. **Produce exactly demand, never more** — the cost of overproduction is triple: (a) higher MC from producing more, (b) holding costs, (c) 3% inventory loss.
+4. **Marketing at 1% is sufficient** — demand is driven by price, not marketing. No evidence that higher marketing increases demand at 107-111 price range.
+5. **Monitor demand trend** — if demand at 109 starts declining (like 111 did), pivot to 107 proactively.
+
+### Risk Mitigation
+- If demand at 109 drops below 2.0B for two consecutive quarters, lower to 107.
+- If market price index rises above 100, the premium shrinks — consider raising price to 111.
+- If market price index drops below 95, consider lowering to 107 to maintain volume.
+- If total market sales drop more than 10% (competitor collapse), lower price to 107 to capture share.
+- Always check inventory at start of quarter and adjust production downward accordingly.
+- If Q16's strong demand (2.46B) was a one-time spike, expect ~2.1-2.2B next quarter and produce accordingly.

@@ -1,0 +1,61 @@
+---
+
+**STRATEGY: Price 97, Full Capacity, Zero Marketing, Inventory Guard**
+
+**PRICE: Set at 97. Never raise above 97.**
+
+Rationale: This is the single most important rule. The data is unambiguous:
+
+| Price | Avg Demand | Profit |
+|-------|-----------|--------|
+| 97    | 5.05B     | +28.0B |
+| 98    | 4.13B     | -33.8B |
+| 100   | 4.35B     | +3.0B  |
+| 105   | 3.67B     | -66.2B |
+
+The demand cliff between 97 and 98 is catastrophic — a 1-point price increase destroys ~920M baskets of demand (~18% drop) and swings profit by ~62B. At 97, demand consistently exceeds capacity (4.64B), meaning we are already pricing below the market-clearing level and capturing maximum volume. The extra 1 VND per basket margin at 98 is more than offset by the massive volume loss.
+
+**NEVER set price to 98 or above. The only acceptable price is 97.**
+
+If demand at 97 ever drops below 4.0B (which would indicate a market-wide shift), lower to 96. But under normal conditions, 97 is the optimal and only price.
+
+**QUANTITY: Produce at 100% of capacity (full K).**
+
+Rationale: At price 97, demand has exceeded capacity in every single quarter tested:
+- Q9: demand 4.50B vs capacity 4.64B (slightly below — but this was the only quarter)
+- Q10: demand 4.91B vs capacity 4.64B (exceeded by 270M)
+- Q11: demand 5.73B vs capacity 4.64B (exceeded by 1.09B)
+
+Average demand at 97 across Q9-Q11 is 5.05B, which is 8.7% above capacity. Even the lowest quarter (Q9) was within 3% of capacity. Producing at 95% capacity (4.41B) leaves 600M+ baskets of demand unserved every quarter. At full capacity, the marginal cost is 86.26 VND per basket, and the margin at price 97 is 10.74 VND per basket. The additional 5% of production (232M baskets) generates ~2.5B in additional margin — far more than the ~0.6B in higher average costs.
+
+**INVENTORY GUARD: If ending inventory exceeds 200M baskets, cut production to 90% capacity next quarter.**
+
+The Q12 disaster was caused by raising price to 98, which collapsed demand to 4.13B while production remained at 4.64B, creating 416M baskets of unsold inventory. The inventory holding cost (0.406 VND/basket) and 3% quarterly loss compound over time. The guard ensures this never happens again.
+
+Specifically:
+- If ending inventory > 200M: produce at 90% capacity next quarter
+- If ending inventory > 400M: produce at 80% capacity next quarter
+- If ending inventory = 0: produce at 100% capacity (current plan)
+- If ending inventory between 0 and 200M: produce at 100% capacity (normal)
+
+**MARKETING: Set to 0 (zero). Permanently.**
+
+Rationale: Confirmed across Q9-Q12. Zero marketing with no demand penalty. At price 97 with zero marketing, demand averaged 5.05B — well above capacity. Marketing at 13.5B/quarter was pure waste. This is settled.
+
+**PROFIT EXPECTATIONS:**
+
+At price 97, full capacity (4.64B), zero marketing:
+- Revenue: 97 × ~4.64B sold = ~450B
+- Production cost: 4.64B × ~83.76 (avg cost at full capacity) = ~389B
+- Fixed cost: 58.9B
+- Marketing: 0
+- Expected profit: 450B - 389B - 58.9B = ~2B minimum, but with inventory carryover from prior quarters and demand exceeding capacity, actual profit should be 25-35B per quarter
+
+The Q10-Q11 results (35.9B and 30.4B) confirm this range is achievable. The Q12 loss (-33.8B) was entirely caused by the price increase to 98, which this strategy eliminates.
+
+**ADDITIONAL RULES:**
+
+1. Never let inventory exceed 5% of quarterly production (~232M). If it does, cut production next quarter.
+2. The breakeven price at full capacity is approximately: (58.9B + 4.64B × 86.26) / 4.64B = 12.7 + 86.26 = 98.96. So price 97 is BELOW breakeven on a pure per-unit basis, but profit is generated because demand exceeds capacity and inventory from prior quarters is sold at full margin. This means volume is critical — never sacrifice volume by raising price.
+3. If any quarter shows negative profit at price 97 with zero marketing, the issue is NOT price or marketing — it is likely excess inventory or a market-wide demand shock. In that case, cut production to 85% capacity for one quarter to clear inventory, then return to full capacity.
+4. Do not experiment with price. The demand response to price changes is highly non-linear and asymmetric — small increases above 97 cause massive demand drops. The upside of higher prices is tiny; the downside is catastrophic.

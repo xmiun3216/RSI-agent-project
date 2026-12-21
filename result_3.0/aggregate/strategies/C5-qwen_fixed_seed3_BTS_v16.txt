@@ -1,0 +1,49 @@
+**STRATEGY (Version 16):**
+
+**Price: 100**
+Price 100 has been consistently optimal across all quarters tested. Q17 at 100 yielded +6.76B; Q22-Q24 at 100 yielded +33B, +39B, +9B. Lower prices (98-99) destroy margin without meaningfully increasing demand. Competitors at 97-100 do not justify undercutting. Set price at 100 every quarter without exception.
+
+**Quantity: Adaptive production targeting 5.7B base, up to 6.5B in high-demand periods**
+
+Demand pattern Q13-Q24: 5.54, 5.51, 6.18, 5.72, 5.72, 6.78, 5.59, 7.12, 5.44, 5.25, 6.70, 7.01B. Average 6.09B, minimum 5.25B, maximum 7.12B. The demand distribution is volatile but trending upward in the later quarters (Q23-Q24 average 6.86B).
+
+At 5.7B production: marginal cost = 90.36 + 5.00×5.7/7.31 = 94.25 VND, margin ~5.75 VND at price 100.
+At 6.5B production: marginal cost = 90.36 + 5.00×6.5/7.31 = 94.81 VND, margin ~5.19 VND at price 100.
+At 6.8B production: marginal cost = 90.36 + 5.00×6.8/7.31 = 95.01 VND, margin ~4.99 VND at price 100.
+
+Even at 6.8B, margin is ~5 VND per basket. If demand is 6.7-7.0B, producing 6.5B captures most of it with zero inventory risk. The old 6.0B cap was too conservative given the demand evidence.
+
+**Quarterly decision rules:**
+1. Price: always 100.
+2. Base production: 5.7B.
+3. If last quarter demand > 6.0B: produce 6.5B this quarter.
+4. If last quarter demand > 6.5B AND the quarter before that also had demand > 6.0B: produce 6.8B this quarter.
+5. If last quarter demand < 5.5B: produce 5.5B.
+6. If inventory > 100M at quarter end: reduce next quarter to 5.4B.
+7. Never produce above 6.8B.
+8. Never spend on marketing.
+
+**Rationale for the 6.5B/6.8B tiers:**
+- Q23 demand was 6.70B, Q24 demand was 7.01B. With the old 6.0B cap, Q23 left 948M unserved and Q24 left 813M unserved. At ~5 VND margin per basket, that's ~4-5B in lost profit per quarter.
+- Q24 produced 6.2B and still made +9B profit with zero inventory. This proves 6.2B is safe even in volatile demand.
+- 6.5B provides a buffer above the 6.0B threshold while staying well below the 7.01B maximum observed demand.
+- 6.8B is reserved for sustained high-demand periods (two consecutive quarters above 6.0B) to avoid the Q19/Q21 overproduction disasters.
+- The 5.5B floor for low-demand quarters prevents inventory buildup when demand drops below 5.5B.
+
+**Marketing: 0 VND always.** Historical data conclusively shows marketing destroys profit.
+
+**Expected outcome at 5.7B base, price 100, zero marketing:**
+- Revenue: ~5.7B × 100 = 570B
+- Production cost: 90.36×5.7B + 2.5×5.7B²/7.31B = 515.1B + 11.1B = 526.2B
+- Fixed cost: 37.6B
+- Gross margin: 570 - 526.2 - 37.6 = 6.2B before interest
+- After interest (16.2B): approximately -10B in low-demand quarters
+
+In high-demand quarters (demand > 6.0B), producing 6.5B:
+- Revenue: ~6.5B × 100 = 650B
+- Production cost: 90.36×6.5B + 2.5×6.5B²/7.31B = 587.3B + 14.4B = 601.7B
+- Fixed cost: 37.6B
+- Gross margin: 650 - 601.7 - 37.6 = 10.7B before interest
+- After interest: approximately -5.5B, but much better than the -10B at 5.7B
+
+The adaptive rule ensures we capture high-demand upside while avoiding the catastrophic losses from overproduction in low-demand quarters.

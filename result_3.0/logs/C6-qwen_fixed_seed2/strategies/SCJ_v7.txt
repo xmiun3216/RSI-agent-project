@@ -1,0 +1,16 @@
+STRATEGY:
+
+PRICE: Set price at 96. This is consistently below the market price index (~96.7) and has proven optimal for demand. Do not raise to 97+ — Q9 proved demand crashes above 97.
+
+QUANTITY: Produce 2,950,000,000 baskets per quarter (95% of capacity). Q11 demand was 2.83B with only 2.5B produced (lost sales). Q12 demand was 3.0B with 2.85B produced (lost sales). Increasing to 2.95B captures more demand while keeping inventory risk manageable. Marginal cost at 2.95B is ~93.1 VND, still well below price 96. If end-of-quarter inventory exceeds 200M, reduce next quarter's production to 2.7B.
+
+MARKETING: Spend 0.5% of last quarter's sales revenue on marketing. Q11-12 showed strong demand with zero marketing, but a small spend may capture additional market share. If marketing does not increase demand by at least 100M baskets over the next two quarters, cut to 0.
+
+INVENTORY MANAGEMENT: Target end-of-quarter inventory below 150M. Holding cost is 0.442 VND/basket plus 3% spoilage. If inventory exceeds 300M, cut production to 2.5B next quarter.
+
+ADAPTIVE RULES:
+- If demand exceeds production by 200M+ for two consecutive quarters: raise production to 3.05B.
+- If inventory exceeds 300M at quarter-end: cut production to 2.6B next quarter.
+- If market price index drops below 94: reduce price to 94 and production to 2.6B.
+- If profit is negative for two consecutive quarters: cut production to 2.5B and price to 94.
+- Never let inventory exceed 500M. If it does, cut production to 2.0B to clear stock.

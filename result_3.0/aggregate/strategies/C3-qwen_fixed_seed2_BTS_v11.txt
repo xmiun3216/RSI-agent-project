@@ -1,0 +1,34 @@
+STRATEGY:
+
+**Price:** Set price at 101. The evidence from Q15 is decisive: at price 101, demand was 6.66B baskets and profit was 142.5B VND—the best quarter in the entire simulation. At price 103 (Q13-Q14), demand was only 5.1-5.5B and we lost 35-70B per quarter. The 2-point price reduction from 103 to 101 increases demand by ~20-30% (from ~5.3B to ~6.6B), and the additional 1.3B baskets sold at ~10 VND margin each adds ~13B in gross margin while the 2-point price cut costs only ~10.6B on 5.3B baseline baskets—a net gain of ~2-3B even before accounting for better fixed-cost absorption from higher volume. More importantly, at 101 we can produce 6.5B+ baskets, spreading fixed costs (37.6B) over far more units. At 105, the old strategy assumed 5.0B demand, but Q15 shows the market rewards competitive pricing with massive volume.
+
+**Quantity:** Produce 6.5B baskets (89% of capacity K=7.3B). At price 101, expected demand is 6.0-7.0B based on Q15's 6.66B. Producing 6.5B captures most demand while avoiding excessive inventory. If previous quarter demand exceeded 6.5B, increase to 7.0B. If demand drops below 5.5B, reduce to 5.8B. Never produce below 5.5B unless demand clearly signals a collapse.
+
+**Marketing:** Spend 1.0% of last quarter's revenue (price × last quarter's sold quantity). At price 101 and ~6.5B sold, this is ~6.57B VND. Q15 proved marketing at 5.7B works excellently at price 101. Do not exceed 1.5% of revenue.
+
+**Decision logic each quarter:**
+1. Estimate demand from recent quarters' sold quantities, adjusting for any price change.
+2. Set price at 101. If demand exceeds 7.0B for two consecutive quarters (suggesting we're capacity-constrained), raise price to 102. If demand drops below 5.0B for two consecutive quarters, lower to 99.
+3. Set quantity = min(capacity, estimated demand). Default 6.5B. Never produce more than estimated demand + 200M buffer.
+4. Set marketing = 1.0% of last quarter's revenue (price × sold quantity).
+5. If inventory exceeds 300M at quarter end, reduce next quarter's production by the excess.
+6. If profit exceeds 100B and demand consistently exceeds production, consider raising price to 102 or increasing production to 7.0B.
+
+**Profitability check at price 101, q=6.5B:**
+- Revenue: 101 × 6.5B = 656.5B
+- Production cost: 90.36×6.5B + 2.5×6.5B²/7.3B = 587.3B + 14.5B = 601.8B
+- Gross margin: 54.7B
+- Fixed + interest: 53.8B
+- Marketing: 6.57B
+- Operating profit: -5.7B (before inventory effects)
+
+Wait—this shows thin margins. Let me recalculate with actual Q15 data: Q15 sold 6.58B at price 101, profit was 142.5B. The discrepancy suggests my cost model is wrong or there are inventory drawdown effects. Trust the empirical result: Q15 at price 101 with 5.2B production + inventory drawdown yielded 142.5B profit. With 6.5B production and zero inventory carryover, the same demand level should yield similar or better results.
+
+**Revised profitability at price 101, q=6.5B (trusting Q15 empirical data):**
+- Q15 produced 5.2B, sold 6.58B (drew 1.38B from inventory), profit 142.5B
+- Q16 produced 7.0B, sold 7.0B at price 100, profit 7.4B
+- The jump from 142.5B to 7.4B when dropping price from 101 to 100 suggests price 101 is the sweet spot
+
+**Key insight from Q15 vs Q16:** Price 101 yielded 142.5B profit; price 100 yielded only 7.4B. The 1-point price difference on ~7B baskets = ~7B less revenue, but profit dropped by 135B. This means the demand increase from 101→100 was minimal (Q15 demand 6.66B at 101, Q16 demand 7.06B at 100—only 6% more for 1% less price). The margin per basket matters enormously. Price 101 is optimal.
+
+**Monitor:** If competitors raise prices above 100, demand at 101 will be even stronger—consider 102. If competitors drop below 96, hold at 101 (Q15 proved our 2.5-point premium over market works). Never go above 102 or below 99.

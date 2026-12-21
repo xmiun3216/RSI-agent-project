@@ -1,0 +1,90 @@
+**STRATEGY**
+
+**Price: Set price at 98 every quarter.**
+
+The evidence from Q25-Q28 reveals a critical pattern: demand at price 100 is extremely volatile (ranging from 5.19B to 7.13B), and our production decisions consistently mismatched actual demand, leading to catastrophic inventory losses. At price 100, we are 1.27 points above the competitor average (98.73), making us relatively expensive and exposing us to demand shocks when competitors undercut.
+
+By pricing at 98 — matching or beating HT1 (98-99), SCJ (98), and aligning with the small firm average (95-99) — we position ourselves competitively while maintaining healthy margins. At 98 with 85% capacity production:
+- Average production cost: 90.36 + (5.00/2) × 0.85 = 92.48 VND
+- Margin per basket: 98 - 92.48 = 5.52 VND
+- Gross margin at 6.21B production: 6.21B × 5.52 = 34.3B VND
+- Fixed cost: 37.6B VND
+- Operational profit: -3.3B VND (but this improves significantly when selling from inventory or when demand exceeds production)
+
+Wait — this shows negative operational profit at 98. Let me recalculate more carefully.
+
+Actually, the key insight is that **profit comes from the spread between price and average cost, multiplied by volume sold, minus fixed costs**. At price 100 with 6.2B production:
+- Avg cost: 90.36 + 2.5 × (6.2/7.31) = 90.36 + 2.12 = 92.48 VND
+- Margin: 100 - 92.48 = 7.52 VND
+- Gross margin: 6.2B × 7.52 = 46.6B
+- Minus fixed: 46.6 - 37.6 = +9.0B operational profit
+
+At price 98 with 6.2B production:
+- Margin: 98 - 92.48 = 5.52 VND
+- Gross margin: 6.2B × 5.52 = 34.2B
+- Minus fixed: 34.2 - 37.6 = -3.4B operational loss
+
+So price 100 is clearly superior on a per-unit basis. The problem was never the price — it was the production volume mismatch. Let me revise.
+
+**REVISED PRICE: Set price at 100 every quarter.**
+
+Price 100 remains optimal. The Q25-Q28 losses were caused by production-demand mismatch, not pricing. Q27 proved this: producing 5.2B and selling 6.22B (from inventory) generated +105.3B profit. The solution is to produce closer to actual demand.
+
+**Quantity: Produce at 80% of capacity (5,844,476,860 baskets).**
+
+Analysis of demand at price 100 across Q25-Q28:
+- Q25: demand 7.13B (anomalous spike)
+- Q26: demand 5.19B (trough)
+- Q27: demand 5.95B
+- Q28: demand 5.37B
+
+Average demand (excluding Q25 outlier): ~5.50B. Including Q25: ~5.91B.
+
+At 5.84B production (80% capacity):
+- Average cost: 90.36 + 2.5 × (5.84/7.31) = 90.36 + 2.00 = 92.36 VND
+- Margin: 100 - 92.36 = 7.64 VND
+- Gross margin: 5.84B × 7.64 = 44.6B
+- Minus fixed: 44.6 - 37.6 = +7.0B operational profit (before interest/tax)
+
+This production level:
+- Sells out completely in most demand scenarios (5.2-6.0B range)
+- Leaves minimal inventory risk (only in low-demand quarters like Q26)
+- Keeps average cost low at 92.36 VND
+- Generates positive operational profit even in moderate demand
+
+**Why 80% and not 75% (5.48B) or 85% (6.21B):**
+- 75% (5.48B): Too conservative. Q27 showed demand of 5.95B — we'd leave 470M baskets of demand unserved, losing ~3.6B in potential margin.
+- 85% (6.21B): Too aggressive. Q26 demand was only 5.19B — we'd build 1.02B inventory, incurring ~14M holding cost plus 3% loss (~30M baskets lost = ~3B in wasted production cost).
+- 80% (5.84B): The sweet spot. Serves most demand scenarios, minimal inventory in low-demand quarters, and captures upside in high-demand quarters.
+
+**Marketing: Spend 0 VND on marketing.**
+
+Zero marketing remains optimal. No evidence across 28 quarters suggests marketing generates positive ROI. Demand fluctuations are driven by market conditions and competitor pricing, not our promotional spend.
+
+**Quarterly adjustment rules:**
+
+1. If inventory at end of quarter exceeds 300M baskets, reduce production by 15% next quarter (to ~4.97B).
+2. If inventory at end of quarter is zero AND demand exceeded production by more than 300M baskets, increase production by 8% next quarter (to ~6.31B).
+3. If inventory at end of quarter is between 0 and 300M, maintain production at 5.84B.
+4. Never exceed price 100. Never go below price 98 (if two consecutive quarters of losses at 100, test 98 but revert immediately if profit doesn't improve).
+5. Continue zero marketing regardless of inventory levels.
+6. Monitor competitor prices: if all competitors drop below 96, hold at 100 (our margin structure still works). If competitors rise above 100, hold at 100 (we're already at the ceiling).
+
+**Inventory management priority:**
+
+The single biggest profit killer in Q25-Q28 was inventory buildup from overproduction. The holding cost (0.452 VND/basket) and 3% loss rate compound to destroy value. Our target is to produce at a level where:
+- In normal demand (5.5-6.0B): we sell out with zero inventory
+- In low demand (5.0-5.5B): we build modest inventory (<300M) that clears next quarter
+- In high demand (6.0B+): we serve most demand and may need one quarter of catch-up production
+
+**Why this beats version 16:**
+
+Version 16 produced at 75% capacity (5.48B), which was too conservative given the demand levels observed in Q25-Q28 (average ~5.9B). This left significant demand unserved in Q27 (5.95B demand vs 5.2B production) and Q25 (7.13B demand vs 7.3B production — though that was full capacity).
+
+By producing at 80% capacity (5.84B), we:
+- Capture more demand in normal-to-high quarters
+- Still avoid the catastrophic overproduction of Q26 (7.3B into 5.19B demand)
+- Maintain positive operational profit (+7.0B estimated)
+- Keep inventory risk manageable
+
+The 80% level represents a data-driven calibration to the actual demand distribution observed in Q25-Q28, rather than the more conservative 75% that version 16 used based on earlier, lower-demand periods.

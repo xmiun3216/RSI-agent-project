@@ -1,0 +1,33 @@
+**STRATEGY:**
+
+**Price:** 99. This remains optimal. Despite market price index dropping to 97.40, our price of 99 still generates sales. Competitors range from 95 (SCJ) to 101 (BTS/QNC). At 99, we are mid-range and maintain ~20% market share. Do not lower price - at 97 or below, margins become too thin given our cost structure (85.23 base + quadratic term). Do not raise above 99 - competitors at 95-97 would take share.
+
+**Quantity:** Produce EXACTLY equal to observed demand from the most recent quarter, minus any starting inventory. This is the critical change. Demand has been declining steadily: 18.4B → 17.8B → 17.3B → 16.5B → 14.3B. The old strategy of producing 17.5-18.5B while demand fell to 14.3B caused massive overproduction and a -101B loss in Q28.
+
+**Production rule:** 
+- If inventory = 0: produce exactly last quarter's demand (rounded to nearest 100M). For Q29, that means producing ~14.3B.
+- If inventory > 0: produce (last quarter's demand - inventory) to avoid overproduction. Never produce more than last quarter's demand.
+- If demand drops another 10%+ next quarter, cut production proportionally.
+- NEVER produce more than 16B unless demand has been above 16B for two consecutive quarters.
+
+**Why this works:** At price 99, producing 14.3B: cost = 85.23*14.3 + 2.5*14.3²/20.25 = 1218.8 + 25.2 = 1244.0B. Revenue = 99*14.3 = 1415.7B. Fixed 118.1B. Marketing 3B. Net = 1415.7 - 1244.0 - 118.1 - 3 = 50.6B. This is positive profit. Compare to Q28 where producing 16.5B against demand of 14.3B: cost = 85.23*16.5 + 2.5*16.5²/20.25 = 1406.3 + 33.7 = 1440.0B. Revenue = 99*14.77 = 1462.2B. Net = 1462.2 - 1440.0 - 118.1 - 5 - 0.8 = -101.7B. The difference is entirely due to overproduction.
+
+**Marketing:** 3,000,000,000 VND per quarter. Reduced from 5B because: (1) demand is declining regardless of marketing spend - the market is shrinking, not our share; (2) at 3B we still maintain competitive presence; (3) every VND of marketing is a direct hit to profit with no clear evidence of marginal return at current demand levels. If demand stabilizes or rises for two consecutive quarters, increase to 4B.
+
+**Inventory management:** Target zero inventory at end of every quarter. If inventory exists at quarter start, reduce production by that amount. Holding costs (0.426/basket) and 3% loss make inventory expensive. With 1.88B inventory at end of Q28, Q29 production must be reduced significantly to clear it.
+
+**Q29 specific plan:** Starting inventory ~1.88B (after 3% loss: ~1.82B). Last quarter demand was 14.27B. Produce max(0, 14.27B - 1.82B) = 12.45B. This gives total available of ~14.27B, matching demand. If demand is lower, we'll have small leftover inventory but avoid the catastrophic overproduction of Q28.
+
+**Monitoring rules:**
+- If demand drops below 13B, reduce production to 11B and consider price at 98.
+- If demand rises above 15B, increase production to match (never exceed demand).
+- If profit is negative for two consecutive quarters, reduce marketing to 2B and production to 12B.
+- If competitors all drop below 96, hold at 99 - our cost structure doesn't support matching.
+- If demand stabilizes at 14-15B for two quarters, consider testing price 98 to see if volume increases enough to offset margin loss.
+
+**Key lessons embedded in this strategy:**
+1. Demand is the binding constraint, not capacity. Producing above demand destroys profit because marginal cost (~88-90 VND) is close to price (99), leaving only ~9-11 VND margin per basket while fixed costs (118B) and marketing eat into that.
+2. The market is contracting. Total market sales went from 88.8B to 89.0B but our demand fell from 18.4B to 14.3B - we're losing share or the market is shifting. Production must track demand, not historical levels.
+3. Overproduction is catastrophic. Q28's -101B loss came from producing 16.5B against demand of 14.3B. The 2.2B excess baskets cost ~190B to produce but generated zero revenue.
+4. Underproduction is mildly costly. Missing 500M of demand costs ~5B in lost margin (5 VND/basket * 500M). This is far better than overproducing 500M which costs ~45B with no revenue.
+5. Marketing at 5B has not prevented demand decline. Reducing to 3B saves 2B/quarter with likely minimal demand impact.

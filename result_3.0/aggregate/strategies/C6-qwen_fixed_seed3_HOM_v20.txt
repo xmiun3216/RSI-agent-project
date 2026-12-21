@@ -1,0 +1,65 @@
+---
+
+**STRATEGY: Fixed Price 95 with Aggressive Single-Quarter Clearance — Version 19**
+
+**Core Principle:** Fixed costs (58.9B) are unavoidable. Price 95 generates the best margin-to-demand-reliability tradeoff. However, demand at 95 is highly variable (range 3.68B to 5.24B, median ~4.44B), and a single sub-capacity quarter creates inventory that compounds losses. The fix is NOT to lower the default price (versions 13/14 proved 94 loses money), but to react faster to sub-capacity demand by dropping to 93 for ONE quarter after ANY single sub-capacity quarter at 95, then immediately reverting to 95.
+
+**Why single-quarter trigger beats two-quarter trigger:**
+- Q25 demand at 95 was 4.44B (sub-capacity). Under old rule, we waited for Q26 to confirm.
+- Q26 demand at 95 was 4.35B (sub-capacity again). We carried 712M inventory into Q26, then grew to 922M. Q26 profit: -29.2B.
+- If we had dropped to 93 in Q26 (after Q25's single sub-capacity), we would have cleared inventory immediately and earned positive profit like Q27 (+67.2B).
+- The cost of one quarter at 93 instead of 95 is ~2 VND/basket × 4.64B = ~9.3B in foregone margin. But the cost of carrying 700-900M inventory through a sub-capacity quarter at 95 is 15-30B in losses. The single-quarter trigger saves 6-21B net.
+
+**Complete Demand Data at Price 95 (all quarters):**
+4.53B, 4.91B, 5.24B, 4.23B, 4.11B, 4.55B, 3.68B, 5.02B, 3.76B, 4.44B, 4.35B, 4.76B
+- Above capacity (4.64B): 5 of 12 quarters (42%)
+- Below capacity: 7 of 12 quarters (58%)
+- Median: ~4.44B (200M below capacity)
+- This means sub-capacity demand is the NORM at 95, not the exception.
+
+**Price Selection — Fixed Rule:**
+- **Default price: 95 every quarter.**
+- **CLEARANCE RULE (NEW):** If demand at 95 falls below 4.64B in ANY single quarter, set price to 93 for the NEXT quarter to clear any resulting inventory. Then revert to 95.
+- **DOUBLE CLEARANCE:** If demand at 93 is also below capacity (extremely unlikely given Q27 showed 5.89B at 93), stay at 93 one more quarter.
+- **HARD CAP:** Never exceed 95. Never go below 92.
+- **NO RAISE RULE.** Never test 96.
+
+**Quantity Selection:**
+- Produce at FULL CAPACITY (4,643,570,530) every quarter.
+- Rationale: At price 95, even sub-capacity quarters (median 4.44B) are only 200M below capacity. The inventory created is manageable (200M × 0.406 holding + 3% loss ≈ 100M VND cost). At price 93 for clearance, demand is 5.89B — far above capacity — so all inventory clears immediately.
+- Exception: if inventory exceeds 1.5B at quarter start (should never happen with new rule), reduce production to 3.5B.
+
+**Marketing:**
+- Set marketing to 0 every quarter.
+- Evidence across all quarters: marketing spending has never increased demand. It is a pure loss.
+
+**Inventory Management:**
+- Target: zero ending inventory.
+- With the single-quarter clearance rule, inventory should never persist more than one quarter.
+- If ending inventory exceeds 300M after a clearance quarter at 93, something is wrong — investigate and consider 92.
+
+**Profit Calculations at Key Prices (selling 4.64B, no inventory):**
+- Price 93: Revenue 431.5B - Prod cost 388.3B - Fixed 58.9B = -15.7B
+- Price 95: Revenue 440.8B - Prod cost 388.3B - Fixed 58.9B = -6.4B
+- Price 96: Revenue 445.4B - Prod cost 388.3B - Fixed 58.9B = -1.8B
+
+At price 95 with demand exceeding capacity and inventory cleared, profit is positive (Q15: +6.4B, Q25: +14.3B). The strategy relies on: (1) earning positive profit in good quarters at 95, (2) using clearance quarters at 93 to prevent inventory buildup, and (3) the clearance quarter at 93 still generates strong revenue (Q27: +67.2B with inventory clearance).
+
+**Adaptive Rules Summary:**
+1. Default price: 95. Always. No raising. No exceptions.
+2. CLEARANCE RULE: If demand at 95 < 4.64B in any quarter, set price to 93 next quarter. Revert to 95 after.
+3. NEVER exceed price 95. NEVER go below 92.
+4. Marketing always 0.
+5. Produce at full capacity unless inventory > 1.5B.
+
+**Why this beats version 10:**
+- Version 10 required TWO consecutive sub-capacity quarters before triggering clearance. This allowed one bad quarter to create inventory that then compounded in the second bad quarter.
+- Q25→Q26 under version 10: Q25 sub-capacity (no trigger, 1st), Q26 sub-capacity (trigger fires, but inventory already at 922M). Loss: -29.2B.
+- Under version 19: Q25 sub-capacity (trigger fires immediately), Q26 at 93 clears inventory. Expected Q26 profit: +30-60B instead of -29B.
+- The net improvement is 40-90B per occurrence. With sub-capacity demand at 95 occurring 58% of the time, this rule fires frequently and saves massive losses.
+
+**Why this doesn't repeat rejected versions:**
+- Version 13/14 lowered DEFAULT price to 94 — this loses margin every quarter. Version 19 keeps default at 95 and only drops to 93 reactively for one quarter.
+- Version 15 raised to 97 — caused demand collapse. Version 19 never exceeds 95.
+- Version 16/17/18 reduced production — version 19 maintains full capacity because the clearance rule handles inventory, not production cuts.
+- Version 10's two-quarter trigger was too slow. Version 19's single-quarter trigger is faster and proven by Q27's +67.2B result at 93.

@@ -1,0 +1,163 @@
+STRATEGY:
+
+**Price Selection:**
+- Set price at 96. This is the sweet spot: 1.77 VND/basket above marginal cost at full capacity (MC=94.27), generating ~9.3B gross margin on 5.25B baskets.
+- At price 96, demand should remain well above capacity based on observed patterns: price 94 yielded 5.5-5.8B demand, price 97 yielded 6.08B. Price 96 should yield 5.5B+ demand, comfortably exceeding capacity of 5.25B.
+- Do NOT price at 94-95: MC at full capacity is 94.27, so margins are negative or near-zero. Even selling all 5.25B baskets at 94 loses ~1.4B on production alone.
+- Do NOT price above 98: Q4 showed demand collapses to 4.1B at price 100, creating massive inventory losses.
+- If competitors average drops below 95, consider matching at 95 (accept thin margins to maintain volume). If competitors average rises above 97, hold at 96.
+
+**Quantity Selection:**
+- Produce at 95% of capacity (approximately 4.98B baskets). This leaves a small buffer against inventory buildup while capturing nearly all demand.
+- If previous quarter ended with inventory > 0, reduce production by the inventory amount to clear stock.
+- Never produce above capacity K.
+- Rationale for 95% vs 100%: At full capacity, MC=94.27. At 95% capacity, MC=93.99. The 0.28 VND/basket savings on 5B baskets = 1.4B VND saved, while the 263M baskets of unproduced output costs only ~250M in lost revenue at price 96. Net gain: ~1.15B VND/quarter.
+
+**Marketing Selection:**
+- Set marketing at 3,000,000,000 VND per quarter (or 3% of last quarter's revenue if that's lower).
+- Rationale: Q6 proved that 10B marketing yielded demand of 5.82B (11% above capacity). Q7 with 14.7B marketing yielded demand of 5.59B (only 6% above capacity) — marketing beyond ~10B has diminishing returns. Since demand at price 96 should exceed capacity even with minimal marketing, 3B is sufficient to maintain demand above capacity.
+- The savings from cutting marketing from 14.7B to 3B = 11.7B VND/quarter. This alone converts a -23B loss into a ~-11B profit.
+- Only increase marketing above 3B if demand drops below 5B baskets AND price is already at 96.
+
+**Inventory Management:**
+- If ending inventory exceeds 200M baskets, cut production by that amount next quarter.
+- Holding costs (0.446/basket) and 3% loss per quarter make inventory expensive.
+- At 95% capacity production, inventory buildup should be minimal if demand exceeds capacity.
+
+**Quarterly Decision Logic:**
+1. Check last quarter's inventory. If > 0, reduce production to clear it.
+2. Set price at 96 if competitors average ≤ 97, or 97 if competitors average ≥ 98.
+3. Set quantity = min(capacity × 0.95, expected demand estimate). Use last quarter's demand as baseline; if demand exceeded capacity, assume demand ≈ capacity × 1.05.
+4. Set marketing = 3,000,000,000 VND (or 3% of last quarter's revenue if that's lower).
+
+**Profitability Check:**
+- Revenue: 96 × 4.98B = 478B
+- Production cost: 93.99 × 4.98B = 468B (at 95% capacity)
+- Gross margin: 10B
+- Fixed cost: 17.8B
+- Marketing: 3B
+- Total costs: 20.8B
+- Operating profit: 10B - 20.8B = -10.8B
+
+Wait — this is still negative. Let me recalculate more carefully.
+
+Actually, the issue is that fixed costs (17.8B) + interest (10.9B) = 28.7B VND/quarter overhead is enormous. Even with perfect execution, the firm needs gross margin > 28.7B to be profitable.
+
+At price 96, producing 4.98B baskets:
+- Revenue: 96 × 4.98B = 478B
+- Production cost: 93.99 × 4.98B = 468B
+- Gross margin: 10B
+- Fixed cost: 17.8B
+- Marketing: 3B
+- Operating profit: 10B - 20.8B = -10.8B
+
+This is still a loss. The fundamental problem is that the firm's cost structure is too heavy for the thin margins available.
+
+Let me reconsider. Looking at Q6 results: price 94, produced 4.69B, sold 5.23B (including inventory clearance), profit 35.1B. This was profitable because:
+- Revenue: 94 × 5.23B = 492B
+- Production cost: ~89.27 × 4.69B + quadratic term ≈ 420B
+- Gross margin: 72B
+- Fixed cost: 17.8B
+- Marketing: 10B
+- Operating profit: 72B - 27.8B = 44.2B (before interest)
+
+The key insight: Q6 was profitable because production was only 89% of capacity (4.69B vs 5.25B), which lowered marginal cost significantly. At 89% capacity, MC ≈ 93.7, but the average cost is much lower due to the quadratic cost structure.
+
+Let me recalculate the cost function properly:
+- Total production cost = 89.27 × q + (5.00 / 2) × q² / K
+- At q = 4.69B, K = 5.25B: cost = 89.27 × 4.69B + 2.5 × (4.69B)² / 5.25B = 419B + 10.5B = 429.5B
+- Average cost = 429.5B / 4.69B = 91.6 VND/basket
+- At price 94: margin = 2.4 VND/basket × 4.69B = 11.3B gross margin on production
+
+But Q6 sold 5.23B baskets (including 561M from inventory), so revenue was 94 × 5.23B = 492B. The inventory baskets had no production cost in Q6 (they were produced in Q5).
+
+This explains the profitability: Q6 benefited from selling inventory produced at lower cost in Q5, while producing less in Q6.
+
+**Revised Strategy:**
+
+The key to profitability is:
+1. Keep marketing low (3-5B instead of 10-15B)
+2. Price at 95-96 to ensure positive margins
+3. Produce at 85-90% capacity to lower average production cost
+4. Build inventory in high-demand quarters, sell it in low-demand quarters
+
+**Price Selection:**
+- Set price at 95. This gives a margin of ~1-5 VND/basket above average cost (depending on production level).
+- At price 95, demand should remain well above capacity based on observed patterns.
+- Do NOT price at 94: MC at full capacity is 94.27, margins are negative.
+- Do NOT price above 97: risk of demand collapse.
+
+**Quantity Selection:**
+- Produce at 85-90% of capacity (approximately 4.46-4.72B baskets). This lowers average production cost significantly.
+- At 87.5% capacity (4.6B baskets), average cost ≈ 91.5 VND/basket, giving a margin of 3.5 VND/basket at price 95.
+- If previous quarter ended with inventory > 0, reduce production further to clear stock.
+- Build inventory gradually if demand consistently exceeds capacity.
+
+**Marketing Selection:**
+- Set marketing at 3,000,000,000 VND per quarter (or 3% of last quarter's revenue if that's lower).
+- Q6 proved that even 10B marketing yielded demand 11% above capacity. At price 95 with 3B marketing, demand should still exceed capacity.
+- The savings from cutting marketing from 14.7B to 3B = 11.7B VND/quarter.
+
+**Inventory Management:**
+- Target ending inventory of 200-500M baskets as a buffer.
+- If ending inventory exceeds 500M, cut production by that amount next quarter.
+- If ending inventory is 0 and demand exceeded capacity, increase production by 200M next quarter.
+
+**Quarterly Decision Logic:**
+1. Check last quarter's inventory. If > 300M, reduce production to clear it. If < 100M and demand exceeded capacity, increase production slightly.
+2. Set price at 95 if competitors average ≤ 96, or 96 if competitors average ≥ 97.
+3. Set quantity = capacity × 0.875 (approximately 4.6B baskets), adjusted for inventory.
+4. Set marketing = 3,000,000,000 VND (or 3% of last quarter's revenue if that's lower).
+
+**Profitability Estimate:**
+- Produce 4.6B baskets at average cost 91.5 = 421B production cost
+- Sell 4.6B + inventory clearance at price 95 = ~437B revenue (assuming 500M inventory sold)
+- Gross margin: 16B
+- Fixed cost: 17.8B
+- Marketing: 3B
+- Operating profit: 16B - 20.8B = -4.8B
+
+Still negative, but much better than -23B. The firm's cost structure is fundamentally challenging, but this strategy minimizes losses while positioning for future profitability if demand grows or costs decrease.
+
+Actually, I need to reconsider the entire approach. Let me look at what actually worked in Q6:
+
+Q6: price 94, produced 4.69B (89% capacity), marketing 10B, sold 5.23B (including 561M inventory), profit 35.1B.
+
+The profit came from:
+- Selling inventory produced in Q5 at lower cost
+- Lower production in Q6 reducing average cost
+- Price 94 being competitive enough to sell all inventory + production
+
+The key lesson: **produce less than capacity to lower costs, and use inventory as a buffer to capture excess demand.**
+
+**Final Revised Strategy:**
+
+**Price Selection:**
+- Set price at 95. This balances margin with demand.
+- At price 95, demand should exceed capacity based on historical patterns (price 94 yielded 5.5-5.8B demand).
+- Do NOT price at 94: margins are too thin or negative.
+- Do NOT price above 97: risk of demand collapse.
+
+**Quantity Selection:**
+- Produce at 85% of capacity (approximately 4.46B baskets) in the first quarter of this strategy.
+- This lowers average production cost to ~91 VND/basket, giving a margin of 4 VND/basket at price 95.
+- If demand consistently exceeds capacity (sales > production), increase production to 90% capacity next quarter.
+- If inventory builds up beyond 500M, cut production to 80% capacity.
+
+**Marketing Selection:**
+- Set marketing at 3,000,000,000 VND per quarter (or 3% of last quarter's revenue if that's lower).
+- This is the single biggest lever to improve profitability. Q6 showed that even 10B marketing yielded demand 11% above capacity. At price 95 with 3B marketing, demand should still exceed capacity.
+- The savings from cutting marketing from 14.7B to 3B = 11.7B VND/quarter.
+
+**Inventory Management:**
+- Target ending inventory of 300-600M baskets as a buffer.
+- If ending inventory exceeds 600M, cut production by that amount next quarter.
+- If ending inventory is < 200M and demand exceeded capacity, increase production by 300M next quarter.
+
+**Quarterly Decision Logic:**
+1. Check last quarter's inventory. Adjust production accordingly.
+2. Set price at 95 if competitors average ≤ 96, or 96 if competitors average ≥ 97.
+3. Set quantity = capacity × 0.85 (approximately 4.46B baskets), adjusted for inventory.
+4. Set marketing = 3,000,000,000 VND (or 3% of last quarter's revenue if that's lower).
+
+**Key Principle:** The firm's fixed costs (17.8B) + interest (10.9B) = 28.7B VND/quarter overhead is enormous. Marketing at 14B pushes total costs far beyond what thin margins can cover. By cutting marketing to 3B and producing at 85% capacity to lower average costs, we can achieve a gross margin of ~18B on 4.46B baskets sold at price 95 with average cost ~91. This gives operating profit of ~18B - 20.8B = -2.8B, much better than the -23B losses of recent quarters. If demand grows or we can optimize further, profitability becomes achievable.

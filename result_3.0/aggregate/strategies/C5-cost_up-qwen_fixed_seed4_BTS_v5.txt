@@ -1,0 +1,45 @@
+---
+
+**STRATEGY (Version 4):**
+
+**Price: 99 — always. No exceptions.**
+
+The data is unambiguous: price 99 nearly broke even (-0.79B in Q6) while price 97 lost -17.4B and price 101 lost -139.9B. The demand curve is extremely steep between 99 and 101 (demand drops 33% for a 2-point increase), and at 97 the margin is too thin to cover fixed costs. Price 99 is the single optimal point. Do not deviate from 99 regardless of competitor pricing, demand signals, or inventory levels. The temptation to raise to 100-101 or lower to 97-98 has been tested and both directions destroy value.
+
+**Quantity: Produce exactly what will sell — never more.**
+
+This is the most critical change. Q7 and Q8 together created 3.3B in unsold inventory, generating massive holding costs (0.452 VND/basket/quarter) and 3% loss per quarter on held inventory. The inventory from Q7 alone (1.54B baskets) cost approximately 0.7B in holding fees and lost 46M baskets to decay.
+
+Production rules:
+- If last quarter sold all production with zero inventory: produce at 95% of capacity (6.94B).
+- If last quarter had any inventory remaining: produce at (last quarter's demand × 0.90) to allow inventory to clear. Never produce more than demand.
+- If inventory exceeds 1.0B baskets: produce at 5.0B (aggressively clear inventory).
+- If inventory exceeds 2.0B baskets: produce at 3.0B.
+- Never produce above 7.0B unless demand exceeded 8.0B last quarter with zero inventory.
+
+The key principle: one unsold basket costs 0.452 VND to hold plus 3% decay (approximately 2.86 VND in lost value per basket per quarter at the 95 VND cost level). Overproduction is far more expensive than underproduction.
+
+**Marketing: 0 VND per quarter.**
+
+Across Q5-Q8, marketing ranged from 5B to 10B with no observable positive effect on demand. Q5 spent 10B and demand was 9.0B; Q6 spent 8B and demand was 8.5B; Q7 spent 5B and demand was 5.7B; Q8 spent 5B and demand was 5.3B. The demand variation tracks price changes, not marketing spend. Meanwhile, every VND of marketing is a direct reduction in profit. At 5B per quarter over 4 quarters, that is 20B VND wasted. Set marketing to 0 and redirect that value to profit.
+
+If demand falls below 5.0B for two consecutive quarters at price 99, increase marketing to 3B as a diagnostic test. If demand does not improve within one quarter, return to 0.
+
+**Quarterly decision procedure:**
+
+1. Check inventory level from last quarter.
+2. Set price = 99. Always.
+3. Estimate demand: use last quarter's demand figure (adjusted for any price change — but price won't change). If demand was above capacity, assume demand ≈ 8.0B. If demand was below capacity, assume demand ≈ last quarter's demand.
+4. Set quantity = min(estimated demand, capacity × 0.95), then apply inventory adjustment rules above.
+5. Set marketing = 0.
+6. After the quarter: if inventory grew, cut production by 1.0B next quarter. If inventory cleared and demand exceeded production, increase production by 500M next quarter.
+
+**Why this should improve the grade:**
+
+The current strategy's -8.57B average grade is driven by two factors: (1) price 101 in Q7-Q8 destroying demand and creating inventory, and (2) inventory holding costs compounding quarter after quarter. By fixing price at 99 (the proven near-breakeven point) and eliminating inventory through conservative production, the firm should achieve approximately -1B to -3B per quarter instead of -8.5B. The elimination of marketing (saving 5-10B per quarter) provides additional improvement. The firm may not achieve positive profit given its structural cost disadvantage, but this strategy minimizes losses to the theoretical minimum given the demand curve and cost structure.
+
+**Key lessons encoded:**
+- Price 99 is the profit-maximizing price. It is not 97 (too thin margin), not 101 (demand cliff), not 95 (negative margin).
+- Inventory is value destruction. Every basket unsold costs 0.452 VND holding + 3% decay. Never let inventory accumulate.
+- Marketing does not work in this market. Zero spend is optimal.
+- The firm's fixed costs (37.6B) + interest (16.2B) = 53.8B per quarter overhead. At price 99 with 7B production: revenue = 693B, production cost ≈ 649B, gross margin ≈ 44B, minus 37.6B fixed = +6.4B operating profit before marketing. With 0 marketing, this is the best achievable outcome.

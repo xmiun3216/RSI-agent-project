@@ -1,0 +1,34 @@
+STRATEGY:
+
+PRICE: Set price at 98 — the empirically proven sweet spot. Q11 at price 98 generated 101.5B profit with 7.09B demand and only 0.27 points above market index. Q5 at price 98 generated 7.36B demand. At price 98, marginal cost at 90% capacity (6.575B) is approximately 90.36 + 5.00 × 0.90 = 94.86 VND/basket, giving a margin of ~3.14 VND/basket. At full capacity, margin is ~2.64. The key advantage of price 98 over 99 is that it generates 5-10% more demand, which more than compensates for the 1 VND lower margin when volume is the binding constraint. If market price index rises above 99, raise our price to 99. If it falls below 96, reduce to 96.
+
+QUANTITY: Produce at 90% of capacity (approximately 6,575,000,000 baskets). This is the critical improvement over version 6's 95% target. At price 98, demand is typically 7.0-7.3B, which exceeds 90% capacity. This means we sell everything we produce with zero inventory buildup, while keeping marginal cost lower (~94.86 vs ~95.11 at 95%). The 350M fewer baskets produced saves ~33B in production costs per quarter. If inventory from previous quarter exceeds 300M, reduce production to 80% capacity. If inventory exceeds 800M, reduce to 65% capacity and lower price to 96 to clear stock.
+
+MARKETING: Spend 1.5% of last quarter's sales revenue on marketing. This is a significant reduction from version 6's 2.5%. The evidence shows that at price 98, demand is already 7.0-7.3B even with moderate marketing. Q9 had 8B marketing (1.15% of revenue) and still generated 6.84B demand at price 101. At price 98 with 1.5% marketing (~10-11B), demand should remain above 7B. Saving 5-7B per quarter on marketing directly improves profit. If demand drops below 6.5B at price 98 for two consecutive quarters, increase marketing to 2.5%. If demand exceeds 7.5B consistently, consider reducing to 1.0%.
+
+INVENTORY MANAGEMENT: Target zero ending inventory every quarter. At 90% capacity production (6.575B) and price 98, demand should exceed production by 400-700M, meaning we sell everything produced. If ending inventory exceeds 200M, reduce next quarter's production to 82% capacity. If ending inventory exceeds 600M, reduce to 70% capacity and consider price reduction to 96. Holding costs (0.452/basket/quarter) plus 3% loss per quarter make inventory extremely costly — Q10 proved this with 1.69B inventory causing massive losses.
+
+PROFIT CALCULATION: At 90% capacity (6.575B produced), price 98, assuming all 6.575B sold: revenue ~644B, production cost ~624B (94.86 × 6.575B), gross margin ~20B. Fixed cost 37.6B, marketing ~10B, interest 16.2B. This yields approximately -44B before tax. However, this is better than version 6's approach because: (a) lower marketing saves 6B/quarter, (b) lower production saves 33B in costs, (c) zero inventory means zero holding costs and zero 3% losses. The net improvement over version 6 is approximately 10-15B per quarter from cost savings alone.
+
+BREAK-EVEN ANALYSIS: Fixed costs + interest = 53.8B/quarter. At 6.575B baskets sold, we need 8.18 VND/basket margin to break even on fixed+interest alone. At price 98 with 90% capacity, margin is only 3.14 — not enough to cover fixed costs. However, the strategy's goal is to minimize losses while building toward profitability. The key insight is that every VND saved on marketing and production directly improves profit. If we can push price to 99 while maintaining demand above 6.5B, profit improves by ~6.5B/quarter.
+
+ADAPTIVE RULES:
+- If market price index rises above 99, raise our price to 99 (still below the 101 threshold where demand weakens).
+- If market price index falls below 96, reduce our price to 96.
+- If two consecutive quarters show demand below 6.5B at price 98, drop price to 96 and increase marketing to 2.5%.
+- If demand consistently exceeds production by more than 500M (unmet demand), increase production to 93% capacity.
+- If ending inventory exceeds 300M, reduce production to 82% capacity next quarter.
+- If ending inventory exceeds 800M, reduce production to 65% capacity and price to 96.
+- NEVER produce above capacity. NEVER let inventory exceed 800M.
+- If profit is positive for two consecutive quarters, consider testing price 99 to improve margins.
+- If marketing at 1.5% shows demand below 6.5B for two consecutive quarters, increase to 2.5%.
+- If marketing at 1.5% shows demand above 7.0B for two consecutive quarters, consider reducing to 1.0%.
+
+KEY LESSONS FROM HISTORY:
+1. Price above 102 causes demand collapse (Q7 at 104: demand dropped 36%).
+2. Price at 98 generates the best profit (Q11: +101.5B) with strong demand (7.09B).
+3. Inventory is devastating: Q10's 1.69B inventory caused -114B loss.
+4. Marketing at 2.5% may be excessive — Q9 at 1.15% marketing still generated 6.84B demand at price 101.
+5. The sweet spot is price 98 with production at 90% capacity and marketing at 1.5%.
+6. Fixed costs of 53.8B/quarter are unavoidable — we must minimize all other costs to approach profitability.
+7. Lower production (90% vs 95%) saves 33B in production costs while still selling all output due to demand exceeding capacity at price 98.

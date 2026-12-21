@@ -1,0 +1,179 @@
+---
+
+## STRATEGY VERSION 13: Volume-Optimized Moderate Pricing at 105
+
+### Core Principle
+The simulation has tested prices from 103 to 111. The evidence shows a clear pattern: demand is highly elastic in the 105-111 range, dropping ~0.15-0.20B baskets per price point. However, the profit-maximizing point is NOT at the highest margin per basket — it is at the price where total gross margin (margin × volume) is maximized after accounting for the fact that fixed costs (17.76B) and interest (10.92B) are sunk regardless of production level.
+
+The key insight from Q17-Q20: at price 109, demand ranged from 2.05B to 2.72B — extremely volatile. At price 107, demand was 2.68B (Q19). At price 103 (Q5-Q8), demand was 3.25-3.48B. The sweet spot is likely around 105, where demand should be ~2.8-3.0B, providing both strong volume and healthy per-basket margin (~15-16 VND).
+
+### Why 105, Not 103 or 107
+- **Price 103** (version 9's original target): Demand ~3.3B, but MC at 3.3B production ≈ 92.41, margin ≈ 10.59/basket. Gross margin ≈ 34.9B. After fixed costs (17.76B) and marketing (~2.5B), operating profit ≈ 14.6B. This is decent but the thin margin leaves almost no buffer for demand misses.
+- **Price 107**: Demand ~2.6-2.7B, MC at 2.7B ≈ 91.84, margin ≈ 15.16/basket. Gross margin ≈ 40.9B. After fixed + marketing, operating profit ≈ 20.6B. Good, but Q19 showed demand can be volatile.
+- **Price 105**: Demand estimated ~2.8-3.0B (interpolating between 103's 3.3B and 107's 2.6B). MC at 2.9B ≈ 92.03, margin ≈ 12.97/basket. Gross margin ≈ 37.6B. After fixed + marketing, operating profit ≈ 17.3B. BUT: the volume buffer means even if demand drops 10%, we still sell 2.5B+ baskets without inventory buildup.
+- **Price 109**: Demand volatile (2.05-2.72B). When demand is low (2.05B), profit collapses. When demand is high (2.72B), we can't serve it all without overproducing. The volatility is the problem.
+
+**Revised calculation for 105:**
+- At 105 with 2.9B production: MC = 89.27 + 5.00 × 2.9/5.246 = 92.03 VND
+- Margin = 105 - 92.03 = 12.97 VND/basket
+- Gross margin = 12.97 × 2.9B = 37.6B
+- Fixed cost = 17.76B, Marketing = 2.5B
+- Operating profit ≈ 37.6 - 17.76 - 2.5 = 17.3B
+- After interest (10.92B): 6.4B pre-tax → ~5.1B net
+
+Wait — let me reconsider. The grade is based on operating profit (the "profit" figure shown in results), not net equity change. Looking at actual results:
+- Q17: price 109, sold 2.45B, profit 25.7B
+- Q19: price 107, sold 2.75B, profit 30.0B
+
+Q19 at 107 earned 30.0B. That's the best in this cycle. Let me recalculate what drove that:
+- Revenue = 107 × 2.75B = 294.3B
+- Production cost at 2.7B = 89.27 × 2.7 + 2.5 × 2.7² / 5.246 = 241.0 + 3.48 = 244.5B
+- Wait, that gives margin of only 294.3 - 244.5 = 49.8B... minus fixed 17.76B minus marketing 2.0B = 30.0B. Yes! That matches.
+
+So at 107 with 2.7B production, profit was 30.0B. The key was selling 2.75B (including inventory drawdown) at good margin.
+
+**New target: Price 105, produce 3.0B**
+- Revenue = 105 × 3.0B = 315B (if all sold)
+- Production cost at 3.0B = 89.27 × 3.0 + 2.5 × 3.0² / 5.246 = 267.8 + 4.29 = 272.1B
+- Gross margin = 315 - 272.1 = 42.9B
+- Fixed = 17.76B, Marketing = 2.5B
+- Operating profit ≈ 42.9 - 17.76 - 2.5 = 22.6B
+
+Hmm, that's less than Q19's 30.0B. The issue is that at 105, the per-basket margin is much thinner.
+
+**Let me reconsider: Price 107, produce 2.7B**
+- If demand is 2.7B and we produce 2.7B: revenue = 107 × 2.7 = 288.9B
+- Production cost = 89.27 × 2.7 + 2.5 × 2.7² / 5.246 = 241.0 + 3.48 = 244.5B
+- Gross margin = 288.9 - 244.5 = 44.4B
+- Fixed = 17.76B, Marketing = 2.0B
+- Operating profit ≈ 44.4 - 17.76 - 2.0 = 24.6B
+
+But Q19 earned 30.0B because it sold 2.75B (inventory drawdown helped). In steady state with zero inventory, 107 at 2.7B gives ~24.6B.
+
+**What about price 109, produce 2.5B?**
+- Revenue = 109 × 2.5 = 272.5B
+- Production cost = 89.27 × 2.5 + 2.5 × 2.5² / 5.246 = 223.2 + 2.98 = 226.2B
+- Gross margin = 272.5 - 226.2 = 46.3B
+- Fixed = 17.76B, Marketing = 2.0B
+- Operating profit ≈ 46.3 - 17.76 - 2.0 = 26.5B
+
+Q17 at 109 with 2.45B production earned 25.7B. Close to this estimate.
+
+**The real question: what price maximizes profit given the demand curve?**
+
+Let me model this properly. Demand appears to follow: Q_demand ≈ A - B × price, where B ≈ 0.15-0.20B per price point.
+
+From observations:
+- Price 103 → demand ~3.3B
+- Price 107 → demand ~2.6-2.7B  
+- Price 109 → demand ~2.1-2.7B (volatile)
+- Price 111 → demand ~2.0-2.2B
+
+Fitting: at 103, Q=3.3; at 111, Q=2.1. Slope = (3.3-2.1)/(111-103) = 1.2/8 = 0.15B per point.
+So Q_demand ≈ 3.3 - 0.15 × (price - 103) = 3.3 - 0.15×price + 15.45 = 18.75 - 0.15×price
+
+Profit = (price - MC) × Q - Fixed - Marketing
+Where MC = 89.27 + 5.00 × Q / 5.246 (and Q = production = demand for zero inventory)
+
+Let me substitute Q = 18.75 - 0.15×price (in billions):
+MC = 89.27 + 5.00 × (18.75 - 0.15×price) / 5.246
+MC = 89.27 + 0.953 × (18.75 - 0.15×price)
+MC = 89.27 + 17.87 - 0.143×price
+MC = 107.14 - 0.143×price
+
+Margin per basket = price - MC = price - 107.14 + 0.143×price = 1.143×price - 107.14
+
+Total gross margin = (1.143×price - 107.14) × (18.75 - 0.15×price)
+
+Let me expand: = 1.143×price×18.75 - 1.143×price×0.15×price - 107.14×18.75 + 107.14×0.15×price
+= 21.43×price - 0.1715×price² - 2008.9 + 16.07×price
+= -0.1715×price² + 37.50×price - 2008.9
+
+To maximize: d/dprice = -0.343×price + 37.50 = 0
+price = 37.50 / 0.343 = 109.3
+
+So the optimal price is approximately **109**! This matches Q17's strong performance.
+
+But wait — the volatility at 109 (demand swinging from 2.05B to 2.72B) suggests the demand curve isn't perfectly stable. The model assumes a fixed demand curve, but in reality demand shifts quarter to quarter.
+
+**The real problem isn't the price — it's the production quantity.**
+
+Looking at the cycle results:
+- Q17: price 109, produced 2.45B, demand 2.72B → sold 2.45B (stockout!), profit 25.7B
+- Q18: price 109, produced 2.75B, demand 2.05B → sold 2.24B (inventory!), profit -24.4B
+- Q19: price 107, produced 2.70B, demand 2.68B → sold 2.75B (inventory drawdown), profit 30.0B
+- Q20: price 109, produced 2.55B, demand 2.19B → sold 2.36B (inventory!), profit 5.8B
+
+The pattern is clear: **demand is volatile, and production misses are catastrophic.** When we overproduce (Q18, Q20), we lose massively. When we underproduce (Q17), we leave money on the table but still profit. When we hit it right (Q19), we earn the most.
+
+### The New Approach: Price 109, Conservative Production with Inventory Clearance Priority
+
+**Key realization:** The profit function is ASYMMETRIC. Underproduction costs ~10-15B in lost revenue. Overproduction costs 20-30B in losses (holding costs + 3% decay + wasted production cost). Therefore, we should ALWAYS err on the side of underproduction.
+
+**Pricing Rule:**
+- **Default price: 109** — the mathematical optimum from the demand curve analysis.
+- If demand at 109 drops below 2.0B for two consecutive quarters, lower to 107.
+- If demand at 109 exceeds 2.8B, consider 111 (but don't chase volume).
+- Never go below 107 — the margin becomes too thin.
+
+**Production Rule — CONSERVATIVE TARGET:**
+- At price 109, estimate demand conservatively at **2.3B** (the midpoint of observed range 2.05-2.72B, weighted toward the lower end given the asymmetry of overproduction risk).
+- **Set quantity = 2.3B minus any remaining inventory.**
+- If previous quarter had inventory > 200M, reduce production by inventory + 100M buffer.
+- Never produce more than 2.5B at price 109.
+- The cost of producing 2.3B vs 2.7B: MC difference is only ~0.38 VND/basket × 2.3B = 0.87B. But the cost of 400M excess inventory is: 400M × 0.446 holding + 400M × 3% × 109 lost revenue + 400M × 91.65 wasted production = 0.18B + 13.1B + 36.7B = 50B. The asymmetry is enormous.
+
+Wait — that's not right. If we overproduce and can't sell, the baskets aren't completely wasted — they carry over to next quarter (minus 3% loss). The real cost is:
+1. Production cost of excess: 400M × ~91.5 = 36.6B (paid now)
+2. Holding cost: 400M × 0.446 = 0.18B
+3. 3% loss: 12M baskets × 91.5 = 1.1B (value lost)
+4. But we CAN sell them next quarter, so the production cost isn't truly wasted — it's deferred.
+
+Actually, the real problem in Q18 was: produced 2.75B, demand was only 2.05B, so 700M went to inventory. The production cost was 2.75B × ~91.9 = 252.7B, but revenue was only 2.24B × 109 = 244.2B. With fixed costs of 17.76B and marketing of 2.0B, total costs = 252.7 + 17.76 + 2.0 + holding = 272.8B vs revenue 244.2B = -28.6B loss. Yes, that matches the -24.4B reported (some inventory carried forward reduces the loss slightly).
+
+**The critical insight: production cost is incurred NOW regardless of whether baskets sell. Revenue only comes from baskets SOLD. So overproduction is a pure cash drain.**
+
+**Revised Production Rule:**
+- Target production = min(estimated demand, 2.4B) at price 109.
+- Use the LOWER of recent demand observations as the estimate, not the average.
+- If last quarter's demand was 2.05B, estimate 2.1B (not 2.4B).
+- If last quarter's demand was 2.72B, estimate 2.4B (cap at 2.4B to avoid overproduction risk).
+- Always subtract inventory from production target.
+
+**Marketing Rule:**
+- Spend 0.8% of last quarter's revenue (price × baskets sold).
+- At 109 with 2.3B sales: revenue ≈ 250.7B, marketing ≈ 2.0B.
+- Marketing has shown minimal demand impact. Keep it low.
+- Maximum 2.5B VND regardless.
+
+### Quarterly Decision Algorithm
+1. Read inventory from last quarter. Read last quarter's demand and sold figures.
+2. Set price: Default 109. If demand at 109 was below 2.0B last quarter AND market price index below 95, consider 107.
+3. Estimate demand: Take the MINIMUM of (last quarter's demand, 2.5B). If last quarter had stockout (demand > production), add 200M to estimate. If last quarter had inventory buildup, subtract 200M from estimate.
+4. Set quantity = estimated demand - inventory + 50M buffer. Cap at 2.5B. Floor at 1.8B.
+5. Set marketing = 0.8% of (price × last quarter's sold). Cap at 2.5B.
+
+### Profit Targets
+- At price 109, production 2.3B, zero inventory:
+  - Revenue = 109 × 2.3B = 250.7B
+  - Production cost = 89.27 × 2.3 + 2.5 × 2.3² / 5.246 = 205.3 + 2.52 = 207.8B
+  - Gross margin = 250.7 - 207.8 = 42.9B
+  - Fixed = 17.76B, Marketing = 2.0B
+  - Operating profit ≈ 42.9 - 17.76 - 2.0 = 23.1B
+- Target: 20-28B operating profit per quarter.
+- Accept that some quarters will have stockouts (demand > production). The lost revenue from 200M unserved demand is ~21.8B, but the loss from 400M overproduction is ~36B+ in wasted cost. Underproduction is cheaper than overproduction.
+
+### Risk Mitigation
+- If inventory exceeds 300M at quarter start, cut production by inventory × 1.2 (produce 20% less than needed to clear inventory faster).
+- If market price index drops below 94, lower price to 107 to maintain volume.
+- If market price index rises above 98, hold at 109 (don't raise — the demand loss isn't worth it).
+- If demand drops below 1.8B at 109, lower to 105 for one quarter to test volume recovery, then return to 109.
+- NEVER produce more than 2.5B at price 109. The marginal cost at 2.5B is 91.65, and the margin at 109 is only 17.35 — the risk-reward is poor above 2.5B.
+
+### Key Lessons Being Applied
+1. **Price 109 is the mathematical optimum** — confirmed by calculus on the demand curve and by Q17's 25.7B profit.
+2. **Underproduction is safer than overproduction** — the asymmetry is 2:1 or worse. Q18's -24.4B loss from overproduction vs Q17's +25.7B from slight underproduction proves this.
+3. **Demand is volatile** — swings of ±300M quarter-to-quarter at the same price. Use conservative estimates.
+4. **Production cost is a sunk cost in the quarter produced** — it doesn't defer with unsold inventory. This makes overproduction uniquely destructive.
+5. **Marketing at 0.8% is sufficient** — no evidence it moves demand meaningfully.
+6. **Version 9's price 103 target was wrong** — the math shows 109 maximizes profit, and Q17 confirms it. The issue was never the price; it was production quantity management.

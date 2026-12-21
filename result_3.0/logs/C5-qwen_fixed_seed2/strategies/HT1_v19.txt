@@ -1,0 +1,33 @@
+STRATEGY (Version 19):
+
+1. Price: 97. Proven optimal across all quarters. Market average is 96.62-96.78 — we're 0.22-0.38 above, well within competitive range. No reason to change.
+
+2. Quantity: 85% of capacity (17,213,322,089 baskets). This level is chosen to avoid inventory losses while capturing most demand:
+   - Demand at price 97 over 11 quarters: 17.1, 19.7, 16.8, 18.9, 18.1, 19.4, 20.5, 18.9, 16.0, 18.0, 20.3. Average 18.5B, minimum 16.0B.
+   - At 85% (17.21B): 9 of 11 quarters had demand above this level. Only Q19 (16.8B) and Q25 (16.0B) fell below.
+   - Marginal cost at 17.21B: 85.23 + 5.00×0.85 = 89.48 VND/basket. Margin at price 97: 7.52 VND/basket.
+   - Production cost: 85.23×17.21B + 2.5×(17.21B)²/20.25B = 1,467.0 + 36.4 = 1,503.4B
+   - Revenue at 97×17.21B = 1,669.4B
+   - Gross margin: 1,669.4 - 1,503.4 = 166.0B
+   - Less fixed (118.1B) + marketing (5B) = 123.1B
+   - Net profit: 166.0 - 123.1 = 42.9B per quarter with zero inventory risk.
+   
+   Why 85% beats 92%: In Q25 and Q28, demand fell to 16.0B while we produced 18.63B, creating 2.1-2.3B inventory and losses of -154B to -168B. At 85% (17.21B), even in those low-demand quarters we'd produce only 1.2B excess (17.21-16.0), costing ~0.5B in holding/losses instead of ~1.0B. The 42.9B baseline profit with minimal inventory risk far exceeds the expected value of 92% production when accounting for the catastrophic downside of demand collapse.
+
+3. Marketing: 5,000,000,000 VND (5B). Confirmed optimal. BCC uses 0B, QNC uses 1B. Our 5B is more than sufficient to maintain demand.
+
+4. Inventory management: Target zero inventory. If any unsold baskets remain at quarter end, reduce next quarter's production by the full inventory amount. Never produce above 87% capacity (17.62B).
+
+5. Adaptive rules:
+   - If demand exceeds 19B for two consecutive quarters, increase to 88% capacity (17.82B).
+   - If demand exceeds 20B for two consecutive quarters, increase to 90% capacity (18.23B).
+   - If demand falls below 16B for two consecutive quarters, reduce to 80% capacity (16.20B).
+   - If profit is negative for two consecutive quarters, reduce to 80% capacity and price to 96.
+   - If market average drops below 95, consider price 96.
+   - Never let inventory exceed 0.5B baskets.
+
+6. Why 85% is the new optimal: The demand distribution is bimodal — high-demand quarters (18-20.5B, ~73% frequency) and low-demand quarters (16-17B, ~27% frequency). At 92% (18.63B), we capture 1-2B more demand in high quarters but suffer 1-2.5B excess inventory in low quarters, causing -150B to -170B losses. At 85% (17.21B), we capture most demand in high quarters (leaving 1-3B unmet but profitable) and have minimal excess in low quarters (0-1.2B, manageable cost). Expected profit: 0.73×42.9B + 0.27×38B = 31.3 + 10.3 = 41.6B per quarter, with far lower variance than 92%'s -168B/+53B swings.
+
+7. Risk management: The -168B and -154B losses in Q25 and Q28 demonstrate that demand volatility is real and severe. A single low-demand quarter at 92% production wipes out 3 quarters of profit. At 85%, the worst-case loss is ~-20B (if demand hits 15B), which is recoverable in one quarter. This stability allows compounding profit growth over the simulation.
+
+8. Monitoring: Track demand every quarter. If the pattern of alternating high/low demand continues, consider 87% (17.62B) as a compromise. If demand stabilizes above 18B for 3+ quarters, move to 90% (18.23B). Always prioritize zero inventory over capturing marginal demand.

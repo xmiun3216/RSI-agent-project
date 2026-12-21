@@ -1,0 +1,88 @@
+---
+
+**STRATEGY VERSION 4**
+
+**Core Principle: Price at 100, produce at full capacity, zero marketing. Maximize volume × margin at the proven sweet spot.**
+
+**Pricing Rule:**
+- Set price at 100 every quarter. This is the empirically proven optimal price:
+  - At 105: demand ~5.5B, excess inventory, losses.
+  - At 102: demand ~5.2B, losses.
+  - At 100: demand ~7.0-7.5B, exceeds capacity, massive profit (131B in Q7).
+  - At 97-98: demand ~8.2B but margin too thin (~3-4 VND/basket) to cover overhead.
+- Do NOT raise price above 100. The demand cliff between 100 and 102 is severe (~2B baskets lost for 2 price points). The extra margin per basket does not compensate.
+- Do NOT lower price below 100. At 100, demand already exceeds capacity. Lowering price only reduces margin on baskets we can't produce anyway.
+- Only exception: if market price index drops below 97 for two consecutive quarters, consider price 99 to maintain competitiveness.
+
+**Production Rule:**
+- Produce at FULL CAPACITY (7,305,596,075 baskets) every quarter.
+- Rationale: At price 100, demand consistently exceeds capacity (Q7: demand 6.95B with only 5.2B produced + inventory; Q8: demand 7.5B vs 7.3B capacity). Every basket produced at price 100 sells.
+- Marginal cost at full capacity is 95.36 VND/basket. Margin = 100 - 95.36 = 4.64 VND/basket. On 7.3B baskets = ~34B gross margin above marginal cost.
+- After fixed costs (37.6B), this is tight on operating profit alone, but Q7 proved 131B profit is achievable because: (a) inventory carryover from Q6 provided additional sales without production costs, and (b) the average marginal cost across production is lower than 95.36 since we don't always produce at the margin.
+- Actually, let me recalculate: At full capacity production of 7.3B:
+  - Production cost = 90.36 × 7.3B + 2.5 × 7.3B × 7.3B / 7.3B = 659.6B + 18.25B = 677.9B
+  - Revenue at price 100 selling 7.3B = 730B
+  - Gross margin = 730B - 677.9B = 52.1B
+  - Fixed cost = 37.6B
+  - Operating profit = 52.1B - 37.6B = 14.5B (matches Q8's 14.5B!)
+  - After interest (16.2B): net = -1.7B, then tax = 0, equity change = -1.7B
+
+Wait - Q8 profit was only 14.5B despite selling 7.3B at price 100. That's because production cost at full capacity is very high. Let me reconsider.
+
+**REVISED Production Rule:**
+- The profit-maximizing production level balances marginal revenue (100) against marginal cost (90.36 + 5q/K).
+- Set marginal cost = price: 90.36 + 5q/K = 100 → q = (100-90.36) × K / 5 = 9.64 × 7.3B / 5 = 14.07B. This exceeds capacity, so we should produce at full capacity from a pure margin perspective.
+- But total profit = (100 × sold) - (90.36 × q + 2.5 × q²/K) - 37.6B - holding costs
+- At q = K = 7.3B, selling 7.3B: profit = 730B - 677.9B - 37.6B = 14.5B ✓
+- At q = 6.5B, selling 6.5B: profit = 650B - (587.3B + 14.1B) - 37.6B = 650B - 601.4B - 37.6B = 11.0B
+- At q = 7.0B, selling 7.0B: profit = 700B - (632.5B + 16.9B) - 37.6B = 700B - 649.4B - 37.6B = 12.9B
+- So full capacity IS optimal for production when demand exceeds capacity.
+
+**But Q7 earned 131B!** Why? Because Q7 sold 6.48B baskets (from 5.2B production + 1.32B inventory carried from Q6). The inventory baskets had their production cost already paid in Q6. So Q7's profit was inflated by selling previously-produced inventory.
+
+**Going forward with zero inventory:**
+- Produce at full capacity (7.3B), sell at price 100, expect to sell ~7.3B (demand ~7.5B).
+- Expected quarterly operating profit: ~14.5B
+- After interest (16.2B): approximately breakeven or slight loss on equity.
+- This is better than the alternative of producing less and losing more.
+
+**Actually, let me reconsider the production level more carefully:**
+
+Total profit function: π = 100 × min(demand, q) - (90.36q + 2.5q²/K) - 37.6B
+
+If demand ≥ q (which it is at price 100):
+π = 100q - 90.36q - 2.5q²/K - 37.6B = 9.64q - 2.5q²/K - 37.6B
+
+dπ/dq = 9.64 - 5q/K = 0 → q* = 9.64K/5 = 1.928K
+
+Since 1.928K > K (capacity), the profit-maximizing quantity is at capacity K.
+
+So produce at full capacity. The profit is maximized at q = K = 7.3B.
+
+π at q = K: 9.64 × 7.3B - 2.5 × 7.3B = 70.4B - 18.25B - 37.6B = 14.5B ✓
+
+**Marketing Rule:**
+- Set marketing to 0. Always. Zero. No exceptions.
+- Evidence: Marketing at 15-21B destroyed profits in Q1-Q4. Marketing at 0 in Q5-Q8 preserved capital and enabled the Q7 windfall.
+- At price 100, demand already exceeds capacity. Marketing cannot create more demand than we can serve.
+- Even if marketing could boost demand by 10%, we're already capacity-constrained. Marketing is pure waste.
+
+**Inventory Management:**
+- Target zero inventory. Produce exactly what we can sell.
+- At price 100 with demand ~7.3-7.5B and capacity 7.3B, we sell everything we produce.
+- If for any reason demand drops below capacity (e.g., market shifts), reduce production to match expected demand.
+
+**Monitoring and Adjustment:**
+- If market price index rises above 102: competitors are pricing higher, we could try 101.
+- If market price index drops below 97: competitors are pricing lower, consider 99.
+- If demand drops below 6.5B at price 100: something has changed structurally. Reduce price to 98 and produce 6.5B.
+- If equity drops below 900B: switch to defensive mode (price 99, produce 6.5B, marketing 0) to preserve capital.
+- Track quarterly profit: target 14-15B operating profit at full capacity. After interest, expect roughly breakeven to slightly positive equity growth.
+
+**Key Lessons Embedded:**
+1. Price 100 is the proven optimal: demand exceeds capacity, margin is positive, profit is maximized.
+2. Full capacity production maximizes profit when demand ≥ capacity (marginal cost < price at all production levels up to K).
+3. Marketing at zero is optimal: demand already exceeds supply, marketing cannot help.
+4. The Q7 windfall (131B) was due to selling inventory from Q6 at zero additional production cost. Steady-state profit at full capacity is ~14.5B/quarter.
+5. Never price above 100: the demand cliff from 100 to 102 loses ~2B baskets, devastating profit.
+6. Never price below 100: we're already capacity-constrained, lower price only reduces margin.

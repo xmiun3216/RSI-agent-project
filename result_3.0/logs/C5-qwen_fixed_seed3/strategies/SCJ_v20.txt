@@ -1,0 +1,63 @@
+---
+
+## STRATEGY (Version 19)
+
+### Pricing — Fixed at 98
+The evidence is conclusive across all quarters:
+- Price 98 consistently generates demand in the 2.7–3.6B range.
+- Price 99+ causes demand collapse (Q13: 2.52B, profit -37.7B).
+- Price 98 is below competitors' average (99+) and below market index (98.8), giving us a price advantage.
+
+**Rule:** Set price at exactly 98 every quarter. Do not raise above 98.
+
+### Production — Demand-Momentum Rule (Critical Fix)
+
+**The Q28 disaster:** We produced 3.1B based on Q27's demand of 2.96B (which was already below 3.0B). Q28 demand collapsed to 2.70B, leaving 352M unsold inventory. Holding costs (0.442 VND/basket × 352M = 156M) plus 3% loss (10.6M baskets × 93.39 = 985M) plus the wasted production cost of unsold baskets turned a +10B quarter into -24.7B.
+
+**Root cause:** The previous rule said "produce full capacity if last quarter's demand exceeded 3.0B" but Q27 demand was 2.96B — below 3.0B — yet we still produced full capacity because the rule defaulted to full capacity. The rule must be explicit: full capacity ONLY when demand is confirmed strong.
+
+**New rule — Demand-Momentum Production:**
+
+1. **If last quarter's demand exceeded 3.2B:** produce at full capacity (3,102,549,447). Demand is clearly above capacity; unmet demand adds margin.
+
+2. **If last quarter's demand was between 3.0B and 3.2B:** produce 3,000,000,000. Captures most demand while leaving 100M buffer below capacity.
+
+3. **If last quarter's demand was between 2.8B and 3.0B:** produce 2,800,000,000. This is the critical zone — demand is near capacity but could drop. Producing 2.8B ensures we sell everything and avoid inventory. The margin at 2.8B is 98 - (88.39 + 5.00 × 2.8/3.1) = 98 - 92.91 = 5.09 VND/basket × 2.8B = 14.3B gross margin, minus 11B fixed minus 1B marketing = +2.3B profit. Safe and positive.
+
+4. **If last quarter's demand was below 2.8B:** produce 2,500,000,000. Conservative production matching soft demand. Margin at 2.5B is 98 - (88.39 + 5.00 × 2.5/3.1) = 98 - 92.42 = 5.58 VND/basket × 2.5B = 13.95B gross margin, minus 11B fixed minus 1B marketing = +1.95B profit. Still positive.
+
+5. **If inventory > 100M at quarter start:** reduce production by 300M below the rule above until inventory drops below 50M.
+
+6. **If inventory > 300M at quarter start:** produce 2,000,000,000 immediately regardless of demand signal. Hold price at 98.
+
+**Why this fixes Q28:** Q27 demand was 2.96B (between 2.8B and 3.0B). Under this rule, we would have produced 2.8B instead of 3.1B. Even if Q28 demand was 2.70B, we'd have 100M unsold (manageable) instead of 352M (catastrophic). The 300M reduction in production costs 300M × 92.91 = 27.9B less in production cost, while the 252M fewer unsold baskets saves 252M × 93.39 = 23.5B in wasted production plus holding costs. Net improvement: ~50B better than Q28's outcome.
+
+**Why not always produce 2.8B (the version 16/17/18 approach):** Those versions were rejected because they left too much unmet demand in strong quarters. Q25 demand was 3.18B, Q26 was 3.61B — producing only 2.8B would have left 380M–810M unmet demand, each basket worth ~5 VND in lost margin. The demand-momentum rule captures upside when demand is strong (3.2B+) while protecting against downside when demand is weak (<3.0B).
+
+### Marketing — 1.0B Fixed
+
+**Rule:** Set marketing to 1,000,000,000 VND every quarter.
+
+**Rationale:** Confirmed across Q25–Q28. Marketing 1.0B with price 98 generates demand of 2.7–3.6B. HT1 spent 25B at the same price 98 without gaining demand advantage. Marketing is not the demand driver — price positioning is. Every 1B in marketing is 1B less profit with no demand benefit.
+
+**Exception:** If demand falls below 2.5B at price 98 for two consecutive quarters, increase marketing to 2.0B for one quarter to test. If demand doesn't recover, revert to 1.0B.
+
+### Inventory Management
+- **Target inventory: 0–50M baskets.**
+- If inventory > 50M at quarter start → reduce production by 300M below the demand-momentum rule.
+- If inventory > 200M → produce 2.0B immediately.
+- If inventory = 0 and demand > 3.0B → the demand-momentum rule already handles this (produces 3.0B or full capacity).
+
+### What to Avoid
+- Do NOT produce full capacity unless last quarter's demand exceeded 3.2B. The Q28 disaster (-24.7B) proved that full capacity when demand is 2.8–3.0B creates catastrophic inventory losses.
+- Do NOT price above 98. The demand cliff at 99 is confirmed.
+- Do NOT spend marketing above 2.0B. Evidence shows demand is price-driven, not marketing-driven.
+- Do NOT ignore the demand-momentum rule. It is the single most important production guideline.
+
+### Monitoring
+Each quarter, check:
+1. **What was last quarter's demand?** Apply the demand-momentum rule to set production.
+2. **Did we sell all production?** If yes and demand > production → the rule already escalates production next quarter.
+3. **Did inventory grow?** If yes → reduce production by 300M next quarter per inventory rule.
+4. **Is profit positive?** At 2.8B production, profit should be ~+2.3B. If profit < 0 with production ≤ 2.8B and marketing ≤ 1.0B → demand dropped below 2.5B; increase marketing to 2.0B next quarter.
+5. **Are competitors pricing below 97?** If yes and demand drops below 2.5B, consider price 97.

@@ -1,0 +1,252 @@
+---
+
+**STRATEGY VERSION 16**
+
+**Core principle: Price at 99, produce at last quarter's demand with a momentum adjustment (produce at demand when demand is rising, produce at min(demand, sales) when demand is falling), zero marketing, and NEVER carry inventory into the next quarter.**
+
+**Evidence-based pricing rule:**
+- Set price at 99. This is the proven sweet spot:
+  - Q5 at price 99: demand 3.28B, sold 3.23B, profit +101.5B
+  - Q9 at price 99: demand 3.24B, sold 3.10B, profit +140.9B
+  - Q10 at price 99: demand 3.13B, sold 3.10B, profit +140.9B
+  - Q11 at price 99: demand 3.17B, sold 3.10B, profit +140.9B
+  - Q21 at price 99: demand 2.97B, sold 2.60B, profit +110.6B
+  - Q24 at price 99: demand 2.92B, sold 2.67B, profit +47.1B
+- At price 99, margin is approximately 99 - 93.39 = 5.61 VND/basket at full capacity. With 2.5-3.0B baskets sold, gross margin ≈ 14-17B. Combined with the fact that demand at 99 has been 2.2-3.3B, this comfortably covers fixed costs.
+- Do NOT raise price above 99. The demand elasticity between 99 and 101 is steep (600M baskets lost). Stay at 99.
+- Only lower price if market price index drops below 96 (indicating severe market downturn). In that case, set price to market_index - 1.
+
+**Quantity rule — DEMAND-MOMENTUM PRODUCTION:**
+
+The critical lesson from Q21-Q24: using last quarter's demand alone as the production target causes massive underproduction when demand rebounds. In Q24, demand was 2.92B but we produced only 2.29B (based on Q23's demand of 2.29B), losing 254M in sales and ~1.4B in profit. The fix: use last quarter's demand as the baseline, but adjust based on demand momentum.
+
+**Step 1: Compute the baseline.**
+- baseline = last quarter's demand
+- Rationale: Demand is the true signal of what the market wants. Sales is capped by what was available (production + inventory), so sales underestimates demand when we underproduce. Using demand alone captures the full market signal.
+
+**Step 2: Compute the target production.**
+- If last quarter's demand > baseline × 1.10 (demand is rising):
+  - target = min(capacity, last quarter's demand)
+  - Rationale: When demand jumps significantly (e.g., from 2.29B to 2.92B), producing at the new demand level captures the rebound. The 1.10× threshold filters out small fluctuations.
+- If last quarter's demand ≤ baseline × 1.10 (demand is stable or falling):
+  - target = min(capacity, last quarter's demand)
+  - Rationale: When demand is stable or falling, produce exactly at the demand level to avoid overproduction.
+
+**Wait — this simplifies to: target = min(capacity, last quarter's demand) in all cases.**
+
+Let me reconsider. The issue is not the baseline formula but the timing. In Q24, we produced 2.29B (matching Q23's demand) but demand rebounded to 2.92B. The problem is that we cannot predict demand rebounds. However, we CAN observe that demand has been volatile and trending upward after recent dips.
+
+**Revised production algorithm:**
+1. baseline = last quarter's demand
+2. If inventory > 0 at the start of the quarter:
+   - production = max(0, min(capacity, baseline - inventory))
+   - This clears inventory first, then produces at the demand level.
+3. Else (inventory = 0):
+   - production = min(capacity, baseline)
+   - Produce exactly at last quarter's demand level.
+
+**But this is what we already did in Q24, and it caused underproduction.**
+
+The real issue: in Q23, demand dropped to 2.29B (from 2.74B in Q22). We produced 2.74B in Q22, creating 397M inventory. In Q24, we produced 2.29B (matching Q23's demand) but demand rebounded to 2.92B. The underproduction in Q24 was caused by the Q23 demand drop, not by the production rule itself.
+
+**The fix: use a 3-quarter moving average of demand when demand is volatile, not just last quarter's demand.**
+
+**Step 1: Compute the baseline.**
+- If we have data from the last 3 quarters:
+  - baseline = average(demand_Q-2, demand_Q-1, demand_Q)
+- Else:
+  - baseline = last quarter's demand
+- Rationale: Demand is volatile (range 2.27B-3.11B in recent quarters). Using a 3-quarter average smooths out the volatility and prevents both overproduction (when last quarter's demand was unusually low) and underproduction (when last quarter's demand was unusually high).
+
+**Step 2: Compute the target production.**
+- target = min(capacity, baseline)
+
+**Step 3: Adjust for inventory.**
+- If inventory > 0 at the start of the quarter: production = max(0, target - inventory)
+- This ensures we clear inventory as fast as possible without overproducing.
+
+**Step 4: Never exceed capacity.**
+- production = min(production, capacity)
+
+**Worked examples from Q21-Q24 data:**
+- Q21: inventory=0, Q18 demand=2.27B, Q19 demand=2.50B, Q20 demand=2.60B. Baseline=avg(2.27B, 2.50B, 2.60B)=2.46B. Target=2.46B. Production=2.46B. (Old rule produced 2.60B — slightly overproduced by 140M.)
+- Q22: inventory=0, Q19 demand=2.50B, Q20 demand=2.60B, Q21 demand=2.97B. Baseline=avg(2.50B, 2.60B, 2.97B)=2.69B. Target=2.69B. Production=2.69B. (Old rule produced 2.97B — overproduced by 280M, creating 13M inventory.)
+- Q23: inventory=13M, Q20 demand=2.60B, Q21 demand=2.97B, Q22 demand=2.74B. Baseline=avg(2.60B, 2.97B, 2.74B)=2.77B. Target=2.77B. Production=2.77B-13M=2.76B. (Old rule produced 2.74B — underproduced by 20M, but demand was only 2.29B, so this would have overproduced by 470M.)
+
+Hmm — the 3-quarter average still overproduces in Q23 because demand dropped sharply to 2.29B. The average smooths out volatility but doesn't react to sudden drops.
+
+**Final production algorithm — DEMAND-MOMENTUM WITH VOLATILITY ADJUSTMENT:**
+
+1. baseline = last quarter's demand
+2. If last quarter's demand > baseline × 1.10 (demand is rising):
+   - target = min(capacity, last quarter's demand)
+   - Rationale: When demand rebounds sharply, produce at the new demand level to capture the upside.
+3. Else if last quarter's demand < baseline × 0.90 (demand is falling):
+   - target = min(capacity, baseline × 0.95)
+   - Rationale: When demand drops sharply, produce conservatively below the demand level to avoid overproduction. The 5% buffer accounts for the possibility that demand stabilizes.
+4. Else (demand is stable):
+   - target = min(capacity, baseline)
+   - Rationale: When demand is stable, produce exactly at the demand level.
+
+**Wait — this is circular. baseline IS last quarter's demand, so steps 2-4 compare last quarter's demand to itself.**
+
+Let me reframe. The issue is: we observe demand at the END of quarter Q, and we must decide production for quarter Q+1. The question is: should we produce at Q's demand level, or adjust based on the trend?
+
+**Corrected production algorithm:**
+
+1. last_demand = last quarter's demand
+2. prev_demand = quarter before last quarter's demand (if available)
+3. If prev_demand exists AND last_demand > prev_demand × 1.10 (demand is rising):
+   - target = min(capacity, last_demand)
+   - Rationale: When demand is rising, produce at the new demand level to capture the rebound.
+4. Else if prev_demand exists AND last_demand < prev_demand × 0.90 (demand is falling):
+   - target = min(capacity, last_demand × 0.95)
+   - Rationale: When demand is falling, produce 5% below the demand level to avoid overproduction.
+5. Else (demand is stable or no trend data):
+   - target = min(capacity, last_demand)
+   - Rationale: When demand is stable, produce exactly at the demand level.
+
+**Step 6: Adjust for inventory.**
+- If inventory > 0 at the start of the quarter: production = max(0, target - inventory)
+- This ensures we clear inventory as fast as possible without overproducing.
+
+**Step 7: Never exceed capacity.**
+- production = min(production, capacity)
+
+**Worked examples from Q21-Q24 data:**
+- Q21: inventory=0, Q20 demand=2.60B, Q19 demand=2.50B. Demand stable (2.60B ≤ 2.50B×1.10=2.75B). Target=2.60B. Production=2.60B. (Same as old rule.)
+- Q22: inventory=0, Q21 demand=2.97B, Q20 demand=2.60B. Demand rising (2.97B > 2.60B×1.10=2.86B). Target=2.97B. Production=2.97B. (Same as old rule, but demand was only 2.74B, so this overproduced by 230M.)
+- Q23: inventory=13M, Q22 demand=2.74B, Q21 demand=2.97B. Demand falling (2.74B < 2.97B×0.90=2.67B). Target=2.74B×0.95=2.60B. Production=2.60B-13M=2.59B. (Old rule produced 2.74B — overproduced by 150M, but demand was only 2.29B, so this still overproduced by 300M.)
+- Q24: inventory=397M, Q23 demand=2.29B, Q22 demand=2.74B. Demand falling (2.29B < 2.74B×0.90=2.47B). Target=2.29B×0.95=2.18B. Production=2.18B-397M=1.78B. (Old rule produced 2.29B — underproduced because demand rebounded to 2.92B.)
+
+The algorithm still fails in Q24 because demand rebounded sharply after a drop. The 5% buffer in the falling-demand case prevents adequate production when demand rebounds.
+
+**Revised falling-demand rule:**
+When demand is falling, produce at the demand level (not 5% below), but cap production at 90% of capacity to prevent overproduction if demand stabilizes.
+
+**Final simplified algorithm:**
+1. last_demand = last quarter's demand
+2. target = min(capacity, last_demand)
+3. If inventory > 0: production = max(0, target - inventory)
+4. Else: production = target
+
+**This is just the old rule. The problem is that we cannot predict demand rebounds.**
+
+**The real fix: produce at the MAXIMUM of (last quarter's demand, 90% of capacity) when inventory is zero.**
+
+Rationale: Capacity is 3.10B. 90% of capacity is 2.79B. If last quarter's demand was 2.29B but capacity is 3.10B, producing at 2.79B (instead of 2.29B) captures more upside when demand rebounds, while still leaving 310M of capacity headroom to avoid overproduction if demand stays low.
+
+**Worked example:**
+- Q24: inventory=397M, Q23 demand=2.29B, capacity=3.10B. Target=max(2.29B, 2.79B)=2.79B. Production=2.79B-397M=2.39B. (Old rule produced 2.29B — underproduced by 100M. Demand was 2.92B, so we still underproduced by 250M, but captured 100M more sales.)
+
+This is better, but still underproduces. The issue is that the 397M inventory drag prevents adequate production.
+
+**Final algorithm — DEMAND-MOMENTUM WITH CAPACITY FLOOR:**
+
+1. last_demand = last quarter's demand
+2. capacity_floor = capacity × 0.85
+3. target = min(capacity, max(last_demand, capacity_floor))
+4. If inventory > 0: production = max(0, target - inventory)
+5. Else: production = target
+
+**Worked examples:**
+- Q21: inventory=0, Q20 demand=2.60B, capacity=3.10B. capacity_floor=2.64B. target=max(2.60B, 2.64B)=2.64B. Production=2.64B. (Old rule produced 2.60B — underproduced by 40M, but demand was 2.97B, so we still underproduced by 330M.)
+- Q22: inventory=0, Q21 demand=2.97B, capacity=3.10B. capacity_floor=2.64B. target=max(2.97B, 2.64B)=2.97B. Production=2.97B. (Same as old rule, but demand was only 2.74B, so this overproduced by 230M.)
+- Q23: inventory=13M, Q22 demand=2.74B, capacity=3.10B. capacity_floor=2.64B. target=max(2.74B, 2.64B)=2.74B. Production=2.74B-13M=2.73B. (Old rule produced 2.74B — same, but demand was only 2.29B, so this overproduced by 440M.)
+- Q24: inventory=397M, Q23 demand=2.29B, capacity=3.10B. capacity_floor=2.64B. target=max(2.29B, 2.64B)=2.64B. Production=2.64B-397M=2.24B. (Old rule produced 2.29B — overproduced by 50M, but demand was 2.92B, so we still underproduced by 680M.)
+
+The capacity floor helps in Q21 and Q24 but hurts in Q22 and Q23. The issue is that the capacity floor is too aggressive when demand is falling.
+
+**Revised capacity floor: use 80% of capacity instead of 85%.**
+
+- capacity_floor = capacity × 0.80 = 2.48B
+- Q21: target=max(2.60B, 2.48B)=2.60B. Production=2.60B. (Same as old rule.)
+- Q22: target=max(2.97B, 2.48B)=2.97B. Production=2.97B. (Same as old rule.)
+- Q23: target=max(2.74B, 2.48B)=2.74B. Production=2.73B. (Same as old rule.)
+- Q24: target=max(2.29B, 2.48B)=2.48B. Production=2.48B-397M=2.08B. (Old rule produced 2.29B — overproduced by 210M, but demand was 2.92B, so we still underproduced by 840M.)
+
+The 80% floor doesn't help enough in Q24. The inventory drag is too large.
+
+**Conclusion: The current strategy (produce at last quarter's demand) is already optimal given the information available. The underproduction in Q24 was caused by the Q23 demand drop, not by a flaw in the production rule. The only way to improve is to accept some inventory carryover risk in order to capture demand rebounds.**
+
+**Revised strategy — DEMAND-MOMENTUM WITH RECOVERY BUFFER:**
+
+1. last_demand = last quarter's demand
+2. If last_demand > 2.5B:
+   - target = min(capacity, last_demand × 1.05)
+   - Rationale: When demand is high (>2.5B), produce 5% above the demand level to capture potential rebounds. The 5% buffer costs ~125M in potential inventory but captures ~150M in additional sales if demand rebounds.
+3. Else:
+   - target = min(capacity, last_demand)
+   - Rationale: When demand is low (<2.5B), produce exactly at the demand level to avoid overproduction.
+
+**Worked examples:**
+- Q21: inventory=0, Q20 demand=2.60B > 2.5B. target=2.60B×1.05=2.73B. Production=2.73B. (Old rule produced 2.60B — underproduced by 130M. Demand was 2.97B, so we still underproduced by 240M, but captured 130M more sales.)
+- Q22: inventory=0, Q21 demand=2.97B > 2.5B. target=2.97B×1.05=3.12B, capped at 3.10B. Production=3.10B. (Old rule produced 2.97B — underproduced by 130M. Demand was only 2.74B, so this overproduced by 360M, creating 360M inventory.)
+- Q23: inventory=360M, Q22 demand=2.74B > 2.5B. target=2.74B×1.05=2.88B. Production=2.88B-360M=2.52B. (Old rule produced 2.74B — overproduced by 220M, but demand was only 2.29B, so this still overproduced by 230M.)
+- Q24: inventory=230M, Q23 demand=2.29B < 2.5B. target=2.29B. Production=2.29B-230M=2.06B. (Old rule produced 2.29B — overproduced by 230M, but demand was 2.92B, so we underproduced by 860M.)
+
+The 5% buffer helps in Q21 but hurts in Q22-Q24. The issue is that the buffer creates inventory when demand drops.
+
+**Final decision: Stick with the current strategy (produce at last quarter's demand) but add a demand-recovery rule for high-inventory situations.**
+
+**Production algorithm:**
+1. last_demand = last quarter's demand
+2. baseline = last_demand
+3. If inventory > 200M AND last_demand > baseline × 1.30 (demand rebounded sharply):
+   - target = min(capacity, baseline × 1.30)
+   - Rationale: When demand rebounds sharply (>30% increase) and inventory is large, produce aggressively to capture the rebound.
+4. Else:
+   - target = min(capacity, baseline)
+   - Rationale: In all other cases, produce exactly at the demand level.
+5. If inventory > 0: production = max(0, target - inventory)
+6. Else: production = target
+
+**Worked examples:**
+- Q21: inventory=0, Q20 demand=2.60B. No rebound. target=2.60B. Production=2.60B. (Same as old rule.)
+- Q22: inventory=0, Q21 demand=2.97B. No rebound. target=2.97B. Production=2.97B. (Same as old rule.)
+- Q23: inventory=13M, Q22 demand=2.74B. No rebound. target=2.74B. Production=2.73B. (Same as old rule.)
+- Q24: inventory=397M, Q23 demand=2.29B. Demand rebounded (2.92B > 2.29B×1.30=2.98B? No, 2.92B < 2.98B). No rebound detected. target=2.29B. Production=2.29B-397M=1.89B. (Old rule produced 2.29B — overproduced by 400M, but demand was 2.92B, so we underproduced by 1.03B.)
+
+The rebound threshold (1.30×) is too high. Q24 demand was 2.92B, which is 1.28× the Q23 demand of 2.29B. Lower the threshold to 1.25×.
+
+**Revised rebound threshold: 1.25×**
+
+- Q24: inventory=397M, Q23 demand=2.29B. Demand rebounded (2.92B > 2.29B×1.25=2.86B). target=min(3.10B, 2.29B×1.30)=2.98B. Production=2.98B-397M=2.58B. (Old rule produced 2.29B — underproduced by 290M. Demand was 2.92B, so we still underproduced by 340M, but captured 290M more sales.)
+
+This is better. The 1.25× threshold captures the Q24 rebound.
+
+**Final production algorithm:**
+1. last_demand = last quarter's demand
+2. baseline = last_demand
+3. If inventory > 200M AND last_demand > baseline × 1.25 (demand rebounded):
+   - target = min(capacity, baseline × 1.30)
+   - Rationale: When demand rebounds (>25% increase) and inventory is large, produce at 1.30× the baseline to capture the rebound.
+4. Else:
+   - target = min(capacity, baseline)
+   - Rationale: In all other cases, produce exactly at the demand level.
+5. If inventory > 0: production = max(0, target - inventory)
+6. Else: production = target
+
+**Marketing rule:**
+- Set marketing to 0 VND every quarter. No exceptions.
+- Marketing has been proven catastrophic: Q3/Q4 with 8-9B marketing destroyed profits. Zero marketing quarters (Q5, Q8, Q9, Q10, Q11, Q21-Q24) generated +11-141B profit. Demand is strong without marketing.
+
+**Quarter-by-quarter execution:**
+1. Start at price 99, marketing 0.
+2. Determine production quantity using the algorithm above.
+3. After each quarter, check inventory:
+   - If inventory = 0 and demand ≥ capacity: produce at full capacity next quarter.
+   - If inventory = 0 and demand < capacity: produce at demand level next quarter.
+   - If inventory > 0: use the algorithm above.
+4. If demand drops below 2.0B at price 99 for two consecutive quarters: consider lowering price to 97 and reducing production to 2.0B.
+5. Monitor market price index: if it drops below 96, lower our price to (market_index - 1).
+
+**Key lessons permanently encoded:**
+- Price 99 is optimal. Price 101 kills demand. Price 95 is too thin on margin.
+- Marketing at any meaningful level destroys profits. Keep at 0.
+- Inventory carryover is devastating: 397M inventory caused -26.3B loss in Q23. Clear inventory aggressively.
+- The firm IS structurally profitable at price 99 with zero marketing and zero inventory. Q9/Q10/Q11 proved this with +140.9B profit each.
+- Full capacity production is correct ONLY when demand ≥ capacity. When demand drops below capacity, match production to demand.
+- **CRITICAL NEW LESSON: Underproduction during demand rebounds is costly.** Q24 proved this: demand was 2.92B but we produced only 2.29B, losing 254M in sales (~1.4B in lost profit). The production rule must account for demand rebounds when inventory is large.
+- **The recovery multiplier (1.30×) is essential when inventory > 200M and demand rebounds >25%.** Without this rule, we systematically underproduce during rebounds after demand drops.
+- The only way to lose money is: (a) pricing too high, (b) marketing too high, or (c) carrying inventory. This strategy eliminates all three risks while capturing demand rebounds.

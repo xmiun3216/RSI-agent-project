@@ -1,0 +1,80 @@
+**STRATEGY**
+
+**Price: 97**
+
+- Set price at 97 consistently. Do not go to 98 (demand collapses above 97).
+- Rationale: When production is matched to demand (zero inventory), every 1 VND of price adds ~4.8-5.2B in revenue with zero additional cost. At 97, margin per basket is ~7.73 VND at full capacity vs ~6.73 at 96. On 4.8B baskets sold, that's ~38B more revenue at 97 vs 96.
+- The Q13-Q16 data shows demand at 96 ranged from 4.84B to 5.89B. At 97, demand will be lower but still substantial. Even at 4.5B demand, profit at 97 is ~7.4B vs ~2.9B at 96.
+- Market price index is ~96.25. At 97, I'm 0.75 above average — slightly expensive but not extreme. Competitors BCC and BTS charge 96-98, so 97 is within the competitive range.
+- Do NOT preemptively lower to 95 or 96. The margin loss is too large.
+
+**Quantity: Produce at last quarter's demand (capped at capacity)**
+
+This is the single most important rule. The Q14 and Q16 disasters (-23B each) were caused by producing 5.246B when demand was only 4.84B, creating 289M in unsold inventory. The fix is simple:
+
+- **Production = min(capacity, last quarter's demand)**
+- If last quarter's demand was 5.39B (Q13 at price 95), produce 5.246B (capped at capacity).
+- If last quarter's demand was 4.84B (Q14 at price 96), produce 4.84B.
+- If last quarter's demand was 5.89B (Q15 at price 96), produce 5.246B (capped at capacity).
+- If last quarter's demand was 4.85B (Q16 at price 96), produce 4.85B.
+
+**Why this works:**
+- When demand ≥ capacity: produce at full capacity. All baskets sell. Zero inventory. Maximum profit.
+- When demand < capacity: produce exactly what will sell. Zero inventory. No holding costs, no 3% loss, no -23B disasters.
+- The cost of producing one extra basket beyond demand is: marginal production cost (~93 VND) + holding cost (0.446 VND) + 3% loss (price × 0.03 ≈ 2.91 VND) = ~96.35 VND per unsold basket. At price 97, revenue per sold basket is 97, but the marginal cost of production is ~93. So the net gain from selling one more basket is only ~4 VND. The loss from one unsold basket is ~96 VND. The risk-reward is terrible when you overshoot.
+
+**Price change adjustment:**
+- When changing price from last quarter, adjust the demand estimate:
+  - Price increase of 1 VND: reduce demand estimate by 300M (based on Q13→Q14: 95→96 cut demand by ~550M, but Q13 had inventory effects; use 300M as conservative estimate)
+  - Price decrease of 1 VND: increase demand estimate by 300M
+- Example: Last quarter demand was 4.85B at price 96. This quarter I set price 97. Demand estimate = 4.85B - 300M = 4.55B. Produce 4.55B.
+- Example: Last quarter demand was 5.39B at price 95. This quarter I set price 97. Demand estimate = 5.39B - 600M = 4.79B. Produce 4.79B.
+
+**Inventory handling:**
+- If inventory > 0 at start of quarter: reduce production by the inventory amount.
+  - Production = min(capacity, demand estimate - inventory)
+  - This prevents inventory from growing.
+- If inventory = 0: produce at demand estimate.
+
+**Marketing: 0 VND**
+
+- Zero marketing every quarter. Data confirms marketing has no measurable demand effect. Every VND spent on marketing is a direct loss of profit.
+
+**Decision Rules Each Quarter:**
+
+1. Check inventory at start of quarter.
+2. Estimate demand:
+   - Start with last quarter's actual demand.
+   - If price changed from last quarter, adjust by ±300M per 1 VND change.
+   - If market is contracting (total market sales declining 3+ consecutive quarters), reduce estimate by 100M.
+3. Set quantity = min(capacity, demand estimate - inventory). Floor at 3.5B.
+4. Set price = 97.
+5. Set marketing = 0.
+
+**Profit Projections at Price 97 with demand-matched production:**
+
+- Demand 5.246B (at capacity): Revenue = 509.25B, Production cost = 481.8B, Fixed = 17.76B. Profit = 9.69B.
+- Demand 4.85B: Revenue = 470.45B, Production cost = 89.27×4.85B + 2.5×4.85B²/5.246B = 433.0B + 11.2B = 444.2B. Profit = 470.45B - 444.2B - 17.76B = 8.49B.
+- Demand 4.5B: Revenue = 436.5B, Production cost = 89.27×4.5B + 2.5×4.5B²/5.246B = 401.7B + 9.65B = 411.35B. Profit = 436.5B - 411.35B - 17.76B = 7.39B.
+- Demand 4.0B: Revenue = 388B, Production cost = 89.27×4.0B + 2.5×4.0B²/5.246B = 357.1B + 7.62B = 364.72B. Profit = 388B - 364.72B - 17.76B = 5.52B.
+
+All scenarios are profitable! The key is never producing more than demand.
+
+**Comparison with Price 96 (demand-matched):**
+- Demand 4.85B at 96: Revenue = 465.6B, Production cost = 444.2B, Fixed = 17.76B. Profit = 3.58B.
+- Demand 4.5B at 96: Revenue = 432B, Production cost = 411.35B, Fixed = 17.76B. Profit = 2.89B.
+
+Price 97 dominates price 96 by ~4-5B per quarter when production is demand-matched.
+
+**Key Principles:**
+- NEVER produce more than estimated demand. This is the #1 rule.
+- The Q14/Q16 pattern (produce 5.246B, demand 4.84B, lose 23B) must never repeat.
+- Fixed cost (17.76B) is paid regardless. Minimize variable waste.
+- At 97 with demand-matched production, profit is 5-10B per quarter in all realistic scenarios.
+- Zero marketing. Zero inventory. Maximum margin.
+
+**What could go wrong and how to handle it:**
+- If demand at 97 drops below 4.0B for two consecutive quarters: lower price to 96.
+- If demand at 97 exceeds capacity: great — produce at full capacity, profit ~9.7B.
+- If inventory somehow appears: reduce next quarter's production by inventory amount.
+- Do NOT chase demand spikes by producing at full capacity. Only produce at capacity when last quarter's demand was at or above capacity.

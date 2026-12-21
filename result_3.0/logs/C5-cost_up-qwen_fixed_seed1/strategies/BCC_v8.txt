@@ -1,0 +1,22 @@
+STRATEGY:
+
+**Price: 98**
+Maintain price at 98. This is well-positioned within the competitor range (96-100) and provides a margin of approximately 5.05 VND per basket at full capacity. Do not raise to 99 — previous versions that tried 99 all performed significantly worse, indicating demand is highly price-sensitive at higher price points. Do not lower to 97 — the margin reduction of ~1 VND per basket across 10B baskets costs ~10B per quarter in lost profit.
+
+**Quantity: 10164663425 (full capacity)**
+Always produce at full capacity. Demand has averaged ~10.3B over the last 4 quarters, exceeding capacity. Even in the weakest quarter (Q12 at 9.1B), the inventory carryover cost (0.44/basket × ~840M = ~370M) is trivial compared to the profit lost by not selling ~1B baskets at 5+ VND margin (~5B). The upside of capturing excess demand (as in Q11 with 12.15B demand) far outweighs the small holding cost of occasional inventory. Never reduce production below capacity.
+
+**Marketing: 0**
+Set marketing to zero every quarter. Evidence across all quarters shows demand is completely unresponsive to marketing spend:
+- Q9: 5B marketing → demand 10.09B
+- Q10: 5B marketing → demand 9.58B  
+- Q11: 5B marketing → demand 12.15B
+- Earlier quarters with 20B marketing showed no sustained demand advantage
+
+The demand volatility (9.1B to 12.15B) is driven by market conditions, not marketing. Spending 5B per quarter on marketing that generates zero incremental demand is equivalent to losing 5B in profit every quarter — approximately 20B over the 4-quarter cycle. Eliminating this spend directly improves profit by the full marketing amount each quarter.
+
+**Monitoring rules:**
+- If market price index drops below 96, consider reducing price to 97 to maintain competitive positioning.
+- If competitors consistently price below 97, maintain 98 but monitor demand closely — if demand drops below 8B for two consecutive quarters, reduce price to 97.
+- Continue producing at full capacity regardless of short-term demand fluctuations.
+- Never increase marketing above 0 — the data conclusively shows it does not work.

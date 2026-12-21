@@ -1,0 +1,60 @@
+---
+
+**STRATEGY — Version 19**
+
+**Price: Set at exactly 100 every quarter.**
+- Demand collapses above 100. At 100, demand has exceeded our production in every recent quarter. Never deviate.
+
+**Quantity: Produce 90% of capacity (4.72B) as hard cap, adjusted by demand signal and momentum guard.**
+
+Production formula:
+1. Take last quarter's demand as the signal.
+2. Compute the demand momentum ratio: momentum = last quarter's demand / the quarter before last's demand.
+3. If momentum < 0.90 (demand dropped more than 10%): apply a 10% haircut → target = demand × 0.90.
+4. If momentum ≥ 0.90 (demand stable or growing): apply a 5% haircut → target = demand × 0.95.
+5. Subtract any inventory carried into this quarter.
+6. Cap at 4.72B (90% of capacity). Floor at 3.0B.
+7. Produce this amount.
+
+**Why 90% instead of 85%:**
+- Q25–Q27 demand averaged 5.0B, far above the 4.46B cap. We left 265M–644M unserved each quarter, costing 2.8B–6.9B in foregone profit per quarter.
+- At 4.72B production, marginal cost is 89.27 + 5.00 × 4.72B / 5.246B = 93.77 VND. Margin per basket = 100 − 93.77 = 6.23 VND. Even if demand drops to 4.5B, we'd hold only ~220M inventory (manageable: ~98M holding + 6.6M loss = ~105M total cost).
+- The Q28 disaster (produced 5.25B, demand 4.67B, −26B loss) was caused by producing at 100% capacity with zero safety margin. A 90% cap (4.72B) would have produced 4.72B instead, leaving only 50M inventory — a trivial cost.
+- 90% captures 260M more baskets per quarter than 85% when demand is strong, worth ~1.6B additional profit per quarter.
+
+**Why the momentum guard:**
+- Q23 demand was 4.81B, Q24 demand was 3.92B — a 18% drop. The momentum guard detects this (ratio = 0.81 < 0.90) and applies a 10% haircut, producing only 3.53B instead of 3.72B, preventing inventory buildup.
+- When demand is stable or growing (Q25→Q26 ratio = 0.95, Q26→Q27 ratio = 1.02), the guard uses the standard 5% haircut, allowing higher production.
+- This is different from version 16 (which applied a flat 10% haircut always and lost to version 10). The momentum guard is adaptive: it only tightens when demand is actually falling, not as a permanent penalty.
+
+**Why single-quarter signal with adaptive haircut:**
+- Single-quarter signal is most responsive to demand changes. Two-quarter averaging (versions 10–12) caused catastrophic overproduction in Q16 and Q18.
+- The adaptive haircut (5% when stable, 10% when falling) balances the asymmetric risk: underproduction costs ~6.2 VND margin per basket, while overproduction costs 90+ VND per basket in wasted production plus holding and loss costs.
+
+**Marketing: Set at 1B VND every quarter.**
+- Data shows marketing has negligible marginal impact. 1B saves 1B/quarter vs 2B level.
+- If demand drops below 3.5B for two consecutive quarters, increase to 2B as diagnostic test.
+
+**Inventory management: Target near-zero inventory.**
+- Never let inventory exceed 8% of capacity (420M baskets) at quarter end.
+- If projected inventory would exceed this, cut production immediately.
+- Subtract inventory from production target before applying cap.
+
+**Monitoring rules:**
+- If market price index drops below 97, reduce production cap to 85% (4.46B).
+- If demand exceeds production by more than 300M, increase next quarter's target by 3% (still capped at 4.72B).
+- Never produce more than 4.72B under any circumstance.
+- If demand drops below 4.0B, immediately cut production to 3.5B next quarter regardless of formula.
+
+**Profit reality check:**
+- At 4.72B production, cost = 89.27 × 4.72B + 2.5 × 4.72B² / 5.246B = 421.4B + 10.6B = 432.0B.
+- Revenue at 4.72B sold × 100 = 472B. Fixed cost 17.8B, marketing 1B. Profit ~21.2B before interest.
+- After interest (10.9B), equity impact ~+10.3B per quarter.
+- The 90% cap with momentum guard prevents Q28-style −26B losses while capturing 260M more baskets per quarter than the 85% cap.
+
+**Version comparison rationale:**
+- Version 18 used 85% cap (4.46B). This version uses 90% (4.72B) with momentum guard.
+- Q25–Q27 proved demand consistently exceeds 4.7B, making the 85% cap too conservative.
+- Q28 proved 100% capacity is too aggressive. 90% is the sweet spot.
+- The momentum guard addresses the core weakness of version 18 (too conservative) without repeating version 16's mistake (flat 10% haircut that penalizes stable/growing demand).
+- Net expected improvement: capturing ~1.6B more profit per quarter from higher production while preventing overproduction through adaptive haircuts.

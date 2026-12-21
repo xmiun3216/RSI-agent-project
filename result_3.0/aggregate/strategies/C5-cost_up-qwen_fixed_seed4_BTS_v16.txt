@@ -1,0 +1,53 @@
+**STRATEGY (Version 16):**
+
+**Core setting: Price 103, Quantity 4,500,000,000, Marketing 0.**
+
+This is the proven best configuration. At price 103 with 4.5B production:
+- MC = 94.88 + 5.00 × 4.5/7.306 = 97.96 VND/basket
+- Margin = 103 - 97.96 = 5.04 VND/basket
+- Q21 result: demand 4.49B, sold 4.5B, profit -8.0B
+- Q22 result: demand 4.98B, sold 4.5B, profit -8.0B
+- Both quarters were the best results ever achieved
+
+**Why not 105:** Q23 at price 105 saw demand collapse to 2.97B (down 33% from 4.5B at price 103). The demand curve is steep between 103 and 105. Price 105 is too far above competitors (avg 98.5) and destroys volume.
+
+**Why not 97:** Version 13 tried price 97 with 6.5B production and lost badly. At 97 with 6.5B, MC=99.33, margin is only 0.36 — barely covers variable costs, let alone fixed costs.
+
+**Adaptive rules for quantity:**
+
+1. **Default: produce 4,500,000,000.** This matches demand at price 103 (4.5-5.0B range observed).
+
+2. **If demand exceeded 4.8B for two consecutive quarters** (indicating sustained excess demand), increase production to 5,000,000,000. At 5.0B: MC = 94.88 + 5.00 × 5.0/7.306 = 98.30, margin = 4.70. Still profitable per basket, and captures unmet demand.
+
+3. **If demand dropped below 3.8B for two consecutive quarters** (indicating demand weakness), reduce production to 4,000,000,000. At 4.0B: MC = 97.62, margin = 5.38. Higher margin per basket compensates for lower volume.
+
+4. **Never produce below 3.5B or above 5.5B.** Below 3.5B, fixed costs dominate. Above 5.5B, MC rises too much (98.64+) and inventory risk increases.
+
+**Adaptive rules for price:**
+
+1. **Default: price 103.** Proven to generate 4.5-5.0B demand with positive margin.
+
+2. **Test price 104 only if profit at 103 exceeds -5B for two consecutive quarters.** At 104 with 4.5B production: MC=97.96, margin=6.04. If demand holds at 4.0B+, operating profit = 6.04 × 4.0B - 37.6B = -13.4B, which is better than -14.9B at 103. But if demand drops below 3.5B, revert immediately to 103.
+
+3. **Never exceed price 104.** Q23 proved 105 destroys demand. The cliff is between 103 and 105.
+
+4. **Never go below 100.** At 100 with 4.5B: margin = 2.04, operating = 2.04 × 4.5B - 37.6B = -28.4B. Much worse than -14.9B at 103.
+
+**Marketing: 0 VND. Always.**
+
+Marketing has not been tested at price 103 with 4.5B production. Given the firm's structural losses, spending on marketing would only worsen the loss unless it generates enough additional demand to improve margin significantly. With demand already near production capacity at 103, marketing cannot help — we're already selling everything we produce.
+
+**Quarterly procedure:**
+1. Check last quarter's demand and profit.
+2. If demand > 4.8B and profit > -10B: consider increasing production to 5.0B next quarter.
+3. If demand < 3.8B: reduce production to 4.0B next quarter.
+4. If profit > -5B for two consecutive quarters at 103: test price 104 next quarter.
+5. If profit < -15B at 103: investigate whether demand has shifted; consider price 101 as fallback.
+6. Default every quarter: price 103, quantity 4.5B, marketing 0.
+
+**Why this improves grade:**
+- Q21-Q22 at price 103/4.5B yielded -8.0B per quarter (best ever)
+- Q23-Q24 at price 105/4.0B yielded -81.3B and +22.1B (volatile, worse average)
+- Reverting to 103/4.5B should yield ~-8B per quarter in replay
+- The adaptive rules provide upside if demand is stronger than expected, and downside protection if demand weakens
+- Grade should improve from -22.6B to approximately -8B to -15B per quarter

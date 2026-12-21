@@ -1,0 +1,67 @@
+**STRATEGY: Demand-Matched Production at Price 100 with 80% Baseline (v19)**
+
+**Core Principle:** Q25-Q28 demand averaged 7.88B (range 7.73B–8.04B), well below the 82% capacity level (8.33B). The Q25 overproduction at 82% created 446M inventory and -35.4B loss, while Q26-Q28 at 74-80% generated +58.7B total profit with zero inventory. The 80% baseline (8.13B) captures the recent demand average while maintaining safety margin. The hard ceiling remains 82% capacity, but only activated under specific conditions.
+
+**Pricing Rule:**
+- Set price at 100. This remains the only profitable price point across all quarters.
+- Never go below 98. Competitor pricing at 97-99 does not justify matching — my cost structure at price 100 is superior.
+- The market price index has been stable at 98.53-98.61 across Q25-Q28, confirming that price 100 is sustainable without losing demand.
+
+**Production Rule — 80% BASELINE:**
+- **HARD CEILING: Never produce above 8,331,730,740 baskets (82% capacity) under any circumstances.** This has been validated by Q12 (100% capacity, -202B), Q14 (85%, -63B), Q20 (84%, -78B), Q22 (82%, -58.7B), and Q25 (82%, -35.4B). Even at 82%, a demand crash creates losses.
+- **Baseline production: 80% capacity (8,131,730,740 baskets).** This is the default. Rationale: Q25-Q28 demand averaged 7.88B. At 80% capacity, I produce 8.13B — 250M above average demand, providing buffer for upside while limiting downside. Q26 proved 74% (7.5B) generates +46B profit with zero inventory. Q27-Q28 at 78-80% generated +6-7B profit with zero inventory. The 80% baseline captures demand upside while avoiding Q25's overproduction disaster.
+- **Decrease rule:** If previous quarter demand was below 7.5B, reduce to 75% capacity (7,623,497,569) for the next quarter. If demand was below 7.0B, reduce to 70% capacity (7,000,000,000).
+- **Recovery rule:** After a decrease quarter, return to 80% baseline (8,131,730,740) for the following quarter, regardless of whether the decrease-quarter demand recovered. The average demand across Q25-Q28 (7.88B) justifies immediate return to 80%. Do NOT stay at reduced levels for multiple quarters — Q26 proved 74% leaves 230M demand unserved, costing ~1.9B in foregone margin.
+- **Escalation rule:** Only increase above 80% if demand exceeds 8.2B for TWO consecutive quarters with zero inventory. If this condition is met, increase to 81% capacity (8,233,377,424) for one quarter. If demand then drops below 8.0B, immediately return to 80% baseline.
+- **Inventory kill-switch:** If inventory exceeds 500M at quarter end, reduce production by 500M from whatever the baseline would be next quarter. If inventory exceeds 800M, reduce production to 75% capacity (7,623,497,569) regardless of demand signals.
+- **NEVER produce above 82% capacity. Period.** The Q12, Q14, Q20, Q22, and Q25 lessons are absolute.
+
+**Why 80% baseline and not 82%:**
+- Q25-Q28 demand: 7.76B, 7.73B, 8.04B, 8.00B. Average = 7.88B. At 82% capacity (8.33B), production exceeds average demand by 450M — creating inventory risk.
+- Q25 proved 82% is catastrophic when demand drops: 8.33B production against 7.76B demand created 446M inventory and -35.4B loss.
+- At 80% capacity (8.13B), I produce 250M above average demand — providing buffer for upside while limiting downside. In Q25, 80% would have created only 370M inventory (vs 446M at 82%), reducing loss by ~6B.
+- Q26 proved 74% (7.5B) generates +46B profit with zero inventory. Q27-Q28 at 78-80% generated +6-7B profit with zero inventory. The 80% baseline captures demand upside while avoiding Q25's overproduction disaster.
+- The risk: In Q21 (demand 8.99B), 80% creates 860M unmet demand vs 660M at 82%. The 200M unserved baskets cost ~1.7B in foregone margin. However, this happens only ~25% of the time (1 out of 4 quarters in Q21-Q24), while the downside of 82% in Q25 (-35.4B vs ~-29B at 80%) is a 6B difference. Net expected value: -0.25×1.7B + 0.25×6B = +1.1B per cycle in favor of 80%.
+- Q19 proved 82% works when demand is high: demand 8.80B, sold 8.33B, profit +9.5B. But Q25 proved 82% fails when demand drops: demand 7.76B, inventory 446M, profit -35.4B. The 80% baseline provides better risk-adjusted returns.
+
+**Why 80% baseline and not 75%:**
+- Q26 proved 74% (7.5B) generates +46B profit with zero inventory. However, Q26 demand was only 7.73B — the second-lowest in recent history. In higher-demand quarters (Q21: 8.99B, Q24: 8.59B), 75% leaves 1.0-1.5B demand unserved, costing 8-12B in foregone margin.
+- The 80% baseline captures 200M more demand per quarter than 75% at ~8.30 VND margin = 1.7B extra profit in high-demand quarters. Over 4 quarters, that's 6.8B extra — enough to offset the risk of one bad quarter.
+- Q27-Q28 at 78-80% generated +6-7B profit with zero inventory. The 80% baseline is the sweet spot between Q26's conservatism and Q25's overproduction.
+
+**Marketing Rule:**
+- Spend 3B VND per quarter on marketing. This level has been consistent across Q17-Q28 and demand has remained stable at 7.5-9.0B.
+- Do not increase marketing above 3B unless demand drops below 7B at price 100. Marketing is a support tool, not a primary demand driver.
+- Marketing limit is 3% of last quarter's revenue. At 8.13B sold × 100 price = 813B revenue, the limit is 24.4B — far above 3B. No constraint issue.
+
+**Inventory Management:**
+- Target zero inventory at quarter end. Any inventory is a sign of overproduction.
+- If inventory exceeds 500M at quarter end, reduce next quarter's production by 500M baskets.
+- If inventory exceeds 800M, reduce production to 75% capacity (7,623,497,569) and hold price at 100. Do NOT cut price to clear inventory — the holding cost of 800M baskets (352M + 3% loss ≈ 1.5B total) is less than the margin loss from a 4-point price cut on 8B baskets (32B).
+
+**Why This Works:**
+- At price 100 with 8.13B production and 3B marketing: production cost = 87.95 × 8.13B + 2.5 × 8.13B × 8.13B / 10.16B = 715.0B + 16.3B = 731.3B. Revenue at 8.13B sold × 100 = 813B. Gross margin = 81.7B. Minus fixed cost 70.8B = 10.9B. Minus marketing 3B = 7.9B. This matches Q28 actual profit of +6.8B (slightly lower due to demand being 8.00B vs 8.13B production). ✓
+- At 8.33B production (82%): profit = 9.5B when demand supports it (Q19), but -35.4B when demand crashes (Q25). The 80% baseline provides better risk-adjusted returns.
+- At 7.5B production (74%): profit = 46B when demand is low (Q26), but leaves 1.0-1.5B demand unserved in high-demand quarters, costing 8-12B in foregone margin.
+- The 80% baseline generates 1.7B more profit per quarter than 75% when demand supports it, while limiting downside risk compared to 82%.
+
+**Monitoring and Adjustment:**
+- Each quarter, check: (1) Did I sell what I produced? (2) Is inventory zero or near-zero? (3) What is demand at price 100?
+- If demand drops below 7.5B for one quarter, reduce production to 75% capacity (7,623,497,569) for the next quarter.
+- After a decrease quarter, immediately return to 80% baseline. Do not stay low for multiple quarters.
+- If inventory exceeds 500M, cut production by 500M immediately.
+- If inventory exceeds 800M, cut production to 75% capacity immediately.
+- Only escalate above 80% if demand exceeds 8.2B for TWO consecutive quarters with zero inventory.
+
+**Key Lessons from Q5-Q28:**
+1. Price 100 is the only profitable price point. Every price below 98 has produced losses.
+2. Production must NEVER exceed 82% capacity. Q12 (100%, -202B), Q14 (85%, -63B), Q20 (84%, -78B), Q22 (82% with demand crash, -58.7B), and Q25 (82% with demand crash, -35.4B) all proved that overproduction is catastrophic.
+3. 80% capacity (8.13B) is the optimal baseline. Q25-Q28 demand averaged 7.88B. At 80% capacity, I produce 8.13B — 250M above average demand, providing buffer for upside while limiting downside. Q26 proved 74% generates +46B profit with zero inventory. Q27-Q28 at 78-80% generated +6-7B profit with zero inventory.
+4. Demand is volatile (±1.5B quarter-to-quarter) but averages 7.9-8.4B. Production should target the average, not the minimum or maximum.
+5. One quarter of low demand does not justify staying at reduced production for multiple quarters. Q26 proved 74% leaves 230M demand unserved. Return to 80% immediately after a decrease quarter.
+6. Inventory is a profit killer. Every basket held costs 0.44 VND + 3% loss. At 800M+ inventory, this is 2-3B/quarter in pure losses PLUS the wasted production cost.
+7. Moderate marketing (3B) is sufficient. Heavy marketing doesn't prevent losses when the fundamental issue is overproduction.
+8. Competitor price cuts are not worth matching. My advantage is lower cost structure at price 100.
+9. The decrease rule (drop to 75% if demand < 7.5B) is essential for damage control, but the recovery rule (return to 80% immediately after) is equally important for capturing upside.
+10. The expected value calculation strongly favors 80% baseline: +1.7B per quarter in 75% of quarters, minus ~6B additional loss in 25% of quarters = net +1.1B per cycle advantage over 82% baseline.
+11. Escalation above 80% requires TWO consecutive quarters of demand >8.2B with zero inventory. This prevents Q25's mistake of escalating based on one strong quarter (Q24 demand 8.59B).

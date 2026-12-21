@@ -1,0 +1,31 @@
+---
+
+**STRATEGY:**
+
+**PRICING RULE:**
+Set price at 98. This is the confirmed optimal price. At 98, demand (4.66B) exceeds capacity (4.64B), meaning every basket produced will be sold. At 97, profit was +91.5B (boosted by inventory drawdown). At 98, profit was +14.1B with full production. At 99, profit crashed to -29.4B because demand dropped 500M below capacity. The demand cliff is between 98 and 99. NEVER raise price above 98. NEVER lower price below 97. Price 98 is the ceiling where demand still covers capacity — any higher and unsold inventory destroys profitability.
+
+**QUANTITY RULE:**
+Always produce at full capacity (K = 4,643,570,530). Fixed costs of 58.9B are paid regardless of production level. At price 98 with full capacity, demand exceeds capacity, so all baskets sell. Reducing production (as done in Q5 and Q8) sacrifices revenue without reducing fixed costs. The only exception: if inventory at quarter start exceeds 1B baskets, reduce production by that excess to avoid excessive holding costs (0.406/basket/quarter) and 3% inventory loss.
+
+**MARKETING RULE:**
+Spend ZERO on marketing. Across all quarters tested, marketing has never been the binding constraint. At price 98 with zero marketing, demand naturally exceeds capacity. Marketing spend only reduces profit. If demand ever falls below 4.0B at price 98 (which would indicate a market shift), introduce marketing at 10% of the cap and observe. Otherwise, zero marketing is optimal.
+
+**INVENTORY MANAGEMENT:**
+If inventory exceeds 500M at quarter start, reduce production by that excess amount. Holding costs (0.406/basket/quarter) and 3% loss per quarter make excess inventory expensive. However, at price 98 with full capacity production, inventory should remain near zero since demand exceeds capacity.
+
+**PROFIT MAXIMIZATION LOGIC:**
+The firm's profit formula is: (price × sold) - (81.26 × q + 2.5 × q²/K) - 58.9B - holding costs. At price 98 with full capacity:
+- Revenue: 98 × 4.64B = ~455B
+- Production cost: 81.26 × 4.64B + 2.5 × 4.64B = ~377B + 11.6B = ~389B
+- Fixed cost: 58.9B
+- Expected profit: ~455B - 389B - 58.9B = ~7B (before inventory effects)
+
+The key insight: at price 98, demand exceeds capacity, so we sell everything we produce. This maximizes the contribution margin over fixed costs. Lower prices (97) reduce per-unit margin. Higher prices (99+) reduce demand below capacity, creating unsold inventory and massive losses.
+
+**QUARTER-BY-QUARTER RULES:**
+- Maintain price 98 and full capacity production every quarter unless inventory exceeds 1B.
+- If inventory exceeds 1B at quarter start, reduce production by the excess amount for one quarter, then return to full capacity.
+- Do NOT experiment with prices. The demand curve is well-mapped: 97 works, 98 works optimally, 99 fails. There is no benefit to testing other prices.
+- Do NOT reduce production below capacity unless managing excess inventory. Reduced production was a mistake in Q5 and Q8 that sacrificed revenue.
+- Track profit: if two consecutive quarters show profit below 5B at price 98 with full capacity, investigate whether market conditions have shifted (check market price index). If market price index drops below 97, consider reducing price to 97.

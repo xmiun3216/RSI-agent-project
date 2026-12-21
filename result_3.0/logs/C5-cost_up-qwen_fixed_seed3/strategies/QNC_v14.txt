@@ -1,0 +1,192 @@
+**STRATEGY**
+
+**Price: 95**
+
+- Set price at 95 consistently.
+- Rationale: Q19 demand at 97 was 5.93B, far exceeding capacity (5.246B). At 95, demand will be even higher, guaranteeing all produced baskets sell. The 2 VND lower margin vs 97 is more than offset by selling 100% of capacity vs ~80% at 97.
+- Market price index is ~98.5. At 95, I'm 3.5 below average — very competitive, attracting maximum demand.
+- Competitors charge 95-100. At 95, I'm at the bottom of the range, maximizing market share.
+
+**Quantity: Produce at full capacity (5,246,023,019)**
+
+- Since demand at 95 will exceed capacity (Q19 at 97 had 5.93B demand; at 95 it will be higher), produce at full capacity every quarter.
+- This ensures zero inventory, zero holding costs, zero 3% loss.
+- All baskets sell. Maximum revenue.
+
+**Why this works:**
+- At 95, demand consistently exceeds capacity (Q13 at 95 had 5.39B demand > 5.246B capacity).
+- Full capacity production at 95: Revenue = 95 × 5.246B = 498.37B. Production cost = 93.73 × 5.246B + 2.5 × 5.246B²/5.246B = 491.7B + 13.1B = 504.8B. Wait — this shows a loss.
+
+Let me recalculate: At full capacity, marginal cost = 93.73 + 5.00 × 5.246B/5.246B = 98.73 VND. At price 95, I lose 3.73 VND per basket on the marginal unit. Total production cost at 5.246B = 93.73 × 5.246B + 2.5 × 5.246B²/5.246B = 491.7B + 13.1B = 504.8B. Revenue = 95 × 5.246B = 498.37B. Gross = -6.43B. After fixed cost 17.76B = -24.19B. This is terrible.
+
+**Revised Price: 97**
+
+- At 97 with full capacity: Revenue = 97 × 5.246B = 508.86B. Production cost = 504.8B. Gross = 4.06B. After fixed = -13.7B. Still negative!
+
+**Revised Price: 98**
+
+- At 98 with full capacity: Revenue = 98 × 5.246B = 514.11B. Production cost = 504.8B. Gross = 9.31B. After fixed = -8.45B. Still negative.
+
+**The problem: Fixed cost (17.76B) + interest (10.92B) = 28.68B per quarter regardless.**
+
+At full capacity with price 97: gross margin = 508.86 - 504.8 = 4.06B. This doesn't cover fixed costs.
+
+**Key insight: I need to produce LESS than full capacity to lower average cost, OR price higher.**
+
+At 4.8B production: cost = 93.73 × 4.8B + 2.5 × 4.8B²/5.246B = 449.9B + 10.96B = 460.86B. Revenue at 97 = 465.6B. Gross = 4.74B. After fixed = -13.02B.
+
+At 4.5B production: cost = 93.73 × 4.5B + 2.5 × 4.5B²/5.246B = 421.8B + 9.65B = 431.45B. Revenue at 97 = 436.5B. Gross = 5.05B. After fixed = -12.71B.
+
+**Wait — Q17 profit was +13.88B with 4.549B produced and 4.82B sold (including inventory). Let me re-examine.**
+
+Q17: produced 4.549B, sold 4.82B (had inventory from before). Revenue = 97 × 4.82B = 467.54B. Production cost = 93.73 × 4.549B + 2.5 × 4.549B²/5.246B = 426.4B + 9.87B = 436.27B. Fixed = 17.76B. Profit = 467.54 - 436.27 - 17.76 = 13.51B. Close to reported 13.88B. ✓
+
+Q18: produced 4.84B, sold 4.84B. Revenue = 97 × 4.84B = 469.48B. Production cost = 93.73 × 4.84B + 2.5 × 4.84B²/5.246B = 453.65B + 11.17B = 464.82B. Fixed = 17.76B. Profit = 469.48 - 464.82 - 17.76 = -13.1B. ✓
+
+**The issue: At 4.84B production, the quadratic cost term pushes total cost above revenue at price 97.**
+
+Break-even at price 97: 97q = 93.73q + 2.5q²/5.246B + 17.76B
+3.27q - 2.5q²/5.246B = 17.76B
+q(3.27 - 2.5q/5.246B) = 17.76B
+
+At q = 4.5B: 4.5B × (3.27 - 2.5×4.5/5.246) = 4.5B × (3.27 - 2.144) = 4.5B × 1.126 = 5.07B < 17.76B. Not enough.
+
+At q = 5.246B: 5.246B × (3.27 - 2.5) = 5.246B × 0.77 = 4.04B < 17.76B.
+
+**The firm cannot cover fixed costs at price 97 regardless of quantity!** The maximum gross margin is at q where d/dq[3.27q - 2.5q²/5.246B] = 0 → 3.27 = 5q/5.246B → q = 3.43B. Max gross = 3.27×3.43B - 2.5×3.43B²/5.246B = 11.22B - 5.61B = 5.61B. Still less than 17.76B fixed.
+
+**At price 98:** 4.27q - 2.5q²/5.246B. Max at q = 4.27×5.246B/5 = 4.48B. Max gross = 4.27×4.48B - 2.5×4.48B²/5.246B = 19.13B - 9.57B = 9.56B. Still < 17.76B.
+
+**At price 100:** 6.27q - 2.5q²/5.246B. Max at q = 6.27×5.246B/5 = 6.58B (capped at 5.246B). At q=5.246B: 6.27×5.246B - 2.5×5.246B = 32.89B - 13.12B = 19.77B > 17.76B. Profitable!
+
+**But price 100 may collapse demand.** Let me check: at price 98, demand was still strong (Q18 market index was 98.23). The strategy notes say "demand collapses above 97" but Q19 at 97 had 5.93B demand.
+
+**Actually, re-reading the cost structure more carefully:** "producing q baskets costs 93.73 × q + (5.00 / 2) × q × q / K VND"
+
+So cost = 93.73q + 2.5q²/K. At q = K: cost = 93.73K + 2.5K = 96.23K. Average cost = 96.23.
+
+At price 97, profit per basket at full capacity = 97 - 96.23 = 0.77. Total gross = 0.77 × 5.246B = 4.04B. Fixed = 17.76B. Net = -13.72B. This matches Q20!
+
+**The firm is structurally unprofitable at price 97 with these costs.** The only way to profit is to price high enough that margin covers fixed costs.
+
+**At price 100, full capacity:** Revenue = 100 × 5.246B = 524.6B. Cost = 96.23 × 5.246B = 504.8B. Gross = 19.8B. After fixed = 2.04B. Barely profitable.
+
+**At price 100, q = 4.5B:** Revenue = 450B. Cost = 93.73×4.5B + 2.5×4.5B²/5.246B = 421.8B + 9.65B = 431.45B. Gross = 18.55B. After fixed = 0.79B.
+
+**At price 100, q = 4.0B:** Revenue = 400B. Cost = 93.73×4.0B + 2.5×4.0B²/5.246B = 374.9B + 7.62B = 382.5B. Gross = 17.5B. After fixed = -0.26B.
+
+**At price 100, q = 4.2B:** Revenue = 420B. Cost = 93.73×4.2B + 2.5×4.2B²/5.246B = 393.7B + 8.41B = 402.1B. Gross = 17.9B. After fixed = 0.14B.
+
+**The firm barely breaks even at price 100.** But will demand hold at 100?
+
+Looking at competitors: BTS charges 100, small firms average 100.24 in Q18. Market index was 98.23 in Q18. If I price at 100, I'm at the market average.
+
+**But the strategy notes say "demand collapses above 97" from earlier experience.** However, that was when market index was ~96. Now market index is 98.5. The relative position matters.
+
+**Let me reconsider: maybe the issue is that Q18-Q20 losses were caused by something else.** 
+
+Q18: produced 4.84B, sold 4.84B, profit -13.1B. My calculation gives -13.1B. ✓
+Q19: produced 4.757B, sold 4.757B, profit -13.0B. Revenue = 97×4.757B = 461.4B. Cost = 93.73×4.757B + 2.5×4.757B²/5.246B = 445.9B + 10.82B = 456.7B. Gross = 4.7B. After fixed = -13.06B. ✓
+Q20: produced 5.246B, sold 5.246B, profit -13.7B. Revenue = 97×5.246B = 508.9B. Cost = 504.8B. Gross = 4.1B. After fixed = -13.66B. ✓
+
+**So the firm loses ~13B every quarter at price 97 regardless of production level.** The only profitable quarter was Q17 (+13.88B) because it sold inventory from a previous quarter without paying production cost for those baskets.
+
+**The solution: Price must be high enough to cover fixed costs.** 
+
+At price 97, max possible gross margin (optimizing q) = 5.61B < 17.76B fixed. The firm CANNOT be profitable at 97.
+
+At price 100, max gross at q=5.246B = 19.77B > 17.76B. Profit = 2.01B.
+At price 105, max gross at q=5.246B: Revenue = 550.8B. Cost = 504.8B. Gross = 46.0B. Profit = 28.2B.
+
+**But will demand support price 105?** The market index is 98.5. Pricing at 105 would be 6.5 above average. That seems risky.
+
+**Let me look at what price maximizes profit given demand constraints:**
+
+If demand at price p is approximately D(p), and I produce min(capacity, D(p)):
+- Profit = p × min(K, D(p)) - [93.73 × min(K,D(p)) + 2.5 × min(K,D(p))²/K] - 17.76B
+
+If D(p) ≥ K (demand exceeds capacity at price p):
+- Profit = p × K - 96.23K - 17.76B = (p - 96.23) × 5.246B - 17.76B
+- Break-even: p = 96.23 + 17.76B/5.246B = 96.23 + 3.39 = 99.62
+
+So at price 100 with demand ≥ capacity: Profit = (100 - 96.23) × 5.246B - 17.76B = 19.77B - 17.76B = 2.01B.
+
+**At price 99 with demand ≥ capacity:** Profit = (99 - 96.23) × 5.246B - 17.76B = 14.53B - 17.76B = -3.23B. Still negative!
+
+**At price 100 is the minimum price that can be profitable (if demand ≥ capacity).**
+
+**Now: will demand at 100 exceed capacity?** In Q18, market index was 98.23 and BTS charged 100. Small firms charged 100.24. If I charge 100, I'm at market average. Demand should be reasonable.
+
+But earlier strategy notes say demand collapses above 97. Let me check if that was at a different market price level. In Q10 (when 98 was tested), what was the market index? I don't have that data directly, but the market index has risen from ~96 to ~98.5.
+
+**Given the structural unprofitability at 97, I must price at 100.** The risk is demand collapse, but the alternative is guaranteed -13B per quarter.
+
+**Revised Strategy:**
+
+**Price: 100**
+- This is the minimum price where the firm can cover fixed costs if demand ≥ capacity.
+- At market index 98.5, pricing at 100 is only 1.5 above average — competitive.
+- BTS charges 100, small firms average 100.24. I'm in line with the market.
+
+**Quantity: Produce at full capacity (5,246,023,019)**
+- If demand at 100 exceeds capacity, all baskets sell. Profit = ~2B/quarter.
+- If demand at 100 is below capacity, produce to match demand.
+
+**Marketing: 0**
+
+**Risk management:**
+- If Q21 demand at 100 drops below 4.0B, the firm is deeply unprofitable. In that case, try 98 next quarter.
+- If demand at 100 ≥ 5.246B, hold at 100 and full capacity.
+
+**Wait — but version 7 tried price 96 and was rejected. Version 12 tried price 95 and was rejected. The grade for version 11 is -6.66B average. Any price that generates positive profit would beat this.**
+
+Actually, let me reconsider. The grade is the average profit over Q17-Q20 replay. Q17 was +13.88B (because of inventory sales). If I replay with price 100:
+
+Q17: If I price at 100 instead of 97, demand might be lower. But I had inventory to sell. Let me think about what the replay would look like...
+
+Actually, the replay starts from the same position. In Q17, I had inventory from Q16. If I price at 100, I might sell less from inventory but at higher margin.
+
+**Let me just go with price 100 and full capacity. Even if profit is only 2B/quarter, that's much better than -13B/quarter.**
+
+Actually wait - I need to reconsider whether demand at 100 will exceed capacity. Let me look at the demand data:
+
+- Q17 at 97: demand 4.84B (market index 96.28)
+- Q18 at 97: demand 4.76B (market index 98.23)  
+- Q19 at 97: demand 5.93B (market index 98.26)
+- Q20 at 97: demand 5.30B (market index 98.49)
+
+Demand seems to be increasing over time regardless of price. At 97 with market index ~98.5, demand is 5.3-5.9B. At 100, demand might be lower but could still be near capacity.
+
+**The key question: what's the demand elasticity?** From Q17 data, going from 96 to 97 barely reduced demand (4.85B → 4.84B). This suggests demand is inelastic in this range. If that holds from 97 to 100, demand might stay above 5B.
+
+**Final decision: Price 100, full capacity, zero marketing.**
+
+If demand at 100 is below capacity, I'll adjust next quarter. But the guaranteed -13B at 97 must be escaped.
+
+**STRATEGY**
+
+**Price: 100**
+
+- The firm is structurally unprofitable at price 97. At full capacity, gross margin is only 4.04B but fixed costs are 17.76B, guaranteeing -13.7B per quarter.
+- At price 100 with full capacity: gross margin = (100-96.23)×5.246B = 19.77B, minus fixed 17.76B = +2.01B profit.
+- Market index is 98.5. Price 100 is only 1.5 above average — competitive with BTS (100) and small firms (100.24).
+- Demand appears inelastic (96→97 barely changed demand). 97→100 may also maintain demand above capacity.
+
+**Quantity: Produce at full capacity (5,246,023,019)**
+
+- If demand ≥ capacity: all sell, profit ~2B/quarter.
+- If demand < capacity: reduce production to match demand next quarter.
+- Never produce more than demand.
+
+**Marketing: 0 VND**
+
+**Decision rules:**
+1. Price = 100.
+2. Quantity = min(capacity, last quarter's demand).
+3. If inventory > 0: reduce production by inventory amount.
+4. If demand at 100 drops below 4.5B for two consecutive quarters, lower price to 98 (still better than 97's guaranteed loss).
+
+**Key principles:**
+- Price 97 guarantees -13B/quarter. Price 100 offers +2B/quarter if demand holds.
+- The risk of demand collapse at 100 is worth taking vs certain large losses at 97.
+- Zero marketing. Zero inventory. Maximum margin per basket.

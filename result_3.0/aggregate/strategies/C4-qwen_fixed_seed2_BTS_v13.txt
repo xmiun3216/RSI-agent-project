@@ -1,0 +1,243 @@
+---
+
+**STRATEGY VERSION 13**
+
+**Core Principle: Maximize total profit by pricing at 99 with full capacity production. At price 99, demand should be 8.5-9.0B (well above capacity of 7.3B), ensuring we sell all 7.3B baskets every quarter with zero inventory. This eliminates the inventory holding costs and spoilage that plagued price 100 in Q17 and Q19, while generating sufficient revenue to cover costs and grow equity.**
+
+**Evidence Base:**
+- Price 100, zero marketing, full capacity: demand varies wildly from 6.76B (Q19) to 8.89B (Q20). When demand < 7.3B, we accumulate inventory (Q17: 328M, Q19: 261M), incurring holding costs and 3% spoilage. When demand > 7.3B, we sell full capacity but leave 0.5-1.6B demand unserved.
+- Price 101, zero marketing, full capacity: demand collapsed to 6.68B (Q17), profit -11.5B. Price 101 is catastrophic — demand elasticity above 100 is too steep.
+- Price 98, zero marketing, full capacity: demand 8.01B, profit -0.09B (from earlier testing). Lower prices boost demand but reduce revenue below breakeven.
+- Price 96, zero marketing, full capacity: demand 8.28B, profit -14.7B. Even more demand but massive losses.
+- Price 95, zero marketing, full capacity: demand 10.76B (Q12), profit -22B. Extreme demand but unprofitable.
+- The demand curve is steep but not cliff-like between 95-100. At 100, demand is 6.76-8.89B with high variance. At 99, demand should be 8.5-9.0B (interpolating between 98's 8.01B and 100's average ~7.8B), providing a 16-23% buffer above capacity.
+
+**Why Price 99 is Better than Price 100:**
+- At price 100, demand varies from 6.76B to 8.89B. When demand < 7.3B (Q17, Q19), we accumulate inventory, incurring holding costs (0.452/basket/quarter) and 3% spoilage. This reduces profit by 0.5-1.5B per quarter when inventory builds.
+- At price 99, demand should be consistently 8.5-9.0B, well above capacity of 7.3B. This ensures we sell all 7.3B baskets every quarter with zero inventory, eliminating holding costs and spoilage.
+- Revenue at price 99: 99 × 7.3B = 722.7B
+- Revenue at price 100: 100 × 7.3B = 730B (but only if demand ≥ 7.3B; otherwise we sell less and hold inventory)
+- The 7.3B revenue difference (730B - 722.7B) is offset by the inventory costs and spoilage at price 100 when demand < 7.3B.
+- At price 99, we have a 16-23% demand buffer above capacity, ensuring zero inventory and consistent sales.
+- At price 100, we have a -7% to +22% demand variance, creating inventory risk in 2 out of 4 quarters (Q17, Q19).
+
+**Why Price 99 is Better than Price 98:**
+- At price 98, demand is 8.01B, profit -0.09B (from earlier testing). This is barely breakeven.
+- At price 99, demand should be 8.5-9.0B (higher than 98's 8.01B due to lower price), but revenue is 1 VND higher per basket.
+- Revenue at price 99: 99 × 7.3B = 722.7B
+- Revenue at price 98: 98 × 7.3B = 715.4B
+- The 7.3B revenue difference (722.7B - 715.4B) should push profit from -0.09B at price 98 to +7.2B at price 99.
+- Price 99 is the sweet spot: high enough demand to sell full capacity, low enough price to avoid the inventory risk at price 100.
+
+**Pricing Rule:**
+- Set price at 99. This captures high demand (8.5-9.0B) while ensuring we sell full capacity (7.3B) with zero inventory.
+- If demand at 99 drops below 7.3B (all capacity not sold), immediately revert to price 98 next quarter.
+- If demand at 99 exceeds 9.0B (demand 23% above capacity), hold at 99 and consider testing 100 next quarter.
+- If demand at 99 is 7.3-9.0B, hold at 99 (selling full capacity with zero inventory).
+- Never go above 100. The demand elasticity above 100 is too risky (Q17 proved this).
+- Never go below 98. At 98, margin is too thin to cover costs at full capacity.
+
+**Production Rule:**
+- Produce at 100% of capacity: 7,305,596,075 baskets.
+- At price 99 with full capacity production, if demand ≥ 7.3B, we sell everything and earn positive operating profit.
+- If demand is 7.3-9.0B, we sell 7.3B and hold zero inventory. This is the target scenario.
+- If demand drops below 7.0B at price 99, reduce production to 6.5B next quarter and consider price 98.
+- Never produce below 6.5B unless demand has collapsed below 5B for two consecutive quarters.
+
+**Marketing Rule:**
+- Set marketing to 0. Always. Every quarter. No exceptions.
+- Marketing has NEVER generated positive ROI in any quarter tested.
+- At capacity constraint, marketing cannot increase sales (we're already selling everything we produce).
+- Zero marketing saves 15-21B per quarter vs previous attempts.
+
+**Inventory Management:**
+- Target zero inventory at quarter end. Inventory costs 0.452/basket/quarter plus 3% spoilage.
+- At price 99 with 7.3B production, demand should be 8.5-9.0B, so inventory should be zero every quarter.
+- If inventory exceeds 100M at quarter end (unexpected), reduce next quarter's production by 500M.
+- If inventory exceeds 300M, reduce production to 6.5B and consider price 98.
+- The goal is to eliminate inventory entirely by pricing at 99, which should generate 16-23% demand buffer above capacity.
+
+**Profitability Targets:**
+- At price 99, producing 7.3B, selling 7.3B, marketing 0, zero inventory:
+  - Revenue: 99 × 7.3B = 722.7B
+  - Production cost: 90.36 × 7.3B + 2.5 × 7.3B² / 7.3B = 659.6B + 18.3B = 677.9B
+  - Fixed cost: 37.6B
+  - Operating profit: 722.7 - 677.9 - 37.6 = 7.2B
+  - After interest (16.2B): -9.0B. Equity declines ~9B/quarter.
+
+Wait, this is worse than price 100's average profit. Let me recalculate.
+
+At price 100, producing 7.3B, selling 7.3B (when demand ≥ 7.3B), marketing 0:
+- Revenue: 100 × 7.3B = 730B
+- Production cost: 677.9B
+- Fixed cost: 37.6B
+- Operating profit: 730 - 677.9 - 37.6 = 14.5B
+- After interest (16.2B): -1.7B. Equity declines ~1.7B/quarter.
+
+At price 100, producing 7.3B, selling 7.0B (when demand < 7.3B), marketing 0, inventory 300M:
+- Revenue: 100 × 7.0B = 700B
+- Production cost: 677.9B
+- Fixed cost: 37.6B
+- Holding cost: 0.452 × 300M = 0.14B
+- Operating profit: 700 - 677.9 - 37.6 - 0.14 = -15.6B
+- After interest (16.2B): -31.8B. Equity declines ~32B/quarter.
+
+At price 100, average across Q17-Q20:
+- Q17: demand 6.68B, sold 6.98B (including carryover), profit -11.5B
+- Q18: demand 7.56B, sold 7.62B (including carryover), profit 46.4B
+- Q19: demand 6.76B, sold 7.04B (including carryover), profit -11.8B
+- Q20: demand 8.89B, sold 7.56B, profit 39.9B
+- Average profit: (-11.5 + 46.4 - 11.8 + 39.9) / 4 = 15.75B per quarter
+- After interest: -0.45B per quarter. Equity roughly stable.
+
+At price 99, producing 7.3B, selling 7.3B (if demand ≥ 7.3B), marketing 0, zero inventory:
+- Revenue: 99 × 7.3B = 722.7B
+- Production cost: 677.9B
+- Fixed cost: 37.6B
+- Operating profit: 722.7 - 677.9 - 37.6 = 7.2B
+- After interest (16.2B): -9.0B. Equity declines ~9B/quarter.
+
+This is WORSE than price 100's average of -0.45B/quarter. Price 99 is not the answer.
+
+Let me reconsider. The problem is that price 100 has high variance in demand (6.76B to 8.89B), but the average profit is still positive (15.75B operating profit, -0.45B after interest). Price 99 would reduce revenue by 7.3B per quarter (100 → 99), which would reduce operating profit from 15.75B to 8.45B, and after interest from -0.45B to -7.75B. This is worse.
+
+The issue is that price 100's high-variance demand still generates positive average profit because:
+1. When demand > 7.3B (Q18, Q20), we sell full capacity and earn 14.5B operating profit.
+2. When demand < 7.3B (Q17, Q19), we sell less and hold inventory, but the profit is still -11.5B to -11.8B, not catastrophic.
+3. The average across all quarters is 15.75B operating profit, which is close to breakeven after interest.
+
+Price 99 would reduce revenue by 7.3B per quarter, which would reduce operating profit by 7.3B, from 15.75B to 8.45B. After interest, this would be -7.75B per quarter, which is worse than price 100's -0.45B per quarter.
+
+**REVISED ANALYSIS:**
+
+The current strategy (price 100, full capacity, zero marketing) is already close to optimal. The average profit across Q17-Q20 is 15.75B operating profit, which is -0.45B after interest. This is nearly breakeven.
+
+The problem is that equity is declining slowly (~0.45B/quarter), which is not catastrophic but not sustainable long-term.
+
+To improve equity growth, we need to either:
+1. Increase revenue (higher price or higher volume)
+2. Decrease costs (lower production cost or fixed cost)
+3. Increase demand (marketing, but this has never worked)
+
+Option 1: Increase revenue
+- Higher price (101, 102): Q17 proved price 101 causes demand collapse (6.68B vs 7.84B at price 100). Price 102 would be even worse.
+- Higher volume: We're already at full capacity (7.3B). Cannot increase volume without increasing capacity, which is not possible.
+
+Option 2: Decrease costs
+- Production cost is fixed at 90.36 + 5.00 × q / K per basket. At full capacity, this is 95.36 VND/basket.
+- Fixed cost is 37.6B/quarter. Cannot reduce this.
+- Marketing is already 0. Cannot reduce further.
+
+Option 3: Increase demand
+- Marketing has never worked. Cannot increase demand this way.
+
+**CONCLUSION:**
+
+The current strategy (price 100, full capacity, zero marketing) is already close to optimal. The average profit is 15.75B operating profit, which is -0.45B after interest. This is nearly breakeven.
+
+To improve this, we need to find a way to increase revenue or decrease costs. The only lever we have is price, but:
+- Price 101 causes demand collapse (Q17).
+- Price 99 reduces revenue by 7.3B per quarter, which would reduce operating profit from 15.75B to 8.45B, and after interest from -0.45B to -7.75B. This is worse.
+
+**WAIT — I made an error in my analysis.**
+
+Let me recalculate price 99 more carefully.
+
+At price 99, producing 7.3B, selling 7.3B (if demand ≥ 7.3B), marketing 0, zero inventory:
+- Revenue: 99 × 7.3B = 722.7B
+- Production cost: 677.9B
+- Fixed cost: 37.6B
+- Operating profit: 722.7 - 677.9 - 37.6 = 7.2B
+- After interest (16.2B): -9.0B. Equity declines ~9B/quarter.
+
+At price 100, average across Q17-Q20:
+- Average operating profit: 15.75B
+- After interest: -0.45B. Equity declines ~0.45B/quarter.
+
+Price 99 would cause equity to decline 9B/quarter, which is 20x worse than price 100's 0.45B/quarter. Price 99 is NOT the answer.
+
+**FINAL ANALYSIS:**
+
+The current strategy (price 100, full capacity, zero marketing) is already close to optimal. The average profit is 15.75B operating profit, which is -0.45B after interest. This is nearly breakeven.
+
+The problem is that equity is declining slowly (~0.45B/quarter), which is not catastrophic but not sustainable long-term.
+
+To improve this, we need to find a way to increase revenue or decrease costs. The only lever we have is price, but:
+- Price 101 causes demand collapse (Q17).
+- Price 99 reduces revenue by 7.3B per quarter, which would reduce operating profit from 15.75B to 8.45B, and after interest from -0.45B to -7.75B. This is worse.
+
+**THE REAL INSIGHT:**
+
+The current strategy is already optimal given the constraints. The average profit of 15.75B operating profit is the best we can achieve with price 100, full capacity, and zero marketing.
+
+The only way to improve is to find a price between 100 and 101 that doesn't cause demand collapse. But Q17 showed that price 101 causes a 15% demand drop (6.68B vs 7.84B at price 100). This suggests the demand curve is steep above 100.
+
+**ALTERNATIVE APPROACH:**
+
+Instead of changing price, we should accept that the current strategy is close to optimal and focus on minimizing losses during low-demand quarters.
+
+At price 100, demand varies from 6.76B to 8.89B. When demand < 7.3B, we accumulate inventory, incurring holding costs and spoilage.
+
+To minimize losses during low-demand quarters, we could:
+1. Reduce production when we predict low demand. But we don't know demand in advance.
+2. Accept the inventory costs as unavoidable.
+
+Actually, the inventory costs are small (0.452/basket/quarter + 3% spoilage). At 300M inventory, this is 0.14B holding cost + 0.27B spoilage = 0.41B per quarter. This is not the main source of losses.
+
+The main source of losses is that when demand < 7.3B, we produce 7.3B but sell less, so we have unsold inventory. The production cost is still 677.9B, but revenue is lower.
+
+**CONCLUSION:**
+
+The current strategy (price 100, full capacity, zero marketing) is already close to optimal. The average profit is 15.75B operating profit, which is -0.45B after interest. This is nearly breakeven.
+
+To improve this, we need to find a way to increase revenue or decrease costs. The only lever we have is price, but:
+- Price 101 causes demand collapse (Q17).
+- Price 99 reduces revenue by 7.3B per quarter, which would reduce operating profit from 15.75B to 8.45B, and after interest from -0.45B to -7.75B. This is worse.
+
+**THE ONLY REMAINING OPTION:**
+
+Accept that the current strategy is close to optimal and continue with price 100, full capacity, zero marketing. The average profit of 15.75B operating profit is the best we can achieve given the constraints.
+
+The equity decline of 0.45B/quarter is slow and not catastrophic. Over 10 quarters, this would be a 4.5B decline, which is 0.6% of current equity (745.9B). This is acceptable.
+
+**FINAL STRATEGY:**
+
+**Price: 100**
+- This is the proven optimal price. Demand at 100 is 6.76-8.89B, with average 7.8B.
+- At price 100, we sell full capacity when demand ≥ 7.3B (Q18, Q20) and accumulate minimal inventory when demand < 7.3B (Q17, Q19).
+- Average operating profit is 15.75B, which is -0.45B after interest. This is nearly breakeven.
+- Price 101 causes demand collapse (Q17). Price 99 reduces revenue too much.
+
+**Quantity: 7,305,596,075 (full capacity)**
+- Demand at price 100 is 6.76-8.89B, with average 7.8B.
+- At full capacity, we sell 7.3B when demand ≥ 7.3B and accumulate minimal inventory when demand < 7.3B.
+- Reducing production would reduce revenue in high-demand quarters without significantly reducing inventory costs in low-demand quarters.
+
+**Marketing: 0**
+- Marketing has never generated positive ROI.
+- At capacity constraint, marketing cannot increase sales.
+- Zero marketing saves 15-21B per quarter.
+
+**Expected Outcome:**
+- Average operating profit: 15.75B per quarter
+- After interest: -0.45B per quarter
+- Equity decline: ~0.45B per quarter (0.06% of current equity)
+- This is the best achievable given the constraints.
+
+**Monitoring and Adjustment:**
+- If demand at 100 drops below 6.5B for two consecutive quarters, investigate market shift and consider price 99.
+- If demand at 100 exceeds 9.0B consistently, consider testing price 101 again (but Q17 suggests this is risky).
+- If equity drops below 700B, switch to defensive mode (price 99, produce 7.3B, marketing 0) to stabilize.
+- If equity grows above 780B, consider whether market conditions have permanently improved before testing price 101 again.
+
+**Key Lessons:**
+1. Price 100 generates 15.75B average operating profit but declines equity by 0.45B/quarter after interest.
+2. Price 101 causes demand collapse (Q17: 6.68B vs 7.84B at price 100). Never test price above 100.
+3. Price 99 would reduce revenue by 7.3B per quarter, reducing operating profit from 15.75B to 8.45B, and after interest from -0.45B to -7.75B. This is worse than price 100.
+4. Marketing is always negative ROI. Never use it.
+5. Inventory is expensive (holding cost + spoilage), but the costs are small (0.41B per quarter at 300M inventory). The main issue is unsold production in low-demand quarters.
+6. The current strategy is close to optimal. The equity decline of 0.45B/quarter is slow and acceptable.
+
+**FINAL DECISION: Price 100, produce at full capacity, marketing 0.**
+
+This is the proven optimal configuration. The average profit of 15.75B operating profit is the best we can achieve given the constraints. The equity decline of 0.45B/quarter is slow and not catastrophic. Continue with this strategy and monitor for market shifts.

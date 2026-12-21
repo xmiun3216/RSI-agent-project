@@ -1,0 +1,41 @@
+---
+
+**STRATEGY: Margin-First, Capacity-Constrained Optimization**
+
+**Core Principle:** My capacity (10.16B baskets) is the binding constraint, not demand. In all four quarters, demand exceeded or nearly matched capacity. Therefore, I should maximize revenue per basket (price) rather than chase volume I cannot produce. Marketing is a profit destroyer — it adds cost without enabling additional sales when I'm already capacity-constrained.
+
+**Price Selection:**
+- Set price at 98. This is below the market average (~98-99) but well above marginal cost (92.95 at full capacity).
+- At price 98 with full capacity sold: revenue ≈ 996B, production cost ≈ 918B, gross margin ≈ 78B before fixed costs and interest.
+- If competitors drop below 95, consider holding at 97 rather than matching — my cost structure means I need high prices to survive.
+- Never go below 95. The margin improvement from pricing at 98 vs 96 is ~20B per quarter on 10B baskets sold.
+
+**Quantity Selection:**
+- Always produce at full capacity (10,164,663,425 baskets).
+- Rationale: demand has exceeded capacity in every observed quarter. Even at price 99 in Q4, demand was 8.26B — but that was with reduced marketing. At price 98 with normal market conditions, demand should be 9-11B.
+- If demand drops significantly below capacity (below 8B) for two consecutive quarters, reduce production to match expected demand to avoid inventory holding costs and 3% spoilage.
+
+**Marketing Selection:**
+- Set marketing to 0 (zero) every quarter.
+- Rationale: In Q2, spending 29.6B on marketing yielded demand of 11.89B at price 95. In Q1, spending 0 yielded demand of 10.38B at price 97. The marginal demand gain from marketing is small relative to its cost, and since I'm capacity-constrained anyway, extra demand doesn't translate to extra sales.
+- Exception: If demand falls below 9B at price 98 for two consecutive quarters, try marketing at 5B (not more) to test if it can close the gap. If it doesn't help within one quarter, revert to 0.
+
+**Inventory Management:**
+- If inventory builds up (unsold baskets), do NOT increase production next quarter — reduce to match expected sales.
+- Holding cost is 0.44/basket/quarter plus 3% spoilage. At 1B unsold baskets, that's 440M + 30M lost baskets = significant waste.
+
+**Monitoring Rules:**
+- Track the ratio of demand to capacity each quarter. If demand/capacity > 1.0, maintain current strategy.
+- If demand/capacity < 0.85 at price 98, lower price to 96 next quarter.
+- If demand/capacity < 0.70 at price 96, lower price to 94 AND consider marketing 3B.
+- Watch competitor prices: if average competitor price drops below 94, I may need to follow to maintain volume.
+
+**Profitability Target:**
+- At price 98, full capacity, zero marketing: Revenue ~996B, Production cost ~918B, Fixed cost ~71B, Interest ~8B. Total costs ~997B. This is roughly breakeven to slightly negative.
+- To achieve positive profit, I need either: (a) price above 99 with demand still meeting capacity, or (b) cost reductions.
+- After Q5, if demand at 98 still exceeds capacity, raise to 100. The market average is ~98, so pricing at 100 is only 2 points above average — competitors at 95-96 will struggle to steal share.
+
+**Key Lessons Embedded:**
+- Marketing has negative ROI when capacity-constrained. Stop spending on it.
+- I was underpricing by 1-3 points relative to what demand supports. Raise price.
+- Q4 disaster (-119B) was caused by raising price to 99 AND cutting marketing to 22B simultaneously — demand collapsed to 8.26B. The lesson is: change ONE variable at a time. Raise price first, keep marketing at 0, observe demand, then adjust.

@@ -1,0 +1,24 @@
+---
+
+STRATEGY:
+
+**PRICING RULE:**
+Set price at 97. This is the sweet spot between Q3 (price 100, profit -2.46B) and Q4 (price 104, profit -147B). At price 97, demand should remain close to capacity (~4.6B) while providing better per-unit margin than Q1-Q2. If next quarter's demand exceeds capacity by more than 500M baskets, raise price to 99. If demand falls below capacity by more than 500M baskets, lower price to 95. Never exceed price 101 or go below 93.
+
+**QUANTITY RULE:**
+Always produce at full capacity (K = 4,643,570,530). Fixed costs of 58.9B are paid regardless, so maximizing output spreads them over the most units. The only exception: if inventory from prior quarter exceeds 1B baskets, reduce production by that amount to avoid excessive holding costs and 3% inventory loss.
+
+**MARKETING RULE:**
+Spend ZERO on marketing for the next 2 quarters. The data shows marketing was not the binding constraint — at price 95 with zero marketing (Q1), demand was 5.82B (far above capacity). Marketing only became necessary when price was raised to 100+. At price 97, demand should naturally exceed capacity without marketing spend. If after 2 quarters at price 97 demand falls below capacity, introduce marketing at 5% of the 3% maximum (i.e., very modest spend) and observe the effect before scaling up. NEVER spend more than 30% of the marketing cap unless demand has fallen below 3.5B baskets.
+
+**INVENTORY MANAGEMENT:**
+If inventory exceeds 500M at quarter start, reduce production by that excess. Holding costs (0.406/basket/quarter) and 3% loss per quarter make excess inventory expensive.
+
+**PROFIT RECOVERY LOGIC:**
+The firm is deeply unprofitable due to massive fixed costs (58.9B/quarter). The path to reducing losses is: (1) maximize margin per unit by pricing as high as demand allows, (2) minimize marketing waste, (3) sell all produced baskets. The optimal price is the highest price where demand still equals or exceeds capacity. Based on observed data, this appears to be around 97-100. Start at 97 and adjust upward cautiously if demand remains above capacity.
+
+**QUARTER-BY-QUARTER ADJUSTMENT RULES:**
+- If profit improves (less negative) for 2 consecutive quarters, try raising price by 1 point.
+- If profit worsens, lower price by 2 points.
+- If demand drops below 3.5B at any price, immediately cut price to 95 and add modest marketing (10% of cap).
+- Track the relationship between price and demand carefully. The demand curve appears steep between 100-104 (demand dropped from 4.39B to 2.90B), so avoid that range.

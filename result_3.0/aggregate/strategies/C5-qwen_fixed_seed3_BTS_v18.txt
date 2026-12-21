@@ -1,0 +1,40 @@
+**STRATEGY (Version 16):**
+
+**Price: 100**
+Price 100 has consistently outperformed 98-99 across all tested quarters. The 1-2 point reduction destroys margin without meaningfully increasing demand. Competitors at 97-100 do not justify undercutting. Set price at 100 every quarter without exception.
+
+**Quantity: 6,000,000,000 baskets (new base level)**
+Demand pattern Q13-Q24: 5.54, 5.51, 6.18, 5.72, 5.72, 6.78, 5.59, 7.12, 5.44, 5.25, 6.70, 7.01B. Average 6.13B, median 5.72B. The old 5.7B base was set when demand averaged 5.77B through Q20. Since Q21, demand has averaged 6.10B and the last two quarters averaged 6.85B. At 6.0B production:
+- Marginal cost at 6.0B: 90.36 + 5.00×6.0/7.31 = 94.47 VND, margin ~5.53 VND at price 100
+- In low-demand quarters (5.2-5.5B), excess of 500-800M costs ~1.5-2.5B in holding + 3% loss — acceptable
+- In high-demand quarters (6.5-7.0B), captures 500M-1.0B more sales than 5.7B base — worth ~5-10B additional profit
+- Expected value strongly favors 6.0B over 5.7B given the demand distribution
+
+**Adaptive rule (revised):**
+- If previous quarter demand exceeded 6.5B: produce 6.5B this quarter (captures more of the spike)
+- If previous quarter demand was below 5.5B: produce 5.5B (conservative floor)
+- Otherwise: produce 6.0B (new base)
+- If inventory exceeds 500M at quarter end: reduce next quarter to 5.5B
+- Never produce above 6.5B
+
+**Marketing: 0 VND always.** Historical data conclusively shows marketing destroys profit.
+
+**Quarterly decision rules:**
+1. Price: always 100.
+2. Base production: 6.0B.
+3. If last quarter demand > 6.5B: produce 6.5B this quarter.
+4. If last quarter demand < 5.5B: produce 5.5B.
+5. If inventory > 500M at quarter end: reduce next quarter to 5.5B.
+6. Never produce above 6.5B.
+7. Never spend on marketing.
+
+**Expected outcome at 6.0B, price 100, zero marketing:**
+- Revenue: ~6.0B × 100 = 600B
+- Production cost: 90.36×6.0B + 2.5×6.0B²/7.31B = 542.2B + 12.3B = 554.5B
+- Fixed cost: 37.6B
+- Gross margin: 600 - 554.5 - 37.6 = 7.9B before interest
+- In high-demand quarters with 6.5B production: margin rises to ~12-15B
+- In low-demand quarters with 5.5B production: margin ~5-6B
+- Average expected profit: ~8-10B per quarter before interest/tax
+
+**Key rationale for change:** The old strategy was calibrated to demand averaging 5.77B (Q13-Q20). The market has structurally shifted upward — Q23 demand was 6.70B and Q24 demand was 7.01B. Sticking at 5.7B base production in this environment means systematically leaving 700M-1.3B baskets of demand unserved every high-demand quarter. The cost of occasional excess inventory in low-demand quarters (~2B) is far outweighed by the profit from capturing additional demand in high-demand quarters (~5-10B per quarter). The adaptive rule provides the safety valve: if demand collapses, we cut to 5.5B immediately.

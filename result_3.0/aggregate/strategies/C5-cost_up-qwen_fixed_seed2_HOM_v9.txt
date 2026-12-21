@@ -1,0 +1,45 @@
+STRATEGY:
+
+**Pricing:**
+- Default price: 99. Q11 at 99 generated +27B profit with demand of 5.14B exceeding capacity by 242M. The extra 1 VND margin over 98 adds ~4.64B per quarter when selling at capacity. Competitors averaged 99.87 in Q9-Q11, so 99 is still below market average and captures share.
+- If demand at 99 drops below capacity (inventory builds above 200M), lower to 98 next quarter.
+- If demand at 98 also drops below capacity, lower to 97.
+- Never go below 97. The margin at 97 (10.74 VND) barely covers fixed costs and has produced losses in Q9 and Q10.
+- Never go above 100. Version 3 proved 99-100 is too aggressive on average.
+- If market price index drops below 97, hold at 97 and do not follow competitors down.
+
+**Quantity:**
+- Default: produce at full capacity (4,643,570,530 baskets). Fixed costs of 58.9B/quarter demand maximum volume to spread.
+- EXCEPTION — demand-risk reduction: If BOTH of the following are true, reduce production to 4,200,000,000 baskets:
+  (a) Last quarter ended with inventory above 200M baskets, AND
+  (b) Last quarter's demand was below capacity.
+  Rationale: Q12 lost 62B partly because 650M unsold baskets carried massive production costs. Reducing production by ~440M saves ~36B in production cost, which more than offsets the lost revenue from ~440M fewer sales. The inventory holding cost (0.406/basket) and 3% spoilage also add up.
+- If we have inventory carryover from last quarter, factor it into the production decision: effective sales = production + inventory. Only produce enough to meet expected demand, not to refill inventory that is already above 200M.
+
+**Marketing:**
+- Default: 3,000,000,000 VND per quarter. When demand exceeds capacity (as in Q11), marketing does not increase sales — it only reduces profit. Cutting from 5B to 3B saves 2B per quarter directly.
+- If demand drops below capacity for two consecutive quarters, increase marketing to 5B to try to stimulate demand.
+- Never exceed 5B unless demand is severely below capacity (below 3.5B).
+- Marketing above 5B has never shown proportional returns. The marginal return is very low.
+
+**Quarterly decision rules:**
+1. Start each quarter by checking last quarter's inventory and demand vs. capacity.
+2. If last quarter sold out (inventory = 0, demand > capacity): set price at 99, produce at full capacity, marketing 3B.
+3. If last quarter had inventory buildup AND demand was below capacity: set price at 98, produce at 4.2B (reduced), marketing 3B.
+4. If last quarter had inventory buildup AND demand was above capacity (unusual): set price at 98, produce at full capacity, marketing 4B.
+5. If market price index drops below 97: set price at 97, produce at full capacity, marketing 3B.
+6. If two consecutive quarters of demand below capacity: increase marketing to 5B and consider price 98.
+
+**Key principles:**
+1. Price 99 is the sweet spot: it generates strong margin (12.74 VND × 4.64B = ~59.1B gross) that nearly covers fixed costs (58.9B), and with reduced marketing (3B), yields positive profit when demand exceeds capacity.
+2. Price 98 is the fallback: it provides 11.74 VND margin (~54.5B gross) and still captures significant demand, but is more vulnerable to demand fluctuations.
+3. Price 97 is the emergency floor: it has produced losses in Q9 (-2.5B) and Q10 (-28B) and should only be used if market conditions force it.
+4. Marketing is a cost, not an investment, when demand already exceeds capacity. Spend the minimum needed.
+5. Production reduction is a powerful tool to avoid catastrophic inventory losses like Q12 (-62B). The savings from producing 440M fewer baskets (~36B) far exceed the lost revenue when demand is uncertain.
+
+**What to avoid:**
+- Never price below 97. Margin destruction is catastrophic.
+- Never price at 100 or above. Version 3 proved this loses money.
+- Never spend more than 5B on marketing unless demand is severely depressed.
+- Never produce at full capacity when demand has been below capacity AND inventory is building. The Q12 loss of 62B shows the danger.
+- Never increase marketing to compensate for pricing too high. Fix the price first.

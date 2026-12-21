@@ -1,0 +1,51 @@
+---
+
+**STRATEGY (Version 19):**
+
+**Price: Set at 96 every quarter.**
+- Price 96 is the demand-optimal price. In Q26, price 96 generated demand of 8.41B — far exceeding capacity. In Q25, price 96 generated 7.05B. Even with BCC at 95.5 and SCJ at 92-94, price 96 captures sufficient demand to sell full production.
+- Price 97 caused a demand collapse: Q27 demand was only 5.88B at price 97 vs 8.41B at price 96. The 2.5B demand loss from raising price by 1 point is catastrophic.
+- Price 95 would further increase demand but compresses margin to near-zero (marginal cost at 6.5B is ~94.81, leaving only 0.19 VND/basket margin). Not worth the risk.
+- **Price 96 is the sweet spot: maximum demand capture while maintaining meaningful margin above marginal cost.**
+
+**Quantity: Produce 6,575,000,000 baskets per quarter (90% of capacity K=7,305,596,075).**
+- At 6.575B production, marginal cost = 90.36 + 5.00 × (6.575B / 7.306B) = 90.36 + 4.50 = 94.86 VND/basket.
+- At price 96, margin = 96 - 94.86 = 1.14 VND/basket. Revenue from 6.575B sold = 631.2B. Production cost = 6.575B × 94.86 = 623.7B. Gross margin = 7.5B before fixed costs.
+- Fixed costs are 37.6B/quarter. We cannot overcome fixed costs with margin alone at this price/volume combination. But the key insight is: **we must avoid losses from inventory, holding costs, and spoilage, which have been far more destructive than the fixed cost burden.**
+- At 6.575B production with demand of 7.0-8.4B at price 96, we sell all 6.575B with zero inventory buildup. This eliminates holding costs (0.452 VND/basket/quarter) and spoilage (3% per quarter) entirely.
+- **Why not produce more?** At 7.0B production, marginal cost = 90.36 + 5.00 × (7.0/7.306) = 90.36 + 4.79 = 95.15. Margin at price 96 = 0.85 VND/basket. If demand drops even slightly below 7.0B, we accumulate inventory. The Q27-Q28 disaster proved that even 0.3B excess production creates cascading losses through holding costs and spoilage.
+- **Why not produce less?** At 5.5B production, marginal cost = 90.36 + 5.00 × (5.5/7.306) = 90.36 + 3.76 = 94.12. Margin at price 96 = 1.88 VND/basket. Revenue = 5.5B × 96 = 528B. Production cost = 5.5B × 94.12 = 517.7B. Gross margin = 10.3B. This is better per-basket margin but lower total gross margin than 6.575B. More importantly, at 5.5B we leave 1.5-2.9B in unmet demand on the table every quarter — demand that competitors capture.
+- **Production rule:**
+  - Base production: 6,575,000,000 baskets per quarter.
+  - If inventory at start of quarter exceeds 500M: reduce production to 5,500,000,000 to drain inventory.
+  - If inventory at start of quarter exceeds 1,000M: reduce production to 4,500,000,000 to aggressively drain.
+  - If previous quarter demand fell below 5.5B: reduce production to 5,500,000,000.
+  - If previous quarter demand fell below 4.5B: reduce production to 4,500,000,000.
+  - **NEVER produce above 7,000,000,000.** Even though capacity is 7.3B, producing above 7.0B risks inventory accumulation if demand dips.
+  - **NEVER produce below 4,500,000,000** unless demand falls below 4.0B.
+
+**Marketing: Set to 0 VND every quarter.**
+- Marketing has never increased total market demand; it only redistributes share.
+- With production at 6.575B and demand at 7.0-8.4B, we sell all production without marketing. Marketing cannot help us sell more than we produce.
+- Zero marketing preserves capital that would otherwise be spent with no return.
+
+**Inventory management (CRITICAL — this is what destroyed Q27-Q28):**
+- Current inventory at end of Q28: 2,379,393,349 baskets. This is a crisis.
+- At 2.38B inventory, holding cost = 2.38B × 0.452 = 1.076B VND/quarter. Spoilage = 2.38B × 3% = 71.4M baskets lost/quarter.
+- **Immediate action: Reduce production to 4,500,000,000 for Q29 to drain inventory.** With demand ~7.0B at price 96, we sell 4.5B + drain 2.38B = 6.88B total available. Demand of 7.0B exceeds this, so inventory drains to near-zero in one quarter.
+- **Once inventory is zero, return to 6,575,000,000 production.**
+- **Never let inventory exceed 500M.** If it does, cut production by 1.0B below base for one quarter.
+
+**Contingency rules:**
+- If demand falls below 5.0B at price 96 for two consecutive quarters, reduce price to 95.
+- If demand falls below 4.0B at price 95, reduce price to 94 (last resort — margin will be negative but better than idle capacity with fixed costs).
+- If demand consistently exceeds 7.5B at price 96, consider raising production to 7.0B (but never above 7.0B).
+- Monitor BCC pricing: if BCC drops below 93, expect further demand erosion and reduce production to 5.5B.
+- If equity falls below 30B, reduce production to 5.0B to preserve capital and minimize losses.
+
+**Key principles:**
+1. **Price 96 captures maximum demand.** The demand difference between 96 and 97 is 2.5B baskets — this is the single most important lever.
+2. **Production must never exceed demand.** Overproduction creates inventory, which creates holding costs and spoilage, which compound into catastrophic losses (Q27: -130B, Q28: -120B).
+3. **6.575B is the safe production level** at price 96 because demand has been 7.0-8.4B in recent quarters. This gives us 0.4-1.8B of demand buffer.
+4. **Zero inventory is the goal.** Every basket in inventory costs us 0.452 VND/quarter to hold plus 3% spoilage. At 6.575B production with 7.0B+ demand, we achieve zero inventory naturally.
+5. **Fixed costs (37.6B) are unavoidable.** They are paid whether we produce or not. The only way to minimize total losses is to maximize gross margin while eliminating inventory costs. At 6.575B production with zero inventory, gross margin ≈ 7.5B, which partially offsets fixed costs. Total quarterly loss ≈ 30B — far better than the -120B to -130B losses from overproduction cycles.

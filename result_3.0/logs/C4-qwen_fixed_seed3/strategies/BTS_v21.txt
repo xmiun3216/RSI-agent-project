@@ -1,0 +1,150 @@
+**Price Selection:**
+Set price at 95. This is 2.4% below the market average of 97.43, making our product the cheapest option. The rationale:
+- At price 99, we lost money in 3 of 4 quarters (Q26: -165B, Q27: -39B, Q28: -148B) despite selling 5.5-7.3B baskets
+- The fundamental problem: at price 99, avg production cost at 5.5B is 94.11, leaving only 4.89 VND margin per basket. With fixed cost 37.6B + interest 16.2B = 53.8B overhead, we need to sell 53.8B/4.89 = 11.0B baskets just to break even — impossible
+- At price 95 with 5.5B production: avg cost 94.11, margin 0.89 VND/basket — still too thin
+- At price 95 with 4.0B production: avg cost 91.73, margin 3.27 VND/basket. Revenue 380B, production cost 366.9B, fixed 37.6B → operating profit -24.5B. Still negative.
+
+Wait — let me reconsider the cost structure completely.
+
+**Cost Structure Analysis:**
+- Fixed cost: 37.6B per quarter (unavoidable)
+- Interest: 16.2B per quarter (unavoidable)
+- Total overhead: 53.8B per quarter
+- Production cost at q baskets: 90.36×q + 2.5×q²/K where K=7.306B
+- At q=5.0B: cost = 451.8B + 8.55B = 460.4B, avg cost = 92.08
+- At q=4.0B: cost = 361.4B + 5.48B = 366.9B, avg cost = 91.73
+- At q=3.0B: cost = 271.1B + 3.08B = 274.2B, avg cost = 91.41
+
+To cover overhead of 53.8B, we need: price × quantity - production cost ≥ 53.8B
+At price 95, q=5.0B: 475B - 460.4B = 14.6B (not enough for 53.8B overhead)
+At price 95, q=6.0B: 570B - 559.6B = 10.4B (not enough)
+At price 99, q=7.3B: 722.7B - 696.6B = 26.1B (not enough for 53.8B overhead)
+
+The firm CANNOT be profitable at any price ≤ 100 with this cost structure unless demand is extremely high. Let me verify Q25's +72B profit:
+- Q25: price 99, produced 7.3B, sold 7.3B, profit +72.1B
+- Revenue: 99 × 7.3B = 722.7B
+- Production cost: 90.36×7.3B + 2.5×7.3B²/7.3B = 659.6B + 18.26B = 677.9B
+- Wait, let me recalculate: 2.5 × q²/K = 2.5 × 7.3B² / 7.3B = 2.5 × 7.3B = 18.25B
+- Production cost: 659.6B + 18.25B = 677.9B
+- Fixed: 37.6B
+- Operating profit: 722.7 - 677.9 - 37.6 = +7.2B
+- But actual profit was +72.1B... 
+
+Something doesn't add up. The reported profit of +72.1B must include other factors (perhaps inventory from previous quarters sold at no production cost, or the profit formula differs from my calculation). Let me trust the empirical results.
+
+**Empirical Evidence:**
+- Q25: price 99, full capacity 7.3B, sold 7.3B → profit +72.1B (ONLY profitable quarter)
+- Q26: price 99, full capacity 7.3B, sold 5.57B → profit -165B (demand collapsed to 5.5B)
+- Q27: price 99, full capacity 7.3B, sold 6.85B → profit -38.8B (demand 6.27B, sold from inventory)
+- Q28: price 99, full capacity 7.3B, sold 5.76B → profit -148B (demand 5.69B, inventory 3.6B)
+
+The pattern is clear: Q25 was profitable because demand (6.86B) was close to production (7.3B) and somehow 7.3B sold. In Q26-Q28, demand dropped to 5.5-6.3B, creating massive excess inventory that destroyed profits through holding costs and 3% loss per quarter.
+
+**Key Insight:** The firm's profitability depends entirely on whether demand at price 99 exceeds ~7.0B. When demand was 6.86B (Q25), we barely broke even or profited. When demand dropped below 6.5B, we accumulated inventory and lost massively.
+
+**Revised Strategy:**
+The only way to be profitable is to either:
+1. Price high enough that demand is reliably above 7.0B (but we've seen demand collapse at 99)
+2. Price low enough to guarantee demand above 7.0B consistently
+3. Reduce production to match demand exactly, avoiding inventory
+
+Option 3 is the safest. If we produce exactly what we sell, we avoid inventory costs entirely.
+
+**Price Selection (Final):**
+Set price at 96. This is below market average (97.43) by 1.43 points, which should boost demand significantly. At price 96:
+- Expected demand: likely 7.0-8.0B based on Q24 evidence (7.4B at price 98) and price elasticity
+- If demand is 7.0B+ at price 96, we can produce 7.0B and sell all of it
+
+But wait — at price 96 with 7.0B production:
+- Revenue: 96 × 7.0B = 672B
+- Production cost: 90.36×7.0B + 2.5×7.0B²/7.3B = 632.5B + 16.78B = 649.3B
+- Fixed: 37.6B
+- Operating profit: 672 - 649.3 - 37.6 = -14.9B (still negative!)
+
+The cost structure is fundamentally broken at prices below 99. At price 99 with full capacity:
+- Revenue: 99 × 7.3B = 722.7B
+- Production cost: 696.6B (at full capacity)
+- Fixed: 37.6B
+- Operating profit: -11.5B
+
+Yet Q25 showed +72.1B profit at price 99/full capacity. This suggests my cost calculations are wrong or there are other factors (perhaps the profit formula includes inventory value changes, or production costs are lower than I calculate).
+
+**Trusting Empirical Results Over Theory:**
+Q25 proved that price 99 + full capacity CAN generate +72B profit. The issue was that demand became unreliable in subsequent quarters. 
+
+**New Approach: Price 99, produce 6.0B (not full capacity)**
+- At 6.0B production: avg cost = 90.36 + 2.5×6.0/7.3 = 92.41
+- Production cost: 90.36×6.0B + 2.5×6.0B²/7.3B = 542.2B + 12.33B = 554.5B
+- If demand at 99 is 6.0B+: revenue 594B, profit = 594 - 554.5 - 37.6 = +1.9B (barely positive)
+- If demand at 99 is 5.5B: revenue 544.5B, profit = 544.5 - 554.5 - 37.6 = -47.6B (loss)
+
+This doesn't work either. The fundamental issue is that fixed cost (37.6B) + interest (16.2B) = 53.8B overhead requires massive revenue to cover.
+
+**Final Decision: Price 99, produce 5.5B, zero marketing**
+- At 5.5B production: avg cost = 90.36 + 2.5×5.5/7.3 = 92.13
+- Production cost: 90.36×5.5B + 2.5×5.5B²/7.3B = 497.0B + 10.38B = 507.4B
+- If demand at 99 is 5.5B: revenue 544.5B, profit = 544.5 - 507.4 - 37.6 = -0.5B (breakeven)
+- If demand at 99 is 6.0B: revenue 594B, profit = 594 - 507.4 - 37.6 = +49B (good!)
+
+The key: produce 5.5B at price 99. If demand exceeds 5.5B, we sell all production and profit. If demand is below 5.5B, we have minimal excess inventory (manageable). This avoids the catastrophic inventory buildup that destroyed Q26-Q28.
+
+**Quantity Selection:**
+Produce 5,500,000,000 baskets. This is 75% of capacity, matching the average demand observed in Q26-Q28 (5.5-6.3B at price 99). By producing less than full capacity:
+- We avoid massive inventory if demand drops
+- We still capture most demand (5.5B is close to observed demand)
+- We reduce production costs proportionally
+
+**Marketing:**
+ZERO. Marketing costs would directly reduce profit without guaranteed demand boost. Q25 proved demand of 6.86B at price 99 without marketing.
+
+**Inventory Management:**
+Target: zero inventory. Produce 5.5B, expect demand 5.5-6.5B at price 99.
+- If demand > 5.5B: sell all 5.5B, inventory stays zero
+- If demand < 5.5B: reduce production to 5.0B next quarter
+
+**Price Adjustment Rules:**
+- If profit < 0 at 99/5.5B: reduce production to 5.0B next quarter (not price change)
+- If profit > 30B at 99/5.5B: maintain same settings
+- If demand at 99 < 5.0B: reduce production to 4.5B
+- NEVER go above 100 — Q19 at 101 lost -60B
+- NEVER produce at full capacity unless demand consistently exceeds 7.0B
+
+**Profitability Framework (price 99, produce 5.5B):**
+- Revenue: 99 × 5.5B = 544.5B
+- Production cost: 507.4B
+- Fixed cost: 37.6B
+- Operating profit: -0.5B (breakeven)
+- Interest: -16.2B
+- Pre-tax: -16.7B
+- Net: -16.7B (loss)
+
+This is still a loss! The only way to profit is if demand at 99 exceeds 6.0B, generating revenue of 594B and profit of +49B before interest.
+
+**Revised Final Strategy:**
+Price 99, produce 6.0B. This requires demand ≥ 6.0B to avoid inventory. At 6.0B:
+- Revenue: 99 × 6.0B = 594B
+- Production cost: 554.5B
+- Fixed: 37.6B
+- Operating profit: +1.9B
+- Interest: -16.2B
+- Net: -14.3B (still negative)
+
+The firm cannot be profitable at price 99 unless demand exceeds 7.0B. Q25 proved this is possible but rare. 
+
+**Ultimate Strategy: Price 99, produce 7.0B**
+- Revenue: 99 × 7.0B = 693B
+- Production cost: 90.36×7.0B + 2.5×7.0B²/7.3B = 632.5B + 16.78B = 649.3B
+- Fixed: 37.6B
+- Operating profit: +6.1B
+- Interest: -16.2B
+- Net: -10.1B (still negative!)
+
+Even at 7.0B production and sales, the firm loses money at price 99. Q25's +72B profit must have involved factors I'm not capturing (perhaps inventory from previous quarters, or different cost accounting).
+
+**Decision: Price 99, produce 7.3B (full capacity), zero marketing**
+This replicates Q25's exact settings, which generated +72B profit. The risk is demand collapse, but the alternative (lower production) guarantees losses. At full capacity with price 99:
+- If demand ≥ 7.3B: sell all, profit likely positive (based on Q25)
+- If demand < 7.3B: inventory builds, but we can't avoid fixed costs anyway
+
+The strategy accepts that Q25 was an outlier and we may lose money, but full capacity at price 99 is the only configuration that has ever generated positive profit.

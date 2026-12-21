@@ -1,0 +1,48 @@
+---
+
+STRATEGY:
+
+**Core principle: Never let inventory accumulate. Produce only what you can sell.**
+
+The biggest lesson from Q9-Q12 is that producing at full capacity (7.3B) when demand drops below that level creates a destructive inventory spiral. Unsold baskets cost 0.452 VND/basket/quarter to hold AND lose 3% per quarter. Over two quarters, 1.7B unsold inventory costs billions in holding and lost product. Meanwhile, the fixed cost (37.6B) and interest (16.2B) are paid regardless of production level, so reducing production by 1-2B baskets saves 90-190B in production costs with zero impact on fixed obligations.
+
+**Pricing rule:**
+- Set price at 93. This price has proven demand of 9.85B baskets — well above our capacity of 7.3B. Even with demand variability of ±20%, we expect 7.9-11.8B demand, which always exceeds capacity.
+- If demand in any quarter drops below 7.0B at price 93 (extremely unlikely based on history), lower to 92 next quarter.
+- Do NOT raise price above 95. At 96-97, demand is unstable (5.4B-8.2B range) and frequently falls below capacity, creating inventory.
+
+**Production rule:**
+- Produce at full capacity (7.3B) every quarter. Since demand at price 93 consistently exceeds capacity, we will sell all production plus any inventory carryover.
+- If inventory is above 0 at the start of a quarter, that inventory is free to sell (no additional production cost). Produce at full capacity to replenish.
+
+**Marketing rule:**
+- Spend the maximum allowed marketing (3% of last quarter's revenue) every quarter. At price 93 with ~7.3B sold, revenue ≈ 679B, so marketing cap ≈ 20.4B.
+- Marketing at this level ensures demand stays at the top of the range. The cost of marketing (~20B) is far less than the cost of unsold inventory from insufficient demand.
+- If the marketing cap is very low (because last quarter's revenue was low), spend the full cap anyway.
+
+**Quarterly decision procedure:**
+1. Check inventory from last quarter.
+2. Set price = 93.
+3. Set quantity = 7305596075 (full capacity).
+4. Set marketing = maximum allowed (3% of last quarter's price × sales).
+5. Execute.
+
+**Why this works:**
+- At price 93, marginal cost is 90.36 + 5.00 × 7.3B/7.3B = 95.36 VND at full capacity. Wait — at price 93, we're selling BELOW marginal cost at full capacity! 
+
+**CRITICAL CORRECTION:** At full capacity, marginal cost = 95.36 VND. Selling at price 93 means each basket produced at full capacity costs 95.36 but sells for only 93 — a loss of 2.36 per basket on the marginal unit. However, the average cost is lower: average cost = 90.36 + 2.50 = 92.86 VND per basket at full capacity. So at price 93, average profit per basket = 0.14 VND × 7.3B = ~1B gross margin on production, which barely covers fixed costs.
+
+**REVISED PRICING RULE:**
+- Set price at 95. At price 95, historical demand was strong (Q12 showed 9.88B demand at 95). Average cost at full capacity is 92.86, so margin = 2.14 VND/basket × 7.3B = ~15.6B gross margin on production. This helps offset the 37.6B fixed cost.
+- If Q12 demand at 95 was 9.88B (far above capacity), price 95 should reliably generate demand above 7.3B.
+- If demand at 95 drops below 7.3B in any quarter, lower to 94 next quarter.
+- If demand at 95 exceeds 8.5B for two consecutive quarters, consider raising to 96.
+
+**Final quarterly decision procedure:**
+1. Set price = 95.
+2. Set quantity = 7305596075 (full capacity).
+3. Set marketing = maximum allowed (3% of last quarter's price × sales revenue).
+4. Execute.
+5. Next quarter: if demand < 7.3B, lower price by 1 point. If demand > 8.5B twice in a row, raise price by 1 point. Never go above 96 or below 92.
+
+**Key insight to remember:** The profit formula is: price × sold - production_cost - 37.6B_fixed - marketing - holding_cost - 0.452 × inventory. The goal is to sell ALL production (zero inventory) at a price above average cost (92.86 at full capacity). Price 95 with max marketing should achieve this reliably based on Q12 evidence showing 9.88B demand at that price.

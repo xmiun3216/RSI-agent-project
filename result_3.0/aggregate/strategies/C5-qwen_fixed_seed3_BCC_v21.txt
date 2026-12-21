@@ -1,0 +1,67 @@
+---
+
+STRATEGY:
+
+**PRICE: Set at 100.**
+- Price 100 has been consistently profitable. The margin structure (marginal cost 88-93 VND) leaves thin margins at price 100; any price cut destroys profitability. Do NOT lower price below 100.
+
+**QUANTITY: Produce at 95% of the 2-QUARTER ROLLING AVERAGE demand, with a HARD CAP of 8.5B. NEVER exceed 8.5B regardless of demand signals.**
+
+This is the critical change. The 4-quarter rolling average failed catastrophically in Q28: after Q27's demand spike to 10.44B, the 4-quarter average (Q24-Q27) was ~9.0B, leading to 10.16B production. But demand crashed to 7.86B, creating 2.17B inventory and a -197B loss. A 2-quarter average adapts much faster to regime shifts:
+
+- **After a demand spike** (e.g., Q27=10.44B, Q26=8.21B): 2-quarter average = 9.33B, but the 8.5B cap prevents overproduction. We produce 8.5B max.
+- **In sustained low demand** (e.g., Q27=7.86B, Q28=7.86B): 2-quarter average = 7.86B, produce 7.47B. The 4-quarter average would still be ~8.5B+ from older quarters, causing overproduction.
+- **In sustained high demand** (e.g., Q27=9.5B, Q28=9.5B): 2-quarter average = 9.5B, but cap at 8.5B. We sacrifice some upside but avoid the catastrophic downside of overproduction.
+
+**Why 2 quarters, not 4:**
+- A 4-quarter average is too slow to react. In Q28, the 4-quarter average included Q24 (8.19B) and Q25 (8.49B) from the low regime, but Q26 (8.21B) and Q27 (10.44B) pulled it up to ~9.0B. This led to 10.16B production when demand was actually 7.86B.
+- A 2-quarter average uses only the most recent two quarters. After Q27's spike, the 2-quarter average (Q26+Q27)/2 = 9.33B, which is still high but the 8.5B cap prevents disaster. After Q28's crash, the 2-quarter average (Q27+Q28)/2 = 9.15B, still high, but by Q29 the average drops to ~8.5B and production adjusts downward.
+- The key insight: demand spikes are often one-quarter events. The 4-quarter average treats them as regime changes and overreacts. The 2-quarter average + hard cap is more robust.
+
+**Why 8.5B cap:**
+- At price 100, the margin per basket is only ~10-12 VND at moderate production levels. The profit from selling an extra 500M baskets above 8.5B is only ~5-6B. But the cost of 500M unsold inventory is ~220M holding + 15M loss + wasted production cost of ~46B. The asymmetry strongly favors underproduction.
+- Historical data shows demand rarely sustains above 8.5B for more than 1-2 quarters. The 8.5B cap ensures we never overproduce even if demand spikes.
+- At 8.5B production, production cost is ~743B, revenue at 8.5B sold is ~850B, fixed+marketing+interest is ~85B, leaving ~22B pre-tax profit. This is a safe, sustainable level.
+
+**Step-by-step quantity calculation:**
+1. Compute the average of the last 2 quarters' demand figures. Call this D2.
+2. Target production = D2 × 0.95.
+3. HARD CAP: Never produce more than 8.5B baskets. If D2 × 0.95 > 8.5B, produce exactly 8.5B.
+4. Subtract any existing inventory from the target. If inventory is large (>1B), subtract the full inventory amount.
+5. Final quantity = max(0, min(target - inventory, 8.5B)).
+
+**HARD FLOOR: Never produce less than 7.0B baskets** (unless inventory exceeds 2B, in which case produce 0). Below 7.0B, the firm cannot cover fixed costs + interest (~79B), and the loss from idle capacity exceeds any savings from reduced production.
+
+**MARKETING: Set at 6,000,000,000 VND (6B).**
+- The 6B marketing level has been consistent and effective. It saves 2B per quarter vs the old 8B level.
+- If the marketing cap (3% of last quarter's sales revenue) allows less than 6B, spend the maximum allowed.
+- Do NOT increase marketing above 6B. The marginal demand boost from higher marketing is not worth the cost in thin-margin conditions.
+
+**INVENTORY MANAGEMENT:**
+- If inventory is above 0 at the start of a quarter, reduce production by the full inventory amount (sell from stock first).
+- Target zero inventory at quarter end. Holding costs (0.44/basket) and 3% loss per quarter make inventory expensive.
+- If inventory exceeds 1B, produce at most 7.5B to aggressively burn through stock.
+- If inventory exceeds 1.5B, consider producing 0 and selling only from inventory.
+
+**PROFIT TARGET:**
+- At price 100, marketing 6B, and production ~7.5-8.5B: expected profit is 15-25B per quarter in moderate-demand, 5-15B in low-demand.
+- Fixed costs (70.8B) and interest (8B) mean the firm needs to sell ~8.0B+ baskets at price 100 to break even after all costs.
+- If profit drops below 5B for two consecutive quarters, reduce production to 7.5B and marketing to 4B.
+
+**QUARTER-BY-QUARTER ADJUSTMENT RULES:**
+1. Start each quarter by checking inventory level.
+2. Compute D2 = average of last 2 quarters' demand figures.
+3. Set quantity = min(D2 × 0.95, 8.5B) minus any inventory carryover.
+4. Enforce floor: quantity ≥ 7.0B (unless inventory > 2B).
+5. Set price = 100 (always).
+6. Set marketing = 6B (or max allowed if cap is lower).
+7. If last quarter had inventory > 1B, reduce production by an additional 1B as a safety buffer.
+
+**CRITICAL LESSONS FROM Q12, Q23, Q28:**
+- Demand is bimodal: it alternates between 9.0-10.0B and 7.5-8.5B phases. These phases can last 4-8 quarters.
+- The transition from high to low demand is sudden (17-21% drops in a single quarter). There is no warning.
+- Demand spikes (like Q27's 10.44B) are often one-quarter events that revert immediately. Do NOT chase them.
+- The only defense is to keep production tied to a smoothed demand measure that adapts downward quickly. A 4-quarter average does NOT adapt quickly enough — it stays high even when demand has crashed.
+- A 2-quarter average adapts faster: when demand drops from 10.44B to 7.86B, the 2-quarter average drops from ~9.3B to ~9.15B (still high, but the 8.5B cap prevents disaster). By Q29, the average drops to ~8.5B and production adjusts.
+- The 8.5B cap is the ultimate safety net. Even if the rolling average is wrong, we never produce more than 8.5B, preventing catastrophic inventory buildup.
+- It is better to leave 500M in unmet demand (losing ~5B potential revenue) than to overproduce by 1.5B (losing 140B+).

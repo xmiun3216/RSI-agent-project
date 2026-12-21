@@ -1,0 +1,75 @@
+---
+
+**STRATEGY: Demand-Matched Production Strategy (Version 16)**
+
+**Core Principle:** The Q21-Q24 cycle revealed a critical flaw in Version 13: producing at a fixed percentage of capacity (95-97%) regardless of actual demand creates massive inventory when demand softens. Q21 produced 19.24B but demand was only 17.79B → 978M inventory → -50.9B loss. Q24 produced 19.64B but demand was only 17.96B → 1.34B inventory → -64.7B loss. Meanwhile Q22 produced 18.0B (below capacity) and earned +126.7B with zero inventory. The solution is to produce AT demand, not at a fixed % of capacity.
+
+**Price Selection:**
+- Set price at 95 as baseline. At 95, margin is 4.77 VND/basket at full capacity, and higher at lower production levels (marginal cost drops below 90.23 when producing less than capacity).
+- If demand exceeds production by >1B: raise price by 1 next quarter.
+- If demand exceeds production by >2B: raise price by 2 next quarter.
+- If demand drops below 17B: lower price by 1 next quarter.
+- If demand drops below 16B: lower price by 2 next quarter.
+- Never go below 93 or above 99.
+- CRITICAL: Do NOT price below 94. At 93, margin is only 2.77/basket at full capacity, far below what's needed to cover 118B fixed costs.
+
+**Quantity — THE KEY CHANGE:**
+- Produce at 92% of capacity (18,630,889,791 baskets) as the default. This matches the typical demand range (17.8B-19.5B) while leaving a small buffer.
+- If last quarter demand exceeded production by >0.5B AND price was ≤96: produce at 95% capacity (19,238,418,806).
+- If last quarter demand exceeded production by >1.5B AND price was ≤96: produce at 97% capacity (19,643,438,149).
+- If last quarter demand was below 17.5B: produce at 88% capacity (17,820,851,104).
+- If last quarter demand was below 16.5B: produce at 83% capacity (16,808,302,746).
+- If inventory exists from prior quarter, reduce production by the full inventory amount (clear inventory first).
+- NEVER produce more than demand + 500M. The Q21 and Q24 losses prove that overproduction by 1-1.5B baskets costs 50-65B in losses.
+
+**Inventory Clearance Rule:**
+- If inventory > 500M at start of quarter: reduce production by the full inventory amount. Do not produce new baskets until inventory is cleared.
+- If inventory > 1B: produce at 80% capacity minimum to clear inventory while maintaining some production.
+- Never carry inventory above 1B into a new quarter.
+
+**Marketing:**
+- Spend 0 VND. Q7 proved zero marketing works: demand 21.4B at price 98 with no marketing. Q1 also proved this. Marketing does not reliably boost demand and destroys margins.
+- Only exception: if demand drops below 16B for two consecutive quarters, spend 10B to try stimulating demand.
+
+**Profit Optimization Logic:**
+- At price 95, producing 18.6B baskets: marginal cost ≈ 85.23 + 5.00 × 18.6/20.25 ≈ 89.83. Margin ≈ 5.17/basket. Revenue ≈ 1,767B, variable cost ≈ 1,671B, fixed cost = 118B → profit ≈ -22B. Wait — this doesn't work either.
+- Let me recalculate properly. At price 95, producing 18.6B: production cost = 85.23 × 18.6B + 2.5 × 18.6B × 18.6B / 20.25B = 1,585B + 426B = 2,011B? No — let me be precise.
+- Production cost = 85.23 × q + (5.00/2) × q² / K. At q = 18.6B, K = 20.25B: cost = 85.23 × 18.6B + 2.5 × (18.6B)² / 20.25B = 1,585.3B + 2.5 × 345.96B² / 20.25B = 1,585.3B + 2.5 × 17.08B = 1,585.3B + 42.7B = 1,628B. Revenue at 95 × 18.6B = 1,767B. Contribution = 1,767 - 1,628 = 139B. Minus fixed 118B = +21B profit.
+- At price 96, producing 18.6B: Revenue = 96 × 18.6B = 1,785.6B. Same cost 1,628B. Contribution = 157.6B. Minus 118B = +39.6B profit.
+- At price 96, producing 19.2B: cost = 85.23 × 19.2B + 2.5 × (19.2B)² / 20.25B = 1,636.4B + 2.5 × 18.21B = 1,636.4B + 45.5B = 1,681.9B. Revenue = 96 × 19.2B = 1,843.2B. Contribution = 161.3B. Minus 118B = +43.3B.
+- At price 97, producing 19.2B: Revenue = 97 × 19.2B = 1,862.4B. Same cost. Contribution = 180.5B. Minus 118B = +62.5B.
+- At price 97, producing 18.6B: Revenue = 97 × 18.6B = 1,804.2B. Cost 1,628B. Contribution = 176.2B. Minus 118B = +58.2B.
+- At price 98, producing 18.6B: Revenue = 98 × 18.6B = 1,822.8B. Cost 1,628B. Contribution = 194.8B. Minus 118B = +76.8B.
+- At price 98, producing 19.2B: Revenue = 98 × 19.2B = 1,881.6B. Cost 1,682B. Contribution = 199.6B. Minus 118B = +81.6B.
+- KEY INSIGHT: Higher price ALWAYS generates more profit per basket sold, and the cost structure barely changes between 18.6B and 19.2B production. The real risk is NOT price — it's inventory from overproduction. So the optimal strategy is: price HIGH (97-98) and produce CONSERVATIVELY (92% capacity) to avoid inventory.
+
+**Revised Price Selection (updated with math above):**
+- Set price at 97 as baseline. At 97 with 18.6B production, profit ≈ +58B. At 97 with 19.2B production, profit ≈ +62B.
+- If demand exceeds production by >1B: raise price by 1 (to 98).
+- If demand exceeds production by >2B: raise price by 2 (to 99).
+- If demand drops below 17B: lower price by 1 (to 96).
+- If demand drops below 16B: lower price by 2 (to 95).
+- Never go below 94 or above 99.
+- CRITICAL: Do NOT price below 94.
+
+**Quarter-by-Quarter Decision Rules:**
+1. Start at price 97, produce 92% capacity (18,630,889,791), zero marketing.
+2. If demand > production + 1B: raise price by 1, produce 95% capacity next quarter.
+3. If demand > production + 2B: raise price by 2, produce 97% capacity next quarter.
+4. If demand is within ±500M of production: hold price, produce 92% capacity.
+5. If demand < production by 500M-1B: hold price, produce 90% capacity.
+6. If demand < production by 1-2B: lower price by 1, produce 88% capacity.
+7. If demand < production by >2B: lower price by 2, produce 85% capacity.
+8. If inventory exists: reduce production by inventory amount.
+9. Marketing stays at 0 unless demand <16B for two consecutive quarters.
+10. NEVER price below 94. NEVER produce more than demand + 500M.
+
+**Key Lessons:**
+- Q21 (-50.9B) and Q24 (-64.7B) were caused by overproduction: producing 19.2-19.6B when demand was only 17.8-18.0B. The 1-1.5B excess inventory costs devastating holding + 3% loss.
+- Q22 (+126.7B) proved that producing BELOW capacity (18.0B) with zero inventory is far more profitable than producing at 95-97% capacity with inventory buildup.
+- Q23 (+65.4B) at 97 with 19.64B production and zero inventory shows that when demand matches production, higher prices work well.
+- The optimal strategy is: price high (97-98) when demand is strong, moderate (95-96) when uncertain, and ALWAYS produce at or below estimated demand to avoid inventory losses.
+- Inventory costs 0.426 VND/basket/quarter + 3% loss = devastating when 1-2B baskets sit unsold. At 1.3B excess inventory, that's ~554M holding + ~3.9B in lost product value = ~4.5B direct cost, but the real damage is that you paid production costs for baskets you can't sell.
+- At price 97, producing 18.6B yields ~58B profit. At price 96, producing 18.6B yields ~40B profit. Higher price is always better when demand supports it.
+- The demand-matched approach means we sacrifice some upside (when demand spikes above capacity) to eliminate downside (when demand drops below production). Given the volatility observed (demand ranging from 17.8B to 19.5B), this trade-off is strongly positive.
+- Version 13's fixed 95% capacity production worked well in Q22-Q23 but failed catastrophically in Q21 and Q24. A demand-matched approach should capture the upside while limiting the downside.

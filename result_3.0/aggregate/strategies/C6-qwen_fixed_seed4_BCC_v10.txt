@@ -1,0 +1,48 @@
+STRATEGY:
+
+1. **Price**: Set price to 105.0 in steady-state. Q14 proved demand at 105 is at least 7.0B (we sold all 7.0B produced with zero inventory). At price 105, the margin per basket is ~17 VND (105 - ~88 marginal cost) vs ~14 VND at 102. On 7.5B baskets, this adds ~22.5B VND in additional gross margin vs price 102. Q15 proved price 110 is catastrophic (demand drops to 3.35B). The demand cliff is between 105 and 110. Price 105 is the maximum safe price. Use price 100 only for aggressive inventory drawdown when inventory exceeds 2B.
+
+2. **Quantity**: Produce 7.5B baskets in steady-state at price 105. Q13 proved demand at 102 is 9.2B; Q14 proved demand at 105 is ≥7.0B. At 105, demand is likely 7.0-8.0B. Producing 7.5B captures most of this while keeping marginal cost low (~89.75 VND at 7.5B). This yields gross margin of ~114B (105×7.5B - 87.95×7.5B - 2.5×56.25B²/10.16B = 787.5B - 659.6B - 13.85B = 114.05B). After fixed (70.8B) + marketing (5B) = 38.25B profit before interest/tax. Even if demand at 105 is only 7.0B, we sell 7.0B and have 0.5B inventory (manageable, ~220M holding cost).
+
+3. **Marketing**: Set marketing to 5000000000 VND. This is the proven efficient level. Do not exceed 5B. Marketing at 5B sustains demand levels adequately across all tested price points.
+
+4. **Inventory Management Rules**:
+   - If inventory > 2B at start of quarter: Price 100, produce 5B, marketing 5B. This draws down inventory aggressively. At price 100, demand is ~8-9B. With 2B+ inventory and 5B production, total available ~7-8B, which is within demand, so we sell all available stock. Price 100 (not 97) because Q12 proved demand at 100 is 8.0B — nearly identical to 97 — and the 3-point higher price adds ~24B in revenue on 8B baskets sold.
+   - If inventory between 500M and 2B: Price 102, produce 6B, marketing 5B. Total available ~6.5-8B, within demand at 102 (~7-9B), so we sell everything and end with near-zero inventory.
+   - If inventory < 500M: Price 105, produce 7.5B, marketing 5B. This is steady-state. Demand at 105 should be ~7-8B, matching production closely.
+
+5. **Rationale for price 105 over price 102**:
+   - Q13 at price 102: demand 9.2B, sold 7.0B (production-constrained), profit 10.5B. Revenue = 714B. Cost on 7B = 87.95×7B + 2.5×49B²/10.16B = 615.65B + 12.06B = 627.7B. Gross margin = 86.3B. After fixed (70.8B) + marketing (5B) = 10.5B.
+   - Q14 at price 105: demand ≥7.0B, sold 7.0B, profit 31.5B. Revenue = 735B. Cost on 7B = 627.7B. Gross margin = 107.3B. After fixed + marketing = 31.5B. This is 3x better than price 102.
+   - At price 105, produce 7.5B: Revenue = 105×7.5B = 787.5B. Cost = 87.95×7.5B + 2.5×56.25B²/10.16B = 659.6B + 13.85B = 673.5B. Gross margin = 114.0B. After fixed (70.8B) + marketing (5B) = 38.2B profit. This is ~3.6x better than price 102 with 7B.
+   - Even if demand at 105 is only 7.0B (conservative): Revenue = 105×7.0B = 735B. Cost on 7.5B = 673.5B. Gross margin = 61.5B. After fixed + marketing = -14.3B. But we'd only have 0.5B inventory, which is manageable and can be drawn down next quarter.
+   - Better conservative: produce 7.0B at price 105. Revenue = 735B. Cost = 627.7B. Gross margin = 107.3B. After fixed + marketing = 31.5B. Positive and safe. But 7.5B captures more upside if demand exceeds 7.0B.
+   - **Decision**: Produce 7.5B at price 105. The upside (if demand is 7.5-8B) yields 38B+ profit. The downside (if demand is 7.0B) yields 0.5B inventory, which is easily managed next quarter with price 102 and 6B production.
+
+6. **Decision Rules (Final)**:
+   - If inventory > 2B at start of quarter: Price 100, produce 5B, marketing 5B.
+   - If inventory between 500M and 2B: Price 102, produce 6B, marketing 5B.
+   - If inventory < 500M: Price 105, produce 7.5B, marketing 5B.
+   - If demand at price 105 exceeds 8.0B: increase production to 8.0B next quarter.
+   - If demand at price 105 drops below 7.0B: reduce production to 7.0B next quarter.
+   - If inventory grows above 500M after a steady-state quarter: switch to drawdown mode (price 102, produce 6B) next quarter.
+   - Never produce more than expected demand at the chosen price.
+   - NEVER price above 105. Q15 proved price 110 destroys demand (3.35B) and causes catastrophic losses (-311B).
+
+7. **Key Lessons Embedded**:
+   - Q15 proved that price 110 kills demand to 3.35B. The demand cliff is between 105 and 110. NEVER exceed price 105.
+   - Q14 proved that price 105 yields 31.5B profit with 7.0B production — 3x better than price 102 (10.5B). The higher margin per basket (17 VND vs 14 VND) more than compensates for slightly lower volume.
+   - Q13 proved that demand at price 102 is 9.2B — far exceeding our 7.0B production. Demand is very inelastic in the 97-105 range. The binding constraint is production, not demand.
+   - Q10 proved that producing 9B at price 100 when demand is only 7.5B creates catastrophic inventory losses (-124B). NEVER overproduce.
+   - Q12 proved that price 100 with 8B production yields only 4.8B profit. Price 105 with 7.5B production should yield ~38B — 8x better.
+   - The firm's fixed costs (70.8B) + interest (8B) = 78.8B require gross margin of at least 83.8B (including 5B marketing). At price 105 with 7.5B production, gross margin is 114B — comfortably above breakeven.
+   - Marketing at 5B is essential to sustain demand levels. Do not cut it.
+   - Inventory holding cost (0.44 VND/basket/quarter) and 3% shrinkage are manageable for small inventories (<500M) but devastating for large ones (>2B). Always aim for zero inventory at quarter end.
+   - Q16 proved that even with 3.42B inventory overhang, selling at price 102 with 6.5B production generated 126.6B profit because the inventory was already paid for. But this is a one-time windfall — we cannot rely on it. The goal is to avoid inventory buildup entirely.
+
+8. **Production Cost Reference Table**:
+   - 5.0B baskets: 87.95×5B + 2.5×25B²/10.16B = 439.75B + 6.15B = 445.9B
+   - 6.0B baskets: 87.95×6B + 2.5×36B²/10.16B = 527.7B + 8.86B = 536.56B
+   - 7.0B baskets: 87.95×7B + 2.5×49B²/10.16B = 615.65B + 12.06B = 627.7B
+   - 7.5B baskets: 87.95×7.5B + 2.5×56.25B²/10.16B = 659.6B + 13.85B = 673.5B
+   - 8.0B baskets: 87.95×8B + 2.5×64B²/10.16B = 703.6B + 15.75B = 719.35B

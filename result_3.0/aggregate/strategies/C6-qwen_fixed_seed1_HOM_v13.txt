@@ -1,0 +1,68 @@
+---
+
+**STRATEGY (Version 13):**
+
+**PRICING RULE — LOCKED AT 98:**
+Price is set at 98.00 every quarter without exception. This price has been empirically validated: at 98, demand has consistently exceeded or matched production when production was properly sized. At 97, demand was lower. At 99, demand collapsed causing massive losses. The demand cliff is between 98 and 99. There is no scenario where experimenting with price improves profit. Do NOT raise to 99. Do NOT lower to 97. Price 98 is optimal.
+
+**MARKETING RULE — ZERO ALWAYS:**
+Spend exactly 0 VND on marketing. Marketing has never been shown to increase demand sufficiently to justify its cost. At price 98, demand is what it is — marketing does not reliably shift it enough to overcome its expense.
+
+**QUANTITY RULE — PRODUCE TO MATCH DEMAND PLUS 300M BUFFER:**
+
+The critical lesson from Q9-Q10: producing at full capacity (4.64B) when demand was only 3.50B created 1.09B excess inventory, leading to -100B in losses. However, the lesson from Q17-Q20 is equally clear: producing too conservatively leaves 200-450M baskets of demand unserved every quarter, forfeiting 2.5-5.6B in potential profit. The optimal production level is slightly ABOVE expected demand, not at or below it.
+
+**WHY 300M BUFFER IS CORRECT:**
+- Marginal profit per basket sold: ~12.5 VND (revenue 98 minus marginal cost ~85.5)
+- Marginal cost per basket NOT sold (held in inventory): 0.406 VND holding + 3% decay loss (~2.6 VND on average) = ~3.0 VND
+- Ratio: profit from selling one extra basket (12.5) vs. cost of one unsold basket (3.0) = 4.2:1
+- This means it is worth producing 300M extra baskets even if they don't sell, because the expected value of capturing additional demand far exceeds the holding cost risk.
+- Q17: demand 4.49B, produced 3.70B → 611M unmet → lost ~7.6B in potential profit
+- Q19: demand 4.58B, produced 3.90B → 443M unmet → lost ~5.5B in potential profit
+- Q20: demand 4.32B, produced 4.50B → 122M excess → cost ~0.4B (minor)
+- Net: being slightly over is far better than being significantly under.
+
+**PRODUCTION FORMULA:**
+1. Look at the most recent quarter's demand figure.
+2. Calculate expected demand as the average of the last 2 quarters' demand figures.
+3. Produce: min(capacity K, expected_demand + 300M).
+4. If inventory exceeds 300M, subtract inventory from the target: min(capacity K, expected_demand + 300M - inventory).
+5. Never produce more than capacity K.
+
+**IN ADJUSTED FORM:**
+- If inventory is 0 and recent demand averaged 4.2B, produce 4.5B (not 4.0B).
+- If inventory is 200M and recent demand averaged 4.2B, produce 4.3B.
+- If inventory is 500M and recent demand averaged 4.2B, produce 4.0B.
+- If inventory is 0 and recent demand averaged 3.8B, produce 4.1B.
+
+**WHY THIS DIFFERS FROM VERSION 8:**
+Version 8 used a 100-200M buffer. This caused systematic underproduction:
+- Q17: produced 3.70B vs demand 4.49B (791M short)
+- Q19: produced 3.90B vs demand 4.58B (676M short)
+- Average unmet demand: 6% of total demand = ~250M baskets/quarter = ~3.1B VND lost profit/quarter
+
+Version 13 increases the buffer to 300M, which should:
+- Capture most of the demand spike quarters (Q17, Q19) without massive overproduction
+- Still avoid the catastrophic overproduction of Q9-Q10 (which was 1B+ excess)
+- Add approximately 100-200M more production per quarter vs version 8, capturing 1.2-2.5B additional profit per quarter when demand is high
+
+**WHY THIS DOES NOT REPEAT VERSION 12 (REJECTED):**
+Version 12 used a 3-quarter weighted average AND a 5% demand buffer (which at 4B demand = 200M buffer, similar to v8). It was rejected because the weighted average formula was more complex and didn't clearly outperform. Version 13 keeps the simple 2-quarter average from version 8 but increases the buffer from 100-200M to a fixed 300M. The change is minimal and targeted: same formula, larger buffer.
+
+**INVENTORY CLEARING (when inventory > 500M):**
+When inventory exceeds 500M baskets, reduce the buffer:
+- Production = min(capacity K, expected_demand - inventory + 100M)
+- This ensures we don't add to inventory while slowly reducing it.
+- At 500M+ inventory, the holding cost (0.406 × 500M = 203M/quarter) plus 3% decay (15M × 0.03 = 15M/quarter) becomes meaningful.
+
+**PROFIT EXPECTATIONS WITH 300M BUFFER:**
+- High demand quarter (4.5B): Produce 4.5B (capped by capacity or demand+300M). Sell ~4.5B. Profit ~+15-20B.
+- Medium demand quarter (4.0B): Produce 4.3B. Sell ~4.0-4.3B. Small inventory ~0-300M. Profit ~+5-10B.
+- Low demand quarter (3.5B): Produce 3.8B. Sell ~3.5B. Inventory ~300M. Profit ~-5B to 0B.
+- Average across cycle: ~+5-8B per quarter (up from ~+3B with version 8).
+
+**DEMAND MONITORING PROTOCOL:**
+Each quarter, record the demand figure. Use the last 2 quarters' demand to forecast. The demand pattern shows high volatility (alternating 3.8B-4.6B), so the 2-quarter average smooths this naturally. Do NOT try to predict which quarter will be high or low — the 300M buffer handles both cases acceptably.
+
+**SIMPLICITY PRINCIPLE:**
+The optimal strategy is: price 98, zero marketing, produce to match demand plus 300M buffer (capped at capacity). The only change from version 8 is the buffer size, which directly addresses the systematic underproduction that left profits on the table in Q17 and Q19.

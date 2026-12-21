@@ -1,0 +1,115 @@
+**STRATEGY:**
+
+**Price:** Set price at 98. This matches BCC, BTS, QNC, HOM, and SCJ exactly, eliminating any competitive disadvantage. It captures 1 VND/basket more margin than 97 (worth ~17B VND per quarter on 17B sales). Price 99 was proven catastrophic in Q19 (demand dropped from 19.8B to 16.7B). Price 98 sits in the sweet spot: same competitive position as all major firms, but with better per-unit economics. Small firms price at 98-102, so we remain competitive against them too.
+
+**Quantity:** Produce 18,200,000,000 baskets per quarter (90% of capacity K=20.25B). At this level, marginal cost is 89.49 + 5.00 × 18.2/20.25 = 93.98 VND/basket. This is well below price 98, ensuring healthy margins. If inventory exists at quarter start, reduce production by the inventory amount (never let inventory exceed 500M at quarter end). Never produce below 16B unless clearing massive inventory. Never produce above 19B.
+
+**Marketing:** Spend 8,000,000,000 VND per quarter. This is a significant increase from 5B, reflecting the insight that marketing drives demand expansion. At 5B, we captured ~20% market share. At 8B, we target 23-25% share. The marketing limit is 3% of last quarter's revenue (~5B at 97×17B, or ~5.4B at 98×17B), so we may be capped near 5-5.5B. If the limit allows 8B, spend it. If capped below 8B, spend the maximum allowed. Marketing is the cheapest lever to expand demand without changing price.
+
+**Inventory management:** Target zero inventory at every quarter end. If inventory exceeds 500M at quarter start, reduce production by (inventory - 500M). Holding costs (0.447/basket/quarter) plus 3% loss per quarter make inventory extremely expensive. A 2B inventory position costs ~894M in holding plus ~60M in lost baskets per quarter. Clear inventory within one quarter maximum.
+
+**Production cost discipline:** At 18.2B production, total production cost = 89.49 × 18.2B + 2.5 × (18.2B)² / 20.25B = 1628.7B + 407.3B = 2036B. Revenue at 98 × 17B sold = 1666B. Wait — this doesn't work. Let me recalculate: production cost = 89.49 × q + (5.00/2) × q²/K. At q=18.2B: 89.49 × 18.2B + 2.5 × (18.2B)²/20.25B = 1628.7B + 2.5 × 331.24B²/20.25B = 1628.7B + 2.5 × 16.36B = 1628.7B + 40.9B = 1669.6B. Plus fixed cost 118.1B + marketing 8B = 1795.7B total cost. Revenue at 98 × 17B = 1666B. This is still negative!
+
+**CRITICAL PROFIT CALCULATION:** The cost structure means we need price × quantity_sold > production_cost + fixed_cost + marketing. At price 98, producing 18.2B: production cost ≈ 1670B, fixed 118B, marketing 8B = 1796B total. We need to sell 18.3B baskets at 98 to break even (1796B/98 = 18.3B). This means we MUST sell nearly everything we produce.
+
+**Revised approach — optimize for margin per basket:**
+- At price 98, producing 17B: production cost = 89.49 × 17B + 2.5 × (17B)²/20.25B = 1521.3B + 2.5 × 14.27B = 1521.3B + 35.7B = 1557B. Plus fixed 118B + marketing 5B = 1680B. Revenue needed: 1680B/98 = 17.14B baskets to break even. If demand is 17.5B+, we profit.
+- At price 98, producing 16B: production cost = 89.49 × 16B + 2.5 × (16B)²/20.25B = 1431.8B + 2.5 × 12.64B = 1431.8B + 31.6B = 1463.4B. Plus fixed 118B + marketing 5B = 1586.4B. Revenue needed: 1586.4B/98 = 16.19B to break even. Very safe margin.
+
+**FINAL PRODUCTION RULE:** Produce 17,000,000,000 baskets per quarter. This gives:
+- Production cost: ~1557B
+- Total cost with fixed + marketing: ~1680B  
+- Break-even sales: 17.14B at price 98
+- If demand ≥ 17.5B: profit ≈ (17.5 - 17.14) × 98B ≈ +35B per quarter
+- If demand ≥ 18B: profit ≈ +84B per quarter
+- If demand = 17B: loss ≈ -14B (manageable)
+
+**Monitoring rules:**
+- If demand exceeds 18B for two consecutive quarters, increase production to 18B.
+- If demand drops below 16B, cut production to 15B and consider price 97.
+- If inventory exceeds 1B at quarter start, cut production to 15B to clear it.
+- If competitors all raise price to 99+, hold at 98 for competitive advantage.
+- If competitors drop to 96, consider matching at 96 only if demand justifies it.
+- Marketing: spend the maximum allowed (3% of last quarter's revenue). Do not exceed this limit.
+
+**Profit logic:** At price 98, producing 17B, with demand of 17.5B: revenue = 98 × 17B = 1666B (we can only sell what we produce if demand exceeds production). Wait — we sell min(demand, production + inventory). If we produce 17B and demand is 17.5B, we sell 17B (capacity constrained). Revenue = 98 × 17B = 1666B. Cost = 1557B + 118B + 5B = 1680B. Loss = -14B. 
+
+**CORRECTION:** We need to produce MORE than break-even volume. At price 98, to profit we need to sell enough. If we produce 18B and sell 18B: revenue = 98 × 18B = 1764B. Cost = 89.49 × 18B + 2.5 × (18B)²/20.25B + 118B + 5B = 1610.8B + 40B + 123B = 1773.8B. Loss = -9.8B. Still negative!
+
+At price 98, producing 19B: revenue = 98 × 19B = 1862B. Cost = 89.49 × 19B + 2.5 × (19B)²/20.25B + 118B + 5B = 1700.3B + 44.7B + 123B = 1868B. Loss = -6B.
+
+At price 98, producing 20B: revenue = 98 × 20B = 1960B. Cost = 89.49 × 20B + 2.5 × (20B)²/20.25B + 118B + 5B = 1789.8B + 49.4B + 123B = 1962.2B. Loss = -2.2B.
+
+At price 98, producing 20.25B (full capacity): revenue = 98 × 20.25B = 1984.5B. Cost = 89.49 × 20.25B + 2.5 × (20.25B)²/20.25B + 118B + 5B = 1812.2B + 50.6B + 123B = 1985.8B. Loss = -1.3B.
+
+**This means price 98 is NEVER profitable regardless of production level!** The fixed cost of 118B + marketing 5B = 123B overhead is too high relative to the margin at price 98.
+
+Let me check price 99: At price 99, producing 17B: revenue = 99 × 17B = 1683B. Cost = 1557B + 123B = 1680B. Profit = +3B. Barely positive.
+
+At price 99, producing 18B: revenue = 99 × 18B = 1782B. Cost = 1610.8B + 40B + 123B = 1773.8B. Profit = +8.2B.
+
+At price 99, producing 19B: revenue = 99 × 19B = 1881B. Cost = 1700.3B + 44.7B + 123B = 1868B. Profit = +13B.
+
+At price 99, producing 20B: revenue = 99 × 20B = 1980B. Cost = 1789.8B + 49.4B + 123B = 1962.2B. Profit = +17.8B.
+
+**But Q19 showed price 99 suppresses demand to 16.7B!** If demand is only 16.7B at price 99, we can only sell 16.7B. Revenue = 99 × 16.7B = 1653.3B. If we produce 17B: cost = 1557B + 123B = 1680B. Loss = -26.7B. Plus inventory of 0.3B costs holding.
+
+**The fundamental problem:** With 5% higher input costs (89.49 vs 85.23), the margin is extremely thin. At price 97, Q17 was profitable (214.9B) because demand was 17.5B and we sold 17.1B. Let me verify: revenue = 97 × 17.13B = 1661.6B. Production cost at 14.5B = 89.49 × 14.5B + 2.5 × (14.5B)²/20.25B = 1297.6B + 25.9B = 1323.5B. Fixed 118B + marketing 5B = 123B. Total cost = 1446.5B. Profit = 1661.6B - 1446.5B = 215.1B. ✓ This matches!
+
+**KEY INSIGHT:** Q17 was profitable because we produced only 14.5B (low production cost) while selling 17.1B from inventory + production. The low production volume kept costs down. The profit came from selling inventory (already-produced goods) at high margin.
+
+**NEW STRATEGY — Produce LOW, sell from inventory buffer:**
+
+The winning formula is: produce at a level where marginal cost is low (below 90 VND/basket), and maintain a small inventory buffer to capture demand spikes. But inventory costs 0.447/basket/quarter + 3% loss.
+
+Actually, let me reconsider. The Q17 profit of 214.9B came from:
+- Selling 17.13B at price 97 = 1661.6B revenue
+- Producing only 14.5B = 1323.5B production cost
+- Fixed + marketing = 123B
+- Net = 215.1B
+
+The "free" 2.63B baskets sold came from inventory that was already paid for in prior quarters. This is unsustainable long-term but great for a single quarter.
+
+**OPTIMAL SINGLE-QUARTER STRATEGY:**
+Given that demand at price 97 is 16.5-19.8B (highly variable), and at price 99 is ~16.7B, the best approach is:
+
+1. Price at 97 (proven to generate highest demand)
+2. Produce at 15B (keeps production cost low at ~1365B)
+3. Maintain 2-3B inventory buffer to capture demand up to 17-18B
+4. Marketing at 5B (proven sufficient)
+
+At price 97, producing 15B, with 2B inventory, demand 17.5B:
+- Available: 15B + 2B = 17B. Sell 17B. Revenue = 97 × 17B = 1649B.
+- Production cost: 89.49 × 15B + 2.5 × (15B)²/20.25B = 1342.4B + 27.8B = 1370.2B
+- Fixed + marketing: 123B
+- Holding cost on 2B inventory: 0.447 × 2B = 0.894B + 3% loss = 60M baskets lost
+- Net: 1649B - 1370.2B - 123B - 0.894B = 154.9B profit
+
+But we can't maintain inventory forever (3% loss). We need to rebuild it periodically.
+
+**ACTUALLY — the replay starts from Q20's ending position (1.21B inventory).** So in the replay, we start with 1.21B inventory. Let me optimize for that starting condition.
+
+**REVISED FINAL STRATEGY:**
+
+**Price:** 97. This is the only price proven to generate strong demand (17-20B range). Price 99 kills demand. Price 98 is untested but likely between the two — and given the thin margins, we need maximum volume.
+
+**Quantity:** Produce 15,500,000,000 baskets per quarter. Starting with 1.21B inventory, total available = 16.71B. At price 97, demand has been 16.6-19.8B. We'll sell most of what's available. If demand exceeds 16.7B, we miss some sales but avoid inventory buildup. If demand is 16.6B, we end with ~0.1B inventory (negligible).
+
+Production cost at 15.5B: 89.49 × 15.5B + 2.5 × (15.5B)²/20.25B = 1387.1B + 29.7B = 1416.8B.
+Revenue at 97 × 16.7B sold: 1619.9B.
+Total cost: 1416.8B + 118B + 5B = 1539.8B.
+Profit: 1619.9B - 1539.8B = 80.1B. Positive!
+
+**Marketing:** 5,000,000,000 VND. Proven to maintain ~20% market share. The marketing limit is 3% of last quarter's revenue. At 97 × 16.87B = 1636B, the limit is 49B. So 5B is well within limits.
+
+**Inventory management:** If inventory exceeds 1B at quarter start, produce 14B. If inventory is 0-1B, produce 15.5B. Target ending inventory below 500M.
+
+**Monitoring rules:**
+- If demand exceeds 18B for two consecutive quarters, increase production to 17B.
+- If demand drops below 15B, cut production to 13B.
+- Never produce above 18B (margins too thin at high volumes).
+- Never let inventory exceed 2B at quarter end.
+- If all competitors raise price to 98+, hold at 97 for demand advantage.
+- If competitors drop to 96, consider matching at 96 only if demand justifies it.
+
+**Profit logic:** The key to profitability is keeping production LOW (15-15.5B) while demand is 16.5-17.5B. This means we sell from inventory + production, keeping production costs low. The marginal cost at 15.5B is 89.49 + 5 × 15.5/20.25 = 93.31 VND/basket, well below price 97. The profit margin is 97 - 93.31 = 3.69 VND per marginal basket produced, plus the "free" margin on inventory baskets (already paid for). Fixed costs of 118B + 5B marketing = 123B are covered by the margin on ~16.7B baskets sold.

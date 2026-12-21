@@ -1,0 +1,20 @@
+STRATEGY:
+
+PRICE: Set price to exactly 100.0 every quarter. Do not lower price below 100 under any circumstances. The data shows that at price 100, demand (21.1B in Q1) exceeds capacity (20.25B), meaning we sell out completely with margin of ~9.77 VND per basket at full capacity. Lowering price destroys margin without increasing sales since we're already capacity-constrained. Only consider raising price above 100 if demand at 100 drops below capacity (i.e., we fail to sell out).
+
+QUANTITY: Produce at full capacity (20250967164 baskets) every quarter. Since demand at price 100 has historically exceeded capacity, producing less would leave money on the table. Fixed costs are paid regardless, so maximizing throughput maximizes contribution margin.
+
+MARKETING: Spend the maximum allowed (3% of last quarter's sales revenue) every quarter. Marketing sustains demand above capacity. In Q1, 6B marketing supported 21.1B demand at price 100. In Q4, 61.9B marketing still couldn't prevent demand from dropping to 17.4B at price 100 — but this may reflect competitor actions or market dynamics rather than marketing ineffectiveness. The key insight is that marketing at the maximum level is always better than underspending, since the marginal cost of marketing is far less than the lost profit from unsold capacity. Never reduce marketing below the maximum allowed.
+
+INVENTORY MANAGEMENT: Aim to sell all produced baskets each quarter. At price 100 with demand exceeding capacity, inventory should remain near zero. If inventory builds up (demand drops below capacity), do NOT cut production the next quarter — instead, increase marketing to pull demand back above capacity. Holding costs and 3% inventory loss make leftover baskets expensive.
+
+NEVER:
+- Never price below 100. At 95, margin is only ~4.77/basket — barely above marginal cost. At 97, margin is ~6.77. At 100, margin is ~9.77. The 31% margin improvement from 95→100 far outweighs any volume gain from lower prices, especially since we're capacity-constrained anyway.
+- Never produce below full capacity while demand exceeds capacity.
+- Never spend less than the maximum allowed on marketing.
+
+ADAPTIVE RULE (only if demand at 100 drops below capacity for two consecutive quarters):
+- If demand at price 100 falls below capacity for two consecutive quarters despite max marketing, raise price to 102 and observe. If demand still falls short at 102, try 104. The goal is to find the highest price where we still sell out or nearly sell out.
+- If at any price above 100 we cannot sell out even with max marketing, drop back to 100 and continue max marketing.
+
+Rationale: The biggest weakness in the first cycle was profit collapse from 124B to 10B. This was caused by pricing at 95 (Q3) and 100 with weak demand (Q4). At price 95, margins were too thin to cover fixed costs adequately. The fix is to NEVER lower price below 100 since we're capacity-constrained — lower prices only reduce margin without increasing sales. Marketing should always be maximized to keep demand above capacity.

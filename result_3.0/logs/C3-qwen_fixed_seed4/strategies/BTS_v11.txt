@@ -1,0 +1,38 @@
+STRATEGY:
+
+**Price: Set at 98 every quarter.**
+- Price 98 has consistently been the optimal price point across all demand regimes tested.
+- Price 99 caused a demand cliff (6.16B in Q7). Price 96 was tested (version 6) and lost significantly.
+- 98 remains optimal: it captures strong margin while keeping demand well above production costs.
+
+**Quantity: Produce to match expected demand, never exceed it. Target 5,500,000,000 baskets per quarter as the base.**
+- The single biggest source of losses has been overproduction. Q14 produced 7.3B against 6.1B demand, creating massive inventory and a -73.7B loss. Q15 produced 6.1B against 5.83B demand, still losing -19.1B.
+- Demand in Q13-Q16 ranged from 5.83B to 7.33B, averaging 6.36B. The Q13 spike (7.33B) was an outlier, not the new normal.
+- At 5.5B production with demand ~6.0-6.2B: we sell all 5.5B plus draw down inventory. Revenue = 5.5B × 98 = 539B. Production cost ≈ 5.5B × 92.23 (marginal cost at 75% capacity) ≈ 507B. Gross margin ≈ 32B before fixed costs and interest.
+- At 6.0B production with demand ~6.0B: we sell all 6.0B. Revenue = 6.0B × 98 = 588B. Production cost ≈ 6.0B × 92.44 ≈ 555B. Gross margin ≈ 33B before fixed costs.
+- The key insight: producing 0.5B more adds ~31B in production cost but only ~49B in revenue IF demand supports it. But if demand is only 6.0B and we produce 7.0B, we lose 1.0B × 92.44 = 92B in unsold production cost. The asymmetry is brutal — overproduction losses dwarf the marginal gains.
+
+**Demand-responsive production rule (STRICT):**
+- Base production: 5,500,000,000 baskets per quarter.
+- If previous quarter demand exceeded 7.0B: increase production to 6.0B for next quarter (NOT full capacity).
+- If previous quarter demand exceeded 8.0B: increase production to 6.5B for next quarter.
+- If previous quarter demand fell below 5.5B: reduce production to 5.0B for next quarter.
+- If previous quarter demand fell below 5.0B: reduce production to 4.5B for next quarter.
+- NEVER produce above 6.5B under any circumstance. Full capacity (7.3B) has never been justified by sustained demand.
+- NEVER produce more than 1.0B above the previous quarter's observed demand. This is the rule that would have prevented the Q14 catastrophe.
+- When draining inventory, keep production at or slightly below demand level. Do not produce above demand just to "drain faster" — the holding cost of 0.452 VND/basket/quarter plus 3% spoilage is far cheaper than the production cost of excess baskets.
+
+**Marketing: Set to 0 VND every quarter.**
+- Marketing has never increased total demand; it only redistributes share between firms.
+- Zero marketing preserves ~15-20B VND per quarter that competitors waste.
+- With production below capacity, marketing cannot help sell more than we produce.
+
+**Contingency rules:**
+- If demand falls below 5.5B at price 98 for two consecutive quarters, reduce price to 97.
+- If demand falls below 5.0B at price 97, reduce price to 96.
+- Never go below 96 (marginal cost at full capacity is 95.36, leaving almost no margin).
+- If demand consistently exceeds 7.5B at price 98, consider raising production to 6.5B (but never full capacity).
+- Monitor competitor pricing: if BCC or QNC drops below 94, expect further demand erosion and consider reducing production further.
+- If inventory exceeds 1.0B at the start of a quarter, reduce production by 0.5B below the normal target to accelerate drain.
+
+**Key principle: The cost of overproduction is asymmetric and catastrophic. Producing 1B baskets too many costs ~92B in wasted production cost, while producing 1B too few costs only the lost margin of ~5-6B on those unsold baskets. Always err on the side of underproduction. A quarter of zero inventory and modest profit is infinitely better than a quarter of inventory buildup and massive losses. The Q14 loss of -73.7B from producing 7.3B against 6.1B demand is the clearest lesson: NEVER produce above 6.5B, and NEVER produce more than 1.0B above last quarter's demand.**

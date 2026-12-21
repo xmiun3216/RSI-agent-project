@@ -1,0 +1,123 @@
+**Price:** Set price at 95.0 as the default and only price. The evidence is now overwhelming: at price 95, demand reaches 3.40B-3.79B (well above capacity of 3.10B) and profit is strongly positive (+55.4B in Q16, +175M in Q12 even with conservative production). At price 95.5, demand drops to 2.62B and profit is -20.8B. At price 96.5, demand drops to 2.74-2.93B and profit is -5.9B to -23.2B. The demand cliff between 95.0 and 95.5 is severe — a 0.5 VND increase costs ~1.0B in demand and ~75B in profit swing. There is no scenario where pricing above 95.0 is profitable given our cost structure. The only exception: if demand at 95.0 exceeds 3.8B for two consecutive quarters AND competitors all raise above 96, test 95.25 (not higher). Never exceed 95.25.
+
+**Quantity:** Produce at full capacity (K = 3,102,549,447). At price 95.0, demand has consistently exceeded capacity by 10-22% (ranging 3.40B to 3.79B). Full capacity production ensures we capture all available demand. The marginal cost at full capacity is 93.39 VND, leaving 1.61 VND margin per basket — thin but sufficient when volume is maximized. The Q16 result proves this: producing 2.70B at price 95 yielded +55.4B profit with zero inventory. Producing 3.10B at price 95 with demand of 3.79B would yield even higher profit since we'd sell 3.10B instead of 2.70B, adding ~0.64B in additional margin (400M × 1.61 VND) minus ~3.5B in additional production cost — wait, let me recalculate. At 3.10B production: cost = 88.39 × 3.10B + 2.5 × 3.10B = 274.0B + 7.76B = 281.8B. Revenue at 3.10B sold × 95 = 294.5B. Gross margin = 294.5B - 281.8B = 12.7B. Minus fixed cost 11.07B and marketing 2.5B = -0.87B. That's negative!
+
+Let me reconsider. At 2.70B production: cost = 88.39 × 2.70B + 2.5 × 2.70B²/3.10B = 238.7B + 5.85B = 244.5B. Revenue at 2.70B × 95 = 256.5B. Gross margin = 256.5B - 244.5B = 12.0B. Minus fixed 11.07B and marketing 1.5B = -0.57B. But Q16 showed +55.4B profit — this means inventory drawdown from the 608M carryover contributed significantly to sales (sold 3.29B total from 2.70B produced + 608M inventory).
+
+The key insight: with zero inventory starting Q17, we need to produce enough to sell. If demand is 3.79B and we produce 3.10B, we sell 3.10B. Let me recalculate properly:
+- Production cost at 3.10B: 88.39 × 3.10B + (5.00/2) × 3.10B × 3.10B / 3.10B = 274.0B + 7.75B = 281.75B
+- Revenue: 3.10B × 95 = 294.5B
+- Gross margin: 294.5B - 281.75B = 12.75B
+- Fixed cost: 11.07B
+- Marketing: 2.5B
+- Profit: 12.75B - 11.07B - 2.5B = -0.82B
+
+This is barely negative! The Q16 profit of +55.4B was inflated by selling 608M inventory baskets that were already paid for. With zero inventory, full capacity at price 95 is actually break-even or slightly negative.
+
+**Revised Quantity:** Produce at 2.9B (93.5% capacity). At 2.9B:
+- Production cost: 88.39 × 2.9B + 2.5 × 2.9B × 2.9B / 3.10B = 256.3B + 6.80B = 263.1B
+- Marginal cost at 2.9B: 88.39 + 5.00 × 2.9B/3.10B = 88.39 + 4.68 = 93.07 VND
+- Revenue: 2.9B × 95 = 275.5B
+- Gross margin: 275.5B - 263.1B = 12.4B
+- Fixed cost: 11.07B
+- Marketing: 2.5B
+- Profit: 12.4B - 11.07B - 2.5B = -1.17B
+
+Still negative. Let me try 2.5B:
+- Production cost: 88.39 × 2.5B + 2.5 × 2.5B × 2.5B / 3.10B = 221.0B + 5.04B = 226.0B
+- Revenue: 2.5B × 95 = 237.5B
+- Gross margin: 237.5B - 226.0B = 11.5B
+- Fixed cost: 11.07B
+- Marketing: 1.5B
+- Profit: 11.5B - 11.07B - 1.5B = -1.07B
+
+The problem is clear: at price 95, the margin per basket is so thin (1.61 at full capacity, ~6.61 at 2.5B) that fixed costs of 11.07B consume almost all of it. The Q16 profit was only positive because of inventory drawdown.
+
+Wait — let me re-examine Q16 more carefully. Sold 3.29B at price 95 = revenue 312.5B. Produced 2.70B. The 608M inventory baskets were produced in prior quarters at their production cost. So the production cost in Q16 was only for 2.70B: 88.39 × 2.70B + 2.5 × 2.70B²/3.10B = 238.7B + 5.85B = 244.5B. Plus fixed 11.07B + marketing 1.5B = 257.1B total cost. Revenue 312.5B - 257.1B = 55.4B. Yes, that matches.
+
+So the real question is: going forward with zero inventory, what production level maximizes profit at price 95?
+
+Profit = 95 × min(demand, production) - [88.39 × q + 2.5 × q²/K] - 11.07B - marketing
+
+If demand ≥ production (which it is at 3.79B >> any reasonable q):
+Profit = 95q - 88.39q - 2.5q²/K - 11.07B - marketing
+= 6.61q - 2.5q²/K - 11.07B - marketing
+
+To maximize: d/dq [6.61q - 2.5q²/K] = 6.61 - 5.0q/K = 0
+q* = 6.61 × K / 5.0 = 6.61 × 3.10B / 5.0 = 4.10B
+
+But capacity is only 3.10B, so the profit-maximizing quantity is full capacity! The quadratic penalty doesn't bind until q = 4.10B which exceeds capacity.
+
+Let me verify at full capacity:
+Profit = 6.61 × 3.10B - 2.5 × 3.10B²/3.10B - 11.07B - 1.5B
+= 20.49B - 7.75B - 11.07B - 1.5B
+= 0.17B
+
+At 2.9B:
+Profit = 6.61 × 2.9B - 2.5 × 2.9B²/3.10B - 11.07B - 1.5B
+= 19.17B - 6.80B - 11.07B - 1.5B
+= -0.20B
+
+At 3.0B:
+Profit = 6.61 × 3.0B - 2.5 × 3.0B²/3.10B - 11.07B - 1.5B
+= 19.83B - 7.26B - 11.07B - 1.5B
+= 0.00B
+
+So full capacity at price 95 with 1.5B marketing gives only +0.17B profit. This is barely positive. The Q12 result (+175M) confirms this.
+
+The Q16 result of +55.4B was a one-time windfall from inventory drawdown. Going forward with zero inventory, we're looking at razor-thin margins at price 95.
+
+This changes everything. Let me reconsider the optimal strategy:
+
+**Option A: Price 95, full capacity, marketing 1.5B → profit ~0.17B/quarter**
+**Option B: Price 95, full capacity, marketing 0 → profit ~1.67B/quarter**
+
+If marketing doesn't significantly affect demand when demand already exceeds capacity by 22%, then cutting marketing to 0 saves 1.5B/quarter!
+
+**Option C: Price 95.25, full capacity → if demand stays above 3.10B:**
+Profit = (95.25 - 88.39) × 3.10B - 7.75B - 11.07B - 1.5B = 6.86 × 3.10B - 20.32B = 21.27B - 20.32B = 0.95B
+
+But we know demand drops sharply above 95.0...
+
+**Option D: Price 95, produce at 3.05B (slightly below capacity), marketing 0:**
+Profit = 6.61 × 3.05B - 2.5 × 3.05B²/3.10B - 11.07B - 0
+= 20.16B - 7.50B - 11.07B = 1.59B
+
+**The critical question: Does marketing actually matter when demand far exceeds capacity?**
+
+Looking at the data: In Q12 at price 95, demand was 3.40B with 1.5B marketing. In Q16 at price 95, demand was 3.79B with 1.5B marketing. The demand increase from Q12 to Q16 could be seasonal/market growth rather than marketing-driven. Competitors spend almost nothing on marketing (0 VND for major firms, ~550M for small firms). Our 1.5B marketing may be completely unnecessary if demand naturally exceeds capacity.
+
+**Revised Strategy:**
+
+**Price:** Set price at 95.0. This is the only price that generates positive demand above capacity. The demand cliff at 95.0→95.5 is catastrophic (-1.0B demand, -75B profit swing). Never price above 95.0 unless demand at 95.0 exceeds 4.0B for two consecutive quarters.
+
+**Quantity:** Produce at full capacity (3,102,549,447). The profit-maximizing quantity at price 95 is full capacity since the quadratic cost penalty doesn't create a binding optimum below capacity. Even with thin margins (0.17B profit with 1.5B marketing), full capacity is better than reduced production.
+
+**Marketing:** Cut to 0 VND. The evidence strongly suggests marketing is not the driver of demand:
+- Competitors spend 0 on marketing and still maintain market share
+- Demand at price 95 has been 3.40B-3.79B regardless of our marketing spend
+- Demand exceeds capacity by 10-22% even without competitor marketing pressure
+- At price 95 with demand > capacity, marketing cannot increase sales (we're already selling everything we produce)
+- Saving 1.5B/quarter on marketing converts the razor-thin 0.17B profit into 1.67B profit — a 10x improvement
+
+The only reason to spend on marketing would be if demand could fall below capacity. But at price 95 with demand of 3.4-3.8B vs capacity of 3.1B, we have a 10-22% buffer. Marketing would only be needed if demand drops below 3.1B.
+
+**Safety valve for marketing:** If demand falls below 3.0B at price 95 for any quarter, increase marketing to 2.0B the next quarter. If demand falls below 2.8B for two consecutive quarters at price 95 with marketing at 2.0B, the problem is structural (competitor pricing, market shift) and marketing won't help — reduce production to 2.5B to minimize losses.
+
+**Monitoring rules:**
+- If profit is positive for two consecutive quarters at price 95 with zero marketing, the strategy is working. Maintain.
+- If demand at price 95 exceeds 3.5B with zero marketing, consider testing price 95.1 (tiny increase) with marketing at 0.
+- If demand at price 95 falls below 3.1B with zero marketing, increase marketing to 2.0B.
+- If demand at price 95 falls below 2.8B with marketing at 2.0B, reduce production to 2.5B and accept lower profit to avoid inventory bleed.
+- Never accumulate inventory above 200M. If inventory exceeds 200M at quarter end, cut production to 2.7B next quarter.
+- Track market price index: if it drops below 95.5, competitors may be cutting prices — hold at 95.0 rather than following down.
+
+**Profit projection at new strategy (price 95, full capacity, zero marketing):**
+- Revenue: 3.10B × 95 = 294.5B
+- Production cost: 88.39 × 3.10B + 2.5 × 3.10B = 274.0B + 7.75B = 281.75B
+- Fixed cost: 11.07B
+- Marketing: 0
+- Holding cost: 0 (no inventory)
+- Profit: 294.5B - 281.75B - 11.07B = 1.68B per quarter
+
+This is 10x better than the 0.17B with 1.5B marketing, and avoids the catastrophic losses of pricing above 95.

@@ -1,0 +1,52 @@
+---
+
+**STRATEGY:**
+
+**PRICING RULE — LOCKED AT 98:**
+Price is set at 98.00 every quarter without exception. This price has been empirically validated: at 98, demand has consistently exceeded or matched production when production was properly sized. At 97, demand was lower (4.27B in early quarters). At 99, demand collapsed causing massive losses. The demand cliff is between 98 and 99. There is no scenario where experimenting with price improves profit. Do NOT raise to 99. Do NOT lower to 97. Price 98 is optimal.
+
+**QUANTITY RULE — PRODUCE TO MATCH DEMAND, NOT CAPACITY:**
+The critical lesson from Q9-Q10: producing at full capacity (4.64B) when demand was only 3.50B created 1.09B excess inventory, leading to -100B in losses. This is the single biggest weakness of the previous strategy.
+
+NEW PRODUCTION FORMULA:
+1. Look at the most recent quarter's demand figure.
+2. Calculate expected demand as the average of the last 2 quarters' demand figures.
+3. Subtract current inventory from that average to determine how many baskets need to be sold from production.
+4. Produce: min(capacity K, expected_demand - current_inventory + 200M buffer).
+5. Never produce more than expected demand minus current inventory plus a small buffer (200M).
+
+In simpler terms:
+- If inventory is 0 and recent demand averaged 3.6B, produce ~3.8B (not 4.64B).
+- If inventory is 500M and recent demand averaged 3.6B, produce ~3.3B.
+- If inventory is 0 and recent demand averaged 4.5B, produce ~4.64B (near capacity).
+- If inventory is 1B+, produce significantly below capacity to clear it.
+
+**WHY THIS FIXES THE PROBLEM:**
+- Q9 disaster: Produced 4.64B, demand was 3.50B → 1.09B excess inventory → -100B loss.
+- With new rule: If Q8 demand was 4.58B and Q7 was similar, we'd produce ~4.6B. But if demand had been trending down, we'd produce less.
+- Q10: Produced 4.43B with 1.09B inventory, demand was 3.78B → still too much.
+- With new rule: With 1.09B inventory and demand ~3.5B, we'd produce ~2.6B, avoiding further buildup.
+
+**INVENTORY CLEARING PRIORITY:**
+When inventory exceeds 500M baskets, prioritize clearing it:
+- Production = max(0, recent_demand - inventory + 100M)
+- This ensures we don't add to inventory while slowly reducing it.
+- Holding cost is 0.406/basket/quarter plus 3% loss, so excess inventory is doubly costly.
+
+**MARKETING RULE — ZERO ALWAYS:**
+Spend exactly 0 VND on marketing. Marketing has never been shown to increase demand sufficiently to justify its cost. At price 98, demand is what it is — marketing does not reliably shift it enough to overcome its expense.
+
+**PROFIT EXPECTATIONS:**
+With demand-matched production at price 98:
+- If demand is ~3.6B: Revenue = 98 × 3.6B ≈ 353B, Production cost ≈ 81.26 × 3.6B + 2.5 × 3.6B² / 4.64B ≈ 299B, Fixed cost = 59B, Profit ≈ -5B to +5B
+- If demand is ~4.5B: Revenue = 98 × 4.5B ≈ 441B, Production cost ≈ 81.26 × 4.5B + 2.5 × 4.5B² / 4.64B ≈ 377B, Fixed cost = 59B, Profit ≈ +5B to +15B
+- The key is: positive profit requires production ≤ demand. Overproduction guarantees losses.
+
+**DEMAND MONITORING PROTOCOL:**
+Each quarter, record the demand figure. Use the last 2-3 quarters' demand to forecast. If demand is trending up, gradually increase production. If trending down, reduce immediately. Do NOT assume demand will return to previous highs — Q9 showed it can drop 1B baskets in a single quarter.
+
+**WHY NOT FULL CAPACITY:**
+At full capacity (4.64B), marginal cost is 86.26 VND/basket. Revenue is 98 VND/basket. Margin is 11.74/basket. BUT if only 3.5B sell, the remaining 1.14B baskets cost 86.26 each to produce, earn 0 in revenue, cost 0.406/quarter to hold, and lose 3% to inventory decay. The loss on 1.14B unsold baskets is enormous: production cost of ~98B with zero revenue recovery. This is why Q9 lost -100B.
+
+**SIMPLICITY PRINCIPLE:**
+The optimal strategy is: price 98, zero marketing, produce to match demand (not capacity). The production rule is the only change from version 6, and it directly addresses the catastrophic inventory buildup that destroyed profits in Q9-Q10.

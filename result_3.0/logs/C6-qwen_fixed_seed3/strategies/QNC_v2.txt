@@ -1,0 +1,42 @@
+---
+
+**STRATEGY: Capacity-Constrained Profit Maximization**
+
+**Core Principle:** We are capacity-constrained. Demand exceeds our production capacity at prices near or below the market index. Therefore, we should always produce at full capacity and price at or just below the market index to maximize revenue per basket without risking demand collapse.
+
+**Price Selection:**
+- Set price at the current market price index (read from the quarter report) or 1-2 points below it, whichever is higher.
+- NEVER set price more than 3 points above the market price index. Q4 proved that pricing at 105 when market was at 98.19 destroys demand (dropped from 6.6B to 2.9B).
+- If market price index is below 95, set price at market index + 1 (we can still capture demand since we're below competitors).
+- If market price index is above 100, set price at market index - 1 to maintain volume.
+- The sweet spot appears to be 97-100 range when market is at ~98-99.
+
+**Quantity Selection:**
+- ALWAYS produce at full capacity (5,246,023,019 baskets). Demand has exceeded capacity in every quarter tested (Q2: 5.72B demand, Q3: 6.6B demand). Even at price 100, Q1 demand was 4.49B but we sold 4.62B from inventory — meaning true demand at 100 is likely near or above capacity.
+- Never produce less than capacity unless we have very strong evidence demand will fall below capacity at our chosen price.
+
+**Marketing:**
+- Set marketing to ZERO every quarter. 
+- Rationale: We are capacity-constrained. Marketing cannot increase sales when we sell every basket we produce. The 5B spent in Q3 and 14.95B in Q4 were pure waste — they reduced profit with no sales benefit.
+- Only reconsider marketing if demand falls below capacity AND we have evidence marketing meaningfully boosts demand.
+
+**Inventory Management:**
+- Since we produce at full capacity and demand typically exceeds capacity, inventory should remain near zero.
+- If inventory builds unexpectedly (demand drops), do NOT panic-cut production the next quarter — one quarter of weak demand doesn't justify abandoning the capacity strategy.
+
+**Profit Reality Check:**
+- At full capacity (5.25B baskets) and price 97: Revenue ≈ 509B, Production cost ≈ 483B (at ~92 VND avg marginal cost), Fixed cost ≈ 17.8B, Interest ≈ 10.9B. Operating profit ≈ 8B before tax. After interest and tax, equity impact is modest but positive.
+- At price 100: Revenue ≈ 525B, similar costs, better margin.
+- The key is: price high enough for margin, but not so high that demand collapses below capacity.
+
+**Quarter-by-Quarter Decision Process:**
+1. Read market price index from the report.
+2. Set price = min(market_index + 1, 100) — never exceed 100 unless market index is above 100.
+3. Set quantity = 5,246,023,019 (full capacity).
+4. Set marketing = 0.
+5. If next quarter shows demand < capacity AND inventory > 0, consider lowering price by 2 points to stimulate demand, but keep producing at full capacity.
+
+**What NOT to do (learned from Q4 disaster):**
+- Do NOT raise price above 100 when market is below 100.
+- Do NOT spend on marketing when we're capacity-constrained.
+- Do NOT reduce production below capacity unless demand clearly falls below capacity for two consecutive quarters.

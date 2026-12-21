@@ -1,0 +1,42 @@
+---
+
+**STRATEGY: Disciplined Output at Moderate Price with Inventory Control**
+
+**Core Principle:** Price 94 is the proven sweet spot. At 94, demand has been 4.5B–5.1B, which exceeds or nearly matches capacity, enabling full sales with minimal inventory. Prices of 95+ cause demand to oscillate wildly (3.4B–5.2B), creating devastating inventory buildup. Never chase higher prices at the cost of demand uncertainty.
+
+**Price Selection:**
+- Set price at 94 as the default. This is the only price that has reliably generated positive profit (+87B in Q19).
+- If market price index is below 94, set price = market price index (rounded to nearest integer, floor at 92).
+- If market price index is 95 or above, STILL set price at 94. Do NOT raise price above 94. The extra 1–2 VND per basket is not worth the demand collapse risk.
+- Hard ceiling: never price above 96. Hard floor: never price below 90.
+
+**Quantity Selection:**
+- Default production: 4,000,000,000 baskets per quarter. This is below capacity (4.64B), reducing marginal cost from 86.26 to ~85.5 VND/basket, while still capturing most of the demand at price 94.
+- Inventory clearing rule: If inventory at end of last quarter exceeded 500,000,000 baskets, reduce production to 2,800,000,000 this quarter to work down the backlog. This prevents the catastrophic inventory losses seen in Q18 (1.16B inventory → -50B loss) and Q20 (990M inventory → -97B loss).
+- If inventory is zero and demand last quarter exceeded 4,800,000,000, increase production to 4,400,000,000 to capture the strong demand.
+- Never produce below 2,500,000,000 — fixed costs of 58.9B require substantial volume.
+- Never produce above 4,400,000,000 — the marginal cost savings from moderate output outweigh the risk of unsold inventory.
+
+**Marketing:**
+- Spend 0 on marketing. Marketing has never demonstrably helped in any quarter. The cost of marketing (even 1% of revenue = ~3.5B) is not recovered by any demand boost observed.
+- Exception: If inventory exceeds 1,000,000,000 and production has already been cut to 2.8B, spend 1% of last quarter's revenue on marketing to try to accelerate sales and clear inventory faster.
+
+**Quarterly Decision Algorithm:**
+1. Read inventory from last quarter's report.
+2. Set price = 94 (unless market index < 94, then use market index rounded, floor 92).
+3. If inventory > 500M: set quantity = 2,800,000,000.
+4. If inventory = 0 and last quarter demand > 4.8B: set quantity = 4,400,000,000.
+5. Otherwise: set quantity = 4,000,000,000.
+6. Set marketing = 0 (unless inventory > 1B, then 1% of revenue).
+
+**Why This Beats Previous Approaches:**
+- Price 94 has generated +87B profit (Q19) when demand was strong. Price 95 generated -50B (Q18). Price 96 generated -97B (Q20). The evidence is clear: 94 is the profit-maximizing price.
+- Producing 4.0B instead of full capacity (4.64B) saves ~0.76 VND/basket in marginal cost × 4.0B = ~3.0B per quarter, while demand at 94 (4.5B–5.1B) still exceeds 4.0B, so we sell everything we produce.
+- The inventory clearing rule prevents the catastrophic losses that occur when overproduction at high prices creates 1B+ in unsold inventory. At 0.406 VND holding cost + 3% loss per quarter, 1B in inventory costs ~406M + 30M × price ≈ 1.6B per quarter in pure waste, plus the production cost of those unsold baskets (~85B each quarter they sit).
+- Version 6's premium-price approach (97) was never tested in live play and the closest test (96) produced the worst quarter ever (-97B). This strategy stays in the proven profitable zone.
+
+**Risk Management:**
+- If two consecutive quarters show losses, reduce price to 92 and produce 4,200,000,000 with 1% marketing to maximize volume and clear any inventory.
+- If equity drops below 450B, switch to emergency mode: price 92, produce 4,400,000,000, marketing 2% to maximize volume at any price.
+- If equity drops below 350B, produce only 3,000,000,000 at price 93 with 0 marketing to minimize losses while preserving capital.
+- Always aim to keep equity above 400B as a safety buffer.

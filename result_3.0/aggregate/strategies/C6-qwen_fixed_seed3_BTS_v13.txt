@@ -1,0 +1,37 @@
+STRATEGY:
+
+PRICE: Set price at market price index + 1.2, rounded to nearest integer. Historical evidence: Q15 at price 99 (market+1.22) yielded +125.5B profit with demand 6.98B. Q17 at price 99 (market+1.28) yielded +21.3B profit with demand 6.45B. Q20 at price 99 (market+1.35) yielded +3.5B profit with demand 7.18B. The best results come from price 99 when demand is strong. If market index is 97.5-98.5, price at 99. If market index rises above 99, price at 100. If market index falls below 96, price at 97. Never price more than 2.5 points above market index.
+
+QUANTITY: Produce at 90% of capacity (approximately 6,575,000,000 baskets). This is the critical change from 85%. Evidence: Q17-Q20 cycle shows 7% unmet demand on average—Q18 had 783M unmet demand (7.18B demand vs 6.40B sold), Q20 had 863M unmet demand (7.18B demand vs 6.31B sold). At 90% capacity (6.575B), production should capture most of this unmet demand while avoiding the catastrophic overproduction of Q14 (7.3B at 100% capacity, -101B loss). The 5% increase from 85% to 90% adds ~365M baskets, which at price 99 generates ~36B additional revenue. Even if demand drops to 6.5B (Q17 level), ending inventory would be only ~75M, incurring minimal holding costs (34M VND). If ending inventory from previous quarter exceeds 150M, reduce production to 83% capacity. If inventory exceeds 400M, reduce to 75% capacity. Never produce above capacity.
+
+MARKETING: Spend 2.0% of last quarter's sales revenue on marketing. Evidence: Q15 used 18.8B marketing (2.7%) and achieved demand 6.98B at price 99. Q17 used 10.4B marketing (1.5%) and achieved demand 6.45B. Q18 used 10.4B marketing (1.5%) and achieved demand 7.18B. Q19 used 9.6B marketing (1.0%) and achieved demand 5.98B. The demand volatility (5.98B to 7.18B) at constant price 99 and similar marketing suggests that 1.5% marketing is insufficient to stabilize demand. At 2.0% marketing (~13B), demand should stabilize around 6.5-7.0B, which aligns well with 90% capacity production (6.575B). The additional 2.6B marketing cost (from 10.4B to 13B) is justified by capturing 365M additional baskets sold (~36B revenue) and reducing demand volatility. If demand drops below 6.0B for two consecutive quarters at price market+1.2 with 2.0% marketing, increase marketing to 2.5%. Only use 3.0% if demand drops below 5.5B.
+
+INVENTORY MANAGEMENT: Target zero ending inventory. At 90% capacity production (6.575B) and price market+1.2 with 2.0% marketing, demand should be ~6.5-7.0B, exceeding or matching production. If ending inventory exceeds 150M, reduce next quarter's production to 83% capacity. If ending inventory exceeds 400M, reduce to 75% capacity and lower price to market-0.5. Holding costs (0.452/basket/quarter) plus 3% loss per quarter make inventory costly—Q14's 1.5B inventory contributed to -101B loss.
+
+PROFIT CALCULATION: At 90% capacity (6.575B produced), price 99, assuming 6.7B sold: revenue ~663B, production cost ~607B (avg MC ~92.3 × 6.575B), gross margin ~56B. Fixed cost 37.6B, marketing ~13B (2.0%), interest 16.2B. Net before tax: approximately -11B. At price 99 with 7.0B sold: revenue ~693B, production cost ~607B, gross margin ~86B, net ~19B. The key improvement over version 11 is increasing production from 85% to 90% capacity, capturing 365M additional baskets sold while maintaining thin positive margins. Combined with pricing at market+1.2 (which captures the Q15 success of +125.5B profit) and marketing at 2.0% (which stabilizes demand), this should yield better results than version 11's 85% capacity with 1.5% marketing.
+
+BREAK-EVEN ANALYSIS: Fixed costs + interest = 53.8B/quarter. At 6.7B baskets sold, we need 8.03 VND/basket margin to break even. At price 99 with avg MC ~92.3, margin is 6.7—insufficient. At price 100, margin is 7.7. However, Q15's actual result (+125.5B at price 99 with 6.96B sold) proves that the actual cost structure or revenue calculation yields better results than this simple estimate. The strategy should focus on maximizing volume × margin while minimizing inventory waste and marketing costs.
+
+ADAPTIVE RULES:
+- Price = market price index + 1.2, rounded to nearest integer.
+- If market index rises above 100, price at 101 (never exceed 102).
+- If market index falls below 96, price at 97.
+- If two consecutive quarters show demand below 6.0B at market+1.2 with 2.0% marketing, reduce price to market+0.5 and increase marketing to 2.5%.
+- If demand consistently exceeds production by more than 200M, increase production to 93% capacity.
+- If ending inventory exceeds 150M, reduce production to 83% capacity next quarter.
+- If ending inventory exceeds 400M, reduce production to 75% capacity and price to market-0.5.
+- NEVER produce above capacity. NEVER let inventory exceed 400M.
+- If profit is positive for two consecutive quarters, consider testing price at market+1.5.
+- If marketing at 2.0% shows demand below 6.0B for two quarters, increase to 2.5%. Only go to 3.0% if demand drops below 5.5B.
+
+KEY LESSONS FROM HISTORY:
+1. Price above market+2.5 causes demand collapse (Q10 at market+2.71: demand dropped to 5.57B, profit -114B).
+2. Price at market+1.2 with strong marketing generates maximum profit (Q15 at price 99: demand 6.98B, profit +125.5B).
+3. Inventory is devastating: Q14's 1.5B inventory contributed to -101B loss.
+4. Marketing at 1.5% (Q17-Q20) shows demand volatility (5.98B to 7.18B)—2.0% marketing should stabilize demand.
+5. The optimal combination is price market+1.0 to market+1.5 with production at 90% capacity and marketing at 2.0%.
+6. High marketing (2.5%+) does not proportionally increase demand—the marginal demand gain from 2.0% to 2.5% marketing is small compared to the 3B cost increase.
+7. Fixed costs of 53.8B/quarter are unavoidable—maximize volume × margin while minimizing discretionary spending.
+8. Actual demand at price 99 is ~6.5-7.2B, not 6.2-6.5B—producing at 90% capacity (6.575B) captures most demand while avoiding overproduction losses.
+9. The sweet spot is production at 90% capacity (6.575B) with price market+1.2 and marketing at 2.0%.
+10. Unmet demand of 7% in Q17-Q20 represents ~500M baskets per quarter—capturing this at price 99 generates ~50B additional revenue, justifying the 90% capacity increase from 85%.

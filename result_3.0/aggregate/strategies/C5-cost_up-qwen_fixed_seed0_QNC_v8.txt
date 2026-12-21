@@ -1,0 +1,130 @@
+---
+
+**PRICING:**
+Set price at 97.0. This remains the empirically proven optimal price:
+- Q4 at price 97: sold 5.23B baskets, profit 26.3B (best quarter ever)
+- Q9 at price 97: demand 7.01B, sold all 5.246B (capacity constrained)
+- Q12 at price 97: demand 5.82B, sold 4.9B, profit +8.69B (first profitable quarter in this cycle)
+- At price 100: demand collapsed in Q6-Q7, creating inventory losses
+
+Do NOT raise price above 97. The demand cliff between 97 and 98 is severe.
+
+**QUANTITY:**
+Produce at 85% of capacity (~4,459,000,000 baskets). Rationale:
+- Q12 proved that 4.9B production with zero marketing yielded +8.69B profit
+- The quadratic cost term (2.5 × q²/K) is the primary cost driver at high production levels
+- At 85% capacity (4.459B): quadratic cost = 2.5 × 4.459B²/5.246B = 9.49B (vs 13.1B at full capacity)
+- At 85% capacity: marginal cost = 89.27 + 5.00 × 4.459B/5.246B = 93.52 VND
+- Margin per basket at price 97: 97 - 93.52 = 3.48 VND
+- Total production margin: 3.48 × 4.459B = 15.5B
+- Minus fixed cost 17.8B = -2.3B... 
+
+Wait — let me recalculate using the Q12 empirical result as ground truth:
+- Q12: produced 4.9B, sold 4.9B at price 97, zero marketing, profit +8.69B
+- Revenue: 97 × 4.9B = 475.3B
+- Production cost: 89.27 × 4.9B + 2.5 × 4.9B²/5.246B = 437.4B + 11.45B = 448.9B
+- Gross margin: 475.3B - 448.9B = 26.4B
+- Minus fixed 17.8B = 8.6B ≈ matches reported 8.69B ✓
+
+So at 4.9B production with zero marketing: profit ≈ 8.6B. The formula works.
+
+Now at 85% capacity (4.459B):
+- Revenue: 97 × 4.459B = 432.5B
+- Production cost: 89.27 × 4.459B + 2.5 × 4.459B²/5.246B = 398.0B + 9.49B = 407.5B
+- Gross margin: 432.5B - 407.5B = 25.0B
+- Minus fixed 17.8B = 7.2B
+
+At 90% capacity (4.721B):
+- Revenue: 97 × 4.721B = 457.9B
+- Production cost: 89.27 × 4.721B + 2.5 × 4.721B²/5.246B = 421.4B + 10.62B = 432.0B
+- Gross margin: 457.9B - 432.0B = 25.9B
+- Minus fixed 17.8B = 8.1B
+
+At 93% capacity (4.879B):
+- Revenue: 97 × 4.879B = 473.3B
+- Production cost: 89.27 × 4.879B + 2.5 × 4.879B²/5.246B = 435.5B + 11.34B = 446.8B
+- Gross margin: 473.3B - 446.8B = 26.5B
+- Minus fixed 17.8B = 8.7B
+
+At 95% capacity (4.984B):
+- Revenue: 97 × 4.984B = 483.4B
+- Production cost: 89.27 × 4.984B + 2.5 × 4.984B²/5.246B = 444.9B + 11.86B = 456.8B
+- Gross margin: 483.4B - 456.8B = 26.6B
+- Minus fixed 17.8B = 8.8B
+
+The profit curve is remarkably flat between 85-95% capacity when marketing is zero. The key insight: **the quadratic cost term grows slowly** (from 9.5B at 85% to 13.1B at 100%), while revenue grows linearly. The optimal production level with zero marketing is near 95% capacity because:
+- Demand at 97 has been 5.03B–7.01B across all observed quarters
+- Even at 95% capacity (4.984B), demand will likely exceed production
+- We sell all we produce with zero inventory cost
+
+**REVISED QUANTITY TARGET: 95% capacity (~4,984,000,000 baskets).**
+- This maximizes revenue while keeping quadratic cost manageable
+- Demand at 97 consistently exceeds 5B, so we sell out
+- Expected profit: ~8.8B per quarter with zero marketing
+
+**MARKETING:**
+Spend ZERO on marketing. This is the single most important change.
+
+Evidence:
+- Q9: marketing 10B → profit -0.3B
+- Q10: marketing 15.3B → profit -5.6B
+- Q11: marketing 15.3B → profit -5.6B
+- Q12: marketing 0 → profit +8.69B
+
+Marketing at 15.3B destroys 15.3B of profit. The demand increase it provides is irrelevant because we are capacity-constrained anyway — we sell all we produce regardless of marketing. Marketing is pure value destruction in a capacity-constrained regime.
+
+Even at 10B marketing (Q9), we sold all 5.246B baskets. The 10B marketing added nothing to sales because demand (7.01B) already exceeded capacity. We simply burned 10B that would have been profit.
+
+**ZERO MARKETING IS THE CORRECT STRATEGY.** Do not spend any marketing unless demand drops below 4.5B at price 97 (which has never happened in 12 quarters).
+
+**ADAPTIVE RULES:**
+1. If sold quantity equals production (sellout) AND inventory is 0: maintain production at 95% capacity. Do NOT increase to full capacity — the extra quadratic cost is not worth it when demand already exceeds production.
+2. If inventory builds above 200M baskets: reduce production by 300M next quarter.
+3. If demand drops below 4.5B at price 97 for two consecutive quarters: introduce marketing at 5B VND (not more) to test if it helps.
+4. If profit is negative for two consecutive quarters with zero marketing: reduce production to 80% capacity as a defensive measure.
+5. If profit exceeds 10B for two consecutive quarters: consider testing price 96 to see if the lower price increases demand enough to offset the margin reduction (only if demand is below capacity).
+
+**KEY PRINCIPLE:**
+The firm is capacity-constrained at price 97. In a capacity-constrained regime:
+- Marketing adds zero value (we sell everything we produce anyway)
+- Production should be as high as possible without triggering inventory
+- The quadratic cost term is the main lever: lower production = lower per-basket cost
+- But since demand exceeds capacity, we should produce near capacity to maximize total margin
+
+The optimal strategy is: **price 97, produce 95% capacity, zero marketing.** This yields ~8.8B profit per quarter based on the cost function, confirmed by Q12's empirical result of 8.69B at 93% capacity with zero marketing.
+
+**WHY NOT FULL CAPACITY?**
+At full capacity (5.246B): quadratic cost = 13.1B, gross margin = 27.6B, minus fixed 17.8B = 9.8B.
+At 95% capacity (4.984B): quadratic cost = 11.86B, gross margin = 26.6B, minus fixed 17.8B = 8.8B.
+
+Actually, full capacity yields MORE profit (9.8B vs 8.8B) because revenue grows faster than the quadratic cost. Let me reconsider...
+
+At full capacity: revenue = 97 × 5.246B = 508.9B. Production cost = 89.27 × 5.246B + 2.5 × 5.246B²/5.246B = 468.3B + 13.1B = 481.4B. Gross margin = 27.5B. Minus fixed 17.8B = 9.7B.
+
+At 95%: gross margin = 26.6B. Minus fixed = 8.8B.
+
+So full capacity IS better by ~0.9B. But Q9 showed that at full capacity with 10B marketing, profit was -0.3B. With ZERO marketing at full capacity, profit should be 9.7B.
+
+**REVISED QUANTITY TARGET: FULL CAPACITY (5,246,023,019 baskets).**
+- Demand at 97 has NEVER been below 5B in 12 quarters
+- At full capacity with zero marketing: expected profit ~9.7B
+- This is the maximum achievable profit given our cost structure
+- The only reason Q9-Q11 were unprofitable was marketing spending, not production level
+
+**FINAL STRATEGY SUMMARY:**
+- Price: 97 (proven optimal)
+- Quantity: 5,246,023,019 (full capacity — demand always exceeds supply at this price)
+- Marketing: 0 (marketing destroys profit in a capacity-constrained regime)
+- Never spend on marketing unless demand drops below 4.5B
+- Never raise price above 97
+- Reduce production only if inventory builds (which shouldn't happen at this price)
+
+**EXPECTED OUTCOME:**
+- Revenue: 97 × 5.246B = 508.9B
+- Production cost: 481.4B
+- Gross margin: 27.5B
+- Fixed cost: 17.8B
+- Marketing: 0
+- **Expected profit: ~9.7B per quarter**
+
+This is a 15B improvement over Q10-Q11 (which lost 5.6B each due to marketing). The single change of eliminating marketing transforms the firm from structurally unprofitable to consistently profitable.

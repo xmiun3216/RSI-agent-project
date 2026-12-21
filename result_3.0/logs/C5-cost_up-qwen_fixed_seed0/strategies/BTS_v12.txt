@@ -1,0 +1,72 @@
+---
+
+## STRATEGY
+
+### Core Principle
+Your firm has massive fixed costs (~37.6B VND/quarter) and interest (~16.2B VND/quarter) totaling ~53.8B VND in unavoidable quarterly charges. Every decision must focus on maximizing revenue per basket while minimizing total production cost. Overproduction is the single biggest destroyer of profit because it adds marginal cost above 90.36 VND/basket, incurs 0.452 VND/basket holding costs, and loses 3% of inventory each quarter. **The most dangerous mistake is producing more than demand can absorb — a single quarter of 1.8B excess inventory cost 179B VND in losses, and a second quarter of 1.24B excess inventory cost 125B VND in losses.**
+
+### Pricing Rule
+**Set price at 98 every quarter.**
+
+Rationale: At price 98, demand has ranged from 4.7B to 7.0B across observed quarters. The demand curve is highly elastic between 97 and 100, and 98 is the sweet spot where demand is strong while maintaining a positive margin above marginal cost. Do not chase competitors' price cuts — pricing at 95 means selling below marginal cost at full capacity (95.36), which destroys value on every basket.
+
+If market price index drops below 95 (meaning competitors are in a price war), hold at 98 and accept slightly lower demand rather than cutting price below marginal cost.
+
+### Production Rule — Fixed Baseline with Inventory Adjustment
+
+**Step 1: Set baseline production at 78% of K.**
+
+This is the default production level every quarter, regardless of last quarter's demand. The baseline of 78% K is chosen because:
+- Average demand across all observed quarters is approximately 78% of K.
+- At 78% K, marginal cost is ~94.25 VND/basket, leaving a healthy margin of ~3.75 VND/basket at price 98.
+- The baseline is deliberately conservative: it is better to miss some demand (losing ~3.75 VND margin per unsold basket) than to overproduce (losing ~94 VND per excess basket in cost + holding + loss).
+- Historical evidence proves that demand-estimation approaches are dangerous: using last quarter's demand to set production caused catastrophic overproduction in Q11 (used Q10's 7.04B spike → produced 100% K → demand crashed to 72.8% K → 1.82B inventory → -179B loss) and again in Q15 (used Q14's 6.93B spike → produced 87% K → demand crashed to 64.4% K → 1.24B inventory → -125B loss). A fixed baseline eliminates this reactive overproduction trap.
+
+**Step 2: Adjust for inventory.**
+
+- If inventory = 0: Produce exactly 78% of K. No adjustment.
+- If inventory > 0 and < 500M: Produce 78% of K minus 50% of current inventory. This draws down moderate inventory over 1-2 quarters.
+- If inventory ≥ 500M and < 1B: Produce 70% of K minus 50% of current inventory. Aggressive drawdown.
+- If inventory ≥ 1B: Produce 60% of K minus 50% of current inventory. Emergency drawdown. Accept that you will not serve all demand this quarter.
+
+**Step 3: Apply absolute ceiling.**
+Never produce more than 82% of K under any circumstances. This is a hard ceiling. Even if demand appears high, producing above 82% of K has historically led to inventory buildup and massive losses.
+
+**Step 4: Apply floor.**
+If the calculated production is below 65% of K, produce at 65% of K to maintain some market presence and avoid idle capacity costs.
+
+### Inventory Management — Critical Priority
+Inventory is the single largest threat to profitability. Each basket held costs 0.452 VND/quarter plus 3% loss. At 1B baskets, that's ~452M VND in holding costs plus ~30M baskets lost per quarter.
+
+- **If inventory > 500M baskets:** The Step 2 adjustment automatically reduces production. Do not override it.
+- **If inventory > 1B baskets:** The Step 2 adjustment caps production at 60% of K. Do not override it.
+- **Never let inventory grow.** If at the end of any quarter inventory has increased from the start, you have overproduced. The baseline will automatically be lower next quarter due to the inventory adjustment.
+
+### Marketing Rule
+**Spend 0 VND on marketing in all quarters.**
+
+Rationale: Marketing has never proven effective in this market. The demand increase from marketing was marginal relative to cost. Marketing at 20.7B VND (Q4) was devastating to profit. Zero marketing is the correct default.
+
+Exception: Only if demand drops below 65% of K for two consecutive quarters at price 98, spend up to 3B VND as a one-quarter test. If it doesn't boost demand above 75% of K, cut marketing back to 0 immediately.
+
+### Quarterly Decision Checklist
+1. Read current inventory level from last quarter's report.
+2. Calculate baseline: 78% of K.
+3. Apply inventory adjustment from Step 2 (subtract 50% of inventory if inventory > 0).
+4. Cap production at 82% of K (absolute maximum).
+5. Floor production at 65% of K.
+6. Set price at 98.
+7. Set marketing at 0.
+8. Never produce more than you expect to sell. When in doubt, produce less.
+
+### Key Lessons from Q9-Q16
+- Demand is extremely volatile, ranging from 4.7B to 7.0B (64% to 96% of K). It is nearly impossible to predict quarter-to-quarter.
+- Q10 demand was 7.04B (96.3% K) but Q11 demand crashed to 5.32B (72.8% K). Q14 demand was 6.93B (94.8% K) but Q15 demand crashed to 4.70B (64.4% K). High-demand quarters are followed by low-demand quarters with alarming regularity.
+- **The demand-estimation approach is fundamentally flawed.** Using last quarter's demand to set this quarter's production has caused catastrophic overproduction twice (Q11 and Q15), resulting in combined losses of over 300B VND. The problem is that demand spikes are followed by crashes, so reacting to a high-demand quarter by producing more guarantees overproduction in the next quarter.
+- **A fixed 78% K baseline would have prevented both catastrophes.** In Q11, 78% K = 5.70B production vs. 5.32B demand → small inventory of ~380M (manageable). In Q15, 78% K = 5.70B production vs. 4.70B demand → small inventory of ~1.0B (still not ideal, but far better than 1.24B from 87% K production).
+- At 78% K production, marginal cost is ~94.25 VND/basket, margin is ~3.75 VND/basket at price 98. This is a healthy margin that generates positive profit in most demand scenarios.
+- Zero inventory is the ideal state. Q14 and Q16 both achieved zero inventory and produced the best profits (+93B and +112B respectively). The inventory adjustment in Step 2 is designed to return to zero inventory as quickly as possible after any buildup.
+- Competitors are mostly at 95-98 with some marketing. Our price of 98 is slightly above market average but demand remains strong enough to justify it.
+
+### Why This Beats Version 8
+Version 8 uses a demand-estimation formula (production = last_quarter_demand − inventory × 0.90) that has a fatal flaw: it reacts to demand spikes by producing more, which guarantees overproduction when demand inevitably crashes. This caused catastrophic losses in Q11 (-179B) and Q15 (-125B). Version 10 replaces this with a fixed 78% K baseline that does not react to last quarter's demand, eliminating the reactive overproduction trap. The inventory adjustment still provides dynamic response to inventory levels, but the baseline is stable and predictable. The fixed baseline of 78% K matches the long-run average demand and produces positive profit in the majority of demand scenarios, while the inventory adjustment ensures that any buildup is aggressively drawn down.

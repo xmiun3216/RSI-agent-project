@@ -1,0 +1,47 @@
+---
+
+**STRATEGY: Margin-First, Demand-Anchored Production**
+
+**Core Principle:** Our cost structure means we need high margins per basket, not maximum volume. At 85% capacity, average production cost is ~92.6 VND/basket. Every VND of price above that is profit. The key lesson from Q8: producing above demand creates inventory that destroys profit through holding costs, 3% spoilage, and wasted production cost. We must NEVER produce more than we can sell.
+
+**Price Selection:**
+- Set price at market_price_index + 1.0, capped between 99 and 102.
+- If market price index drops below 97, set our price to market index + 1.5 (maintain premium positioning).
+- Never price below 98 — at that level, margins are too thin to cover fixed costs and interest reliably.
+- Never price above 102 — beyond that premium, demand risk increases without proven benefit.
+
+**Quantity Selection (CRITICAL — most important lever):**
+- **Hard cap: production must NEVER exceed the previous quarter's observed demand.** This is the single most important rule. Q8 proved that producing 2.79B when demand was only 2.61B caused a -1.27B loss.
+- Baseline: produce at 85% of capacity (approximately 2.64B baskets).
+- If previous quarter sold out (inventory = 0) AND demand exceeded production by more than 3%, increase to at most 87% capacity next quarter — but still never above last quarter's demand.
+- If inventory built up OR demand was below production, reduce to 82% capacity.
+- If two consecutive quarters show demand below 2.5B, reduce to 78% capacity.
+- NEVER produce at 90% or above capacity. The marginal baskets cost 93+ VND each and if they don't sell, the combined holding cost (0.442 VND) + spoilage (3% = ~2.8 VND) + wasted production cost (93 VND) destroys value.
+- **Formula: target_quantity = min(0.85 × K, last_quarter_demand × 1.01)** — allow at most 1% above last demand as a small buffer, never more.
+
+**Marketing Selection:**
+- Set marketing at 500,000,000 VND (500M) per quarter as baseline.
+- This is well within the 3% limit and provides brand presence without devastating margins.
+- If demand drops more than 10% below production for 2 consecutive quarters, increase marketing to 1.0B for one quarter to test response.
+- If marketing increase does not boost demand by at least 5%, revert to 500M permanently.
+- NEVER spend more than 1.5B on marketing — the margin cannot absorb more.
+
+**Quarterly Decision Algorithm:**
+1. Read market price index from last quarter's report.
+2. Set price = clamp(market_price_index + 1.0, 99, 102).
+3. Calculate target quantity: min(0.85 × K, last_quarter_demand × 1.01). If inventory > 0 from last quarter, reduce further to min(0.82 × K, last_quarter_demand × 0.98).
+4. Set marketing = 500,000,000 (or adjusted per rules above).
+5. Before finalizing, estimate profit: (price × expected_sales) - (production_cost) - 11.07B fixed - marketing - holding_cost. If estimated profit is negative, reduce production to 78% capacity and raise price to 101.
+
+**Key Lessons Embedded:**
+- Q6 at price 99.5, 85% capacity, 500M marketing: profit 17B. This was optimal — demand matched production, zero inventory.
+- Q7 at price 100, 85% capacity, 500M marketing: profit 13.4B. Still strong, demand matched production.
+- Q8 at price 100, 90% capacity, 500M marketing: profit -1.27B. The increase to 90% capacity (2.79B produced) when demand was only 2.61B created 158M inventory. The excess production cost (~15B wasted on unsold baskets) plus holding costs destroyed all margin. **This is the critical failure to avoid.**
+- Q5 at price 97.5, full capacity, 1B marketing: profit 3.5B. Thin margins + high production + marketing overspend = mediocre result.
+- The sweet spot is price 99-101, marketing 500M, production at 85% capacity OR last quarter's demand (whichever is lower). This balances margin and volume sustainably.
+
+**Risk Management:**
+- If two consecutive quarters show negative profit, cut production to 75% capacity and raise price to 102.
+- If equity drops below 650B, switch to defensive mode: 75% capacity, price 101, marketing 200M.
+- Always maintain enough cash buffer to cover fixed costs + interest (~21.4B/quarter) for at least 2 quarters.
+- If inventory exceeds 100M baskets at quarter end, cut next quarter's production by an additional 5% to work down inventory.

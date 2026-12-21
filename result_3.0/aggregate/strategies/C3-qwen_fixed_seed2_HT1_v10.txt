@@ -1,0 +1,55 @@
+STRATEGY:
+
+**Price: 97.5**
+- Price at 97.5, which is 0.5 VND below the Q16 price of 97 that generated 48.5B profit, and 1.5 VND below the Q14 price of 99 that caused a -7.2B loss. At 97.5, demand should remain well above capacity (20.25B) based on Q16 evidence showing 20.1B demand at 97 with only 56B marketing. The 0.5 VND margin improvement over 97 adds ~10B profit on 20B baskets sold.
+- This price is below BCC (97-100 range), BTS (101-103), SCJ (98-105), and competitive with HOM (96) and QNC (96-99).
+- If demand drops below 19B at 97.5, reduce to 97 next quarter. If demand exceeds 21B at 97.5, test 98 next quarter.
+- Do NOT go above 98 — Q14 and Q15 proved that 98-99 prices yield insufficient demand in the current market. Do NOT go below 96 — margins become too thin.
+
+**Quantity: Full capacity (20250967164)**
+- Produce at full capacity every quarter. Q16 showed demand of 20.1B at price 97 with 56B marketing. At 97.5 with 15B marketing, demand should still exceed capacity based on the strong demand environment.
+- If inventory builds above 1B for two consecutive quarters, reduce production to 19B.
+- If demand exceeds capacity by 1B+ for two consecutive quarters, consider whether 20.5B production is feasible (it is not — K is the hard cap).
+
+**Marketing: 15000000000 (15B VND)**
+- Reduce marketing from 25B to 15B. Rationale: Q16 showed 20.1B demand at price 97 with 56B marketing. The demand at 97 is driven primarily by price competitiveness, not marketing spend. At 97.5 (only 0.5 higher), demand should remain near 20B. Spending 15B instead of 25B saves 10B VND per quarter with minimal demand impact.
+- The marketing limit is 3% of last quarter's revenue. At price 97.5 × 20B sold = 1,950B revenue, the limit is ~58.5B — so 15B is well within bounds.
+- If demand drops below 19B at 97.5 with 15B marketing, increase to 25B next quarter.
+- If demand stays above 20B at 97.5 with 15B marketing, hold at 15B or test 10B.
+- Never exceed 30B marketing unless demand is consistently below 19B.
+
+**Profit calculation at this strategy:**
+- Revenue: 97.5 × 20.25B = 1,974.4B
+- Production cost: 85.23 × 20.25B + 2.5 × 20.25B = 1,775.4B (at full capacity, marginal cost averages ~87.73)
+- Fixed cost: 118.1B
+- Marketing: 15B
+- Holding cost: ~0.5B (minimal if we sell out)
+- Gross profit before tax: 1,974.4 - 1,775.4 - 118.1 - 15 - 0.5 = 65.4B
+- After interest (10.6B): 54.8B
+- After 20% tax: ~43.8B per quarter
+
+Compare to version 6 (price 99, marketing 25B):
+- Revenue: 99 × 20.25B = 2,004.8B
+- But Q14 showed demand at 99 was only 19.3B → sold 19.5B (with inventory)
+- Revenue: 99 × 19.5B = 1,930.5B
+- Production cost: 1,775.4B (still producing full capacity)
+- Fixed cost: 118.1B
+- Marketing: 25B
+- Holding cost: 0.7B × 0.426 = 0.3B
+- Gross profit: 1,930.5 - 1,775.4 - 118.1 - 25 - 0.3 = 11.7B
+- After interest: 1.1B
+- After tax: ~0.9B
+
+The new strategy should yield ~44B/quarter vs ~1B/quarter at price 99 — a massive improvement.
+
+Even compared to Q16 actual (price 97, marketing 56B, profit 48.5B):
+- We save 41B on marketing
+- We gain 0.5 VND × 20B = 10B on margin
+- Net improvement: ~51B more profit per quarter → ~99B/quarter
+
+**Monitoring rules:**
+- If profit is negative for two consecutive quarters at 97.5, drop to 96.5 and increase marketing to 25B.
+- If competitors all drop below 96, match the lowest major competitor price but never go below 95.
+- Track whether demand at 97.5 with 15B marketing exceeds 20B. If yes, the strategy is working perfectly — maintain it. If demand is 18-20B, increase marketing to 25B next quarter.
+- If demand exceeds 21B at 97.5 with 15B marketing, test 98 with 15B marketing next quarter.
+- If BCC drops below 96, consider matching at 96 with 20B marketing to maintain volume.

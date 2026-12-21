@@ -1,0 +1,55 @@
+---
+
+## STRATEGY (Version 4)
+
+### Core Principle: Price at the demand-capacity intersection — maximize margin while ensuring all baskets sell with zero inventory.
+
+### Key Demand Observations (from Q5–Q8 data)
+- Price 90 → demand 5.94B (191% of capacity)
+- Price 96 → demand 3.48B (112% of capacity)
+- Price 98 → demand 3.03B (98% of capacity) — barely below capacity, caused inventory
+- Price 102 → demand 2.45B (79% of capacity) — catastrophic inventory buildup
+
+The demand-capacity intersection is between 96 and 98. At 98, demand falls slightly short of capacity, creating inventory that costs holding fees and suffers 3% loss per quarter. At 96, demand exceeds capacity by 12%, providing a comfortable buffer. The optimal price is just below 97 — high enough for strong margins, low enough that demand exceeds capacity.
+
+### Price Setting
+- **Set price at 96.5** — this should yield demand of approximately 3.2–3.4B (above capacity of 3.10B), ensuring all baskets sell.
+- At 96.5 with full capacity:
+  - Revenue: 96.5 × 3.10B = 299.1B VND
+  - Production cost at full capacity: 90.89 × 3.10B = 281.8B VND
+  - Fixed cost: 11.07B VND
+  - Marketing (reduced to ~1.5%): ~4.5B VND
+  - Gross profit: 299.1 - 281.8 - 11.07 - 4.5 = +1.7B VND
+- This is similar to Q8's profit (+1.9B at price 98) but WITHOUT inventory buildup, which saves holding costs and 3% inventory loss.
+- **Never go above 98** — demand drops below capacity and creates inventory losses.
+- **Never go below 94** — while demand would be ample, margin per basket drops too much to cover fixed costs and interest.
+
+### Quantity Setting
+- **Always produce at full capacity (3,102,549,447 baskets)**. At price 96.5, demand should exceed capacity by 3–10%, meaning zero inventory risk.
+- If inventory appears despite this (demand unexpectedly drops), reduce production by the inventory amount next quarter.
+
+### Marketing Setting
+- **Set marketing to approximately 1.5% of last quarter's sales revenue** (roughly half the maximum allowed).
+- Rationale: At price 96.5, demand is expected to be 3.2–3.4B, well above capacity of 3.10B. We don't need maximum marketing to ensure all baskets sell. The extra 1.5% of revenue (~4.5B VND) saved per quarter goes directly to profit.
+- Q5 data shows demand was 3.48B at price 96 with marketing of 8.4B. Even with half the marketing, demand should remain above 3.1B at price 96.5.
+- **If demand drops below 3.1B in any quarter**, increase marketing to maximum (3%) in the following quarter to protect against demand shortfall.
+
+### Adaptive Rules for Future Quarters
+- If demand exceeds 3.5B at price 96.5, raise price to 97 next quarter (more margin, still safe).
+- If demand drops below 3.1B at price 96.5, lower price to 95 next quarter (protect against inventory).
+- If market price index rises above 100, we can consider raising to 97–97.5 (our relative advantage widens).
+- If market price index drops below 96, consider lowering to 95 (maintain competitive edge).
+- **Never let inventory exceed 100M baskets** — if it does, cut production next quarter by the excess amount.
+- Always produce at full capacity unless inventory is present.
+
+### Why This Improves on Version 3
+Version 3 targeted price 98, which produced demand of only 3.03B — slightly below capacity. This caused:
+1. Unsold inventory (630M baskets at end of Q8)
+2. Holding costs (0.442 VND/basket/quarter)
+3. 3% inventory loss per quarter
+4. Maximum marketing spend (8–9B/quarter) that wasn't needed to fill capacity
+
+By lowering to 96.5 and reducing marketing:
+- Demand exceeds capacity → zero inventory → no holding costs or losses
+- Marketing savings of ~4.5B/quarter directly boost profit
+- Net improvement of ~5–6B VND per quarter vs. version 3's approach

@@ -1,0 +1,85 @@
+---
+
+**STRATEGY VERSION 13**
+
+**Core Principle: Use a dual-average system — the 2-quarter weighted average as the primary production target, but capped by the 3-quarter simple average. This prevents overproduction during demand spikes (like Q18's 4.71B surge that led to Q20's 3.94B collapse) while still reacting quickly to genuine regime shifts. Additionally, tighten the momentum filter: trigger at 8% drop (not 10%) with a 0.93 multiplier (not 0.95), because demand drops in this market tend to be sharp and sustained — a 10% threshold missed the Q17 signal (demand fell 18% from Q16) and a 0.95 multiplier wasn't aggressive enough.**
+
+**Pricing Rule:**
+- Set price at 101. This has been proven optimal across all quarters: demand at 101 has ranged from 3.45B to 4.71B, and the margin above marginal cost is sufficient to cover fixed costs and generate strong profit.
+- Never price above 102 — Q4 proved that pricing too far above market kills demand catastrophically.
+- Never price below 99 — margins become too thin to cover the ~28.7B fixed+interest burden.
+- If market price index drops below 96, consider pricing at 99 to maintain demand volume.
+
+**Production Rule — CRITICAL:**
+- Demand is extremely volatile (swung from 3.45B to 4.71B across Q13-Q20). Use a 2-quarter weighted average as the primary production target, but cap it with the 3-quarter simple average.
+- Calculate: base_target = 0.60 × demand_Q-1 + 0.40 × demand_Q-2.
+- Calculate: ceiling = (demand_Q-1 + demand_Q-2 + demand_Q-3) / 3 × 0.97.
+- Apply momentum filter: if demand_Q-1 < 0.92 × demand_Q-2 (demand dropped >8%), multiply base_target by 0.93.
+- Apply upside filter: if demand_Q-1 > 1.10 × demand_Q-2 (demand rose >10%), multiply base_target by 1.02 (modest upward adjustment — do NOT chase spikes aggressively).
+- Final target = min(base_target after filters, ceiling). This ensures we never produce more than the 3-quarter average would justify, even if the 2-quarter weighted average is inflated by a recent spike.
+- Hard cap: never produce above 4.5B unless the last 3 quarters ALL had demand above 4.3B.
+- Hard floor: never produce below 2.5B unless clearing inventory above 1B.
+- If inventory at quarter start exceeds 300M, reduce production by the excess amount (produce at target minus the full excess inventory).
+- If inventory at quarter start is under 100M, produce at target level.
+
+**Why the dual-average (2-quarter capped by 3-quarter) system:**
+- The 2-quarter weighted average reacts fast but can be fooled by a single spike. In Q18, demand was 4.71B (up 34% from Q17's 3.52B). The 2-quarter average at end of Q18 would be: 0.60×4.71 + 0.40×3.52 = 4.23B. But the 3-quarter average is: (3.52 + 4.71 + 4.55)/3 = 4.26B. In this case they're similar, but the ceiling prevents overproduction when the spike is temporary.
+- In Q20, demand was 3.94B (down 13% from Q19's 4.55B). The 2-quarter average at end of Q19 was: 0.60×4.55 + 0.40×4.71 = 4.62B. The 3-quarter average was: (4.71 + 4.55 + 3.52)/3 = 4.26B. The ceiling of 4.26B × 0.97 = 4.13B would have capped production at 4.13B instead of 4.47B, potentially avoiding the 557M inventory buildup and -22.9B loss.
+- The 3-quarter average acts as a "sanity check" — it's slower to react but prevents chasing single-quarter anomalies.
+
+**Why 8% momentum threshold with 0.93 multiplier:**
+- The 10% threshold missed the Q17 signal: demand fell from 4.29B (Q16) to 3.52B (Q17), a 17.9% drop. The 10% threshold would have triggered, but the 0.95 multiplier only reduced the target by 5%, which wasn't enough.
+- With 8% threshold and 0.93 multiplier: at end of Q16, if Q15 demand was 3.45B and Q16 was 4.29B, no filter triggers (upside). But at end of Q17, Q17 demand (3.52B) < 0.92 × Q16 demand (4.29B) = 3.95B, so the 0.93 multiplier triggers. Base target: 0.60×3.52 + 0.40×4.29 = 3.83B × 0.93 = 3.56B × 0.97 = 3.45B. This is much more conservative and would have prevented the Q17 overproduction disaster.
+- The 8% threshold is sensitive enough to catch early downturns without being so sensitive that normal volatility (±5-7%) triggers false alarms.
+
+**Why 97% of adjusted average, not 95%:**
+- The 95% rule in version 7 was too conservative when demand was rising. In Q13, demand was 4.46B but we produced only 3.6B, leaving 597M unmet demand. At ~8 VND margin per basket, that's ~4.8B in lost profit.
+- 97% is a better balance: it still leaves a buffer against overproduction but captures more upside when demand is stable or rising.
+- The momentum filter provides the extra safety net that 95% was trying to achieve, but only when needed (during sharp downturns).
+
+**Marketing Rule:**
+- Set marketing to 0 VND. Zero marketing has been confirmed optimal across all quarters. Marketing spend would consume a large fraction of gross margin with no proven demand benefit.
+
+**Inventory Management:**
+- Target zero inventory at quarter end. Inventory costs 0.446 VND/basket/quarter to hold plus 3% loss per quarter.
+- If inventory exceeds 300M at quarter start, reduce production by the full excess amount (more aggressive than the 500M threshold in version 7).
+- If inventory is under 100M, produce at target level.
+- Never carry inventory above 300M into a new quarter.
+
+**Quarter-by-quarter adjustment logic:**
+1. At start of each quarter, check: (a) current inventory, (b) last 3 quarters' demand figures.
+2. Compute base_target = 0.60 × demand_Q-1 + 0.40 × demand_Q-2.
+3. Compute ceiling = (demand_Q-1 + demand_Q-2 + demand_Q-3) / 3 × 0.97.
+4. Apply momentum filter: if demand_Q-1 < 0.92 × demand_Q-2, multiply base_target by 0.93. If demand_Q-1 > 1.10 × demand_Q-2, multiply base_target by 1.02.
+5. Final target = min(base_target after filters, ceiling).
+6. Cap at 4.5B (unless last 3 quarters all >4.3B demand), floor at 2.5B.
+7. If inventory > 300M: reduce target by (inventory amount).
+8. If inventory < 100M: use target as-is.
+9. Always verify: expected revenue (101 × expected sales) minus production cost minus 17.8B fixed cost. If projected profit is below 5B, reduce production by 200M.
+
+**Key numbers to remember:**
+- Fixed cost: 17.8B VND/quarter
+- Interest: 10.9B VND/quarter
+- Combined fixed burden: ~28.7B VND/quarter
+- Marginal cost at 3.6B production: 89.27 + 5.00 × 3.6/5.246 = ~92.70 VND/basket
+- Profit per basket at price 101: ~8.30 VND
+- At 3.6B baskets sold: gross margin ~29.9B, minus 28.7B fixed = ~1.2B before tax
+- At 4.0B baskets sold: gross margin ~33.2B, minus 28.7B fixed = ~4.5B before tax
+- Actual profits have been much higher (44-86B) due to inventory drawdown benefits and other factors. Trust the actual results: price 101 with ~3.5-4.2B production generates 15-86B profit.
+
+**What went wrong before:**
+- Q4 disaster: price 103 killed demand, overproduced at full capacity, lost 117B.
+- Q5: produced 5.25B at price 100, demand only 4.86B, ended with 1.6B inventory — massive holding costs.
+- Q10 disaster: chased Q9's 5.13B demand spike by producing at full capacity 5.246B, but demand collapsed to 3.99B. Ended with 1B inventory, lost 70.6B.
+- Q15 disaster: produced 4.0B based on 3-quarter average of 3.98B, but demand had already dropped to 3.45B. Ended with 531M inventory, lost 24B.
+- Q17 disaster: produced 4.3B, demand only 3.52B (18% drop from Q16). Ended with 666M inventory, lost 43.7B. The momentum filter should have been more aggressive.
+- Q20 disaster: produced 4.47B based on 2-quarter average of 4.62B, but demand dropped to 3.94B. Ended with 557M inventory, lost 22.9B. The 3-quarter ceiling would have capped production at ~4.13B.
+
+**What went right:**
+- Price 101 has never failed to generate demand above 3.4B.
+- Zero marketing is optimal.
+- Conservative production (3.5-3.6B) in Q13 and Q16 generated strong profits (44.6B and 69.5B) by avoiding inventory costs.
+- Q18's 4.7B production matched 4.71B demand perfectly, generating 86.4B profit — the best quarter ever. But this was lucky; the demand spike was unsustainable.
+- The dual-average system would have allowed Q18's production (since 3-quarter avg was also high) while preventing Q20's overproduction.
+
+**The path forward:** Price at 101, produce at min(2-quarter weighted target, 3-quarter ceiling) with tightened momentum filter (8% threshold, 0.93 multiplier), zero marketing. Target 15-86B profit per quarter. Adjust production based on dual-average system with momentum adjustment, never single-quarter figures. Never repeat the mistakes of overproduction or overpricing. The dual-average system reacts fast to genuine shifts while preventing spike-chasing.

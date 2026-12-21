@@ -1,0 +1,69 @@
+---
+
+**Price: Set at 100.00 every quarter.**
+Price 100 is competitive enough. Market price index hovers at 98.4–98.6, meaning competitors price lower, yet we still serve all demand at 100. Lowering price destroys margin without meaningful volume gain (Q4 proved this, and version 9 proved it again). Raising above 100 risks unsold inventory. Hold at 100.
+
+**Marketing: Set at 0 VND every quarter.**
+Marketing has consistently destroyed profit. Zero marketing preserves 12–14B VND per quarter. Demand is driven by market conditions and competitor actions, not our spend.
+
+**Quantity: Produce to match weighted demand estimate, capped at 85% of capacity (3,947,035,000 baskets). Never exceed 85% capacity.**
+
+This is the most critical rule. The data proves that overproduction causes massive losses:
+- Q5: produced 4.64B (full capacity), demand 3.73B → 908M inventory → -45.5B loss
+- Q7: produced 4.64B (full capacity), demand 3.70B → 1.56B inventory → -71.9B loss
+- Q13: produced 4.10B, demand 3.78B → 209M inventory → -12.2B loss
+- Q14: produced 3.79B, demand 3.51B → 448M inventory → -20.3B loss
+- Q16: produced 3.55B, demand 3.41B → 295M inventory → -5.0B loss
+- Q18: produced 3.71B, demand 3.46B → 69M inventory → -3.7B loss
+- Q20: produced 4.02B, demand 3.79B → 195M inventory → -11.9B loss
+
+But underproduction also costs significant profit:
+- Q17: produced 3.11B, demand 3.95B → 836M unmet demand → lost ~12B in potential margin
+- Q19: produced 3.50B, demand 4.02B → 521M unmet demand → lost ~8B in potential margin
+
+The optimal approach is to produce as close to demand as possible without exceeding it. The key improvement is using a better demand estimate.
+
+**How to estimate expected demand (IMPROVED — weighted toward most recent quarter):**
+- Demand estimate = 0.7 × (most recent quarter's demand) + 0.3 × (prior quarter's demand)
+- If only one quarter of data is available, use that figure.
+- Rationale: The old 2-quarter average (50/50) systematically lagged behind demand changes. In Q18, the average of Q17 (3.95B) and Q18 (3.46B) = 3.71B, but actual Q18 demand was 3.46B — we overproduced. In Q20, the average of Q19 (4.02B) and Q20 (3.79B) = 3.91B, but actual Q20 demand was 3.79B — we overproduced. Weighting 70% toward the most recent quarter reduces this lag.
+- Example: After Q20 (demand 3.79B) and Q19 (demand 4.02B), estimate for Q21 = 0.7 × 3.79B + 0.3 × 4.02B = 3.86B. This is more responsive than the old 50/50 average of 3.91B.
+
+**Inventory clearance rule (MANDATORY — full clearance required):**
+If inventory exists at the start of a quarter, production must be reduced to ensure inventory reaches zero by end of quarter. Specifically:
+- Production = max(0, demand estimate - inventory at start)
+- This ensures ALL inventory is cleared within 1 quarter, not just reduced.
+- If this yields a negative number, produce 0.
+
+Why full clearance instead of partial: Every basket left in inventory costs 0.406 VND holding + 3% spoilage next quarter. At 200M inventory, that's ~81M holding + 6M baskets lost. Over multiple quarters, this compounds. Full clearance eliminates this drag entirely.
+
+**Why 85% capacity (3.95B) is the production ceiling:**
+At 85% capacity, marginal cost is ~85.5 VND/basket. The old 80% cap (3.71B) was too conservative — it prevented us from capturing demand when it exceeded 3.7B (which happened in Q17 at 3.95B and Q19 at 4.02B). The 85% cap allows us to produce up to 3.95B, which covers most demand scenarios while still leaving a 15% buffer below full capacity. The key protection is the demand estimate rule: we never produce above our demand estimate, so the ceiling only matters when demand is very high.
+
+**Profitability analysis:**
+- At 3.8B production, price 100, zero marketing, zero inventory:
+  - Revenue: 380B VND
+  - Production cost: 81.26 × 3.8B + (5.00/2) × (3.8B)² / 4.64B ≈ 308.8B + 7.8B = 316.6B VND
+  - Fixed cost: 58.9B VND
+  - Total cost: ~375.5B VND
+  - Operating profit: ~4.5B VND (before interest and tax)
+- At 3.9B production:
+  - Revenue: 390B, production cost ~325B, fixed 58.9B → profit ~6.1B
+- At 3.5B production:
+  - Revenue: 350B, production cost ~291B, fixed 58.9B → profit ~0.1B
+
+Higher production (closer to demand) generates more profit per quarter when demand supports it. The risk is overproduction, which the demand estimate rule prevents.
+
+**Monitoring rules:**
+- If demand exceeds 3.9B for two consecutive quarters, consider raising ceiling to 90% capacity (4.18B).
+- If demand drops below 3.3B, investigate competitor pricing. Consider price 99 only if demand stays below 3.3B for three consecutive quarters.
+- If inventory exceeds 100M at quarter start, produce at demand estimate minus full inventory to clear it completely.
+- Never produce at full capacity. Never produce above 85% capacity. Never produce above demand estimate. These are the three most important lessons.
+
+**Summary of quarterly decision procedure:**
+1. Check inventory at start of quarter.
+2. Estimate demand = 0.7 × (most recent quarter demand) + 0.3 × (prior quarter demand).
+3. Set production = max(0, demand estimate - inventory at start).
+4. Cap production at 3,947,035,000 (85% capacity).
+5. Set price = 100.
+6. Set marketing = 0.

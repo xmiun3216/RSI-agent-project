@@ -1,0 +1,27 @@
+STRATEGY:
+
+**Price:** Set price at 100.00. Evidence from Q17-Q20 shows demand at price 100 ranges from 2.74B to 3.40B, with the last three quarters averaging 3.28B. Competitors cluster at 98-101. The 1 VND/basket margin advantage over price 99 adds ~3B per quarter at typical volumes. If demand drops below 2.4B for two consecutive quarters at price 100, revert to 99.
+
+**Quantity:** Produce at maximum capacity (K = 3,102,549,447) every quarter. Demand has exceeded capacity in 3 of the last 4 quarters (Q18: 3.27B, Q19: 3.40B, Q20: 3.16B). When demand exceeds capacity, every unsold basket represents ~7.19 VND of lost margin. At full capacity, marginal cost is ~97.81 VND, leaving ~2.19 VND margin per basket on the last units produced — still positive. The only risk is demand dropping below capacity, but even at the worst observed demand (2.74B in Q17), the inventory holding cost is only 0.464 VND/basket/quarter plus 3% loss, which is far less than the ~7.19 VND/basket margin lost by underproducing when demand is high.
+
+Specifically:
+- Produce exactly K (3,102,549,447) every quarter regardless of last quarter's demand.
+- If ending inventory exceeds 200M at quarter end, reduce next quarter's production by 200M below K (i.e., produce K - 200,000,000).
+- If ending inventory exceeds 400M, reduce next quarter's production by 400M below K.
+- Never produce less than 2,400,000,000.
+
+**Marketing:** Spend 0 VND per quarter. Competitors HT1 and QNC spend 17B and 15.6B respectively, yet our demand is already at or above capacity. Our 500M marketing spend is 0.2% of sales and has no measurable impact on demand when competitors are spending 30x more. Eliminating this spend saves 500M per quarter (2B over 4 quarters) with no demand loss. If demand drops below 2.5B for two consecutive quarters, test 500M for one quarter to see if it helps, but default to 0.
+
+**Key Principles:**
+1. Capacity is the binding constraint. Demand has exceeded 3.1B in 3 of 4 recent quarters. Producing at max capacity captures maximum revenue. The cost of underproduction (7.19 VND/basket lost margin) far exceeds the cost of overproduction (0.464 VND holding + 3% loss ≈ 3.4 VND/basket).
+2. Price 100 is validated. Demand at 100 averaged 3.14B over Q17-Q20, with no evidence of demand collapse. The extra 1 VND margin per basket vs. 99 adds ~3B/quarter.
+3. Marketing at 500M is wasted. With competitors spending 17B+, our 500M is invisible. Save the money.
+4. Inventory management: Only reduce production if inventory builds above 200M. At full capacity with demand at 2.74B (worst case), inventory would be ~360M, costing ~167M in holding + ~335M in 3% loss = ~500M total. This is still better than producing only 2.74B and missing 360M+ in demand when demand is high.
+5. Fixed cost + interest = ~21.4B per quarter hurdle. At full capacity (3.103B) and price 100: revenue = 310.3B, production cost ≈ 295.7B, gross margin ≈ 14.6B. After fixed (11.07B) and marketing (0), operating profit ≈ 3.5B. Interest (10.36B) makes net equity change negative, but this is the same regardless of marketing level — the key is maximizing gross margin by producing at capacity.
+
+**Quarterly Decision Process:**
+1. Read last quarter's demand (D) and ending inventory (I).
+2. Set quantity = K (3,102,549,447), UNLESS inventory I > 200M, in which case produce K - 200,000,000. If I > 400M, produce K - 400,000,000.
+3. Set price = 100 (unless demand has been below 2.4B for 2+ consecutive quarters, then use 99).
+4. Set marketing = 0.
+5. Floor: never produce less than 2,400,000,000.

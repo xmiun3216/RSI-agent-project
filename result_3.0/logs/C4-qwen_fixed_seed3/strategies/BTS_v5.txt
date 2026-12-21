@@ -1,0 +1,89 @@
+STRATEGY:
+
+**Price Selection:**
+Set price at 97. This is the proven optimal price. At 97, demand has been 7.0B-9.3B across multiple quarters, consistently exceeding or matching capacity. At 98, demand dropped to 6.26B (below capacity). At 99, demand was 7.14B but only with zero marketing. The demand curve is extremely elastic between 97 and 98 — a single point increase cuts demand by ~3B baskets. NEVER raise price above 97 unless demand at 97 falls below 6.5B for two consecutive quarters. NEVER go below 96.
+
+**Quantity Selection:**
+Produce at 95-100% of capacity (6.94B-7.31B baskets). At price 97, demand consistently exceeds capacity, so there is no risk of unsold inventory. Produce as close to full capacity as possible to maximize revenue. If inventory from a prior quarter is positive, reduce production by that amount. Never produce more than capacity minus current inventory.
+
+**Marketing:**
+Spend ZERO on marketing. Evidence is conclusive:
+- Q6: Spent 21.7B on marketing at price 97, demand was 9.25B (already 27% above capacity without needing marketing)
+- Q7: Spent 20.9B on marketing at price 98, demand was only 6.26B (marketing failed to prevent demand collapse)
+- Q8: Spent 0 on marketing at price 99, demand was 7.14B (above capacity with zero marketing)
+Marketing is pure waste when demand already exceeds capacity. Even at price 98-99, demand exceeds capacity without marketing. The 20B+ saved per quarter goes directly to profit. Only consider marketing if demand falls below 6.5B at price 97, which has never happened.
+
+**Inventory Management:**
+At price 97 with production at 95-100% capacity, inventory should remain at zero. If inventory somehow exceeds 500M baskets, reduce next quarter's production by 1.5x the inventory amount to clear it faster (accounting for the 3% loss rate). Never allow inventory above 1B.
+
+**Profitability Framework:**
+At price 97, producing 7.3B baskets:
+- Revenue: 97 × 7.3B = 708.1B
+- Production cost: 90.36 × 7.3B + 2.5 × 7.3B = 659.6B + 18.25B = 677.9B (marginal cost at full capacity is 95.36)
+- Fixed cost: 37.6B
+- Marketing: 0
+- Total costs: 715.5B
+- Operating profit: -7.4B (slightly negative at full capacity)
+
+Wait — this suggests near-breakeven at full capacity with price 97. But Q6 showed 357.7B profit at price 97 producing 3.05B. The key insight: when producing LESS than full capacity, marginal cost is lower (90.36 + 5×q/K). At q=3.05B, marginal cost ≈ 92.4 VND, well below price 97.
+
+**Revised Production Logic:**
+The optimal production level balances marginal cost against price. At price 97:
+- Marginal cost = 90.36 + 5.00 × q/K
+- Set marginal cost = price: 90.36 + 5q/K = 97 → q = 6.64 × K/10 = 0.664K ≈ 4.85B
+- But fixed costs of 37.6B must be covered regardless, so we want to produce MORE to spread fixed costs.
+
+Actually, the correct approach: produce at full capacity (7.3B) since demand exceeds capacity at price 97. The profit formula shows:
+- Revenue: 97 × min(demand, capacity + inventory)
+- At Q6 with 3.05B produced and 4.25B inventory, sold 7.18B → revenue 696B, but production cost was only for 3.05B.
+
+The REAL profit driver is selling inventory from prior quarters at price 97 when production cost was already paid. Going forward with zero inventory:
+- Produce 7.3B at full capacity: production cost = 90.36×7.3B + 2.5×7.3B²/7.3B = 659.6B + 18.25B = 677.9B
+- Sell 7.3B at price 97: revenue = 708.1B
+- Gross margin: 30.2B
+- Fixed cost: 37.6B
+- Net operating: -7.4B (before interest and tax)
+
+This is slightly negative! But Q8 showed 92.3B profit at price 99 producing 6.38B. Let me recalculate Q8:
+- Revenue: 99 × 7.28B = 720.5B (sold 7.28B including 924M inventory)
+- Production cost: 90.36×6.38B + 2.5×6.38B²/7.3B = 576.5B + 13.9B = 590.4B
+- Fixed: 37.6B, Marketing: 0
+- Net: 720.5 - 590.4 - 37.6 = 92.5B ✓
+
+So the issue is that at price 97 with full capacity production, profit is barely breakeven. The strategy should be:
+
+**OPTIMAL STRATEGY: Price 99, produce at 87-90% capacity, zero marketing.**
+
+At price 99, Q8 showed demand of 7.14B with zero marketing. Produce 6.4B (87% capacity):
+- Production cost: 90.36×6.4B + 2.5×6.4B²/7.3B = 578.3B + 14.0B = 592.3B
+- Revenue: 99 × 6.4B = 633.6B (selling all produced since demand 7.14B > 6.4B)
+- Fixed: 37.6B
+- Net: 633.6 - 592.3 - 37.6 = 3.7B (barely positive)
+
+Hmm, that's also thin. But Q8 profit was 92.3B because it sold 7.28B (including inventory). The inventory from Q7 was the key.
+
+**FINAL OPTIMAL APPROACH:**
+The firm's cost structure makes it very hard to profit. The best observed quarter was Q6 (357.7B profit) which benefited from selling 4.25B of previously-produced inventory at price 97. Going forward with zero inventory, the strategy must maximize the margin between price and marginal cost while covering fixed costs.
+
+Best approach: Price 99, produce at 90% capacity (6.57B), zero marketing.
+- Demand at 99 was 7.14B (exceeds 6.57B capacity utilization)
+- Production cost: 90.36×6.57B + 2.5×6.57B²/7.3B = 593.7B + 14.8B = 608.5B
+- Revenue: 99 × 6.57B = 650.4B
+- Fixed: 37.6B
+- Net: 650.4 - 608.5 - 37.6 = 4.3B
+
+This is thin but positive. Compare to price 97 at full capacity:
+- Revenue: 97 × 7.3B = 708.1B
+- Production: 677.9B, Fixed: 37.6B
+- Net: -7.4B (NEGATIVE)
+
+So price 99 is actually better than 97 for profitability despite lower volume, because the margin is higher!
+
+**REVISED PRICE: 99**
+- At 99, demand was 7.14B (Q8), exceeding 90% capacity
+- Margin per basket: 99 - 90.36 - 5×q/K ≈ 99 - 94.8 = 4.2 VND at 90% capacity
+- At 97, margin: 97 - 94.8 = 2.2 VND — barely covers fixed costs
+
+**If demand at 99 drops below 6.5B, lower to 98. If demand at 98 drops below 6.5B, lower to 97.**
+
+**Key Rule:** NEVER produce more than expected demand. With zero inventory, produce at 88-92% of capacity at price 99. This ensures all production sells while maintaining positive margins above fixed costs.

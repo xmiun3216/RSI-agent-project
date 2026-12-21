@@ -1,0 +1,61 @@
+---
+
+**STRATEGY: Margin-First, Volume-Capped at 85%, Price Premium Capped at +2.0**
+
+**Core Principle:** Our cost structure means we need high margins per basket, not maximum volume. At 85% capacity, average production cost is ~92.6 VND/basket. Every VND of price above that is profit. Demand has ranged from 2.42B to 2.81B over the last 10 quarters. Producing above 85% capacity creates unsold inventory risk that destroys profit through holding costs, 3% inventory loss, and wasted production cost.
+
+**Price Selection:**
+- Set price = market_price_index + 2.0, clamped between 100 and 101.
+- If market price index is below 98.0, set price to 100 (floor).
+- If market price index is above 99.0, set price to 101 (ceiling).
+- NEVER allow price premium over market to exceed +2.0. NEVER allow price above 101.
+- Rationale: Q13 at price 100 (market 97.72, premium +2.28) sold all 2.64B with 26M unmet demand — premium of +2.28 is safe. Q14 at price 101 (market 98.16, premium +2.84) produced 2.69B but demand was only 2.59B — premium of +2.84 suppresses demand. The demand cliff is between +2.3 and +2.8. Capping premium at +2.0 keeps us safely below this cliff while still capturing maximum margin.
+- Never price below 100. At 100 with 85% capacity, margin is ~7.4 VND/basket = ~19.5B gross minus 11B fixed = ~8.5B operating profit minimum.
+- The ceiling of 101 is critical: Q14 proved that price 101 when market is at 98.16 creates a +2.84 premium that suppresses demand. By capping at 101, we ensure premium never exceeds +3.0 even in worst case, and typically stays at +2.0.
+
+**Quantity Selection:**
+- Produce at EXACTLY 85% of capacity (0.85 × K = ~2,637,000,000 baskets) every quarter. NO EXCEPTIONS.
+- Rationale: Demand in Q15 was 2.81B and Q13 was 2.66B — both well above our 2.64B production. At 85% capacity, we sell everything with zero inventory and even leave unmet demand on the table. At 87% capacity (2.69B), Q14 produced 53M more than demand, creating inventory and reducing profit.
+- The marginal cost at 85% capacity is ~92.6 VND/basket. The marginal cost at 87% is ~92.7. The extra baskets cost ~92.7 each but sell for ~100 — a 7 VND margin. However, if they DON'T sell, they cost 92.7 to produce, earn 0 revenue, cost 0.442 to hold, and lose 3% to spoilage. The risk-reward is terrible when demand is uncertain.
+- NEVER produce above 85% capacity. The demand floor is ~2.42B (Q10 low). Producing 2.64B gives us a small buffer above the floor. Producing 2.69B gives us exposure to the Q10/Q16-type demand collapse.
+- If inventory from previous quarter is above 0, reduce production to 82% capacity to work down inventory while still capturing most of the margin opportunity.
+- If inventory from previous quarter is above 100M, reduce production to 78% capacity.
+
+**Marketing Selection:**
+- Set marketing at 500,000,000 VND (500M) per quarter. Always.
+- This is well within the 3% limit and provides brand presence without devastating margins.
+- Marketing at 500M has worked perfectly across all recent quarters — demand was 2.42-2.81B regardless. There is no evidence that more marketing increases demand meaningfully.
+- NEVER spend more than 1B on marketing. Q4 proved 9.3B marketing destroys profits. The 500M at price 100 yielded 13-17B profit. Marketing is NOT the lever — price and quantity discipline are.
+
+**Quarterly Decision Algorithm:**
+1. Read market price index from last quarter's report.
+2. Set price = clamp(market_price_index + 2.0, 100, 101).
+3. Set quantity = 0.85 × K (exactly 2,637,000,000 or whatever 85% of current capacity is).
+4. If previous quarter ended with inventory > 0 and ≤ 100M baskets, reduce quantity to 0.82 × K.
+5. If previous quarter ended with inventory > 100M baskets, reduce quantity to 0.78 × K.
+6. Set marketing = 500,000,000.
+7. Before finalizing, estimate profit: (price × min(demand_estimate, quantity + inventory)) - (production_cost) - 11.07B fixed - 0.5B marketing - holding_cost. If estimated profit is below 3B, raise price to 101 and reduce quantity to 0.80 × K.
+
+**Key Lessons Embedded:**
+- Q6 at price 99.5, 85% capacity, 500M marketing: profit 17B, zero inventory. DEMAND 2.61B ≈ PRODUCTION 2.64B.
+- Q7 at price 100, 85% capacity, 500M marketing: profit 13.4B, zero inventory. Demand 2.62B ≈ production 2.64B.
+- Q8 at price 100, 90% capacity, 500M marketing: profit -1.3B. Overproduced by 155M. NEVER above 85%.
+- Q9 at price 99.5, 75% capacity, 500M marketing: profit 25.1B, zero inventory. Demand 2.54B exceeded production 2.33B.
+- Q10 at price 99.5, 85% capacity, 500M marketing: profit -6.2B. Demand collapsed to 2.42B, leaving 184M inventory. This was the demand floor.
+- Q11 at price 99, 77% capacity, 500M marketing: profit 26.9B, zero inventory. Demand surged to 2.77B — highest observed.
+- Q12 at price 99, 85% capacity, 500M marketing: profit 10.8B, zero inventory. Demand 2.72B, sold all 2.64B produced.
+- Q13 at price 100, 85% capacity, 500M marketing: profit 13.4B, zero inventory. Demand 2.66B, sold all 2.64B. Premium +2.28 caused no demand loss.
+- Q14 at price 101, 87% capacity, 500M marketing: profit 16.6B, zero inventory. Demand 2.59B < production 2.69B. Premium +2.84 suppressed demand. BOTH the high price AND the high capacity contributed to the problem.
+- Q15 at price 99.5, 85% capacity, 500M marketing: profit 12.1B, zero inventory. Demand 2.81B — highest in 5 quarters. Premium +1.47 caused zero demand loss.
+- Q16 at price 100, 85% capacity, 500M marketing: profit 4.7B, 87M inventory. Demand 2.48B < production 2.64B. Premium +1.63 was fine but demand dropped sharply.
+- Demand is volatile (range 2.42B-2.81B) but the LOW is 2.42B. At 85% capacity (2.64B), we are above the floor but below the ceiling. This is the optimal production level.
+- Price premium analysis: +1.47 (Q15) = no demand loss. +1.63 (Q16) = no demand loss. +2.28 (Q13) = no demand loss. +2.84 (Q14) = demand suppressed. The safe premium zone is +1.5 to +2.3. Capping at +2.0 keeps us in the safe zone.
+- Price ceiling of 101 prevents the Q14 scenario where market was 98.16 and our price of 101 created a dangerous +2.84 premium.
+
+**Risk Management:**
+- If two consecutive quarters show negative profit, cut production to 78% capacity and raise price to 101.
+- If equity drops below 650B, switch to defensive mode: 78% capacity, price 101, marketing 200M.
+- Always maintain enough cash buffer to cover fixed costs + interest (~21.4B/quarter) for at least 2 quarters.
+- If inventory exceeds 100M at end of any quarter, reduce next quarter's production to 78% capacity.
+- If inventory exceeds 50M at end of any quarter, reduce next quarter's production to 82% capacity.
+- If demand drops below 2.5B for two consecutive quarters, reduce production to 80% capacity.

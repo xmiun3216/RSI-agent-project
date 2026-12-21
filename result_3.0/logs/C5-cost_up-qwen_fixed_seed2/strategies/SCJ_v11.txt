@@ -1,0 +1,27 @@
+STRATEGY:
+
+**Price:** Set price at 99.00. This is slightly below the market average (~99.5-100) to gain competitive advantage while maintaining ~6 VND margin per basket. If competitors all cut below 98, consider matching at 97.
+
+**Quantity:** Produce 2,950,000,000 baskets per quarter. This is the average of observed demand (2.86B) plus a 90M buffer to capture unmet demand. The cost of producing 150M more baskets is only ~14B VND, but at 6 VND margin they generate ~900M in revenue each — far exceeding cost. Key rules:
+- If previous quarter demand exceeded 3.0B, increase production to 3.05B next quarter.
+- If previous quarter demand was below 2.6B, reduce production to 2.75B.
+- If inventory exceeds 200M at quarter start, reduce production by 200M.
+- Never produce below 2,700,000,000 or above 3,100,000,000.
+
+**Marketing:** Spend 500,000,000 VND per quarter. Marketing ROI is clearly negative at higher levels. Even 2B in Q2 produced lower profit than 272M in Q1. Keep at 500M to maintain baseline demand. If demand drops below 2.5B for two consecutive quarters, test 1B, but never exceed 1.5B.
+
+**Key Principles:**
+1. Marketing has negative ROI at high levels. Keep at 500M. Do NOT chase demand with marketing.
+2. Inventory is expensive: 0.442 VND/basket/quarter holding cost plus 3% loss per quarter. Target zero inventory by matching production to demand.
+3. Fixed cost + interest = ~21.4B per quarter hurdle. At 2.95B baskets sold with ~6 VND margin = ~17.7B gross margin. Need to keep costs low.
+4. Production cost at 2.95B baskets: marginal cost ≈ 88.39 + 5.00 × 2.95/3.1 ≈ 93.15 VND. At price 99, margin ≈ 5.85 VND per basket.
+5. Demand at price 99 has ranged 2.58B-3.17B over Q13-Q16, averaging 2.86B. Production should target this average, not undershoot it.
+6. The biggest profit killer is overproduction (Q13: -9.8B with 330M inventory). The second biggest is underproduction (Q16: 3.17B demand but only 2.8B produced, leaving 200M+ unmet demand worth ~1.2B in lost margin).
+7. Do NOT follow competitors into marketing wars. Stay lean.
+
+**Quarterly Decision Process:**
+- Look at previous quarter's demand and ending inventory.
+- Set quantity = min(demand_last_quarter + 90M, 3,100,000,000), but never below 2,700,000,000.
+- If ending inventory > 200M, subtract 200M from the quantity above.
+- Set marketing = 500,000,000 (unless demand has dropped below 2.5B for 2+ quarters, then test 1B).
+- Set price = 99 unless competitors are all below 98, then match at 97.

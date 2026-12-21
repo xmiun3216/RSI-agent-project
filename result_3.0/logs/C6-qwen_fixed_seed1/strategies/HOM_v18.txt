@@ -1,0 +1,62 @@
+---
+
+**STRATEGY (Version 16):**
+
+**PRICING RULE — LOCKED AT 98:**
+Price is set at 98.00 every quarter without exception. This price has been empirically validated across 24 quarters: at 98, demand has consistently exceeded or matched production when production was properly sized. At 97, demand was lower. At 99, demand collapsed causing massive losses. The demand cliff is between 98 and 99. There is no scenario where experimenting with price improves profit. Do NOT raise to 99. Do NOT lower to 97. Price 98 is optimal.
+
+**MARKETING RULE — ZERO ALWAYS:**
+Spend exactly 0 VND on marketing. Marketing has never been shown to increase demand sufficiently to justify its cost across 24 quarters of operation. At price 98, demand is what it is — marketing does not reliably shift it enough to overcome its expense.
+
+**QUANTITY RULE — MOST-RECENT ANCHOR WITH 5% BUFFER:**
+
+The critical insight from Q23-Q24: demand reached 4.67B and 4.99B respectively, both exceeding or nearly matching full capacity (4.64B). The 2-quarter average rule underproduced during this upward phase — in Q23, we produced 4.64B (full capacity) but demand was 4.67B, leaving 24M baskets unsold. In Q24, demand was 4.99B but we were already at capacity. The problem is that averaging two quarters lags behind demand turning points.
+
+NEW PRODUCTION FORMULA:
+1. Take the MOST RECENT quarter's demand figure as the anchor (not an average).
+2. Calculate target = anchor_demand × 1.05 (add 5% buffer to capture unmet demand).
+3. Subtract current inventory from target.
+4. Produce: min(capacity K, max(0, target - current_inventory)).
+
+In simpler terms:
+- If last quarter demand was 4.99B and inventory is 0: target = 5.24B, produce min(4.64B, 5.24B) = 4.64B (full capacity).
+- If last quarter demand was 4.37B and inventory is 0: target = 4.59B, produce min(4.64B, 4.59B) = 4.59B.
+- If last quarter demand was 3.50B and inventory is 500M: target = 3.68B, produce min(4.64B, 3.68B - 0.5B) = 3.18B.
+- If last quarter demand was 3.12B and inventory is 1.18B: target = 3.28B, produce min(4.64B, 3.28B - 1.18B) = 2.10B.
+
+**WHY THIS IS DIFFERENT AND BETTER:**
+- The 2-quarter average rule (version 8) averages Q22=4.37B and Q23=4.67B to get 4.52B, then produces 4.52B + 200M buffer = 4.72B → capped at 4.64B. This works but is coincidental.
+- The most-recent anchor with 5% buffer: uses Q23=4.67B × 1.05 = 4.90B → capped at 4.64B. Same result here, but the logic is cleaner and adapts faster when demand shifts.
+- When demand is in a declining phase (e.g., last quarter was 3.5B), the 5% buffer gives 3.68B — still conservative enough to avoid inventory buildup but captures the small amount of upside.
+- When demand is in an upward phase (e.g., last quarter was 4.7B), the 5% buffer gives 4.94B — we produce at full capacity, which is correct.
+
+**INVENTORY CLEARING PRIORITY:**
+When inventory exceeds 500M baskets:
+- The formula naturally handles this: target - inventory reduces production.
+- If inventory is 1B and last demand was 3.5B: produce 3.68B - 1B = 2.68B. This clears inventory over 2-3 quarters.
+- Holding cost is 0.406/basket/quarter plus 3% loss, so excess inventory is doubly costly. The formula prevents new buildup while allowing gradual clearing.
+
+**WHY 5% BUFFER (NOT 0%, NOT 10%):**
+- 0% buffer: We'd systematically underproduce by the amount of demand variability. Q23 showed 24M unmet demand with zero buffer — small but represents lost margin.
+- 5% buffer: On 4.5B demand, that's 225M extra baskets. At 12.5 VND marginal profit each, that's 2.8B additional revenue if sold. The risk is 225M × 0.406 = 91M holding cost if none sell — a 30:1 reward-to-risk ratio.
+- 10% buffer: On 4.5B demand, that's 450M extra. If demand drops 20% next quarter (as in Q21), we'd have 450M excess inventory costing 183M to hold plus 3% decay. The risk grows faster than the reward.
+- 5% is the sweet spot: captures most unmet demand while limiting downside risk.
+
+**PROFIT EXPECTATIONS:**
+With most-recent-anchor production at price 98:
+- If demand is ~4.5B: Revenue = 98 × 4.5B ≈ 441B, Production cost ≈ 81.26 × 4.5B + 2.5 × 4.5B² / 4.64B ≈ 377B, Fixed cost = 59B, Profit ≈ +5B to +15B
+- If demand is ~4.9B: Revenue = 98 × 4.64B ≈ 455B (capacity-limited), Production cost ≈ 400B, Fixed cost = 59B, Profit ≈ -4B to +5B (marginal at full capacity)
+- If demand is ~3.5B with 0 inventory: Revenue = 98 × 3.5B ≈ 343B, Production cost ≈ 290B, Fixed cost = 59B, Profit ≈ -6B
+- The key: profitability requires demand ≥ 4.0B. Below that, fixed costs dominate. Above 4.5B, full capacity is optimal.
+
+**DEMAND MONITORING PROTOCOL:**
+Each quarter, record the demand figure. The most recent quarter's demand is the PRIMARY input for production decisions. Do NOT average multiple quarters — the most recent quarter is the best predictor of next quarter, especially given the alternating high/low pattern observed in Q17-Q24.
+
+**WHY NOT FULL CAPACITY ALWAYS:**
+At full capacity (4.64B), marginal cost is 86.26 VND/basket. Revenue is 98 VND/basket. Margin is 11.74/basket. BUT if only 3.5B sell, the remaining 1.14B baskets cost 86.26 each to produce, earn 0 in revenue, cost 0.406/quarter to hold, and lose 3% to inventory decay. The loss on 1.14B unsold baskets is enormous: production cost of ~98B with zero revenue recovery. This is why Q9 lost -100B.
+
+**WHY NOT CONSERVATIVE (BELOW DEMAND):**
+Q22 showed that producing only 2.0B when demand was 4.37B left 1.23B in unmet demand — massive lost revenue (1.23B × 98 = 120B in missed revenue). While this was necessary to clear inventory, once inventory is at 0, producing below demand is pure loss of profit opportunity.
+
+**SIMPLICITY PRINCIPLE:**
+The optimal strategy is: price 98, zero marketing, produce = min(capacity, most_recent_demand × 1.05 - inventory). This single formula handles all scenarios — upward demand, downward demand, inventory clearing, and full-capacity capture — without complex averaging or multi-quarter pattern analysis.

@@ -1,0 +1,60 @@
+---
+
+## STRATEGY VERSION 4: Higher Price with Increased Production and Marketing
+
+### Core Principle
+The strategy of pricing above market and producing below capacity works excellently. Profit grew from 27.9B to 74.9B over four quarters. The key improvement now is to push price higher (since demand at 103 was only 3.25B vs 5.25B capacity, there is significant room to raise price) and to produce more baskets to capture additional sales at the improved margin. Additionally, test whether increasing marketing moderately can boost demand enough to justify the higher production.
+
+### Pricing Rule
+- **Target price: 106** (up from 103)
+- Rationale: At price 103, demand was 3.25B in Q8 — only 62% of capacity. This means we have substantial room to raise price. At price 106, demand will likely be ~2.8-3.1B based on observed elasticity (~0.5-0.7B demand drop per 3 price points). Even at 2.8B sales, margin at price 106 with production ~3.0B (MC ~92.1) is ~13.9 VND/basket, generating ~39B in gross margin — far better than at 103.
+- **Adjustment rules:**
+  - If demand exceeds 3.5B at price 106, lower to 105.
+  - If demand drops below 2.5B at price 106, lower to 103.
+  - Never go below 100 — the margin becomes too thin.
+  - Never go above 110 — risk of demand collapse.
+
+### Production Rule
+- **Produce approximately 3.0B baskets** (up from 2.73B in Q8)
+- Rationale: At price 106, expected demand is ~2.8-3.1B. Producing 3.0B gives us a good chance of selling most production with minimal inventory. The marginal cost at 3.0B is ~92.1 VND, giving a margin of ~13.9 VND/basket at price 106.
+- **Key formula:** quantity = min(estimated_demand × 1.0, capacity K). Since we have zero inventory entering Q9, we should produce close to expected demand.
+- **Inventory check:** If previous quarter ended with inventory > 0, reduce production by that amount.
+- Never produce more than 3.5B unless demand clearly exceeds that level.
+
+### Marketing Rule
+- **Spend 2.0% of last quarter's revenue** (up from 1.2%)
+- Rationale: Q8 revenue was 103 × 3.345B = ~344.5B. At 2%, marketing = ~6.9B. This is still well below the 3% cap. The increase from 1.2% to 2% tests whether moderate marketing increases can boost demand at the higher price point. In Q5, marketing was 5B (1.3% of revenue) and demand was 3.82B at price 100. If demand at 106 with 6.9B marketing is significantly lower than expected, we'll know marketing has limited effect at higher prices.
+- **Adjustment:** If demand drops more than 0.5B below expectation quarter-over-quarter without a price change, increase marketing to 2.5% next quarter. If demand holds steady or grows, maintain at 2%.
+
+### Inventory Management
+- **Zero inventory target.** Entering Q9 with zero inventory is ideal.
+- If previous quarter ended with inventory, reduce production by that amount.
+- Holding cost is 0.446 VND/basket/quarter plus 3% loss — avoid at all costs.
+
+### Quarterly Decision Algorithm
+1. Read market price index and last quarter's demand/sold/inventory figures.
+2. Set price: Start at 106. If last quarter demand at this price exceeded 3.5B, lower by 1 point. If demand was below 2.5B, lower by 3 points.
+3. Estimate demand based on price elasticity: at price 103, demand ~3.25B; at price 100, demand ~3.82B. Rough elasticity: ~0.19B demand per price point. At price 106, estimate demand ~2.7-3.0B.
+4. Set quantity = min(estimated_demand × 1.05, capacity K). With zero inventory, produce slightly above estimated demand to capture any upside.
+5. Set marketing = 2.0% of last quarter's revenue (price × baskets sold last quarter).
+
+### Break-Even Analysis
+- Fixed costs: 17.76B + interest 10.92B = 28.68B per quarter minimum.
+- At price 106, production 3.0B, marginal cost ~92.1: margin = 13.9 VND/basket.
+- Revenue: 106 × 3.0B = 318B. Production cost: ~276.3B. Gross margin: ~41.7B.
+- Subtract fixed costs (17.76B) and marketing (~6.9B): profit before interest ≈ 17.0B.
+- After interest (10.92B): ~6.1B. After 20% tax: ~4.9B net.
+- If demand is 3.2B (higher than expected): revenue = 339.2B, margin = ~45B, profit before interest ≈ 20.3B, after interest ≈ 9.4B, after tax ≈ 7.5B.
+- If we can sell 3.5B (demand exceeds production): even better.
+
+### Risk Mitigation
+- The main risk is that price 106 is too high and demand collapses below 2.5B. In that case, immediately drop to 103 next quarter.
+- The secondary risk is overproduction leading to inventory. With zero inventory entering and production at 3.0B, if demand is only 2.7B, we'd have 0.3B inventory — manageable but reduce production next quarter.
+- Marketing increase to 2% is modest and reversible. If it doesn't help demand, cut back to 1.2% next quarter.
+
+### Key Lessons Being Applied
+1. **Price 103 works but leaves money on the table** — demand was only 3.25B at 103, far below capacity. Raising to 106 captures more margin per basket.
+2. **Profit growth is driven by margin expansion, not volume** — Q8 profit of 74.9B came from higher margin (11.1 VND/basket) and lower production cost, not from selling more.
+3. **Marketing at 1.2% is effective but untested at higher levels** — 2% is a modest increase that could boost demand without significantly eroding profit.
+4. **Zero inventory is the gold standard** — Q8 achieved it and profit jumped. Maintain this discipline.
+5. **The market price index (~97.4) is stable** — competitors aren't dramatically changing prices, so a 106 price (8.6% premium) should remain viable.

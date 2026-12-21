@@ -1,0 +1,69 @@
+---
+
+**STRATEGY VERSION 13**
+
+**Core principle: Price at 99, produce at 90% of last quarter's demand (capped at capacity), zero marketing, zero inventory carryover.**
+
+**Why 90% of demand:**
+The current strategy (v11) uses a complex baseline = min(demand, sales) with recovery multipliers. This has failed repeatedly because demand is volatile and the rules overreact. The data from Q17-Q20 shows:
+
+| Quarter | Demand | Production | Inventory | Profit |
+|---------|--------|------------|-----------|--------|
+| Q17 | 2.45B | 3.10B | 480M | -33.7B |
+| Q18 | 2.63B | 1.97B | 0 | +52.8B |
+| Q19 | 2.27B | 2.63B | 200M | -8.7B |
+| Q20 | 2.60B | 2.07B | 0 | +26.6B |
+
+Every loss came from overproduction creating inventory. Every profit came from zero inventory. The 90% rule applied to each quarter's demand would have produced:
+- Q17: 0.90 × 2.45B = 2.21B → inventory 0 → avoids -33.7B loss
+- Q18: 0.90 × 2.63B = 2.37B → inventory 0 → captures most of +52.8B
+- Q19: 0.90 × 2.27B = 2.04B → inventory 0 → avoids -8.7B loss
+- Q20: 0.90 × 2.60B = 2.34B → inventory 0 → captures most of +26.6B
+
+The 10% buffer absorbs demand volatility. The cost of underproducing by 10% is approximately 0.10 × demand × margin ≈ 0.10 × 2.5B × 5.61 = 1.4B VND. The cost of overproducing by even 170M is 17B VND in lost profit (Q19 evidence). The asymmetry is 12:1 in favor of conservatism.
+
+**Pricing rule:**
+- Set price at 99. This is the proven optimal price across 10+ quarters of data.
+- Do NOT raise price above 99. Demand elasticity above 99 is steep.
+- Do NOT lower price below 99 unless market price index drops below 96. In that case, set price to (market_index - 1).
+- Market price index has been stable at 97.65-97.72 during Q17-Q20. No price change needed.
+
+**Production rule — SIMPLE AND ROBUST:**
+
+Every quarter, compute production as follows:
+
+1. target = 0.90 × last quarter's demand
+2. If inventory > 0 at start of quarter: production = max(0, target - inventory)
+3. production = min(production, capacity)
+4. production = max(production, 0)
+
+That is the entire rule. No recovery multipliers. No baseline calculations. No conditional branches based on demand trends. Just 90% of demand, minus inventory, capped at capacity.
+
+**Why not produce at full capacity when demand is high:**
+Demand has ranged from 2.27B to 3.11B over Q16-Q20, averaging 2.59B. Capacity is 3.10B. Even when demand was at its peak (3.11B in Q16), producing at capacity left zero margin for error. One quarter of demand dropping 20% (which happened in Q17: 3.11B→2.45B) creates 650M inventory and a -33.7B loss. The 90% rule ensures we never produce more than 2.79B even if demand hits capacity, providing a 310M safety buffer.
+
+**Why not produce at 95% or 85% of demand:**
+- 95% would produce 2.33B when demand is 2.45B (Q17), leaving only 120M buffer. If demand drops another 5%, we create inventory.
+- 85% would produce 2.09B when demand is 2.45B, underproducing by 360M and losing ~2.0B in profit.
+- 90% is the sweet spot: enough buffer to prevent inventory even with 10% demand drops, while capturing 90% of available sales.
+
+**Marketing rule:**
+- Set marketing to 0 VND every quarter. No exceptions.
+- Marketing has been proven catastrophic at any meaningful level. Zero marketing is optimal.
+
+**Quarter-by-quarter execution:**
+1. Start at price 99, marketing 0.
+2. Compute production = min(capacity, max(0, 0.90 × last quarter's demand - inventory)).
+3. After each quarter, verify inventory is 0. If inventory > 0, reduce next quarter's production further.
+4. If demand drops below 2.0B at price 99 for two consecutive quarters: consider lowering price to 97 and reducing production to 0.85 × demand.
+5. Monitor market price index: if it drops below 96, lower our price to (market_index - 1).
+
+**Key lessons permanently encoded:**
+- Price 99 is optimal. Price 101 kills demand. Price 95 is too thin on margin.
+- Marketing at any meaningful level destroys profits. Keep at 0.
+- Inventory carryover is devastating: 480M inventory caused -33.7B loss in Q17, 200M caused -8.7B loss in Q19. Zero inventory is mandatory.
+- The firm IS structurally profitable at price 99 with zero marketing and zero inventory. Q18 (+52.8B) and Q20 (+26.6B) proved this.
+- Demand is volatile (range 2.27B-3.11B over recent quarters). A 10% buffer against demand is essential.
+- Underproduction by 10% costs ~1.4B. Overproduction by 10% costs 10-30B. The asymmetry demands conservatism.
+- Simple rules outperform complex rules in volatile environments. The 90% rule has no failure modes.
+- The only way to lose money is: (a) pricing too high, (b) marketing too high, or (c) carrying inventory. This strategy eliminates all three risks.

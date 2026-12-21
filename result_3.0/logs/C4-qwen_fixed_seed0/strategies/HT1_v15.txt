@@ -1,0 +1,60 @@
+---
+
+STRATEGY:
+
+**Pricing:**
+Alternate between price 100 and 101 based on inventory:
+- If inventory at end of last quarter was zero: price at 101 (capture extra margin when supply is tight).
+- If inventory at end of last quarter exceeded 0.5B: price at 100 (stimulate demand to clear inventory).
+- Never price below 99 or above 102.
+
+Rationale: Q18 at price 101 with zero inventory yielded demand of 19.35B and profit 223B. Q20 at price 100 with zero inventory yielded demand of 17.6B and profit 246B. Q17 at price 100 yielded demand of 17.0B and profit 284B. The evidence shows price 100 generates more demand (17-19B) while price 101 generates slightly less but with better per-unit margin. When inventory is zero, the extra margin at 101 is pure profit. When inventory exists, 100 helps clear it faster.
+
+**Quantity:**
+Produce the prior quarter's observed demand, rounded to the nearest 0.5B, capped between 15B and 18B.
+
+Specifically:
+- If prior quarter demand was D, produce min(max(D, 15B), 18B).
+- If inventory at end of last quarter exceeded 1B, reduce production by 2B from the formula above (floor 14B).
+- If inventory is zero AND prior demand exceeded 18B, produce 18B.
+- If inventory is zero AND prior demand was below 16B, produce 15B.
+
+Rationale: Demand has ranged from 15.9B to 19.4B across Q17-Q20. Producing 17B fixed missed 1.3B of demand in Q18 (when demand was 19.35B) and overproduced by 2.1B in Q19 (when demand was 15.9B). By tracking prior demand, we adapt to the market. The 15B floor prevents catastrophic underproduction, and the 18B cap prevents the inventory disaster seen in Q19. The inventory adjustment rule ensures we never chase demand spikes into overproduction.
+
+**Marketing:**
+Spend ZERO on marketing. This has been tested extensively and consistently destroyed profits in this commodity market. Never deviate from zero.
+
+**Quarterly decision rules:**
+
+1. Read last quarter's demand (D) and current inventory (I).
+2. Set price: if I = 0, price = 101; if I > 0.5B, price = 100; otherwise price = 101.
+3. Set production: Q = min(max(D, 15B), 18B). If I > 1B, subtract 2B from Q (floor 14B).
+4. Set marketing = 0.
+5. After the quarter, if inventory exceeds 2B, next quarter reduce production to 14B and price to 99.
+6. If demand exceeds 19B with zero inventory, produce 18B and price 101.
+7. If demand drops below 14B, price at 99 and produce 14B.
+
+**Why demand-tracking beats fixed 17B:**
+The core problem with fixed 17B is that demand swings ±2B quarter-to-quarter. In Q18, demand was 19.35B — producing 17B left 2.35B in unmet demand (lost revenue of ~237B at price 101). In Q19, demand was 15.9B — producing 18B created 1.75B in excess inventory (cost of ~150B in overproduction plus holding costs). A demand-tracking approach produces closer to actual demand in both scenarios:
+- Q18 scenario: produce 19B (capped to 18B), sell ~18B, minimal lost sales.
+- Q19 scenario: produce 17B (from Q18's demand of 19B, but with inventory adjustment), or if we had tracked Q17's demand of 17B, produce 17B — still better than 18B.
+
+The key insight: one quarter's demand is the best predictor of next quarter's demand in this market. The market price index has been stable (100.82-100.92), suggesting structural demand drivers are consistent. By producing last quarter's demand, we naturally smooth production to match the market without the rigidity of a fixed number.
+
+**Risk management:**
+- The 18B cap is absolute. Never exceed it regardless of demand signals.
+- The inventory adjustment (-2B when I > 1B) prevents the Q19 disaster from repeating.
+- If two consecutive quarters show demand below 16B, reduce the floor to 14B and price to 99.
+- If profit is negative for two consecutive quarters, produce 15B at price 100 until profit recovers.
+
+**Expected performance:**
+At price 100-101 and production tracking demand (~17B average):
+- Revenue: ~100.5 × 17B = ~1,708B
+- Production cost: ~89.5 × 17B = ~1,522B
+- Fixed cost: 118B
+- Interest: 10.6B
+- Gross profit before tax: ~58B → Net after tax: ~46B per quarter minimum
+- In high-demand quarters (19B): additional 1-2B sold = +100-200B profit
+- In low-demand quarters (16B): inventory adjustment prevents losses
+
+The demand-tracking approach should average 180-220B profit per quarter, matching or exceeding the fixed 17B approach while reducing variance.

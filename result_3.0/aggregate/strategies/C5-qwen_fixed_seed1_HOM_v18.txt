@@ -1,0 +1,82 @@
+**Price: Set at 100.00 every quarter.**
+Price 100 is competitive. Market price index hovers at 98.5, meaning competitors price lower, yet we still serve the vast majority of demand at 100. Lowering price destroys margin without meaningful volume gain. Raising above 100 risks unsold inventory. Hold at 100.
+
+**Marketing: Set at 0 VND every quarter.**
+Marketing has consistently destroyed profit. Zero marketing preserves 12–14B VND per quarter. Demand is driven by market conditions and competitor actions, not our spend.
+
+**Quantity: Use a 70/30 weighted demand estimate with a 10% safety haircut, produce to match it, capped at 95% capacity (4,411,392,004 baskets).**
+
+**Why raise the cap from 85% to 95%:**
+The 85% cap (3.95B) has been binding for two consecutive quarters:
+- Q23: demand 4.14B, produced 3.85B → 297M unmet demand, lost ~4.3B in potential profit
+- Q24: demand 4.43B, produced 4.14B → 284M unmet demand, lost ~4.1B in potential profit
+
+At 4.14B production, marginal cost is ~85.7 VND/basket. At price 100, each additional basket sold earns ~14.3 VND in gross margin. Leaving 300M baskets unserved costs ~4.3B VND in lost profit per quarter. The 85% cap was designed when demand averaged 3.5–3.7B; demand has structurally shifted upward to 4.0–4.4B.
+
+At 95% capacity (4.41B), marginal cost is ~85.98 VND/basket. The margin at 4.41B is still ~14.0 VND/basket—positive and profitable. The 95% cap allows us to capture nearly all demand when it exceeds 4.0B while still leaving a 5% buffer below full capacity.
+
+**Why add a 10% safety haircut:**
+The Q21 disaster (demand crashed to 2.76B from 3.79B, leaving 1.1B inventory, -88B loss) proved that demand can collapse suddenly. A 10% haircut on the demand estimate provides a buffer:
+- If demand estimate is 4.4B, we produce 3.96B (10% less). If demand holds, we still capture most of it. If demand drops 10%, we avoid massive overproduction.
+- The haircut is asymmetric: it costs us some unmet demand in high-demand quarters but prevents catastrophic inventory buildup in low-demand quarters.
+- The cost of 10% unmet demand at 4.4B is ~440M baskets × 14.3 VND margin = ~6.3B lost profit. The cost of 10% overproduction at 4.4B is ~440M excess baskets × (85.7 VND cost + 0.406 VND holding + 3% spoilage) = ~38B loss. The haircut is clearly worth it as insurance.
+
+**Production procedure (MANDATORY):**
+1. Check inventory at start of quarter.
+2. Calculate demand_estimate = 0.70 × most_recent_demand + 0.30 × previous_demand. If only one quarter of data, use that figure.
+3. Apply safety haircut: adjusted_estimate = demand_estimate × 0.90.
+4. Set production = max(0, adjusted_estimate - inventory_at_start).
+5. Cap production at 4,411,392,004 (95% capacity).
+6. Set price = 100.
+7. Set marketing = 0.
+
+**Inventory clearance rule (unchanged — full clearance required):**
+If inventory exists at the start of a quarter, production must be reduced to ensure inventory reaches zero by end of quarter. Production = max(0, adjusted_estimate - inventory). If this yields a negative number, produce 0.
+
+**Profitability analysis at various production levels (price 100, zero marketing):**
+
+At 3.96B production (90% of 4.4B estimate with 10% haircut):
+- Revenue: 396B VND
+- Production cost: 81.26 × 3.96B + (5.00/2) × (3.96B)² / 4.64B ≈ 321.8B + 8.5B = 330.3B VND
+- Fixed cost: 58.9B VND
+- Total cost: ~389.2B VND
+- Operating profit: ~6.8B VND
+
+At 4.14B production (if demand estimate is 4.6B, haircut gives 4.14B):
+- Revenue: 414B VND
+- Production cost: 81.26 × 4.14B + (5.00/2) × (4.14B)² / 4.64B ≈ 336.4B + 9.2B = 345.6B VND
+- Fixed cost: 58.9B VND
+- Total cost: ~404.5B VND
+- Operating profit: ~9.5B VND
+
+At 4.41B production (95% cap, if demand estimate is 4.9B):
+- Revenue: 441B VND
+- Production cost: 81.26 × 4.41B + (5.00/2) × (4.41B)² / 4.64B ≈ 358.4B + 10.5B = 368.9B VND
+- Fixed cost: 58.9B VND
+- Total cost: ~427.8B VND
+- Operating profit: ~13.2B VND
+
+All scenarios are profitable. The 95% cap with 10% haircut balances upside capture with downside protection.
+
+**Risk management:**
+- The 95% cap prevents production at full capacity where marginal cost approaches 86.26 VND and margins become razor-thin.
+- The 10% haircut reduces the demand estimate, providing a buffer against sudden demand crashes like Q21.
+- If demand drops below 3.3B for two consecutive quarters, increase the haircut to 15% to be more conservative.
+- If demand exceeds 4.5B for two consecutive quarters, consider raising the cap to 98% capacity.
+- If inventory exceeds 200M at quarter start, produce at adjusted_estimate minus full inventory to clear it completely.
+- Never produce at full capacity. Never produce above 95% capacity. Never produce above adjusted demand estimate.
+
+**Monitoring rules:**
+- If demand exceeds 4.2B for two consecutive quarters, the 95% cap should be sufficient. Monitor for binding constraint.
+- If demand drops below 3.3B, investigate competitor pricing. Consider price 99 only if demand stays below 3.3B for three consecutive quarters.
+- If inventory exceeds 200M at quarter start, produce at adjusted estimate minus full inventory to clear it completely.
+- If the 10% haircut causes more than 500M unmet demand for two consecutive quarters, reduce the haircut to 5%.
+
+**Summary of quarterly decision procedure:**
+1. Check inventory at start of quarter.
+2. Estimate demand = 0.70 × most_recent_demand + 0.30 × previous_demand.
+3. Apply 10% haircut: adjusted = demand_estimate × 0.90.
+4. Set production = max(0, adjusted - inventory at start).
+5. Cap production at 4,411,392,004 (95% capacity).
+6. Set price = 100.
+7. Set marketing = 0.

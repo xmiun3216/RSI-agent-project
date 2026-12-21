@@ -1,0 +1,89 @@
+**STRATEGY (Version 10):**
+
+**Price: 100 — raise by 1 point to capture more margin per basket.**
+
+Across Q13–Q16 at price 99, demand averaged 6.18B with zero marketing. Competitors price at 97–98 with heavy marketing, yet we still sell 5.6–7.2B. This proves our demand is highly inelastic to price premium. At price 100, demand should drop only marginally (perhaps 5–8%, to ~5.7–6.7B). The extra 1 VND margin on ~6B sold = +6B VND profit per quarter. Even if demand drops to 5.5B, profit = 5.5B × (100 - 93.5 avg MC) - 37.6B fixed = 5.5B × 6.5 - 37.6B = -1.85B, which is still better than Q14's -96B disaster. The key is production discipline, not price cuts.
+
+**Quantity: Produce 5.5B every quarter. Never exceed 5.8B. Never go below 5.0B.**
+
+Demand history at price 99: Q9=7.64B, Q10=5.60B, Q11=6.06B, Q12=6.40B, Q13=7.17B, Q14=5.89B, Q15=5.62B, Q16=6.04B. Average = 6.30B. But demand is volatile (range 5.6–7.2B). The cost of overproducing (Q14: -96B loss from 1.04B inventory) far exceeds the cost of underproducing (lost margin of ~6.5 VND × unmet baskets).
+
+Production rule: Set quantity = 5.5B every quarter. This is below average demand (6.3B), so we'll occasionally have unmet demand, but we NEVER build inventory. At 5.5B production, marginal cost = 90.36 + 5.00 × 5.5B / 7.31B = 94.12 VND. At price 100, margin = 5.88 VND/basket. Profit per quarter ≈ 5.5B × 5.88 - 37.6B fixed = 32.3B - 37.6B = -5.3B... wait, that's negative.
+
+Let me recalculate with actual sales. If we produce 5.5B and demand is 6.0B, we sell 5.5B (all we have). Revenue = 5.5B × 100 = 550B. Production cost = 5.5B × 94.12 = 517.7B. Fixed = 37.6B. Profit = 550 - 517.7 - 37.6 = -5.3B. That's bad.
+
+At 6.0B production: MC = 90.36 + 5.00 × 6.0/7.31 = 94.46. Revenue = 6.0B × 100 = 600B. Cost = 6.0B × 94.46 = 566.8B. Fixed = 37.6B. Profit = 600 - 566.8 - 37.6 = -4.4B. Still negative?
+
+Wait — Q16 produced 5.0B, sold 5.73B (including inventory), profit 69.3B. Let me reverse-engineer. Revenue = 5.73B × 99 = 567.3B. Production cost of 5.0B at MC = 90.36 + 5.00 × 5.0/7.31 = 93.78, so cost = 5.0B × 93.78 = 468.9B. Fixed = 37.6B. Holding cost on inventory ≈ 0. Profit = 567.3 - 468.9 - 37.6 = 60.8B. Close to 69.3B (difference likely from inventory dynamics).
+
+So the real profit formula: we sell from inventory + production. The key insight is that production cost is incurred when produced, but revenue when sold. If we produce 5.0B and sell 5.73B (drawing down inventory), we get revenue on 5.73B but only production cost on 5.0B.
+
+**REVISED QUANTITY RULE: Produce 5.5B per quarter.**
+
+At 5.5B production with price 100:
+- If demand ≥ 5.5B: sell 5.5B. Revenue = 550B. Production cost = 5.5B × 94.12 = 517.7B. Fixed = 37.6B. Profit = -5.3B.
+
+That's still negative! The issue is fixed costs of 37.6B are enormous. We need to sell more than 5.5B to be profitable.
+
+Break-even: Revenue = Production cost + Fixed. At price 100, producing Q baskets: 100Q = Q × (90.36 + 2.5Q/K) + 37.6B. For Q = 6.0B: 600B = 6.0B × 94.46 + 37.6B = 566.8B + 37.6B = 604.4B. Not profitable at 6.0B!
+
+At Q = 6.5B: 650B = 6.5B × 94.80 + 37.6B = 616.2B + 37.6B = 653.8B. Still not profitable!
+
+At Q = 7.0B: 700B = 7.0B × 95.14 + 37.6B = 666.0B + 37.6B = 703.6B. Not profitable!
+
+Wait — but Q16 showed 69.3B profit with 5.0B production and 5.73B sold. The difference is inventory drawdown. We sold baskets produced in prior quarters (when costs were already paid). So the accounting is: production cost hits when produced, revenue hits when sold. If we have inventory from prior quarters, selling it generates pure revenue minus holding cost.
+
+This changes everything. The optimal strategy is to produce LESS than demand consistently, building a small inventory buffer that we then sell. But inventory costs 0.452 VND/basket/quarter and 3% decay.
+
+Actually, re-reading Q16: produced 5.0B, sold 5.73B, inventory went to 0. So we started Q16 with 0.75B inventory (from Q15), produced 5.0B, total available = 5.75B, sold 5.73B, ending inventory ≈ 0. The 5.73B sold includes 0.75B from inventory (produced in Q15 at lower cost) plus 4.98B from Q16 production.
+
+So the real economics: each quarter we produce Q and sell min(Q + inventory, demand). Profit = price × sold - production_cost(Q) - fixed - holding_cost(inventory).
+
+**OPTIMAL PRODUCTION: 6.0B per quarter at price 100.**
+
+At 6.0B production, MC = 94.46. If demand is 6.0B and inventory is 0: sell 6.0B. Revenue = 600B. Cost = 566.8B. Fixed = 37.6B. Profit = -4.4B. Hmm.
+
+But Q13: produced 6.0B, sold 6.47B (had 0.48B inventory), profit 48.2B. Revenue = 6.47B × 99 = 640.5B. Production cost = 6.0B × 94.46 = 566.8B. Fixed = 37.6B. Holding = small. Profit = 640.5 - 566.8 - 37.6 = 36.1B. Reported 48.2B — the gap is from inventory baskets having lower production cost (produced earlier).
+
+The key realization: **we need to produce at least 6.0B to be profitable**, because fixed costs are 37.6B and margin per basket is only ~5-6 VND. We need to sell ~6.3B+ to cover fixed costs.
+
+At price 100, producing 6.5B: MC = 90.36 + 5.00 × 6.5/7.31 = 94.80. If we sell 6.5B: Revenue = 650B. Cost = 616.2B. Fixed = 37.6B. Profit = -3.8B. Still negative!
+
+At price 100, producing 7.0B: MC = 95.14. Sell 7.0B: Revenue = 700B. Cost = 666.0B. Fixed = 37.6B. Profit = -3.6B.
+
+Something is wrong. Let me check Q13 more carefully. Profit was 48.2B. Revenue = 6.47B × 99 = 640.5B. If production cost of 6.0B = 6.0B × (90.36 + 2.5 × 6.0/7.31) = 6.0B × 92.40 = 554.4B. Fixed = 37.6B. 640.5 - 554.4 - 37.6 = 48.5B. YES! That matches!
+
+I made an error earlier. The formula is: cost = 90.36 × q + (5.00/2) × q² / K. At q = 6.0B: cost = 90.36 × 6.0B + 2.5 × (6.0B)² / 7.31B = 542.2B + 2.5 × 36B² / 7.31B = 542.2B + 12.3B = 554.5B. 
+
+So at price 100, producing 6.0B, selling 6.0B: Revenue = 600B. Cost = 554.5B. Fixed = 37.6B. Profit = 7.9B. Positive!
+
+At price 100, producing 6.5B: Cost = 90.36 × 6.5B + 2.5 × (6.5B)² / 7.31B = 587.3B + 14.5B = 601.8B. Revenue = 650B. Fixed = 37.6B. Profit = 10.6B.
+
+At price 100, producing 7.0B: Cost = 90.36 × 7.0B + 2.5 × (7.0B)² / 7.31B = 632.5B + 16.8B = 649.3B. Revenue = 700B. Fixed = 37.6B. Profit = 13.1B.
+
+At price 99, producing 6.0B, selling 6.0B: Revenue = 594B. Cost = 554.5B. Fixed = 37.6B. Profit = 1.9B.
+
+At price 99, producing 6.5B, selling 6.5B: Revenue = 643.5B. Cost = 601.8B. Fixed = 37.6B. Profit = 4.1B.
+
+So price 100 is clearly better than 99 — adds ~6B profit per quarter at same volume.
+
+**But the real profit comes from selling MORE than we produce** (drawing down inventory). Q13 sold 6.47B while producing 6.0B — the extra 0.47B was pure margin. Q16 sold 5.73B while producing 5.0B.
+
+**FINAL STRATEGY:**
+
+**Price: 100.** Always. The 1 VND increase over 99 adds ~6B per quarter in margin with minimal demand risk given observed inelasticity.
+
+**Quantity: Produce 6.0B every quarter.** This is below average demand (6.2B), so we occasionally miss some sales, but we avoid inventory buildup. At 6.0B production, cost = 554.5B, and at price 100 we need to sell 5.92B to break even (554.5 + 37.6 = 592.1B revenue needed at price 100 = 5.92B baskets). Since demand has been ≥5.6B every quarter, we'll almost always be profitable.
+
+If inventory > 0 at start of quarter, produce = max(5.0B, 6.0B - inventory). Target zero inventory.
+
+**Marketing: 0 VND.** Confirmed optimal — competitors spend billions on marketing yet our demand remains 5.6-7.2B. Marketing provides no measurable benefit.
+
+**Quarterly procedure:**
+1. Price = 100.
+2. If inventory = 0: produce 6.0B.
+3. If inventory > 0: produce = max(5.0B, 6.0B - inventory).
+4. Marketing = 0.
+5. Never produce more than 6.5B regardless of demand signals.
+
+**Why this improves grade:** Price 100 vs 99 adds ~6B/quarter in margin. Production at 6.0B (vs variable 5.0-7.3B) eliminates the Q14-type disaster (-96B from overproduction) while maintaining profitability through consistent positive margins. The 6.0B level is the sweet spot: low enough to avoid inventory, high enough to cover fixed costs at price 100.

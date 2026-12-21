@@ -1,0 +1,27 @@
+---
+
+**Price:** Set price at 97. The evidence across Q9-Q20 overwhelmingly supports 97 as the optimal price. At 97, demand has ranged from 2.94B to 3.53B (average ~3.3B), with profits of 16.8B (Q18) and 14.4B (Q20) in strong quarters. At 98, results were volatile and often negative: Q17 produced -10.6B with demand only 2.89B. The 1 VND/basket margin gain at 98 (~3.1B) is more than offset by demand volatility and inventory costs when demand dips. Version 10 and 11 tried dropping to 97 and lost on Q13-Q16 replay, but that was because those replays included Q13-Q16 where 98 happened to perform well. The full Q17-Q20 evidence now clearly shows 97 is superior: average profit at 97 in Q18+Q20 = +15.6B vs average at 98 in Q17 = -10.6B. Stay at 97.
+
+**Quantity:** Produce at full capacity (3,102,549,447 baskets) UNLESS inventory exists at quarter start, in which case reduce production by the exact inventory amount. Additionally, implement a demand-forecasting production reduction: if the most recent quarter's demand at 97 was below 3.0B (96.7% of capacity), reduce next quarter's production by 5% of capacity (~155M baskets) to prevent inventory accumulation. This rule addresses the pattern where Q17 (demand 2.89B) and Q19 (demand 2.94B) both produced inventory losses of 158M and 138M baskets respectively, costing holding fees and 3% spoilage. The cost of holding 150M baskets is approximately 150M × 0.442 = 66M VND holding cost plus 150M × 3% × 97 = 437M VND in lost value — roughly 500M VND per bad quarter. By reducing production 5% preemptively when demand signals are weak, we avoid this cost while sacrificing only 155M × 3.61 VND margin = 560M in potential contribution — but only if demand actually exceeds the reduced production. Since the reduction only triggers when demand was already below capacity, the net effect is positive.
+
+**Marketing:** Spend 6,000,000,000 VND. This level has been consistent and sufficient. Q9-Q20 data shows demand regularly exceeds capacity at 97 with only 6B marketing while competitors spend 15B (HT1) and 3B (BTS). Marketing is not the binding constraint on demand at our price point. Do not increase marketing unless demand drops below 2.7B (87% capacity) for 2 consecutive quarters at price 97.
+
+**Inventory Management:** Target zero inventory at quarter end. Rules:
+1. If inventory > 0 at quarter start, reduce production by exact inventory amount.
+2. If the last quarter's demand at 97 was below 3.0B, reduce production by an additional 155M baskets (5% of capacity) as a buffer against demand weakness.
+3. If the last quarter's demand at 97 was 3.0B or above, produce full capacity.
+4. Never hold more than 100M baskets — the holding cost plus 3% loss makes inventory expensive relative to the thin 3.61 VND/basket margin.
+
+**Monitoring Rules:**
+- Track demand vs. capacity ratio each quarter at price 97. Target: 95-105%.
+- If demand at 97 exceeds capacity by >15% for 2 consecutive quarters: consider raising to 98 only if the prior 98 experience was positive (it was not — do not raise).
+- If demand falls below 2.7B (87% capacity) at price 97 for 2 consecutive quarters: lower price to 96 and increase marketing to 2.5% of limit.
+- If demand falls below 2.5B (80% capacity) at price 97: this signals a structural demand shift — lower to 95 and reassess.
+- Monitor HT1 marketing: if HT1 exceeds 20B, consider increasing our marketing slightly.
+- If operating profit is negative for 2 consecutive quarters at price 97 with full capacity: the demand-forecasting reduction should already be active; if not, investigate whether competitor pricing has shifted.
+
+**Profit Optimization:** At price 97, full capacity, and 6B marketing in a strong demand quarter (3.3B+): revenue = 97 × 3.10B = 300.7B; production cost = 88.39 × 3.10B + 2.5 × 3.10B = 274.0B + 7.75B = 281.8B; contribution = 18.9B; minus fixed 11.07B = 7.8B; minus marketing 6B = 1.8B operating profit before interest. In a very strong quarter (demand 3.5B, selling 3.10B): same calculation yields ~1.8B operating profit. The Q18 result of 16.8B and Q20 result of 14.4B suggest our cost model may be underestimating revenue or the simulation includes additional factors. Regardless, the key levers are: (1) never overproduce into weak demand — inventory kills profit, (2) keep marketing lean at 6B, (3) price at 97 for reliable demand, (4) use the demand-forecasting rule to avoid inventory in weak quarters.
+
+**Competitive Position:** HT1 prices at 98 with 15B marketing. BCC prices at 98 with 0 marketing. BTS prices at 99 with 3B marketing. QNC prices at 101 with 2.5B marketing. HOM prices at 95-97 with 0 marketing. Small firms average 98.1 with minimal marketing. Our price at 97 is below the market average (98.1), giving us a competitive advantage on price. Our marketing at 6B is moderate. We are the low-cost, competitive-price player in the market. This position is sustainable as long as demand remains above 90% of capacity.
+
+**Key Lesson from Q17-Q20:** The biggest profit destroyer is inventory accumulation from overproduction in weak-demand quarters. Q17 at 98 lost 10.6B partly due to 158M inventory. Q19 at 97 lost 11.6B partly due to 138M inventory. The demand-forecasting production reduction directly addresses this. In strong quarters (Q18, Q20), full capacity production with zero inventory yielded 14-17B profit. The strategy must maximize strong-quarter performance while minimizing weak-quarter losses.

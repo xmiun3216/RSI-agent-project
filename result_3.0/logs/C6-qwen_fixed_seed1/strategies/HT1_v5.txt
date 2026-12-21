@@ -1,0 +1,60 @@
+---
+
+**STRATEGY FOR CEMENT FIRM — VERSION 4**
+
+**PRICE: Set at 97**
+
+- Q5 at price 98 had demand 21.3B (excess over capacity), but Q6 at 98 had demand only 17.4B and Q7 at 98.5 had demand 16.6B. The demand threshold has shifted downward.
+- Q8 at price 97 had demand 18.6B — strong and above production. This confirms 97 is reliably in the demand zone.
+- The extra 1 VND/basket margin at 98 is worth ~18B per quarter IF demand holds, but the risk of demand collapse (as seen Q6-Q7) creates billions in inventory losses that far outweigh the margin gain.
+- At 97, the margin is ~12 VND/basket (97 minus ~85 average cost), which is still excellent.
+- Do NOT price above 97.5. The demand cliff is now between 97 and 98.
+- If Q9 shows demand at 97 exceeds 20B (near capacity), consider testing 97.5 next quarter. If demand drops below 17B at 97, lower to 96.
+
+**QUANTITY: Produce at min(K - inventory, expected_demand - inventory), capped at 90% of capacity**
+
+This is the critical fix. The biggest weakness in Q5-Q8 was producing 20.25B (full capacity) when demand was only 16.5-17.4B, creating 2.5-5.8B inventory and losses of 163-235B per quarter.
+
+**Production formula:**
+1. Calculate available_inventory = inventory carried into this quarter.
+2. Estimate expected_demand based on recent quarters at the chosen price. Use the average of the last 2 quarters' demand at a similar price level.
+3. Set target_production = max(0, expected_demand - available_inventory).
+4. Cap target_production at min(K - available_inventory, 0.90 × K).
+5. Produce target_production baskets.
+
+**Why this works:**
+- At price 97, expected demand is ~18-19B. With 4.28B inventory, target = 19 - 4.28 = ~14.7B production.
+- Total available for sale = 14.7B + 4.28B = ~19B, which should cover most demand.
+- If demand exceeds available, we lose some sales but avoid inventory losses.
+- If demand is below available, we still have less excess than producing at full capacity.
+
+**Inventory clearance priority:**
+- When inventory > 2B, reduce production significantly to draw it down.
+- Each quarter, inventory loses 3% to spoilage and costs 0.426 VND/basket to hold.
+- 4.28B inventory costs ~1.8B/quarter in holding + ~128M baskets lost per quarter.
+- Target: get inventory below 1B within 2 quarters.
+
+**MARKETING: Spend 0 VND**
+
+- At price 97 with demand exceeding capacity in Q1-Q2 and Q5, marketing is unnecessary when demand is strong.
+- Marketing only makes sense if demand structurally falls below production for 2+ consecutive quarters AND price reduction doesn't help.
+- Current situation: demand at 97 is 18.6B, which is healthy. No marketing needed.
+- If demand drops below 15B at price 97 for two consecutive quarters, test marketing at 1% of revenue limit.
+
+**INVENTORY MANAGEMENT RULES:**
+1. Never produce more than (expected_demand - current_inventory). This is the #1 rule.
+2. If inventory > 3B, cut production to 50% of capacity or less.
+3. If inventory > 5B, produce 0 for one quarter to clear it entirely.
+4. Accept some unmet demand rather than create inventory. Lost sales cost ~12 VND/basket in margin; inventory costs 0.426 VND/basket/quarter + 3% loss + production cost of 85-90 VND/basket with no revenue.
+
+**KEY MONITORING RULES:**
+1. After each quarter, compare demand to (production + beginning inventory). If demand > available by more than 1B, consider raising price to 97.5 or increasing production next quarter.
+2. If demand < production by more than 500M, lower price to 96 and reduce production to 80% capacity.
+3. Track inventory every quarter. If it grows for two consecutive quarters, cut production by 20% next quarter.
+4. Target profit per basket: at least 10 VND/basket margin. At price 97 with cost ~85-87, margin is ~10-12 VND/basket.
+
+**SUMMARY OF DECISION RULES:**
+- Price: 97 (adjust to 96 if demand weakens below 16B, 97.5 if demand exceeds 20B)
+- Quantity: min(K - inventory, expected_demand - inventory), never exceed 90% of K
+- Marketing: 0 (only activate if demand structurally falls below 15B for 2+ quarters)
+- Inventory: aggressively clear to below 1B within 2 quarters by reducing production

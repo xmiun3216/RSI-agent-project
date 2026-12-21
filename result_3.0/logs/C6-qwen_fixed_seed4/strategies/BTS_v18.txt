@@ -1,0 +1,63 @@
+---
+
+**STRATEGY (Version 16)**
+
+**Price:**
+Set default price at 97. The evidence is now overwhelming: at price 97, demand has been 7.36B (Q22) — reliably above capacity. At price 98, demand has been 4.72B (Q23) and 6.63B (Q24) — dangerously volatile and often below production. At price 100, demand collapsed to 5.5B (Q21). The 1-point difference between 97 and 98 is not worth the demand volatility risk.
+
+- Default price: 97.
+- If ending inventory = 0 AND last quarter demand exceeded 7.5B: raise price to 98 for one quarter as a test. If demand at 98 drops below 6.5B, immediately revert to 97.
+- If ending inventory > 0 AND ≤ 1B: maintain price at 97.
+- If ending inventory > 1B: cut price to 96 to accelerate inventory clearance.
+- If ending inventory > 2B: cut price to 95 to maximize sales velocity.
+- Absolute ceiling: 98. Absolute floor: 95.
+
+Rationale: At price 97 with 85% capacity production (6.21B baskets):
+- Average production cost = 90.36 + 5.00 × 0.425 / 2 = 91.42 VND/basket.
+- Revenue = 97 × 6.21B = 602.4B. Production cost = 91.42 × 6.21B = 567.7B. Gross margin = 34.7B.
+- Fixed cost 37.6B + marketing 5B + holding ~0 = 42.6B overhead.
+- Net ≈ -7.9B before interest. Still slightly negative, but with zero inventory risk.
+- At price 97 with demand 7.36B, we sell all 6.21B production AND have 1.15B unmet demand — meaning we could raise price or production next quarter safely.
+- The key insight: a small consistent loss with zero inventory is infinitely better than a large loss with 2-3B inventory buildup. Inventory holding costs, spoilage, and forced price cuts compound catastrophically.
+
+**Quantity:**
+Produce at 85% capacity (6,209,756,664 baskets) as the default. Reasoning:
+- At 85% capacity, average production cost = 90.36 + 5.00 × 0.425 / 2 = 91.42 VND/basket.
+- At 90% capacity, average cost = 90.36 + 5.00 × 0.45 / 2 = 91.49 VND/basket.
+- At full capacity, average cost = 95.36 VND/basket.
+- The 85% level produces 6.21B baskets. At price 97, demand has been 7.36B — far exceeding this. We sell all 6.21B with zero inventory risk.
+- Even if demand drops to 6.0B at 97 (worst case observed), we only build 210M inventory — negligible holding cost (~95M/quarter).
+- The Q23-Q24 disasters were caused by producing 7.31B (full capacity) when demand was 4.7-6.6B. At 85% capacity, even a demand collapse to 5B leaves only 1.2B inventory — manageable and clearable in one quarter at 96.
+
+Production rules:
+- Default: 85% capacity (6,209,756,664).
+- If ending inventory = 0 AND last quarter demand > 7.5B: produce 90% capacity (6,575,036,468) to capture more unmet demand.
+- If ending inventory > 500M: produce 80% capacity (5,844,476,860) to stop feeding inventory.
+- If ending inventory > 1.5B: produce 75% capacity (5,479,197,056) to aggressively reduce inventory.
+- If ending inventory > 3B: produce 70% capacity (5,113,917,253) — emergency production cut.
+- Never produce above 90% capacity unless inventory = 0 AND demand has exceeded 7.5B for two consecutive quarters.
+
+**Marketing:**
+Spend 5,000,000,000 VND per quarter. This level has consistently supported demand above 7B at price 97. At price 97, we don't need to push marketing higher because demand naturally exceeds our reduced production. Keep at 5B unless demand drops below 5.5B for two consecutive quarters at price ≤ 97, in which case test 7B.
+
+**Quarterly Decision Rules (in priority order):**
+
+1. **Inventory emergency rule:** If ending inventory > 2B, cut price to 95 and produce 70% capacity. If ending inventory > 1B, cut price to 96 and produce 75% capacity. If ending inventory > 500M, maintain price at 97 and produce 80% capacity.
+
+2. **Price adjustment rule:** Default 97. Only raise to 98 if inventory = 0 AND demand > 7.5B last quarter. If demand at 98 drops below 6.5B, immediately revert to 97. Never go above 98.
+
+3. **Production rule:** Default 85% capacity (6,209,756,664). Scale down with inventory as per rule 1. Scale up to 90% only when inventory = 0 AND demand > 7.5B.
+
+4. **Marketing rule:** Default 5B. If demand < 5.5B for two consecutive quarters at price ≤ 97, increase to 7B. Never exceed 8B.
+
+5. **Inventory clearance tracking:** After each quarter, calculate: (previous inventory × 0.97) + (production - sales). If this projected inventory > 1B, the NEXT quarter must use price 96 and production ≤ 80% capacity.
+
+**Key Principles:**
+- The fundamental lesson from Q21-Q24: demand at 98+ is UNRELIABLE (ranges from 4.7B to 7.3B). Demand at 97 is RELIABLE (7.36B observed, likely 6.5-7.5B range). We must price where demand is predictable.
+- The catastrophic losses (-136B, -245B, -62B) were ALL caused by producing full capacity (7.31B) when demand was below 7B. At 85% capacity (6.21B), even demand of 5.5B leaves only 700M inventory — clearable in one quarter.
+- A strategy that earns -5B to +5B per quarter consistently is infinitely better than one that oscillates between +122B and -245B. Consistency prevents the inventory death spiral.
+- At 85% capacity with price 97: we produce 6.21B, demand is ~7B+, we sell all 6.21B, zero inventory, small but predictable loss of ~5-8B/quarter. This is sustainable.
+- If we can demonstrate two consecutive quarters of demand > 7.5B at 97 with zero inventory, THEN we can cautiously test 90% production or price 98. But only after proving stability.
+- Interest (16.2B) and tax (20% of positive profit after interest) are unavoidable. With equity at 76B, we cannot afford another -60B quarter. Survival first, optimization second.
+- The inventory death spiral: high production → excess inventory → holding costs + spoilage → forced price cuts → lower margins → still excess inventory → deeper losses. Breaking this spiral requires producing LESS than demand, even at the cost of leaving money on the table.
+- Do NOT produce at full capacity under any circumstances unless ALL of these are true: (a) inventory = 0, (b) demand > 7.5B last quarter, (c) demand > 7.5B the quarter before that. Three consecutive quarters of evidence required.

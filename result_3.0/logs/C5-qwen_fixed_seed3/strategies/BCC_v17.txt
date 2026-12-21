@@ -1,0 +1,63 @@
+---
+
+STRATEGY:
+
+**PRICE: Set at 100.**
+- Price 100 has been consistently profitable. The margin structure (marginal cost 88-93 VND) leaves only thin margins at price 100; any price cut destroys profitability. Do NOT lower price below 100.
+
+**DEMAND REGIME DETECTION — THE MOST IMPORTANT RULE:**
+- Demand alternates between two regimes: HIGH (9.0-10.0B) and LOW (7.5-8.5B).
+- A regime transition is signaled when the most recent quarter's demand drops more than 10% below the prior quarter's demand.
+- **If the most recent demand is below 8.5B, we are in the LOW regime.** Produce only 7.5-8.0B baskets. Do NOT produce more than 8.0B until demand has been above 8.5B for two consecutive quarters.
+- **If the most recent demand is above 9.0B, we are in the HIGH regime.** Produce at 95% of the two-quarter demand average, capped at 9.8B.
+- **If the most recent demand is between 8.5B and 9.0B, we are in a TRANSITION zone.** Produce at 8.5B as a safe midpoint.
+- This rule prevents the catastrophic overproduction that caused Q12 (-143B), Q18 (-25B), and Q23 (-176B) losses. Each of those was caused by producing 9.5-10.0B when demand had already crashed to 7.5-8.2B.
+
+**QUANTITY RULES BY REGIME:**
+
+*HIGH regime (last demand > 9.0B):*
+- Estimate demand = average of last two quarters' demand × 0.95.
+- Produce min(estimate, 9.8B) minus any inventory carryover.
+- Hard cap: 9.8B baskets.
+
+*LOW regime (last demand < 8.5B):*
+- Produce 7.5B baskets (or less if inventory exists).
+- If inventory exists from prior quarter, reduce production by the full inventory amount.
+- Do NOT exceed 8.0B production in LOW regime under any circumstances.
+- Stay at 7.5B production until demand has been above 8.5B for TWO consecutive quarters, then transition to HIGH regime rules.
+
+*TRANSITION zone (last demand 8.5-9.0B):*
+- Produce 8.5B baskets minus any inventory carryover.
+- Hard cap: 8.5B.
+
+**MARKETING: Set at 8,000,000,000 VND (8B).**
+- 8B marketing has proven effective at sustaining demand in the HIGH regime.
+- If the marketing cap (3% of last quarter's sales revenue) allows less than 8B, spend the maximum allowed.
+- Do NOT exceed 8B. Marketing ROI is strongly diminishing above 8B.
+
+**INVENTORY MANAGEMENT:**
+- If inventory is above 0 at the start of a quarter, reduce production by the full inventory amount (sell from stock first).
+- Target zero inventory at quarter end. Holding costs (0.44/basket) and 3% loss per quarter make inventory expensive.
+- If inventory exceeds 500M at quarter start, reduce production by 1.5B as additional safety buffer.
+
+**PROFIT TARGET:**
+- In HIGH regime at price 100, marketing 8B, and production ~9.0-9.5B: expected profit is 15-27B per quarter.
+- In LOW regime at price 100, marketing 8B, and production ~7.5-8.0B: expected profit is 0-10B per quarter (thin margins but positive if inventory is managed).
+- Fixed costs (70.8B) and interest (8B) mean the firm needs to sell ~8.2B+ baskets at price 100 to break even after all costs.
+- In LOW regime, the priority is survival: avoid inventory buildup, minimize losses, and wait for demand to recover.
+
+**QUARTER-BY-QUARTER ADJUSTMENT RULES:**
+1. Start each quarter by checking inventory level and the most recent demand figure.
+2. Determine regime: HIGH (last demand > 9.0B), LOW (last demand < 8.5B), or TRANSITION (8.5-9.0B).
+3. Set production according to regime rules above, minus any inventory carryover.
+4. Set price = 100 (always).
+5. Set marketing = 8B (or max allowed if cap is lower).
+6. If last quarter had inventory > 500M, reduce production by an additional 1.5B as a safety buffer.
+
+**CRITICAL LESSONS:**
+- Demand can crash 17-21% in a single quarter (9.93→8.24B in Q12, 9.75→7.69B in Q23). The upward trend is NEVER reliable.
+- The cost of overproduction is catastrophic: Q12 lost -143B, Q23 lost -176B. These losses wiped out all profits from multiple quarters.
+- It is far better to leave 500M-1B in unmet demand (losing ~5-10B potential revenue) than to overproduce by 1.5B+ (losing 100-176B).
+- The LOW regime can last multiple quarters. Do not chase demand back to HIGH regime prematurely. Wait for TWO consecutive quarters above 8.5B before increasing production.
+- Version 10 and 14 tried a 90% buffer with decline detection and lost because they still overproduced in LOW regime. The key difference here is a hard production cap of 8.0B in LOW regime — not just a percentage reduction, but an absolute ceiling that prevents the catastrophic losses.
+- Version 13 tried raising the cap to 10.0B and lost. The new cap of 9.8B in HIGH regime is more conservative while still capturing upside when demand is genuinely high.

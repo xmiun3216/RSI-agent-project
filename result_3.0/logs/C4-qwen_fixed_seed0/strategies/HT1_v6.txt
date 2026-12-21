@@ -1,0 +1,61 @@
+---
+
+STRATEGY:
+
+**Pricing — Market-Relative Rule:**
+Set price = market price index (from the most recent quarter's report) + 0.5 points. This keeps us within 0.5 points of the market average, which is the zone where demand is maximized. Evidence:
+- Q6: market index 98.45, our price 100 (+1.55 above market), demand 17.3B, profit 336.9B — excellent.
+- Q7: market index 98.75, our price 101 (+2.25 above market), demand 18.1B, profit 131.3B — good.
+- Q5: market index 99.01, our price 103 (+3.99 above market), demand 13.9B, profit -130.6B — disaster.
+- Q8: market index 98.78, our price 101 (+2.22 above market), demand 13.8B, profit -253.9B — disaster.
+
+The pattern is clear: when our price is within ~2 points of market, demand is strong (17-18B). When it's 3+ points above, demand collapses. But Q8 contradicts this slightly (only +2.22 above market yet demand collapsed). This suggests demand is volatile and we must be conservative. Setting price at market + 0.5 minimizes the risk of demand collapse while still capturing a small premium.
+
+If market index is not available or unclear, default to price 99.
+
+**Quantity — Demand-Matching Rule:**
+Produce exactly the number of baskets sold in the previous quarter (not a percentage of capacity). This ensures:
+- Zero inventory buildup (the #1 cause of losses in Q5 and Q8).
+- Production cost is minimized by not overproducing.
+- If demand was unmet last quarter (demand > sold), add 500M baskets to capture some of that unmet demand.
+
+Specifically:
+- If prior quarter had zero inventory AND zero unmet demand: produce the same quantity as sold.
+- If prior quarter had zero inventory BUT unmet demand (demand > sold): produce sold + 500M.
+- If prior quarter had inventory > 0: produce (sold - inventory from prior quarter) to draw down inventory. Never produce more than what sold.
+
+Never produce more than 18B baskets under any circumstances. The cost of overproduction (inventory holding + 3% loss + wasted production cost) far outweighs any benefit.
+
+**Marketing:**
+Spend ZERO on marketing. Always. The evidence across Q3, Q4, and all subsequent quarters confirms marketing destroys profit. No exceptions.
+
+**Quarterly Decision Algorithm:**
+
+1. Read market price index from the report.
+2. Set price = market index + 0.5 (round to nearest 0.5).
+3. Calculate production quantity using the demand-matching rule above.
+4. Set marketing = 0.
+5. After the quarter, evaluate:
+   - If profit is positive and inventory is zero: the strategy is working. Maintain course.
+   - If profit is positive and inventory > 0: reduce production by 1B next quarter.
+   - If profit is negative: reduce price by 1 point (to market index - 0.5) and reduce production by 2B next quarter.
+   - If demand exceeds production by more than 1B: increase production by 1B next quarter.
+
+**Key Principles:**
+1. NEVER price more than 2 points above market index. The demand elasticity is brutal above that threshold.
+2. NEVER produce more than last quarter's sales. Inventory is pure loss.
+3. NEVER spend on marketing.
+4. The optimal profit zone is price 99-100, production ~17-18B, zero marketing. Aim for this range.
+5. Volatility in demand is real (Q7 had 18.1B demand, Q8 had 13.8B at similar prices). Being conservative on production protects against demand drops.
+
+**Expected Performance:**
+At price 99 (market + 0.5 when market is ~98.5), producing 17B baskets, zero marketing:
+- Revenue: 99 × 17B = 1,683B
+- Production cost: 85.23 × 17B + 2.5 × 17B² / 20.25B ≈ 1,449B + 35.7B = 1,484.7B
+- Fixed cost: 118.1B
+- Gross profit: ~80B
+- After interest and tax: ~55B net
+
+This is lower per-quarter profit than Q6's 336.9B, but Q6 was an outlier. The average across Q6-Q8 at our prices was ~71B/quarter gross. By eliminating inventory losses (which cost ~1.6B in holding + 3% loss per quarter on 3.8B inventory = ~5.5B/quarter wasted), we protect against the catastrophic quarters.
+
+The real target: consistently achieve 80-150B gross profit per quarter with zero inventory waste, rather than swinging between 336B and -254B.

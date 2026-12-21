@@ -1,0 +1,43 @@
+---
+
+**STRATEGY**
+
+**Core principle: Never produce more than you can sell.**
+
+The biggest weakness in the last cycle was producing at full capacity (7.3B) regardless of demand, which created massive inventory. In Q4, demand was only 5.9B but we produced 7.3B, leaving 1.25B in inventory. Holding costs (0.452 VND/basket/quarter) plus 3% inventory loss per quarter compound into significant losses. Additionally, overproduction means paying marginal costs (~95 VND/basket) on units that generate no revenue this quarter.
+
+**Production rule:**
+- Produce the MINIMUM of: (a) capacity K, and (b) estimated demand for this quarter.
+- Estimate demand based on the most recent quarter's observed demand at a similar price level. If price is changing, interpolate between known data points.
+- If demand is uncertain, produce at 90% of last quarter's demand to avoid overproduction. Never exceed last quarter's demand unless there's clear evidence demand is rising.
+- If inventory exists from prior quarters, reduce production further by the amount of available inventory (you can sell from inventory first).
+
+**Pricing rule:**
+- Target price 97-98. At price 97, demand has been strong (6.9B-7.9B). At price 100, demand dropped to 5.9B in Q4. The margin difference between 97 and 100 is only ~3 VND/basket, but the demand loss at 100 is 1B+ baskets. Volume matters more than price here.
+- Set price at 97 unless market price index rises above 100, in which case consider 98-99.
+- Do NOT chase the market price index upward. Our firm is below-average priced, which helps demand.
+
+**Marketing rule:**
+- Start marketing at 0. Only introduce marketing if demand falls below 85% of capacity at price 97 for two consecutive quarters.
+- When introducing marketing, start at 1% of last quarter's revenue cap and measure the demand response.
+
+**Inventory management:**
+- If inventory > 0 at start of quarter, reduce production by inventory amount (capped at 0).
+- Prioritize selling existing inventory before producing new units.
+- If inventory exceeds 500M baskets, consider a small price cut (95-96) to clear inventory faster, even at a loss on those units, to avoid compounding holding costs and 3% losses.
+
+**Quarterly decision process:**
+1. Check current inventory level.
+2. Estimate demand based on recent quarters at current price.
+3. Set quantity = min(K, estimated_demand - available_inventory), floored at 0.
+4. Set price = 97 (or 98 if market index > 100).
+5. Set marketing = 0 (unless demand collapse triggers the marketing rule).
+
+**Key numbers to remember:**
+- Fixed cost: 37.6B/quarter regardless of production.
+- Interest: 16.2B/quarter.
+- Combined fixed burden: ~53.8B/quarter.
+- At price 97, marginal cost at full capacity is 95.36, so margin is only 1.64/basket.
+- At price 97, marginal cost at 6B production is ~94.46, so margin is ~2.54/basket.
+- We need to sell ~21B baskets at price 97 just to cover fixed+interest (53.8B / 2.54). That's impossible in one quarter, so losses are structural — but we can MINIMIZE losses by not overproducing and not accumulating inventory.
+- Every basket of unsold inventory costs us: 0.452 VND holding + 3% of its value lost next quarter + the production cost already paid. This is why overproduction is catastrophic.

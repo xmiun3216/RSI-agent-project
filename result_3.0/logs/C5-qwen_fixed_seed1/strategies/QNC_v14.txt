@@ -1,0 +1,47 @@
+**STRATEGY**
+
+**Core principle:** Price 97 is the baseline. Production must track the average of the last two quarters' demand, not just last quarter's. Demand oscillates wildly (4.4B–6.1B range) and using only the most recent quarter creates systematic over- or under-production. The goal is to sell what we produce with near-zero inventory at quarter-end.
+
+**Price selection:**
+- Default price: 97.
+- If last quarter's demand exceeded our production by 500M+ baskets (we were capacity-constrained and left significant unmet demand), test price 98 this quarter. Rationale: when demand far exceeds capacity, we have pricing power. At 98, margin is ~8.73 VND/basket at full capacity vs 7.73 at 97 — an extra ~10.5B VND per quarter if demand holds above capacity. If demand at 98 drops below 4.5B, immediately revert to 97 next quarter.
+- If demand at 97 falls below 4.5B for two consecutive quarters, reduce price to 96 to defend volume.
+- If competitor average drops below 95, match at competitor average minus 1.
+- Never price below 95 — margin becomes too thin to cover fixed costs.
+- If we tested 98 and demand collapsed below 4.5B, do NOT test 98 again for at least 3 quarters.
+
+**Quantity selection:**
+- Determine inventory carryover from last quarter's report.
+- Determine last quarter's demand AND the quarter before last's demand (both from reports).
+- Calculate the two-quarter average demand: avg = (demand_last + demand_prev) / 2.
+- Calculate a target production using this rule:
+  - If avg demand exceeds capacity: target = capacity (produce full capacity).
+  - If avg demand is below capacity: target = avg + 150M (small buffer to account for forecast uncertainty).
+- Set quantity = MIN(capacity, target) minus any inventory carryover. Never produce more than this.
+- If inventory exists at quarter start, prioritize selling inventory first; reduce production accordingly.
+- Target: zero inventory at quarter-end.
+- Rationale for two-quarter average: Demand oscillates dramatically quarter-to-quarter (e.g., 4.50B→6.09B→5.83B→5.04B). Using only last quarter's demand caused Q17 to overproduce by 612M (last quarter demand was 5.56B but actual dropped to 4.50B) and Q20 to overproduce by 148M (last quarter demand was 5.83B but actual dropped to 5.04B). The two-quarter average smooths these oscillations. The 150M buffer is smaller than the previous 200M because the averaging already provides stability — a larger buffer on top of averaging risks overproduction.
+
+**Marketing selection:**
+- Set marketing at 2% of the allowed cap (3% of last quarter's revenue).
+- If demand drops below 4.5B after a price reduction to 96, do NOT increase marketing further — the demand shift is structural, not marketing-driven.
+- If marketing at 2% of cap shows no demand improvement over 2 quarters, revert to 1% of cap.
+
+**Quarterly decision checklist:**
+1. Calculate competitor average price from the report.
+2. Check if last quarter's demand exceeded production by 500M+. If yes and we haven't tested 98 recently (within last 3 quarters), set price to 98. Otherwise, follow standard price rules: if competitor avg < 95 → competitor avg minus 1; if demand < 4.5B for 2 consecutive quarters → 96; else → 97.
+3. Check inventory from last quarter. Note the amount.
+4. Retrieve demand from last quarter AND the quarter before. Compute avg = (demand_last + demand_prev) / 2.
+5. Calculate target: if avg > capacity → target = capacity; else → target = avg + 150M. Set quantity = MIN(capacity, target) minus inventory carryover.
+6. Set marketing = 2% of the marketing cap.
+7. Record whether we sold out (demand > production) or had excess (demand < production) for next quarter's decision.
+
+**What to avoid:**
+- Never produce at full capacity when the two-quarter average demand is clearly below capacity — inventory costs destroy profit (Q15 proved this: -57.3B profit from 728M excess inventory; Q17 proved this: -50.2B from 612M excess).
+- Never use only last quarter's demand as the production target — demand oscillates too wildly and this causes systematic overproduction after demand spikes.
+- Never use a buffer larger than 200M — the two-quarter average already provides stability; larger buffers compound into excess inventory.
+- Never spend more than 2.5% of marketing cap — ROI is uncertain and may be negative.
+- Never let inventory exceed 200M at quarter-end — holding costs and spoilage compound rapidly.
+- Never price below 95 — margin too thin.
+- Never test 98 more than once every 3 quarters — demand elasticity at 98 is severe and unpredictable.
+- Never ignore the demand trend — if the two-quarter average has been below 4.8B for 3+ consecutive quarters, the market has structurally softened and production must reflect that.

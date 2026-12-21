@@ -1,0 +1,40 @@
+STRATEGY:
+
+PRICE: Set price at 99 as the default. This is now the optimal price point based on Q21-Q24 evidence:
+
+- Default: price = 99.
+- If prior quarter demand at 99 exceeded 3.30B, hold at 99.
+- If prior quarter demand at 99 was between 3.05B and 3.30B, hold at 99.
+- If prior quarter demand at 99 fell below 3.05B, hold at 99 (do NOT cut — 99 is still within the safe zone).
+- If prior quarter demand at 99 fell below 2.80B, cut to 97 next quarter.
+- If prior quarter demand at 99 fell below 2.60B, cut to 96 next quarter.
+- NEVER price at 100 or above. The Q10 catastrophe at price 100 (demand collapsed 720M baskets, profit -27.1B) is permanent proof that 100 is a cliff edge. Never approach it.
+- NEVER price below 96.
+- If market price index drops below 97, set price 2 points below the index.
+- If market price index rises above 101, cap price at 99 maximum.
+
+RATIONALE FOR 99 AS DEFAULT: Across Q21-Q24, demand at 98 ranged from 3.08B to 3.71B — in every single quarter, demand exceeded or nearly matched capacity of 3.10B. At 98, we sold all 3.10B baskets with zero inventory every quarter. The margin at 98 is ~4.61 VND/basket × 3.10B = ~14.3B contribution. At 99, margin is ~5.61 VND/basket × 3.10B = ~17.4B contribution — that's 3.1B more profit per quarter for the same production volume. The key question is whether demand at 99 still exceeds capacity. Evidence strongly suggests yes: at 98, demand averaged 3.44B across Q21-Q24 (well above 3.10B capacity). Even if demand at 99 is 10-15% lower than at 98, that still yields ~2.9B-3.1B — right at or above capacity. The risk is manageable because we have a clear revert rule if demand drops below 2.80B. The reward is 3.1B extra profit per quarter — a 30% improvement over the 98 baseline.
+
+QUANTITY: Always produce at full capacity (3,102,549,447 baskets). At price 99, demand has consistently exceeded capacity at price 98 by 0-600M baskets. Even with some demand reduction from the higher price, capacity-constrained production is optimal. Only reduce production if demand has fallen below 2.80B in the prior quarter AND inventory exceeds 200M baskets.
+
+MARKETING: Keep marketing at 500,000,000 VND per quarter. This is non-negotiable. Marketing above 500M provides zero additional demand benefit and only erodes profit. If the cap is below 500M, spend the maximum allowed. Never exceed 500M regardless of what the cap allows.
+
+INVENTORY MANAGEMENT: At price 99 with full capacity production, inventory should remain near zero since demand at 98 has consistently exceeded capacity. If inventory builds above 100M baskets, cut price by 1 point next quarter (to 98). If inventory exceeds 300M baskets, cut price by 2 points (to 97). Do not accumulate inventory — holding costs and 3% loss per quarter erode value.
+
+PROFIT PROTECTION RULES:
+- Fixed costs + interest = ~21.4B VND/quarter minimum overhead.
+- At price 99, marginal cost at full capacity is 93.39. Margin per basket is ~5.61 VND. At 3.1B baskets sold, contribution margin is ~17.4B.
+- At price 98, margin is ~4.61 VND per basket. At 3.1B baskets, contribution is ~14.3B.
+- At price 97, margin is ~3.61 VND per basket. At 3.1B baskets, contribution is ~11.2B.
+- We need price 99 to reliably cover fixed costs and generate profit. Q23-Q24 at 98 yielded 10.5B profit — at 99 we should yield ~13.6B if demand stays above capacity.
+- OPTIMAL APPROACH: Price at 99 with marketing capped at 500M. This maximizes margin while demand evidence supports it.
+
+SUMMARY OF KEY RULES:
+1. Price: 99 is the default and anchor. Never price at 100 or above. Never below 96.
+2. Quantity: Full capacity always (3,102,549,447 baskets).
+3. Marketing: NEVER exceed 500M VND — this is non-negotiable.
+4. If prior quarter profit was negative, immediately cut marketing to 200M and price to 96.
+5. If inventory exceeds 100M, cut price by 1 point next quarter. If exceeds 300M, cut by 2 points.
+6. Track demand-to-capacity ratio: if demand/capacity < 0.90 at price 99, cut price by 2 points to 97. If demand/capacity < 0.84, cut to 96.
+7. After cutting price due to weak demand, hold at the lower price for at least 2 quarters before considering escalation back to 99.
+8. If market price index drops below 97, set price 2 points below the index. If index rises above 101, cap at 99.

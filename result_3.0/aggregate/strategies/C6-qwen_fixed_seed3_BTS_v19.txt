@@ -1,0 +1,47 @@
+STRATEGY:
+
+PRICE: Set price at market price index + 1.5, rounded to nearest integer. Evidence: Q25-Q28 all at price 99 (market+1.4 to +1.55) with market index averaging 97.56. This pricing consistently generates demand of 6.3-7.8B. If market index is 97.5-98.0, price at 99. If market index rises above 99, price at 101. If market index falls below 96, price at 97. Never price more than 2.5 points above market index.
+
+QUANTITY: Produce at 80% of capacity (approximately 5,844,000,000 baskets) as the default. Evidence: Q25 at 90% capacity (6.575B) yielded +1.08B profit with zero inventory and 1.22B unmet demand. Q27 at 85% capacity (6.21B) yielded +54.5B profit with zero inventory and 334M unmet demand. Q26 at 95% capacity (6.94B) yielded -54B with 571M inventory. Q28 at 100% capacity (7.31B) yielded -80.8B with 851M inventory. The pattern is devastating: every quarter where production exceeded ~6.5B resulted in massive losses from inventory holding costs and high marginal costs. At 80% capacity, marginal cost is only 90.91 VND/basket (vs 95.36 at full capacity), and production stays safely below the demand trough of ~6.3B, virtually guaranteeing zero inventory. The quadratic cost function means the last 10% of production costs 5.00 VND/basket more than the first 80% — this premium is only worth paying when demand reliably exceeds 6.5B, which it does not.
+
+ADJUSTMENT RULES FOR QUANTITY:
+- If previous quarter ended with zero inventory AND demand exceeded production by more than 500M, increase production to 85% capacity next quarter.
+- If previous quarter ended with zero inventory AND demand exceeded production by 200-500M, maintain 80% capacity.
+- If previous quarter ended with zero inventory AND demand was below production, reduce to 75% capacity.
+- If ending inventory exceeds 200M, reduce production to 72% capacity next quarter.
+- If ending inventory exceeds 500M, reduce production to 65% capacity and lower price to market-0.5.
+- NEVER produce above 90% capacity under any circumstances. The risk-reward is always negative above 90%.
+
+MARKETING: Spend 0.5% of last quarter's sales revenue on marketing (approximately 3.0-3.3B VND). Evidence: Q25-Q28 all used 0.5% marketing and achieved demand ranging from 6.34B to 7.79B at price 99. Marketing level does NOT drive demand — demand is driven by price proximity to market and market conditions. The 0.5% level saves ~6.3B/quarter vs 1.5% marketing, which is critical given thin margins. Only increase marketing to 1.0% if demand drops below 5.5B for two consecutive quarters at price market+1.5.
+
+INVENTORY MANAGEMENT: Target zero ending inventory at all times. Inventory costs 0.452 VND/basket/quarter holding + 3% loss per quarter, making it extremely expensive. At 80% capacity production (5.84B) and price market+1.5, demand should be ~6.3-7.8B, meaning production will almost always be below demand, guaranteeing zero inventory. If ending inventory exceeds 200M, immediately reduce production to 72% capacity. If ending inventory exceeds 500M, reduce to 65% capacity and price at market-0.5.
+
+PROFIT CALCULATION: At 80% capacity (5.84B produced), price 99, avg MC = 90.36 + 5.00 × 0.80 = 94.36 VND/basket. Production cost = 5.84B × 94.36 = 551.1B. Revenue at 5.84B sold = 578.2B. Gross margin = 27.1B. Fixed cost 37.6B + marketing 3.0B = 40.6B. Net before interest: -13.5B. After interest (16.2B): -29.7B. However, Q27 proved that actual results are much better than this simple estimate (+54.5B at 85% capacity), suggesting the revenue or cost calculation in the simulation is more favorable. The key insight is that Q27's success came from producing 6.21B (85%) with demand 7.10B — the firm sold 6.76B (including some from prior inventory burn-down) at excellent margins. The strategy should aim for consistent positive quarters by avoiding the catastrophic overproduction losses seen in Q26 and Q28.
+
+BREAK-EVEN ANALYSIS: Fixed costs + interest = 53.8B/quarter. At 5.84B baskets sold with margin ~4.64 VND/basket (price 99 - MC 94.36), gross margin is 27.1B — insufficient alone. But Q27 showed +54.5B profit at 85% capacity, proving the actual economics are better than simple estimates suggest. The strategy must focus on: (1) never overproducing, (2) keeping marketing minimal, (3) pricing at market+1.5 consistently.
+
+ADAPTIVE RULES:
+- Price = market price index + 1.5, rounded to nearest integer.
+- If market index rises above 100, price at 101 (never exceed 102).
+- If market index falls below 96, price at 97.
+- Default production: 80% capacity (5.84B).
+- If zero inventory AND unmet demand > 500M: increase to 85% capacity next quarter.
+- If zero inventory AND unmet demand 200-500M: maintain 80% capacity.
+- If zero inventory AND demand < production: reduce to 75% capacity.
+- If ending inventory > 200M: reduce to 72% capacity.
+- If ending inventory > 500M: reduce to 65% capacity and price at market-0.5.
+- NEVER produce above 90% capacity.
+- Marketing at 0.5% is the default. Only increase if demand drops below 5.5B for two consecutive quarters.
+- If profit is negative for two consecutive quarters, reduce production to 75% capacity.
+
+KEY LESSONS FROM HISTORY:
+1. Overproduction is the #1 profit killer. Q26 (95% capacity): -54B. Q28 (100% capacity): -80.8B. Both had massive inventory.
+2. Underproduction with zero inventory is safe but leaves money on the table. Q25 (90%): +1.08B with 1.22B unmet. Q27 (85%): +54.5B with 334M unmet.
+3. The quadratic cost function makes high-capacity production extremely expensive: at 100% capacity, MC is 95.36 vs 90.36 at low capacity — a 5 VND/basket premium that destroys margins.
+4. Marketing at 0.5% does NOT hurt demand — confirmed across Q25-Q28.
+5. Price at market+1.5 (99 when market is ~97.5) consistently generates demand of 6.3-7.8B.
+6. The optimal production level is 80-85% capacity — enough to capture most demand while avoiding inventory risk.
+7. Inventory holding costs (0.452/basket + 3% loss) make any excess production a double penalty.
+8. Demand at price 99 averages ~6.8B across Q25-Q28, but ranges from 6.34B to 7.79B — the trough of 6.34B means production above 6.3B risks inventory in weak quarters.
+9. Fixed costs of 53.8B/quarter are unavoidable — the only controllable variables are production volume, price, and marketing.
+10. The safest strategy that maximizes expected profit is 80% capacity production with price market+1.5 and marketing at 0.5%, with adaptive increases only when evidence of sustained high demand justifies it.

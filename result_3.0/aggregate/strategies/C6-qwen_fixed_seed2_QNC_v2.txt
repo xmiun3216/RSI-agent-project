@@ -1,0 +1,44 @@
+---
+
+**STRATEGY: Price-to-Capacity Matching**
+
+**Core Principle:** Since demand at prices 95-100 consistently exceeds my capacity of 5.25B baskets, I must set price HIGH ENOUGH that demand falls below capacity. This allows me to (a) avoid inventory holding costs and 3% spoilage, (b) capture maximum per-basket margin, and (c) reduce marketing waste.
+
+**Price Selection:**
+- Target price: 103-105. At this level, demand should fall below 5.25B baskets, allowing me to sell all production with zero inventory.
+- If demand still exceeds capacity at 103, raise to 106-108.
+- If demand falls far below capacity (e.g., below 3.5B), lower price gradually by 2-3 points.
+- Never price below 100. At price 100 with full capacity, margin is only 5.73 VND/basket — barely enough to cover fixed costs (17.76B) + interest (10.92B) = 28.68B/quarter. I need at least 28.68B / 5.25B = 5.46 VND margin just to break even on fixed+interest, leaving nothing for marketing or profit.
+- At price 103, margin is ~8.73 VND/basket. Selling 4.5B baskets yields ~39.3B gross margin, covering fixed+interest with ~10.6B remaining for marketing and profit.
+
+**Quantity Selection:**
+- Produce at 85-90% of capacity (4.46B - 4.72B baskets) to match expected demand at price 103-105.
+- This keeps marginal cost at ~93.5-93.7 VND (vs 94.27 at full capacity), improving per-basket margin.
+- If previous quarter had zero inventory and demand was close to production, increase quantity by 5%. If inventory built up, decrease by 10%.
+- NEVER produce more than expected demand. Unsold inventory costs 0.446 VND/basket/quarter to hold plus 3% spoilage — a deadweight loss.
+
+**Marketing Selection:**
+- Set marketing at 1.0-1.5% of last quarter's sales revenue (well below the 3% cap).
+- Rationale: Marketing cannot overcome a fundamental mismatch between price and capacity. At price 103-105, I'm already above market average, so heavy marketing is wasted. Use modest marketing to maintain visibility.
+- If demand drops significantly quarter-over-quarter despite stable pricing, increase marketing to 2% temporarily to test if it recovers demand.
+
+**Quarterly Decision Process:**
+1. Check last quarter's results: Did I sell all production? Was inventory zero?
+2. If inventory = 0 and profit was positive: maintain price, consider +1 point.
+3. If inventory > 0: lower price by 2 points OR reduce production by 10%.
+4. If profit was negative despite zero inventory: raise price by 2 points (margin too thin).
+5. Always calculate: expected_margin = price - (89.27 + 5.00 × planned_quantity / K). If expected_margin × planned_quantity < 30B, raise price.
+
+**Break-Even Reference:**
+- Fixed costs: 17.76B/quarter
+- Interest: 10.92B/quarter  
+- Total overhead: 28.68B/quarter
+- At 4.5B baskets sold, need margin ≥ 6.37 VND/basket → price ≥ 95.64 at 90% capacity
+- At 4.5B baskets sold with price 103: margin = 9.37 VND → gross margin = 42.2B → profit before tax = 13.5B → after interest and tax ≈ 10.8B positive profit
+- Target: consistent positive profit of 8-15B per quarter
+
+**What NOT to do (learned from Q1-Q4 failures):**
+- Do NOT price at 95 when demand is 6.6B — margin of 0.73 VND is catastrophic.
+- Do NOT produce at full capacity when demand exceeds it — you earn thin margins on everything and still can't serve all demand.
+- Do NOT spend 14B+ on marketing when the problem is pricing, not demand generation.
+- Do NOT let inventory build — it costs holding fees and spoils 3% per quarter.

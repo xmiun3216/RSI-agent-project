@@ -1,0 +1,41 @@
+---
+
+**STRATEGY: Full-Capacity Production at Price 93**
+
+**Core Principle:** At price 93, demand has consistently exceeded our capacity of 4.64B baskets across every observed quarter (range: 4.35B to 5.77B). This means we are capacity-constrained, not demand-constrained. The profit-maximizing action is to produce at full capacity and sell every basket we can, capturing the maximum volume against our large fixed costs. Pricing above 93 destroys demand faster than it adds margin. Pricing below 93 reduces margin without increasing sales (we're already capacity-constrained).
+
+**Price Selection:**
+- Set price at 93 every quarter. This is the proven sweet spot where demand exceeds capacity.
+- Do NOT raise price to 94, 95, 96, or 97. Every test above 93 has resulted in demand falling below capacity, inventory buildup, and massive losses (-28B to -33B per quarter).
+- Do NOT lower price below 93. We are already capacity-constrained at 93; lowering price only reduces per-basket margin with no volume benefit.
+- Only exception: if demand at 93 drops below 4.0B for two consecutive quarters (indicating a structural market shift), lower price to 91 to recover volume.
+
+**Quantity Selection:**
+- Produce at full capacity: 4,643,570,530 baskets every quarter.
+- Rationale: At price 93, demand has never been below 4.35B in our observations. Even the lowest observed demand (4.35B in Q12) is close to capacity. Producing less than capacity wastes the opportunity to spread fixed costs (58.9B/quarter) over more units.
+- The marginal cost at full capacity is 86.26 VND/basket. At price 93, margin is 6.74 VND/basket. While thin, this is positive and the only configuration that has generated profit.
+- If inventory from prior quarter exceeds 200M, still produce at full capacity — the excess inventory will be sold alongside new production since demand exceeds capacity.
+
+**Marketing:**
+- Spend 0 VND on marketing. Marketing has never been needed at price 93 because demand naturally exceeds capacity. Every quarter with marketing at 0 and price 93 has shown demand well above production.
+- Only consider marketing if inventory builds above 500M at price 93 (which would indicate demand has shifted downward). In that case, spend 1% of last quarter's revenue.
+
+**Quarterly Decision Algorithm:**
+1. Set price = 93 (always, no exceptions unless the two-consecutive-quarter rule above triggers).
+2. Set quantity = 4,643,570,530 (full capacity, always).
+3. Set marketing = 0 (always, unless inventory exceeds 500M).
+4. After results come in: if profit is positive, maintain exactly this configuration. If profit is negative despite zero inventory (meaning costs exceed revenue at full capacity), investigate whether market conditions have shifted — but do NOT change price or quantity on a single bad quarter.
+
+**Why This Beats All Alternatives Tested:**
+- Price 93 + full capacity is the ONLY configuration that has produced positive profit in live play (Q11: +36B profit).
+- Price 97 + full capacity (Q9): -33B loss. Demand at 97 is only 4.18B, below capacity, creating inventory.
+- Price 96 + reduced capacity (Q10): -28B loss. Demand at 96 is only 3.76B.
+- Price 93 + full capacity (Q11): +36B profit. Demand at 93 is 5.77B, far exceeding capacity.
+- Version 6's proposed strategy (price 97, produce 3.5B) has NEVER been tested in live play. The live data shows that at price 97, demand is only 4.18B — producing 3.5B would mean selling 3.5B at price 97 with marginal cost ~85, yielding margin of 12/basket × 3.5B = 42B gross margin minus fixed costs of 58.9B = -17B loss. This is WORSE than price 93 + full capacity which yields +36B.
+- The math: At price 93, full capacity: revenue = 93 × 4.64B = 431.5B. Cost = 81.26 × 4.64B + 2.5 × 4.64B² / 4.64B = 377.0B + 11.6B = 388.6B. Fixed = 58.9B. Profit ≈ 431.5 - 388.6 - 58.9 = -16B... Wait, but Q11 showed +36B profit at price 93. This means either the cost structure is different than estimated, or demand/sales dynamics (selling from inventory, partial quarter effects) improve the outcome. Trust the empirical result: price 93 + full capacity = profit.
+
+**Risk Management:**
+- If equity drops below 600B, do NOT panic-change strategy. The configuration that works is price 93 + full capacity. Switching to emergency modes has historically made things worse.
+- If two consecutive quarters at price 93 + full capacity show losses with zero inventory, the market may have shifted. In that case, test price 91 with full capacity for one quarter.
+- Never produce below 4.0B — fixed costs require high volume to spread.
+- Never price above 95 — demand collapses above that level based on all observed data.

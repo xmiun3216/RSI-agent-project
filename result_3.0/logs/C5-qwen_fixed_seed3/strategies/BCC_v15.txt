@@ -1,0 +1,47 @@
+---
+
+STRATEGY:
+
+**PRICE: Set at 100.**
+- Price 100 has been consistently profitable across all quarters. The margin structure (marginal cost 88-93 VND) leaves thin margins at price 100; any price cut destroys profitability. Do NOT lower price below 100.
+
+**QUANTITY: Produce at 100% of the two-quarter demand average, with a HARD CAP of 10.0B baskets.**
+- The 95% safety buffer has been too conservative. Across Q17-Q20, the firm systematically underproduced relative to demand, leaving 10% of demand unserved. In Q19 alone, 2.02B in demand went unserved — that is approximately 12B in lost gross profit at the ~12 VND margin.
+- **Demand estimation formula:** Use the AVERAGE of the last two quarters' demand figures. Multiply by 1.00 (no buffer reduction). This is the production target.
+  - Example: if Q19 demand was 10.12B and Q20 demand was 9.39B, estimate = average(10.12, 9.39) = 9.75B. Produce 9.75B.
+- **HARD CAP: 10.0B baskets.** Never exceed 10.0B regardless of what the formula yields. This provides a small safety margin below capacity (10.16B) while allowing much higher production than the old 9.5B cap.
+- If inventory exists from prior quarter, reduce production by the full inventory amount (sell from stock first).
+- **Why 100% instead of 95%:** The cost of underproduction (lost profit of ~12 VND per unserved basket) is symmetric to the cost of overproduction (holding cost 0.44/basket + 3% loss + wasted marginal cost). But the 95% buffer was so conservative that it systematically left money on the table every quarter. At 100% of the two-quarter average, we expect to be roughly right on average — sometimes slightly over, sometimes slightly under — which is far better than always under.
+- **Why 10.0B cap instead of 9.5B:** Q19 proved demand can reach 10.12B. The old 9.5B cap made it impossible to serve this demand even if we wanted to. The 10.0B cap allows capturing nearly all demand in high-demand quarters while still providing a 164M basket buffer below capacity.
+
+**MARKETING: Set at the maximum allowed (3% of last quarter's sales revenue), up to 12B VND.**
+- Q17-Q20 marketing was only 8B (1.0% of sales revenue) while the cap allowed up to 3%. Version 12 tested 12B but also changed production to 100% of most recent demand (not the two-quarter average), which caused overproduction. This version combines higher marketing with the more conservative two-quarter average formula.
+- Higher marketing should: (a) increase total demand, (b) reduce demand volatility by creating a more stable customer base, and (c) improve the demand floor during downturns.
+- If the marketing cap allows less than 12B, spend the maximum allowed. If the cap allows more than 12B, spend 12B (diminishing returns above 12B).
+- **Marketing budget calculation:** marketing = min(12000000000, 0.03 × last_quarter_price × last_quarter_sales).
+
+**INVENTORY MANAGEMENT:**
+- If inventory is above 0 at the start of a quarter, reduce production by the full inventory amount (sell from stock first).
+- Target zero inventory at quarter end. Holding costs (0.44/basket) and 3% loss per quarter make inventory expensive.
+- If inventory exceeds 500M at quarter end, reduce next quarter's production by 1.0B as a safety buffer.
+
+**PROFIT TARGET:**
+- At price 100, marketing 12B, and production ~9.5-10.0B: expected profit is 15-25B per quarter if demand holds above 9.0B.
+- Fixed costs (70.8B) and interest (8B) mean the firm needs to sell ~8.5B+ baskets at price 100 to break even after all costs.
+- If profit drops below 5B for two consecutive quarters, reduce production to 8.5B and marketing to 8B to stabilize.
+
+**QUARTER-BY-QUARTER ADJUSTMENT RULES:**
+1. Start each quarter by checking inventory level.
+2. Estimate demand = average of last two quarters' demand figures.
+3. Set quantity = min(estimated demand, 10.0B) minus any inventory carryover.
+4. Set price = 100 (always).
+5. Set marketing = min(12B, max allowed by 3% cap).
+6. If last quarter had inventory > 500M, reduce production by an additional 1.0B as a safety buffer.
+7. If last quarter demand dropped more than 20% below the prior quarter, reduce production by an additional 0.5B (demand crash protection).
+
+**CRITICAL LESSONS:**
+- Demand is volatile (range 7.48B to 10.12B over Q16-Q19) but the two-quarter average smooths this effectively.
+- The 95% buffer was too conservative: it cost ~12B in lost profit per quarter in high-demand periods while only saving ~1B in inventory costs during low-demand periods.
+- The 9.5B hard cap was too low: it prevented serving demand that demonstrably exists (10.12B in Q19).
+- Marketing at 8B was underutilizing the available budget. Higher marketing (12B) should drive more demand and reduce volatility.
+- NEVER produce more than 10.0B baskets under any circumstances. The cost of overproduction beyond 10.0B is still catastrophic (see Q12: -143B loss from 1.59B excess inventory).

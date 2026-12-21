@@ -1,0 +1,73 @@
+---
+
+**PRICING STRATEGY**
+
+Set price at 98. This remains the optimal price point. At 98, the margin over marginal cost at full capacity is ~4.61 VND/basket. At 97, margin drops to ~3.61 VND/basket — a 22% reduction that is hard to recover through volume alone. Evidence:
+- Q23 at price 97 with reduced production (2.45B) yielded 60.4B profit — but this was driven by zero inventory and low marketing, not by the price itself.
+- Q24 at price 98 with full capacity yielded -27.6B because demand (2.71B) fell far below capacity (3.10B), creating 331M inventory.
+- The problem is NOT the price — it is producing more than demand can absorb.
+
+Do not go below 98 unless demand drops below 2.5B at price 98 for two consecutive quarters. Do not go above 99 unless all major competitors have raised prices above 100.
+
+**QUANTITY STRATEGY — CRITICAL CHANGE**
+
+Do NOT blindly produce at full capacity. Instead, use a demand-forecasting rule:
+
+1. Calculate expected demand: Use the average of the last 2 quarters' demand at the same price (98). If only one quarter of data at price 98 exists, use that single observation.
+2. Apply a safety buffer: Produce min(capacity, expected_demand × 0.95). The 5% buffer accounts for demand variability while avoiding inventory buildup.
+3. If inventory exists from last quarter, reduce production further: Produce min(capacity, expected_demand × 0.95 - inventory). This ensures inventory is cleared.
+4. Never produce below 2.5B unless demand has been below 2.5B for two consecutive quarters.
+
+Rationale: The catastrophic losses in Q21 (-10.9B), Q22 (-24.4B), and Q24 (-27.6B) were ALL caused by producing 3.10B when demand was only 2.7-2.9B. Each excess basket costs 93.39 VND to produce but only sells for 98 VND — a margin of 4.61 VND — while incurring 0.442 VND holding cost and 3% loss per quarter. More critically, unsold inventory means the fixed cost (11.07B) and marketing (6B) are spread over fewer sales, destroying profitability. Q23 proved that producing LESS (2.45B) with zero inventory yields massive profit (60.4B) because every basket sold contributes positive margin without inventory drag.
+
+**Specific production targets based on recent demand:**
+- Q21 demand at 98: 2.90B → produce ~2.75B next time
+- Q24 demand at 98: 2.71B → produce ~2.58B next time
+- Average of last two at price 98: ~2.81B → produce ~2.67B
+
+If demand exceeds production (as in Q23 where demand 3.14B > production 2.45B), increase production next quarter toward capacity but cap at expected_demand × 0.95.
+
+**MARKETING STRATEGY**
+
+Spend 6,000,000,000 VND on marketing. This is the proven sweet spot:
+- Q23: 6B marketing → demand 3.14B (exceeded capacity) → profit 60.4B
+- Q24: 6B marketing → demand 2.71B → still negative due to overproduction
+- Q21: 9.75B marketing → demand 2.90B → negative due to overproduction
+- Q22: 8.76B marketing → demand 2.79B → negative due to overproduction
+
+Marketing above 6B has NOT produced reliably higher demand. The variation in demand (2.71B to 3.14B) appears driven by market conditions, not marketing spend. Save the 2-4B that would be wasted on excess marketing.
+
+If demand drops below 2.5B at price 98 with 6B marketing for two consecutive quarters, increase marketing to 7.5B as a test. If demand still doesn't improve, the issue is structural and marketing won't help.
+
+**INVENTORY MANAGEMENT**
+
+With the new production rule, inventory should remain near zero. If inventory exceeds 100M baskets at quarter start:
+- Reduce production by inventory amount plus 50M (to account for 3% loss making some inventory unsellable)
+- Do NOT try to sell inventory at a discount — hold price at 98 and let it sell through normal demand
+
+**COMPETITOR RESPONSE RULES**
+
+- If QNC or HT1 drops price below 96: hold at 98 but reduce production to 2.5B to limit exposure. Do not engage in price wars.
+- If all competitors raise prices above 100: consider raising to 99.
+- If competitor marketing drops significantly (below 3B average): reduce your marketing to 5B.
+- Do not follow competitors into price cuts — the margin destruction is worse than the volume loss.
+
+**PROFIT TARGETS AND ADJUSTMENTS**
+
+Target profit of 30-60B per quarter. The key insight from Q23: profit comes from selling every basket you produce at positive margin with zero inventory waste. Overproduction is the single biggest threat to profitability.
+
+If profit falls below 10B for two consecutive quarters despite the new production rule:
+- Reduce production to 2.5B
+- Increase marketing to 7B
+- If still negative after 3 quarters, reduce production to 2.3B
+
+If profit exceeds 50B (demand consistently exceeds capacity):
+- Increase production toward 2.9B (still below full capacity for safety)
+- Keep marketing at 6B
+
+**KEY LESSONS EMBEDDED IN THIS STRATEGY**
+
+1. Overproduction is catastrophic: Each 100M unsold baskets costs ~9.3B in wasted production cost (93.39 × 100M) plus holding/loss costs. This alone can turn a 30B profit quarter into a -10B loss.
+2. Marketing above 6B is wasted money when demand is already near capacity.
+3. Price 98 is optimal — the 1 VND difference from 97 adds ~2.8B in revenue on 2.8B baskets sold, which is more valuable than any marginal demand increase from a 1 VND price cut.
+4. The market is NOT in structural decline — Q23 proved demand can exceed 3.1B. The losses in Q21/22/24 were self-inflicted by overproduction, not demand weakness.

@@ -1,0 +1,44 @@
+---
+
+**Price:** Set price at 96. This price has been tested across Q12, Q18, Q19, and Q20. At 96, demand has averaged 9.56B (range 7.98B–10.15B). At 97, demand averaged 9.61B (range 9.37B–10.40B). The demand difference between 96 and 97 is negligible (~50M baskets), but the 1 VND price difference on ~9B baskets sold adds ~9B in revenue per quarter. However, at 97 the demand volatility is higher and we have less data. At 96, our competitive position is neutral (market average ~96.8), which prevents demand erosion. Maintain 96 for stability.
+
+**Quantity:** Produce 8,500,000,000 baskets per quarter (84% of capacity). This is the critical change. The evidence is overwhelming:
+
+- At full capacity (10.16B), demand at price 96 averaged only 9.56B across four quarters. We consistently overproduced by 600M–2.2B baskets per quarter.
+- Q19: produced 10.16B, demand only 7.98B → inventory exploded to 1.96B → profit -205B
+- Q20: produced 10.16B, demand 10.10B but inventory still grew to 1.80B → profit -9.9B
+- The inventory holding cost (0.44 VND/basket/quarter) plus 3% quarterly loss compounds rapidly. With 1.8B inventory, we lose ~792M in holding costs plus ~54M baskets to attrition per quarter.
+- More critically, overproduction means we pay the full production cost (87.95–92.95 VND/basket) on baskets we cannot sell, while the marginal cost at full capacity (92.95 VND) exceeds the price (96 VND) by only 3.05 VND. The margin on unsold baskets is NEGATIVE: we spend 92.95 to produce but earn 0 in revenue.
+
+At 8.5B production:
+- Marginal cost = 87.95 + 5.00 × 8.5/10.16 = 87.95 + 4.18 = 92.13 VND/basket
+- Margin per basket = 96 - 92.13 = 3.87 VND
+- Revenue from 8.5B sold = 816B VND
+- Production cost = 783.1B VND
+- Gross margin = 32.9B VND (before fixed costs, marketing, interest)
+- Zero inventory buildup, zero holding costs, zero 3% attrition losses
+- Even if demand is only 8.0B, we sell 8.0B and have only 0.5B leftover (manageable)
+- If demand is 10.0B, we sell 8.5B (all we have) and capture 8.5B × 96 = 816B in revenue
+
+The key insight: at full capacity, the marginal cost is 92.95 VND, leaving only 3.05 VND margin. But we're forced to produce 10.16B baskets regardless of demand. When demand is 8B, we produce 2.16B excess baskets at a cost of 92.95 each = 200.8B VND wasted. At 8.5B production, the marginal cost drops to 92.13, and we avoid the catastrophic waste of overproduction.
+
+**Marketing:** Spend 0 VND per quarter. The evidence across all versions is conclusive: marketing has zero measurable impact on demand. Version 5 tested 5B and performed comparably to 14B. Version 9 cut from higher levels to 5B and improved. The 5B/quarter spent on marketing is pure waste — it reduces profit by 5B every quarter with no demand benefit. Save this 5B entirely.
+
+**Inventory management:** With 8.5B production and expected demand of 8–10B, inventory should remain near zero. If demand exceeds 8.5B, we simply sell out and miss some sales (opportunity cost, not a loss). If demand is below 8.5B, small inventory (0–500M) is acceptable.
+
+**Adjustment rules:**
+- If demand exceeds 9.5B for two consecutive quarters, increase production to 9.0B next quarter.
+- If demand falls below 7.5B for two consecutive quarters, reduce production to 7.5B and consider lowering price to 95.
+- If demand exceeds 10.0B for two consecutive quarters, increase production to 9.5B.
+- If competitor average price drops below 95, consider lowering to 94.5.
+- If competitor average price rises above 98, maintain 96 (we gain relative advantage).
+- Never produce more than 9.5B baskets unless demand has exceeded 10.5B for two consecutive quarters.
+
+**Key principle:** Produce what you can sell, not what you can make. The catastrophic losses in Q19 (-205B) and Q20 (-9.9B) were caused by producing 10.16B baskets when demand was only 8–10B. Every unsold basket costs 92.95 VND to produce and earns 0 VND in revenue — a pure loss of 92.95 VND per basket. By reducing production to 8.5B, we:
+1. Lower the marginal cost from 92.95 to 92.13 (saving 0.82 VND on every basket produced)
+2. Eliminate inventory holding costs (0.44 VND/basket/quarter on potentially billions of baskets)
+3. Eliminate 3% quarterly inventory attrition losses
+4. Avoid the compounding disaster of inventory buildup across quarters
+5. Save 5B/quarter in useless marketing spend
+
+The total improvement vs. current strategy: ~5B saved on marketing + elimination of inventory losses (which averaged ~50B/quarter in Q19-Q20) + lower marginal cost on produced baskets. Even if we miss 1–1.5B in potential sales when demand is high, the margin on those missed sales is only 3.87 VND/basket = ~5.8B in foregone profit, which is far less than the 50B+ in inventory losses we currently suffer.

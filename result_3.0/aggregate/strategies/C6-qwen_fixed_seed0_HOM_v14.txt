@@ -1,0 +1,52 @@
+---
+
+**STRATEGY: Price 97, Full Capacity (with Inventory Throttle), Zero Marketing**
+
+**PRICE: Set at 97 — the proven optimal ceiling**
+
+Rationale: Price 97 has been tested across 11+ quarters with demand consistently exceeding capacity (range 4.3B–5.7B). Both 97.5 (Q17: -6.3B profit, demand dropped to 4.47B) and 98+ (Q12: -33.8B loss) caused demand collapse. The demand cliff begins somewhere between 97 and 97.5. Price 97 is the maximum safe price. Do NOT raise it.
+
+**QUANTITY: Produce at 100% capacity normally, but throttle to 95% when inventory exceeds 100M baskets**
+
+Rationale: The biggest weakness in recent performance is the Q20 disaster: -26.7B loss caused by 300M baskets of unsold inventory. Here's the math on why inventory is so destructive:
+
+- Holding cost: 0.406 VND/basket/quarter (modest)
+- But 3% of inventory is LOST each quarter — at 300M baskets, that's 9M baskets × 86.26 VND production cost = 775M VND in pure waste per quarter
+- More critically: producing 4.64B baskets when demand is only 4.3B means 340M baskets sit idle. The marginal cost of those baskets is ~86 VND, and they generate zero revenue. That's ~29B VND in wasted production cost.
+- The inventory carryover compounds: Q20's 300M leftover becomes part of Q21's available stock, but if Q21 demand is also weak, inventory grows further.
+
+**Inventory throttle rule:**
+- If end-of-quarter inventory from the previous quarter is ≤ 100M baskets: produce at 100% capacity (4,643,570,530).
+- If end-of-quarter inventory is > 100M baskets: produce at 95% capacity (4,411,392,004). This reduces the production overhang while still meeting most demand.
+- If end-of-quarter inventory is > 300M baskets: produce at 90% capacity (4,179,213,477). Aggressively draw down inventory.
+- If end-of-quarter inventory is 0: produce at 100% capacity.
+
+This throttle would have prevented the Q20 catastrophe: Q19 ended with 0 inventory, so Q20 would still produce at full capacity. But if Q20 demand came in low (4.3B) leaving 300M inventory, Q21 would throttle to 95%, preventing the spiral.
+
+**Why 100M threshold?** At 100M baskets, the holding cost is only 40.6M VND and the 3% loss is 3M baskets (~259M VND in wasted production cost). These are manageable. Above 100M, the compounding effect of losses and holding costs starts to hurt. The threshold balances between not over-reacting to small leftovers (which happen naturally when demand slightly exceeds capacity) and preventing the catastrophic 300M+ inventory builds.
+
+**MARKETING: Set to 0 (zero) — permanently**
+
+Rationale: Zero marketing has been proven across 12+ quarters. Demand at price 97 consistently exceeded capacity without any marketing spend. The ~13.5B per quarter saved on marketing is pure profit. Marketing provides no measurable demand benefit in this market. Keep at zero permanently.
+
+**ADDITIONAL RULES:**
+
+1. Price is 97. Do NOT raise to 97.5, 98, or higher. The demand cliff begins between 97 and 97.5 (confirmed by Q17).
+2. If demand at 97 drops below 4.0B for two consecutive quarters, lower price to 96. But do not preemptively lower — one weak quarter may be noise.
+3. Apply the inventory throttle as described above. This is the key improvement over version 10.
+4. Never spend on marketing.
+5. If any quarter shows negative profit at price 97 with full capacity and zero inventory, the issue is likely a demand shock. Cut production to 90% for one quarter, then return to full capacity.
+
+**EXPECTED OUTCOME:**
+- At price 97, full capacity (or throttled), zero marketing:
+- Revenue: ~97 × 4.64B = ~450B (if all sold)
+- Production cost: ~388.7B (at full capacity)
+- Fixed cost: 58.9B
+- Marketing: 0
+- Gross margin: 450B - 388.7B = 61.3B
+- After fixed costs: 61.3B - 58.9B = 2.4B before interest/tax
+- With inventory drawdown effects and demand exceeding capacity: expected profit 2-25B per quarter
+- The throttle prevents the -26.7B type losses by cutting production when inventory builds
+
+**KEY DIFFERENCE FROM VERSION 10:**
+Version 10 used price 97.5 with no inventory throttle. This version (1) reverts to the proven price of 97 (avoiding the Q17-style demand collapse at 97.5) and (2) adds an inventory throttle that cuts production when leftover inventory exceeds 100M baskets. The throttle directly addresses the biggest weakness: the Q20 -26.7B loss caused by producing 4.64B baskets when demand was only 4.3B, leaving 300M baskets of costly inventory. By reducing production to 95% when inventory is high, we avoid the compounding waste of holding costs, 3% inventory losses, and excess production costs on unsold baskets.

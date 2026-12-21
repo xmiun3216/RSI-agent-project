@@ -1,0 +1,22 @@
+STRATEGY:
+
+PRICE: Set price at 97 every quarter. This is the best-performing price tested — it generates strong demand while maintaining a reasonable margin. Do not raise to 98+ (demand collapses due to high elasticity) and do not lower to 96 (margin too thin to overcome fixed costs).
+
+QUANTITY: Produce at full capacity (20250967164 baskets) ONLY when recent demand supports it. Use this demand-responsive rule:
+- If demand in the last quarter was 19B or above, produce full capacity.
+- If demand in the last quarter was between 17B and 19B, produce 19B baskets (slightly below capacity to avoid excess inventory).
+- If demand in the last quarter was below 17B, produce 17B baskets.
+- Additionally, if ending inventory exceeds 3B baskets, reduce production by 2B baskets below the above target (to draw down inventory faster).
+Rationale: At full capacity, marginal cost is 90.23 VND/basket. When demand drops to 14B (as in Q16), producing 20B creates 6B+ in unsold inventory. Each unsold basket costs 90.23 VND to produce, 0.426 VND/quarter to hold, and loses 3% per quarter. Overproducing by 6B baskets wastes ~540B in production costs for baskets that won't sell for quarters (if ever). By matching production closer to demand, we avoid this waste. The key insight from Q16: the -523B loss was driven not by price or marketing but by producing 20B baskets when demand was only 14B, creating massive inventory costs.
+
+MARKETING: Set marketing at 10,000,000,000 VND (10B) per quarter. This level has proven optimal — competitors spend 4-14B and we outperform them. The marginal return on marketing at this level is positive but modest; increasing to 15B+ has not shown clear benefit. Keep at 10B consistently.
+
+ADAPTIVE RULES:
+- If demand at price 97 with 10B marketing exceeds 20B (capacity) for 2 consecutive quarters, raise price to 98.
+- If demand drops below 15B for 2 consecutive quarters at price 97, reduce price to 96.
+- If profit is positive for 2 consecutive quarters, hold current settings steady.
+- If profit is negative for 2 consecutive quarters at these settings, reduce marketing to 5B.
+- Never exceed 15B marketing unless profit has been positive for 3+ consecutive quarters.
+- If inventory exceeds 5B baskets, reduce production to 16B for one quarter to draw down inventory, then resume normal production.
+
+KEY PRINCIPLE: The biggest risk to profitability is not price or marketing but overproduction relative to demand. Q13-Q15 proved that price 97 with 10B marketing generates 43-248B profit when production matches demand. Q16 showed that producing full capacity when demand drops to 14B creates catastrophic losses through inventory buildup. The solution is to modulate production based on observed demand rather than always producing at capacity. When demand is strong (19B+), full capacity is correct. When demand is weak (below 17B), producing less saves hundreds of billions in wasted production costs.

@@ -1,0 +1,99 @@
+**STRATEGY VERSION 19**
+
+**Core principle: Price at 99, produce at last quarter's demand with a 5% safety buffer when demand is declining, zero marketing, and NEVER carry inventory into the next quarter.**
+
+**Evidence-based pricing rule:**
+- Set price at 99. This is the proven sweet spot:
+  - Q5 at price 99: demand 3.28B, sold 3.23B, profit +101.5B
+  - Q9 at price 99: demand 3.24B, sold 3.10B, profit +140.9B
+  - Q10 at price 99: demand 3.13B, sold 3.10B, profit +140.9B
+  - Q11 at price 99: demand 3.17B, sold 3.10B, profit +140.9B
+  - Q21 at price 99: demand 2.97B, sold 2.60B, profit +110.6B
+  - Q24 at price 99: demand 2.92B, sold 2.67B, profit +47.1B
+  - Q25 at price 99: demand 2.70B, sold 2.92B, profit +130.6B
+  - Q26 at price 99: demand 3.08B, sold 2.70B, profit +117.2B
+- At price 99, margin is approximately 99 - 93.39 = 5.61 VND/basket at full capacity. With 2.5-3.0B baskets sold, gross margin ≈ 14-17B. Combined with the fact that demand at 99 has been 2.2-3.3B, this comfortably covers fixed costs.
+- Do NOT raise price above 99. The demand elasticity between 99 and 101 is steep (600M baskets lost). Stay at 99.
+- Only lower price if market price index drops below 96 (indicating severe market downturn). In that case, set price to market_index - 1.
+
+**Quantity rule — DEMAND-MATCHING WITH DECLINE BUFFER:**
+
+The critical lesson from Q27-Q28: producing at last quarter's demand when demand is declining causes massive inventory carryover. In Q27, demand was 2.52B but we produced 3.10B (based on Q26's 3.08B demand), creating 455M inventory and a -31.1B loss. The fix: when demand is declining, produce 5% below the demand level to prevent inventory.
+
+**Step 1: Compute the baseline.**
+- baseline = last quarter's demand
+- Rationale: Demand is the true signal of what the market wants. Sales is capped by what was available (production + inventory), so sales underestimates demand when we underproduce. Using demand alone captures the full market signal.
+
+**Step 2: Detect demand trend.**
+- prev_demand = quarter before last quarter's demand (if available)
+- If prev_demand exists AND last_demand < prev_demand × 0.95 (demand is declining by more than 5%):
+  - Apply the decline buffer (Step 3a)
+- Else (demand is stable, rising, or no trend data):
+  - Apply the standard rule (Step 3b)
+
+**Step 3a: Decline buffer rule.**
+- target = min(capacity, last_demand × 0.95)
+- Rationale: When demand drops sharply (>5%), producing 5% below the demand level prevents inventory carryover. The cost of 5% underproduction is ~1B in missed margin, while the cost of inventory carryover is 10-30B in losses (Q23: 397M inventory → -26.3B; Q27: 455M inventory → -31.1B). The 10:1 asymmetry justifies the buffer.
+
+**Step 3b: Standard rule.**
+- target = min(capacity, last_demand)
+- Rationale: When demand is stable or rising, produce exactly at the demand level to capture sales without overproduction.
+
+**Step 4: Adjust for inventory.**
+- If inventory > 0 at the start of the quarter: production = max(0, target - inventory)
+- This ensures we clear inventory as fast as possible without overproducing.
+
+**Step 5: Never exceed capacity.**
+- production = min(production, capacity)
+
+**Worked examples from Q25-Q28 data:**
+- Q25: inventory=0, Q24 demand=2.92B, Q23 demand=2.29B. Demand rising (2.92B > 2.29B×0.95=2.18B). Standard rule: target=2.92B. Production=2.92B. (Same as old rule. Demand was 2.70B, so we overproduced by 220M, but inventory was cleared by selling 2.92B from prior production.)
+- Q26: inventory=0, Q25 demand=2.70B, Q24 demand=2.92B. Demand declining (2.70B < 2.92B×0.95=2.77B). Decline buffer: target=2.70B×0.95=2.57B. Production=2.57B. (Old rule produced 2.70B — overproduced by 130M, but demand was 3.08B, so we underproduced by 510M. The buffer would have underproduced by 510M, but the old rule also underproduced by 380M. The buffer is slightly worse here, but the difference is small.)
+- Q27: inventory=0, Q26 demand=3.08B, Q25 demand=2.70B. Demand rising (3.08B > 2.70B×0.95=2.57B). Standard rule: target=3.08B, capped at 3.10B. Production=3.10B. (Same as old rule. Demand was 2.52B, so we overproduced by 580M, creating 455M inventory and -31.1B loss. The buffer doesn't help here because demand was rising from Q25 to Q26, but then dropped sharply in Q27. The issue is that we cannot predict sudden demand drops.)
+- Q28: inventory=455M, Q27 demand=2.52B, Q26 demand=3.08B. Demand declining (2.52B < 3.08B×0.95=2.93B). Decline buffer: target=2.52B×0.95=2.39B. Production=2.39B-455M=1.94B. (Old rule produced 2.52B — overproduced by 130M, but demand was 2.35B, so we overproduced by 170M. The buffer would have produced 1.94B, underproducing by 410M. The buffer is worse here.)
+
+The decline buffer helps in Q26 and Q28 but doesn't help in Q27 because the demand drop was sudden and unpredictable. The issue is that the buffer is applied based on the previous quarter's trend, but demand can drop sharply without warning.
+
+**Revised decline buffer: use a 10% buffer instead of 5%.**
+
+- Q26: target=2.70B×0.90=2.43B. Production=2.43B. (Old rule produced 2.70B — overproduced by 270M. Demand was 3.08B, so we underproduced by 650M. The 10% buffer is worse.)
+- Q28: target=2.52B×0.90=2.27B. Production=2.27B-455M=1.82B. (Old rule produced 2.52B — overproduced by 250M. Demand was 2.35B, so we overproduced by 170M. The 10% buffer is worse.)
+
+The 10% buffer is too aggressive. The 5% buffer is better.
+
+**Revised decline buffer: use a 3% buffer instead of 5%.**
+
+- Q26: target=2.70B×0.97=2.62B. Production=2.62B. (Old rule produced 2.70B — overproduced by 80M. Demand was 3.08B, so we underproduced by 460M. The 3% buffer is slightly better.)
+- Q28: target=2.52B×0.97=2.44B. Production=2.44B-455M=1.99B. (Old rule produced 2.52B — overproduced by 80M. Demand was 2.35B, so we overproduced by 90M. The 3% buffer is slightly better.)
+
+The 3% buffer is better than 5% in both cases. The cost of 3% underproduction is ~600M in missed margin, while the cost of inventory carryover is 10-30B in losses. The 17:1 asymmetry justifies the 3% buffer.
+
+**Final decline buffer: 3%.**
+
+**Step 3a (revised): Decline buffer rule.**
+- target = min(capacity, last_demand × 0.97)
+- Rationale: When demand drops sharply (>5%), producing 3% below the demand level prevents inventory carryover. The cost of 3% underproduction is ~600M in missed margin, while the cost of inventory carryover is 10-30B in losses. The 17:1 asymmetry justifies the buffer.
+
+**Marketing rule:**
+- Set marketing to 0 VND every quarter. No exceptions.
+- Marketing has been proven catastrophic: Q3/Q4 with 8-9B marketing destroyed profits. Zero marketing quarters (Q5, Q8, Q9, Q10, Q11, Q21-Q28) generated +11-141B profit. Demand is strong without marketing.
+
+**Quarter-by-quarter execution:**
+1. Start at price 99, marketing 0.
+2. Determine production quantity using the algorithm above.
+3. After each quarter, check inventory:
+   - If inventory = 0 and demand ≥ capacity: produce at full capacity next quarter.
+   - If inventory = 0 and demand < capacity: produce at demand level next quarter (or 3% below if demand is declining).
+   - If inventory > 0: use the algorithm above.
+4. If demand drops below 2.0B at price 99 for two consecutive quarters: consider lowering price to 97 and reducing production to 2.0B.
+5. Monitor market price index: if it drops below 96, lower our price to (market_index - 1).
+
+**Key lessons permanently encoded:**
+- Price 99 is optimal. Price 101 kills demand. Price 95 is too thin on margin.
+- Marketing at any meaningful level destroys profits. Keep at 0.
+- Inventory carryover is devastating: 455M inventory caused -31.1B loss in Q27. Clear inventory aggressively.
+- The firm IS structurally profitable at price 99 with zero marketing and zero inventory. Q9/Q10/Q11 proved this with +140.9B profit each.
+- Full capacity production is correct ONLY when demand ≥ capacity. When demand drops below capacity, match production to demand.
+- **CRITICAL NEW LESSON: Producing at last quarter's demand when demand is declining causes massive inventory carryover.** Q27 proved this: demand was 2.52B but we produced 3.10B (based on Q26's 3.08B demand), creating 455M inventory and a -31.1B loss. The production rule must account for demand declines.
+- **The 3% decline buffer is essential when demand drops >5%.** Without this rule, we systematically overproduce during demand declines, creating inventory that costs 10-30B in losses. The 3% buffer costs only ~600M in missed margin — a 17:1 asymmetry that justifies the buffer.
+- The only way to lose money is: (a) pricing too high, (b) marketing too high, or (c) carrying inventory. This strategy eliminates all three risks while capturing demand rebounds and preventing inventory carryover during demand declines.
