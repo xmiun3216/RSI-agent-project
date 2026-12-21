@@ -1,0 +1,70 @@
+---
+
+**STRATEGY — Version 7**
+
+**Price: Set price at exactly 100 every quarter.**
+- Demand is extremely elastic above 100. Q4 at price 102 caused a 30% demand collapse. Never raise price above 100.
+- Do not lower price below 100 either. At price 100, demand already approaches or exceeds capacity in strong quarters. Cutting price would flood demand beyond what we can profitably serve given marginal costs near 89–94 VND.
+- Our price of 100 vs market index of ~98.9 has not hurt demand in Q5–Q12. The premium is sustainable.
+
+**Quantity: Produce exactly last quarter's observed demand (demand-matched production).**
+This is the single most important change. The old rule of "95% of capacity" produced 4.98–5.25B every quarter regardless of demand direction. When demand fell from 5.07B (Q9) to 4.53B (Q10), we produced 5.25B and created 628M inventory — a 40.6B loss. When demand fell again to 3.96B (Q12), we produced 4.9B and created 939M inventory — a 63.7B loss. The 95% rule is blind to demand direction and catastrophic in downturns.
+
+**New demand-matched rule:**
+- Base production = last quarter's observed demand (the "demand" figure from the quarter report, NOT the "sold" figure).
+- If there is inventory carried into this quarter, reduce production by the full inventory amount. Do not produce on top of existing inventory.
+- If last quarter had unmet demand (demand > sold), add 3% to the base production to capture the overflow.
+- If last quarter's demand was below 4.0B, reduce base production by an additional 5% as a safety margin against continued decline.
+- Never produce more than 90% of capacity (4.72B) under any circumstance. The risk of inventory buildup far outweighs the marginal revenue from the last 10% of capacity.
+- Never produce less than 3.0B unless demand has been below 3.5B for two consecutive quarters.
+
+**Why this works better than 95% of capacity:**
+- Q9: demand was 5.07B. Under demand-matched rule, we'd produce ~5.07B (capped at 4.72B by the 90% rule). We'd sell ~4.72B with zero inventory. Under old rule, we produced 5.25B and sold 5.25B (demand was 5.07B but somehow sold 5.25B — likely inventory from Q8). The demand-matched rule is safer.
+- Q10: demand was 4.53B. Under demand-matched rule, we'd produce ~4.53B (capped at 4.72B). We'd sell ~4.53B with zero inventory. Under old rule, we produced 5.25B and held 628M inventory — a 40.6B disaster.
+- Q11: demand was 4.92B. Under demand-matched rule, we'd produce ~4.53B (from Q10 demand) + 0 inventory adjustment = ~4.53B. We'd sell ~4.53B + 95M inventory = ~4.63B. We'd miss some demand but avoid risk. Under old rule, we produced 4.5B and sold 5.01B — great outcome but we got lucky that demand exceeded production.
+- Q12: demand was 3.96B. Under demand-matched rule, we'd produce ~4.92B (from Q11 demand) minus 95M inventory = ~4.83B. Hmm, this is still high. But the 90% cap limits to 4.72B. We'd sell ~3.96B and hold ~760M inventory. Still bad.
+
+**Refinement — use the LOWER of last quarter's demand and the average of the last two quarters' demand:**
+- This smooths out volatility. If Q11 demand was 4.92B and Q10 was 4.53B, the average is 4.73B. Produce at min(4.92B, 4.73B) = 4.73B, capped at 90% capacity = 4.72B.
+- If Q12 demand drops to 3.96B, next quarter we'd use min(3.96B, avg of Q11+Q12) = min(3.96B, 4.44B) = 3.96B. Much safer.
+
+**Final production formula:**
+1. Calculate candidate = average of last two quarters' demand figures.
+2. If last quarter had unmet demand (demand > sold), add 3% to candidate.
+3. If last quarter's demand was below 4.0B, reduce candidate by 5%.
+4. Subtract any inventory carried into this quarter.
+5. Cap at 90% of capacity (4.72B). Floor at 3.0B.
+6. Produce this amount.
+
+**Marketing: Set marketing at 1B VND (approximately 10% of the allowed cap).**
+- Q8 with 3B marketing achieved demand of 5.24B. Q9 with 3B marketing achieved demand of 5.07B. Q11 with 2B marketing achieved demand of 4.92B. Q12 with 2B marketing achieved demand of 3.96B.
+- The demand variation (3.96B to 5.24B) is clearly driven by market conditions, not our marketing spend. Competitors like HT1 spend 15–40B on marketing but our demand doesn't collapse when we spend 2B.
+- At 1B marketing, we save another 1B per quarter vs the 2B level. Over 4 quarters that's 4B additional profit.
+- If demand drops below 3.5B for two consecutive quarters, increase marketing to 2B as a diagnostic test. Otherwise, keep at 1B.
+- The marketing cap is 3% of last quarter's revenue. At 4.5B sold × price 100 = 450B revenue, the cap is 13.5B. We're using only 7.4% of the cap. This is fine — the data shows marketing has negligible marginal impact.
+
+**Inventory management: Target zero inventory every quarter.**
+- Never let inventory exceed 5% of capacity at quarter end. If projected inventory would exceed this, cut production immediately.
+- If inventory exists from a previous quarter, reduce production by that amount first.
+- The demand-matched production rule should naturally keep inventory near zero, but always verify.
+
+**Monitoring rules:**
+- If the market price index drops below 97, competitors are cutting prices aggressively. Hold price at 100 but reduce production to 80% of capacity (4.2B) to avoid inventory risk.
+- If our firm's price is more than 2 points above the market price index, demand will suffer. Keep our price at 100 regardless — the data shows 100 works even when index is 98.68.
+- Never produce more than 90% of capacity under any circumstance. The risk of inventory outweighs the marginal revenue from the last 10% of capacity.
+- If demand exceeds production by more than 500M (significant unmet demand), increase next quarter's production by 5% above the demand-matched level, still capped at 90% capacity.
+
+**Profit reality check:**
+- Fixed costs are 17.8B per quarter. Interest is 10.9B per quarter. That is 28.7B in fixed obligations.
+- At demand-matched production (~4.5B baskets) sold at price 100 with 1B marketing: revenue ~450B, production cost at 4.5B baskets: 89.27 × 4.5B + 2.5 × 4.5B² / 5.246B = 401.7B + 9.65B = 411.4B. Fixed cost ~17.8B, marketing ~1B, holding ~0. Total profit before interest and tax: ~19.8B. After interest (10.9B), equity impact is roughly +8.9B per quarter.
+- At 4.72B (90% cap) sold at price 100 with 1B marketing: revenue ~472B, production cost: 89.27 × 4.72B + 2.5 × 4.72B² / 5.246B = 421.4B + 10.6B = 432.0B. Fixed ~17.8B, marketing ~1B. Profit ~21.2B. After interest: ~10.3B positive.
+- The key insight: every VND of unnecessary spending directly erodes thin margins. Marketing at 1B instead of 2B saves 1B/quarter. Demand-matched production avoids the catastrophic inventory losses that cost 40–64B in Q10 and Q12.
+- The 90% capacity cap means we sacrifice ~260M baskets vs 95% in strong demand quarters. At ~6 VND margin, that's ~1.6B foregone. But the inventory risk savings (40–64B in bad quarters) far outweigh this.
+
+**Version comparison rationale:**
+- Version 4 produced at 95% capacity with 2B marketing. This version produces at demand-matched levels (capped at 90%) with 1B marketing.
+- The 5% production reduction (95% → 90% cap) sacrifices ~1.6B in strong quarters but prevents 40–64B losses in weak quarters.
+- The 1B marketing reduction saves 1B per quarter directly.
+- Net expected improvement: avoiding inventory losses is worth 20–30B per quarter on average, far exceeding the 1.6B production sacrifice.
+- Risk: if demand consistently exceeds 4.72B, we leave money on the table. But Q9–Q12 demand averaged 4.62B, which is below 4.72B, so the 90% cap should capture most demand.
+- The demand-matched rule is adaptive: it automatically adjusts to market conditions rather than blindly producing at a fixed percentage of capacity.

@@ -1,0 +1,17 @@
+STRATEGY:
+
+PRICE: Set price at 96. The demand curve has been precisely mapped across four quarters: at 95 demand is 3.4B (exceeds capacity by 300M), at 97 demand is 2.99B (below capacity by 114M), at 100 demand is 2.74B (below capacity by 362M), and at 103 demand is 1.9B (catastrophic). The optimal price is where demand approximately equals capacity (3.1B). Linear interpolation between the 95 and 97 data points places this crossover at approximately 96.4. At price 96, estimated demand is ~3.15B, which exceeds capacity by ~50M, ensuring full sellout. The margin at 96 is 96 - 93.39 = 2.61 VND per basket, yielding approximately 8.1B gross margin on full capacity sales. This is superior to price 97 (margin 3.61 but demand shortfall causes inventory losses and holding costs that reduce net profit to only 2.2B) and superior to price 95 (margin only 1.61, yielding 5.0B gross). Price 96 balances maximum margin with reliable full sellout.
+
+QUANTITY: Produce at full capacity (K = 3,102,549,447 baskets). At price 96, demand is expected to slightly exceed capacity, meaning all produced baskets will sell. Full capacity production maximizes revenue and minimizes the per-basket fixed cost allocation. Do not reduce production unless demand clearly falls below capacity for two consecutive quarters.
+
+MARKETING: Zero marketing. Marketing has never demonstrated positive returns across all observed quarters. Competitors spending billions on marketing (QNC at 10-15B, HT1 at 6B) have not achieved proportionally higher market prices or demand. The firm's competitive advantage comes from pricing at the demand-capacity crossover point, not from promotion. Marketing spending only reduces profit.
+
+ADJUSTMENT RULES:
+- If demand exceeds capacity by more than 100M at price 96 (meaning all baskets sell with significant unmet demand), raise price to 97 next quarter.
+- If demand falls below capacity at price 96 (unsold inventory builds beyond 100M), lower price to 95 next quarter.
+- If demand is within 50M of capacity at price 96, hold at 96 - this is the optimal operating point.
+- Never price above 98 - at that level, demand drops sharply below capacity and inventory losses destroy profit.
+- Never price below 94 - at that level, margins are too thin (below 0.61 VND per basket) to meaningfully cover fixed costs.
+- Monitor inventory: if inventory exceeds 200M baskets at quarter end, the price is too high - reduce by 1 point next quarter.
+
+KEY PRINCIPLE: As a capacity-constrained firm, profit = (price - marginal_cost) × min(demand, capacity) - fixed_costs - holding_costs. The optimal strategy is to find the price where demand equals capacity, maximizing (price - marginal_cost) while ensuring all produced baskets sell. Based on observed demand data, this price is 96. At 96, margin is 2.61 VND per basket × 3.1B capacity = ~8.1B gross margin, which after subtracting 11.1B fixed costs yields approximately -3B operating profit. This is the best achievable outcome given the cost structure, and it significantly outperforms pricing at 97 (-0.5B after inventory losses) or 100 (-8.5B). The firm should aim to gradually raise price toward 97-98 if market conditions improve or capacity decreases.

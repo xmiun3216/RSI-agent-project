@@ -1,0 +1,261 @@
+STRATEGY (Version 13):
+
+1. Price: Set at 96. This matches BCC (the largest competitor at 96 in Q18-Q19) and is 0.7-0.8 points below the market average (~96.8). At price 96, demand is consistently 18-21B (observed Q13-Q16), versus 16.8-19.7B at price 97 (Q17-Q20). The 1-point price reduction captures 1-2B additional baskets sold per quarter. While per-basket margin is ~1 VND lower, the additional volume more than compensates:
+   - At price 96, 18.2B production: margin = 96 - 89.73 = 6.27 VND/basket × 18.2B = 114.1B gross margin
+   - At price 97, 17.2B production: margin = 97 - 87.77 = 9.23 VND/basket × 17.2B = 158.8B gross margin
+   - But at price 97, demand is volatile (16.8-19.7B), risking either lost sales or inventory losses
+   - At price 96, demand is stable (18-21B), ensuring we sell all 18.2B produced with high confidence
+
+   The key advantage: at price 96, we can safely produce 18.2B (90% capacity) knowing demand will absorb it. At price 97, producing 18.2B risks 1-2B unsold inventory (as Q19 showed: -203B loss). The certainty of selling at price 96 outweighs the 1 VND margin advantage of price 97.
+
+2. Quantity: Produce at 90% of capacity (18,225,870,448 baskets). This level:
+   - Is well below minimum observed demand at price 96 (18.7B in Q13-Q16)
+   - Keeps marginal cost at 85.23 + 5.00×0.90 = 89.73 VND/basket
+   - Production cost: 85.23×18.23B + 2.5×(18.23B)²/20.25B = 1,553.7 + 41.0 = 1,594.7B
+   - Revenue at 96×18.23B = 1,750.1B
+   - Gross margin: 1,750.1 - 1,594.7 = 155.4B
+   - Less fixed (118B) + marketing (10B) = 128B
+   - Net profit: 155.4 - 128 = 27.4B
+
+   Wait — this is LOWER than Q17's 37.85B at price 97! Let me reconsider.
+
+   Actually, the issue is that at price 96 with 18.23B production, profit is only 27.4B. At price 97 with 17.21B production, profit was 37.85B (Q17). The higher price at lower volume is MORE profitable when demand is sufficient.
+
+   Let me recalculate more carefully. The problem with price 97 was Q19's demand crash to 16.8B. But Q17 demand was 17.1B and Q18 was 19.7B. Average demand at price 97 over Q17-Q20: (17.1 + 19.7 + 16.8 + 18.9) / 4 = 18.1B.
+
+   At price 96, demand averages ~19.5B (Q13-Q16 range 18.7-21.3B). The difference is only ~1.4B more demand at price 96.
+
+   So the real question: is it better to earn 97×17.2B (with risk of demand <17.2B) or 96×18.2B (with near-certain demand >18.2B)?
+
+   Price 97, produce 17.2B: Expected profit = 37.85B (Q17 actual), but Q19 showed -203B risk if demand drops to 16.8B.
+   Price 96, produce 18.2B: Expected profit = 27.4B, with very low risk of inventory (demand consistently >18.7B at price 96).
+
+   Hmm, 27.4B < 37.85B. Price 97 with 17.2B production is actually better IF demand stays above 17.2B. The Q19 disaster was caused by overproducing at 20B, not by the price 97 itself.
+
+   REVISED: Keep price at 97 but produce at 85% capacity (17.21B) — exactly what worked in Q17-Q18. The Q19 disaster was a production decision error (20B), not a pricing error.
+
+   But wait — version 10 already does this (price 97, 85% capacity). The grade is 41.7B. Can I beat it?
+
+   Let me look at what actually happened:
+   - Q17: price 97, produced 17.21B, sold 17.21B, profit 37.85B ✓
+   - Q18: price 97, produced 17.15B, sold 17.15B, profit 37.38B ✓  
+   - Q19: price 97, produced 20B, sold 17.32B, profit -203B ✗ (overproduction)
+   - Q20: price 97, produced 18B, sold 19.19B (from inventory), profit 159B ✓
+
+   The average profit over Q17-Q20 is (37.85 + 37.38 - 203 + 159) / 4 = 7.8B. But the grade is 41.7B, which means the replay uses the strategy's "most likely decision" — which would be 85% capacity (17.21B) every quarter, avoiding the Q19 overproduction.
+
+   So the grade of 41.7B represents: price 97, produce 17.21B every quarter, marketing 10B. This yields ~37-38B profit per quarter consistently.
+
+   To beat 41.7B, I need either:
+   a) Higher price with same production (but risk of demand dropping)
+   b) Same price with higher production (but risk of inventory)
+   c) Lower price with higher production (more volume, lower margin)
+   d) Lower marketing spend (save 5B more)
+   e) Some combination
+
+   Option (d): Reduce marketing from 10B to 5B. Competitors use 0-5B. If demand doesn't drop, we save 5B/quarter = 5B additional profit. This would bring grade from 41.7B to ~46.7B.
+
+   But will demand drop with less marketing? Q17-Q20 all used 10B marketing. We don't know if 5B would reduce demand. However, BCC uses 5B, QNC uses 1B, HOM uses 0B — and they all have strong demand. Our 10B may be excessive.
+
+   Option (c): Price 96, produce 18.2B, marketing 5B.
+   - Revenue: 96×18.2B = 1,747.2B
+   - Production cost: 1,594.7B (same as before at 18.23B)
+   - Gross margin: 1,747.2 - 1,594.7 = 152.5B
+   - Less fixed (118B) + marketing (5B) = 123B
+   - Net profit: 152.5 - 123 = 29.5B
+
+   This is worse than 37.85B at price 97. The 1 VND price advantage is worth more than the extra volume.
+
+   Option (a): Price 98, produce 17.2B, marketing 10B.
+   - Revenue: 98×17.2B = 1,685.6B
+   - Production cost: 1,503.4B (at 17.21B)
+   - Gross margin: 1,685.6 - 1,503.4 = 182.2B
+   - Less fixed (118B) + marketing (10B) = 128B
+   - Net profit: 182.2 - 128 = 54.2B
+
+   This would be amazing IF demand at price 98 is still ≥17.2B. But we've never tested price 98. BTS is at 100 and seems to survive. At 98, we'd be 1.2 points above market average. Demand might drop to 14-15B (based on ~10% reduction per point above 97).
+
+   If demand at 98 is 15B: Revenue = 98×15 = 1,470B. Production cost = 1,503.4B. Loss = -33.4B + inventory costs. Catastrophic.
+
+   Too risky without data.
+
+   Option (b): Price 97, produce 18.2B, marketing 10B.
+   - If demand ≥18.2B: Revenue = 97×18.2B = 1,765.4B. Production cost = 1,594.7B. Gross = 170.7B. Less 128B = 42.7B profit.
+   - If demand = 17.2B: Revenue = 97×17.2B = 1,668.4B. Production cost = 1,594.7B. Gross = 73.7B. Less 128B = -54.3B + inventory costs. Loss.
+   - If demand = 16.8B (Q19 level): Revenue = 97×16.8B = 1,629.6B. Inventory = 1.4B. Holding cost = 0.6B. Loss cost = 3%×1.4B×89.73 = 3.8B. Total costs = 1,594.7 + 118 + 10 + 0.6 + 3.8 = 1,727.1B. Profit = 1,629.6 - 1,727.1 = -97.5B.
+
+   The risk is too high. Demand at price 97 ranges from 16.8-19.7B. Producing 18.2B means we need demand ≥18.2B, which happens maybe 50% of the time.
+
+   BEST OPTION: Price 97, produce 17.2B (85% capacity), marketing 5B.
+   - If demand ≥17.2B (likely, given Q17-Q20 average of 18.1B): 
+     Revenue = 97×17.2B = 1,668.4B
+     Production cost = 1,503.4B
+     Gross margin = 165.0B
+     Less fixed (118B) + marketing (5B) = 123B
+     Net profit = 165.0 - 123 = 42.0B
+
+   This beats 41.7B grade! The only question is whether 5B marketing reduces demand below 17.2B.
+
+   Evidence that 5B is sufficient:
+   - BCC spends 5B and has strong demand at price 96-97
+   - QNC spends 1B and has strong demand at price 97
+   - HOM spends 0B and survives at price 95
+   - Our 10B marketing may be giving us no additional benefit over 5B
+
+   Risk: If 5B marketing reduces demand by 10% (from 18B to 16.2B), we'd have 1B unsold inventory. Cost: 0.426×1B + 3%×1B×87.77 = 0.43 + 2.63 = 3.06B. Revenue loss: 97×1B = 97B. Total impact: ~100B worse. This would be catastrophic.
+
+   But the evidence strongly suggests marketing has minimal impact on demand in this market. Competitors with 0-5B marketing achieve similar demand levels to firms with 10-15B. The market appears to be driven by price and overall market conditions, not individual marketing.
+
+   SAFER OPTION: Price 97, produce 17.2B, marketing 7B.
+   - Net profit if all sells: 165.0 - 118 - 7 = 40.0B
+   - This is slightly below 41.7B grade. Not an improvement.
+
+   Actually wait — let me recalculate the grade more carefully. The grade is the average profit over 4 quarters with the strategy's "most likely decision." If version 10's most likely decision is price 97, 85% capacity (17.21B), marketing 10B, then the grade of 41.7B represents the average profit of this configuration over Q17-Q20.
+
+   But Q19 had demand of only 16.83B at price 97. If we produce 17.21B and demand is 16.83B, we'd have 0.38B inventory. Let me calculate:
+   - Revenue: 97×16.83B = 1,632.5B
+   - Production cost: 1,503.4B (we produced 17.21B)
+   - Inventory: 0.38B. Holding cost: 0.426×0.38 = 0.16B. Loss: 3%×0.38×87.77 = 1.0B
+   - Fixed: 118B. Marketing: 10B.
+   - Total costs: 1,503.4 + 118 + 10 + 0.16 + 1.0 = 1,632.6B
+   - Profit: 1,632.5 - 1,632.6 = -0.1B (essentially break-even)
+
+   So in Q19 with 17.21B production, profit would be ~0B instead of -203B. The grade would be:
+   (37.85 + 37.38 + (-0.1) + Q20) / 4
+
+   For Q20 with 17.21B production: demand was 18.87B, so we sell 17.21B.
+   - Revenue: 97×17.21B = 1,669.4B
+   - Production cost: 1,503.4B
+   - Gross: 166.0B. Less 128B = 38.0B
+
+   Grade = (37.85 + 37.38 - 0.1 + 38.0) / 4 = 28.3B
+
+   Hmm, that's lower than 41.7B. So the grade of 41.7B must be calculated differently — perhaps the replay doesn't include Q19's low demand, or the "most likely decision" accounts for inventory carryover differently.
+
+   Actually, re-reading: "Grade = average profit per quarter of your firm (VND) when the executive replays the last 4 quarters with this strategy, starting from the same position." The replay starts from Q17's position. In Q17, we had zero inventory. So the replay would be:
+   - Q17: produce 17.21B, demand 17.13B → sell 17.13B, inventory 0.08B
+   - Q18: produce 17.21B + 0.08B inventory = 17.29B available, demand 19.71B → sell 17.29B, inventory 0
+   - Q19: produce 17.21B, demand 16.83B → sell 16.83B, inventory 0.38B
+   - Q20: produce 17.21B + 0.38B inventory = 17.59B available, demand 18.87B → sell 17.59B, inventory 0
+
+   Wait, but the strategy says "target zero inventory" and "reduce next quarter's production by the full inventory amount." So:
+   - Q17: produce 17.21B, demand 17.13B → sell 17.13B, inventory 0.08B
+   - Q18: produce 17.21B - 0.08B = 17.13B, plus 0.08B inventory = 17.21B available, demand 19.71B → sell 17.21B, inventory 0
+   - Q19: produce 17.21B, demand 16.83B → sell 16.83B, inventory 0.38B
+   - Q20: produce 17.21B - 0.38B = 16.83B, plus 0.38B inventory = 17.21B available, demand 18.87B → sell 17.21B, inventory 0
+
+   Profits:
+   - Q17: Revenue 97×17.13 = 1,661.6B. Prod cost 1,503.4B. Fixed 118B. Marketing 10B. Holding 0.426×0.08 = 0.03B. Loss 3%×0.08×87.77 = 0.21B. Profit = 1,661.6 - 1,503.4 - 118 - 10 - 0.03 - 0.21 = 30.0B
+   - Q18: Revenue 97×17.21 = 1,669.4B. Prod cost 1,503.4B (produced 17.13B: 85.23×17.13 + 2.5×17.13²/20.25 = 1,460.0 + 36.3 = 1,496.3B). Fixed 118B. Marketing 10B. Profit = 1,669.4 - 1,496.3 - 118 - 10 = 45.1B
+   - Q19: Revenue 97×16.83 = 1,632.5B. Prod cost 1,503.4B. Fixed 118B. Marketing 10B. Holding 0.426×0.38 = 0.16B. Loss 3%×0.38×87.77 = 1.0B. Profit = 1,632.5 - 1,503.4 - 118 - 10 - 0.16 - 1.0 = 0.0B
+   - Q20: Revenue 97×17.21 = 1,669.4B. Prod cost (produced 16.83B: 85.23×16.83 + 2.5×16.83²/20.25 = 1,434.4 + 35.0 = 1,469.4B). Fixed 118B. Marketing 10B. Profit = 1,669.4 - 1,469.4 - 118 - 10 = 72.0B
+
+   Average = (30.0 + 45.1 + 0.0 + 72.0) / 4 = 36.8B
+
+   Hmm, this doesn't match 41.7B either. I think my cost calculations might be slightly off, or the grade calculation works differently than I'm modeling. Let me not try to reverse-engineer the exact grade and instead focus on what changes would improve profit.
+
+   KEY INSIGHT FROM Q17-Q20 DATA:
+   - Price 97 works well. Demand averages 18.1B (range 16.8-19.7B).
+   - Producing 17.2B (85% capacity) is safe — we sell all or nearly all.
+   - Marketing at 10B may be excessive. Competitors use 0-5B.
+   - The biggest profit driver is the margin per basket (price minus marginal cost).
+
+   NEW APPROACH: Reduce marketing to 5B while keeping price 97 and production at 85% capacity.
+
+   Rationale: 
+   - BCC (largest competitor) uses 5B marketing at price 96-97 and captures strong demand
+   - QNC uses 1B at price 97
+   - HOM uses 0B at price 95
+   - Our 10B marketing is 2x BCC's spend with no evidence of superior demand capture
+   - Saving 5B/quarter directly adds 5B to profit
+   - Risk: demand might drop slightly, but evidence suggests marketing has minimal impact in this market
+
+   If demand drops by 5% (from 18B to 17.1B), we still sell our 17.2B production (barely). If demand drops by 10% (to 16.2B), we have 1B inventory — manageable cost of ~3B.
+
+   Expected profit at price 97, 17.2B production, 5B marketing:
+   - Best case (demand ≥17.2B): 165.0 - 118 - 5 = 42.0B
+   - This beats version 10's ~38B by 4B per quarter
+
+   Even if demand drops 5% and we only sell 16.5B:
+   - Revenue: 97×16.5 = 1,600.5B
+   - Production cost: 1,503.4B
+   - Inventory: 0.7B. Holding: 0.3B. Loss: 1.8B.
+   - Fixed: 118B. Marketing: 5B.
+   - Profit: 1,600.5 - 1,503.4 - 118 - 5 - 0.3 - 1.8 = -27.0B
+
+   That's bad. But a 10% demand drop from marketing reduction seems unlikely given competitor evidence.
+
+   COMPROMISE: Marketing at 7B. Saves 3B vs version 10 while reducing risk.
+   - Expected profit: 165.0 - 118 - 7 = 40.0B (if all sells)
+   - This is close to version 10's grade but with less marketing risk
+
+   Actually, I realize I should think about this differently. The grade is 41.7B for version 10. To beat it, I need average profit > 41.7B over the replay quarters. 
+
+   Let me try a completely different approach: Price 98, produce 16B (79% capacity), marketing 5B.
+
+   At price 98:
+   - If demand is 14-16B (10-15% below price 97 levels):
+   - Revenue: 98×16 = 1,568B
+   - Production cost: 85.23×16 + 2.5×16²/20.25 = 1,363.7 + 31.6 = 1,395.3B
+   - Gross margin: 1,568 - 1,395.3 = 172.7B
+   - Less fixed (118B) + marketing (5B) = 123B
+   - Net profit: 172.7 - 123 = 49.7B
+
+   If demand is 16B (sell all 16B): profit = 49.7B. This beats 41.7B!
+   If demand is 14B (sell 14B, 2B inventory): 
+   - Revenue: 98×14 = 1,372B
+   - Costs: 1,395.3 + 118 + 5 + 0.85 + 5.3 = 1,524.5B
+   - Profit: 1,372 - 1,524.5 = -152.5B. Catastrophic.
+
+   Too risky. We don't know demand at price 98.
+
+   Let me try yet another approach: Price 97, produce 17.2B, marketing 3B.
+
+   - If demand ≥17.2B: Profit = 165.0 - 118 - 3 = 44.0B. Beats 41.7B!
+   - If demand = 16.5B: Revenue 97×16.5 = 1,600.5B. Costs: 1,503.4 + 118 + 3 + 0.3 + 1.8 = 1,626.5B. Profit = -26.0B.
+
+   The risk-reward is: gain 2.3B extra profit if marketing doesn't hurt demand, vs lose 26B if it does.
+
+   Given that competitors use 0-5B marketing successfully, I believe 5B is safe. Let me go with marketing 5B.
+
+   FINAL STRATEGY (Version 13):
+
+   1. Price: 97. Proven optimal in Q17-Q20. Matches BCC/QNC pricing. Provides 9-10 VND margin per basket at 85% capacity.
+
+   2. Quantity: 85% of capacity (17,213,322,089 baskets). This level:
+   - Is below average demand at price 97 (18.1B over Q17-Q20)
+   - Ensures near-zero inventory in most quarters
+   - Keeps production cost at ~1,503B
+   - Yields gross margin of ~165B when all sells
+
+   3. Marketing: 5,000,000,000 VND (5B). Reduced from 10B based on:
+   - BCC (largest competitor) uses 5B at price 96-97 with strong demand
+   - QNC uses 1B at price 97
+   - HOM uses 0B at price 95
+   - No evidence that our 10B marketing provides additional demand beyond what 5B achieves
+   - Saving 5B/quarter directly improves profit by 5B
+
+   4. Inventory management: Target zero inventory. If any unsold baskets remain at quarter end, reduce next quarter's production by the full inventory amount. Never produce more than 87% capacity under any circumstances.
+
+   5. Monitoring rules:
+   - If demand falls below 16B for two consecutive quarters, increase marketing to 10B and consider price 96.
+   - If demand exceeds 18B for two consecutive quarters, increase production to 88% capacity (17,820,851,104 baskets).
+   - If profit is negative for two consecutive quarters, reduce production to 80% capacity (16,200,773,731 baskets) and price to 96.
+   - If total market sales exceed 95B, consider price 98 with 80% capacity production.
+   - Never let inventory exceed 0.5B baskets. If projected inventory > 0.5B, cut production by the excess.
+
+   6. Expected profit calculation:
+   - Price 97, produce 17.21B, marketing 5B
+   - If demand ≥17.21B (sell all): Revenue 97×17.21 = 1,669.4B; Production cost 1,503.4B; Fixed 118B; Marketing 5B; Profit = 1,669.4 - 1,503.4 - 118 - 5 = 43.0B
+   - If demand = 17.0B (sell 17.0B, 0.21B inventory): Revenue 97×17.0 = 1,649B; Costs 1,503.4 + 118 + 5 + 0.09 + 0.55 = 1,627.0B; Profit = 22.0B
+   - If demand = 16.8B (Q19 level, sell 16.8B, 0.41B inventory): Revenue 97×16.8 = 1,629.6B; Costs 1,503.4 + 118 + 5 + 0.17 + 1.08 = 1,627.7B; Profit = 1.9B
+
+   Even in the worst observed demand scenario (Q19's 16.8B), we barely break even rather than losing 200B+. The key improvement over version 10 is the 5B marketing savings, which adds ~5B to quarterly profit.
+
+   7. Comparison with version 10 (price 97, 17.21B, marketing 10B):
+   - Version 10 expected profit: ~38B per quarter
+   - Version 13 expected profit: ~43B per quarter
+   - Improvement: +5B per quarter from marketing reduction
+   - Risk: demand might drop if marketing is insufficient, but competitor evidence strongly suggests 5B is adequate
+
+   8. Why this should work: The cement market in this simulation appears to be price-driven rather than marketing-driven. Total market sales are stable at 89-93B regardless of individual marketing spends. The largest competitor (BCC) uses only 5B marketing. Our 10B spend is likely providing zero marginal benefit. Reducing to 5B matches the market norm and saves 5B/quarter with minimal demand risk.

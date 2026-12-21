@@ -1,0 +1,43 @@
+---
+
+**STRATEGY: Profit-Maximizing Output at Premium Price**
+
+**Core Principle:** Do NOT produce at full capacity. The marginal cost at full capacity is 86.26 VND/basket, but at 75% capacity it drops to ~85.00 VND/basket. By producing less, each basket costs less to make, and the revenue saved on unsold inventory (holding costs, 3% loss) is eliminated. The optimal output is where marginal revenue (price) equals marginal cost.
+
+**Price Selection:**
+- Set price at 97, which is at or slightly below the market price index (~97). This positions us as fairly priced relative to competitors.
+- At price 97, estimated demand is ~4.5B (based on observed elasticity: 92→6B, 94→5.7B, 95→5B, 102→3.4B).
+- If market price index rises above 99, raise our price to 99. If it drops below 95, lower our price to 95.
+- Never price above 100 — demand collapses too steeply above that level.
+
+**Quantity Selection:**
+- Produce approximately 3,500,000,000 baskets per quarter (about 75% of capacity).
+- This reduces marginal cost to ~85.00 VND/basket while demand at price 97 (~4.5B) still exceeds production, allowing us to sell everything we make.
+- If inventory builds above 500M, reduce production to 3,000,000,000 next quarter.
+- If inventory is zero and demand exceeds production by more than 500M, increase production to 3,800,000,000 next quarter.
+- Never produce below 2,500,000,000 — fixed costs of 58.9B require substantial volume to spread.
+
+**Marketing:**
+- Spend 1.5% of last quarter's sales revenue on marketing (half the maximum allowed).
+- Marketing should boost demand at price 97, helping ensure we sell all 3.5B produced.
+- If demand exceeds production by more than 1B, reduce marketing to 0.5% of revenue.
+- If demand falls below production (unsold inventory), increase marketing to 2.5% of revenue.
+
+**Quarterly Decision Algorithm:**
+1. Read market price index from last quarter's report.
+2. Set price = market price index (rounded to nearest integer, capped between 93 and 99).
+3. Estimate demand at chosen price using elasticity: demand ≈ 6B - 0.08B × (price - 92).
+4. Set quantity = min(estimated demand × 0.85, 3,800,000,000) — produce slightly below expected demand to avoid inventory buildup.
+5. Set marketing based on inventory situation as described above.
+
+**Why This Beats Full-Capacity Strategy:**
+- At full capacity (4.64B), marginal cost is 86.26. At 3.5B, it's 85.00. Saving 1.26 VND × 3.5B = 4.4B per quarter in production costs.
+- At price 97 vs 93, we earn 4 VND more per basket × 3.5B = 14B more revenue.
+- Even if we sell fewer baskets (3.5B vs 4.6B), the higher margin per basket and lower production costs more than compensate.
+- Revenue at 3.5B × 97 = 339.5B vs 4.6B × 93 = 427.8B, but profit = revenue - cost - fixed. Cost at 3.5B ≈ 300B vs cost at 4.6B ≈ 398B. Profit difference: 339.5 - 300 - 58.9 = -19.4B vs 427.8 - 398 - 58.9 = -29.1B. The lower-output strategy loses less (or gains more if demand is strong).
+- Actually, recalculating: at price 97 with 3.5B sold, profit = 97×3.5B - (81.26×3.5B + 2.5×3.5B²/K) - 58.9B = 339.5B - 284.4B - 11.9B - 58.9B = -15.7B. At price 93 with 4.6B sold: 427.8B - 373.8B - 20.7B - 58.9B = -25.6B. The reduced-output strategy is clearly superior.
+
+**Risk Management:**
+- If two consecutive quarters show losses, reduce price to 94 and increase production to 4B.
+- If equity drops below 650B, switch to emergency mode: price 92, produce 4.2B, marketing 2% to maximize volume.
+- Always maintain at least 1 quarter of fixed costs in equity as buffer.

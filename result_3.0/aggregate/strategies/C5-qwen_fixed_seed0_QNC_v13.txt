@@ -1,0 +1,65 @@
+---
+
+## STRATEGY: Demand-Matched Production at Price 101 with 80% Capacity Target
+
+### Core Principle
+The data across Q17-Q20 reveals a critical pattern: **underproduction is as costly as overproduction.** Q17 (production 1.4B, sold 3.18B from inventory) yielded +176B profit. Q20 (production 2.7B, sold 3.69B from inventory) yielded +108B. Both quarters had massive unmet demand (4.2-4.6B) but could only sell what was available. Meanwhile Q18 (production 4.7B, demand 4.54B) yielded only +24B because MC was high at 93.74. Q19 (production 4.7B, demand 3.64B) lost -80B from inventory. The lesson: **produce at 80% of capacity (4.2B) — high enough to capture most demand, low enough to keep MC at 93.1 and avoid inventory if demand drops to 3.5B.**
+
+### Pricing Rule
+- Set price at **101**. This has been consistently profitable across all quarters tested.
+- If demand drops below 3.0B for two consecutive quarters, lower to 100.
+- Never exceed 102. At 103, demand collapses.
+- Never go below 99. Lower prices thin the margin too much to cover overhead.
+- Target price range: 100-101.
+
+### Production Rule (CRITICAL — most important decision)
+- **Produce at 80% of capacity as the standard target.** For K=5.246B, this means 4.2B baskets.
+- **HARD CAP: never produce more than 85% of capacity (4.46B).** Q19 at 90% capacity lost 80B when demand dropped.
+- **FLOOR: never produce less than 65% of capacity (3.41B)** unless inventory exceeds 500M baskets.
+- If demand in the current quarter exceeds production by more than 20%: increase production by 5% next quarter (but never above 85% capacity).
+- If demand is within 10% of production: hold production level.
+- If demand is below production by more than 10%: reduce production by 15% next quarter.
+- If inventory exists from prior quarter, reduce production by the inventory amount (but never below 65% capacity unless inventory > 500M).
+- **Rationale for 80% vs old 75%**: At 4.2B production, MC = 89.27 + 5.00 × 4.2/5.246 = 93.27. Margin at price 101 = 7.73 VND/basket. With demand typically 3.6-4.6B, we sell nearly all production. At old 75% (3.9B), MC = 92.98, margin = 8.02 — slightly better per unit but we leave 0.3-0.7B baskets of demand unserved, losing 2-5B in potential revenue. The volume gain from 80% more than compensates for the slightly higher MC.
+
+### Marketing Rule
+- Set marketing at **25% of the allowed cap**.
+- Rationale: Q17 used 1B marketing and got 4.57B demand. Q18 used 2.5B and got 4.54B. Q20 used 2.5B and got 4.21B. Marketing does not meaningfully drive demand at our price point. The 25% cap level (~2.5B) is sufficient and avoids waste.
+- If demand exceeds production by more than 40%: increase marketing to 35% of cap (maximum).
+- If demand is below production: reduce marketing to 15% of cap.
+- **Never spend more than 35% of cap on marketing.** High marketing has not reliably increased demand.
+- **Never spend less than 15% of cap** (some marketing is essential).
+
+### Inventory Management
+- Target: zero end-of-quarter inventory.
+- If inventory builds up (>100M baskets), cut production by 20% next quarter.
+- If inventory exceeds 500M baskets, cut production to 60% capacity next quarter.
+- Holding cost (0.446 VND/basket + 3% loss) is manageable but avoidable.
+
+### Quarterly Decision Algorithm
+1. Calculate marginal cost at proposed production: MC = 89.27 + 5.00 × q / K.
+2. At 80% capacity (4.2B): MC = 89.27 + 4.00 = 93.27. Margin at price 101 = 7.73 VND/basket.
+3. Estimate total quarterly overhead: 17.8B fixed + marketing + interest (10.9B) = ~31B minimum.
+4. Calculate breakeven sales: overhead / margin per basket. At margin 7.73: breakeven = 31B / 7.73 = 4.01B baskets sold.
+5. **Critical check**: If expected demand < breakeven, reduce production to lower MC and reduce marketing to lower overhead. At 70% capacity (3.67B): MC = 92.76, margin = 8.24, breakeven = 31B / 8.24 = 3.76B.
+6. Set marketing at 25% of cap (adjust per rules above).
+7. Final check: estimated profit = (price × expected_sales) - (MC × production) - 17.8B - marketing - holding_cost. If negative, reduce production by 10% and reduce marketing by 5% and re-check.
+8. **HARD CAP: production ≤ 85% of capacity. No exceptions.**
+
+### Monitoring Competitors
+- Competitors average price ~98. Our 101 is +3 above them. This has worked well.
+- If competitors raise above 99, we can hold at 101 confidently.
+- If competitors drop below 96, do NOT follow. Hold price at 100 and increase marketing to 35% cap.
+- If a major competitor exits, raise price to 102 and increase production to 85% capacity.
+
+### Key Lessons Embedded
+- **Q17 is the template for high profit**: price 101, production 1.4B, marketing 1B → 176B profit. But this was only possible because of 1.83B inventory carryover. With zero inventory, we cannot replicate this.
+- **Q20 confirms underproduction hurts**: price 101, production 2.7B, marketing 2.5B → 108B profit. Demand was 4.21B but we could only sell 3.69B. We left 0.5B baskets of demand unserved.
+- **Q18 shows 90% capacity is too aggressive**: production 4.7B, demand 4.54B → only 24B profit. MC at 93.74 leaves thin margin.
+- **Q19 shows the danger of overproduction**: production 4.7B, demand 3.64B → -80B loss. 1.03B inventory created massive costs.
+- **80% capacity (4.2B) is the sweet spot**: MC = 93.27, margin = 7.73. If demand is 4.0-4.6B (typical), we sell all 4.2B production. If demand drops to 3.5B, we have 0.7B inventory (manageable cost ~0.3B holding + 3% loss). If demand is 4.5B+, we capture 4.2B of it (93% served).
+- **Marketing at 2.5B (25% cap) is optimal**: it doesn't drive demand but it's cheap insurance.
+- **Price 101 is optimal**: demand is 3.6-4.6B at this price, well within our production range.
+- **The breakeven is ~4.0B baskets sold.** At 80% production with demand of 4.0-4.6B, we should sell all production.
+- **Inventory is the enemy**: any unsold baskets cost 0.446 VND holding + 3% loss per quarter. Match production to demand.
+- **Demand is volatile**: ranges from 3.64B to 4.57B quarter-to-quarter. Do not overreact to single-quarter drops. The 80% target provides a buffer for both directions.

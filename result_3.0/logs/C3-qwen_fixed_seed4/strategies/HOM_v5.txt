@@ -1,0 +1,31 @@
+---
+
+STRATEGY:
+
+**Price: Set at 97 every quarter.**
+This is the proven optimal price. At 97, demand has consistently been 5.27-5.30 billion baskets, well above our capacity of 4.64 billion. We are capacity-constrained at this price, so there is no benefit to lowering price further (which only reduces per-basket margin). Do NOT go to 95 or 96 — those prices destroy margin without increasing sales since we already sell every basket we produce.
+
+**Quantity: Produce at full capacity (4,643,570,530 baskets) every quarter.**
+Demand exceeds capacity at price 97 by 13%+. There is zero benefit to producing less. Every basket produced is sold immediately.
+
+**Marketing: Set at 50% of the maximum allowed (i.e., 1.5% of last quarter's revenue).**
+This is the critical change. In Q5-Q8, we spent 3% of revenue on marketing (~13.5B VND/quarter) while demand exceeded capacity by 600M+ baskets. Since we sell every basket we produce regardless, the marketing is not generating additional sales — it is pure cost. At 50% of max (~6.75B VND), we still spend significantly on marketing to maintain demand levels, but save ~6.75B VND per quarter versus the previous approach. If demand in any quarter drops below capacity (i.e., we have unsold inventory), increase marketing back to 75% of max. If demand remains above capacity, stay at 50%.
+
+**Quarterly decision logic:**
+1. Check if last quarter's demand exceeded capacity. If yes → keep marketing at 50% of max.
+2. Check if any major competitor has dropped price below 95. If yes → consider matching at 96 (but only if demand was not already above capacity).
+3. Always produce at full capacity K.
+4. Price stays at 97 unless demand falls below capacity at that price, in which case lower to 96 and increase marketing to 75% of max.
+
+**Why this works:**
+At price 97 with full capacity:
+- Revenue: 97 × 4.64B = ~450B VND
+- Production cost: ~380B VND (81.26 avg + quadratic term)
+- Fixed cost: ~59B VND
+- Marketing at 50%: ~6.75B VND
+- Interest: ~1.67B VND
+- Estimated profit: 450B - 380B - 59B - 6.75B - 1.67B ≈ +2.6B VND
+
+At marketing 100% (13.5B): 450B - 380B - 59B - 13.5B - 1.67B ≈ -4.2B VND (loss)
+
+The 6.75B VND saved on marketing is the difference between profit and loss. Since demand exceeds capacity by 13%, cutting marketing to 50% will not meaningfully reduce demand below capacity — we have a massive demand buffer. Even if demand drops 10% from reduced marketing, it would still be ~4.77B, above our 4.64B capacity.

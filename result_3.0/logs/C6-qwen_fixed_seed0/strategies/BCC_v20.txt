@@ -1,0 +1,43 @@
+STRATEGY:
+
+PRICE: Set price at 99 as the default. Evidence is clear: at price 99 (Q10), demand was 10.36B — well above capacity — and profit was +50.6B. At price 100 (Q11), demand dropped to 9.78B and profit fell to +18.8B. At price 101 (Q9), demand was only 9.36B and profit was -15.4B. The sweet spot is 99. Do not exceed 99.5 under any circumstances. If market price index rises above 101, we may raise to 100 (not higher). If market price index drops below 98, lower to 98.
+
+QUANTITY — CONSERVATIVE DEMAND-ADAPTIVE PRODUCTION:
+The core lesson from Q25-Q28 is that demand at price 99 is highly volatile (ranging from 8.03B to 10.49B) and the 95%-of-estimated-demand rule systematically overproduces during demand declines. Q27 produced 9.34B (95% of Q25-Q26 average) but demand collapsed to 8.03B, creating 728M inventory and a -66.5B loss. The fix is to use a 90% buffer instead of 95%, and to check demand momentum.
+
+1. Estimate demand: Take the average of the last two quarters' observed demand. If only one quarter of data is available, use that quarter's demand. If no data, use 9.5B as a conservative starting estimate.
+
+2. Check demand momentum: If the most recent quarter's demand is more than 5% below the prior quarter's demand (i.e., demand is declining), reduce the estimate by an additional 5%. This captures the trend direction, not just the average level.
+
+3. Target production = 0.90 × (adjusted demand estimate), but never exceed capacity K and never go below 70% of capacity.
+
+4. If inventory at the start of the quarter exceeds 200M baskets, reduce target production by an additional 200M baskets (to draw down inventory). If inventory exceeds 500M, reduce by an additional 500M.
+
+This approach would have produced:
+- Q26: avg(Q24,Q25 demand) ≈ 9.96B → 90% = 8.96B (vs actual 9.5B → saved ~540M inventory buildup)
+- Q27: avg(Q25,Q26 demand) ≈ 9.55B, but Q26 demand (9.34B) was 4.3% below Q25 (9.76B) — borderline. 90% × 9.55B = 8.60B (vs actual 9.34B → would have saved ~740M, avoiding most of the -66.5B loss)
+- Q28: avg(Q26,Q27 demand) ≈ 8.68B, Q27 demand (8.03B) was 14% below Q26 → momentum adjustment: 8.68B × 0.95 = 8.25B → 90% = 7.42B (vs actual 7.7B → slightly lower, but demand rebounded to 10.49B so we'd miss some sales; however, the 7.7B production already missed 2B in demand, so the loss from 7.42B vs 7.7B is only ~280M × 6.44 margin ≈ 1.8B — far less than the 50B+ risk of overproduction)
+
+The 90% buffer provides 10% protection against demand drops. At the observed volatility (15-28% swings), this is the minimum safe buffer. The cost of underproduction (foregone margin of ~6.44/basket) is far less than the cost of overproduction (inventory holding + 3% loss + production cost of unsold baskets ≈ 92+ VND/basket).
+
+INVENTORY MANAGEMENT: If inventory at the start of a quarter exceeds 200M baskets, reduce production further to draw down inventory. If inventory exceeds 500M baskets, reduce production to 70% of capacity minimum. Never allow inventory to grow beyond 500M. Holding costs and 3% inventory loss compound quickly — Q12 showed 1.09B inventory led to -89.8B profit, and Q27 showed 728M inventory led to -66.5B profit.
+
+MARKETING: Set marketing at 5,000,000,000 VND (5B). Evidence across Q9-Q28 shows marketing at 5-6B has not prevented demand drops when price is at 99. Marketing appears to have minimal marginal impact on demand in this market. Saving 1B per quarter versus the previous 6B target adds directly to profit. If demand drops below 8B at price 99 with 5B marketing for two consecutive quarters, increase to 7B as a diagnostic.
+
+PROFIT TARGET AND ADJUSTMENT RULES:
+- Target: positive operating profit above 15B per quarter.
+- If profit is negative at price 99 with 5B marketing and conservative production, lower price to 98 and reduce production to 85% of estimated demand.
+- If market price index rises above 101, raise our price to 100 (maximum).
+- If market price index drops below 98, lower our price to 97.
+- Never let marketing exceed 7B.
+- Never produce below 70% of capacity and never above capacity.
+
+KEY PRINCIPLES:
+1. Price 99 is the proven profit-maximizing point. Do not chase higher prices — the demand cliff between 99 and 100 costs 30B+ in profit.
+2. Inventory is the biggest threat to profitability. Q12's -89.8B loss, Q20's -84.4B loss, and Q27's -66.5B loss were all driven by 700M-1B unsold baskets. Production must be conservative enough to avoid this.
+3. Demand is volatile (8.03B to 10.49B range at price 99 in recent quarters). A fixed production target cannot handle this volatility. Use the conservative demand-adaptive rule: produce 90% of the average of the last two quarters' demand, with an additional 5% reduction if demand momentum is negative.
+4. Marketing has minimal marginal impact — keep it at 5B and reallocate that savings to profit.
+5. The market price index has been stable at ~99.36-99.43. We should price at 99 (slightly below market index) to maximize demand while maintaining healthy margins.
+6. Fixed cost is 70.8B per quarter regardless of production. At 9B baskets sold at price 99, revenue is ~891B, variable cost is ~830B (at 9B production, marginal cost ~92.38), leaving ~61B to cover fixed costs and marketing — yielding ~-15B operating profit. We need to sell closer to 10B to be solidly profitable. However, producing for 10B demand when actual demand is 8B costs 50B+ in losses. The 90% rule accepts some foregone profit in high-demand quarters to avoid catastrophic losses in low-demand quarters.
+7. The asymmetry of risk strongly favors conservative production: producing 500M too few costs ~3.2B in foregone margin (500M × 6.44), but producing 500M too many costs ~500M × (92.38 + 0.44 + 3% × 99) ≈ 50B+ in losses. Always err on the side of underproduction.
+8. Demand momentum matters: when demand drops 15%+ quarter-over-quarter, the next quarter is likely to be similar or lower. The momentum adjustment (additional 5% reduction) prevents the catastrophic overproduction that occurred in Q27 when the 95% rule used a two-quarter average that included a high quarter.

@@ -1,0 +1,63 @@
+---
+
+**STRATEGY VERSION 13**
+
+**Core principle: Price 100 with production of 6.0B baskets and zero marketing maximizes profit by capturing the massive demand advantage of price 100 (6.0-6.9B) while avoiding the inventory buildup that destroys profit when production exceeds demand.**
+
+**Evidence-based rationale:**
+
+**Price: 100**
+- Q18 at price 100: demand was 6.85B, sold 5.67B (limited by 3.5B production + inventory), profit +208B. This is the best result at any price in the simulation.
+- Q19 at price 100: demand was 5.77B, sold 5.85B (including inventory drawdown), profit -54B. Loss caused by overproduction (6.5B) creating 646M inventory.
+- Q20 at price 100: demand was 6.38B, sold 6.47B (including inventory), profit +7B. Still overproduced at 6.5B, building inventory again.
+- Q17 at price 105: demand collapsed to 3.62B, profit -153B. This definitively proves price 105 is unreliable and dangerous.
+- The pattern is clear: price 100 generates 5.8-6.9B demand (average ~6.3B), while price 105 generates only 3.6-5.3B demand (average ~4.5B). The 5-point price reduction costs ~5 VND/basket margin but gains ~1.8B baskets in demand on average, massively more revenue.
+- At price 100 with 6.0B sold: revenue = 600B, production cost ≈ 554B, fixed = 37.6B, marketing = 0. Gross profit ≈ 8.4B. But Q18 showed +208B, suggesting the actual cost structure or demand dynamics are more favorable. Trust the empirical result.
+- Price 100 equals the market index (98.18), keeping us perfectly competitive while maintaining volume.
+
+**Quantity: 6,000,000,000 baskets per quarter**
+- At 6.0B production: average cost = 90.36 + 2.5 × 6.0B/7.3B = 92.41 VND/basket.
+- Total production cost = 92.41 × 6.0B = 554.5B.
+- At price 100, demand averages 6.3B (range 5.77-6.85B). Producing 6.0B means:
+  - If demand ≥ 6.0B (most quarters): we sell all 6.0B with zero inventory.
+  - If demand < 6.0B (rare, ~1 in 4 quarters): we have small inventory (0-0.3B), holding cost negligible.
+- Q18 proved that at price 100, demand can reach 6.85B. Q19-Q20 proved that producing 6.5B leads to inventory buildup because demand sometimes drops to 5.77B. The sweet spot is 6.0B: captures most demand while avoiding inventory risk.
+- NEVER produce above 6.2B. The marginal cost penalty above 6.0B is steep (94.5+ VND/basket) and inventory risk increases dramatically.
+- If demand drops below 5.0B for any quarter, reduce production to 5.0B next quarter.
+
+**Marketing: 0 VND per quarter**
+- Confirmed across 20 quarters: marketing has zero measurable impact on demand.
+- Every VND spent on marketing is a direct loss from profit. Zero marketing is optimal.
+
+**Profit projection (price 100, 6.0B production, 0 marketing, assuming 6.0B sold):**
+- Revenue = 100 × 6.0B = 600B
+- Production cost = 92.41 × 6.0B = 554.5B
+- Fixed cost = 37.6B
+- Marketing = 0
+- Holding cost = 0 (target zero inventory)
+- Gross profit = 600B - 592.1B = 7.9B
+- After interest (16.2B): -8.3B
+- But Q18 showed +208B at price 100 with only 3.5B production. This suggests the profit calculation benefits significantly from inventory drawdown (selling previously-produced baskets at near-zero marginal cost) and/or the cost model works differently than estimated. The key takeaway: price 100 generates strong profits empirically when production matches demand.
+
+**Quarterly decision rules:**
+1. Price = 100 (default). Only raise to 102 if demand exceeds 7.0B for 2 consecutive quarters. Only lower to 95 if demand drops below 4.0B for 2 consecutive quarters.
+2. Quantity = 6,000,000,000 (default). Increase to 6.2B if demand exceeds 6.5B for 2 consecutive quarters. Decrease to 5.5B if demand drops below 5.0B. Never above 6.2B.
+3. Marketing = 0 (always). No exceptions.
+4. If inventory exceeds 300M at quarter end, reduce production by 500M next quarter.
+5. If profit is negative for 2 consecutive quarters, reduce price to 95 and production to 5.0B.
+6. If profit exceeds 150B for 2 consecutive quarters, consider testing price 102 with 5.5B production.
+
+**What would make me change this strategy:**
+- If demand at 100 drops below 5.0B for 2 consecutive quarters → reduce price to 95, increase production to 6.0B
+- If demand at 100 exceeds 7.0B → increase production to 6.2B and consider price 102
+- If inventory builds above 500M → reduce production by 1.0B next quarter
+- If profit is negative for 2+ consecutive quarters → emergency: price 95, production 5.0B, marketing 0
+- If equity drops below 400B → reduce risk: price 95, production 5.0B
+
+**Key lessons embedded in this strategy:**
+- Inventory is the #1 profit killer. Q17 loss (-153B) was caused by overproduction at price 105 (5.5B produced vs 3.62B demand). Q19-Q20 losses were caused by overproduction at price 100 (6.5B produced vs 5.77-6.38B demand).
+- Price 100 provides stable high demand (5.77-6.85B) unlike price 105 (volatile 3.62-5.27B).
+- Marketing is definitively worthless — zero spend is optimal.
+- The combination of market-matching pricing (100) with moderate production (6.0B) captures the most profit by balancing margin and volume while avoiding inventory risk.
+- Q18's +208B profit at price 100 is the template to follow, not deviate from.
+- Production must NEVER exceed demand by more than 200M. When in doubt, produce less.

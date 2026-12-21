@@ -1,0 +1,285 @@
+---
+
+## STRATEGY (Version 13)
+
+### Core Principle: Price at 100 for margin survival; produce 15B to minimize marginal cost; accept lower volume for profitability
+
+The evidence across 20 quarters reveals a critical structural problem:
+
+**Fact 1: The 5% input cost increase (89.49 vs 85.23) destroyed the margin at price 97.**
+- At price 97, producing 19B: marginal cost = 89.49 + 5.00 × 19/20.25 = 94.19 VND. Margin = 2.81 VND/basket.
+- Fixed cost 118B + interest 10.6B = 128.6B overhead. At 2.81 VND margin, need 45.8B baskets to cover overhead — impossible.
+- Even at 17B production: avg cost ≈ 91.60, margin at price 97 = 5.40 VND. Revenue 1,649B - production 1,557B - fixed 118B - marketing 6B = -32B. Still a loss.
+- At price 97, I CANNOT be profitable at any production level with the elevated cost structure unless demand is extremely high AND production is very low.
+
+**Fact 2: Price 98 in Q20 also produced a loss (-11B) at 18.5B production.**
+- At 18.5B, avg cost ≈ 91.76, margin at 98 = 6.24 VND. Revenue 1,813B - production 1,698B - fixed 118B - marketing 8B = -11B. Confirmed.
+- The problem is NOT price alone — it's the combination of high production volume (which raises marginal cost) and insufficient price premium.
+
+**Fact 3: Lower production dramatically reduces average cost.**
+- At 15B production: avg cost = 89.49 + 2.5 × 15/20.25 = 91.34 VND
+- At 12B production: avg cost = 89.49 + 2.5 × 12/20.25 = 90.97 VND
+- At 10B production: avg cost = 89.49 + 2.5 × 10/20.25 = 90.73 VND
+- The difference between 15B and 19B production is ~2.85 VND/basket in average cost — worth 43B VND on 15B baskets.
+
+**Fact 4: Higher price creates the margin needed to survive.**
+- At price 100 with 15B production: margin = 100 - 91.34 = 8.66 VND/basket
+- Revenue: 100 × 15B = 1,500B. Production cost: 91.34 × 15B = 1,370B. Fixed: 118B. Marketing: 6B.
+- Gross profit: 1,500 - 1,370 - 118 - 6 = 6B. Barely positive, but after interest and tax, still marginal.
+- At price 100 with 12B production: margin = 100 - 90.97 = 9.03 VND/basket
+- Revenue: 100 × 12B = 1,200B. Production cost: 90.97 × 12B = 1,092B. Fixed: 118B. Marketing: 6B.
+- Gross profit: 1,200 - 1,092 - 118 - 6 = -16B. Too low volume.
+
+**Fact 5: The break-even analysis at price 100.**
+- Fixed cost + interest = 128.6B per quarter (must be covered)
+- At price 100, production Q, avg cost = 89.49 + 2.5Q/20.25
+- Profit = 100Q - (89.49 + 2.5Q/20.25)Q - 118B - 6B - 10.6B
+- = 100Q - 89.49Q - 2.5Q²/20.25 - 134.6B
+- = 10.51Q - 0.1235Q² - 134.6B (where Q is in billions)
+- At Q=15: 157.65 - 27.79 - 134.6 = -4.74B (still slightly negative)
+- At Q=16: 168.16 - 31.61 - 134.6 = 1.95B (positive!)
+- At Q=17: 178.67 - 35.68 - 134.6 = 8.39B
+- At Q=18: 189.18 - 40.00 - 134.6 = 14.58B
+- At Q=19: 199.69 - 44.57 - 134.6 = 20.52B
+- At Q=20: 210.20 - 49.40 - 134.6 = 26.20B
+
+Wait — this suggests HIGHER production is better at price 100 because the margin (10.51 VND at Q=0) far exceeds the marginal cost increase. Let me recalculate more carefully.
+
+Actually, the profit function is:
+- Revenue = price × min(demand, production + inventory)
+- If demand > production, I sell all production at price 100
+- Production cost = 89.49Q + 2.5Q²/20.25 (in billions: 89.49Q + 0.1235Q²)
+
+At price 100, if I can sell all Q baskets:
+- Profit = 100Q - 89.49Q - 0.1235Q² - 118 - 6 - 10.6
+- = 10.51Q - 0.1235Q² - 134.6
+
+This is maximized at Q = 10.51/(2×0.1235) = 42.6B — well above capacity. So within capacity (0 to 20.25B), profit INCREASES with production at price 100.
+
+At Q=20.25 (full capacity): 10.51×20.25 - 0.1235×410 - 134.6 = 212.8 - 50.6 - 134.6 = 27.6B profit.
+
+**The real question is: will demand at price 100 be sufficient to sell 18-20B baskets?**
+
+### Pricing Rule
+
+Set price at **100**.
+
+Rationale:
+- At price 97 with elevated costs (89.49 base), I lose money at ANY production level because margin is only 7.51 VND at Q=0, dropping to 2.81 at Q=19. After fixed costs of 134.6B, I need margin × Q > 134.6B, meaning Q > 134.6/7.51 = 17.9B at minimum — but at 17.9B, margin is only 5.02, so 5.02×17.9 = 89.9B < 134.6B. IMPOSSIBLE to profit at price 97.
+- At price 98: margin at Q=0 is 8.51, at Q=18 is 4.06. Need Q > 134.6/8.51 = 15.8B minimum. At Q=18: 4.06×18 = 73.1B < 134.6B. Still impossible at high volumes.
+- At price 100: margin at Q=0 is 10.51, at Q=18 is 6.01. At Q=18: 6.01×18 = 108.2B. Hmm, still less than 134.6B...
+
+Let me redo this calculation properly. The profit formula is:
+
+Profit = P×Q - (89.49Q + 0.1235Q²) - 118 - Marketing - 10.6
+
+At P=100, Q=18, Marketing=6:
+= 1800 - (1610.82 + 39.99) - 118 - 6 - 10.6
+= 1800 - 1650.81 - 134.6
+= 14.59B ✓ POSITIVE
+
+At P=100, Q=19, Marketing=6:
+= 1900 - (1700.31 + 44.57) - 118 - 6 - 10.6
+= 1900 - 1744.88 - 134.6
+= 20.52B ✓ POSITIVE
+
+At P=100, Q=20, Marketing=6:
+= 2000 - (1789.8 + 49.4) - 118 - 6 - 10.6
+= 2000 - 1839.2 - 134.6
+= 26.2B ✓ POSITIVE
+
+At P=97, Q=17, Marketing=6:
+= 1649 - (1521.33 + 35.68) - 118 - 6 - 10.6
+= 1649 - 1557.01 - 134.6
+= -42.61B ✗ NEGATIVE
+
+At P=97, Q=15, Marketing=6:
+= 1455 - (1342.35 + 27.78) - 118 - 6 - 10.6
+= 1455 - 1370.13 - 134.6
+= -49.73B ✗ NEGATIVE
+
+At P=97, Q=10, Marketing=6:
+= 970 - (894.9 + 12.35) - 118 - 6 - 10.6
+= 970 - 907.25 - 134.6
+= -71.85B ✗ NEGATIVE
+
+**CONCLUSION: At price 97 with the elevated cost structure, I CANNOT be profitable at ANY production level.** The fixed costs alone (134.6B including interest) require revenue of at least 134.6B above production costs. At price 97, the maximum possible margin per basket is 7.51 (at Q=0), so I'd need 17.9B baskets sold with ZERO marginal cost increase — impossible.
+
+At price 100, I need: 10.51Q - 0.1235Q² > 134.6
+- At Q=16: 168.16 - 31.62 = 136.54 > 134.6 ✓ (barely profitable)
+- At Q=17: 178.67 - 35.68 = 142.99 > 134.6 ✓
+- At Q=18: 189.18 - 40.00 = 149.18 > 134.6 ✓
+- At Q=19: 199.69 - 44.57 = 155.12 > 134.6 ✓
+- At Q=20: 210.20 - 49.40 = 160.80 > 134.6 ✓
+
+So at price 100, I need to sell at least 16B baskets to break even. More is better.
+
+**But will demand at price 100 be sufficient?**
+
+Historical demand data:
+- At price 97: demand ranged from 16.9B to 22.9B
+- At price 98: demand ranged from 15.7B to 19.8B
+- Competitors average price: 95-98
+
+At price 100, I'm 2-5 points above competitors. This will reduce demand significantly. However:
+- The market price index is 98.74 (Q20) and rising
+- Small firms average 100.75 (Q18) and 100.08 (Q19) — they're already at 100!
+- If small firms are at 100+, my price of 100 is competitive with them
+- Main competitors (BCC, BTS, QNC, HOM, SCJ) are at 95-98, but they're only 5 firms out of 49 total
+
+The demand model likely considers the overall market price distribution. With 44 small firms averaging 100+, my price of 100 is at the market average, not above it. This should maintain reasonable demand.
+
+**Risk assessment:** If demand at price 100 drops to 14B, I'd have 14B demand but produce 18B → 4B inventory → massive loss. So I must produce conservatively.
+
+**Optimal production at price 100:**
+- If demand is 16-18B: produce 16B (safe, profitable)
+- If demand is 18-20B: produce 18B (more profitable)
+- If demand is 20B+: produce 19-20B (maximum profit)
+
+Given uncertainty, produce **16B** as the safe baseline. This guarantees:
+- If demand ≥ 16B: sell all 16B, profit ≈ 2B (barely positive but positive)
+- If demand < 16B: small inventory, manageable loss
+
+Actually, let me reconsider. The profit at Q=16 is only 1.95B before tax. After 20% tax on positive profit after interest: (1.95 + 10.6) × 0.8 - 10.6 = 10.04 - 10.6 = -0.56B. Still slightly negative after interest and tax!
+
+Let me recalculate with interest properly:
+- Operating profit = Revenue - Production cost - Fixed cost - Marketing
+- Net to equity = Operating profit - Interest - Tax
+- Tax = 20% × max(0, Operating profit - Interest)
+
+At P=100, Q=18, Marketing=6:
+- Operating profit = 1800 - 1650.81 - 118 - 6 = 25.19B
+- After interest: 25.19 - 10.6 = 14.59B
+- Tax: 20% × 14.59 = 2.92B
+- Net to equity: 14.59 - 2.92 = 11.67B ✓
+
+At P=100, Q=19, Marketing=6:
+- Operating profit = 1900 - 1744.88 - 118 - 6 = 31.12B
+- After interest: 31.12 - 10.6 = 20.52B
+- Tax: 20% × 20.52 = 4.10B
+- Net to equity: 20.52 - 4.10 = 16.42B ✓
+
+At P=100, Q=20, Marketing=6:
+- Operating profit = 2000 - 1839.2 - 118 - 6 = 36.8B
+- After interest: 36.8 - 10.6 = 26.2B
+- Tax: 20% × 26.2 = 5.24B
+- Net to equity: 26.2 - 5.24 = 20.96B ✓
+
+So at price 100, higher production IS better as long as I can sell all baskets. The key question remains: what's the demand at price 100?
+
+### Production Rule
+
+**Produce 17B baskets** (84% of capacity).
+
+Rationale:
+- At 17B production with price 100: if demand ≥ 17B, profit = 16.42B net to equity
+- At 17B, avg cost = 89.49 + 2.5×17/20.25 = 91.59 VND
+- Margin at 100: 8.41 VND/basket
+- This is a middle ground: not too aggressive (risking inventory if demand is low) and not too conservative (leaving profit on the table)
+
+**Adjustment rule:** 
+- If Q21 demand at price 100 is ≥ 17B: increase to 18B for Q22
+- If Q21 demand at price 100 is 15-17B: maintain 17B for Q22
+- If Q21 demand at price 100 is < 15B: cut to 14B for Q22 and consider dropping price to 98
+
+**If inventory > 0 at start of quarter:** reduce production by inventory amount.
+
+### Marketing Rule
+
+Spend **6,000,000,000 VND** per quarter (6B).
+
+At price 100, marketing is critical to pull demand above the 16B break-even threshold. 6B is modest but necessary. If demand drops below 15B, increase to 8B.
+
+The marketing limit is 3% of last quarter's revenue. At price 98 × 18.5B = 1,813B revenue, the limit is ~54.4B. 6B is well within bounds.
+
+### Price Adjustment Rules
+
+- **Default: 100**
+- If market price index drops below 96: lower to 98 (still profitable at 17B: margin = 98 - 91.59 = 6.41, profit = 6.41×17 - 0.1235×289 - 134.6 = 108.97 - 35.69 - 134.6 = -61.32... wait that's wrong)
+
+Let me recalculate at P=98, Q=17:
+- Revenue: 98×17 = 1,666B
+- Production cost: 89.49×17 + 0.1235×289 = 1,521.33 + 35.69 = 1,557.02B
+- Operating profit: 1,666 - 1,557.02 - 118 - 6 = -15.02B ✗ NEGATIVE
+
+At P=98, Q=17 is NOT profitable. What about P=98, Q=20?
+- Revenue: 98×20 = 1,960B
+- Production cost: 89.49×20 + 0.1235×400 = 1,789.8 + 49.4 = 1,839.2B
+- Operating profit: 1,960 - 1,839.2 - 118 - 6 = -3.2B ✗ NEGATIVE
+
+At P=98, even at full capacity, I can't be profitable! The elevated cost structure makes price 98 unviable.
+
+At P=99, Q=20:
+- Revenue: 99×20 = 1,980B
+- Production cost: 1,839.2B
+- Operating profit: 1,980 - 1,839.2 - 118 - 6 = 16.8B ✓
+
+At P=99, Q=18:
+- Revenue: 99×18 = 1,782B
+- Production cost: 89.49×18 + 0.1235×324 = 1,610.82 + 40.01 = 1,650.83B
+- Operating profit: 1,782 - 1,650.83 - 118 - 6 = 7.17B ✓
+
+At P=99, Q=17:
+- Revenue: 99×17 = 1,683B
+- Production cost: 1,557.02B
+- Operating profit: 1,683 - 1,557.02 - 118 - 6 = 1.98B ✓ (barely)
+
+So price 99 works but is tight. Price 100 gives much more breathing room.
+
+**Revised adjustment rule:**
+- Default: 100
+- If market price index drops below 95: lower to 99 (minimum viable price with elevated costs)
+- NEVER go below 99 — at price 98 or below, I cannot be profitable at any production level with the 89.49 cost base
+- If market price index rises above 101: raise to 102
+
+### Inventory Management
+
+- If inventory > 0 at start of quarter, reduce production by the full inventory amount
+- If inventory exceeds 1B, cut production to 13B for one quarter
+- Holding cost (0.447/basket) + 3% spoilage = ~3.4 VND total cost per unsold basket per quarter
+- At price 100, every basket sold earns 8.41+ VND margin — unsold baskets are pure loss
+
+### Quarterly Decision Protocol
+
+Each quarter, execute these steps in order:
+
+1. **Set price:** Default 100. If market index < 95, use 99. If market index > 101, use 102. NEVER below 99.
+2. **Set production:** Default 17B. Subtract any existing inventory. If last quarter's demand was < 15B, cut to 14B. If last quarter's demand was > 19B, increase to 18B.
+3. **Set marketing:** Default 6B. If demand < 15B, increase to 8B.
+4. **Sanity check:** At price 100 and production 17B, I need demand ≥ 17B to avoid inventory. If I expect demand < 16B, cut production to 15B.
+
+### Expected Performance
+
+At price 100, producing 17B, selling 17B:
+- Revenue: 100 × 17B = 1,700B VND
+- Production cost: 91.59 × 17B = 1,557B VND
+- Fixed cost: 118B
+- Marketing: 6B
+- Operating profit: 1,700 - 1,557 - 118 - 6 = 19B
+- After interest (10.6B): 8.4B
+- After tax (20%): 6.72B net to equity
+
+If demand is higher (18-19B) and I can sell more from inventory or increase production:
+- At 18B sold: net to equity ≈ 11.67B
+- At 19B sold: net to equity ≈ 16.42B
+
+If demand at price 100 is only 15B:
+- Sell 15B, have 2B inventory
+- Revenue: 100 × 15 = 1,500B
+- Production cost: 1,557B (produced 17B)
+- Holding cost: 2B × 3.4 = 6.8B
+- Operating profit: 1,500 - 1,557 - 118 - 6 - 6.8 = -187.8B ✗ CATASTROPHIC
+
+**This is the key risk.** If demand at price 100 drops below 17B, I lose heavily. But at price 97, I lose at ALL demand levels. So price 100 with 17B production is the least-bad option.
+
+**Mitigation:** If Q21 results show demand < 16B at price 100, immediately cut production to 14B for Q22 and consider price 99.
+
+### What NOT to Do
+
+- Do NOT price at 97 or below — with elevated costs (89.49), price 97 guarantees losses at any production level
+- Do NOT price at 98 — still unprofitable at any realistic production level with elevated costs
+- Do NOT produce more than 18B unless demand has been consistently above 18B for two consecutive quarters
+- Do NOT produce less than 15B — at price 100, I need volume to cover fixed costs
+- Do NOT let inventory exceed 1B — cut production immediately
+- Do NOT spend more than 8B on marketing
+- Do NOT ignore the cost structure — the 5% input cost increase is permanent and requires price ≥ 99 to survive

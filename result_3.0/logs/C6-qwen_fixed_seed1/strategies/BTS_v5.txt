@@ -1,0 +1,61 @@
+---
+
+**STRATEGY VERSION 4**
+
+**Core principle: Marketing destroys value at current margins. Spend the minimum needed. Price at 100 for maximum per-basket margin. Produce to match demand precisely — never overproduce.**
+
+**Evidence base:**
+- Q1: price 100, marketing 2.2B → demand 6.42B baskets
+- Q5: price 98, marketing 21B → demand 6.49B baskets (18B extra marketing bought only 0.07B more demand)
+- Q6: price 99, marketing 20B → demand 7.16B (but this likely benefited from inventory drawdown and favorable market conditions)
+- Q7: price 99, marketing 20B → demand 6.75B (same settings as Q6, 0.4B less demand — shows high variance)
+- Q8: price 99, marketing 20B → demand 7.50B (high variance continues)
+
+The marginal return on marketing is approximately 0.004B baskets per 1B VND spent. At price 100, each basket generates 100 VND revenue but costs ~94 VND to produce (at 6.5B volume). So 1B in marketing buys ~400M baskets × 6 VND margin = 2.4B gross contribution — but the 1B marketing cost is already deducted, and the production cost of those extra 400M baskets (~37.6B) far exceeds their revenue contribution when you account for the full cost structure. Marketing is not worth it.
+
+**Price selection:**
+- Set price at 100. This is the market average index and the level where Q1 demonstrated strong demand (6.42B) with minimal marketing.
+- Do NOT go below 99. At price 98, the business lost 72B in Q5 even with heavy marketing. Each 1 VND below 100 costs ~7B in lost revenue at typical volumes.
+- Do NOT go above 101 without strong evidence that demand holds. Q1 at price 100 showed demand of 6.42B; there is no evidence that 101+ maintains sufficient volume.
+- If demand at 100 consistently exceeds 7.0B for two consecutive quarters, consider testing 101.
+
+**Quantity selection:**
+- Target production = 6,500,000,000 baskets (based on Q1 demand at price 100 with minimal marketing).
+- Adjust by ±300M based on previous quarter's actual demand signal:
+  - If previous demand > production + 300M: increase production by the unmet amount (capped at capacity).
+  - If previous demand < production - 300M: decrease production by the excess amount.
+- NEVER produce above 7,000,000,000 unless demand has exceeded 7.0B in the prior quarter. Overproduction creates inventory holding costs (0.452 VND/basket/quarter + 3% loss) and ties up capital.
+- At q = 6.5B: marginal cost = 90.36 + 5.00 × 6.5B / 7.3B = 94.81 VND per basket.
+- At q = 6.5B: total production cost = 90.36 × 6.5B + 2.5 × (6.5B)² / 7.3B = 587.3B + 14.4B = 601.7B.
+
+**Marketing selection:**
+- Set marketing to 2,000,000,000 VND per quarter.
+- This is well within the 3% cap (3% of 650B revenue = 19.5B) and maintains baseline demand without wasting capital.
+- Rationale: Q1 spent 2.2B and got 6.42B demand. Q5 spent 21B and got 6.49B demand. The extra 18.8B in marketing bought 0.07B extra baskets. At price 100, those 0.07B baskets generate 7B revenue but cost ~6.6B to produce (at marginal cost ~94.8) — net contribution of 0.4B minus 18.8B marketing cost = -18.4B. Marketing at high levels is strictly value-destroying.
+- Do NOT increase marketing above 3B under any circumstances unless there is clear evidence (from a controlled test) that it generates more than 1:1 return.
+
+**Profit calculation at target configuration (price 100, q = 6.5B, marketing 2B):**
+- Revenue = 100 × 6.5B = 650B
+- Production cost = 601.7B
+- Fixed cost = 37.6B
+- Marketing = 2B
+- Holding cost ≈ 0 (if production matches sales)
+- Total cost = 641.3B
+- Gross profit = 8.7B
+- Interest = 16.2B
+- Net after interest = -7.5B (still negative but far better than -40B to -72B losses)
+
+**Why this is better than the Q5-Q8 approach (price 99, marketing 20B):**
+- Saving 18B on marketing directly adds 18B to profit
+- Raising price from 99 to 100 adds ~6.5B in revenue (at 6.5B baskets sold)
+- Combined improvement: ~24.5B per quarter vs the Q5-Q8 average
+- Q5-Q8 average profit was -16.4B/quarter. This strategy should yield approximately +8B/quarter improvement → ~+8B profit per quarter (before interest brings it to ~-8B, much better than -16B average)
+
+**Quarterly decision rules:**
+1. Price = 100 (adjust only if demand signals are extreme: below 5.5B → consider 99; above 7.5B → consider 101)
+2. Quantity = previous quarter's demand, adjusted toward 6.5B target, capped at 7.0B
+3. Marketing = 2,000,000,000 (fixed, never exceed 3B)
+4. If profit is positive for 2 consecutive quarters, consider testing price 101 with same volume
+5. If profit is below -20B for 2 consecutive quarters at this configuration, consider reducing production to 5.5B at price 101 (fewer units, higher margin, lower costs — test whether fixed costs dominate regardless of volume)
+
+**Key insight to remember:** The business has ~54B in fixed obligations (37.6B fixed cost + 16.2B interest) that must be covered every quarter regardless of operations. At price 100 with 6.5B sales, gross margin is only ~8-9B. The business barely breaks even at best. Every VND wasted on marketing or excess inventory directly deepens losses. The strategy must be surgical: maximize price within demand bounds, match production to demand exactly, and spend the absolute minimum on marketing.

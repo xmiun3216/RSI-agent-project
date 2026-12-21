@@ -1,0 +1,131 @@
+---
+
+## STRATEGY (Version 13)
+
+### Core Principles
+
+1. **Price at 102.** Confirmed across Q17-Q19: at price 102, demand ranged 3.5B-4.6B and profit averaged 9.1B per quarter (Q17: 11.5B, Q18: 9.3B, Q19: 6.4B). The 2-point premium over market adds ~8B revenue at 4B volume. Keep price 102 unless demand collapses below 3.2B.
+
+2. **Production cap at 4.0B — NEVER exceed this.** Q20 produced 4.5B, demand was only 3.5B, and the resulting 736M inventory caused a -55B loss. The marginal cost at 4.0B is ~85.6 VND, leaving ~16.4 VND margin per basket at price 102. At 4.3B, marginal cost is ~85.9 VND and margin is ~16.1 VND — barely different. The risk of overproduction at 4.3B is enormous; the revenue gain of 300M extra baskets is negligible. The 4.0B cap is the single most important rule.
+
+3. **Production = 85% of last quarter's demand, capped at 4.0B.** The 97% rule failed because demand is extremely volatile (Q18→Q19: +26%, Q19→Q20: -24%). A 15% buffer means that even if demand drops 15% next quarter, we still sell all production. The cost of underproduction (lost margin of ~16 VND/basket on unserved demand) is far smaller than the cost of overproduction (holding cost + 3% loss + potential massive inventory buildup).
+
+4. **Marketing at 3.6B.** No evidence it helps or hurts. Keep stable.
+
+5. **Inventory is poison.** Even 736M inventory caused a -55B quarter. Target zero inventory every quarter. It is better to leave 200M demand unserved (losing ~3.2B in potential revenue) than to build 200M inventory (costing holding + loss + potential cascading overproduction).
+
+### Pricing Rules
+
+- **Set price at 102.** This is the default.
+- **If demand falls below 3.2B at price 102**, lower price to 100 next quarter.
+- **If demand falls below 2.8B at price 100**, lower price to 98.
+- **If demand exceeds 4.5B at price 102 for two consecutive quarters**, raise price to 103.
+- **Never go above 104 or below 96.**
+
+### Production Rules (CRITICAL — THIS IS THE MOST IMPORTANT SECTION)
+
+- **HARD CAP: Production must NEVER exceed 4.0B under any circumstance.** This is absolute. No exceptions. No matter how high demand was last quarter.
+- **Base production = last quarter's actual demand × 0.85.** This 15% buffer protects against demand drops.
+- **If base production exceeds 4.0B, set production to 4.0B.**
+- **Floor production at 3.2B** (unless inventory exceeds 600M, in which case floor drops to 2.5B).
+- **If inventory at quarter start exceeds 300M**, subtract 300M from production target.
+- **If inventory at quarter start exceeds 600M**, subtract 600M from production target and set price to 100 to accelerate sales.
+- **If last quarter's demand was below 3.5B**, produce 3.2B (floor) unless inventory exceeds 600M.
+
+### Why 85% and Not 97%
+
+Demand volatility across Q17-Q20:
+- Q17: 3.97B → Q18: 3.68B (−7%)
+- Q18: 3.68B → Q19: 4.63B (+26%)
+- Q19: 4.63B → Q20: 3.50B (−24%)
+
+Average absolute change: ~19%. A 15% buffer means we underproduce when demand rises (losing some margin) but never overproduce when demand falls (avoiding catastrophic inventory). The math:
+
+- At 85% of 4.0B demand = 3.4B production. If demand stays at 4.0B, we sell 3.4B and leave 600M unserved. Lost margin: 600M × 16.4 = 9.8B.
+- At 97% of 4.0B demand = 3.88B production. If demand drops 24% to 3.04B, we sell 3.04B and hold 840M inventory. Holding cost: 840M × 0.406 = 341M. Loss: 840M × 3% × 102 = 2.6B. Plus the production cost of unsold baskets: 840M × 85.6 = 71.9B spent on baskets that generate no revenue this quarter. Total damage: ~75B.
+
+The asymmetry is clear: underproduction costs ~10B; overproduction costs ~75B. The 85% rule is far safer.
+
+### Marketing Rules
+
+- **Spend 3.6B VND per quarter.**
+- **Do not increase above 4.0B** unless demand drops below 3.0B and price is already at 100.
+- **Do not decrease below 3.0B.**
+
+### Inventory Management
+
+- **At the start of every quarter, check inventory level.**
+  - Inventory = 0: normal production rules apply.
+  - Inventory 1-300M: reduce production by 300M below normal target.
+  - Inventory 300M-600M: reduce production by 600M below normal target.
+  - Inventory > 600M: reduce production to 2.5B and set price to 100 to accelerate sales.
+- **Target: zero inventory at end of every quarter.** This is non-negotiable.
+
+### Profit Calculation at Price 102
+
+- At price 102 and 3.8B baskets sold:
+  - Revenue: 102 × 3.8B = 387.6B
+  - Production cost at 3.8B: 81.26 × 3.8B + 2.5 × 3.8B² / 4.64B ≈ 308.8B + 7.8B = 316.6B
+  - Marketing: 3.6B
+  - Fixed cost: 58.9B
+  - Gross profit: 387.6 - 316.6 - 3.6 - 58.9 = 8.5B
+  - After interest (1.67B) and tax: ~5.5B net
+
+- At price 102 and 3.4B baskets sold:
+  - Revenue: 102 × 3.4B = 346.8B
+  - Production cost at 3.4B: 81.26 × 3.4B + 2.5 × 3.4B² / 4.64B ≈ 276.3B + 6.2B = 282.5B
+  - Gross profit: 346.8 - 282.5 - 3.6 - 58.9 = 1.8B
+  - After interest and tax: ~0.1B net (barely breakeven)
+
+- At price 102 and 4.0B baskets sold (cap):
+  - Revenue: 102 × 4.0B = 408B
+  - Production cost at 4.0B: 81.26 × 4.0B + 2.5 × 4.0B² / 4.64B ≈ 325.0B + 8.6B = 333.6B
+  - Gross profit: 408 - 333.6 - 3.6 - 58.9 = 11.9B
+  - After interest and tax: ~8.2B net
+
+### Break-Even Analysis at Price 102
+
+- Break-even volume: approximately 3.3B baskets at price 102.
+- At 85% production rule, if last quarter's demand was 3.9B, we produce 3.31B — right at break-even. This is acceptable because we avoid the risk of overproduction.
+- If demand is consistently below 3.9B, we should consider lowering price to 100 to boost volume above break-even.
+
+### Key Insight: Why 85% Now
+
+Version 12 used 97% of last quarter's demand. This worked well in Q17-Q19 when demand was relatively stable (3.5B-4.6B range, no single-quarter drop exceeding 7%). But Q20 proved that demand can drop 24% in a single quarter. At 97% production, a 24% demand drop means producing 4.5B when only 3.5B sells — a 1B inventory buildup that caused a -55B loss.
+
+The 85% rule sacrifices some upside (we might leave 500M-600M demand unserved in high-demand quarters) but eliminates the catastrophic downside. Given that:
+- Lost margin on 500M unserved baskets: ~8B
+- Potential loss from 700M+ inventory: ~55B
+
+The expected value strongly favors the conservative 85% approach.
+
+### What We've Learned
+
+- Demand at price 102 is volatile: ranged 3.5B-4.6B across Q17-Q20.
+- Price 102 adds ~8B revenue vs price 100 at similar volume — confirmed profitable.
+- Production above 4.0B is extremely dangerous. Q20's -55B loss at 4.5B production proves this.
+- The 97% production rule has no safety margin against demand drops. 85% provides adequate protection.
+- Marketing at 3.6B has no measurable impact on demand. Keep it.
+- Fixed cost of 58.9B requires ~3.3B baskets at price 102 to break even.
+- Inventory holding cost is trivial per basket but the production cost of unsold baskets is enormous (85+ VND per basket with no revenue).
+- Demand volatility averages ~19% quarter-to-quarter. A 15% buffer is the minimum safe level.
+- The market price index has been stable at 101.0-101.7. Our price of 102 is only 0.3-1.0 points above market.
+
+### Decision Tree for Each Quarter
+
+1. Check inventory level → determine production adjustment.
+2. Check last quarter's actual demand → set base production at 85% of that demand.
+3. Apply inventory adjustment (subtract 300M if inventory > 300M, etc.).
+4. **Cap production at 4.0B. This is absolute.** Floor at 3.2B (or 2.5B if inventory > 600M).
+5. Set price at 102 (or adjust per pricing rules).
+6. Set marketing at 3.6B.
+7. Execute.
+
+### Monitoring
+
+- **Every quarter, compare actual demand to production.** If demand > production by more than 500M, we underproduced significantly. Consider raising to 90% of demand next quarter (but never above 4.0B cap).
+- **If demand < production by more than 200M**, we overproduced. Reduce production by the excess next quarter.
+- **Track inventory.** If inventory exceeds 300M at any point, immediately reduce production next quarter.
+- **Watch market price index.** If it drops below 99, consider matching at 100.
+- **If profit is negative for any quarter**, immediately cut production to 3.2B and price to 100 next quarter.
+- **If demand exceeds 4.5B**, do NOT increase production above 4.0B. The risk is not worth it. Accept the lost sales.

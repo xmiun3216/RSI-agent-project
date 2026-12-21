@@ -1,0 +1,22 @@
+STRATEGY:
+
+PRICE: Set price at 100. Rationale: In Q8 at price 97, demand was 20.3B which exceeded our capacity of 20.25B. This means we are capacity-constrained and should raise price until demand falls to capacity. At 100, margin is approximately 12.27 VND per basket (100 - 87.73 avg cost at full capacity), yielding ~248B gross revenue minus 118B fixed costs = ~130B profit before marketing and interest. Even if demand drops to 19B at price 100, we still sell 19B baskets at 12.27 margin = 233B gross - 118B fixed = 115B profit, which exceeds the 67B we earned at price 97. The key insight: we are capacity-constrained at prices up to 97, so we should push price higher.
+
+QUANTITY: Produce at full capacity (20250967164 baskets). Since demand at 97 exceeded capacity, and even at 100 demand likely remains near or above capacity given competitors are pricing at 94-100, producing at full capacity maximizes revenue per quarter. The marginal cost at full capacity is 90.23, well below price 100.
+
+MARKETING: Set marketing to 0. Evidence across Q5-Q8 shows marketing has negligible impact on demand. In Q6 with 0 marketing, demand was 25.1B at price 92. In Q8 with 2B marketing at price 97, demand was 20.3B. The demand difference is driven by price, not marketing. Marketing spend destroys profit with no measurable demand benefit. Save every VND.
+
+ADJUSTMENT RULES:
+- If demand drops below 18B at price 100, lower price to 98 next quarter.
+- If demand is between 18B and 20B at price 100, hold price at 100 (we're still selling most of capacity at excellent margins).
+- If demand exceeds 20B at price 100, raise price to 102 next quarter.
+- If competitors raise prices above 100, hold at 100 or raise to 102.
+- Never go below price 96 - that is the minimum for positive profit given our cost structure.
+- Monitor equity: if equity drops below 4900B, be more conservative on pricing (drop to 97-98).
+
+KEY FORMULAS TO REMEMBER:
+- Average cost at full capacity: ~87.73 VND/basket
+- Margin at price P: P - 87.73 per basket
+- Gross profit: margin × 20.25B - 118B fixed - marketing
+- At price 100: ~130B profit. At price 97: ~70B. At price 95: ~29B. At price 92: negative.
+- We are capacity-constrained whenever demand > 20.25B. In that regime, higher price always beats lower price.

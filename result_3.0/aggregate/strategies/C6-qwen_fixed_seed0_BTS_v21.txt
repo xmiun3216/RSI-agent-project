@@ -1,0 +1,49 @@
+---
+
+**STRATEGY:**
+
+**Price: 100**
+Price 100 remains optimal. Across Q16-Q28, demand at 100 averaged ~6.3B. At 101, demand collapsed to 4.9B (Q20). At 102, demand was volatile and low. The 1-2 VND margin gain at higher prices cannot compensate for 1-2B lost volume. Stay at 100.
+
+**Quantity: 6,500,000,000 (base), adjusted by rules below**
+
+The core insight from 28 quarters: demand at price 100 ranges from 5.5B to 7.2B, averaging ~6.3B. Under version 17, we produced 5.0-6.0B and consistently left 10% of demand unserved. Each unsold basket represents ~5.5 VND of lost margin. Producing 6.5B instead of 5.5B captures an additional ~1.0B in sales at MC ≈ 94.80, yielding ~5.20 VND margin per basket = ~5.2B additional gross profit per quarter. The risk of overproduction is managed by the rules below.
+
+**Production adjustment rules (apply in order, first match wins):**
+
+1. **If inventory > 500M at quarter start:** Produce 5.5B. This draws down excess stock while still producing enough to cover most demand. Do NOT produce below 5.5B unless rule 6 applies.
+2. **If inventory is 200M–500M at quarter start:** Produce 6.0B. This maintains steady state and gradually builds buffer.
+3. **If inventory < 200M at quarter start AND last quarter's demand was ≥ 6.0B:** Produce 6.5B. Strong demand signal justifies higher production.
+4. **If inventory < 200M at quarter start AND last quarter's demand was 5.5B–6.0B:** Produce 6.0B. Moderate demand—stay at previous base level.
+5. **If inventory < 200M at quarter start AND last quarter's demand was < 5.5B:** Produce 5.5B. Weak demand signal—reduce production to avoid overproduction.
+6. **If profit was negative last quarter:** Reduce production by 500M from whatever the above rules suggest. This prevents the Q24/Q27 spiral.
+7. **NEVER produce above 7.0B** under any circumstances.
+8. **If demand falls below 5.5B at price 100 for 2 consecutive quarters:** Lower price to 98 next quarter.
+
+**Marketing: 0**
+No evidence of positive ROI in 28 quarters. Keep at zero. Revisit only after 4+ consecutive profitable quarters with profit > 50B each.
+
+**Why 6.5B base improves on 5.5B base:**
+
+The Q24 disaster (-80.8B) was caused by producing 6.5B when demand was only 5.46B—a 1.04B overproduction. But Q24 was an outlier: demand had dropped sharply from 6.66B (Q23). In the other 3 quarters of this cycle (Q25-Q28), demand was 6.92B, 6.48B, 5.51B, and 7.17B—averaging 6.52B. At 6.5B production with zero inventory, we'd sell 6.5B out of 6.52B average demand—nearly perfect. The rules above prevent the Q24 scenario by reducing production when demand signals are weak (rule 5) and when inventory is high (rule 1).
+
+**Profit math at 6.5B production:**
+- MC at 6.5B ≈ 94.80 VND/basket
+- Margin at price 100 ≈ 5.20 VND/basket
+- If we sell 6.5B: gross margin ≈ 33.8B, minus fixed 37.6B = -3.8B operating
+- But with inventory drawdown or demand exceeding production, we sell more: at 6.8B sales, gross margin ≈ 35.4B
+- The key: every additional basket sold beyond 6.5B (from inventory) adds 5.20 VND margin with ZERO additional production cost
+- At 5.5B production, we sell ~5.5-6.0B. At 6.5B production, we sell ~6.5-7.0B. That's 1.0B more baskets × 5.20 VND = 5.2B more profit per quarter.
+
+**Risk management:**
+- The 500M inventory threshold (rule 1) prevents accumulation. At 6.5B production, if demand drops to 5.5B, we create 1.0B inventory. Next quarter, rule 1 kicks in and we produce only 5.5B, selling from the 1.0B buffer. Holding cost on 1.0B ≈ 452M VND + 3% spoilage ≈ 30M baskets. Total cost of one bad quarter ≈ 5.2B lost margin + 0.5B holding = 5.7B. But the 3 good quarters at 6.5B production earn 5.2B × 3 = 15.6B extra. Net gain: +9.9B over 4 quarters.
+- Rule 6 (reduce by 500M after negative profit) provides an additional safety net.
+- Rule 5 (reduce to 5.5B when demand < 5.5B) prevents the Q24 scenario proactively.
+
+**Key principles:**
+- Production should track demand, not just inventory. Use last quarter's demand as the signal.
+- Price 100 generates 5.5-7.2B demand reliably. Higher prices destroy demand.
+- Inventory is a buffer, not a target. Keep it between 0-500M ideally.
+- The breakeven at price 100 with 6.5B production requires ~7.2B total sales. With inventory drawdown from a prior quarter's surplus, this is achievable in most quarters.
+- Better to produce 6.5B and miss 0-500M of demand (stockout) than to produce 5.5B and miss 1.0B of demand. Stockouts at 6.5B cost ~2.6B in lost margin; stockouts at 5.5B cost ~5.2B.
+- Fixed cost is 37.6B/quarter. Interest is 16.2B/quarter. Total fixed obligations ~53.8B. At 6.5B production and 6.5B sales, gross margin ≈ 5.20 × 6.5B ≈ 33.8B—tight but positive when combined with inventory drawdown revenue and demand exceeding production.

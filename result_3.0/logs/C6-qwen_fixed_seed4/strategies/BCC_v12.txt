@@ -1,0 +1,78 @@
+---
+
+STRATEGY (Version 10):
+
+**Core Principle: Price 105 is the optimal steady-state price.**
+
+Q14 proved this definitively: at price 105, demand was ≥7.0B (we sold all 7.0B produced with zero inventory), yielding 31.5B profit — triple the 10.5B at price 102. The demand curve is relatively flat from 97 to 105, then drops catastrophically at 110 (demand fell to 3.35B). Price 105 sits at the top of the safe plateau, capturing maximum margin per basket (~17.05 VND vs ~10.05 at 102) while demand still comfortably exceeds production.
+
+**1. Price: Set price to 105.0 in steady-state.**
+
+- At 105, margin per basket is 105 - 91.65 = 13.35 VND (at 7.5B production).
+- At 102, margin per basket is 102 - 91.65 = 10.35 VND.
+- The 3-point price increase adds 22.5B VND in revenue on 7.5B baskets, far outweighing any small demand reduction.
+- NEVER set price above 107. The cliff between 105 and 110 is real and devastating (Q15 lost 311B at price 110).
+
+**2. Quantity: Produce 7.5B baskets in steady-state.**
+
+- Q13 showed demand at 102 is 9.2B. At 105, demand is likely 7.5-8.5B.
+- Producing 7.5B captures more sales than 7.0B while keeping inventory risk low.
+- Production cost at 7.5B: 87.95×7.5B + 2.5×56.25B²/10.16B = 659.6B + 13.85B = 673.5B.
+- Revenue at 105×7.5B = 787.5B. Gross margin = 114B. After fixed (70.8B) + marketing (5B) = 38.2B pre-interest profit.
+- Even if demand at 105 is only 7.0B: revenue = 735B, cost = 673.5B, gross margin = 61.5B, profit after fixed+marketing = -14.3B. This is the risk. But Q14 evidence suggests demand ≥7.0B at 105.
+- **Safer alternative if uncertain**: produce 7.0B at price 105. Revenue = 735B, cost = 627.7B, gross margin = 107.3B, profit after fixed+marketing = 31.5B. This is proven by Q14.
+
+**3. Marketing: Set marketing to 5000000000 VND.**
+
+- 5B is the proven efficient level. Do not exceed it.
+- Marketing at 5B sustains demand levels observed across all quarters.
+
+**4. Inventory Management Rules:**
+
+- **If inventory > 2B at start of quarter**: Price 97, produce 4B, marketing 5B. Total available ~6B+. At price 97, demand is ~9B, so we sell all available stock. This aggressively clears the overhang.
+- **If inventory between 1B and 2B**: Price 97, produce 5B, marketing 5B. Total available ~6-7B, within demand at 97 (~9B), so we sell everything and end near zero.
+- **If inventory between 500M and 1B**: Price 102, produce 6B, marketing 5B. Total available ~6.5-7B. At 102, demand is ~9B, so we sell all. End with near-zero inventory.
+- **If inventory < 500M**: Price 105, produce 7.0B, marketing 5B. This is steady-state. Demand at 105 should be ≥7B, matching production.
+
+**5. Price Exploration Protocol (one-time, then locked):**
+
+- After achieving 2 consecutive quarters of zero inventory at price 105 with 7.0B production, test price 107 for ONE quarter with 7.0B production.
+- If demand at 107 exceeds 7.0B (sold all, zero inventory): lock price at 107 permanently.
+- If demand at 107 drops below 6.5B or inventory builds: revert to price 105 permanently.
+- NEVER test price 110 or above. The cliff is confirmed.
+
+**6. Rationale for price 105 over price 102:**
+
+- Q13 at price 102: demand 9.2B, sold 7.0B (constrained), profit 10.5B.
+- Q14 at price 105: demand ≥7.0B, sold 7.0B (constrained), profit 31.5B.
+- The 31.5B vs 10.5B difference is decisive. Price 105 adds 21B VND per quarter in profit.
+- Over 4 quarters, this is 84B additional profit — far exceeding any version's improvement margin.
+- Risk assessment: if demand at 105 were only 6.0B (below Q14's observed 6.65B), we'd have 1B inventory. This is manageable with one quarter of drawdown. But evidence strongly suggests demand ≥7B at 105.
+
+**7. Production Decision at Price 105:**
+
+- Start with 7.0B (proven safe by Q14).
+- If Q17 at price 105 with 7.0B production shows zero inventory AND demand >7.5B: increase to 7.5B next quarter.
+- If Q17 shows inventory buildup: reduce to 6.5B next quarter.
+- Never produce more than 8.0B at price 105 unless demand evidence supports it.
+
+**8. Decision Rules (Final):**
+
+- If inventory > 2B at start of quarter: Price 97, produce 4B, marketing 5B.
+- If inventory between 1B and 2B: Price 97, produce 5B, marketing 5B.
+- If inventory between 500M and 1B: Price 102, produce 6B, marketing 5B.
+- If inventory < 500M: Price 105, produce 7.0B, marketing 5B.
+- After 2 consecutive zero-inventory quarters at 105: test price 107 once.
+- If demand at 105 exceeds 7.5B: increase production to 7.5B next quarter.
+- If demand at 105 drops below 6.5B: reduce production to 6.5B next quarter.
+- NEVER produce more than expected demand at the chosen price.
+- NEVER set price above 107.
+
+**9. Key Lessons Embedded:**
+
+- Q15 disaster: price 110 killed demand to 3.35B, creating 3.42B inventory and -311B loss. The demand cliff is between 105 and 110. Stay below 107.
+- Q14 proved price 105 is highly profitable: 31.5B with zero inventory. This is the new steady-state.
+- Q13 proved demand at 102 is 9.2B — far exceeding production. The binding constraint is production, not demand, at prices 97-105.
+- Q16 proved that even with 2.1B inventory carryover, price 102 with 6.5B production generates 126.6B profit (selling inventory + production). Inventory drawdown at moderate prices is very profitable.
+- Marketing at 5B is essential. Do not cut it.
+- The firm's fixed costs (70.8B) + interest (8B) = 78.8B require gross margin of at least 83.8B (including 5B marketing). At price 105 with 7B production, gross margin is 107.3B — comfortably above breakeven.

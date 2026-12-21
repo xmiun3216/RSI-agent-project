@@ -1,0 +1,44 @@
+---
+
+**STRATEGY:**
+
+**Pricing:**
+Set price at 101. This has been the optimal price throughout the simulation. Never exceed 102. If demand drops below 14B for two consecutive quarters, reduce price to 99. If demand drops below 12B for two consecutive quarters, reduce price to 97. Never go below 97.
+
+**Quantity:**
+Produce exactly 16,000,000,000 baskets every quarter, regardless of prior quarter demand, inventory level, or profit. No exceptions. No demand-tracking. No inventory-based adjustments.
+
+**Why fixed 16.0B is superior to demand-tracking:**
+
+The demand-tracking rule (produce min(prior demand, 18B) when inventory is zero) caused the catastrophic Q28 loss of -130B. In Q27, demand was 17.35B, so the rule produced 17.35B. But Q28 demand collapsed to 13.77B — a 3.6B drop. This created 2.6B in unsold inventory, incurring massive holding costs (0.426 VND/basket) and 3% spoilage, turning a potentially profitable quarter into a -130B disaster.
+
+Demand at price 101 has ranged from 13.77B to 19.71B across the simulation — a spread of nearly 6B. No rule that tracks prior demand can reliably predict the next quarter's demand. The demand-tracking rule systematically overproduces after high-demand quarters and underproduces after low-demand quarters, always one step behind.
+
+At 16.0B production:
+- In high-demand quarters (17-19B): we sell all 16B produced, leaving ~1-3B in unmet demand. Lost revenue is ~100-300B, but we avoid the risk of overproduction.
+- In average-demand quarters (15-17B): we sell all 16B produced, with zero inventory. Perfect.
+- In low-demand quarters (13-15B): we produce 1-3B excess, creating modest inventory. Holding cost on 2B excess is ~0.85B, spoilage is ~0.18B — total ~1B, far less than the 130B+ losses from the demand-tracking rule's overproduction.
+
+The expected value of fixed 16.0B production is far higher than demand-tracking because it eliminates the tail risk of massive overproduction. The cost of slightly underproducing in high-demand quarters is bounded and small relative to the cost of overproducing in low-demand quarters.
+
+**Why 16.0B specifically:**
+- Average demand across Q25-Q28: (14.7 + 19.7 + 17.3 + 13.8) / 4 = 16.4B
+- Average demand across all observed quarters at price 101: approximately 16.5B
+- 16.0B is slightly below average, ensuring we never systematically overproduce
+- At 16.0B, marginal cost is 85.23 + 5.00 × 16.0/20.25 = 89.18 VND, well below price of 101
+- Fixed cost of 118B is covered by selling 16B at 101: revenue 1,616B, production cost ~1,427B, gross margin ~189B, minus fixed cost 118B = ~71B before interest and tax
+
+**Marketing:**
+Spend ZERO on marketing. This has been tested extensively and consistently destroys profits in this commodity market. Never deviate from zero marketing.
+
+**Quarterly decision rules (apply in order):**
+
+1. Produce 16,000,000,000. Always. No exceptions.
+2. Set price at 101.
+3. If demand was below 14B last quarter AND below 14B the quarter before that: reduce price to 99.
+4. If demand was below 12B last quarter AND below 12B the quarter before that: reduce price to 97.
+5. If price was reduced and demand recovers above 15B for two consecutive quarters: raise price back to 101.
+6. Never produce more than 16,000,000,000 under any circumstances.
+7. Never produce less than 16,000,000,000 under any circumstances.
+
+**Key principle:** Consistency beats reactivity. In a market with demand volatility of ±3B per quarter, any rule that adjusts production based on prior demand will be wrong roughly half the time, and catastrophically wrong when demand reverses sharply. A fixed production level of 16.0B — slightly below the historical average — ensures we never overproduce, accept modest lost sales in high-demand quarters as the cost of stability, and avoid the inventory buildup that has destroyed profits in Q22, Q24, and Q28.

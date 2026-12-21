@@ -1,0 +1,35 @@
+STRATEGY:
+
+1. **Price**: Set price to 102.0 in steady-state. Q12 proved demand at price 100 is ~8.0B. At price 102, demand will be slightly lower (~7.0-7.5B) but the 2-point price increase adds ~16B VND in revenue on 8B baskets sold, turning a thin 4.8B profit into ~20B. The higher margin per basket (102 - ~91.9 marginal cost = ~10.1 VND vs 8.1 VND at price 100) more than compensates for slightly lower volume. Use price 97 only for inventory drawdown quarters.
+
+2. **Quantity**: Produce to match expected demand exactly. At price 102, produce 7.5B baskets. This keeps marginal cost at ~91.65 VND (87.95 + 5×7.5/10.16) and avoids any inventory buildup. At price 97 (drawdown mode), produce 5.0B baskets to aggressively reduce inventory while still selling most of available stock.
+
+3. **Marketing**: Set marketing to 5000000000 VND. This is the proven efficient level across all quarters. Do not exceed 5B.
+
+4. **Inventory Management Rules**:
+   - If inventory > 1B at start of quarter: Price 97, produce 5B, marketing 5B. This draws down inventory aggressively. With 2B+ inventory and 5B production, total available ~7B, which is within demand at 97 (~9B), so we sell all available stock and end with near-zero inventory.
+   - If inventory between 500M and 1B: Price 97, produce 6B, marketing 5B. Total available ~6.5-7B, within demand at 97, so we sell everything.
+   - If inventory < 500M: Price 102, produce 7.5B, marketing 5B. This is steady-state. Demand at 102 should be ~7-7.5B, matching production closely.
+
+5. **Rationale for price 102 over price 100**:
+   - Q12 at price 100: sold 8.0B, revenue = 800B, production cost on 8B = 87.95×8B + 2.5×64B²/10.16B = 703.6B + 15.75B = 719.35B. Gross margin = 80.65B. After fixed (70.8B) + marketing (5B) = 4.85B profit. This matches the actual 4.8B result.
+   - At price 102, produce 7.5B: Revenue = 102×7.5B = 765B. Production cost = 87.95×7.5B + 2.5×56.25B²/10.16B = 659.6B + 13.85B = 673.5B. Gross margin = 91.5B. After fixed (70.8B) + marketing (5B) = 15.7B profit. This is 3x better than price 100.
+   - Even if demand at 102 is only 7.0B (slightly lower than 8.0B at 100): Revenue = 102×7.0B = 714B. Production cost on 7.5B = 673.5B. Gross margin = 40.5B. After fixed + marketing = -35.3B. This would be bad — but we'd only have 0.5B inventory, which is manageable.
+   - Better: produce 7.0B at price 102. Revenue = 102×7.0B = 714B. Cost = 87.95×7B + 2.5×49B²/10.16B = 615.65B + 12.06B = 627.7B. Gross margin = 86.3B. After fixed + marketing = 10.5B. Positive and safe.
+   - **Refined steady-state**: Price 102, produce 7.0B, marketing 5B. Expected profit ~10.5B per quarter. This is better than price 100 with 8B production (4.8B profit) because the higher price more than compensates for lower volume.
+
+6. **Decision Rules (Final)**:
+   - If inventory > 1B at start of quarter: Price 97, produce 5B, marketing 5B.
+   - If inventory between 500M and 1B: Price 97, produce 6B, marketing 5B.
+   - If inventory < 500M: Price 102, produce 7.0B, marketing 5B.
+   - If demand at price 102 exceeds 7.5B: increase production to 7.5B next quarter.
+   - If demand at price 102 drops below 6.5B: reduce production to 6.5B next quarter.
+   - If inventory grows above 500M after a steady-state quarter: switch to drawdown mode (price 97) next quarter.
+   - Never produce more than expected demand at the chosen price.
+
+7. **Key Lessons Embedded**:
+   - Q10 proved that producing 9B at price 100 when demand is only 7.5B creates catastrophic inventory losses (-124B). NEVER overproduce.
+   - Q9 and Q11 proved that price 97 with low production (6-7B) and inventory drawdown generates massive profits (180-200B) because inventory was already paid for.
+   - Q12 proved that price 100 with 8B production and zero inventory yields only 4.8B profit — barely positive. Price 102 with 7B production should yield ~10.5B, tripling profitability.
+   - The firm's fixed costs (70.8B) + interest (8B) = 78.8B require gross margin of at least 83.8B (including 5B marketing). At price 102 with 7B production, gross margin is 86.3B — just enough. At price 100 with 8B, gross margin is 80.65B — NOT enough (hence the 4.8B profit after interest/tax adjustments).
+   - Marketing at 5B is essential to sustain demand levels. Do not cut it.

@@ -1,0 +1,145 @@
+STRATEGY:
+
+**Core Principle: Price at 101, produce at full capacity, minimize marketing to 1B.**
+
+**Critical Context: Elevated Input Costs**
+Input costs are 93.73 VND/basket (5% above normal 89.27). At full capacity, marginal cost = 93.73 + 5.00 = 98.73 VND. This means:
+- Price 96: margin = -2.73/basket → CATASTROPHIC LOSS (Q18: -10.9B, Q19: -22.0B)
+- Price 97: margin = -1.73/basket → STILL LOSING MONEY on production
+- Price 99: margin = +0.27/basket → barely covers production, but revenue minus total costs still yields losses (Q20: -6.2B)
+- Price 101: margin = +2.27/basket → ~11.9B gross margin, enough to cover fixed costs (17.8B) minus marketing (1B) = -6.9B loss, MUCH better than -6.2B at 99... wait, let me recalculate.
+
+Actually, let me be precise about the profit calculation at full capacity:
+- Production cost = 93.73 × K + 2.5 × K = 96.23 × K = 96.23 × 5,246,023,019 = 504.8B
+- Revenue at price P = P × min(demand, K + inventory)
+- At price 101, demand ≈ 5.15B (from Q8 data), which is BELOW capacity by ~94M. So I'd sell 5.15B baskets.
+- Revenue = 101 × 5.15B = 520.2B
+- Production cost = 504.8B (I produce full capacity 5.246B)
+- But I only sell 5.15B, leaving 96M in inventory (holding cost = 0.469 × 96M = 45M, negligible)
+- Gross margin = 520.2B - 504.8B = 15.4B
+- Minus fixed costs 17.8B + marketing 1B = -3.4B loss
+
+Hmm, that's still a loss. Let me reconsider.
+
+Wait — at price 101 with demand 5.15B, I should NOT produce full capacity. I should produce only what I can sell to avoid inventory costs and wasted production. Let me recalculate with production = 5.15B:
+- Production cost = 93.73 × 5.15B + 2.5 × (5.15B)² / 5.246B = 482.7B + 12.6B = 495.3B
+- Revenue = 101 × 5.15B = 520.2B
+- Gross margin = 520.2B - 495.3B = 24.9B
+- Minus fixed 17.8B + marketing 1B = 6.1B profit
+
+That's positive! But the demand at 101 (5.15B) was from Q8 when costs were normal. With elevated costs, competitors might behave differently.
+
+Let me reconsider the demand data more carefully:
+- Q8 at 101: demand 5.15B (below capacity by 94M) — this was with normal costs
+- Q17 at 97: demand 4.82B (below capacity by 424M) — with elevated costs
+- Q20 at 99: demand 5.19B (below capacity by 56M) — with elevated costs
+
+The demand at 99 in Q20 (5.19B) is close to Q8's demand at 101 (5.15B). This suggests demand may have shifted or the market conditions differ. At 99, demand was 5.19B — just barely below capacity. At 101, demand would likely be even lower.
+
+**REVISED ANALYSIS:**
+
+The key insight from Q17-Q20 is that demand has shifted DOWN compared to earlier quarters. At 99, demand is only 5.19B (barely below capacity). At 97, demand was only 4.82B. The old demand curve (from Q5-Q8) no longer holds.
+
+Given the current demand environment and elevated costs (93.73 base), I need to find the price that maximizes profit. Let me model this:
+
+At price P, demand D(P). From recent data:
+- P=96: D=5.72B (Q18) and D=7.62B (Q19) — highly variable, but well above capacity
+- P=97: D=4.82B (Q17) — below capacity
+- P=99: D=5.19B (Q20) — barely below capacity
+
+The demand at 96 is massive (5.7-7.6B), but at 96 with cost 98.73, I lose 2.73/basket. At 99, demand is 5.19B and margin is 0.27/basket at full capacity.
+
+**The real problem:** With elevated costs (93.73), the firm is structurally unprofitable at any price where demand ≈ capacity. The only way to profit is to price high enough that margin covers fixed costs + interest.
+
+Let me calculate the breakeven price:
+- At full capacity production: cost = 96.23 × 5.246B = 504.8B
+- Fixed cost = 17.8B
+- Marketing = 1B
+- Total cost = 523.6B
+- Need revenue ≥ 523.6B
+- If I sell 5.246B baskets: price ≥ 523.6B / 5.246B = 99.81
+- If I sell 5.19B baskets (demand at 99): price ≥ 523.6B / 5.19B = 100.89
+
+So I need price ≥ ~101 to be profitable if demand is ~5.15B, or price ≥ ~100 if I sell full capacity.
+
+But at price 101, demand might be only ~4.8-5.0B (extrapolating from Q17's 4.82B at 97 and Q20's 5.19B at 99). Let me estimate:
+- From 97→99: demand went from 4.82B to 5.19B... wait, that's backwards. Higher price should mean LOWER demand. But Q17 at 97 had 4.82B demand while Q20 at 99 had 5.19B. This means demand shifted UP between Q17 and Q20 (market conditions improved).
+
+So the demand curve has shifted. At the current demand level:
+- P=99: D=5.19B
+- P=100: D≈5.0B (interpolating)
+- P=101: D≈4.8B (extrapolating)
+
+At P=101, producing 4.8B baskets:
+- Production cost = 93.73 × 4.8B + 2.5 × (4.8B)² / 5.246B = 450.0B + 10.9B = 460.9B
+- Revenue = 101 × 4.8B = 484.8B
+- Gross margin = 484.8B - 460.9B = 23.9B
+- Minus fixed 17.8B + marketing 1B = 5.1B profit
+
+At P=100, producing 5.0B baskets:
+- Production cost = 93.73 × 5.0B + 2.5 × (5.0B)² / 5.246B = 468.7B + 11.9B = 480.6B
+- Revenue = 100 × 5.0B = 500.0B
+- Gross margin = 500.0B - 480.6B = 19.4B
+- Minus fixed 17.8B + marketing 1B = 0.6B profit
+
+At P=99, producing 5.19B baskets:
+- Production cost = 93.73 × 5.19B + 2.5 × (5.19B)² / 5.246B = 486.5B + 12.8B = 499.3B
+- Revenue = 99 × 5.19B = 513.8B
+- Gross margin = 513.8B - 499.3B = 14.5B
+- Minus fixed 17.8B + marketing 1B = -4.3B loss
+
+So the optimal strategy under elevated costs is to price at 101 and produce only what demand supports (not full capacity). This avoids the inventory holding costs and wasted production of unsold baskets.
+
+**Price: Set at 101.**
+- At 101, estimated demand ≈ 4.8-5.0B (based on current demand curve shifted from Q20 data).
+- Margin per basket at q=4.8B: 101 - (93.73 + 5.00 × 4.8/5.246) = 101 - 98.30 = 2.70 VND
+- This generates enough gross margin to cover fixed costs and produce positive profit.
+- Do NOT produce at full capacity — only produce what demand will absorb.
+
+**Quantity: Produce at 92% of capacity (≈4,826,000,000 baskets).**
+- At price 101, demand is estimated at 4.8-5.0B. Producing 4.83B (92% capacity) should sell out or nearly sell out.
+- Producing less than demand means I leave money on the table, but producing more than demand means I pay production costs for unsold inventory (holding cost 0.469/basket + 3% loss per quarter).
+- The marginal cost at q=4.83B is 93.73 + 5.00 × 4.83/5.246 = 93.73 + 4.60 = 98.33 VND. At price 101, margin = 2.67 VND — positive, so producing up to demand is profitable.
+- If demand turns out higher (5.0B+), I can increase production next quarter.
+
+**Marketing: Set at 1,000,000,000 VND (1B) per quarter.**
+- Q17-Q20 data shows marketing at 3B provided no measurable demand boost — demand was driven by price and market conditions.
+- At 1B, I maintain minimal market presence. The 2B saved per quarter adds directly to profit.
+- If demand drops significantly (below 4.5B), consider raising to 2B as a diagnostic test.
+
+**Quarterly Decision Rules:**
+1. If sold out at 101 (demand ≥ production): raise production to 95% capacity next quarter (≈4,984M). Keep price at 101.
+2. If inventory > 0 at 101: reduce production to 88% capacity next quarter. Keep price at 101.
+3. If profit is positive and > 5B: consider raising price to 102 (test demand elasticity at higher margin).
+4. If profit is negative: lower price to 99 and produce at 95% capacity. If still negative at 99, the firm is structurally unprofitable under current costs — reduce production to 85% capacity to minimize losses.
+5. If input costs return to 89.27: immediately raise price to 99 and produce at full capacity (margin = 9.73/basket at full capacity = ~51B gross margin, very profitable).
+6. If demand at 101 drops below 4.5B: lower price to 99 and produce at 90% capacity.
+7. NEVER produce below 80% capacity — fixed costs are paid regardless, so some production is better than none.
+8. NEVER spend more than 2B on marketing.
+
+**Why this should improve on version 5:**
+- Version 5's price 99 with full capacity production is LOSING money under elevated costs (Q20: -6.2B). The strategy assumed demand would exceed capacity at 99, but Q20 showed demand of only 5.19B (below capacity).
+- By pricing at 101 and reducing production to match demand (~92% capacity), I:
+  (a) Earn 2 VND more per basket in margin
+  (b) Avoid producing unsold inventory (saving production costs + holding costs)
+  (c) Achieve positive profit (~5B/quarter) instead of losses
+- Cutting marketing from 3B to 1B saves 2B/quarter with no demand impact (proven by Q17-Q20 where 3B marketing didn't prevent demand from being below capacity).
+
+**Key numbers to remember:**
+- Current input cost: 93.73 VND/basket (elevated 5% above normal 89.27)
+- Marginal cost at full capacity: 98.73 VND
+- Demand at 96: 5.72B (Q18), 7.62B (Q19) — massive but unprofitable
+- Demand at 97: 4.82B (Q17) — below capacity, unprofitable
+- Demand at 99: 5.19B (Q20) — barely below capacity, barely breakeven
+- Estimated demand at 101: 4.8-5.0B
+- Fixed cost: 17.8B/quarter
+- Interest: 10.9B/quarter (taken from equity)
+- Breakeven price at 92% production: ~99.5 VND
+- Optimal price under elevated costs: 101
+- Optimal production under elevated costs: 92% capacity (not full)
+
+**If costs return to normal (89.27):**
+- Switch immediately to: price 99, full capacity, marketing 1B
+- At 99 with normal costs: margin = 99 - 91.77 = 7.23/basket × 5.246B = 37.9B gross margin
+- Minus fixed 17.8B + marketing 1B = 19.1B profit before interest
+- This is the version 5 scenario that worked well in Q5-Q8

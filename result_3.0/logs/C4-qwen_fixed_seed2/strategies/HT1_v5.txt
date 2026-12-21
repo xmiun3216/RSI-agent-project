@@ -1,0 +1,26 @@
+STRATEGY:
+
+**Price:**
+- If the market price index from the last quarter was 99.0 or above, set price = 100.
+- If the market price index dropped below 99.0, set price = 98.
+- Never go below 95 or above 105 unless there is strong evidence of a major market shift.
+
+**Quantity:**
+- Estimate expected demand using a weighted moving average: 0.6 × (last quarter's demand) + 0.3 × (two quarters ago's demand) + 0.1 × (three quarters ago's demand). If fewer than three quarters of data exist, use the simple average of available quarters.
+- Target production = estimated demand minus 1,000,000,000 (1B baskets). This buffer ensures inventory trends toward zero rather than accumulating.
+- Never produce more than 95% of capacity K.
+- Never produce less than 15,000,000,000 (15B baskets) unless inventory exceeds 3B.
+- If inventory from last quarter exceeds 2B, reduce production further by 500M to 1B additional baskets to draw it down.
+- If projected inventory (last quarter's inventory + production − estimated demand) would exceed 1.5B, cut production to bring projected inventory to 1.5B or below.
+- Never let inventory grow beyond 2B baskets under any circumstance.
+
+**Marketing:**
+- Set marketing = 0. Across all quarters tested, marketing spend showed no clear positive effect on demand relative to market-wide trends. Avoid spending on marketing until evidence shows it lifts demand above what the market trend alone would predict.
+
+**Rationale:**
+- The single biggest profit killer is excess inventory. Q8 produced 20B against demand of 16.6B, creating 2.7B inventory and a -146B loss. Q6 produced 18.5B against demand of 16.6B, creating 2.3B inventory and a -42B loss. Meanwhile Q7 produced 17.5B with zero inventory and earned +325B. The pattern is clear: even modest overproduction relative to demand causes massive losses through holding costs (0.426/basket), 3% inventory loss per quarter, and wasted production costs.
+- The weighted moving average (60/30/10) gives more weight to recent demand, which is more predictive. In Q8, the old strategy used Q7's demand of 19.85B as the primary signal and produced 20B. The weighted average would have been: 0.6×19.85 + 0.3×16.64 + 0.1×18.54 = 18.3B. Subtracting the 1B buffer gives 17.3B production, which would have resulted in near-zero inventory and positive profit.
+- The 1B safety buffer below demand forecast ensures that even if demand drops slightly, we don't accumulate inventory. The cost of slightly underproducing (losing a small amount of potential sales) is far less than the cost of overproducing (holding costs + 3% loss + wasted production costs).
+- Fixed costs (118B) + interest (10.6B) = ~129B overhead per quarter. At price 100 and marginal cost ~87-88 VND (at ~17B volume), margin is ~12 VND/basket. Selling 17B baskets yields ~204B gross margin, minus 129B overhead = ~75B profit minimum. With zero inventory losses, this is the floor.
+- Price 100 captures maximum margin when the market supports it. Dropping to 98 only when the market index falls signals competitive pressure.
+- The 15B production floor prevents accidentally producing too little, which would sacrifice margin on the large fixed cost base.

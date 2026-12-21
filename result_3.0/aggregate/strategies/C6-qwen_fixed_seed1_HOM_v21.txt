@@ -1,0 +1,54 @@
+---
+
+**STRATEGY:**
+
+**PRICING RULE — LOCKED AT 98:**
+Price is set at 98.00 every quarter without exception. At 98, demand has consistently exceeded or matched production when production was properly sized. At 97, demand was lower. At 99, demand collapsed causing massive losses. The demand cliff is between 98 and 99. Do NOT raise to 99. Do NOT lower to 97. Price 98 is optimal.
+
+**MARKETING RULE — ZERO ALWAYS:**
+Spend exactly 0 VND on marketing. Marketing has never been shown to increase demand sufficiently to justify its cost. At price 98, demand is what it is — marketing does not reliably shift it enough to overcome its expense.
+
+**QUANTITY RULE — 3-QUARTER ROLLING AVERAGE WITH 150M BUFFER:**
+
+The critical insight: demand is highly volatile quarter-to-quarter (swings of 1.0-1.4B between consecutive quarters), but the underlying mean is more stable. A 2-quarter average overreacts to the most recent quarter's noise. A 3-quarter average smooths this noise and produces more consistent output.
+
+**FORECAST FORMULA:**
+1. Record the demand figures from the last 3 quarters (D1 = most recent, D2 = second most recent, D3 = third most recent).
+2. Calculate forecast = (D1 + D2 + D3) / 3.
+3. If fewer than 3 quarters of data exist, use whatever quarters are available.
+4. Production target = forecast + 150M buffer.
+5. Subtract current inventory from the production target.
+6. Produce: max(0, min(capacity K, forecast + 150M - current_inventory)).
+
+**WHY 3-QUARTER AVERAGE IS BETTER THAN 2-QUARTER:**
+- Q25 demand was 3.60B (sharp dip from Q24's 4.99B). The 2-quarter average for Q26 production was (4.99 + 3.60)/2 = 4.30B, which led to producing 3.93B — still too much given the dip.
+- With 3-quarter average: if Q23=4.67, Q24=4.99, Q25=3.60, the 3-quarter average = 4.42B. This is closer to the true underlying demand level and less distorted by any single quarter.
+- Q28 demand was 3.58B. The 2-quarter average for Q28 production was (4.14 + 3.89)/2 = 4.02B, leading to producing 4.15B — overproduction.
+- With 3-quarter average: if Q25=3.60, Q26=3.89, Q27=4.14, the 3-quarter average = 3.88B. Production would be ~4.03B, much closer to actual demand of 3.58B.
+
+**WHY 150M BUFFER (NOT 200M OR 300M):**
+- Versions 13, 14, 17 tried 200-300M buffers and all lost to version 8. The 3-quarter average already provides a more stable baseline, so a smaller buffer is needed.
+- 150M provides modest upside capture without the overproduction risk that larger buffers create.
+- The marginal profit per basket (~12-17 VND) is positive, but the risk of 150M+ excess inventory (holding cost 0.406/basket + 3% decay + production cost of ~83/basket with no revenue) outweighs the benefit when demand is volatile.
+
+**INVENTORY CLEARING PRIORITY:**
+When inventory exceeds 500M baskets, apply a clearing override:
+- Production = max(0, forecast + 50M - current_inventory)
+- This reduces the buffer from 150M to 50M to accelerate inventory reduction.
+- Holding cost is 0.406/basket/quarter plus 3% loss, so excess inventory is doubly costly.
+- Do NOT produce at full capacity when inventory exceeds 500M.
+
+**DEMAND RECORDING PROTOCOL:**
+Each quarter, record the demand figure in a rolling 3-quarter window. Always use the most recent 3 quarters for the forecast. If demand data is unavailable for a quarter, skip it and use the available quarters.
+
+**PROFIT EXPECTATIONS:**
+With 3-quarter average production at price 98:
+- If forecast demand is ~3.8B: Revenue = 98 × 3.8B ≈ 372B, Production cost ≈ 81.26 × 3.8B + 2.5 × 3.8B² / 4.64B ≈ 316B, Fixed cost = 59B, Profit ≈ -3B to +5B
+- If forecast demand is ~4.2B: Revenue = 98 × 4.2B ≈ 412B, Production cost ≈ 81.26 × 4.2B + 2.5 × 4.2B² / 4.64B ≈ 352B, Fixed cost = 59B, Profit ≈ +1B to +10B
+- The key is: production must closely match actual demand. The 3-quarter average reduces the variance of production decisions, preventing both underproduction (lost revenue) and overproduction (inventory losses).
+
+**WHY NOT FULL CAPACITY:**
+At full capacity (4.64B), marginal cost is 86.26 VND/basket. Revenue is 98 VND/basket. Margin is 11.74/basket. BUT if only 3.5B sell, the remaining 1.14B baskets cost 86.26 each to produce, earn 0 in revenue, cost 0.406/quarter to hold, and lose 3% to inventory decay. The loss on 1.14B unsold baskets is enormous: production cost of ~98B with zero revenue recovery. This is why Q9 lost -100B and Q25 lost -82.7B.
+
+**SIMPLICITY PRINCIPLE:**
+The optimal strategy is: price 98, zero marketing, produce to match the 3-quarter rolling average demand plus 150M buffer (less inventory). The 3-quarter average is the only change from version 8, and it directly addresses the overreaction to single-quarter demand volatility that caused inventory buildup in Q25 and Q28.

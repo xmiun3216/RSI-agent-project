@@ -1,0 +1,19 @@
+STRATEGY:
+
+PRICE: Set price at 98, approximately 0.4 points below the market price index (~97.4). Our historical data shows demand remains robust even at prices above the market index: Q4 at price 98 (index 96.29) still generated 2.45B demand, and Q8 at price 97 (index 97.42) generated 3.22B demand. The 2-point price increase from 96 to 98 adds approximately 1.5 VND margin per basket on ~3B baskets sold, worth ~4.5B VND per quarter. Each 1-point price increase reduces demand by only ~100-200M baskets, so the margin gain far outweighs any volume loss. Monitor market price index each quarter and maintain price at 0.5-1.0 points below it.
+
+QUANTITY: Produce 3,000,000,000 baskets per quarter (96.7% of capacity K=3,102,549,447). This reduces marginal cost from 93.39 VND/basket at full capacity to ~93.17 VND/basket, saving ~0.22 VND per basket. At price 98, margin is ~4.83 VND/basket, so the cost saving adds ~660M VND per quarter. Production of 3.0B is below recent demand levels (Q7: 3.44B, Q8: 3.22B), so we expect to sell all production plus draw down any inventory buffer. If demand exceeds 3.0B by more than 200M for two consecutive quarters, raise production to 3.05B. If inventory exceeds 200M at quarter-end, reduce production to 2.8B next quarter.
+
+MARKETING: Spend 0 VND on marketing. Demand has consistently exceeded production at prices 96-98 without any marketing spend. Our products sell even when priced above market average. Revisit only if demand drops below 2.5B for two consecutive quarters.
+
+INVENTORY MANAGEMENT: Target end-of-quarter inventory between 0 and 150M baskets. The 0.442 VND holding cost plus 3% spoilage per quarter makes inventory expensive. If we inherit inventory from a prior quarter, reduce production by the inherited amount to avoid overproduction. Never let inventory exceed 300M baskets.
+
+PROFIT TARGET: Aim for quarterly profit above 15B VND. At price 98, production 3.0B, and sales ~3.0B: revenue ~294B, production cost ~279.3B, fixed cost 11.07B, margin ~3.6B before interest. The key improvement over version 2 is the 2-point price increase capturing significantly more margin per basket.
+
+ADAPTIVE RULES:
+- If market price index drops below 94: reduce price to 95 and production to 2.7B.
+- If market price index rises above 99: raise price to 100 and maintain production at 3.0B.
+- If demand exceeds production by 300M+ for two consecutive quarters: raise production to 3.05B and consider price 99.
+- If profit is negative for two consecutive quarters: cut production to 2.5B and price to 95.
+- If inventory exceeds 300M: cut next quarter's production to 2.5B to clear stock aggressively.
+- If demand drops below 2.5B at price 98: reduce price to 96 and production to 2.7B.

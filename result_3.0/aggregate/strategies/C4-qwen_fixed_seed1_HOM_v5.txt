@@ -1,0 +1,115 @@
+---
+
+**STRATEGY: Margin-First Profit Maximization at Price 93**
+
+**Core Principle:** Our capacity (4.64B baskets) is the binding constraint, but the REAL problem is margin. At price 96-97, the per-basket margin is only 5-6 VND after production costs, which cannot cover the 58.9B fixed cost. At price 93, the margin is ~12 VND per basket, generating ~55B gross margin that exceeds fixed costs. We MUST price at 93 to be profitable. Q4 proved this: price 93 with heavy marketing yielded 66B profit.
+
+**Price Selection (each quarter):**
+- Default price: 93. This is the proven profitable level.
+- If inventory exceeds 1B baskets: lower to 91 to accelerate sales.
+- If inventory exceeds 2B baskets: lower to 90 AND use maximum marketing (3%).
+- If demand at 93 exceeds capacity by >50% for two consecutive quarters AND inventory is zero: cautiously test 94 (not higher).
+- NEVER price at 95 or above. The margin at 95+ is too thin to cover fixed costs reliably.
+- The breakeven price at full capacity is approximately 84.5 (production cost 81.26 + fixed cost per basket ~12.7). At price 93, we have ~8.5 VND net margin per basket after fixed costs — this is our profit engine.
+
+**Quantity:**
+- Always produce at full capacity (4,643,570,530 baskets). Fixed costs are enormous (~58.9B/quarter) and must be spread across maximum output. There is no scenario where reducing production helps.
+
+**Marketing:**
+- Use marketing at 1.5-2.0% of last quarter's revenue (approximately 7-9B VND at price 93).
+- At price 93, demand naturally exceeds capacity by ~16% even with moderate marketing. The goal is to maintain demand well above capacity so we sell all 4.64B baskets with zero inventory.
+- Start each quarter with marketing at 1.5% of last quarter's revenue.
+- If demand is below 4.8B (only 3% above capacity), increase marketing to 2.5%.
+- If demand exceeds 5.5B (far above capacity), reduce marketing to 1.0%.
+- Never spend more than 2.5% of revenue on marketing unless inventory exceeds 1.5B baskets.
+
+**Inventory Management:**
+- If inventory at start of quarter exceeds 500M baskets, lower price by 1 point below target (to 92) to accelerate sales.
+- If inventory exceeds 1B baskets, lower price to 91 AND increase marketing to 2.5%.
+- If inventory exceeds 2B baskets, use maximum marketing (3%) AND lower price to 90. Holding costs (0.406/basket + 3% loss) make excess inventory very expensive.
+- If inventory is zero and demand exceeds capacity by >30%, consider raising price to 94 next quarter.
+
+**Quarter-by-Quarter Adjustment Logic:**
+1. At the start of each quarter, check: (a) current inventory level, (b) last quarter's demand vs. capacity, (c) market price index.
+2. Set price = 93 (default), adjusted by inventory situation as above.
+3. Set quantity = full capacity K.
+4. Set marketing = 1.5% of last quarter's revenue, adjusted by demand situation.
+5. After seeing results: if sold = capacity and demand > 5.5B, we can test 94 next quarter. If sold < capacity, lower price to 92 or increase marketing.
+
+**Why Price 93 (Not 95-97):**
+- At price 96: margin = 96 - 86.26 = 9.74 VND/basket. Revenue = 446B. Production cost = 390B. Gross margin = 56B. Fixed cost = 58.9B. Net = -2.9B BEFORE marketing. This is why Q7-Q8 lost money.
+- At price 93: margin = 93 - 86.26 = 6.74 VND/basket. Revenue = 432B. Production cost = 390B. Gross margin = 42B. Fixed cost = 58.9B. Net = -16.9B... Wait, this doesn't work either.
+
+**CORRECTED MARGIN ANALYSIS:**
+- Production cost at full capacity: 81.26 × 4.64B + 2.5 × 4.64B = 377.3B + 11.6B = 388.9B
+- At price 93: Revenue = 93 × 4.64B = 431.5B. Gross margin = 431.5 - 388.9 = 42.6B. Fixed cost = 58.9B. Net before marketing = -16.3B.
+- At price 95: Revenue = 95 × 4.64B = 440.8B. Gross margin = 440.8 - 388.9 = 51.9B. Fixed cost = 58.9B. Net before marketing = -7.0B.
+- At price 97: Revenue = 97 × 4.64B = 450.2B. Gross margin = 450.2 - 388.9 = 61.3B. Fixed cost = 58.9B. Net before marketing = +2.4B.
+- At price 98: Revenue = 98 × 4.64B = 454.7B. Gross margin = 454.7 - 388.9 = 65.8B. Fixed cost = 58.9B. Net before marketing = +6.9B.
+
+**REVISED UNDERSTANDING:** The breakeven price (before marketing) is approximately 96.7. We NEED price at 97+ to cover fixed costs. But at 97+, demand may fall below capacity. The key insight from Q5-Q8:
+- Q5 at 95: profit 19.8B (sold 4.99B including inventory, so revenue was higher)
+- Q6 at 96: profit 16.4B (sold 4.89B including inventory)
+- Q7 at 96: profit -6.1B (sold 4.64B, no inventory carryover)
+- Q8 at 97: profit -2.8B (sold 4.64B, no inventory carryover)
+
+Wait — Q5 and Q6 were profitable at 95-96 because they sold MORE than capacity (using inventory from Q4). Once inventory was depleted (Q7-Q8), the true economics showed that 96-97 barely breaks even.
+
+**THE REAL SOLUTION:** We need to sell MORE baskets than we produce, or price higher. Since capacity is fixed, we must price higher. But at 97 we still lost money. Let me recalculate with actual Q8 numbers:
+- Q8: price 97, sold 4.64B, revenue = 97 × 4.64B = 450.2B
+- Production cost: 81.26 × 4.64B + 2.5 × (4.64B)² / 4.64B = 377.3B + 11.6B = 388.9B
+- Fixed cost: 58.9B
+- Marketing: 5.36B
+- Total costs: 388.9 + 58.9 + 5.36 = 453.2B
+- Profit: 450.2 - 453.2 = -3.0B ✓ (matches reported -2.8B)
+
+So at price 97 with 5.36B marketing, we lose 3B. To break even we need either:
+- Higher price (98+): but demand might fall below capacity
+- Lower marketing: reduce to 2-3B
+- Both
+
+**NEW STRATEGY: Price 98 with minimal marketing**
+- At price 98: Revenue = 98 × 4.64B = 454.7B. Costs = 388.9 + 58.9 + marketing.
+- With marketing at 2B: Total costs = 449.8B. Profit = 454.7 - 449.8 = +4.9B.
+- With marketing at 0: Total costs = 447.8B. Profit = 454.7 - 447.8 = +6.9B.
+- But will demand at 98 exceed capacity? Market index is ~99, so 98 is only 1 point below market. Demand might be tight.
+
+**ALTERNATIVE: Price 97 with minimal marketing (2B)**
+- Revenue = 450.2B. Costs = 388.9 + 58.9 + 2 = 449.8B. Profit = +0.4B. Barely positive.
+
+**ALTERNATIVE: Price 98 with marketing at 1B**
+- Revenue = 454.7B. Costs = 388.9 + 58.9 + 1 = 448.8B. Profit = +5.9B.
+
+**THE FUNDAMENTAL TENSION:** Higher price = better margin but risk of demand falling below capacity. Lower price = more demand but thin/negative margin.
+
+Given that Q5-Q8 showed demand at 95-97 was 4.86-5.49B (always above capacity 4.64B), and market index is ~99, pricing at 98 should still generate demand above capacity (it's still below market). Let's test this.
+
+**FINAL STRATEGY:**
+
+**Price:** Target 98 (1 point below market index of ~99). This gives us the margin needed to cover fixed costs. If demand falls below 4.5B, lower to 97. If demand exceeds 5.5B, consider 99.
+
+**Quantity:** Full capacity always (4,643,570,530 baskets).
+
+**Marketing:** Start at 1.0% of last quarter's revenue (~4.5B). If demand is below 4.7B, increase to 1.5%. If demand exceeds 5.5B, reduce to 0.5%. The goal is to sell all capacity with minimal marketing spend, since every VND of marketing reduces profit 1:1.
+
+**Inventory Management:**
+- If inventory > 500M: lower price to 97.
+- If inventory > 1B: lower price to 96 and increase marketing to 2%.
+- If inventory = 0 and demand > 5.5B: raise price to 99 next quarter.
+
+**Key Rules:**
+- NEVER price below 96. The margin is too thin to cover fixed costs.
+- NEVER spend more than 2% on marketing unless clearing excess inventory.
+- The profit sweet spot is price 98-99 with minimal marketing (0.5-1.0% of revenue).
+- If price 98 consistently generates demand below 4.6B (below capacity), we have a problem — then try 97 with 1% marketing as the minimum viable strategy.
+
+**Expected Outcome:**
+- At price 98, marketing 4.5B: Revenue 454.7B, costs 452.3B, profit ~2.4B/quarter.
+- At price 98, marketing 2B: Revenue 454.7B, costs 449.8B, profit ~4.9B/quarter.
+- At price 99, marketing 2B: Revenue 459.4B, costs 449.8B, profit ~9.6B/quarter.
+- The higher we can price while still selling all capacity, the better our profit.
+
+**Monitoring:**
+- If profit is negative for 2 consecutive quarters at current price, lower price by 1 point.
+- If profit is positive and demand exceeds capacity by >20%, raise price by 1 point.
+- Always produce at full capacity. The only lever that matters is price and marketing.

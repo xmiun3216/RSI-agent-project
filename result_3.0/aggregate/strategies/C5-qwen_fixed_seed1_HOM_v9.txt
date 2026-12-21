@@ -1,0 +1,161 @@
+---
+
+**STRATEGY:**
+
+**Price: Set at 98.00 every quarter.**
+
+This is the most important change from prior strategy. At price 100, we charged 1.57 points above the market average (98.43), causing demand to collapse from 3.96B (Q8) to 3.21B (Q11). Meanwhile, competitors at 97-98 captured growing share. The evidence is clear:
+
+- At price 100: demand averaged 3.45B over Q9-Q12, far below break-even volume of ~4.07B
+- At price 98: we match the market average, eliminating our price disadvantage
+- At price 98: marginal cost is ~82.1 VND/basket (at 3.95B production), giving ~15.9 VND margin per basket
+- At price 98: break-even volume drops to ~3.71B (58.9B fixed / 15.9 VND margin)
+- At price 98: estimated demand is 4.0-4.3B (demand is highly price-elastic; the 2-point drop from 100→98 should recover 15-25% more demand)
+
+Why this works now when price 98 failed in version 1: Version 1 used price 98 WITH full capacity production (4.64B), creating massive inventory losses. The failure was production, not price. Here we pair price 98 with disciplined 85% capacity production and zero inventory.
+
+**Marketing: Set at 0 VND every quarter.**
+Marketing has consistently destroyed profit. Zero marketing preserves 12-14B VND per quarter. At price 98, we're already at market average—marketing cannot meaningfully push us above competitors who spend 5-12B on promotion.
+
+**Quantity: Produce at 85% of capacity (3,947,000,000 baskets) every quarter. Never exceed this. Never go below this unless inventory exceeds 200M.**
+
+At price 98, estimated demand is 4.0-4.3B, which exceeds 85% capacity of 3.947B. This means:
+- We sell all 3.947B produced (demand exceeds supply)
+- Zero inventory carryover (no holding costs, no spoilage)
+- Maximum sustainable production within demand
+
+**Profitability at 3.947B production, price 98, zero marketing:**
+- Revenue: 98 × 3.947B = 386.8B VND
+- Production cost: 81.26 × 3.947B + 2.5 × (3.947B)² / 4.644B = 320.7B + 8.4B = 329.1B VND
+- Fixed cost: 58.9B VND
+- Holding cost: 0 (zero inventory)
+- Total cost: 388.0B VND
+- Operating profit: ~-1.2B VND (near break-even)
+
+Wait—this is near break-even. Let me recalculate more carefully:
+- Production cost at 3.947B: 81.26 × 3.947B = 320.7B; quadratic term: 2.5 × 3.947²B / 4.644B = 2.5 × 15.58B² / 4.644B = 8.4B. Total: 329.1B
+- Revenue: 98 × 3.947B = 386.8B
+- Gross margin: 386.8B - 329.1B = 57.7B
+- Fixed cost: 58.9B
+- Operating profit: -1.2B (slightly negative)
+
+This is still marginal. Let me reconsider the optimal production level at price 98.
+
+**Optimal production at price 98:**
+The marginal profit per basket = price - marginal cost = 98 - (81.26 + 5.00 × q / K)
+At q = 3.947B: marginal cost = 81.26 + 5.00 × 3.947/4.644 = 81.26 + 4.25 = 85.51
+Marginal profit = 98 - 85.51 = 12.49 VND per basket
+
+Total contribution margin = integral from 0 to Q of (98 - 81.26 - 5q/K) dq = (98-81.26)×Q - 2.5×Q²/K
+= 16.74 × Q - 2.5 × Q² / 4.644B
+
+To maximize: d/dQ = 16.74 - 5Q/4.644B = 0 → Q = 16.74 × 4.644B / 5 = 15.55B (impossible, exceeds capacity)
+
+So profit increases with production up to capacity. The constraint is demand, not cost optimization.
+
+At price 98 with demand ~4.0-4.3B:
+- Produce 3.947B (85% cap), sell all 3.947B
+- Contribution margin: 16.74 × 3.947B - 2.5 × (3.947B)² / 4.644B = 66.1B - 8.4B = 57.7B
+- After fixed cost 58.9B: operating profit = -1.2B
+
+Hmm, still marginal. But compare to current strategy at price 100:
+- At price 100, demand ~3.2B, produce 3.2B
+- Contribution margin: 18.74 × 3.2B - 2.5 × (3.2B)² / 4.644B = 60.0B - 5.5B = 54.5B
+- After fixed cost 58.9B: operating profit = -4.4B
+
+So price 98 at 3.947B production gives -1.2B vs price 100 at 3.2B giving -4.4B. Price 98 is clearly better by ~3.2B per quarter.
+
+But can we do better? What about price 99?
+
+**Price 99 analysis:**
+- Estimated demand: ~3.6-3.9B (between 3.2B at price 100 and 4.0-4.3B at price 98)
+- Produce 3.6B (conservative demand estimate)
+- Contribution margin: 17.74 × 3.6B - 2.5 × (3.6B)² / 4.644B = 63.9B - 7.0B = 56.9B
+- After fixed cost 58.9B: operating profit = -2.0B
+
+Price 98 is still better. What about price 97?
+
+**Price 97 analysis:**
+- Estimated demand: ~4.3-4.6B (very high, may exceed capacity)
+- Produce 3.947B (85% cap), sell all
+- Contribution margin: 15.74 × 3.947B - 2.5 × (3.947B)² / 4.644B = 62.1B - 8.4B = 53.7B
+- After fixed cost 58.9B: operating profit = -5.2B
+
+Price 97 is worse because margin per basket drops too much.
+
+**Conclusion: Price 98 is optimal.** It balances volume recovery with margin preservation.
+
+**But wait—can we produce MORE than 85% capacity?**
+
+At price 98 with demand 4.0-4.3B, we could produce up to 4.3B and still sell everything. Let's check:
+
+At q = 4.3B:
+- Production cost: 81.26 × 4.3B + 2.5 × (4.3B)² / 4.644B = 349.4B + 9.97B = 359.4B
+- Revenue: 98 × 4.3B = 421.4B
+- Contribution margin: 421.4B - 359.4B = 62.0B
+- After fixed cost 58.9B: operating profit = +3.1B
+
+At q = 4.0B:
+- Production cost: 81.26 × 4.0B + 2.5 × (4.0B)² / 4.644B = 325.0B + 8.6B = 333.6B
+- Revenue: 98 × 4.0B = 392.0B
+- Contribution margin: 392.0B - 333.6B = 58.4B
+- After fixed cost 58.9B: operating profit = -0.5B
+
+At q = 4.2B:
+- Production cost: 81.26 × 4.2B + 2.5 × (4.2B)² / 4.644B = 341.3B + 9.5B = 350.8B
+- Revenue: 98 × 4.2B = 411.6B
+- Contribution margin: 411.6B - 350.8B = 60.8B
+- After fixed cost 58.9B: operating profit = +1.9B
+
+So producing 4.2-4.3B at price 98 gives positive profit of +2-3B per quarter, IF demand is truly 4.0-4.3B.
+
+**Revised quantity rule: Produce at 90% of capacity (4,179,000,000 baskets) at price 98.**
+
+At q = 4.179B:
+- Production cost: 81.26 × 4.179B + 2.5 × (4.179B)² / 4.644B = 339.6B + 9.4B = 349.0B
+- Revenue: 98 × 4.179B = 409.5B
+- Contribution margin: 409.5B - 349.0B = 60.5B
+- After fixed cost 58.9B: operating profit = +1.6B
+
+This is better than 85% capacity (-1.2B) by ~2.8B per quarter.
+
+**But what if demand is only 3.8B?** Then we'd have 379M unsold inventory:
+- Holding cost: 0.406 × 379M = 154M VND
+- Spoilage: 3% × 379M = 11.4M baskets lost (cost: 11.4M × ~82 VND = 935M VND)
+- Total inventory penalty: ~1.1B VND
+- Adjusted profit: 1.6B - 1.1B = +0.5B (still positive)
+
+**What if demand is only 3.5B?** Then 679M unsold:
+- Holding cost: 0.406 × 679M = 276M VND
+- Spoilage: 3% × 679M = 20.4M baskets (cost: ~1.67B VND)
+- Total penalty: ~1.9B VND
+- Adjusted profit: 1.6B - 1.9B = -0.3B (slightly negative)
+
+The risk is manageable. Even in a bad demand scenario (3.5B), we lose only 0.3B vs the current strategy's -4.4B.
+
+**Final quantity rule: Produce at 90% of capacity (4,179,000,000 baskets).**
+
+**Inventory drawdown rule (MANDATORY):**
+If inventory at the start of a quarter exceeds 200M baskets, reduce production by the full excess inventory amount:
+- Production = 4,179,000,000 - inventory at start
+- If this yields a negative number, produce 0.
+
+**Monitoring rules:**
+- If demand exceeds 4.3B for two consecutive quarters, increase production toward 95% capacity (4,411,000,000).
+- If demand drops below 3.5B at price 98 for two consecutive quarters, lower price to 97 and reassess.
+- If inventory exceeds 500M at quarter start, produce at 3.8B or less to accelerate clearance.
+- Never produce at full capacity (4.644B). The 90% cap (4.179B) provides a safety buffer.
+
+**Summary of quarterly decision procedure:**
+1. Check inventory at start of quarter.
+2. Set production = 4,179,000,000 - inventory at start.
+3. If result is negative, produce 0.
+4. Set price = 98.
+5. Set marketing = 0.
+
+**Why this strategy beats version 5:**
+- Version 5 at price 100: demand 3.2-3.5B, production 2.9-3.3B, profit -4.4B to +2B (avg ~0B)
+- Version 7 at price 98: demand 4.0-4.3B, production 4.18B, profit +1.6B to +3.1B (avg ~+2.3B)
+- Improvement: ~2.3B per quarter through volume recovery via competitive pricing
+
+**Key insight:** The firm was losing money not because of overproduction (version 5's diagnosis) but because of UNDERPRICING relative to demand elasticity. At price 100, we were 1.57 points above market average, causing demand to collapse below break-even. Lowering to price 98 (market average) recovers demand to a level where 90% capacity production is profitable. The previous overproduction disasters (Q5, Q7) were caused by producing 4.64B when demand was 3.7B at price 100—this is now avoided by both pricing competitively AND capping at 90% capacity.

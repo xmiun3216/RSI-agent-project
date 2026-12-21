@@ -1,0 +1,30 @@
+**Price:** Set price at 97. The data across Q17-Q20 shows demand at 97 is highly variable (2.94B to 3.53B, averaging ~3.3B), but at 98 demand was even more volatile and lower (2.89B in Q17, causing -10.6B loss). At 97, the margin is 3.61 VND/basket at full capacity (97 - 93.39), which is sufficient to generate strong profits when inventory is managed correctly. The 1 VND gain from pricing at 98 is not worth the demand risk — Q17 proved demand at 98 can collapse to 93% of capacity, creating inventory losses that wipe out any margin advantage. Competitors HT1 and BCC price at 98, but our 97 price gives us a competitive edge in demand generation.
+
+**Quantity:** Produce at 95% of capacity (2,947,421,975 baskets) as the default. This is the critical change. The data shows a devastating pattern: when we produce at full capacity (3.10B) and demand falls below capacity, inventory accumulates and destroys profit. Q17: produced 3.10B, demand 2.89B → 158M inventory → -10.6B loss. Q19: produced 3.10B, demand 2.94B → 138M inventory → -11.6B loss. Meanwhile, Q20: produced 2.96B (reduced for inventory), demand 3.53B → zero inventory → +14.4B profit. The asymmetry is stark: overproduction costs 10-12B in losses, while underproduction by 150M baskets costs only ~0.5B in forgone margin (150M × 3.61 VND). 
+
+Specific production rules:
+- If starting with zero inventory: produce 2,947,421,975 (95% capacity). This covers the worst-case demand scenario (Q19's 2.94B) while avoiding inventory buildup.
+- If starting with inventory: produce max(0, 2,947,421,975 - inventory) to avoid compounding the problem.
+- If the previous quarter had demand exceeding 3.2B (103% capacity) at price 97: increase production to 3,050,000,000 (98% capacity) to capture upside.
+- Never produce above 3,050,000,000 unless demand exceeded capacity by >15% in the previous quarter AND inventory is zero.
+
+**Marketing:** Spend 6,000,000,000 VND. This level has been consistent and sufficient. Demand at 97 has exceeded capacity in multiple quarters (Q9-Q12, Q15, Q18, Q20) even with 6B marketing while competitors spent 15B+. Marketing is not the binding constraint on demand. Do not increase marketing unless demand drops below 2.7B (87% capacity) for 2 consecutive quarters.
+
+**Inventory Management (CRITICAL):** The single biggest profit destroyer in this simulation is inventory accumulation. Each basket in inventory costs 0.442 VND/quarter to hold plus 3% loss, but the real damage is that overproduction forces production costs on baskets that won't sell. At full capacity, production cost is ~290B; if only 2.9B sell, we've spent 290B producing 3.1B baskets but only earn revenue on 2.9B — a 20B mismatch that turns a profitable quarter into a loss.
+
+Rules:
+- Target inventory at zero at all times.
+- If inventory appears at quarter start, reduce production by the exact inventory amount (floor at 0).
+- Never let inventory exceed 100M baskets. If it does, cut production to near-zero the following quarter.
+- The cost of holding 150M baskets for one quarter: 150M × 0.442 = 66M VND holding cost + 4.5M baskets lost × 97 = 437M lost revenue. But the real cost was producing those extra 150M baskets: 150M × ~93.39 = 14B in production cost for baskets that sat idle. This is why conservative production is essential.
+
+**Monitoring Rules:**
+- Track demand vs. production ratio each quarter. Target: 95-105% (demand should be close to or slightly above production).
+- If demand exceeds production by >10% for 2 consecutive quarters: increase production to 98% capacity (3,040,498,458).
+- If demand falls below 2.7B (87% capacity) at price 97: lower price to 96 and increase marketing to 2.5% of limit.
+- If demand at 97 exceeds 3.3B (106% capacity) for 2 consecutive quarters with zero inventory: cautiously test price 98 with production at 95% capacity.
+- If operating profit is negative for any quarter: immediately reduce production to 90% capacity (2,792,294,502) the following quarter regardless of demand signals.
+
+**Profit Optimization:** At price 97, production 2.95B, and 6B marketing: revenue = 97 × 2.95B = 286.2B; production cost = 88.39 × 2.95B + 2.5 × 2.95B² / 3.10B ≈ 260.8B + 3.5B = 264.3B; contribution = 21.9B; minus fixed 11.07B = 10.8B; minus marketing 6B = 4.8B operating profit. With zero inventory, no holding costs, and no lost revenue from unsold baskets. This is a reliable 4.8B+ per quarter. Compare to the volatile -10.6B to +16.8B swings when producing at full capacity. The conservative approach sacrifices ~2-3B in upside quarters but avoids 10-12B losses in down quarters, yielding a much higher average profit.
+
+**Competitive Position:** HT1 prices at 98 with 15B marketing. BCC prices at 98 with 0 marketing. Our 97 price undercuts both, giving us a demand advantage. Small firms average 98 with minimal marketing. HOM prices at 95-97 with zero marketing but has no significant share. Our advantage is competitive pricing at 97 with controlled production that avoids the inventory trap that has plagued full-capacity strategies.

@@ -1,0 +1,29 @@
+STRATEGY:
+
+PRICE: Set at 103. This is the optimal balance point. Q25-Q28 data shows that at 104, demand is highly volatile (ranging from 4.05B to 4.61B), causing inventory buildup in low-demand quarters and lost sales in high-demand quarters. At 103, demand should stabilize around 4.4B-4.5B, perfectly matching our production capacity. The 1-point price reduction costs ~4.4B in potential revenue but saves ~2B in inventory holding/loss costs and avoids the risk of overproduction, resulting in higher net profit.
+
+QUANTITY: Produce 4,380,000,000 baskets (60% of capacity). This quantity aligns with the expected average demand at price 103. 
+- Marginal Cost at this level is ~93.36 VND/basket.
+- Margin at 103 is ~9.64 VND/basket.
+- Total Gross Margin: ~42.2B VND.
+
+MARKETING: Spend 2,000,000,000 VND. This level is sufficient to maintain market share without wasting resources, as demand at 103 is expected to be robust (4.4B+) without aggressive spending.
+
+ADAPTIVE RULES:
+1. **Inventory Management (Crucial):**
+   - If Inventory > 200,000,000 at the start of the quarter, reduce production to 3,800,000,000. This prevents the accumulation of holding costs and spoilage (3% loss) which severely hurt Q25 and Q28 profits.
+   - Resume 4.38B production only after inventory drops below 100,000,000.
+
+2. **Price Adjustment:**
+   - If Profit > +20B (indicating demand > 4.6B), raise price to 104.
+   - If Profit < -2B (indicating demand < 4.2B), lower price to 102.
+   - Otherwise, hold at 103.
+
+3. **Marketing Adjustment:**
+   - If demand drops below 4.0B, increase marketing to 2.5B to stimulate demand.
+   - If demand exceeds 4.8B, reduce marketing to 1.5B.
+
+KEY PRINCIPLES:
+- **Stability over Peaks:** The volatility at 104 (swinging between -4.8B and +27.9B) is destructive. 103 offers a smoother demand curve closer to our 4.38B production capability.
+- **Inventory is Cost:** Unsold baskets cost 0.452 VND/quarter to hold plus 3% spoilage. Never produce more than demand can absorb.
+- **Production Cap:** Never exceed 60% capacity (4.38B) to keep Marginal Cost low (~93.36).

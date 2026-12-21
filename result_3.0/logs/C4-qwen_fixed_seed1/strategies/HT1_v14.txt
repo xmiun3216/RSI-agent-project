@@ -1,0 +1,62 @@
+**STRATEGY (Version 13)**
+
+**Core principle: React to demand signals by cutting price when demand softens, and produce conservatively to avoid inventory losses. Price 98 when demand drops below 15B; produce at or slightly below expected demand; never let inventory exceed 0.5B.**
+
+**Evidence from Q17-Q20:**
+- Q17: demand 16.28B, profit 148.3B — strong when demand is healthy
+- Q18: demand 16.39B, profit 109.7B — solid with zero inventory
+- Q19: demand 15.28B, profit 11.5B — demand softening, profit collapsing
+- Q20: demand 13.77B, profit -106.3B — demand collapse + inventory buildup = disaster
+
+**Critical lesson from Q20:** When demand dropped to 13.77B but we produced 16B, inventory ballooned to 2.29B. Holding cost on 2.29B = ~976M/quarter plus 3% loss (~68.7M). But the real damage is that we produced 16B at marginal cost ~89.18 VND/basket while only selling 14.28B — the unsold baskets represent wasted production cost with no revenue. The -106B loss shows that producing above demand at a time when demand is falling is catastrophic.
+
+**The fix:** When demand drops below 15B, the market is signaling weakness. We must:
+1. Cut price to 98 to stimulate demand and stay competitive (market index is 97.76, so 98 is only +0.24 premium)
+2. Reduce production to match the lower demand level
+3. Draw down existing inventory aggressively
+
+**Price: Set at 98 when demand drops below 15B; hold at 100 when demand is 15B+.**
+- At price 98, margin = 98 - 85.23 - 5.00×(14/20.25) = 98 - 85.23 - 3.46 = 9.31 VND/basket
+- At price 100 with demand 13.77B, we're +2.24 above market index — too high when demand is weak
+- At price 98 with demand 13.77B, we're +0.24 above market index — competitive
+- Lower price should help recover demand toward 15-16B range
+- Q8 at price 100 had demand 18.35B, but Q20 at price 100 had demand 13.77B — demand is clearly softening and price 100 is no longer sustainable
+
+**Quantity: Produce 14,000,000,000 baskets when demand is below 15B; produce 16,000,000,000 when demand is 15B+.**
+- At 14B production: marginal cost = 85.23 + 5.00×(14/20.25) = 88.69 VND
+- Total production cost: 85.23×14B + 2.5×14B²/20.25B = 1,193,220,000,000 + 2,419,753,086 ≈ 1,195,640,000,000
+- This matches the lower demand level and avoids inventory buildup
+- If inventory exceeds 0.5B at quarter end, reduce next quarter's production by the excess
+- Never produce above 16B unless demand exceeded 17B for two consecutive quarters
+
+**Marketing: 20,000,000,000 VND.**
+- Proven sufficient across Q17-Q20. No evidence higher marketing helps when demand is falling.
+- Marketing limit at price 98 × 14B = 1,372B revenue → limit = 41.16B. 20B is well within.
+- If demand recovers to 15B+ and price returns to 100, marketing limit rises to 48B — still fine at 20B.
+
+**Expected profit at price 98, production 14B:**
+- Revenue: 98 × ~14B = 1,372,000,000,000
+- Production cost: ~1,195,640,000,000
+- Fixed cost: 118,112,335,334
+- Marketing: 20,000,000,000
+- Holding: ~0 (minimal inventory)
+- Gross profit: ~38,248,000,000
+- After interest and tax: ~20,000,000,000+
+
+**Decision rules:**
+1. If demand exceeds 17B: raise production to 17B next quarter, hold price 100.
+2. If demand is 15-17B: hold price 100, produce 16B.
+3. If demand drops below 15B: lower price to 98, reduce production to 14B.
+4. If demand drops below 13B: lower price to 96, reduce production to 12B.
+5. Never produce above 16B unless demand exceeded 17B for two consecutive quarters.
+6. If inventory exceeds 0.5B, reduce next quarter's production by the excess.
+7. Always sell inventory before counting new production toward demand.
+8. If price was cut to 98 and demand recovers to 15B+, raise price back to 100 next quarter.
+
+**Critical lessons:**
+- Price 103 is catastrophic. Never exceed 101.
+- Overproduction causes massive losses (Q11: -248B, Q20: -106B).
+- Marketing above 20B provides no benefit at prices 98-100.
+- When demand drops below 15B, holding price at 100 is a mistake — the market is telling you demand is weak.
+- The sweet spot is price 100, production 16B, marketing 20B when demand is healthy; price 98, production 14B, marketing 20B when demand is weak.
+- Inventory buildup is the #1 profit killer. Always produce at or below expected demand.

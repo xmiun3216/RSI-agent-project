@@ -1,0 +1,137 @@
+---
+
+**STRATEGY: Price, Quantity, and Marketing Decisions (Version 7)**
+
+**Core Principle: The fixed cost of 58.9B/quarter is unavoidable. At full capacity, marginal cost is 86.26 VND/basket. The ONLY way to reliably generate profit is to sell at full capacity with sufficient margin. Price 96 generates demand of 5-6B (far exceeding capacity of 4.64B), ensuring every basket produced is sold. Price 97+ triggers a demand cliff that leaves 800M+ baskets unsold, creating inventory losses and insufficient revenue. The optimal strategy is: price at 96, produce at full capacity, and spend minimally on marketing since demand already exceeds supply.**
+
+**PRICE (set each quarter):**
+- Set price at 96 as the default. This is the proven sweet spot: demand at 96 has been 5.08B-6.33B across Q8 and Q12, always exceeding capacity by 0.4-1.7B.
+- If market price index rises above 100, set price at 97 (margin improves, demand likely still sufficient).
+- If market price index drops below 95, set price at 95 (to preserve demand volume).
+- Do NOT go to 97 unless market price index is above 100. Evidence from Q9-Q10 shows demand collapses from 5-6B to 3.8B when price is 97-99 while market index is ~98.5. The demand cliff is between 96 and 97.
+- Do NOT go below 94. The margin loss is catastrophic.
+- Do NOT go above 98 under any circumstances. The demand loss is too severe.
+
+**QUANTITY (set each quarter):**
+- Produce at full capacity (K = 4,643,570,530) as the default. Demand at price 96 has NEVER been below 5B in the observed data. There is zero risk of unsold inventory at this price.
+- Only reduce production if demand drops below 4.2B for two consecutive quarters at price 96 (indicating a structural demand shift).
+- If inventory exceeds 300M at quarter start, reduce production by 300M below capacity to draw down inventory.
+- NEVER leave baskets unsold — inventory costs 0.406 VND/basket/quarter plus 3% loss per quarter.
+
+**MARKETING (set each quarter):**
+- Set marketing at 50% of the maximum allowed (3% of last quarter's revenue).
+- Rationale: At price 96, demand exceeds capacity by 0.4-1.7B baskets. Marketing is NOT the binding constraint — capacity is. Every VND spent on marketing beyond what sustains demand above 4.64B is pure waste. At 50% of cap (~6-7B), we still provide meaningful demand support while saving 6-7B per quarter vs maxing out.
+- If demand drops below 4.5B at price 96 for one quarter, increase marketing to 70% of cap to stimulate demand.
+- If demand drops below 4.2B at price 96 for two consecutive quarters, increase marketing to 90% of cap AND consider reducing price to 95.
+- Do NOT spend above 70% of cap unless demand is genuinely below capacity.
+
+**INVENTORY MANAGEMENT:**
+- If inventory exceeds 500M at quarter start, reduce production by 400M below capacity and hold price at 96 (do NOT cut price — at 96 demand is always sufficient to clear inventory over 2 quarters).
+- If inventory is 0 and demand exceeds production, produce at full capacity (already at default).
+- Inventory at 96 should be rare since demand exceeds capacity. If it occurs, it signals a demand shock — respond with marketing increase, not price cut.
+
+**WHY THIS APPROACH:**
+The fundamental insight from Q9-Q12 is that the demand curve has a steep cliff between price 96 and 97. At 96, demand is 5-6B (well above capacity). At 97, demand drops to 4.6B (barely at capacity). At 99, demand crashes to 3.8B (well below capacity, creating massive inventory). 
+
+Version 4 priced at 98 and lost 76.6B in Q9 and 69.8B in Q10 because demand collapsed. The recovery in Q11-Q12 came from dropping to 97, but even at 97 the margin is only 10.74/basket × 4.64B = 49.8B contribution, barely covering the 58.9B fixed cost before marketing.
+
+At price 96: margin = 96 - 86.26 = 9.74/basket × 4.64B = 45.2B contribution. This is LESS than at 97. So why is 96 better? Because at 96, demand is 5-6B, meaning we sell ALL 4.64B baskets with zero inventory waste. At 97-99, we either sell fewer baskets (demand < capacity) or accumulate inventory that costs 0.406/basket + 3% decay. The inventory costs and demand uncertainty at 97+ make 96 the safer, more reliable choice.
+
+Additionally, marketing at 50% (vs 80%) saves ~4-5B per quarter. Since demand at 96 already exceeds capacity by 0.4-1.7B, this marketing reduction has zero impact on sales while directly improving profit by 4-5B per quarter.
+
+Expected profit at price 96, full capacity, 50% marketing:
+- Revenue: 96 × 4.64B = 445.4B
+- Production cost: ~388B (at capacity)
+- Fixed cost: 58.9B
+- Marketing: ~7B
+- Contribution after fixed and marketing: 445.4 - 388 - 58.9 - 7 = -8.5B
+
+Wait — this is still negative. Let me recalculate more carefully.
+
+Actually, production cost = 81.26 × q + 2.5 × q²/K. At q = K: cost = 81.26K + 2.5K = 83.76K = 83.76 × 4.64B = 388.6B. Revenue at 96: 96 × 4.64B = 445.4B. Gross margin = 445.4 - 388.6 = 56.8B. Minus fixed 58.9B = -2.1B. Minus marketing 7B = -9.1B.
+
+At price 97: Revenue = 97 × 4.64B = 450.1B. Gross margin = 450.1 - 388.6 = 61.5B. Minus fixed 58.9B = +2.6B. Minus marketing 7B = -4.4B.
+
+At price 97 with demand at capacity: this is better than 96! The key question is whether demand at 97 reliably fills capacity. Q11 showed demand 4.64B at price 97 — exactly at capacity. Q12 showed demand 5.08B at price 97 — above capacity. So at 97, demand IS sufficient to fill capacity in recent quarters.
+
+**REVISED PRICE GUIDANCE:**
+- Set price at 97 as the default. Demand at 97 has been 4.64B-5.08B in Q11-Q12, which fills capacity.
+- Margin at 97: 10.74/basket × 4.64B = 49.8B gross contribution. Minus 58.9B fixed = -9.1B. Minus marketing 7B = -16.1B. Still negative!
+
+Hmm, let me reconsider. The Q11 profit was +69.2B at price 97. How? Because Q11 sold 4.68B baskets (production 3.8B + inventory 0.88B from Q10). The inventory was already paid for in prior quarters. The profit came from the high revenue on those baskets.
+
+The real calculation for a steady-state quarter (no inventory carryover, full capacity production and sales):
+- At price 97, q = K = 4.64B:
+  - Revenue: 97 × 4.64B = 450.1B
+  - Production cost: 81.26 × 4.64B + 2.5 × 4.64B = 377.1B + 11.6B = 388.7B
+  - Fixed cost: 58.9B
+  - Marketing: 7B (50% of cap)
+  - Profit: 450.1 - 388.7 - 58.9 - 7 = -4.5B
+
+- At price 98, q = K:
+  - Revenue: 98 × 4.64B = 454.7B
+  - Production cost: 388.7B
+  - Fixed cost: 58.9B
+  - Marketing: 7B
+  - Profit: 454.7 - 388.7 - 58.9 - 7 = 0.1B (breakeven)
+
+- At price 99, q = K:
+  - Revenue: 99 × 4.64B = 459.3B
+  - Production cost: 388.7B
+  - Fixed cost: 58.9B
+  - Marketing: 7B
+  - Profit: 459.3 - 388.7 - 58.9 - 7 = 4.7B
+
+So at full capacity with all baskets sold, price 99 gives +4.7B profit, price 98 gives breakeven, price 97 gives -4.5B. The problem is that at 99, demand drops to 3.8B (Q9-Q10), so we can't sell all baskets.
+
+The optimal strategy must balance margin vs demand. Let me find the price where demand just barely exceeds capacity:
+- At 96: demand 5-6B (excess 0.4-1.7B) ✓
+- At 97: demand 4.6-5.1B (excess 0-0.5B) ✓ (barely)
+- At 98: demand unknown (between 3.8B and 4.6B based on interpolation)
+- At 99: demand 3.8B (deficit 0.8B) ✗
+
+Price 97 is the highest price where demand reliably fills capacity. But at 97, steady-state profit is -4.5B. This means we CANNOT be profitable in steady state at full capacity unless we either:
+1. Find a price between 97 and 99 where demand still fills capacity (unlikely given the cliff)
+2. Reduce production below capacity to lower marginal cost (but this reduces total baskets sold)
+3. Accept that the business model is marginally unprofitable and minimize losses
+
+Wait — let me reconsider option 2. If we produce less than capacity, marginal cost drops:
+- At q = 4.0B: marginal cost = 81.26 + 5 × 4.0/4.64 = 81.26 + 4.31 = 85.57
+- Average cost = 81.26 + 2.5 × 4.0/4.64 = 81.26 + 2.16 = 83.42
+- At price 97, q = 4.0B: Revenue = 97 × 4.0B = 388B. Cost = 83.42 × 4.0B = 333.7B. Fixed = 58.9B. Marketing = 6B. Profit = 388 - 333.7 - 58.9 - 6 = -10.6B. Worse!
+
+Producing less is worse because fixed costs are spread over fewer baskets. Full capacity is always preferred when demand fills it.
+
+So the fundamental issue is: at price 97 with full capacity, we lose ~4.5B/quarter. At price 98, we break even but risk demand falling below capacity. At price 99, we'd profit 4.7B but demand is only 3.8B.
+
+**THE KEY REALIZATION:** The Q11-Q12 profits (+69.2B and +37.9B) were possible because of inventory carryover from Q9-Q10 losses. In steady state with no inventory, the business barely breaks even at best. The strategy should aim for the highest sustainable price where demand still fills capacity.
+
+**FINAL PRICE GUIDANCE:**
+- Set price at 97 as the default. This is the highest price where demand has been observed to fill capacity (4.64B+ in Q11-Q12).
+- If demand at 97 exceeds capacity by more than 500M for two consecutive quarters, try price 98 (the margin gain of 1 VND × 4.64B = 4.6B could push us from -4.5B to +0.1B).
+- If demand at 97 drops below 4.4B, stay at 97 (do NOT raise price — the cliff is too dangerous).
+- If market price index exceeds 100, set price at 98 (demand likely stronger at higher market prices).
+- Do NOT go above 98. Do NOT go below 95.
+
+**QUANTITY:**
+- Produce at full capacity (K = 4,643,570,530) as the default.
+- If inventory exceeds 200M at quarter start, reduce production by 200M to draw down.
+- If inventory is 0, produce at full capacity.
+
+**MARKETING:**
+- Set marketing at 50% of the maximum allowed.
+- At price 97, demand is 4.6-5.1B. Capacity is 4.64B. The margin is thin (0-0.5B excess). We need SOME marketing to keep demand above capacity, but not excessive.
+- 50% of cap should be sufficient to maintain demand at current levels. The marketing in Q11 (9.3B) and Q12 (10.9B) were at ~70-80% of cap and demand was 4.6-5.1B. Reducing to 50% (~6-7B) might slightly reduce demand, but the savings of 3-4B per quarter likely outweigh any demand loss.
+- If demand drops below 4.5B at price 97, increase marketing to 70% of cap.
+- If demand drops below 4.3B at price 97 for two consecutive quarters, reduce price to 96 and increase marketing to 70%.
+
+**INVENTORY MANAGEMENT:**
+- At price 97, demand is close to capacity. Inventory risk is moderate.
+- If inventory exceeds 200M at quarter start, reduce production by 200M.
+- If inventory exceeds 500M, reduce production by 400M and increase marketing to 70% of cap.
+- Never let inventory grow beyond 500M — the holding costs and 3% decay are significant.
+
+**WHY THIS APPROACH:**
+Version 4 priced at 98 and suffered catastrophic demand losses (3.8B vs 4.64B capacity) in Q9-Q10, losing 76.6B and 69.8B. The demand cliff between 96 and 99 is the dominant feature of this market. Price 97 is the highest price where demand has been observed to fill capacity. At 97, steady-state profit is approximately -4.5B/quarter (a massive improvement over version 4's -73B average in Q9-Q10). Marketing at 50% (vs 80%) saves an additional 3-4B per quarter.
+
+The strategy accepts that this business is marginally unprofitable in steady state and focuses on minimizing losses while positioning for any upside from market conditions (if market price index rises, demand strengthens, and we can push price to 98 for breakeven or profit).

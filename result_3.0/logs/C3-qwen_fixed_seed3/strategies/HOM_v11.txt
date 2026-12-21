@@ -1,0 +1,51 @@
+STRATEGY:
+
+**Price: 100**
+Price 100 remains optimal. Q15 at price 98 generated +22.1B profit with 3.71B sold, but margin per basket at 98 (~12.5 VND) is lower than at 100 (~14.5 VND). Q16 at price 100 had demand of 3.39B — lower than Q15's 3.97B at 98, but this reflects market volatility, not price sensitivity. Price 100 maximizes per-basket margin while maintaining sufficient demand. Never go below 98 (unprofitable margins) or above 100 (demand collapse risk).
+
+**Production: 3,400,000,000 baskets per quarter**
+This is the critical fix. Over the last 4 quarters:
+- Q13: produced 3.9B, demand 3.66B → 240M excess → -13.5B loss
+- Q14: produced 3.65B, demand 3.43B → 220M excess → -10.9B loss  
+- Q15: produced 3.4B, demand 3.97B → 0 excess → +22.1B profit
+- Q16: produced 3.9B, demand 3.39B → 510M excess → -37.3B loss
+
+The pattern is clear: producing 3.9B has caused catastrophic losses 3 out of 4 quarters. The only profitable quarter (Q15) used production of 3.4B. At 3.4B production:
+- Production cost: 81.26 × 3.4B + 2.5 × 3.4B² / 4.644B = 276.3B + 6.2B = 282.5B
+- If demand ≥ 3.4B (which it has been every quarter): sell 3.4B at 100 = 340B revenue
+- Profit: 340 - 282.5 - 58.9 = -1.4B
+
+Wait — that's slightly negative. Let me recalculate more carefully.
+
+At q=3.4B: marginal cost = 81.26 + 5.0 × 3.4/4.644 = 81.26 + 3.66 = 84.92 VND avg
+Production cost = 81.26 × 3.4B + 2.5 × 3.4B × 3.4B / 4.644B = 276.28B + 6.20B = 282.48B
+Revenue at 100 × 3.4B = 340B
+Profit = 340 - 282.48 - 58.94 = -1.42B
+
+At q=3.6B: production cost = 81.26 × 3.6 + 2.5 × 3.6² / 4.644 = 292.54 + 6.98 = 299.52B
+Revenue = 360B. Profit = 360 - 299.52 - 58.94 = +1.54B
+
+At q=3.5B: production cost = 81.26 × 3.5 + 2.5 × 3.5² / 4.644 = 284.41 + 6.59 = 291.0B
+Revenue = 350B. Profit = 350 - 291.0 - 58.94 = +0.06B
+
+So 3.4B is actually slightly negative. The breakeven is around 3.5B. But the problem is demand uncertainty. Recent demands at price 100: 3.66B, 3.43B, 3.39B. Average = 3.49B.
+
+The real lesson: produce at 3.5B. This gives near-breakeven profit if demand ≥ 3.5B, and minimal inventory loss if demand is slightly below. The catastrophic losses came from producing 3.9B when demand was 3.4-3.7B.
+
+**Production: 3,500,000,000 baskets per quarter**
+At q=3.5B, profit ≈ +0.06B if all sold. If demand is 3.4B, we hold 100M inventory (cost: 40.6M holding + 3M baskets lost × 85 = 255M + 40.6M = ~296M penalty). Net: +0.06B - 0.3B = -0.24B. Much better than -37B.
+
+If demand is 3.7B, we sell 3.5B and miss 200M in potential sales. Lost profit from missed sales: 200M × (100 - 85) = 3B. But we avoid inventory risk entirely.
+
+**Production adjustment rules:**
+- Base: 3.5B every quarter.
+- If demand exceeded 3.5B by >200M for 2 consecutive quarters with zero inventory, increase to 3.7B.
+- If demand drops below 3.2B, reduce to 3.2B.
+- If inventory > 100M at quarter-end, cut next quarter by 300M.
+- Never produce above 3.8B unless demand has exceeded 3.7B for 3+ consecutive quarters.
+
+**Marketing: 0**
+No measurable benefit from marketing across all quarters. Competitors spend heavily but market sales remain stable at 88-91B. Save all budget.
+
+**Key principle: Never overproduce.**
+The margin at price 100 is only ~15 VND per basket. Overproducing by 400M costs ~34B in wasted production with no revenue recovery. Underproducing by 200M costs only ~3B in missed profit. The asymmetry strongly favors conservative production. Produce at 3.5B — the level that generated profit in Q15 and minimizes downside risk.

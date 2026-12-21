@@ -1,0 +1,68 @@
+**STRATEGY: Price 93, Full Capacity, Zero Marketing — With Escalation to 95**
+
+**Price:** Set price at 93 for Q29. Rationale: At price 95, marginal cost (86.26) leaves only 8.74 VND margin per basket, yet we lose ~6.7B per quarter. At price 93, margin is 6.74 VND per basket — slightly less per unit — but demand should increase significantly (market index is 97+, suggesting 93 is well below market price). Higher demand may translate to higher total sales volume if we can sell more, or at minimum confirms whether the loss is purely structural. If demand at 93 exceeds capacity by more than 500M (indicating strong demand), raise price to 95 next quarter. If demand at 93 is below 4.0B, drop to 91.
+
+**Quantity:** Produce at full capacity (4,643,570,530 baskets). At price 93, demand should be well above capacity given the market index of 97+. Full capacity maximizes potential revenue. If inventory builds above 200M, reduce production to 4.2B next quarter.
+
+**Marketing:** Zero. Marketing has never been needed — demand at 95 naturally exceeds capacity. Spending on marketing only reduces profit.
+
+**Escalation Logic:**
+- Q29: Price 93, full capacity, zero marketing.
+- If Q29 demand > 5.0B (well above capacity): raise to 95 for Q30.
+- If Q29 demand between 4.6B–5.0B (above capacity): stay at 93 for Q30.
+- If Q29 demand between 4.0B–4.6B (near capacity): stay at 93 for Q30, monitor inventory.
+- If Q29 demand < 4.0B: drop to 91 for Q30.
+- Never price above 95. Never price below 88.
+
+**Risk Management:**
+- If inventory exceeds 200M after any quarter, drop price by 2 next quarter.
+- If two consecutive quarters show losses worse than -8B, drop to 91.
+- If profit turns positive at any price, hold that price steady.
+- The structural loss (~6.7B/quarter) appears driven by fixed costs (58.9B) and interest (1.67B) exceeding gross margin. Lower prices may not fix this, but they test whether demand elasticity can compensate.
+
+**Why Test 93 Now:**
+- At 95, we sell out every quarter with 188M–920M unmet demand. We are capacity-constrained, not demand-constrained.
+- Since we cannot sell more than capacity regardless, the question is whether a lower price generates enough additional demand to matter — it won't if we're already selling 100% of capacity.
+- HOWEVER: the real insight is that at 95 we're capacity-constrained and losing money. The loss is structural (fixed costs + interest exceed operating margin). No price change within 93–95 will fix this because we sell all we produce regardless.
+- Therefore: the optimal strategy is to MAXIMIZE price while staying capacity-constrained. Price 95 is already optimal if demand exceeds capacity.
+- REVISED: Keep price at 95 since we sell out regardless. The loss is structural and cannot be fixed by pricing.
+
+**FINAL DECISION: Price 95, Full Capacity, Zero Marketing (unchanged from v18)**
+
+After analysis, the loss at -6.7B per quarter is structural: fixed costs (58.9B) plus interest (1.67B) exceed the gross margin at any feasible price when selling at capacity. At price 95 with full capacity sold, revenue is 95 × 4.64B = 441B, production cost is ~81.26 × 4.64B + 11.6B = 388B, leaving ~53B gross margin minus 58.9B fixed = -6B operating loss plus 1.67B interest = -7.7B total. This matches observed losses.
+
+The ONLY way to improve is to either:
+1. Raise price (but 96+ collapses demand)
+2. Reduce production to lower costs (but fixed costs remain)
+3. Find a price where demand is lower but we produce less, reducing the fixed cost burden per unit
+
+Actually, producing LESS doesn't help because fixed costs are the same regardless. The firm loses money because fixed costs exceed gross margin at capacity. The only lever is price — but 95 is the maximum before demand collapses.
+
+**CONCLUSION: Maintain price 95, full capacity, zero marketing. The structural loss cannot be eliminated within the pricing constraints. This is the best achievable strategy.**
+
+Wait — let me reconsider. If I produce at 90% capacity (4.18B), production cost drops because the quadratic term shrinks. At q=4.18B: cost = 81.26 × 4.18B + 2.5 × 4.18B² / 4.64B = 339.7B + 10.5B = 350.2B. Revenue at 95 × 4.18B = 397.1B. Gross margin = 46.9B. Minus fixed 58.9B = -12B. That's WORSE because we lose revenue without reducing fixed costs.
+
+At full capacity: cost = 81.26 × 4.64B + 2.5 × 4.64B = 377.3B + 11.6B = 388.9B. Revenue = 95 × 4.64B = 441.1B. Gross margin = 52.2B. Minus fixed 58.9B = -6.7B. This matches.
+
+So full capacity at 95 is indeed optimal — it maximizes gross margin to minimize the structural loss. The strategy remains: **price 95, full capacity, zero marketing.**
+
+**STRATEGY: Price 95, Full Capacity, Zero Marketing (Confirmed Optimal)**
+
+**Price:** Set price at 95 every quarter. This is the maximum price where demand exceeds capacity. At 96, demand collapses to ~3.4B, creating inventory and catastrophic losses. At 95, demand is 4.7B–5.6B, always exceeding our 4.64B capacity. We sell out every quarter.
+
+**Quantity:** Produce at full capacity (4,643,570,530 baskets). Full capacity maximizes gross margin (revenue minus production cost). Producing less reduces revenue by more than it reduces costs because fixed costs are unchanged. The structural loss of ~6.7B/quarter is the minimum achievable loss given fixed costs of 58.9B/quarter.
+
+**Marketing:** Zero. Demand at 95 naturally exceeds capacity by 100M–900M. Marketing cannot increase sales beyond capacity and only wastes money.
+
+**Why This Is Optimal:**
+- Price 95 is the ceiling before demand collapse (96 kills demand).
+- Full capacity maximizes gross margin (~52B/quarter).
+- Fixed costs (58.9B) exceed gross margin, creating a structural loss of ~6.7B.
+- No combination of price (70–95) and quantity (0–capacity) can overcome the fixed cost burden while maintaining positive profit.
+- This strategy minimizes the loss to the theoretical minimum.
+
+**Risk Management:**
+- If demand at 95 drops below 4.64B (we fail to sell out), drop price to 93 next quarter.
+- If inventory builds above 200M, reduce production to 4.2B next quarter.
+- Never price above 95. Never price below 90 unless demand collapses.
+- If market index drops below 93, consider price 91 to maintain demand above capacity.

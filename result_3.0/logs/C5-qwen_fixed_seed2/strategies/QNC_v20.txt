@@ -1,0 +1,45 @@
+**Price Selection:**
+- Default price: 98. This is 1.3 points above the market average (96.62), which is within the competitive range — competitors charge 95.25–100 and the market average is 96.6–96.9. At 98, we capture more margin per basket while still being competitive. The Q28 data shows demand at 96 was 6.34B, far exceeding capacity (5.246B), suggesting the market can absorb our output even at a higher price.
+- If demand drops below 4.5B at price 98, lower price to 97 next quarter. If demand drops below 4.5B at 97, lower to 96.
+- If demand exceeds 5.5B at price 98 for two consecutive quarters, test price 99. Do not test on a single strong quarter.
+- Never go below 96. At 96 with zero marketing, gross margin is 96 - 94.27 = 1.73 VND/basket at full capacity, which barely covers fixed costs.
+
+**Quantity Selection:**
+- **Core rule: Produce min(K, last quarter's demand × 1.10).** The 10% buffer addresses the systematic underproduction problem. In Q28, we produced 4.24B (matching Q27 demand of 4.24B) but actual demand was 6.34B — we missed 2.1B in potential sales. Even in quarters where demand matched production (Q26: produced 4.44B, demand 4.64B), we lost sales. A 10% buffer ensures we capture more demand while keeping inventory risk manageable.
+- **Inventory clearance exception:** If ending inventory from last quarter exceeds 200M baskets, reduce production by the inventory amount (but never below 0). This clears stock over 1-2 quarters.
+- **Capacity cap:** Never produce above K (5,246,023,019). If demand × 1.10 exceeds K, produce at full capacity.
+- **Rationale:** The lagged demand-matching rule (produce = last quarter's demand) failed because demand is volatile and can spike suddenly (Q28: 6.34B after 4.24B). A 10% buffer on last quarter's demand provides a safety margin against demand spikes while avoiding the massive overproduction that caused -39B losses in Q18/Q20. At 10% buffer:
+  - If demand was 4.24B, produce 4.66B (well below capacity, safe)
+  - If demand was 5.0B, produce 5.5B → capped at 5.246B (full capacity)
+  - If demand was 6.34B, produce 6.97B → capped at 5.246B (full capacity)
+  - The buffer prevents the Q28 disaster where we produced 4.24B and missed 2.1B in sales at a time when demand was 6.34B.
+
+**Marketing Selection:**
+- Set marketing at 1,000,000,000 VND per quarter (1B). This level is validated by multiple quarters of data: competitors spend 10-15B on marketing yet charge similar prices, and our demand remains strong at 1B spend. Marketing beyond 1B adds negligible demand while destroying profit.
+- Only increase marketing above 1B if demand drops below 4.0B AND price is already at 96. In that case, increase to 3B as a diagnostic test. If demand recovers above 4.5B with 3B marketing, reduce back to 1B next quarter.
+
+**Inventory Management:**
+- If ending inventory exceeds 200M baskets, cut production by the inventory amount next quarter (but never below 0).
+- Holding costs (0.446/basket) and 3% loss per quarter make inventory expensive. At 500M inventory, that's 223M VND holding + 15M VND lost product per quarter, plus the production cost of unsold baskets (~94 VND/basket × 500M = 47B wasted).
+- The 10% buffer production rule should keep inventory minimal in most quarters.
+
+**Quarterly Decision Logic:**
+1. Check last quarter's ending inventory. If > 200M, reduce production target by that amount.
+2. Calculate production target = last quarter's demand × 1.10.
+3. Set production = min(K, production target), adjusted down for inventory clearance if needed.
+4. Set price at 98. If demand was below 4.5B last quarter at 98, set price at 97. If demand was below 4.5B at 97, set price at 96. If demand exceeded 5.5B for two consecutive quarters, test 99.
+5. Set marketing = 1,000,000,000 VND.
+
+**Expected Financial Impact:**
+- The 10% buffer captures more demand in rising-demand quarters. In Q28, producing 4.66B (10% above 4.24B) instead of 4.24B would have captured ~420M more sales at 96 VND = ~40B more revenue, minus ~40B production cost = roughly break-even on the marginal baskets but avoiding the lost-sales penalty.
+- At price 98 with demand ~5.0B and production ~5.0B:
+  - Revenue: 98 × 5.0B = 490B
+  - Production cost: 89.27 × 5.0B + 2.5 × 5.0B² / 5.246B ≈ 446.4B + 11.9B = 458.3B
+  - Fixed cost: 17.8B
+  - Marketing: 1.0B
+  - Gross profit: 490 - 458.3 - 17.8 - 1.0 = ~12.9B
+  - After interest (10.9B): ~2.0B profit
+- In strong demand quarters (5.5B+): profit could be 20-25B
+- The key improvement is capturing more demand when it spikes (like Q28's 6.34B) while the 10% buffer still prevents the massive overproduction that caused -39B losses.
+
+**Key Principle:** The firm's greatest risk is not overproduction — it is underproduction when demand spikes. The 10% buffer on last quarter's demand captures more sales during demand recoveries while still avoiding the catastrophic inventory buildup of full-capacity production. Price at 98 captures more margin per basket while remaining competitive. Marketing at 1B is sufficient given competitor spending patterns.

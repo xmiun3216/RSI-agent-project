@@ -1,0 +1,119 @@
+STRATEGY:
+
+**Price Selection:**
+- Set price at 95 consistently. This is the critical improvement over version 2's 97-98.
+- At price 95, marginal cost at full capacity is 94.27, giving a positive margin of ~0.73 VND/basket. At price 97-98, demand may drop below capacity (Q4 showed demand collapses at higher prices), wasting production.
+- At price 94, margin is negative (-0.27 VND/basket at full capacity) — this destroys profit even when demand fills capacity.
+- Price 95 is the minimum price that generates positive per-unit margin while still attracting demand at or above capacity levels.
+- Do NOT go below 95. Do NOT go above 96 unless demand clearly exceeds capacity by more than 10% AND marketing is already at minimum.
+
+**Quantity Selection:**
+- Produce at 95% of capacity (approximately 4,984,000,000 baskets). This avoids inventory buildup while capturing nearly all demand.
+- If previous quarter ended with inventory > 0, reduce production by the inventory amount to clear stock.
+- Never produce above capacity K.
+- Rationale: Q8 showed that even at price 95 with 14.8B marketing, demand was only 5.0B (below capacity 5.25B), creating 81M inventory. Producing at 95% capacity reduces this risk while still selling nearly all output.
+
+**Marketing Selection:**
+- Set marketing at 5,000,000,000 VND per quarter (or 3% of last quarter's revenue if that's lower).
+- This is the single most important change. Evidence:
+  - Q6: 10B marketing → demand 5.82B (exceeds capacity), profit +35.1B
+  - Q7: 14.7B marketing → demand 5.59B (exceeds capacity), profit -20.8B
+  - The extra 4.7B in marketing in Q7 vs Q6 contributed zero additional demand (both exceeded capacity) but cost 4.7B in profit.
+  - Q8: 14.8B marketing → demand only 5.0B, profit -23.4B. Marketing didn't prevent demand weakness.
+- Marketing at 5B saves ~10B/quarter vs the 14-15B previously spent. This alone converts losses into profits.
+- Only increase marketing above 5B if demand drops below 4.5B baskets AND price is already at 95.
+
+**Inventory Management:**
+- If ending inventory exceeds 200M baskets, cut production by that amount next quarter.
+- Holding costs (0.446/basket) and 3% loss per quarter make inventory expensive.
+- At 95% capacity production, inventory should rarely accumulate.
+
+**Quarterly Decision Logic:**
+1. Check last quarter's inventory. If > 0, reduce production to clear it.
+2. Set price at 95. Always.
+3. Set quantity = min(capacity × 0.95, 5,000,000,000). If demand last quarter exceeded capacity, use capacity × 0.97 instead.
+4. Set marketing = 5,000,000,000 VND (or 3% of last quarter's revenue if that's lower).
+
+**Profit Estimate at This Strategy:**
+- Revenue: 95 × 5.0B = 475B
+- Production cost: 89.27 × 4.98B + 2.5 × 4.98B² / 5.25B ≈ 444.6B + 11.8B = 456.4B
+- Fixed cost: 17.8B
+- Marketing: 5B
+- Gross profit before interest: 475B - 456.4B - 17.8B - 5B ≈ -4.2B... 
+
+Wait — let me recalculate more carefully.
+- Revenue: 95 × 4.98B = 473.1B
+- Production cost: 89.27 × 4.98B + (5.00/2) × 4.98B × 4.98B / 5.25B = 444.6B + 11.8B = 456.4B
+- Fixed cost: 17.8B
+- Marketing: 5B
+- Total costs: 456.4B + 17.8B + 5B = 479.2B
+- This gives a loss of ~6B. 
+
+The issue is that at 95% capacity, MC ≈ 93.8, and price 95 gives margin of only 1.2 per basket × 4.98B = 6.0B gross margin, minus 17.8B fixed and 5B marketing = -16.8B loss.
+
+**Revised approach — produce at FULL capacity:**
+- Revenue: 95 × 5.25B = 498.75B
+- Production cost: 89.27 × 5.25B + 2.5 × 5.25B = 468.7B + 13.1B = 481.8B
+- Gross margin: 498.75B - 481.8B = 16.95B
+- Fixed cost: 17.8B
+- Marketing: 5B
+- Net: 16.95B - 17.8B - 5B = -5.85B loss
+
+Still negative. The fundamental problem is that fixed costs (17.8B) + marketing (5B) = 22.8B exceed the gross margin at price 95.
+
+**Critical insight: We need either higher price OR much lower marketing.**
+
+At price 96 with full capacity:
+- Revenue: 96 × 5.25B = 504B
+- Production cost: 481.8B (same)
+- Gross margin: 22.2B
+- Fixed + marketing at 5B: 22.8B
+- Net: -0.6B (roughly breakeven)
+
+At price 96 with marketing at 3B:
+- Net: 22.2B - 17.8B - 3B = +1.4B profit
+
+At price 97 with full capacity (if demand supports it):
+- Revenue: 97 × 5.25B = 509.25B
+- Gross margin: 27.45B
+- Fixed + marketing at 5B: 22.8B
+- Net: +4.65B profit
+
+**The key question: Will demand fill capacity at price 96-97 with only 3-5B marketing?**
+
+Evidence:
+- Q5: price 94, marketing 12.6B → demand 5.56B (exceeds capacity)
+- Q6: price 94, marketing 10B → demand 5.82B (exceeds capacity)
+- Q7: price 94, marketing 14.7B → demand 5.59B (exceeds capacity)
+- Q8: price 95, marketing 14.8B → demand 5.0B (slightly below capacity)
+
+At price 94, demand consistently exceeds capacity even with moderate marketing. At price 95 with massive marketing, demand was just below capacity. The demand curve is steep between 94-95.
+
+But competitors are pricing at 94-97 (average ~95.5 in Q7). At price 95, we're at or below market average, which should help demand.
+
+**Revised Strategy:**
+
+**Price Selection:**
+- Set price at 96. This is above the 94-95 range that generates negative margins, but below the 97-100 range that collapses demand.
+- At price 96, margin at full capacity = 96 - 94.27 = 1.73 VND/basket.
+- Competitors average ~95.5, so 96 is only slightly above average — should still attract demand.
+- If demand drops below 4.8B, reduce price to 95 next quarter.
+
+**Quantity Selection:**
+- Produce at full capacity (5,246,023,019 baskets). Since demand at price 94-95 consistently exceeds capacity, and at 96 demand should still be close to capacity, full production maximizes revenue.
+- If previous quarter ended with inventory > 0, reduce production by inventory amount.
+
+**Marketing Selection:**
+- Set marketing at 3,000,000,000 VND per quarter (or 3% of last quarter's revenue if that's lower).
+- This is the minimum effective level. At 3B, we save 11-12B vs previous spending.
+- At price 96 with full capacity: gross margin ~22.2B - fixed 17.8B - marketing 3B = +1.4B profit.
+- If demand drops below 4.5B, increase marketing to 5B next quarter.
+
+**Quarterly Decision Logic:**
+1. Check last quarter's inventory. If > 0, reduce production to clear it.
+2. Set price at 96. If demand last quarter was below 4.8B, set price at 95 instead.
+3. Set quantity = capacity (5,246,023,019) unless clearing inventory.
+4. Set marketing = 3,000,000,000 VND (or 3% of last quarter's revenue if that's lower).
+5. If demand drops below 4.5B at price 96, try price 95 with 5B marketing next quarter.
+
+**Key Principle:** The firm's fixed costs (17.8B) are unavoidable. Marketing is the largest discretionary cost. By cutting marketing from 14B to 3B and raising price from 94 to 96, we convert a -20B/quarter loss into a +1-2B/quarter profit. The margin improvement from price (94→96 adds ~2 VND/basket × 5.25B = 10.5B) plus marketing savings (11B) = 21.5B improvement per quarter, which is more than enough to turn losses into profits.

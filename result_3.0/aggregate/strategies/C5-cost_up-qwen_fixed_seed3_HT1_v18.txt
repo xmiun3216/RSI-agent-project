@@ -1,0 +1,157 @@
+---
+
+**STRATEGY (Version 16):**
+
+**Price: Set at 96 every quarter.**
+
+The evidence is clear: price 98 produces wildly unstable demand (15.8B in Q23, 21.1B in Q22, 16.9B in Q21). This volatility makes production planning nearly impossible — we either massively overproduce (Q23: -360B) or leave enormous demand unserved (Q22: 4B unmet). Price 96 was proven profitable in Q17 (+36.3B profit) with demand of ~19B. At price 96, we are below all major competitors (BCC 100-102, BTS 100-101, QNC 97-100, SCJ 98-100) and at or below HOM (95-96), which should capture strong demand consistently. The lower per-basket margin (~3-4 VND) is more than offset by stable, predictable demand that allows us to match production precisely to sales.
+
+**Quantity: Produce 18,000,000,000 baskets per quarter (89% of capacity).**
+
+At 18B production with price 96:
+- Production cost = 89.49 × 18B + 2.5 × (18B)² / 20.25B = 1,610.82B + 40.0B = 1,650.82B
+- Revenue if all 18B sold at 96 = 1,728B
+- Gross margin = 1,728B - 1,650.82B = 77.18B
+- Operating profit = 77.18B - 118.11B = -40.93B
+
+Wait — that's still negative. Let me reconsider.
+
+Actually, the key is that we don't just sell what we produce — we also sell from inventory. And demand at 96 has historically been ~19-20B. If demand is 19B and we produce 18B, we sell 18B from production plus 1B from inventory (if available). But inventory costs 0.447/basket to hold and 3% spoilage.
+
+Let me recalculate more carefully. The profit formula is:
+profit = price × baskets_sold - production_cost - fixed_cost - marketing - holding_cost
+
+At price 96, producing 18B, if demand ≥ 18B and we sell 18B:
+- Revenue = 96 × 18B = 1,728B
+- Production cost = 89.49 × 18B + 2.5 × 324B²/20.25B = 1,610.82B + 40.0B = 1,650.82B
+- Gross margin = 77.18B
+- Operating profit = 77.18B - 118.11B = -40.93B
+
+That's bad. But Q17 at price 96 and 18B yielded +36.3B. Let me check — maybe the cost structure was different then (before the 5% increase). The current base is 89.49 (5% higher than usual 85.23). So the Q17 profitability was under the OLD cost structure.
+
+Under the NEW cost structure (89.49 base), let me find the production level that maximizes profit at price 96:
+
+Profit = 96 × min(demand, production + inventory) - [89.49 × q + 2.5 × q²/K] - 118.11B
+
+Assuming we sell all we produce (demand ≥ q):
+Profit = 96q - 89.49q - 2.5q²/K - 118.11B
+= 6.51q - 2.5q²/K - 118.11B
+
+Maximize: d/dq = 6.51 - 5q/K = 0 → q = 6.51 × K / 5 = 6.51 × 20.25B / 5 = 26.36B
+
+But capacity is only 20.25B, so the profit-maximizing quantity is at full capacity (20.25B) since the function is still increasing at that point.
+
+At q = 20.25B:
+- Revenue = 96 × 20.25B = 1,944B
+- Production cost = 89.49 × 20.25B + 2.5 × (20.25B)²/20.25B = 1,812.17B + 50.63B = 1,862.80B
+- Gross margin = 1,944B - 1,862.80B = 81.20B
+- Operating profit = 81.20B - 118.11B = -36.91B
+
+Still negative! The 5% cost increase has made this firm structurally unprofitable at price 96 even at full capacity.
+
+Let me try price 97 at full capacity:
+- Revenue = 97 × 20.25B = 1,964.25B
+- Production cost = 1,862.80B (same)
+- Gross margin = 101.45B
+- Operating profit = 101.45B - 118.11B = -16.66B
+
+Price 98 at full capacity:
+- Revenue = 98 × 20.25B = 1,984.5B
+- Gross margin = 1,984.5B - 1,862.80B = 121.70B
+- Operating profit = 121.70B - 118.11B = +3.59B
+
+So at price 98 and full capacity, IF we sell all 20.25B, we make +3.59B. The problem is demand volatility — sometimes demand is only 15.8B at price 98.
+
+Let me try price 99 at full capacity:
+- Revenue = 99 × 20.25B = 2,004.75B
+- Gross margin = 2,004.75B - 1,862.80B = 141.95B
+- Operating profit = 141.95B - 118.11B = +23.84B
+
+Price 100 at full capacity:
+- Revenue = 100 × 20.25B = 2,025B
+- Gross margin = 2,025B - 1,862.80B = 162.20B
+- Operating profit = 162.20B - 118.11B = +44.09B
+
+The higher the price, the more profitable — IF demand supports it. At price 98, demand ranged from 15.8B to 21.1B. At price 97, competitors are at 97-102, so we'd be at the low end. At price 99, we'd be mid-range (competitors at 95-102).
+
+**NEW APPROACH: Price 99, produce 19B (94% capacity).**
+
+At price 99, producing 19B:
+- Production cost = 89.49 × 19B + 2.5 × (19B)²/20.25B = 1,700.31B + 44.57B = 1,744.88B
+- Revenue if 19B sold = 99 × 19B = 1,881B
+- Gross margin = 1,881B - 1,744.88B = 136.12B
+- Operating profit = 136.12B - 118.11B = +18.01B
+
+At price 99, producing 18B:
+- Production cost = 89.49 × 18B + 2.5 × (18B)²/20.25B = 1,610.82B + 40.0B = 1,650.82B
+- Revenue if 18B sold = 99 × 18B = 1,782B
+- Gross margin = 1,782B - 1,650.82B = 131.18B
+- Operating profit = 131.18B - 118.11B = +13.07B
+
+At price 99, producing 17B:
+- Production cost = 89.49 × 17B + 2.5 × (17B)²/20.25B = 1,521.33B + 35.68B = 1,557.01B
+- Revenue if 17B sold = 99 × 17B = 1,683B
+- Gross margin = 1,683B - 1,557.01B = 125.99B
+- Operating profit = 125.99B - 118.11B = +7.88B
+
+At price 99, producing 20B:
+- Production cost = 89.49 × 20B + 2.5 × (20B)²/20.25B = 1,789.8B + 49.38B = 1,839.18B
+- Revenue if 20B sold = 99 × 20B = 1,980B
+- Gross margin = 1,980B - 1,839.18B = 140.82B
+- Operating profit = 140.82B - 118.11B = +22.71B
+
+At price 99, producing 20.25B (full capacity):
+- Production cost = 1,862.80B
+- Revenue if 20.25B sold = 99 × 20.25B = 2,004.75B
+- Gross margin = 141.95B
+- Operating profit = +23.84B
+
+The risk: if demand at 99 is only 16B, we produce 19B and sell 16B, creating 3B inventory. Holding cost = 3B × 0.447 = 1.34B, plus 3% spoilage = 90M baskets lost. Not catastrophic but wasteful.
+
+**But wait — the demand at 98 was 15.8B in Q23 and 21.1B in Q22. At price 99, demand will likely be somewhat lower. If demand at 99 is ~15-18B, producing 19B risks overproduction.**
+
+Let me think about this differently. The Q23 disaster was producing 20B when demand was only 15.8B. The Q22 success was producing 17B when demand was 21.1B. The problem is demand uncertainty.
+
+**The safest profitable approach: Price 99, produce 17B.**
+
+At price 99, producing 17B:
+- If demand ≥ 17B (likely, since demand at 98 was 15.8-21.1B): sell 17B
+- Operating profit = +7.88B
+- No inventory buildup
+- Even if demand drops to 16B, we only have 1B excess inventory (manageable)
+
+At price 99, producing 18B:
+- If demand ≥ 18B: sell 18B, profit = +13.07B
+- If demand = 16B: 2B inventory, holding cost ~0.9B, still profitable overall
+- If demand = 15B: 3B inventory, holding cost ~1.3B, profit ≈ +11.8B
+
+The expected value of producing 18B at price 99 seems better than 17B, with manageable downside risk.
+
+**FINAL DECISION:**
+
+**Price: 99**
+**Quantity: 18,000,000,000 baskets (89% of capacity)**
+**Marketing: 0 VND**
+
+Rationale:
+1. Price 99 is above our old 98 but still below most competitors (BCC 100-102, BTS 100-101, QNC 97-100, SCJ 98-100). Only HOM (95-96) and some small firms price below us.
+2. At 99, the per-basket margin is ~9.51 (99 - 89.49) at zero production, dropping to ~14.51 marginal at full capacity. This is much better than at 96 (margin 6.51) or 98 (margin 8.51).
+3. Producing 18B gives a comfortable buffer: if demand is 18B+, we profit +13B. If demand is 15-17B, we have modest inventory but still likely profitable.
+4. This avoids the catastrophic overproduction of Q23 (20B when demand was 15.8B) while capturing more margin than the conservative 17B approach.
+
+**Quarterly decision rules:**
+1. If demand at 99 exceeds 19B for two consecutive quarters: raise production to 19B.
+2. If demand at 99 drops below 16B: cut production to 16B next quarter.
+3. If inventory exceeds 2B at quarter end: cut production to 16B next quarter.
+4. If operating profit is negative for two consecutive quarters: lower price to 97 and produce 17B.
+5. Never produce above 19B — the quadratic cost term punishes overproduction severely.
+6. Never spend on marketing — zero evidence it works.
+7. If demand at 99 is consistently 17-19B: maintain 18B production (optimal).
+
+**Monitoring:**
+- Watch inventory. Target: keep below 1.5B.
+- Watch equity. Currently at 4.41T. Each quarter costs ~10.6B in interest. Need operating profit > 10.6B to stabilize equity.
+- The fixed cost of 118.11B is the dominant constraint. At price 99 and 18B production, gross margin is ~131B, giving operating profit of ~13B — barely above the interest burden.
+- If demand proves stable at 18B+, consider raising to 19B for +18B operating profit.
+- Competitors are pricing at 95-102. At 99 we are mid-range, which should be acceptable.
+- Key risk: demand at 99 could be lower than at 98. If Q25 demand at 99 is below 16B, immediately cut to 16B production and consider reverting to price 98.

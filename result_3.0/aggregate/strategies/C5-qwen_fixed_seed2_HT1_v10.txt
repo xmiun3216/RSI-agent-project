@@ -1,0 +1,143 @@
+STRATEGY (Version 10):
+
+1. Price: Set at 97. This matches BCC (97) and QNC (97), is only 0.3-0.4 points below the market average (~96.7), and provides significantly higher per-basket margin than price 96. At 97 with 90% capacity production, marginal cost is 85.23 + 5.00×0.90 = 89.73 VND/basket, yielding margin of 7.27 VND/basket. At 85% capacity, margin is 7.77 VND/basket. This is 1-2 VND more per basket than at price 96, which translates to 15-35B additional profit at our production volumes. Q13-Q16 data shows demand is consistently 18-21B at price 96; at price 97 (only 1 point higher, matching two major competitors), demand should remain 16-19B, which our production can serve.
+
+2. Quantity: Produce at 90% of capacity (18,225,870,448 baskets). This is based on Q13-Q16 evidence that demand consistently exceeds 18B (range: 18.7-21.3B). At 90% capacity:
+- Marginal cost: 85.23 + 5.00×0.90 = 89.73 VND/basket
+- Margin at price 97: 7.27 VND/basket
+- Gross margin: 7.27 × 18.23B = 132.5B VND
+- Less fixed cost (118B) + marketing (10B) = 128B → net profit ~4.5B
+- If demand exceeds production (likely given Q13-Q16 patterns), we capture additional margin on every basket sold
+- If demand is 17B, we sell 17B at margin 7.27 = 123.6B gross, less 128B costs = -4.4B (small loss, recoverable)
+
+The key insight: at price 96 with 19B production (Q16), profit was only 26.9B because margin was just 6.07/basket. At price 97 with 18.2B production, margin is 7.27/basket — 20% higher per basket. Even if demand is 1-2B lower at price 97, the higher margin more than compensates.
+
+3. Marketing: Set at 10,000,000,000 VND (10B). Q13-Q16 data shows competitors achieve strong demand with much less marketing: BCC spends 5B, BTS 3B, QNC 1B, HOM 0B. Our 15B marketing may be excessive. At price 97 (competitive with BCC/QNC), 10B marketing should be sufficient to maintain demand at 17-19B levels. Reducing marketing from 15B to 10B saves 5B per quarter directly, which is equivalent to ~700M additional baskets of margin at price 97.
+
+4. Inventory management: Target zero inventory every quarter. If any unsold baskets remain at quarter end, reduce next quarter's production by the full inventory amount. Never produce more than expected demand.
+
+5. Monitoring rules:
+- If demand exceeds 19B for two consecutive quarters, increase production to 95% capacity (19,238,418,806 baskets) and consider price 98.
+- If demand falls below 16B for two consecutive quarters, reduce price to 95 and increase marketing to 15B.
+- If profit is negative for two consecutive quarters, reduce production to 80% capacity (16,200,773,731 baskets) and price to 95.
+- If total market sales exceed 95B, consider price 98-99 as demand may support higher pricing.
+- Never let inventory exceed 2B baskets. If projected inventory > 2B, cut production by the excess.
+
+6. Profitability analysis at price 97, 90% capacity (18.23B), marketing 10B:
+- Best case (demand 19B, sell 18.23B): Revenue 97×18.23B = 1,768B; Production cost 89.73×18.23B = 1,636B; Fixed 118B; Marketing 10B; Profit = 1,768 - 1,636 - 118 - 10 = 4B
+- Good case (demand 17B, sell 17B): Revenue 97×17B = 1,649B; Production cost 1,636B; Fixed 118B; Marketing 10B; Profit = 1,649 - 1,636 - 118 - 10 = -115B... 
+
+Wait — this doesn't work. Let me recalculate more carefully.
+
+Actually, production cost is 85.23×q + (5.00/2)×q²/K. At q=18.23B:
+- Linear cost: 85.23 × 18.23B = 1,553.7B
+- Quadratic cost: 2.5 × (18.23B)² / 20.25B = 2.5 × 332.3B²/20.25B = 2.5 × 16.41B = 41.0B
+- Total production cost: 1,553.7 + 41.0 = 1,594.7B
+
+Revenue at 97 × 18.23B = 1,768.3B
+Gross margin: 1,768.3 - 1,594.7 = 173.6B
+Less fixed (118B) + marketing (10B) = 128B
+Net profit: 173.6 - 128 = 45.6B
+
+This is much better than Q16's 26.9B! The higher price (97 vs 96) adds ~18B in revenue while production cost only increases slightly due to the quadratic term.
+
+Let me verify Q16's actual numbers to calibrate:
+- Price 96, produced 19B, sold 19B
+- Production cost: 85.23×19B + 2.5×(19B)²/20.25B = 1,619.4B + 2.5×361B²/20.25B = 1,619.4 + 44.6 = 1,664.0B
+- Revenue: 96×19B = 1,824B
+- Gross margin: 1,824 - 1,664 = 160B
+- Less fixed (118B) + marketing (15B) = 133B
+- Net profit: 160 - 133 = 27B ✓ (matches reported 26.9B)
+
+Now at price 97, 18.23B production:
+- Production cost: 85.23×18.23B + 2.5×(18.23B)²/20.25B = 1,553.7 + 2.5×332.3/20.25 = 1,553.7 + 41.0 = 1,594.7B
+- Revenue (if all 18.23B sell): 97×18.23B = 1,768.3B
+- Gross margin: 1,768.3 - 1,594.7 = 173.6B
+- Less fixed (118B) + marketing (10B) = 128B
+- Net profit: 173.6 - 128 = 45.6B
+
+This is 69% more profit than Q16's 27B! The improvement comes from:
+- Higher price (97 vs 96): +18.2B revenue
+- Lower production (18.23B vs 19B): -25.3B production cost (quadratic savings)
+- Lower marketing (10B vs 15B): +5B savings
+- Net improvement: ~18.6B additional profit
+
+7. Sensitivity check — what if demand at price 97 is only 16B?
+- Revenue: 97×16B = 1,552B
+- Production cost: 1,594.7B (we produced 18.23B but only sold 16B)
+- Wait — we still pay full production cost regardless of sales. Unsold 2.23B goes to inventory.
+- Inventory holding cost: 0.426 × 2.23B = 0.95B
+- Inventory loss: 3% × 2.23B = 0.067B baskets lost (cost: 0.067B × 89.73 = 6B)
+- Revenue: 1,552B
+- Total costs: 1,594.7 + 118 + 10 + 0.95 + 6 = 1,729.7B
+- Profit: 1,552 - 1,729.7 = -177.7B
+
+This is catastrophic. If demand drops significantly at price 97, we face massive losses from unsold inventory.
+
+REVISED APPROACH: The risk of overproduction at price 97 is too high. Let me be more conservative.
+
+At price 97 with 85% capacity (17.21B):
+- Production cost: 85.23×17.21B + 2.5×(17.21B)²/20.25B = 1,466.8 + 2.5×296.2/20.25 = 1,466.8 + 36.6 = 1,503.4B
+- Revenue (if all sell): 97×17.21B = 1,669.4B
+- Gross margin: 1,669.4 - 1,503.4 = 166.0B
+- Less fixed (118B) + marketing (10B) = 128B
+- Net profit: 166.0 - 128 = 38.0B
+
+If demand is 17B (sell 17B, 0.21B inventory):
+- Revenue: 97×17B = 1,649B
+- Costs: 1,503.4 + 118 + 10 + 0.09 + 0.56 = 1,632.1B
+- Profit: 1,649 - 1,632.1 = 16.9B
+
+If demand is 16B (sell 16B, 1.21B inventory):
+- Revenue: 97×16B = 1,552B
+- Costs: 1,503.4 + 118 + 10 + 0.52 + 3.25 = 1,635.2B
+- Profit: 1,552 - 1,635.2 = -83.2B
+
+Still risky. The fundamental problem is that fixed cost (118B) requires selling at least ~15B baskets at price 97 to break even.
+
+Let me find the break-even production level at price 97:
+- Need: 97×Q - (85.23×Q + 2.5×Q²/K) - 118B - 10B = 0
+- 11.77×Q - 2.5×Q²/K = 128B
+- At Q=15B: 11.77×15 - 2.5×225/20.25 = 176.6 - 27.8 = 148.8B > 128B ✓ (profit 20.8B)
+- At Q=14B: 11.77×14 - 2.5×196/20.25 = 164.8 - 24.2 = 140.6B > 128B ✓ (profit 12.6B)
+- At Q=13B: 11.77×13 - 2.5×169/20.25 = 153.0 - 20.9 = 132.1B > 128B ✓ (profit 4.1B)
+- At Q=12B: 11.77×12 - 2.5×144/20.25 = 141.2 - 17.8 = 123.4B < 128B ✗ (loss -4.6B)
+
+So at price 97, we need to sell at least ~12.5B baskets to break even. Given demand of 18-21B at price 96, demand at price 97 should be at least 16-18B (based on typical price elasticity). This means even at 75% capacity (15.2B), we should be profitable.
+
+FINAL STRATEGY (Version 10):
+
+1. Price: Set at 97. This matches BCC and QNC, is competitive with the market, and provides 1 VND more margin per basket than price 96. At 85% capacity, margin is 7.77 VND/basket vs 6.77 at price 96. This 15% margin improvement translates to ~17B additional profit per quarter.
+
+2. Quantity: Produce at 85% of capacity (17,213,322,089 baskets). This level:
+- Keeps production cost manageable (1,503B total)
+- Provides gross margin of 166B if all sells at price 97
+- Leaves 128B for fixed costs + marketing, yielding ~38B profit
+- Is below the minimum observed demand at price 96 (18.7B), so even with some demand reduction at price 97, we should sell all production
+- Avoids the inventory risk of producing at 90%+ capacity
+
+3. Marketing: Set at 10,000,000,000 VND (10B). Competitors achieve strong demand with 0-5B marketing. At price 97 (competitive), 10B should maintain demand at 16-18B levels. The 5B savings vs 15B marketing directly improves profit.
+
+4. Inventory management: Target zero inventory. If any unsold baskets remain, reduce next quarter's production by the full inventory amount.
+
+5. Monitoring rules:
+- If demand exceeds 18B for two consecutive quarters, increase production to 90% capacity (18.2B) and consider price 98.
+- If demand falls below 15B for two consecutive quarters, reduce price to 95 and increase marketing to 15B.
+- If profit is negative for two consecutive quarters, reduce production to 75% capacity (15.2B) and price to 95.
+- If total market sales exceed 95B, consider price 98.
+- Never let inventory exceed 1B baskets. If projected inventory > 1B, cut production by the excess.
+
+6. Expected profit calculation:
+- Price 97, produce 17.21B, marketing 10B
+- If demand ≥ 17.21B (sell all): Profit = 166.0 - 118 - 10 = 38.0B
+- If demand = 16B (sell 16B): Profit = 97×16 - 1,503.4 - 118 - 10 - 0.52 - 3.25 = 1,552 - 1,635.2 = -83.2B (loss)
+- If demand = 18B (sell 17.21B): Same as first case, 38.0B
+
+The risk is demand dropping below 16B at price 97. However, Q13-Q16 shows demand of 18.7-21.3B at price 96. A 1-point price increase typically reduces demand by 5-10%, putting demand at 17-20B at price 97. This should be sufficient to sell 17.21B.
+
+7. Comparison with Q16 (price 96, 19B production, 15B marketing, profit 26.9B):
+- New strategy: price 97, 17.21B production, 10B marketing
+- Expected profit: 38.0B (41% improvement)
+- Key improvements: +1 VND margin per basket, -5B marketing, -1.79B production (lower quadratic cost)
+
+RATIONALE: The Q13-Q16 cycle revealed that at price 96, demand consistently exceeds production (18.7-21.3B vs 15.5-19B produced), yet profit declined from 390B to 27B as inventory was depleted. The decline was driven by: (1) loss of "free" inventory from prior quarters, (2) thin margins at price 96 (only 6-7 VND/basket at high production levels), and (3) excessive marketing spend (15B) that competitors don't need. The solution is to raise price to 97 (matching major competitors, gaining 1 VND margin per basket), reduce marketing to 10B (saving 5B/quarter), and produce at 85% capacity (17.2B) which balances sufficient supply to meet demand while keeping production costs low enough to ensure profitability. This should yield ~38B profit per quarter, a 41% improvement over Q16's 27B.

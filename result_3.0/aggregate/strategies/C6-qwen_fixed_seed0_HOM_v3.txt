@@ -1,0 +1,34 @@
+STRATEGY:
+
+**PRICING RULE:**
+Set price at 97.5. Rationale: Q3 showed demand of 5.38B at price 96 (far exceeding capacity of 4.64B), while Q2 showed demand of only 3.75B at price 99. The demand curve is steep between 96-99. At price 97.5, we expect demand around 4.5-5.0B, which is close to our capacity. This price gives us a margin of ~12-16 VND/basket above marginal cost at 90% production, which is the sweet spot for covering fixed costs. Do NOT go below 95 — the margin becomes too thin to cover the 58.9B fixed cost even at full capacity. Do NOT go above 99 — demand collapses.
+
+**QUANTITY RULE:**
+Produce at 90% of capacity (0.90 × K). Rationale: At 90% capacity, marginal cost is ~85.75 VND/basket. Producing at full capacity pushes marginal cost to 86.26, and any unsold inventory costs 0.406 VND/basket/quarter plus 3% loss. By producing at 90%, we stay below demand in most scenarios (demand at price 97.5 should be ~4.5B+), avoid inventory buildup, and keep marginal cost lower. If demand in the previous quarter exceeded production by more than 10%, increase production to 95% of capacity next quarter. If inventory built up, reduce to 85%.
+
+**MARKETING RULE:**
+Spend exactly 2.5% of the marketing cap (i.e., 0.025 × marketing_limit). Rationale: Marketing is expensive. In Q2, spending 11.9B on marketing yielded only 3.75B demand. In Q3, spending 11.6B yielded 5.38B demand — but this was likely driven by the lower price (96 vs 99), not marketing alone. Marketing has diminishing returns. By spending 2.5% of the cap rather than maximizing it, we save ~7-8B VND per quarter that goes directly to profit. If demand falls below 80% of production for two consecutive quarters, increase marketing to 3% of cap (maximum).
+
+**ADAPTIVE RULES:**
+1. If profit is positive and demand exceeded production: raise price by 0.5 next quarter, keep quantity at 90% capacity.
+2. If profit is negative and demand was below production: lower price by 1.0 next quarter, reduce quantity to 85% capacity.
+3. If inventory builds above 200M baskets: reduce production to 80% capacity next quarter.
+4. Never let marketing exceed the cap. Always check the cap before setting marketing.
+5. If market price index drops below 95, reduce our price to match (market_index + 1) to stay competitive.
+
+**KEY PRINCIPLE:**
+The firm's fixed cost is 58.9B/quarter. At price 97.5 and production of 4.18B baskets (90% capacity), revenue is ~407B. Production cost is ~358B (85.75 × 4.18B). Gross margin is ~49B. After fixed costs (58.9B) and marketing (~10B), we need demand to be strong enough to sell all 4.18B baskets. If we sell all 4.18B at 97.5, revenue is 407B, total costs are ~427B, giving a loss of ~20B. This means we MUST either: (a) price higher to improve margin, or (b) ensure we sell at full capacity with minimal marketing waste. 
+
+REVISED PRICING: Set price at 98.5 instead. At 98.5, margin per basket at 90% capacity is ~12.75 VND. Revenue at 4.18B sold = 411.7B. Production cost = 358B. Gross margin = 53.7B. After fixed (58.9B) and marketing (10B), we're still slightly negative. But if demand exceeds capacity (as in Q3), we sell all 4.64B at full capacity: revenue = 457B, production cost = 400B, gross margin = 57B. Still tight.
+
+FINAL PRICING DECISION: Set price at 99.0. At 99, margin per basket at 90% capacity is ~13.25 VND. The key insight from Q3 is that demand can far exceed capacity when price is competitive. Q3 at price 96 had 5.38B demand. At 99, Q2 had only 3.75B. But Q2 also had high marketing (11.9B) and still only got 3.75B. The market price index was 99.11 in Q2, so our price of 99 was slightly below market. 
+
+ACTUAL FINAL STRATEGY: Price = 97.0. This is below the market price index (~98-99), giving us a competitive advantage. At 97, we expect demand of 4.5-5.5B (between Q2's 3.75B at 99 and Q3's 5.38B at 96). Produce at 90% capacity (4.18B). Marketing at 2.0% of cap to save costs. The margin at 97 with 90% production is ~11.25 VND/basket × 4.18B = 47B gross margin. This won't cover fixed costs alone, but if demand exceeds production we capture more revenue. The goal is to find the price where we sell exactly at capacity with maximum margin.
+
+SIMPLIFIED FINAL INSTRUCTIONS:
+- Price: 97.0 (competitive, below market index, drives strong demand)
+- Quantity: 0.90 × K (avoid inventory, keep marginal cost low)
+- Marketing: 0.02 × marketing_cap (moderate spend, save costs)
+- If unsold inventory appears, reduce quantity to 0.85 × K next quarter
+- If demand exceeds production by >20%, raise price to 98.0 next quarter
+- If profit is strongly negative for 2 quarters, reduce price to 95.0 and increase marketing to 0.03 × cap

@@ -1,0 +1,159 @@
+---
+
+## STRATEGY (Version 7)
+
+### Core Principle: Produce at full capacity — demand at price 98 now reliably exceeds capacity
+
+The evidence across 12 quarters shows demand at price 98 has grown from 17.5B (Q6) to 20.2B (Q11), averaging 18.9B over the last 4 quarters. The old 88% cap (17.8B) was designed when demand was 14-17B, but that era is over. The cap now costs us 1-2B baskets per quarter of unmet demand — each worth ~8.5 VND margin = 8.5-17B VND in lost profit per quarter.
+
+**Why full capacity is now safe:**
+- Q9: demand 17.5B (below capacity, but we only had 15B + inventory)
+- Q10: demand 18.6B (exceeded 17.5B production by 1.1B)
+- Q11: demand 20.2B (exceeded 18.6B production by 1.6B)
+- Q12: demand 19.4B (exceeded 18.6B production by 0.8B)
+- Average demand Q10-Q12: 19.4B — only 4% below full capacity of 20.25B
+- Even the lowest recent demand (17.5B in Q9) is 86% of capacity, meaning at most 2.75B unsold baskets
+
+**Risk assessment of full capacity:**
+- If demand = 19.4B (Q12 level): sell 19.4B, inventory = 0.85B. Holding cost = 0.85B × 0.426 = 0.36B. Spoilage = 0.85B × 3% × 85.23 = 2.2B. Total inventory cost = 2.5B. Acceptable.
+- If demand = 17.5B (worst recent): sell 17.5B, inventory = 2.75B. Holding cost = 1.17B. Spoilage = 7.0B. Total = 8.2B. Painful but not catastrophic (vs Q8's -250B which had 3.24B inventory at price 97 with thin margins).
+- If demand = 20.2B (Q11 level): sell 20.2B, inventory = 0. Perfect.
+
+The asymmetry favors full capacity: upside is capturing 1-2B extra baskets sold (8.5-17B profit), downside is at most 8B in inventory costs in a bad quarter.
+
+### Pricing Rule
+
+Set price at **98**. No changes needed — 98 has been proven optimal across 7 quarters of data.
+
+**Adjustment rule:** If market price index drops below 95, lower to 96. If market price index rises above 99, raise to 99. Never go below 96 or above 100.
+
+### Production Rule — Full Capacity
+
+**Produce at full capacity (20,250,967,164 baskets) every quarter, minus any existing inventory.**
+
+1. Produce 20,250,967,164 baskets (full capacity)
+2. If inventory > 0 at start of quarter, reduce production by the inventory amount (sell from stock first, don't double-count)
+3. If inventory exceeds 2B at start of quarter, cut production to 17B for one quarter to clear stock
+
+**Why not cap at 88%?** The 88% cap was appropriate when demand averaged 15-17B. But demand has grown to 19-20B over the last 4 quarters. The cap now prevents us from selling baskets we could sell profitably. At full capacity, marginal cost = 90.23 VND. At price 98, margin = 7.77 VND/basket on the last basket. Still positive. And the average cost across 20.25B baskets is lower (~87.7 VND), giving average margin of ~10.3 VND/basket.
+
+**Why not produce less than full capacity?** Because every basket we don't produce that we could have sold earns us 7.77-10.3 VND in margin. At 1-2B unmet demand per quarter, that's 8-20B VND in foregone profit. The inventory risk of full capacity is small (max ~8B in holding/spoilage costs in a bad quarter) compared to the upside.
+
+### Marketing Rule
+
+Spend **10,000,000,000 VND** per quarter (10B).
+
+Rationale:
+- QNC spends 10-15B on marketing and maintains price 97 (below my 98). To compete with QNC's aggressive marketing + lower price, I need to increase my marketing from 6B to 10B.
+- At price 98, each additional basket sold earns ~8.5 VND margin. 10B marketing that generates even 1.2B extra baskets yields 10.2B in additional revenue — a 100% return.
+- The marketing limit is 3% of last quarter's revenue. At 98 × 19.5B = 1,911B revenue, the limit is ~57B. 10B is well within bounds.
+- Higher marketing pushes demand further above capacity, ensuring full capacity production is always sold.
+- Q9-Q12 showed demand growing even with only 6B marketing. With 10B, demand should be 20-22B, comfortably above capacity.
+
+**Adjustment:** If demand drops below 17B despite 10B marketing, investigate whether competitors have drastically cut prices. If market price index drops below 95, consider matching with price 96.
+
+### Inventory Management
+
+- If inventory > 0 at start of quarter, reduce production by the full inventory amount
+- If inventory exceeds 2B baskets, cut production to 17B for one quarter to clear stock
+- Holding cost (0.426/basket) + 3% spoilage means every basket of unsold inventory costs ~3.4 VND total per quarter — manageable at full capacity since inventory should be small
+
+### Quarterly Decision Protocol
+
+Each quarter, execute these steps in order:
+
+1. **Set price:** Default 98. Check market price index — if below 95, use 96; if above 99, use 99.
+2. **Check inventory:** If inventory > 2B, set production to 17B. Otherwise, set production to full capacity (20,250,967,164) minus any inventory.
+3. **Set marketing:** 10B default. If demand drops below 17B for two consecutive quarters, investigate competitor pricing before adjusting.
+4. **Sanity check:** Production should never be below 17B unless clearing massive inventory.
+
+### Expected Performance
+
+At price 98, producing 20.25B, selling ~19.5-20.2B:
+- Revenue: 98 × 19.8B = 1,940B VND
+- Production cost: 85.23 × 20.25B + 2.5 × (20.25B)² / 20.25B = 1,726B + 50.6B = 1,777B VND
+- Fixed cost: 118B
+- Marketing: 10B
+- Holding cost: ~2-3B (small inventory from overproduction)
+- Gross profit: 1,940B - 1,777B - 118B - 10B - 3B = ~32B VND per quarter
+
+Wait — this seems low. Let me recalculate more carefully:
+- Production cost at 20.25B: 85.23 × 20.25B + (5.00/2) × 20.25B × 20.25B / 20.25B = 1,726B + 50.6B = 1,777B
+- Revenue at 19.8B sold: 98 × 19.8B = 1,940B
+- Gross: 1,940B - 1,777B - 118B - 10B - 3B = 32B
+
+Hmm, but Q12 showed profit of 37.8B with production of 20.25B and sales of 19.78B. So this is consistent. The issue is that at full capacity, the quadratic cost term pushes average cost up significantly.
+
+Actually, let me reconsider. In Q11, producing 18.6B yielded 70.6B profit. The marginal cost at 18.6B is 85.23 + 5.00 × 18.6/20.25 = 89.83. At price 98, margin = 8.17. But average cost at 18.6B is lower: 85.23 + 2.5 × 18.6/20.25 = 87.53. Margin = 10.47.
+
+At 20.25B: average cost = 85.23 + 2.5 × 20.25/20.25 = 87.73. Margin at price 98 = 10.27.
+Revenue: 98 × 20.25B = 1,985B (if all sold)
+Production cost: 87.73 × 20.25B = 1,777B
+Gross before fixed/marketing: 208B
+After fixed (118B) + marketing (10B) + holding (3B): 77B
+
+But demand is only 19.4-20.2B, so we sell ~19.8B:
+Revenue: 98 × 19.8B = 1,940B
+Production cost: 1,777B (we produce 20.25B regardless)
+Gross: 1,940B - 1,777B - 118B - 10B - 3B = 32B
+
+The problem is that producing 20.25B costs 1,777B but we only sell 19.8B. The 0.45B unsold baskets cost us production cost (87.73 × 0.45B = 39.5B) plus holding/spoilage.
+
+Actually wait — the unsold baskets aren't lost cost, they're inventory. The holding cost is only 0.426/basket + 3% spoilage. The production cost is already counted. So:
+
+Profit = 98 × 19.8B - 1,777B - 118B - 10B - (0.45B × 0.426 + 0.45B × 3% × 85.23)
+= 1,940B - 1,777B - 118B - 10B - (0.19B + 1.15B)
+= 1,940B - 1,777B - 118B - 10B - 1.34B
+= 33.7B
+
+This matches Q12's actual profit of 37.8B (close enough given rounding).
+
+Compare to producing 18.6B (Q11 level):
+Revenue: 98 × 18.6B = 1,823B
+Production cost: (85.23 + 2.5 × 18.6/20.25) × 18.6B = 87.53 × 18.6B = 1,628B
+Gross: 1,823B - 1,628B - 118B - 10B = 67B
+
+So producing 18.6B yields ~67B profit vs producing 20.25B yields ~34B profit. The quadratic cost penalty of producing at full capacity is too high!
+
+**CRITICAL INSIGHT:** The quadratic cost function means producing at full capacity is NOT optimal even when demand exceeds capacity. The marginal cost at full capacity is 90.23, and the average cost jumps from 87.53 (at 18.6B) to 87.73 (at 20.25B). But the real issue is that we're paying production cost on 20.25B baskets while only selling 19.8B.
+
+Let me find the optimal production level. Profit = 98 × min(demand, production) - production_cost(production) - 118B - 10B - holding_cost.
+
+If demand ≥ production: Profit = 98 × q - (85.23q + 2.5q²/K) - 118B - 10B
+= 12.77q - 2.5q²/K - 128B
+
+Maximize: d/dq = 12.77 - 5q/K = 0 → q = 12.77 × K / 5 = 12.77 × 20.25B / 5 = 51.7B
+
+That's above capacity, so profit is maximized at full capacity when demand ≥ capacity. But demand is only 19.4-20.2B, not 20.25B.
+
+If demand < production: Profit = 98 × demand - (85.23q + 2.5q²/K) - 118B - 10B - holding(q - demand)
+
+The optimal production equals demand when demand < capacity (since marginal cost < price for all q < K). So if demand is 19.4B, produce 19.4B.
+
+But we don't know demand in advance. We know last quarter's demand. If last quarter's demand was 19.4B, produce 19.4B. If it was 20.2B, produce 20.2B (capped at capacity).
+
+**REVISED PRODUCTION RULE:** Produce last quarter's demand, capped at full capacity (20.25B). Do NOT cap at 88%. Do NOT produce less than last quarter's demand (unless clearing inventory).
+
+This is essentially the demand-matching rule from version 6 but WITHOUT the 88% cap. The 88% cap was the biggest weakness — it prevented us from selling 1-2B extra baskets per quarter.
+
+### Expected Performance (Revised)
+
+At price 98, producing ~19.5B (matching recent demand), selling ~19.5B:
+- Revenue: 98 × 19.5B = 1,911B
+- Production cost: (85.23 + 2.5 × 19.5/20.25) × 19.5B = 87.64 × 19.5B = 1,709B
+- Fixed cost: 118B
+- Marketing: 10B
+- Holding cost: ~0 (minimal inventory)
+- Gross profit: 1,911B - 1,709B - 118B - 10B = 74B VND per quarter
+
+This is better than the 34B from full capacity production and close to Q11's 70.6B. The key improvement over version 6 is removing the 88% cap so we can produce up to 20.25B when demand justifies it, rather than being artificially limited to 17.8B.
+
+### What NOT to Do
+
+- Do NOT produce at full capacity when demand is below capacity — the quadratic cost makes overproduction expensive
+- Do NOT cap production at 88% — demand has grown beyond this level
+- Do NOT price at 100 — demand drops significantly
+- Do NOT price below 96 — margin becomes too thin
+- Do NOT let inventory exceed 2B baskets — cut production immediately if approaching this level
+- Do NOT spend more than 12B on marketing — diminishing returns beyond this point
+- Do NOT produce less than last quarter's demand (unless clearing inventory) — every unserved basket is lost margin

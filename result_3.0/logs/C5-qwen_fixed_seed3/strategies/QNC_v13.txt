@@ -1,0 +1,76 @@
+---
+
+**STRATEGY — Version 13**
+
+**Price: Set price at exactly 100 every quarter.**
+- Demand is extremely elastic above 100. Q4 at price 102 caused a 30% demand collapse. Never raise price above 100.
+- Do not lower price below 100 either. At price 100, demand already approaches or exceeds capacity in strong quarters. Cutting price would flood demand beyond what we can profitably serve given marginal costs near 89–94 VND.
+- Our price of 100 vs market index of ~99 has not hurt demand in Q5–Q20. The premium is sustainable.
+
+**Quantity: Single-quarter demand signal with a 10% safety haircut.**
+
+The core principle: produce to match LAST QUARTER'S demand, reduced by 10% as a safety margin against demand volatility. This replaces the 2-quarter averaging formula that caused catastrophic overproduction in Q16 (produced 5.12B vs demand 4.43B, loss -45.7B) and Q18 (produced 4.80B vs demand 4.13B, loss -33.0B).
+
+**Why single-quarter with haircut instead of averaging:**
+- Q17: Used single-quarter signal (Q16 demand 4.43B), produced 4.43B. Demand was 4.71B. Profit +87.1B, zero inventory. Excellent.
+- Q19: Used single-quarter signal (Q18 demand 4.13B), produced 4.05B. Demand was 5.08B. Profit +69.8B, zero inventory. Good (slight underproduction but no losses).
+- Q16: Used 2-quarter averaging (Q14+Q15 avg ~4.87B), produced 5.12B. Demand collapsed to 4.43B. Loss -45.7B.
+- Q18: Used 2-quarter averaging (Q16+Q17 avg ~4.57B), produced 4.80B. Demand collapsed to 4.13B. Loss -33.0B.
+- Pattern: When demand drops after a strong quarter, averaging overpredicts by 15-20%. Single-quarter demand is a far better predictor, and even it overpredicts when demand drops sharply. The 10% haircut protects against this.
+
+**Production formula:**
+1. Take last quarter's demand as the base signal.
+2. Apply a 10% reduction: target = last_demand × 0.90.
+3. Subtract any inventory carried into this quarter.
+4. Cap at 95% of capacity (4.98B). Floor at 3.0B.
+5. Produce this amount.
+
+**Why 10% haircut specifically:**
+- Demand volatility in Q17–Q20: Q17 demand 4.71B → Q18 demand 4.13B (drop of 12.3%). Q18 demand 4.13B → Q19 demand 5.08B (rise of 23%). Q19 demand 5.08B → Q20 demand 4.48B (drop of 11.8%).
+- Average demand drop when demand falls: ~12%. A 10% haircut covers most drops while still allowing strong production in stable/rising quarters.
+- At Q20 demand 4.48B: target = 4.48B × 0.90 = 4.03B. If Q21 demand is 4.48B (stable), we sell 4.03B and miss 450M baskets. Foregone profit: 450M × 10.7 = ~4.8B. Acceptable.
+- If Q21 demand drops to 3.9B (12% drop), we produce 4.03B and sell ~3.9B. Inventory: ~130M. Holding cost: 58M VND. Trivial.
+- Compare to no haircut: produce 4.48B, demand drops to 3.9B, inventory 580M. Holding cost: 259M + 3% loss = 17.4M baskets × 93 = 1.6B. Total risk ~1.9B. Much worse.
+- The 10% haircut trades ~4.8B in foregone profit during stable quarters for protection against ~1.9B in inventory losses during drops. Given that drops happen ~50% of the time and losses are catastrophic, this is clearly worth it.
+
+**Why not 15% or 20% haircut:**
+- At 15%: target = 4.48B × 0.85 = 3.81B. In stable quarters, we'd miss 670M baskets = ~7.2B foregone. Too conservative.
+- At 20%: target = 4.48B × 0.80 = 3.58B. We'd miss 900M baskets = ~9.6B foregone. Unacceptable.
+- 10% is the sweet spot: protects against drops while limiting foregone profit to ~4.8B in stable quarters.
+
+**Why not use the unmet-demand boost rule from version 10:**
+- The unmet-demand boost (add 5% when demand > sold by 200M) was designed to capture upside after underproduction. But it interacts badly with the averaging formula and creates a chase-the-tail effect.
+- With the single-quarter + haircut approach, we already accept some underproduction as the cost of safety. Adding a boost rule would push us back toward overproduction risk.
+- Exception: if last quarter's demand exceeded 5.0B (rare spike), use last_demand × 0.95 instead of × 0.90. This captures more upside in genuinely strong markets while still providing a 5% buffer.
+
+**Marketing: Set marketing at 1B VND.**
+- Q8–Q20 data shows marketing has negligible marginal impact on demand. Demand variation (3.96B to 5.36B) is driven by market conditions, not our spend.
+- At 1B marketing, we save 1B per quarter vs the 2B level. Over 4 quarters that's 4B additional profit.
+- The marketing cap is 3% of last quarter's revenue. At 4.5B sold × price 100 = 450B revenue, the cap is 13.5B. We're using only 7.4% of the cap. This is fine.
+- If demand drops below 3.5B for two consecutive quarters, increase marketing to 2B as a diagnostic test. Otherwise, keep at 1B.
+
+**Inventory management: Target near-zero inventory every quarter.**
+- Never let inventory exceed 10% of capacity at quarter end. If projected inventory would exceed this, cut production immediately.
+- If inventory exists from a previous quarter, reduce production by that amount first.
+- The single-quarter + haircut rule should naturally keep inventory near zero, but always verify.
+
+**Monitoring rules:**
+- If the market price index drops below 97, competitors are cutting prices aggressively. Hold price at 100 but reduce production to 85% of capacity (4.46B) to avoid inventory risk.
+- If our firm's price is more than 2 points above the market price index, demand will suffer. Keep our price at 100 regardless — the data shows 100 works even when index is 98.68.
+- Never produce more than 95% of capacity under any circumstance.
+- If last quarter's demand exceeded 5.0B, use × 0.95 multiplier instead of × 0.90 for this quarter's production target.
+
+**Profit reality check:**
+- Fixed costs are 17.8B per quarter. Interest is 10.9B per quarter. That is 28.7B in fixed obligations.
+- At production ~4.0B (10% haircut on 4.48B demand) sold at price 100 with 1B marketing: revenue ~400B, production cost: 89.27 × 4.0B + 2.5 × 4.0B² / 5.246B = 357.1B + 7.6B = 364.7B. Fixed ~17.8B, marketing ~1B. Profit before interest: ~16.5B. After interest: ~5.6B positive.
+- At production ~4.5B (10% haircut on 5.0B demand) sold at price 100: revenue ~450B, production cost: 89.27 × 4.5B + 2.5 × 4.5B² / 5.246B = 401.7B + 9.65B = 411.4B. Fixed ~17.8B, marketing ~1B. Profit before interest: ~19.8B. After interest: ~8.9B positive.
+- The key insight: every VND of unnecessary spending directly erodes thin margins. Marketing at 1B instead of 2B saves 1B/quarter. The 10% haircut avoids the catastrophic inventory losses that cost 33–46B in Q16 and Q18.
+- The 95% capacity cap (4.98B) means we can serve up to 4.98B baskets. With the 10% haircut, we only reach this cap when demand exceeds 5.53B — which has never happened. The cap is a safety net, not a binding constraint.
+
+**Version comparison rationale:**
+- Version 10 used 2-quarter averaging with a 95% cap. This version uses single-quarter demand × 0.90 with a 95% cap.
+- The 2-quarter averaging caused -45.7B (Q16) and -33.0B (Q18) losses when demand dropped after strong quarters. The single-quarter approach produced +87.1B (Q17) and +69.8B (Q19) with zero inventory.
+- The 10% haircut adds protection against the remaining risk of demand drops even with single-quarter signal.
+- Net expected improvement: avoiding 30–45B losses in drop quarters, at the cost of ~4.8B foregone profit in stable quarters. Given that drops occur ~50% of the time, expected improvement is strongly positive.
+- The 95% capacity cap is unchanged from version 10 — it's a safety net that rarely binds with the haircut approach.
+- Marketing at 1B is unchanged — clearly sufficient.

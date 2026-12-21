@@ -1,0 +1,48 @@
+---
+
+**STRATEGY: Margin-Optimized Capacity Strategy (Version 4)**
+
+**Core Principle:** Q8 proved that producing at full capacity when demand softens creates massive inventory losses (-119B profit). The fix is to produce slightly below capacity (95%) so we never accumulate large unsold inventory, while pricing at 96 where demand has consistently exceeded capacity.
+
+**Price Selection:**
+- Set price at 96 as baseline. At 96, demand has been 20.6B (Q5), well above capacity.
+- If demand exceeds capacity by >0.5B, raise to 97 next quarter.
+- If demand exceeds capacity by >1.5B, raise to 98 next quarter.
+- If demand drops below 18B, lower to 94.
+- Never go below 93 or above 99.
+
+**Quantity:**
+- Produce at 95% of capacity (19,238,418,806 baskets) as default.
+- This avoids inventory buildup when demand softens (Q8 disaster: 1.97B unsold baskets cost ~15B in holding + 3% loss).
+- If last quarter demand exceeded capacity, produce at 97% capacity (19,643,438,149).
+- If last quarter demand was below 18B, produce at 90% capacity (18,225,870,448).
+
+**Marketing:**
+- Spend 0 VND. Q7 proved zero marketing works: demand 21.4B at price 98 with no marketing. Q1 also proved this. Marketing does not reliably boost demand and destroys margins.
+- Only exception: if demand drops below 17B for two consecutive quarters, spend 10B to try stimulating demand.
+
+**Inventory Management:**
+- By producing at 95% capacity, we avoid the Q8 problem entirely.
+- If inventory from prior quarter exists, reduce production by that amount.
+- Never let inventory exceed 500M baskets.
+
+**Profit Optimization Logic:**
+- At price 96, producing 19.2B baskets: revenue ≈ 1,843B, production cost ≈ 1,640B, fixed cost = 118B, marketing = 0 → profit ≈ 85B before interest/tax.
+- At price 97, producing 19.2B baskets: revenue ≈ 1,862B, same costs → profit ≈ 104B.
+- At price 98, producing 19.2B baskets: revenue ≈ 1,882B, same costs → profit ≈ 124B.
+- Higher price is always better when demand supports it. The key is matching production to demand to avoid inventory losses.
+
+**Quarter-by-Quarter Decision Rules:**
+1. Start at price 96, produce 95% capacity, zero marketing.
+2. If demand > capacity: raise price by 1, produce 97% capacity.
+3. If demand < capacity by <1B: hold price, produce 95% capacity.
+4. If demand < capacity by 1-2B: lower price by 1, produce 93% capacity.
+5. If demand < capacity by >2B: lower price by 2, produce 90% capacity.
+6. Marketing stays at 0 unless demand <17B for two consecutive quarters.
+
+**Key Lessons:**
+- Q8 (-119B) was caused by overproduction relative to demand, not by pricing.
+- Q7 (102.9B) proved price 98 + zero marketing works brilliantly when demand is strong.
+- Q5 (101.9B) proved price 96 works with demand exceeding capacity.
+- The optimal strategy is: price high (97-98) when demand is strong, moderate (96) when uncertain, and ALWAYS produce below capacity to avoid inventory losses.
+- Inventory costs 0.426 VND/basket/quarter + 3% loss = devastating when 1-2B baskets sit unsold.

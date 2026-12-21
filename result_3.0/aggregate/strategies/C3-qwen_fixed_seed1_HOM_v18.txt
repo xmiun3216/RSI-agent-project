@@ -1,0 +1,21 @@
+STRATEGY:
+
+PRICE: Set price at 97. This has been the optimal price across 24 quarters. The market price index averages 95.9, and my 97 price generates strong demand (4.2-4.7B in recent quarters) while competitors cluster at 95-97. Do not raise above 97 (Q8 at 105 proved catastrophic). Do not drop below 97 unless two consecutive quarters show demand below 3.0B.
+
+QUANTITY: Use a demand-matching rule instead of a fixed percentage of capacity. Each quarter, set production equal to last quarter's observed demand, capped at 95% capacity (4.41B) and floored at 70% capacity (3.25B). Rationale: Demand in Q22-Q24 was 4.16B, 4.45B, and 4.74B — all above 90% capacity. The current strategy's 80% capacity (3.71B) systematically underproduces, leaving 4% of demand unserved and sacrificing high-margin sales (marginal cost ~85 vs price 97 = ~12 VND profit per basket). By matching production to last quarter's demand, I adapt to the actual demand level rather than guessing a fixed percentage. The Q21 demand crash (2.99B) was a one-quarter anomaly; the demand-matching rule would have produced only 3.25B (the floor) after such a crash, limiting inventory risk. If inventory exceeds 300M at quarter-end, reduce production by 15% next quarter. If inventory is zero and demand exceeds production by more than 200M, increase production by 5% next quarter. Never let inventory exceed 500M baskets.
+
+MARKETING: Spend 50% of the allowed cap. Rationale: Marketing at 30% of cap (~3.7B) has been maintained for many quarters while competitors spend 10x more (HT1: 35B, BCC: 25B, QNC: 15B). The marginal effect of my marketing is uncertain, but the cost of 50% cap (~6-7B) is small relative to quarterly revenue (~400B) — only 1.5-1.7% of revenue. If higher marketing spend generates even a 2% demand lift (80-90M additional baskets at 97 price = ~8B additional revenue), it pays for itself many times over. The previous concern was that marketing doesn't prevent demand decline, but demand has been strong and growing (4.16→4.45→4.74B), so the question is whether marketing can amplify this trend. If demand drops below 3.5B for two consecutive quarters despite 50% marketing, reduce to 30% of cap. If demand consistently exceeds 4.5B, consider reducing to 40% of cap to test whether spend can be safely lowered.
+
+INVENTORY MANAGEMENT: Target inventory between 0 and 300M baskets. If inventory exceeds 300M at quarter-end, reduce production by 15% next quarter. If inventory is zero and demand exceeds production by more than 200M, increase production by 5% next quarter. Never let inventory exceed 500M baskets.
+
+PROFIT TARGET: With ~4.4B baskets sold at 97, revenue is ~427B. Production cost at 95% capacity is approximately 81.26 × 4.41B + 2.5 × 4.41B² / 4.64B ≈ 358B + 10.5B = 369B. Fixed cost is 58.9B. Marketing is ~6B. Total costs ≈ 434B. This generates modest profit of ~-7B per quarter at 95% capacity. However, the key insight is that unmet demand of 4% (170M+ baskets) represents lost profit of ~2B per quarter at the margin. By matching production to demand, I capture this lost profit. If demand exceeds 4.5B, selling from inventory at 97 generates additional profit. The strategy prioritizes capturing demand over minimizing production costs.
+
+ADAPTIVE RULES:
+- If two consecutive quarters show demand below 3.0B at price 97, drop price to 95.
+- If demand exceeds 4.5B at price 97, increase production to 97% capacity next quarter.
+- If competitors all drop below 95, consider matching at 95 to protect volume.
+- Never produce above 97% capacity unless demand has exceeded 97% capacity for 3+ consecutive quarters.
+- Never spend more than 60% of marketing cap unless demand is clearly being suppressed by competitor marketing.
+- If profit is negative for two consecutive quarters despite demand above 4.0B, investigate whether production costs are too high and consider reducing to 85% capacity.
+- If inventory exceeds 500M, immediately reduce production to 70% capacity next quarter.
+- If last quarter's demand was below 3.0B, use the floor of 70% capacity (3.25B) for production regardless of the demand-matching rule, to avoid overproduction after a demand crash.

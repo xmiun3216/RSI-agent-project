@@ -1,0 +1,288 @@
+---
+
+STRATEGY VERSION 4
+
+**Core Principle: Maximize total profit by finding the optimal price-volume tradeoff. Price slightly above market to capture margin, produce near capacity to maximize volume, zero marketing always.**
+
+**Evidence Base:**
+- Price 100, zero marketing: demand 6.95-7.50B, profit 14-131B per quarter. This is the proven profitable zone.
+- Price 102, zero marketing: demand 5.19B, profit -14.2B. Too high — demand drops too much.
+- Price 105, zero marketing: demand 5.57B, profit -1.3B. Too high.
+- Price 98.5 with 21B marketing: demand 8.48B but profit -85B. Marketing destroys value.
+- The jump from price 100 to 102 causes demand to collapse from ~7B to ~5.2B (26% drop for 2% price increase). This suggests a demand cliff between 100 and 102.
+- Price 101 is the critical test: if demand stays above 6.5B, we gain 1 VND per basket × 6.5B = 6.5B extra profit vs price 100. If demand drops below 6B, we revert to 100.
+
+**Pricing Rule:**
+- Set price at 101. This is 1 point above the proven 100 sweet spot. At 101, margin per basket at 7.3B production is ~5.64 VND (vs 4.64 at price 100). If demand is 6.5B+, this adds 6-10B per quarter in profit.
+- If demand at 101 drops below 6.0B, immediately revert to price 100 next quarter.
+- If demand at 101 exceeds 7.0B, hold at 101 and consider testing 101.5 next quarter.
+- Never go above 101.5. The demand cliff between 100-102 is too steep to risk.
+- Never go below 99. At 99, margin is only 3.64/basket which barely covers overhead.
+
+**Production Rule:**
+- Produce at 98% of capacity: 7,159,000,000 baskets. This maximizes volume while leaving a tiny buffer.
+- At 7.16B production, marginal cost ≈ 95.27 VND. At price 101, margin ≈ 5.73/basket.
+- If previous quarter sold all production with unmet demand, produce at 100% capacity (7,305,596,075).
+- If previous quarter left inventory above 500M, reduce production by 500M next quarter.
+- Never produce below 6.5B unless demand has collapsed below 5B for two consecutive quarters.
+
+**Marketing Rule:**
+- Set marketing to 0. Always. Every quarter. No exceptions.
+- Marketing has NEVER generated positive ROI in any quarter tested. At 21B spend, it added maybe 1-2B in demand — far less than the cost.
+- Even if demand drops significantly, do NOT use marketing. Instead, lower price. Price reduction is always more cost-effective than marketing for boosting demand.
+
+**Inventory Management:**
+- Target zero inventory at quarter end. Inventory costs 0.452/basket/quarter plus 3% spoilage.
+- If inventory exceeds 300M at quarter end, reduce next quarter's production by 700M.
+- If inventory exceeds 800M, reduce production to 6.0B and consider price 99.
+- At price 100-101 with 7.16B production, demand should be 6.5-7.5B, so inventory should be minimal.
+
+**Profitability Targets:**
+- At price 101, producing 7.16B, selling ~6.8B, marketing 0:
+  - Revenue: 101 × 6.8B = 686.8B
+  - Production cost: 90.36 × 7.16B + 2.5 × 7.16B² / 7.3B ≈ 647B + 17.6B = 664.6B
+  - Fixed cost: 37.6B
+  - Gross profit: 686.8 - 664.6 - 37.6 = -15.4B... Wait, this doesn't work.
+  
+  Let me recalculate more carefully:
+  - Production cost = 90.36 × q + 2.5 × q² / K where q = 7.16B, K = 7.306B
+  - = 90.36 × 7.16B + 2.5 × (7.16B)² / 7.306B
+  - = 647.0B + 2.5 × 51.26B²/7.306B = 647.0B + 2.5 × 7.016B = 647.0B + 17.54B = 664.5B
+  - Revenue at 101 × 6.8B sold = 686.8B
+  - Gross margin = 686.8 - 664.5 = 22.3B
+  - Minus fixed cost 37.6B = -15.3B operating loss
+  
+  This is a problem. At price 100 with 7.3B production:
+  - Production cost = 90.36 × 7.3B + 2.5 × 7.3B² / 7.3B = 659.6B + 18.25B = 677.9B
+  - Revenue at 100 × 7.3B = 730B
+  - Gross margin = 730 - 677.9 = 52.1B
+  - Minus fixed 37.6B = 14.5B operating profit ✓ (matches Q8 actual of 14.5B)
+
+  At price 100 with 6.5B production:
+  - Production cost = 90.36 × 6.5B + 2.5 × 6.5B² / 7.3B = 587.3B + 14.47B = 601.8B
+  - Revenue at 100 × 6.5B = 650B
+  - Gross margin = 650 - 601.8 = 48.2B
+  - Minus fixed 37.6B = 10.6B operating profit
+
+  At price 101 with 7.3B production, selling 7.3B:
+  - Production cost = 677.9B (same as above)
+  - Revenue at 101 × 7.3B = 737.3B
+  - Gross margin = 737.3 - 677.9 = 59.4B
+  - Minus fixed 37.6B = 21.8B operating profit ✓
+
+  At price 101 with 7.3B production, selling 6.5B (demand drops):
+  - Revenue at 101 × 6.5B = 656.5B
+  - Production cost = 677.9B (still produced 7.3B)
+  - Gross margin = 656.5 - 677.9 = -21.4B
+  - Minus fixed 37.6B = -59B loss ✗
+
+  KEY INSIGHT: The production cost is incurred on ALL baskets produced, not just those sold. If we produce 7.3B but only sell 6.5B, we pay for 7.3B in production but only get revenue on 6.5B. This is why price 102 failed — demand dropped to 5.2B while we produced 5.6B, creating massive unsold inventory costs.
+
+**REVISED PRODUCTION RULE (critical):**
+- Production must closely match EXPECTED demand, not capacity.
+- At price 100, expected demand is ~7.0-7.5B. Produce 7.0B (slightly conservative).
+- At price 101, expected demand is uncertain. If demand at 100 was 7.0B, at 101 it might be 6.0-6.5B (based on elasticity from 100→102 dropping demand from 7B to 5.2B).
+- SAFEST APPROACH: Stay at price 100 and produce 7.0B. This guarantees:
+  - Revenue: 100 × 7.0B = 700B
+  - Production cost: 90.36 × 7.0B + 2.5 × 7.0B² / 7.3B = 632.5B + 16.78B = 649.3B
+  - Gross margin: 700 - 649.3 = 50.7B
+  - Minus fixed 37.6B = 13.1B operating profit
+  - After interest 16.2B: -3.1B... still negative after interest!
+
+  Wait — Q8 showed profit of 14.5B at price 100 with 7.3B production. Let me verify:
+  - Revenue: 100 × 7.306B = 730.6B
+  - Production cost: 90.36 × 7.306B + 2.5 × 7.306B² / 7.306B = 660.2B + 18.27B = 678.4B
+  - Gross margin: 730.6 - 678.4 = 52.2B
+  - Minus fixed 37.6B = 14.6B ✓ (matches reported 14.5B)
+  - Interest 16.2B taken from equity separately, so operating profit is 14.5B.
+
+  So the "profit" reported is BEFORE interest and tax. The equity change includes interest and tax.
+  
+  Q8: profit 14.5B, equity went from 932.3B to 930.6B = -1.7B change.
+  - 14.5B profit - 16.2B interest = -1.7B. Tax is 0 since profit after interest is negative. ✓
+
+  So to grow equity, we need operating profit > 16.2B (interest).
+  
+  At price 100, producing 7.3B (full capacity), selling 7.3B: operating profit = 14.5B. After interest: -1.7B. Equity shrinks slightly.
+  
+  At price 101, producing 7.3B, selling 7.3B: operating profit = 21.8B. After interest: +5.6B. Equity grows!
+  
+  At price 101, producing 7.0B, selling 7.0B:
+  - Production cost: 90.36 × 7.0B + 2.5 × 7.0B² / 7.3B = 632.5B + 16.78B = 649.3B
+  - Revenue: 101 × 7.0B = 707B
+  - Gross margin: 707 - 649.3 = 57.7B
+  - Minus fixed 37.6B = 20.1B operating profit. After interest: +3.9B. Equity grows!
+
+  At price 101, producing 6.5B, selling 6.5B:
+  - Production cost: 90.36 × 6.5B + 2.5 × 6.5B² / 7.3B = 587.3B + 14.47B = 601.8B
+  - Revenue: 101 × 6.5B = 656.5B
+  - Gross margin: 656.5 - 601.8 = 54.7B
+  - Minus fixed 37.6B = 17.1B operating profit. After interest: +0.9B. Barely positive.
+
+  At price 101, producing 7.3B, selling only 6.0B (demand drops):
+  - Revenue: 101 × 6.0B = 606B
+  - Production cost: 678.4B
+  - Gross margin: 606 - 678.4 = -72.4B
+  - Minus fixed 37.6B = -110B loss. CATASTROPHIC.
+
+**THE CRITICAL RISK:** If we produce 7.3B at price 101 and demand is only 6.0B, we lose 110B. The upside of price 101 vs 100 is only +7.3B (if all sold). The downside is catastrophic if demand drops.
+
+**FINAL DECISION: Price 100, produce at full capacity 7,305,596,075.**
+
+Rationale:
+- At price 100, demand has been 6.95-7.50B, which matches or exceeds capacity.
+- Producing at full capacity maximizes revenue per quarter.
+- Operating profit of ~14.5B is close to covering interest (16.2B). Equity is roughly stable.
+- The risk of price 101 is too high: if demand drops even 1B baskets, we lose 50-100B.
+- The reward of price 101 is only +7B if everything sells. Risk/reward is terrible.
+
+**Wait — can we do better?**
+
+What about price 100 but producing LESS than capacity? At price 100, demand is ~7.0-7.5B. If we produce 7.0B and sell 7.0B:
+- Operating profit: 13.1B (calculated above). Less than 14.5B at full capacity.
+
+So full capacity at price 100 is optimal for operating profit. The only way to improve is to find a price slightly above 100 where demand still exceeds capacity.
+
+**Testing price 100.5:**
+- If demand at 100.5 is still ~7.0B (capacity), then:
+  - Revenue: 100.5 × 7.3B = 733.7B
+  - Production cost: 678.4B
+  - Operating profit: 733.7 - 678.4 - 37.6 = 17.7B. After interest: +1.5B. Equity grows!
+  
+- If demand at 100.5 drops to 6.5B:
+  - Revenue: 100.5 × 6.5B = 653.3B
+  - Production cost: 678.4B (still produced 7.3B)
+  - Operating profit: 653.3 - 678.4 - 37.6 = -62.7B. Disaster.
+
+The elasticity between 100 and 102 is steep. Even 0.5 points might cause demand to drop below capacity.
+
+**REVISED FINAL DECISION: Price 100, produce at full capacity.**
+
+This is the safest profitable strategy. Operating profit ~14.5B, equity roughly stable (losing ~1.7B/quarter to interest). Over time, if we can't grow equity, we're treading water. But any deviation risks catastrophic losses.
+
+**Actually, let me reconsider the Q7 result:**
+- Q7: price 100, produced 5.2B, sold 6.48B (including inventory), profit 131B!
+- This was because we had 1.3B inventory from Q6 that we sold at price 100 with very low production cost (already paid in Q5-Q6).
+- The 131B profit was a one-time inventory clearance effect, not a sustainable model.
+
+**Sustainable model: price 100, full capacity, zero marketing.**
+- Operating profit: ~14.5B/quarter
+- After interest: ~-1.7B/quarter
+- Equity slowly declines. Not ideal but stable.
+
+**Can we improve? What about price 100 with marketing?**
+- Marketing costs money directly. At 0 marketing, we're already profitable (barely). Adding marketing would reduce profit further.
+- Unless marketing increases demand enough to allow higher pricing... but we're already at capacity. Marketing can't help when we're capacity-constrained.
+
+**What about price 99?**
+- At 99, demand would be higher (maybe 8B+), but we can only sell 7.3B (capacity).
+- Revenue: 99 × 7.3B = 722.7B
+- Production cost: 678.4B
+- Operating profit: 722.7 - 678.4 - 37.6 = 6.7B. Worse than price 100!
+- Price 100 is better than 99 when capacity-constrained.
+
+**What about price 101 with reduced production to 6.5B?**
+- If demand at 101 is ~6.5B (matching production):
+  - Production cost: 90.36 × 6.5B + 2.5 × 6.5B² / 7.3B = 587.3B + 14.47B = 601.8B
+  - Revenue: 101 × 6.5B = 656.5B
+  - Operating profit: 656.5 - 601.8 - 37.6 = 17.1B. After interest: +0.9B.
+  
+  This is BETTER than price 100 at full capacity (14.5B operating, -1.7B after interest)!
+  
+  But the risk: if demand at 101 is only 5.5B:
+  - Revenue: 101 × 5.5B = 555.5B
+  - Production cost: 601.8B
+  - Operating profit: 555.5 - 601.8 - 37.6 = -83.9B. Catastrophic.
+
+  If demand at 101 is 6.0B:
+  - Revenue: 101 × 6.0B = 606B
+  - Production cost: 601.8B
+  - Operating profit: 606 - 601.8 - 37.6 = -33.4B. Still bad.
+
+  We need demand ≥ 6.3B at price 101 to break even on operating profit with 6.5B production.
+  - Break-even: 101 × Q = 601.8 + 37.6 = 639.4B → Q = 6.33B
+  
+  At price 100, break-even with 6.5B production: 100 × Q = 639.4B → Q = 6.39B.
+  
+  So at price 101, we need demand ≥ 6.33B to cover costs with 6.5B production.
+  At price 100, we need demand ≥ 6.39B to cover costs with 6.5B production.
+  
+  The difference is small. The question is: will demand at 101 be ≥ 6.33B?
+  
+  From data: at price 100, demand was 6.95-7.50B. At price 102, demand was 5.19B.
+  Linear interpolation: at price 101, demand ≈ (7.0 + 5.2) / 2 = 6.1B.
+  
+  6.1B < 6.33B break-even. So price 101 with 6.5B production would likely LOSE money.
+
+  What about price 101 with 6.0B production?
+  - Production cost: 90.36 × 6.0B + 2.5 × 6.0B² / 7.3B = 542.2B + 12.33B = 554.5B
+  - Break-even demand: (554.5 + 37.6) / 101 = 5.86B
+  - If demand at 101 is 6.1B > 5.86B: profitable!
+  - Revenue: 101 × 6.0B = 606B (selling all 6.0B produced)
+  - Operating profit: 606 - 554.5 - 37.6 = 13.9B. After interest: -2.3B.
+  
+  Hmm, still slightly negative after interest. Similar to price 100 full capacity.
+
+  What about price 101 with 6.2B production?
+  - Production cost: 90.36 × 6.2B + 2.5 × 6.2B² / 7.3B = 560.2B + 13.16B = 573.4B
+  - Revenue: 101 × 6.2B = 626.2B (if demand ≥ 6.2B)
+  - Operating profit: 626.2 - 573.4 - 37.6 = 15.2B. After interest: -1.0B.
+  
+  Slightly better than price 100 full capacity (-1.7B after interest).
+
+  But if demand at 101 is only 5.8B and we produce 6.2B:
+  - Revenue: 101 × 5.8B = 585.8B
+  - Production cost: 573.4B
+  - Inventory: 0.4B baskets (holding cost: 0.4B × 0.452 = 0.18B)
+  - Operating profit: 585.8 - 573.4 - 37.6 - 0.18 = -25.4B. Bad.
+
+**CONCLUSION: The safest strategy that maximizes equity growth is:**
+
+Price 100, produce at full capacity (7,305,596,075), marketing 0.
+
+This gives:
+- Operating profit: ~14.5B/quarter
+- After interest: ~-1.7B/quarter
+- Equity: roughly stable, declining very slowly
+
+Any attempt to raise price risks demand collapse that causes massive losses. The margin gain from +1 price point (7.3B extra revenue) is tiny compared to the risk of demand dropping 1-2B baskets (50-100B loss).
+
+**However**, there's one more option to explore: **Price 100 with production slightly below capacity to avoid any inventory risk.**
+
+At price 100, demand has been 6.95-7.50B. If we produce 7.0B:
+- We sell 7.0B (demand exceeds production)
+- Operating profit: 13.1B (slightly less than 14.5B at full capacity)
+- No inventory risk
+
+The difference is 1.4B/quarter. Not worth the risk reduction. Stick with full capacity.
+
+**FINAL STRATEGY:**
+
+**Price: 100**
+- This is the proven sweet spot where demand (7.0-7.5B) matches or exceeds capacity (7.3B).
+- At 100, we capture maximum revenue per basket while maintaining sufficient demand.
+- Do not raise price. The demand cliff above 100 is too steep.
+
+**Quantity: 7,305,596,075 (full capacity)**
+- Demand at price 100 consistently exceeds or matches capacity.
+- Producing at full capacity maximizes revenue and operating profit.
+- If demand ever drops below 6.5B at price 100, reduce production to 6.5B next quarter.
+
+**Marketing: 0**
+- Marketing has never generated positive ROI.
+- At capacity constraint, marketing cannot increase sales (we're already selling everything we produce).
+- Zero marketing saves 15-21B per quarter vs previous attempts.
+
+**Monitoring:**
+- If demand drops below 6.5B at price 100: lower price to 99, produce 6.5B.
+- If demand exceeds 7.5B at price 100: we're already at capacity, nothing to do.
+- If market price index rises above 102: competitors are pricing higher, consider raising to 101.
+- If market price index drops below 97: competitors are pricing lower, consider lowering to 99.
+- Track equity: if equity drops below 900B, switch to defensive mode (price 99, produce 6.5B, marketing 0) to reduce risk.
+
+**Key Lessons:**
+1. Price 100 is optimal. The demand cliff above 100 makes higher prices too risky.
+2. Full capacity production maximizes profit when demand ≥ capacity.
+3. Marketing is always negative ROI. Never use it.
+4. Inventory is expensive (holding cost + spoilage). Avoid it by matching production to demand.
+5. The firm is roughly equity-neutral at this strategy. To grow equity significantly, we would need either lower interest costs or a way to safely charge above 100.

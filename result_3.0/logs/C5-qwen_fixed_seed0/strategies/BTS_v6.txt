@@ -1,0 +1,80 @@
+**STRATEGY: Volume-Optimized at Sub-Market Price**
+
+**Core principle:** Price 100 generated 6.6B demand in Q6 but only 5.57B in Q8 — demand is declining as competitors adjust. Dropping price to 98 (below market average ~97.6) should capture more demand and push sales toward 7B+, while marginal cost at 6.5B is 94.81 VND, leaving ~3.19 VND margin. At 6.0B production, marginal cost is 94.46, margin ~3.54 VND. The key insight: selling 7B baskets at 98 with 3.5 VND margin = 24.5B gross margin, minus 37.6B fixed = still tight. But at price 99 with 6.0B production, margin is 4.54 VND × 6B = 27.2B gross. I need to find the sweet spot.
+
+**Revised approach — Price 99, Quantity 6.0B, Marketing 3B:**
+
+At price 99, quantity 6.0B:
+- Marginal cost at 6.0B: 90.36 + 5.00 × 6.0/7.3 = 94.46 VND
+- Margin per basket: 99 - 94.46 = 4.54 VND
+- Gross margin: 4.54 × 6.0B = 27.2B
+- Fixed cost: 37.6B → operating loss of ~10.4B before marketing
+
+This doesn't work either. Let me recalculate properly.
+
+**Corrected analysis — Price 100, Quantity 6.0B, Marketing 3B:**
+- Revenue: 100 × 6.0B = 600B
+- Production cost: 90.36 × 6.0 + 2.5 × 6.0² / 7.3 = 542.16 + 12.33 = 554.49B
+- Fixed: 37.6B, Marketing: 3B
+- Operating profit: 600 - 554.49 - 37.6 - 3 = 4.91B
+
+At price 100, quantity 6.5B:
+- Production cost: 90.36 × 6.5 + 2.5 × 6.5² / 7.3 = 587.34 + 14.47 = 601.81B
+- Revenue at 6.5B sold: 650B
+- Operating: 650 - 601.81 - 37.6 - 3 = 7.59B
+
+At price 100, quantity 7.0B:
+- Production cost: 90.36 × 7.0 + 2.5 × 7.0² / 7.3 = 632.52 + 16.78 = 649.30B
+- Revenue: 700B
+- Operating: 700 - 649.30 - 37.6 - 3 = 10.1B
+
+**Key realization:** Higher volume IS profitable at price 100 because the quadratic cost term is small. The Q6 profit of +110B came from selling 7.06B (including inventory clearance). The real profit driver is selling MORE than you produce by clearing inventory.
+
+**Optimal strategy: Price 100, produce 6.5B, marketing 3B.**
+
+- At 6.5B production, MC = 94.81, margin = 5.19 VND/basket
+- If demand ≥ 6.5B: profit ≈ 6.5 × 5.19 - 37.6 - 3 = 33.74 - 40.6 = -6.9B (still negative from fixed costs alone)
+
+Wait — I'm confusing per-basket margin with total. Let me be precise:
+
+**Price 100, Q=6.5B, Marketing=3B:**
+- Revenue: 100 × min(demand, available) 
+- If sold = 6.5B: Revenue = 650B
+- Production cost: 90.36×6.5 + 2.5×6.5²/7.3 = 587.34 + 14.47 = 601.81B
+- Fixed: 37.6B, Marketing: 3B, Holding: ~0
+- Profit: 650 - 601.81 - 37.6 - 3 = 7.59B
+
+**Price 100, Q=7.0B, Marketing=3B:**
+- Production cost: 90.36×7.0 + 2.5×7.0²/7.3 = 632.52 + 16.78 = 649.30B
+- If sold = 7.0B: Revenue = 700B
+- Profit: 700 - 649.30 - 37.6 - 3 = 10.1B
+
+**Price 100, Q=7.3B (full capacity), Marketing=3B:**
+- Production cost: 90.36×7.3 + 2.5×7.3²/7.3 = 659.63 + 18.25 = 677.88B
+- If sold = 7.3B: Revenue = 730B
+- Profit: 730 - 677.88 - 37.6 - 3 = 11.52B
+
+So full capacity at price 100 IS profitable IF I can sell all 7.3B! The Q6 result (+110B) likely included large inventory clearance from Q5.
+
+**The real question is demand.** Q6 demand was 6.6B at price 100. Q8 demand was 5.57B. If demand is ~6B, producing 7.3B leaves 1.3B inventory costing holding + decay.
+
+**FINAL STRATEGY:**
+
+**Price: 100** — proven optimal. Q6 at 100 earned +110B. Q5 at 105 earned -125B. Q8 at 100 with declining demand still lost money due to excess production.
+
+**Quantity: 6.0B** — matches conservative demand estimate. At 6.0B, production cost = 554.49B. If I sell 6.0B at price 100: profit = 600 - 554.49 - 37.6 - 3 = 4.91B. If demand exceeds 6.0B, I sell from inventory built in prior quarters.
+
+**Marketing: 3B** — Q6 proved 3B was sufficient (demand 6.6B). Q7/Q8 at 5B didn't boost demand meaningfully. Save 2B per quarter.
+
+**Quarterly rules:**
+1. If prior quarter ended with inventory > 500M: produce only 5.5B to let inventory clear.
+2. If demand ≥ 6.5B for two consecutive quarters: raise production to 6.5B.
+3. If demand < 5.0B: cut production to 5.0B, hold price at 100.
+4. Never produce above 7.0B. Never price below 98 or above 102.
+5. If inventory exceeds 1B, produce 5.0B next quarter regardless of demand signals.
+
+**Avoid:**
+- Price 105+ (kills demand catastrophically)
+- Marketing above 4B (no proven ROI increase)
+- Production above 6.5B unless inventory is zero and demand signal is strong
+- Letting inventory accumulate — holding cost + 3% decay erodes profits

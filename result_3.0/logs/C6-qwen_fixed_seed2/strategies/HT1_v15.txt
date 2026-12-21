@@ -1,0 +1,85 @@
+---
+
+**STRATEGY: Margin-Optimized Partial Capacity Strategy (Version 13)**
+
+**Core Principle:** The cost function has a quadratic component: marginal cost = 85.23 + 5.00 × (q/K). At full capacity, marginal cost is 90.23, leaving razor-thin margins at prices 92-93. By producing at 85% capacity, marginal cost drops to 89.48, and by pricing at 95 (where demand historically exceeds capacity), we achieve a margin of 5.52 per basket on 17.2B baskets sold = ~95B contribution, which covers fixed costs (118B) far better than the 56B contribution from full-capacity production at price 93. The key insight: it is better to sell fewer baskets at a healthy margin than to sell all baskets at a margin that barely covers variable costs.
+
+**Price Selection:**
+- Set price at 95 as the baseline. At 95, historical demand has been ~19-20B, well above our 85% production of 17.2B, so we sell everything we produce.
+- If demand exceeds 19B (well above our production), raise price to 96 next quarter.
+- If demand exceeds 20B, raise price to 97 next quarter.
+- If demand drops below 18B, lower price to 93.
+- If demand drops below 17B, lower price to 91.
+- Never go below 90 or above 99.
+
+**Quantity:**
+- Produce at 85% of capacity (17,213,322,089 baskets) as the default.
+- This reduces marginal cost from 90.23 (at full capacity) to 89.48, improving per-basket margin by 0.75 VND.
+- At price 95, this yields margin of 5.52 per basket × 17.2B = ~95B contribution.
+- At price 96, margin is 6.52 × 17.2B = ~112B contribution.
+- At price 97, margin is 7.52 × 17.2B = ~129B contribution.
+- If last quarter demand exceeded 20B, produce at 88% capacity (17,820,851,104).
+- If last quarter demand was below 17B, produce at 80% capacity (16,200,773,731).
+- Never produce above 90% capacity (18,225,870,448).
+
+**Marketing:**
+- Spend 0 VND. Marketing has never reliably boosted demand in this market and destroys margins.
+- Only exception: if demand drops below 16B for two consecutive quarters, spend 5B to try stimulating demand.
+
+**Inventory Management:**
+- At 85% capacity production with demand typically 19-20B, we will NEVER have inventory buildup.
+- If for any reason inventory exists from a prior quarter, reduce production by that amount.
+- Never let inventory exceed 200M baskets.
+
+**Profit Optimization Logic:**
+- At price 95, producing 17.2B baskets: revenue ≈ 1,635B, production cost ≈ 1,540B, fixed cost = 118B → profit ≈ -23B before interest.
+- At price 96, producing 17.2B baskets: revenue ≈ 1,652B, production cost ≈ 1,540B, fixed cost = 118B → profit ≈ -6B before interest.
+- At price 97, producing 17.2B baskets: revenue ≈ 1,669B, production cost ≈ 1,540B, fixed cost = 118B → profit ≈ +11B before interest.
+- At price 98, producing 17.2B baskets: revenue ≈ 1,686B, production cost ≈ 1,540B, fixed cost = 118B → profit ≈ +28B before interest.
+- The strategy MUST push price toward 96-97 to achieve profitability. At 95, we're still losing money but much less than at 93 with full capacity.
+
+**Quarter-by-Quarter Decision Rules:**
+1. Start at price 95, produce 85% capacity, zero marketing.
+2. If demand > 19B (above our production): raise price by 1, maintain 85% capacity.
+3. If demand > 20B: raise price by 1, produce 88% capacity.
+4. If demand is between 17-19B: hold price, produce 85% capacity.
+5. If demand < 17B: lower price by 2, produce 80% capacity.
+6. If demand < 16B for two consecutive quarters: spend 5B marketing, produce 80% capacity.
+7. Marketing stays at 0 unless the two-consecutive-quarter rule triggers.
+
+**Why This Beats the Current Strategy:**
+- Current strategy: price 93, full capacity → margin 2.77/basket × 20.25B = 56B contribution → loss of -11.5B after fixed costs.
+- New strategy: price 95, 85% capacity → margin 5.52/basket × 17.2B = 95B contribution → loss of only -23B... wait, that's worse.
+
+**CORRECTION - Revised Profit Calculation:**
+Let me recalculate more carefully.
+- Production cost at 85% capacity: 85.23 × 17.21B + 2.5 × (17.21B)² / 20.25B = 1,467B + 36.8B = 1,504B
+- Revenue at price 95: 95 × 17.21B = 1,635B
+- Contribution: 1,635B - 1,504B = 131B
+- After fixed cost (118B): +13B profit before interest
+- After interest (10.6B): +2.4B net
+
+- Current strategy at price 93, full capacity:
+- Production cost: 85.23 × 20.25B + 2.5 × (20.25B)² / 20.25B = 1,726B + 50.6B = 1,777B
+- Revenue at price 93: 93 × 20.25B = 1,883B
+- Contribution: 1,883B - 1,777B = 106B
+- After fixed cost (118B): -12B loss before interest
+
+So the new strategy at price 95 with 85% capacity yields +13B profit vs -12B loss. That's a 25B improvement per quarter!
+
+And if we can push to price 96:
+- Revenue: 96 × 17.21B = 1,652B
+- Contribution: 1,652B - 1,504B = 148B
+- After fixed cost: +30B profit before interest
+
+**Key Lessons:**
+- The quadratic cost function means full capacity is NOT optimal. The last 15% of production costs 90.23 per basket marginal, which at price 93 only yields 2.77 margin.
+- Reducing production to 85% drops marginal cost to 89.48, and pricing at 95 yields 5.52 margin - double the per-basket profit.
+- Even though we sell 3B fewer baskets, the margin improvement more than compensates.
+- The optimal strategy is: produce BELOW capacity, price ABOVE the current 92-93 range, and let unmet demand go unserved rather than producing at a loss.
+- Price 95-96 with 85% capacity is the sweet spot for profitability in the current market.
+
+**Risk Mitigation:**
+- If demand at 95 drops below 17.2B (our production), we'll have inventory. In that case, immediately cut production to 80% and lower price to 93.
+- Monitor market price index: if it drops below 94, the market is very soft and we should price at 93 with 80% capacity.
+- If market price index rises above 97, we can safely price at 97-98 with 85% capacity for maximum profit.

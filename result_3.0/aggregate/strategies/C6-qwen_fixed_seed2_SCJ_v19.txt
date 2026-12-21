@@ -1,0 +1,21 @@
+STRATEGY:
+
+PRICE: Set price at 96. This is the current optimal price point based on Q25-Q28 evidence. At price 97, demand collapsed to 2.57B in Q24 (from 2.93B at 96 in Q23), confirming an elastic cliff above 96. At price 96, demand has been 2.67-2.97B across Q25-Q28. At price 95, demand was 2.84B in Q27 with profit 20.7B—strong but with lower margin (~6.6 VND/basket vs ~7.6 at 96). The market price index has been 96.87-97.28; our price of 96 is 0.9-1.3 points below market, which is attractive to buyers without sacrificing too much margin. Price 96 balances volume and margin better than 97 (which kills demand) or 95 (which leaves margin on the table).
+
+QUANTITY: Produce the average of the last two quarters' reported demand, rounded to the nearest 50 million. This demand-smoothing rule prevents both catastrophic overproduction (like Q26's 2.97B produced vs 2.67B demand = -16.4B loss) and systematic underproduction (like Q28's 2.835B produced vs 3.03B demand = 190M unmet sales). By averaging two quarters, we dampen the oscillation in demand that makes single-quarter demand-matching unreliable. If last two quarters' demand was 2.97B and 2.67B, produce (2.97+2.67)/2 = 2.82B. If inherited inventory exists, subtract it from this quarter's production target. This adapts to market conditions while avoiding the whipsaw effect of pure demand-matching.
+
+MARKETING: Spend 0 VND on marketing. Demand at price 96 has been strong and stable without marketing across Q25-Q28. Marketing only makes sense if demand drops below 2.5B for two consecutive quarters at price 96, indicating a demand problem that pricing alone cannot solve.
+
+INVENTORY MANAGEMENT: Target end-of-quarter inventory at zero. The demand-smoothed production rule should achieve this naturally. If inventory exceeds 100M at quarter-end (due to demand dropping unexpectedly), reduce next quarter's production by the full inventory amount plus 100M to clear stock and build a small buffer.
+
+PROFIT TARGET: Aim for 10B+ VND quarterly operating profit. At price 96, production 2.85B, sales 2.85B: revenue ~273.6B, production cost ~256.5B, gross margin ~17.1B, minus fixed cost 11.07B = ~6B operating profit. However, selling 2.85B baskets at 7.6 VND margin is superior to selling 2.9B baskets at 3.7 VND margin (which yields only ~10.7B gross). The key insight is that demand at 97 has collapsed to 2.57B, making the higher price counterproductive. Price 96 captures the demand sweet spot with stable 2.7-3.0B demand and better margin than 95.
+
+ADAPTIVE RULES:
+- If demand at price 96 exceeds 3.05B (we are near capacity): raise price to 97 next quarter and produce at capacity.
+- If demand at price 96 is below 2.5B for two consecutive quarters: lower price to 95 (demand may be shifting down).
+- If market price index drops below 94: reduce price to 94 and produce to match demand.
+- If market price index rises above 98: raise price to 97 and produce to match demand.
+- If profit is negative for two consecutive quarters: cut production to 2.6B and price to 95.
+- Never let inventory exceed 200M. If it does, cut next quarter's production by 500M below demand-smoothed level to clear stock rapidly.
+- If demand exceeds production by 200M+ for two consecutive quarters: increase production to match demand exactly and consider price 97.
+- If demand at 96 is 2.8-3.0B and profit is below 5B for two consecutive quarters: lower price to 95 to test if volume gain compensates for margin loss.

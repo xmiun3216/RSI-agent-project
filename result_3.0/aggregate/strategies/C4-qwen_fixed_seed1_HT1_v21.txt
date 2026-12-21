@@ -1,0 +1,74 @@
+**STRATEGY (Version 19)**
+
+**Core principle: Produce exactly 1 billion below the 3-quarter moving average of demand. This eliminates inventory buildup while capturing nearly all demand. Price at 100 when demand average is 15B+; price at 98 when below 15B. Marketing at 20B.**
+
+**Why this approach differs from Version 16:**
+Version 16 uses fixed production tiers (14B, 16B, 18B) triggered by demand thresholds. This creates a step-function problem: when demand is 17.1B, you produce 18B (overshoot by 0.9B); when demand is 16.9B, you produce 16B (undershoot by 0.9B). The tiers don't adapt to the actual demand level within each band. Version 19 replaces tiers with a continuous formula: production = demand estimate minus 1B. This always targets zero inventory while capturing ~95% of demand.
+
+**Evidence from Q25-Q28 that fixed tiers fail:**
+- Q25: Produced 18B (tier for demand>17B), but demand was only 16.49B → 1.5B overshoot → inventory 1.18B → profit -30.9B
+- Q26: Produced 17.5B, demand 18.03B → perfect, sold 18.65B → profit 197B
+- Q27: Produced 17.5B, demand 17.26B → near-perfect → profit 82.5B
+- Q28: Produced 18B (tier for demand>17B based on Q27's 17.26B), but demand crashed to 14.81B → 3.2B overshoot → inventory 2.78B → profit -191.4B
+
+The Q28 disaster cost 191B. A demand-minus-1B formula using a 3-quarter average would have estimated demand as (18.03+17.26+16.49)/3 = 17.26B, producing 16.26B — far safer than 18B. Even if demand crashed to 14.8B, we'd only have ~1.4B excess inventory instead of 3.2B.
+
+**Price: Set at 100 when the 3-quarter moving average demand is 15B or above; set at 98 when below 15B.**
+- Market price index has been 97.6-98.3, so price 100 is only +1.7-2.4% premium — acceptable
+- Price 98 brings us near market parity when demand is weak
+- Never exceed price 101 (Q11 evidence: price 103 is catastrophic)
+- If price was cut to 98 and demand recovers to 15B+ average, raise back to 100
+
+**Quantity: Produce (3-quarter moving average demand) minus 1,000,000,000 baskets.**
+- Calculate the average of the last 3 quarters' demand figures
+- Subtract 1B as a safety buffer
+- Round to the nearest 100M for simplicity
+- Never produce below 12B (to maintain scale economics)
+- Never produce above 19B (to avoid capacity-related cost spikes)
+- If inventory exists at quarter start, subtract it from the production target (total supply = inventory + production should equal demand estimate)
+
+**Specific calculation examples:**
+- If last 3 quarters' demand was 18.0B, 17.3B, 16.5B → average = 17.27B → produce 16.27B
+- If last 3 quarters' demand was 16.5B, 18.0B, 17.3B → average = 17.27B → produce 16.27B
+- If last 3 quarters' demand was 14.8B, 16.5B, 18.0B → average = 16.43B → produce 15.43B
+- If last 3 quarters' demand was 13.0B, 14.8B, 16.5B → average = 14.77B → produce 13.77B (below 15B → price 98)
+
+**Inventory adjustment rule:**
+- If inventory at quarter start is I, produce (demand estimate - 1B - I)
+- This ensures total available supply (inventory + production) targets demand minus 1B
+- If this would result in negative production, set production to 0 and sell from inventory only
+
+**Marketing: 20,000,000,000 VND.**
+- Proven sufficient across all quarters. No evidence higher marketing helps.
+- Marketing limit at price 100 × 16B = 1,600B revenue → limit = 48B. 20B is well within.
+- Marketing limit at price 98 × 14B = 1,372B revenue → limit = 41.16B. 20B is well within.
+
+**Expected profit at price 100, production 16.3B, demand 17.3B:**
+- Revenue: 100 × ~16.3B = 1,630,000,000,000
+- Production cost: 85.23×16.3B + 2.5×16.3B²/20.25B ≈ 1,389,249,000,000 + 3,269,000,000 ≈ 1,392,518,000,000
+- Fixed cost: 118,112,335,334
+- Marketing: 20,000,000,000
+- Holding: ~0 (minimal inventory)
+- Gross profit: ~99,370,000,000
+- After interest (10.6B) and tax (20%): ~70,900,000,000
+
+**Decision rules:**
+1. Calculate 3-quarter moving average of demand.
+2. If average ≥ 15B: price = 100, produce (average - 1B - inventory).
+3. If average < 15B: price = 98, produce (average - 1B - inventory).
+4. If average < 13B: price = 96, produce (average - 1B - inventory), floor at 12B.
+5. Never produce below 12B or above 19B.
+6. If inventory exceeds 2B at quarter end, reduce next quarter's production by the excess above 1B.
+7. If price was cut to 98 and demand average recovers to 15B+, raise price back to 100.
+8. Marketing always at 20B.
+
+**Critical lessons:**
+- Price 103 is catastrophic. Never exceed 101.
+- Overproduction causes massive losses (Q22: -314.6B, Q28: -191.4B). The #1 rule is never overshoot demand.
+- Underproduction also loses money (Q21, Q24: 8% unmet demand = ~18B lost profit each).
+- The 3-quarter moving average smooths out the volatility that fooled Version 16's tier system in Q25 and Q28.
+- Marketing above 20B provides no benefit at prices 98-100.
+- Inventory buildup is the #1 profit killer. The -1B buffer ensures we never carry more than ~1B.
+- The demand range in this market is 13-19B. The moving average should stabilize around 16-17B.
+- At 16.3B production, marginal cost = 85.23 + 5.00×(16.3/20.25) = 89.25 VND, well below price 100.
+- The cost of 1B unsold baskets is ~89 VND production cost + 0.426 VND holding + 3% loss ≈ 92 VND per basket. The cost of 1B unmet demand is ~10-11 VND lost margin per basket. Therefore, overshooting is 8-9x more expensive than undershooting — always err on the conservative side.

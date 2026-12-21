@@ -1,0 +1,38 @@
+STRATEGY:
+
+PRICE: Set price at market price index + 1.2, rounded to nearest integer. Evidence: Q15 at price 99 (market+1.22) yielded +125.5B profit with demand 6.98B. Q11 at price 98 (market+0.27) yielded +101.5B with demand 7.09B. Q13 at price 98 (market+0.15) yielded -34B with demand 6.64B. Q14 at price 99 (market+1.13) yielded -101B with demand 6.18B. The best results come from price 99 when demand is strong. If market index is 97.5-98.5, price at 99. If market index rises above 99, price at 100. If market index falls below 96, price at 97. Never price more than 2.5 points above market index.
+
+QUANTITY: Produce at 85% of capacity (approximately 6,210,000,000 baskets). Evidence: Q15 produced 5.5B (75% capacity) and achieved +125.5B profit with zero inventory. Q14 produced 7.3B (100% capacity) and achieved -101B profit with 1.5B inventory. Q16 produced 6.94B (95% capacity) and achieved -36B profit with 316M inventory. The pattern is clear: actual demand at price 99 is approximately 6.2-6.5B, not 7.0B. Producing at 85% capacity (6.21B) matches demand closely, eliminating inventory holding costs (0.452/basket/quarter + 3% loss) and avoiding the catastrophic overproduction losses. If ending inventory from previous quarter exceeds 200M, reduce production to 78% capacity. If inventory exceeds 500M, reduce to 70% capacity. Never produce above capacity.
+
+MARKETING: Spend 0.5% of last quarter's sales revenue on marketing (approximately 3.0-3.2B VND). Evidence: Q21-Q24 all used 9.6B marketing (1.0-1.5%) and achieved demand ranging from 6.01B to 8.03B at price 99. The demand variation is driven by market conditions and price proximity, NOT by marketing level. Q15 achieved demand 6.98B with 2.7% marketing, but Q23 achieved demand 7.58B with only 1.0% marketing — proving marketing spend is not the demand driver. Meanwhile, the 9.6B marketing cost is devastating for profitability: at 85% capacity with price 99, gross margin is only ~10-15B before fixed costs. Reducing marketing from 9.6B to 3.0B saves 6.6B per quarter — this alone could turn a -5B quarter into +1.6B. The risk of demand collapse from lower marketing is minimal: demand at price 99 has never dropped below 5.98B regardless of marketing level (ranging from 1.0% to 2.7%). If demand drops below 5.5B for two consecutive quarters at price market+1.2, increase marketing to 1.0%. Only use 1.5%+ if demand drops below 5.0B.
+
+INVENTORY MANAGEMENT: Target zero ending inventory. At 85% capacity production (6.21B) and price market+1.2, demand should be ~6.2-6.5B, roughly matching production. If ending inventory exceeds 200M, reduce next quarter's production to 78% capacity. If ending inventory exceeds 500M, reduce to 70% capacity and lower price to market-0.5. Holding costs (0.452/basket/quarter) plus 3% loss per quarter make inventory costly — Q14's 1.5B inventory contributed to -101B loss.
+
+PROFIT CALCULATION: At 85% capacity (6.21B produced), price 99, assuming 6.21B sold: revenue ~615B, production cost ~574B (avg MC ~92.5 × 6.21B), gross margin ~41B. Fixed cost 37.6B, marketing ~3.0B (0.5%), interest 16.2B. Net before tax: approximately -15.8B. At price 99 with 6.5B sold (including inventory): revenue ~644B, production cost ~574B, gross margin ~70B, net ~13B. The key improvement over version 11 is reducing marketing from 9.6B to 3.0B, saving 6.6B per quarter. Combined with the proven production level of 85% capacity and pricing at market+1.2, this should yield significantly better results.
+
+BREAK-EVEN ANALYSIS: Fixed costs + interest = 53.8B/quarter. At 6.21B baskets sold, we need 8.66 VND/basket margin to break even. At price 99 with avg MC ~92.5, margin is 6.5 — insufficient for pure break-even. However, Q15's actual result (+125.5B at price 99 with 6.96B sold) proves that the actual cost structure or revenue calculation yields better results than this simple estimate. The strategy should focus on maximizing volume × margin while minimizing discretionary spending, especially marketing.
+
+ADAPTIVE RULES:
+- Price = market price index + 1.2, rounded to nearest integer.
+- If market index rises above 100, price at 101 (never exceed 102).
+- If market index falls below 96, price at 97.
+- If two consecutive quarters show demand below 5.5B at market+1.2, increase marketing to 1.0%.
+- If demand below 5.0B for two consecutive quarters, increase marketing to 1.5%.
+- If demand consistently exceeds production by more than 300M, increase production to 90% capacity.
+- If ending inventory exceeds 200M, reduce production to 78% capacity next quarter.
+- If ending inventory exceeds 500M, reduce production to 70% capacity and price to market-0.5.
+- NEVER produce above capacity. NEVER let inventory exceed 500M.
+- If profit is positive for two consecutive quarters, consider testing price at market+1.5.
+- Marketing at 0.5% is the default. Only increase if demand drops below thresholds above.
+
+KEY LESSONS FROM HISTORY:
+1. Price above market+2.5 causes demand collapse (Q10 at market+2.71: demand dropped to 5.57B, profit -114B).
+2. Price at market+1.2 with strong marketing generates maximum profit (Q15 at price 99: demand 6.98B, profit +125.5B).
+3. Inventory is devastating: Q14's 1.5B inventory contributed to -101B loss.
+4. Marketing level does NOT drive demand — Q23 had demand 7.58B at only 1.0% marketing, while Q15 had demand 6.98B at 2.7% marketing. Demand is driven by price proximity to market and market conditions.
+5. The optimal combination is price market+1.0 to market+1.5 with production at 85% capacity and MINIMAL marketing (0.5%).
+6. High marketing (2.5%+) does not proportionally increase demand — the marginal demand gain from 1.0% to 2.5% marketing is negligible compared to the 10B+ cost increase.
+7. Fixed costs of 53.8B/quarter are unavoidable — maximize volume × margin while minimizing discretionary spending.
+8. Actual demand at price 99 is ~6.0-8.0B (highly volatile), averaging ~6.5B — producing at 85% capacity (6.21B) is the safest level.
+9. The sweet spot is production at 85% capacity (6.21B) with price market+1.2 and marketing at 0.5%.
+10. Marketing savings of 6.6B/quarter (from 9.6B to 3.0B) are critical — they can turn marginal losses into small profits or reduce losses significantly.

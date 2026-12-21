@@ -1,0 +1,42 @@
+**Price Selection:**
+- Default price: 97. This is the price that has generated the highest profits (Q17: +8.7B, Q19: +54.2B) and aligns closely with the market average (96.83), minimizing demand volatility.
+- If demand drops below 4.5B at price 97, lower price to 96 next quarter. At 96, the firm is 0.8 points below market average, which should stimulate demand enough to clear inventory and stabilize sales.
+- If demand exceeds 5.5B at price 97 for two consecutive quarters, test price 98. Do not test 98 on a single strong quarter — demand is too volatile.
+- Never go below 96. At 96 with zero marketing, gross margin is 96 - 94.27 = 1.73 VND/basket at full capacity, which barely covers fixed costs. This is a floor, not a target.
+
+**Quantity Selection:**
+- **Core rule: Produce min(K, last quarter's demand).** This is the critical change. The Q18 and Q20 losses (-39.9B and -39.2B) were caused by producing 5.246B when demand was only 4.48B and 4.67B, creating 499M and 491M in unsold inventory. Inventory costs 0.446/basket holding + 3% loss per quarter, and the production cost of unsold baskets is a pure loss. By matching production to observed demand, we eliminate inventory buildup entirely.
+- If last quarter's demand exceeded capacity (e.g., 5.9B in Q17), produce at full capacity K (5,246,023,019). We cannot produce more than K, so we capture all we can.
+- If last quarter's demand was below capacity, produce exactly that demand level. For example, if demand was 4.67B, produce 4.67B. This reduces per-unit marginal cost (MC at 4.67B is 89.27 + 5.00 × 4.67/5.246 = 93.72 vs 94.27 at full capacity), saving ~0.55 VND/basket × 4.67B = ~2.6B per quarter in production costs.
+- **Exception for inventory clearance:** If ending inventory from last quarter exceeds 200M baskets, reduce production by the inventory amount (but never below 0). This clears stock over 1-2 quarters.
+- **Rationale:** Demand at price 97 has ranged from 4.48B to 5.90B over the last 4 quarters, averaging ~5.06B. Producing at full capacity (5.246B) is correct only when demand ≥ 5.246B. When demand is below capacity, overproduction creates inventory that costs ~222M VND in holding + ~148M VND in product loss per 100M baskets, plus the wasted production cost. Matching production to demand eliminates this waste entirely.
+
+**Marketing Selection:**
+- Set marketing at 1,000,000,000 VND per quarter (1B). This level is validated by 4 quarters of data: competitors spend 10-15B on marketing yet charge similar prices (95-100), and our demand remains strong at 1B spend. Marketing beyond 1B adds negligible demand while destroying profit.
+- Only increase marketing above 1B if demand drops below 4.0B AND price is already at 96. In that case, increase to 3B as a diagnostic test. If demand recovers above 4.5B with 3B marketing, reduce back to 1B next quarter.
+
+**Inventory Management:**
+- If ending inventory exceeds 200M baskets, cut production by the inventory amount next quarter (but never below 0).
+- Holding costs (0.446/basket) and 3% loss per quarter make inventory expensive. At 500M inventory, that's 223M VND holding + 15M VND lost product per quarter, plus the production cost of unsold baskets (~94 VND/basket × 500M = 47B wasted).
+- The demand-matching production rule should prevent inventory buildup in the first place, making this a fallback rather than a primary tool.
+
+**Quarterly Decision Logic:**
+1. Check last quarter's ending inventory. If > 200M, reduce production target by that amount.
+2. Check last quarter's demand. Set production = min(K, last quarter's demand), adjusted down for inventory clearance if needed.
+3. Set price at 97. If demand was below 4.5B last quarter, set price at 96. If demand exceeded 5.5B for two consecutive quarters, test 98.
+4. Set marketing = 1,000,000,000 VND.
+
+**Expected Financial Impact:**
+- With demand-matching production, we avoid the 499M inventory buildup that caused Q18 and Q20 losses.
+- At price 97 with demand ~5.0B and production matched to demand:
+  - Revenue: 97 × 5.0B = 485B
+  - Production cost: 89.27 × 5.0B + 2.5 × 5.0B² / 5.246B ≈ 446.4B + 11.9B = 458.3B
+  - Fixed cost: 17.8B
+  - Marketing: 1.0B
+  - Holding cost: ~0 (no inventory)
+  - Gross profit: 485 - 458.3 - 17.8 - 1.0 = ~7.9B
+  - After interest (10.9B): ~-3.0B (loss, but much better than -39B)
+  - In strong demand quarters (5.5B+): profit could be 15-20B
+- The key improvement is eliminating the -39B disaster quarters by not overproducing when demand drops.
+
+**Key Principle:** The firm's greatest risk is not low demand — it is overproduction when demand drops. By matching production to observed demand, we convert volatile -39B quarters into stable +5-10B quarters. The demand-matching rule is simple, robust, and directly addresses the root cause of recent losses. Price at 97 with 1B marketing remains optimal; the production rule is the single change needed to stabilize profits.

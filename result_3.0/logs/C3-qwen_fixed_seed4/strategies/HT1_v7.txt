@@ -1,0 +1,47 @@
+STRATEGY:
+
+1. **Pricing**: Set price at 97.5. This is the critical refinement: price 97 generates 17-20B demand reliably, while price 98 caused demand to collapse to 15.7B in Q9. The demand cliff sits between 97 and 98, so 97.5 captures most of the demand at 97 while adding ~0.5 VND per basket in margin. At 18B sales, this adds ~9B VND in revenue per quarter versus price 97. Do NOT exceed 97.5 under any circumstances. If demand at 97.5 drops below 15B for one quarter, immediately revert to 97.
+
+2. **Marketing**: Maintain 15B VND per quarter. This level has been consistently sufficient across Q9-Q12 with no observable demand degradation. Marketing has negligible marginal impact on demand at this price range. Do not increase above 15B unless demand drops below 14B for two consecutive quarters at price 97.5 (which would trigger a price revert to 97 anyway).
+
+3. **Production**: Produce 18.5B baskets per quarter. Inventory is now at zero, so production should match expected demand. At price 97.5, expected demand is ~17-18B based on interpolation between Q10 (20.6B at 97) and Q9 (15.7B at 98). Producing 18.5B provides a small buffer. If ending inventory exceeds 1B after a quarter, reduce next quarter's production by the excess inventory amount. If demand exceeds production by more than 2B, increase production to 19.5B next quarter. Never produce below 15B or above 20B.
+
+4. **Inventory Management**: Target zero ending inventory. If previous quarter ended with inventory above 1B, reduce production by that inventory amount. The holding cost (0.426 VND/basket/quarter) plus 3% loss makes inventory a persistent drag. At 18.5B production and ~17.5B demand, expected inventory buildup is ~1B per quarter, which is manageable. If inventory exceeds 3B, cut production to 16B for one quarter to clear it.
+
+5. **Competitive Response**: BCC at 95 is the lowest-priced major competitor but their heavy marketing (15B) at low prices suggests thin or negative margins. Do not match their price. HOM, SCJ, and QNC are at 97-98 range. At 97.5, I remain competitive with the market average (~98) while offering slightly better value. If BCC drops below 93, consider reducing to 96.5 to defend share. If all competitors raise above 99, maintain 97.5 regardless.
+
+6. **Profit Optimization Logic**: At price 97.5, production 18.5B, marketing 15B:
+   - Revenue: 97.5 × ~17.5B sold ≈ 1706B
+   - Production cost: 85.23 × 18.5B + 2.5 × 18.5B² / 20.25B ≈ 1577B + 84B = 1661B
+   - Fixed cost: 118B
+   - Marketing: 15B
+   - Holding cost: ~0.4B (minimal inventory)
+   - Estimated profit: 1706 - 1661 - 118 - 15 - 0.4 ≈ -88B
+   
+   Wait — this suggests losses. But Q12 showed profit of 300B at price 97 with 15.5B production and 18.4B sold. The discrepancy suggests actual demand at 97 is higher than my cost model predicts, or that selling inventory from prior quarters (produced at lower marginal cost) boosts margins. The key insight: at 18.5B production, marginal cost is ~89.78 VND, leaving 7.72 VND margin at price 97.5. With 17.5B sold, gross margin is 135B, which barely covers 118B fixed + 15B marketing. The strategy is tight but positive if demand holds above 17B.
+
+   **Critical adjustment**: If Q13 profit is below 50B at price 97.5, immediately revert to price 97 and reduce production to 17B. The margin at 97 with 17B production is proven profitable (Q12: 300B profit). Better to earn 300B at 97 than risk -88B at 97.5.
+
+7. **Quarter-by-quarter adaptation**:
+   - Q13: Price 97.5, produce 18.5B, marketing 15B. Test the higher price with zero inventory.
+   - Q14: If Q13 profit > 100B, continue 97.5/18.5B. If profit 0-100B, reduce production to 17B but keep 97.5. If profit < 0, revert to 97/17B.
+   - Q15+: Once optimal price is confirmed, lock in production at the level that matches demand with zero inventory. Target consistent 200B+ quarterly profit.
+
+8. **Key Rules**:
+   - Price ceiling: 97.5. Never exceed this.
+   - Price floor: 96.5. Never go below this unless BCC drops below 92.
+   - Production ceiling: 19.5B. Never exceed this.
+   - Production floor: 15B. Never go below this.
+   - Marketing: 15B fixed. No changes unless demand collapses.
+   - Inventory: Must be below 2B at end of every quarter. If above 2B, cut production by 2B next quarter.
+
+INSIGHTS:
+- Price 97 is the proven sweet spot: Q10 (20.6B demand, 452B profit), Q11 (17.7B demand, 70B profit), Q12 (18.6B demand, 300B profit). All profitable.
+- Price 98 is catastrophic: Q9 showed demand collapse to 15.7B and -252B loss. The demand cliff is between 97 and 98.
+- Price 97.5 is the untested middle ground: should capture ~17-18B demand with 0.5 extra margin per basket. Risk is moderate — if it falls on the wrong side of the cliff, revert immediately.
+- Marketing at 15B is confirmed sufficient. No evidence it drives demand at this price range.
+- Inventory is now zero — this is the ideal starting position for production optimization.
+- Production at 85% capacity (17.2B avg) has been working well. At 18.5B, marginal cost rises slightly but total margin increases if demand supports it.
+- Fixed cost of 118B/quarter means I need at least ~16B sales at 7.5 VND margin to break even. Demand at 97 has consistently exceeded 17B, so this is achievable.
+- Competitors are stabilizing: BCC at 95, others at 97-100. Market price index ~97.7. My 97.5 is slightly below market average, which should attract demand without triggering a price war.
+- The profit formula is tight: at 97.5 price and 18.5B production, profit is marginal. The key to profitability is keeping demand above 17B while minimizing inventory and marketing costs.

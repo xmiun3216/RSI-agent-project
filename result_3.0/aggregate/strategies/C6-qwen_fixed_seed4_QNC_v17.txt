@@ -1,0 +1,47 @@
+**STRATEGY:**
+
+**Pricing:**
+Set price at 97. Evidence:
+- At price 97, demand averaged 5.16B across Q13-Q24 (range 4.72B to 6.68B)
+- At price 95 (tested Q21), margin of 0.73 VND/basket is too thin — profit was -799M despite demand of 5.62B
+- At price 97, margin is 2.73 VND/basket, generating 9.69B profit in Q22 when demand exceeded production
+- Price 97 is the confirmed optimal price point
+
+Adjustment rules:
+- If demand exceeds 5.5B at price 97 for 2 consecutive quarters, raise price to 99
+- If demand drops below 4.5B at price 97 for 2 consecutive quarters, reduce price to 95
+- Never go below 95 or above 99
+
+**Quantity:**
+Produce 4,900,000,000 baskets per quarter. Rationale:
+- Demand at price 97 across Q13-Q24: 4.72B, 4.88B, 4.94B, 5.86B, 4.80B, 4.85B, 6.68B, 5.38B, 5.46B, 4.90B, 5.02B. Average ~5.16B but highly variable with 4 quarters below 4.9B
+- Full capacity (5.246B) caused catastrophic losses in Q23-Q24 when demand dropped to 4.90B and 5.02B — inventory of 229M and 360M accumulated, generating -12.67B and -3.86B losses
+- At 4.9B production, marginal cost is 89.27 + 5.00 × 4.9/5.246 = 93.94 VND, yielding margin of 3.06 VND/basket (vs 2.73 at full capacity)
+- 4.9B × 3.06 = 14.99B gross margin, minus 17.76B fixed cost = -2.77B before interest — still tight but avoids inventory disaster
+- In high-demand quarters (5.5B+), we lose ~0.6B in potential sales but avoid the 3% spoilage + 0.446 VND holding cost on excess inventory
+- The key insight: producing at full capacity when demand drops below capacity is far worse than slightly underproducing in high-demand quarters
+
+Production adjustment rules:
+- If last quarter demand exceeded 5.5B, increase production to 5.1B next quarter
+- If last quarter demand was below 4.5B, reduce production to 4.5B next quarter
+- If inventory exceeds 100M at end of quarter, cut production by inventory + 200M next quarter
+- Default production: 4.9B baskets
+
+**Marketing:**
+Set marketing to 0 VND. Validated across all quarters — zero measurable impact on demand.
+
+**Quarterly adjustment rules:**
+1. If profit is positive for 2 consecutive quarters at price 97 and 4.9B production, maintain current strategy
+2. If profit is negative, reduce price by 2 points and reduce production by 200M
+3. If inventory builds above 100M baskets, reduce production by inventory + 200M next quarter
+4. If demand exceeds 5.5B at price 97 for 2 consecutive quarters, raise price to 99 and production to 5.1B
+5. If demand falls below 4.5B at price 97, reduce price to 95 and production to 4.5B
+6. Never produce more than capacity K
+7. If demand exceeds production by more than 300M for 2 consecutive quarters, increase production by 200M next quarter
+
+**Key principles:**
+1. Avoiding inventory is paramount — holding cost (0.446 VND) + spoilage (3%) on excess inventory caused -12.67B loss in Q23. Better to underproduce slightly in high-demand quarters than overproduce in low-demand quarters
+2. Price 97 is optimal — 95 tested and failed due to thin margin (0.73 VND), 97 generates 2.73 VND margin
+3. Marketing is a waste of money — set to zero always
+4. The firm's cost structure (17.76B fixed + 10.92B interest) requires careful production management to avoid losses
+5. Demand is highly variable (4.72B to 6.68B) — production must be conservative enough to handle low-demand quarters without building inventory

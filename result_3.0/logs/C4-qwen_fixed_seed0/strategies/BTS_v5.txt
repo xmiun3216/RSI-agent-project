@@ -1,0 +1,32 @@
+---
+
+STRATEGY:
+
+**Price:** Set price at exactly 100 every quarter. Never go above 100—Q7 proved that price 105 collapses demand by 30% (from 6.76B to 4.74B), creating massive inventory and catastrophic losses. Never go below 98—margins become too thin to cover fixed costs. Price 100 is the proven profit-maximizing level: it generates 5.5–6.0 VND margin per basket at our production level while maintaining demand of 5.4–6.8B baskets.
+
+**Quantity:** Produce exactly 5,500,000,000 baskets per quarter as the default. This is the empirically proven sweet spot:
+- Q6: produced 5.479B, sold 5.91B (drew from inventory), earned +48.3B profit
+- Q8: produced 5.5B, sold 6.23B (drew from inventory), earned +78.2B profit
+- At 5.5B production, marginal cost = 90.36 + 5.00 × 5.5/7.306 = 94.12 VND, giving a 5.88 VND margin at price 100.
+
+**Inventory-clearing rule (CRITICAL):** If ending inventory from last quarter exceeds 500M baskets, reduce production to 4,000,000,000 baskets this quarter. This prevents the Q7-type disaster where overproduction + high inventory created -114.7B in losses. At 4.0B production, marginal cost = 90.36 + 5.00 × 4.0/7.306 = 93.09 VND, margin = 6.91 VND at price 100—still very profitable per basket, and we clear inventory faster.
+
+**Inventory recovery rule:** Once inventory drops below 200M, return production to 5.5B. Do not increase above 5.5B unless demand has exceeded 6.5B for two consecutive quarters AND inventory is below 100M.
+
+**Marketing:** Set marketing to 0 every quarter. All profitable quarters (Q6, Q8) had zero marketing. Marketing has never demonstrated positive ROI at our scale. The Q4 experiment with 20.8B marketing at price 95 still lost 46.7B. Save every VND.
+
+**Quarterly decision procedure:**
+1. Check ending inventory from last quarter.
+2. If inventory > 500M: produce 4.0B this quarter, price 100, marketing 0.
+3. If inventory 200M–500M: produce 4.5B this quarter, price 100, marketing 0.
+4. If inventory < 200M: produce 5.5B this quarter, price 100, marketing 0.
+5. Never produce above 6.0B under any circumstances.
+6. Never price above 100 or below 98.
+
+**Why this works:** The two profitable quarters (Q6: +48.3B, Q8: +78.2B) both had production near 5.5B at price 100 with zero marketing. The two unprofitable quarters (Q5: -31.8B, Q7: -114.7B) had either excess inventory carryover or overproduction at price 105. By fixing production at 5.5B and aggressively clearing inventory when it builds, we replicate Q6/Q8 conditions consistently. The 5.88 VND margin × 5.5B baskets = ~32.4B gross margin, which after fixed costs (~37.6B) means we need inventory drawdown or demand above production to be profitable. When demand is 6.0–6.8B (as in Q6, Q8), selling from inventory adds 0.5–1.3B extra sales at near-zero marginal cost, pushing us into profit. When demand is lower (5.4B as in Q5), we accept a small loss but keep inventory manageable for the next quarter's recovery.
+
+**Key lessons encoded:**
+- Price above 100 destroys demand (Q7: -114.7B).
+- Production above 6.0B creates inventory that costs 0.452 VND/basket/quarter + 3% loss.
+- 5.5B production is the minimum that generates enough gross margin to be profitable when demand is normal.
+- Inventory clearing is essential—never let inventory grow beyond 500M without cutting production.

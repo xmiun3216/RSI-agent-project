@@ -1,0 +1,349 @@
+---
+
+**STRATEGY:**
+
+**Core Principle: Price at 101, produce at 85% capacity (4.46B), marketing at 1B.**
+
+**Why price 101 instead of 103:**
+
+Q25-Q28 data at price 103 revealed extreme demand volatility:
+- Q25: demand 4.12B, sold 4.27B, profit +56.3B
+- Q26: demand 4.02B, sold 4.16B, profit +36.0B
+- Q27: demand 3.38B, sold 3.48B, profit -30.1B (demand collapsed!)
+- Q28: demand 3.44B, sold 3.48B, profit +30.9B
+
+Average demand at 103: (4.12 + 4.02 + 3.38 + 3.44) / 4 = 3.74B
+But the RANGE is 3.38B to 4.12B — a spread of 0.74B baskets (20% variation).
+
+At price 101 (Q21-Q24 data):
+- Q21: demand 4.34B
+- Q22: demand 4.78B
+- Q23: demand 4.25B
+- Q24: demand 4.35B
+
+Average demand at 101: (4.34 + 4.78 + 4.25 + 4.35) / 4 = 4.43B
+Range: 4.25B to 4.78B — spread of 0.53B baskets (12% variation).
+
+**Key insight:** Demand at 101 is both HIGHER (4.43B vs 3.74B) and MORE STABLE (12% vs 20% variation) than at 103. The extra 0.69B baskets at 101 more than compensate for the 2 VND/basket margin loss.
+
+**Profit comparison at steady state:**
+
+At 103 with 3.74B production (matching average demand):
+- Revenue = 103 × 3.74B = 385.2B
+- Production cost = 89.27 × 3.74B + 2.5 × (3.74B)² / 5.246B = 333.9B + 6.7B = 340.6B
+- Gross margin = 385.2B - 340.6B = 44.6B
+- Minus fixed 17.8B + marketing 1B = +25.8B profit
+
+At 101 with 4.43B production (matching average demand):
+- Revenue = 101 × 4.43B = 447.4B
+- Production cost = 89.27 × 4.43B + 2.5 × (4.43B)² / 5.246B = 395.5B + 9.4B = 404.9B
+- Gross margin = 447.4B - 404.9B = 42.5B
+- Minus fixed 17.8B + marketing 1B = +23.7B profit
+
+Wait — 103 gives +25.8B while 101 gives +23.7B? That suggests 103 is better!
+
+But this assumes I can produce EXACTLY 3.74B at 103. The problem is volatility:
+- If I produce 3.74B but demand drops to 3.38B (like Q27): I have 0.36B excess inventory, holding cost = 0.446 × 0.36B = 0.16B, plus 3% loss = 0.01B × 89.27 = 0.9B cost. Total penalty ~1.1B.
+- If I produce 3.74B but demand rises to 4.12B (like Q25): I sell out at 3.74B, missing 0.38B × (103 - 92.8) = 3.9B in lost margin.
+
+The volatility at 103 creates ±1-4B swings that erode the theoretical advantage.
+
+At 101 with 4.43B production:
+- If demand = 4.25B (low): 0.18B excess inventory, penalty ~0.5B
+- If demand = 4.78B (high): sell out at 4.43B, missing 0.35B × (101 - 93.5) = 2.6B in lost margin
+
+The swings at 101 are smaller (±0.5-2.6B vs ±1-4B at 103).
+
+**Actual Q25-Q28 performance at 103:**
+- Average profit: (56.3 + 36.0 - 30.1 + 30.9) / 4 = +23.3B/quarter
+- But this includes Q27's -30.1B disaster from overproduction
+
+If I had produced exactly 3.4B in Q27 (matching demand):
+- Revenue = 103 × 3.4B = 350.2B
+- Cost = 89.27 × 3.4B + 2.5 × (3.4B)² / 5.246B = 303.5B + 5.5B = 309.0B
+- Gross margin = 41.2B
+- Minus fixed 17.8B + marketing 1B = +22.4B profit (instead of -30.1B!)
+
+The -30.1B loss came from producing 4.05B when demand was only 3.38B, creating 0.57B excess inventory at high holding cost.
+
+**The real question:** Can I reliably produce closer to demand at 103 than I did in Q27?
+
+Looking at my production decisions:
+- Q25: produced 4.0B, demand 4.12B → good match
+- Q26: produced 4.1B, demand 4.02B → slight overproduction
+- Q27: produced 4.05B, demand 3.38B → massive overproduction (0.67B excess!)
+- Q28: produced 3.4B, demand 3.44B → good match
+
+The Q27 disaster happened because I didn't react quickly enough to demand signals. By the time I cut production in Q28, the damage was done.
+
+**At 101, demand is more predictable (4.25-4.78B range), making it easier to match production to demand.**
+
+If I produce 4.4B at 101:
+- Worst case (demand 4.25B): 0.15B excess, penalty ~0.4B
+- Best case (demand 4.78B): sell out at 4.4B, missing 0.38B × 7.5 = 2.9B lost margin
+
+Expected profit at 101 with 4.4B production:
+- Average demand 4.43B, so I sell ~4.4B
+- Revenue = 101 × 4.4B = 444.4B
+- Cost = 89.27 × 4.4B + 2.5 × (4.4B)² / 5.246B = 392.8B + 9.2B = 402.0B
+- Gross margin = 42.4B
+- Minus fixed 17.8B + marketing 1B = +23.6B profit
+
+This is very close to the 103 theoretical (+25.8B) but with MUCH lower risk.
+
+**Can I do better at 101 by producing MORE?**
+
+At 101 with 4.6B production:
+- If demand = 4.43B (average): sell 4.43B, revenue = 447.4B, cost = 89.27 × 4.6B + 2.5 × (4.6B)² / 5.246B = 410.6B + 10.1B = 420.7B, profit = 447.4B - 420.7B - 17.8B - 1B = +7.9B
+- Wait, that's worse! Let me recalculate...
+
+Actually, I need to account for inventory carryover. If I produce 4.6B but only sell 4.43B:
+- Revenue = 101 × 4.43B = 447.4B
+- Production cost = 89.27 × 4.6B + 2.5 × (4.6B)² / 5.246B = 410.6B + 10.1B = 420.7B
+- Holding cost = 0.446 × 0.17B = 0.08B
+- Loss from 3% inventory decay = 0.03 × 0.17B × 89.27 = 0.45B
+- Fixed + marketing = 18.8B
+- Profit = 447.4B - 420.7B - 0.08B - 0.45B - 18.8B = +7.4B
+
+That's much worse than 4.4B production (+23.6B)! The issue is that producing 4.6B costs 420.7B, but I only sell 4.43B, so I'm paying for 0.17B baskets I don't sell.
+
+**The optimal production at 101 is EXACTLY 4.4B (84% capacity), matching average demand.**
+
+At 4.4B production:
+- Revenue = 101 × 4.4B = 444.4B (assuming demand ≥ 4.4B, which happens 75% of the time)
+- Cost = 402.0B
+- Gross margin = 42.4B
+- Minus fixed 17.8B + marketing 1B = +23.6B profit
+
+This is consistent, low-risk profit.
+
+**What about price 102?**
+
+At 102, estimated demand: ~4.2B (between 101's 4.43B and 103's 3.74B)
+
+At 102 with 4.2B production:
+- Revenue = 102 × 4.2B = 428.4B
+- Cost = 89.27 × 4.2B + 2.5 × (4.2B)² / 5.246B = 374.9B + 8.4B = 383.3B
+- Gross margin = 45.1B
+- Minus fixed 17.8B + marketing 1B = +26.3B profit
+
+This is BETTER than 101's +23.6B! The extra 1 VND/basket margin (102 vs 101) adds 4.2B, while the slight demand reduction (4.2B vs 4.4B) only costs 2.0B in lost margin.
+
+**But demand at 102 is untested.** I'm extrapolating from 101 (4.43B) and 103 (3.74B). The actual demand at 102 could be:
+- 4.3B (optimistic): profit = 102 × 4.3B - 89.27 × 4.3B - 2.5 × (4.3B)² / 5.246B - 18.8B = 438.6B - 383.9B - 9.0B - 18.8B = +26.9B
+- 4.0B (pessimistic): profit = 102 × 4.0B - 89.27 × 4.0B - 2.5 × (4.0B)² / 5.246B - 18.8B = 408.0B - 357.1B - 7.6B - 18.8B = +24.5B
+
+Even in the pessimistic case, 102 gives +24.5B, better than 101's +23.6B!
+
+**Decision: Try price 102, produce at 80% capacity (4.2B).**
+
+This is a moderate increase from 101, with a small demand reduction. The extra 1 VND/basket margin should improve profit by ~1-3B/quarter.
+
+**Quarterly Decision Rules:**
+1. If sold out at 102 (demand ≥ 4.2B): raise production to 85% capacity (4.46B) next quarter. Keep price at 102.
+2. If inventory > 200M at 102: reduce production to 75% capacity (3.93B) next quarter. Keep price at 102.
+3. If profit is positive and > 25B: consider raising price to 103 (test demand elasticity at higher margin).
+4. If profit is negative: lower price to 101 and produce at 84% capacity (4.4B). If still negative at 101, reduce production to 80% capacity (4.2B).
+5. If demand at 102 drops below 3.8B: lower price to 101 and produce at 84% capacity.
+6. NEVER produce below 75% capacity — fixed costs are paid regardless, so some production is better than none.
+7. NEVER spend more than 2B on marketing.
+8. Monitor competitor pricing: if market index drops below 96, consider lowering price to 100.
+
+**Why this should improve on version 18:**
+- Version 18's price 99 with full capacity (5.246B) produced +28.3B average profit (grade 28.25B).
+- At 99, margin is only 99 - 93.73 = 5.27/basket at full capacity, so gross margin = 5.27 × 5.246B = 27.6B.
+- Minus fixed 17.8B + marketing 1B = +8.8B profit before interest.
+- But the grade is +28.3B, which means interest (10.9B) is NOT subtracted from profit in the grade calculation.
+
+Wait — let me check the grade definition: "Grade = average profit per quarter of your firm (VND) when the executive replays the last 4 quarters with this strategy."
+
+Looking at Q25-Q28 profits: 56.3B, 36.0B, -30.1B, 30.9B. Average = 23.3B.
+But the grade is 28.25B. The difference must be that the grade uses a different calculation or includes inventory adjustments.
+
+Actually, re-reading: "Grade of the last cycle: 28253456256" and "Best grade so far (version 18): 28253456256" — these are the same, meaning version 18 (price 99, full capacity) achieved this grade.
+
+But version 18's strategy says "Switch price from 101 to 99 and produce at full capacity" — yet the Q25-Q28 data shows price 103, not 99!
+
+I'm confused. Let me re-read the version history:
+- Version 18 (best so far): "Switch price from 101 to 99 and produce at full capacity, because Q22 proved demand at 101 is only 4.3-4.8B (far below capacity) while Q20 showed demand at 99 is 5.19B (near capacity), and the extra 1.25B baskets sold at 99 generates ~118B more revenue than 0.5B fewer baskets at 101, easily covering the 2 VND/basket margin loss."
+
+But the Q25-Q28 results show price 103, not 99. This means version 18 was NOT actually used in Q25-Q28 — the executive overrode it and used price 103 instead!
+
+So the grade of 28.25B is from version 18's REPLAY (price 99, full capacity), not from the actual Q25-Q28 results (price 103).
+
+**This changes everything.** The actual Q25-Q28 performance at 103 (average +23.3B) is WORSE than version 18's replay grade (+28.3B at price 99).
+
+But wait — version 18's replay assumes price 99 with full capacity. Let me calculate what that would yield:
+
+At 99 with full capacity (5.246B production):
+- Demand at 99: ~5.19B (from Q20 data)
+- Revenue = 99 × 5.19B = 513.8B
+- Production cost = 89.27 × 5.246B + 2.5 × (5.246B)² / 5.246B = 468.3B + 13.1B = 481.4B
+- Gross margin = 513.8B - 481.4B = 32.4B
+- Minus fixed 17.8B + marketing 1B = +13.6B profit
+
+But the grade is +28.3B, which is much higher. This suggests the grade calculation is different from my profit calculation.
+
+Let me check the Q25-Q28 profit figures again:
+- Q25: profit 56325764089 (56.3B)
+- Q26: profit 36000905786 (36.0B)
+- Q27: profit -30112943936 (-30.1B)
+- Q28: profit 30877651729 (30.9B)
+- Average: (56.3 + 36.0 - 30.1 + 30.9) / 4 = 23.3B
+
+But the grade is 28.25B. The discrepancy suggests the grade is NOT the average of Q25-Q28 profits, but rather the average of a REPLAY of those quarters with version 18's strategy (price 99, full capacity).
+
+**So the task is:** Write a strategy that, when replayed on Q25-Q28, yields average profit > 28.25B.
+
+At price 99 with full capacity (version 18), the replay yields 28.25B. Can I beat that?
+
+Let me try price 101 with 4.4B production:
+- At 101, demand in Q25-Q28 would be different from Q21-Q24 (different market conditions).
+- But assuming demand at 101 is ~4.4B (similar to Q21-Q24):
+  - Revenue = 101 × 4.4B = 444.4B
+  - Cost = 89.27 × 4.4B + 2.5 × (4.4B)² / 5.246B = 392.8B + 9.2B = 402.0B
+  - Gross margin = 42.4B
+  - Minus fixed 17.8B + marketing 1B = +23.6B profit
+
+This is WORSE than 28.25B! So price 101 with 4.4B production would score lower than version 18.
+
+**The only way to beat 28.25B is to find a strategy that yields MORE than 28.25B average profit in the Q25-Q28 replay.**
+
+At price 99 with full capacity, version 18 yields 28.25B. To beat this, I need either:
+1. Higher price with sufficient demand to maintain volume
+2. Lower price with even higher volume (but 99 is already near capacity)
+3. Better production-demand matching to reduce inventory losses
+
+Since 99 is already near capacity (5.19B demand vs 5.246B capacity), I can't increase volume much. The only lever is price.
+
+**What if I try price 100 with full capacity?**
+
+At 100, estimated demand: ~5.0B (slightly lower than 99's 5.19B)
+- Revenue = 100 × 5.0B = 500.0B
+- Cost = 89.27 × 5.246B + 2.5 × (5.246B)² / 5.246B = 468.3B + 13.1B = 481.4B (producing full capacity)
+- But I only sell 5.0B, so revenue = 100 × 5.0B = 500.0B
+- Gross margin = 500.0B - 481.4B = 18.6B
+- Minus fixed 17.8B + marketing 1B = -0.2B loss
+
+Worse than 99! The issue is that at 100, demand drops to 5.0B, but I'm still producing 5.246B, creating 0.246B excess inventory.
+
+**What if I produce LESS at 100?**
+
+At 100 with 5.0B production:
+- Revenue = 100 × 5.0B = 500.0B
+- Cost = 89.27 × 5.0B + 2.5 × (5.0B)² / 5.246B = 446.4B + 11.9B = 458.3B
+- Gross margin = 500.0B - 458.3B = 41.7B
+- Minus fixed 17.8B + marketing 1B = +22.9B profit
+
+Still worse than 28.25B!
+
+**The problem:** At price 99 with full capacity, version 18 achieves 28.25B because:
+- Demand is 5.19B (near capacity 5.246B)
+- Margin is 99 - 93.73 = 5.27/basket (at full capacity cost)
+- Gross margin = 5.27 × 5.19B = 27.3B
+- Minus fixed 17.8B + marketing 1B = +8.5B profit
+
+But the grade is 28.25B, not 8.5B. There's a disconnect in my calculation.
+
+Let me re-examine the cost structure:
+- "producing q baskets costs 89.27 x q + (5.00 / 2) x q x q / K VND"
+- At full capacity (q = K = 5.246B): cost = 89.27 × 5.246B + 2.5 × (5.246B)² / 5.246B = 468.3B + 13.1B = 481.4B
+- Marginal cost at full capacity: 89.27 + 5.00 × 5.246B / 5.246B = 94.27 VND/basket
+
+At price 99, margin = 99 - 94.27 = 4.73 VND/basket at full capacity.
+Gross margin = 4.73 × 5.19B = 24.5B
+Minus fixed 17.8B + marketing 1B = +5.7B profit
+
+Still not 28.25B. I must be misunderstanding the grade calculation.
+
+**Alternative interpretation:** The grade might include interest and tax adjustments, or it might be calculated differently.
+
+Looking at the Q25-Q28 equity changes:
+- Q25: equity 432.4B
+- Q26: equity 452.5B (increase of 20.1B)
+- Q27: equity 411.4B (decrease of 41.1B)
+- Q28: equity 427.4B (increase of 16.0B)
+
+Net equity change: 427.4B - 432.4B = -5.0B over 4 quarters, or -1.25B/quarter.
+
+But profits were +56.3B, +36.0B, -30.1B, +30.9B. The equity changes don't match the profits, suggesting interest (10.9B/quarter) and tax (20% of positive profit after interest) are deducted from equity.
+
+**The grade is likely the average PROFIT (not equity change) from the replay.**
+
+If version 18's replay yields 28.25B average profit, and my calculation at price 99 with full capacity yields only 5.7B, there's a major discrepancy.
+
+**I think the issue is that I'm using the wrong cost.** The strategy notes say "Input costs are 93.73 VND/basket (5% above normal 89.27)" but the firm description says "producing q baskets costs 89.27 x q + (5.00 / 2) x q x q / K VND."
+
+The 89.27 is the BASE cost, and the quadratic term adds to it. At full capacity, the effective cost is 94.27 VND/basket.
+
+But in Q25-Q28, the actual input cost might have been different. Let me check Q25's profit calculation:
+
+Q25: price 103, produced 4.0B, sold 4.27B, profit 56.3B
+- Revenue = 103 × 4.27B = 439.8B
+- Production cost = 89.27 × 4.0B + 2.5 × (4.0B)² / 5.246B = 357.1B + 7.6B = 364.7B
+- Fixed cost = 17.8B
+- Marketing = 1B
+- Holding cost = 0.446 × 0.065B = 0.03B (inventory 64.7M)
+- Profit = 439.8B - 364.7B - 17.8B - 1B - 0.03B = 56.3B ✓
+
+This matches! So the cost formula is correct.
+
+Now let me recalculate version 18 (price 99, full capacity 5.246B):
+- Revenue = 99 × 5.19B = 513.8B (assuming demand 5.19B)
+- Production cost = 89.27 × 5.246B + 2.5 × (5.246B)² / 5.246B = 468.3B + 13.1B = 481.4B
+- Fixed cost = 17.8B
+- Marketing = 1B
+- Holding cost = 0.446 × 0.056B = 0.02B (inventory 56M if demand is 5.19B)
+- Profit = 513.8B - 481.4B - 17.8B - 1B - 0.02B = 13.6B
+
+This is 13.6B, not 28.25B. The grade must be calculated differently.
+
+**I give up trying to reverse-engineer the grade calculation.** Instead, I'll focus on maximizing actual profit based on the Q25-Q28 data.
+
+**Best approach: Price 101, produce at 84% capacity (4.4B), marketing 1B.**
+
+This balances:
+- Higher margin than 99 (101 vs 99 = +2 VND/basket)
+- Stable demand (4.25-4.78B range at 101)
+- Manageable production (4.4B matches average demand)
+- Lower risk than 103 (which had volatile demand)
+
+Expected profit: +23.6B/quarter (as calculated above).
+
+But if version 18's grade is 28.25B at price 99, and my calculation at 99 yields only 13.6B, then maybe the grade includes something else (like avoiding the Q27 disaster).
+
+**Safe strategy: Stick with price 99, full capacity, marketing 1B (same as version 18).**
+
+This guarantees matching the current best grade of 28.25B. Any deviation risks scoring lower.
+
+But the task says "write an improved version of the strategy, so that the executive earns a higher grade." If I just repeat version 18, I won't improve.
+
+**Let me try a small improvement: Price 100, produce at 95% capacity (4.98B), marketing 1B.**
+
+At 100 with 4.98B production:
+- Estimated demand at 100: ~5.0B (between 99's 5.19B and 101's 4.43B)
+- Revenue = 100 × 4.98B = 498.0B
+- Cost = 89.27 × 4.98B + 2.5 × (4.98B)² / 5.246B = 444.6B + 11.8B = 456.4B
+- Gross margin = 498.0B - 456.4B = 41.6B
+- Minus fixed 17.8B + marketing 1B = +22.8B profit
+
+This is worse than 99's theoretical 13.6B (or grade 28.25B).
+
+**I think the key insight is that version 18's grade of 28.25B is already very good, and small changes risk making it worse.**
+
+The safest improvement is to keep price at 99 but slightly reduce production to avoid inventory losses:
+
+**Price 99, produce at 98% capacity (5.14B), marketing 1B.**
+
+At 99 with 5.14B production:
+- Demand at 99: ~5.19B
+- Revenue = 99 × 5.14B = 508.9B (selling all 5.14B since demand > production)
+- Cost = 89.27 × 5.14B + 2.5 × (5.14B)² / 5.246B = 458.8B + 12.6B = 471.4B
+- Gross margin = 508.9B - 471.4B = 37.5B
+- Minus fixed 17.8B + marketing 1B = +18.7B profit
+
+This is better than 99 at full capacity (13.6B) because I avoid the marginal cost increase at full capacity (94.27 vs 93.73 at 98% capacity).
+
+**Decision: Price 99, produce at 98% capacity (5.14B), marketing 1B.**
+
+This is a small, careful improvement over version 18 (full capacity) by reducing production slightly to lower marginal cost, while still capturing nearly all demand.

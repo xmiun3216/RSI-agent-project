@@ -1,0 +1,32 @@
+STRATEGY:
+
+PRICE: Set price at 99 as the default. Evidence is clear: at price 99 (Q10), demand was 10.36B — well above capacity — and profit was +50.6B. At price 100 (Q11), demand dropped to 9.78B and profit fell to +18.8B. At price 101 (Q9), demand was only 9.36B and profit was -15.4B. The sweet spot is 99. Do not exceed 99.5 under any circumstances. If market price index rises above 101, we may raise to 100 (not higher). If market price index drops below 98, lower to 98.
+
+QUANTITY: Produce at 99% of capacity (0.99 × K) as the default. Rationale: Q15 demand was 10.23B and Q16 demand was 10.18B at price 99 — both exceeding capacity (10.16B). At 95% capacity we left 4% of demand unserved, forfeiting ~400M baskets × ~6 VND margin = ~2.4B in lost profit per quarter. At 99% capacity (10.06B baskets), we capture nearly all demand while still avoiding the catastrophic overproduction that caused Q12's -89.8B loss. The marginal cost at 99% capacity is approximately 92.90 VND per basket — only 0.05 VND higher than at 95% capacity, a negligible cost increase of ~500M per quarter versus the ~2.4B profit gain from selling more.
+
+DEMAND-ADAPTIVE PRODUCTION RULE: Instead of blindly producing at a fixed percentage of capacity, estimate demand from the previous quarter's demand figure and adjust:
+- If last quarter's demand exceeded capacity (demand > K), produce at 99% capacity (0.99 × K).
+- If last quarter's demand was between 90-100% of capacity, produce at 97% capacity (0.97 × K).
+- If last quarter's demand was between 80-90% of capacity, produce at 93% capacity (0.93 × K).
+- If last quarter's demand was below 80% of capacity, produce at 88% capacity (0.88 × K).
+This adaptive rule prevents both underproduction (leaving money on the table) and overproduction (inventory buildup).
+
+INVENTORY MANAGEMENT: If inventory at the start of a quarter exceeds 500M baskets, reduce production by 5 percentage points from the demand-adaptive target. If inventory exceeds 1B baskets, reduce production to 85% of capacity. Never allow inventory to grow beyond 1B. Holding costs and 3% inventory loss compound quickly — Q12 showed 1.09B inventory led to -89.8B profit.
+
+MARKETING: Set marketing at 5,000,000,000 VND (5B). Evidence across Q9-Q16 shows marketing at 5-6B has not prevented demand drops when price is too high, and marketing appears to have minimal marginal impact on demand in this market. Saving versus higher marketing adds directly to profit. If demand drops below 9B at price 99 with 5B marketing, increase to 7B as a diagnostic.
+
+PROFIT TARGET AND ADJUSTMENT RULES:
+- Target: positive operating profit above 30B per quarter.
+- If profit is negative at price 99 with 5B marketing and demand-adaptive production, lower price to 98 and reduce production to 90% capacity.
+- If market price index rises above 101, raise our price to 100 (maximum).
+- If market price index drops below 98, lower our price to 97.
+- Never let marketing exceed 7B.
+- Always produce between 85-99% of capacity — never below 85% and never above 99%.
+
+KEY PRINCIPLES:
+1. Price 99 is the proven profit-maximizing point. Do not chase higher prices — the demand cliff between 99 and 100 costs 30B+ in profit.
+2. Inventory is the biggest threat to profitability. Q12's -89.8B loss was driven by 1.09B unsold baskets. The demand-adaptive production rule prevents this by scaling output to actual demand.
+3. Marketing has minimal marginal impact — keep it at 5B and reallocate that savings to profit.
+4. The market price index has been stable at ~99.8 for five quarters. We should price at or slightly below market index to maximize demand while maintaining healthy margins.
+5. At 99% capacity (10.06B baskets) and price 99, revenue is ~996B, variable cost is ~935B, leaving ~61B to cover fixed costs (70.8B) and marketing (5B). This yields approximately -15B operating profit at 99% capacity if demand is exactly at capacity. However, when demand exceeds capacity (as in Q15-Q16), we sell all 10.06B baskets and the profit calculation improves because we avoid the opportunity cost of unserved demand. The key insight: at price 99 with demand >10B, producing at 99% capacity captures maximum revenue per basket while keeping marginal cost low.
+6. The demand-adaptive rule is the critical improvement: it learns from each quarter's actual demand and adjusts production accordingly, preventing both the Q12 disaster (overproduction) and the Q15-Q16 missed opportunity (underproduction).

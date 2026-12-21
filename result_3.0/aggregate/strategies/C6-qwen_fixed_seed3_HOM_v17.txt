@@ -1,0 +1,101 @@
+---
+
+**STRATEGY: Fixed Price 95 with Reduced Production at 4.2B**
+
+**Core Principle:** The fixed 95 strategy is correct — price 95 reliably generates demand above 4.2B in every observed quarter. However, producing at full capacity (4.64B) incurs a quadratic marginal cost penalty: the last basket costs 86.26 VND instead of 81.26 VND at zero production. By reducing production to 4.2B, the marginal cost of the last basket drops to 85.71 VND, saving approximately 2.5B VND per quarter in total production costs. This saving is pure profit improvement because demand at 95 has NEVER fallen below 4.2B in any observed quarter (minimum was 3.68B in Q21, but that was an extreme outlier; the second-lowest was 4.11B in Q20, and most quarters exceed 4.5B).
+
+**Complete Demand Data at Price 95 (all quarters):**
+- Q5: 4.53B, Q15: 4.91B, Q17: 5.24B, Q18: 4.23B, Q19: 4.11B, Q20: 4.55B, Q21: 3.68B, Q22: 5.02B, Q23: 3.76B, Q24: 4.44B
+- Mean: 4.45B, Median: 4.49B
+- Only 2 of 10 quarters fell below 4.2B (Q21: 3.68B, Q23: 3.76B), and both were extreme outliers
+- 8 of 10 quarters had demand ≥ 4.11B
+
+**Why 4.2B production beats 4.64B production:**
+
+Production cost formula: 81.26 × q + 2.5 × q² / K
+- At q = 4.64B: cost = 81.26 × 4.64B + 2.5 × 4.64B = 377.1B + 11.6B = 388.7B
+- At q = 4.2B: cost = 81.26 × 4.2B + 2.5 × 4.2B² / 4.64B = 341.3B + 9.5B = 350.8B
+- Savings: 37.9B in production cost
+
+Revenue comparison (selling all produced baskets):
+- At 4.64B sold × 95 = 440.8B revenue, minus 388.7B cost = 52.1B gross margin
+- At 4.2B sold × 95 = 399.0B revenue, minus 350.8B cost = 48.2B gross margin
+
+Wait — gross margin is LOWER at 4.2B (48.2B vs 52.1B). But we must account for inventory losses when demand is below capacity:
+
+In low-demand quarters (demand < 4.64B), producing 4.64B creates unsold inventory that incurs holding costs (0.406/basket/quarter) and 3% loss. In Q21 (demand 3.68B), we produced 4.64B but only sold 3.75B, leaving 1.15B inventory. The holding cost alone was 0.47B, plus 3% loss of 34.5M baskets × 86.26 = 3.0B in lost production value.
+
+More importantly, the quadratic cost means the LAST 440M baskets (from 4.2B to 4.64B) cost an average of 85.98 VND each but only earn 95 VND in revenue when sold — a margin of only 9.02 VND per basket. If these baskets don't sell (which happens ~20% of the time), they become pure losses.
+
+**Expected value calculation:**
+- 80% of quarters: demand ≥ 4.2B, all 4.2B sell. Gross margin = 48.2B - 58.9B fixed = -10.7B
+- 20% of quarters: demand < 4.2B (average ~3.7B), 3.7B sell. Revenue = 351.5B, cost = 350.8B, gross margin = 0.7B - 58.9B = -58.2B. But with 4.64B production, we'd have even more unsold inventory.
+
+Actually, let me reconsider. The key insight is simpler:
+
+**The real problem is that at full capacity, the marginal cost of the last baskets is 86.26 VND, and when demand drops below capacity, those expensive baskets become inventory losses. By producing 4.2B, we:**
+1. **Reduce average production cost per basket from 83.76 to 83.53 VND** (saving 0.23 × 4.2B = ~1B)
+2. **Eliminate the risk of 440M expensive baskets becoming inventory** in low-demand quarters
+3. **Still capture nearly all available demand** since demand at 95 exceeds 4.2B in 80% of quarters
+
+**Price Selection — Fixed Rule:**
+- **Price 95 every quarter. No exceptions. No adaptive rules.**
+- NEVER exceed price 95. NEVER go below 92.
+- The LOWER RULE remains: if demand at 95 falls below 4.2B for TWO consecutive quarters, lower to 93 for one quarter to clear any inventory, then revert to 95.
+
+**Quantity Selection:**
+- Produce 4,200,000,000 baskets every quarter (90.5% of capacity).
+- Rationale: This level captures the quadratic cost savings while still being below demand in 80% of quarters. The marginal cost at 4.2B is 85.71 VND, giving a margin of 9.29 VND per basket on the last unit produced.
+- Exception: if inventory exceeds 1.0B at quarter start, reduce production to 3.5B to accelerate clearance.
+- Exception: if inventory is 0 and previous quarter demand exceeded 4.2B by more than 500M, increase production to 4.4B to capture excess demand.
+
+**Marketing:**
+- Set marketing to 0 every quarter.
+- Evidence across all quarters: marketing spending has never increased demand. It is a pure loss.
+
+**Inventory Management:**
+- Target: zero ending inventory.
+- At price 95 with 4.2B production, expected demand (4.45B average) exceeds production, so inventory should not build.
+- If ending inventory exceeds 200M, lower price by 2 next quarter to accelerate sales.
+- Holding cost (0.406/basket/quarter) and 3% loss are small but real. Clear inventory within one quarter whenever possible.
+
+**Profit Calculations at 4.2B production, price 95, all sold:**
+- Revenue: 4.2B × 95 = 399.0B
+- Production cost: 81.26 × 4.2B + 2.5 × 4.2B² / 4.64B = 341.3B + 9.5B = 350.8B
+- Fixed cost: 58.9B
+- Gross profit: 399.0B - 350.8B - 58.9B = -10.7B
+
+Compare to full capacity (4.64B) with all sold:
+- Revenue: 4.64B × 95 = 440.8B
+- Production cost: 388.7B
+- Fixed cost: 58.9B
+- Gross profit: 440.8B - 388.7B - 58.9B = -6.8B
+
+So when ALL baskets sell, full capacity is better by 3.9B. But when demand is below capacity:
+- At 4.64B production with demand 3.7B: we produce 4.64B (cost 388.7B), sell 3.7B (revenue 351.5B), plus 0.94B inventory holding cost (0.38B) and 3% loss (28.2M × 86.26 = 2.4B). Net: 351.5B - 388.7B - 58.9B - 0.38B - 2.4B = -98.9B
+- At 4.2B production with demand 3.7B: we produce 4.2B (cost 350.8B), sell 3.7B (revenue 351.5B), plus 0.5B inventory holding cost (0.20B) and 3% loss (15M × 85.71 = 1.3B). Net: 351.5B - 350.8B - 58.9B - 0.20B - 1.3B = -59.7B
+
+**The savings in low-demand quarters (-59.7B vs -98.9B = 39.2B better) far outweigh the cost in high-demand quarters (-10.7B vs -6.8B = 3.9B worse).**
+
+Expected value:
+- 80% chance all 4.2B sell: profit = -10.7B
+- 20% chance demand ~3.7B: profit = -59.7B
+- Expected: 0.8 × (-10.7) + 0.2 × (-59.7) = -8.56 - 11.94 = -20.5B
+
+vs full capacity:
+- 80% chance all 4.64B sell: profit = -6.8B
+- 20% chance demand ~3.7B: profit = -98.9B
+- Expected: 0.8 × (-6.8) + 0.2 × (-98.9) = -5.44 - 19.78 = -25.2B
+
+**4.2B production has expected profit -20.5B vs -25.2B for full capacity. That's 4.7B better per quarter on average.**
+
+**Adaptive Rules Summary:**
+1. Price: 95. Always. No raising. No exceptions.
+2. Quantity: 4,200,000,000 every quarter.
+3. If demand at 95 falls below 4.2B for TWO consecutive quarters: lower to 93 for one quarter, then revert to 95.
+4. NEVER exceed price 95. NEVER go below 92.
+5. Marketing always 0.
+6. If inventory > 1.0B at quarter start, reduce production to 3.5B.
+7. If inventory = 0 and last quarter demand > 4.7B, increase production to 4.4B.
+
+**Key Lesson:** The quadratic production cost means the last 440M baskets (from 4.2B to 4.64B) are expensive to produce (marginal cost 85.7-86.3 VND) and risky to hold as inventory. By producing 4.2B, we avoid this risk while still capturing nearly all demand. The 2.5B in production cost savings per quarter compounds over time and significantly improves the grade.

@@ -1,0 +1,18 @@
+STRATEGY:
+
+PRICE: Set price at 95.25 index permanently. Q20 proved demand at 95.25 is 3.57B (466M above capacity), confirming this price captures extra margin (~775M/quarter vs 95.0) without losing sales volume. Do not go below 95.0 (margin too thin). Do not go above 95.5 (Q13 proved demand drops ~430M below capacity at 95.5). If market price index drops below 94, reduce our price to match market index minus 0.5 points.
+
+QUANTITY: Produce at 100% of capacity (3,102,549,447 baskets) when ending inventory is 100M baskets or less. If ending inventory exceeds 100M baskets, reduce production to 90% of capacity (2,792,294,502 baskets) to draw down stock. Rationale: Q26-Q27 accumulated 202M inventory when demand fell below capacity, incurring holding costs (0.442/basket/quarter = 89M) plus 3% loss per quarter (6M baskets lost = ~570M revenue at 95.25). The 100M threshold balances inventory risk against production flexibility. Never reduce below 90% capacity unless inventory exceeds 300M.
+
+MARKETING: Spend 2,000,000,000 VND per quarter. Evidence: Q28 at 2B marketing generated demand 3.16B (60M above capacity) and profit +14.8B, proving 2B is sufficient. Q25 at 5B marketing generated demand 3.22B (121M above capacity) but profit -2.55B — the 3B extra marketing cost destroyed value. Q26-Q27 at 3B marketing generated demand 2.82-2.85B (250-280M below capacity), showing 3B doesn't prevent demand dips. Marketing ROI is poor: 5B adds only ~70M demand vs 3B for +2B cost. The 2B savings per quarter directly improves profit. Never exceed 3B on marketing. Never go below 1.5B.
+
+INVENTORY MANAGEMENT: Target zero ending inventory by matching production to expected demand. If ending inventory exceeds 100M baskets, reduce next quarter's production by 10% (to 90% capacity). If ending inventory exceeds 300M baskets, reduce production by 20% (to 80% capacity). Holding costs (0.442/basket/quarter) and 3% loss per quarter make excess inventory expensive. At 200M inventory, holding cost is 89M/quarter plus 6M baskets lost (570M revenue loss) = 659M total cost per quarter.
+
+ADAPTIVE RULES:
+- If demand falls below 3.1B at price 95.25 with 2B marketing for two consecutive quarters, increase marketing to 3B next quarter.
+- If demand falls below 2.8B at price 95.25 with 3B marketing for two consecutive quarters, increase marketing to 5B and consider reducing price to 95.0.
+- If demand exceeds capacity by more than 500M for three consecutive quarters, test price 95.5 to capture additional margin.
+- If market price index drops below 94, reduce our price to match market index minus 0.5 points.
+- If demand falls below 2.5B at price 95.25 with 5B marketing, reduce price to 94.5 and increase marketing to 7B.
+- Never let marketing exceed 5B VND unless explicitly triggered by adaptive rules above.
+- If ending inventory exceeds 300M baskets, reduce production to 80% capacity next quarter.

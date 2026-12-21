@@ -1,0 +1,20 @@
+**Price:** Set price at 98. Rationale: Q8 at price 98 yielded 19.8B demand and 412B profit — the best quarter in the simulation. Q7 at 96 yielded 20.7B demand and 108B profit. Q6 at 100 yielded only 17.4B demand and -95B loss. Q5 at 105 yielded only 14.6B demand and -300B loss. The demand curve has a sharp cliff between 98 and 100. At 98, margin is ~12.77 VND per basket (98 minus marginal cost of ~85.23), which is 2 VND more per basket than at 96, and on ~20B baskets that's ~40B more profit per quarter. At 100, we lose 3-4B in demand volume, which more than offsets the 2 VND extra margin. Price 98 is the sweet spot.
+
+**Quantity:** Produce at 90% of capacity (approximately 18.2B baskets) as a baseline. Rationale: At price 98, demand is ~19.8B. Producing 18.2B leaves a small buffer below demand, avoiding inventory buildup while still capturing most of the margin. If inventory exists from prior quarters, reduce production further to draw down inventory. Specifically:
+- If inventory is 0: produce at 90% capacity (~18.2B).
+- If inventory is 1-3B: produce at 80% capacity (~16.2B) to draw down.
+- If inventory is 3-6B: produce at 70% capacity (~14.2B) to draw down faster.
+- If inventory exceeds 6B: produce at 60% capacity (~12.2B).
+- Never produce above capacity. Never produce below 50% capacity unless inventory exceeds 8B.
+
+**Marketing:** Set marketing to 0. Rationale: At price 98, demand (~19.8B) is close to or slightly below capacity. Marketing could help push demand higher, but the 3% cap limits spending to ~59B VND (3% of ~19.8B × 98). Given that our marginal cost is ~85-90 VND per basket and we're already near capacity, the ROI on marketing is uncertain. Keep at 0 for now. If demand consistently falls below 18B at price 98, consider testing small marketing spend (1% of revenue cap) to see if it lifts demand.
+
+**Adjustment rules:**
+- If demand at 98 drops below 17B (below 85% of capacity), reduce price to 96 next quarter.
+- If demand at 98 exceeds 21B and inventory remains at 0, consider testing price at 99 next quarter (not 100+).
+- If inventory builds above 5B at price 98, reduce price to 96 to stimulate demand.
+- Never set price above 99. The demand cliff above 98-100 is too costly.
+- Never set price below 94 unless demand collapses below 15B, which would indicate a severe market shift.
+- Monitor market price index: if it drops below 96, our price at 98 becomes relatively expensive — consider reducing to 96.
+
+**Key principle:** We are near the demand-capacity boundary at price 98. The goal is to maximize margin per basket while ensuring we sell everything we produce. Price 98 gives us the best balance of margin (~12.77/basket) and demand (~19.8B). Production should be slightly conservative to avoid inventory buildup, which costs 0.426 VND per basket per quarter plus 3% loss.

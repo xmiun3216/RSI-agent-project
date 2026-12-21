@@ -1,0 +1,40 @@
+STRATEGY:
+
+PRICE: Set price at 97 every quarter. This remains the proven optimal price point. Do not raise price (Q4 at 105 was catastrophic; versions 4-6 at 98-99 all lost money). Do not lower price (version 7 at 95 lost money).
+
+QUANTITY: Use adaptive production based on the most recently observed demand. The rule is simple:
+
+**Production = min(observed_demand_last_quarter, 5,088,642,328)**
+
+Where 5,088,642,328 is 97% of capacity. This means:
+- If last quarter's demand was 5.69B, produce 5,088,642,328 (capped at 97%).
+- If last quarter's demand was 4.85B, produce 4,851,767,789 (demand itself, below the cap).
+- If last quarter's demand was 4.37B, produce 4,370,000,000 (demand itself, well below cap).
+
+This approach works because demand in this market has been structurally higher in recent quarters. Demand Q25-Q28: 5.69B, 5.41B, 5.47B, 5.25B — all four quarters exceeded 5.2B, far above the old 95% cap of 4.98B. By producing exactly what was demanded last quarter (capped at 97%), we:
+1. Sell nearly all we produce in most quarters (demand doesn't swing wildly quarter-to-quarter — it tends to stay in a similar range).
+2. Capture 105M more baskets per quarter than the old 95% cap when demand exceeds 5.09B. At a marginal cost of ~94.07 VND and price of 97, each additional basket earns ~2.93 VND profit. Over 105M extra baskets, that's ~308M additional profit per quarter.
+3. Avoid the catastrophic overproduction that caused -67B in Q12 and -21.6B in Q14. The 97% cap still provides a 158M buffer below full capacity (5,246,023,019).
+4. In low-demand quarters (below 5.09B), we produce only what was demanded last quarter, avoiding excess inventory.
+
+The 97% cap is the right balance: it captures significantly more profit than 95% in the current high-demand environment (four consecutive quarters above 5.2B), while still preventing the catastrophic overproduction losses seen at full capacity. Even if demand drops 10% from 5.2B to 4.7B, producing 5.09B leaves only ~390M excess — manageable holding costs (~174M) rather than the catastrophic losses seen before.
+
+MARKETING: Set marketing to 0 every quarter. Marketing has never improved financial performance. When demand exceeds production, marketing cannot help. When demand falls below production, marketing spending only adds to losses.
+
+QUARTER-BY-QUARTER INSTRUCTIONS:
+1. Price: 97
+2. Quantity: min(last_quarter_demand, 5088642328)
+3. Marketing: 0
+
+For Q29 specifically: Q28 demand was 5,247,240,666. Produce 5,088,642,328 baskets (capped at 97%).
+
+CONTINGENCY RULES:
+- If demand exceeds 5.2B for two consecutive quarters, still cap at 97% (5,088,642,328). Do not go to full capacity — the downside risk of overproduction outweighs the marginal upside.
+- If demand falls below 4.0B, produce at 85% of last quarter's demand to build in extra safety margin.
+- Never produce at full capacity (5,246,023,019) under any circumstances.
+- Never spend on marketing regardless of circumstances.
+
+RATIONALE SUMMARY:
+The 95% cap (4.98B) was calibrated when demand averaged ~4.8B. However, demand has structurally shifted higher: Q25-Q28 all exceeded 5.2B, averaging 5.46B. The 95% cap consistently left 200-700M demand unserved per quarter. Raising the cap to 97% (5.09B) captures an additional 105M baskets per quarter at ~2.93 VND marginal profit each, adding ~308M per quarter in profit. This is a small, careful improvement that maintains the safety margin against overproduction while better matching the current demand environment.
+
+Key insight: demand has been volatile but has shifted to a higher structural level (5.2B-5.7B range) in recent quarters. Producing at last quarter's demand level (capped at 97%) means we're almost always within 10% of optimal production. The 97% cap provides a hard ceiling that prevents the worst-case scenario while capturing more profit in the current high-demand environment. The expected improvement over 95% is approximately 300M per quarter in additional profit from selling more in high-demand quarters, with minimal additional risk since we still produce less than full capacity.

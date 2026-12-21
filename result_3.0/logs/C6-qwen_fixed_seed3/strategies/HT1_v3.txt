@@ -1,0 +1,15 @@
+STRATEGY:
+
+**Price:** Set price at 105. Rationale: Across all four quarters, demand has been at or above our capacity of 20.25B baskets even at prices as low as 95-96. At price 100 in Q1, demand was 22.3B (10% above capacity). At price 95 in Q4, demand was 22.5B. This demonstrates that demand is not very price-sensitive in the 95-105 range and consistently exceeds our production capacity. Since we sell every basket we produce regardless, we should maximize margin per basket. At price 105, margin is ~15-20 VND per basket (105 minus marginal cost of 85.23-90.23), compared to only ~5-10 at price 95. Even if demand drops slightly at 105, we still have massive unmet demand buffer.
+
+**Quantity:** Produce at full capacity (K = 20250967164) every quarter. Rationale: Demand has exceeded capacity in every quarter tested. There is no scenario where we have excess inventory to worry about. Producing less would simply leave profit on the table since every basket sold generates positive margin.
+
+**Marketing:** Set marketing to 0. Rationale: We sell all production even with zero marketing. Marketing spend would reduce profit without increasing sales since we're already capacity-constrained. The 3% marketing budget is better kept as profit.
+
+**Adjustment rules:**
+- If demand drops below capacity (unsold inventory builds), reduce price by 2 points and re-evaluate next quarter.
+- If inventory remains at 0 and demand continues to exceed capacity by >5%, consider testing price at 108 next quarter.
+- Never reduce production below full capacity unless inventory has built up above 1B baskets.
+- Monitor market price index: if it rises significantly above 100, consider whether raising our price further is warranted.
+
+**Key principle:** We are capacity-constrained, not demand-constrained. Our optimization problem is purely about maximizing margin per basket, not about stimulating demand. Price as high as the market will bear while still selling all capacity.

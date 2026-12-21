@@ -1,0 +1,32 @@
+---
+
+**STRATEGY — Version 13**
+
+**Price: 100 every quarter. Never change.**
+- Demand is elastic above 100. Price 100 works even when market index is 98.99.
+
+**Quantity: Produce exactly 4,620,000,000 baskets every quarter (88% of capacity).**
+- This is a fixed rule. No demand-matching, no averaging, no adjustments.
+- Why 88%: Q17-Q20 demand ranged 4.13B–5.08B, averaging 4.60B. Producing 4.62B matches the average almost exactly.
+- At 4.62B production: if demand is 4.6B+, we sell nearly everything with near-zero inventory. If demand drops to 4.1B, we hold ~520M inventory (cost: ~232M holding + ~15.6M loss = ~248M VND, manageable).
+- The demand-matched rule failed because it chased last quarter's demand, which is volatile. A fixed production level eliminates the reactive overproduction that caused -33B (Q18) and -8B (Q20) losses.
+- At 4.62B: production cost = 89.27 × 4.62B + 2.5 × 4.62B² / 5.246B = 412.4B + 10.2B = 422.6B. Revenue at 4.62B sold × 100 = 462B. Gross margin ~39.4B minus 17.8B fixed minus 1B marketing = ~20.6B profit per quarter baseline.
+- Never exceed 4.62B. Never go below 4.0B. This fixed level is the rule.
+
+**Marketing: 1,000,000,000 VND every quarter.**
+- Data confirms marketing has negligible marginal impact on demand. 1B is sufficient.
+
+**Inventory management:**
+- If inventory exists at quarter start, reduce production by that amount (but never below 4.0B).
+- Target: near-zero inventory through the fixed 4.62B rule matching average demand.
+
+**Monitoring:**
+- If demand exceeds 5.0B for two consecutive quarters, raise production to 4.8B.
+- If demand drops below 3.8B for two consecutive quarters, cut production to 4.2B.
+- Otherwise, stick to 4.62B regardless of single-quarter demand fluctuations.
+
+**Why this beats Version 10:**
+- Version 10's demand-matched rule produced 4.8B in Q18 (chasing Q17's 4.71B demand) when Q18 demand was only 4.13B → 545M inventory → -33B loss.
+- Version 10's rule produced 4.9B in Q20 (chasing Q19's 5.08B demand) when Q20 demand was only 4.48B → 302M inventory → -8B loss.
+- Fixed 4.62B would have produced 4.62B in both quarters. Q18: 4.62B vs 4.13B demand = 490M inventory (~219M cost). Q20: 4.62B vs 4.48B demand = 140M inventory (~62M cost). Total damage: ~281M vs ~41B under Version 10.
+- In strong quarters (Q17 demand 4.71B, Q19 demand 5.08B), we miss some upside but avoid the catastrophic downside. The asymmetry is clear: overproduction costs 10-100x more than underproduction.

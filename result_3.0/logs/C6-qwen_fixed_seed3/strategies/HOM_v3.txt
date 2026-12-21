@@ -1,0 +1,129 @@
+---
+
+**STRATEGY: High-Volume Price Penetration**
+
+**Core Principle:** Our fixed costs (58.9B) plus interest (1.7B) = 60.6B per quarter are unavoidable. The only way to profit is to maximize (price - marginal cost) × quantity sold. Q4 proved demand is highly price-elastic: dropping price from 100 to 92 caused demand to jump from ~3.5B to 5.8B. We should exploit this by pricing aggressively low to capture maximum volume, while staying above marginal cost.
+
+**Price Selection:**
+- Set price at 88-90 (index). This is well below the market price index (~98), giving a strong competitive advantage.
+- At price 88, margin per basket = 88 - 86.26 = 1.74 VND at full capacity. At price 90, margin = 3.74 VND.
+- Start at 90. If demand exceeds capacity (likely based on Q4 data), we can't sell more anyway, so we could consider raising price slightly to 92-93 to improve margin without losing volume.
+- If demand falls below capacity, lower price further to 86-88 to stimulate volume.
+- Never go below 86.26 (marginal cost at full capacity) — that would mean losing money on each basket produced at the margin.
+
+**Quantity Selection:**
+- Produce at FULL CAPACITY (4,643,570,530 baskets) every quarter.
+- Rationale: At full capacity, marginal cost is 86.26 VND. At price 90, every basket sold yields 3.74 VND profit above marginal cost. With demand likely exceeding 4.6B at price 90 (Q4 showed 5.8B at price 92), we should sell all or nearly all production.
+- If inventory builds up for two consecutive quarters, reduce production by 10% to clear it. But do NOT cut production preemptively — the holding cost (0.406 VND/basket) is small compared to the profit from selling an extra basket.
+
+**Marketing:**
+- Set marketing to 0 every quarter.
+- Evidence: Q2 spent 2B on marketing and demand was LOWER than Q1 (which spent 0). Q3 spent 3B and demand was the lowest yet. Marketing is demonstrably ineffective in this market. Every VND spent on marketing is a direct loss.
+
+**Inventory Management:**
+- Target: sell all production each quarter (inventory = 0).
+- If Q4's pattern holds (demand 5.8B at price 92), at price 90 demand should be even higher, easily absorbing full capacity of 4.64B.
+- If for any reason inventory exceeds 500M at quarter end, reduce next quarter's production to 4.0B to clear it.
+- Never let inventory exceed 1B — holding costs and 3% loss compound quickly.
+
+**Adaptive Rules:**
+1. If profit is positive and demand < capacity: consider lowering price by 2 points to boost volume.
+2. If demand > capacity (we sell out): consider raising price by 2 points to improve margin, since we can't sell more anyway.
+3. If profit is negative for two consecutive quarters: lower price by 3 points and ensure full capacity production.
+4. Monitor market price index — if it drops below 90, our price advantage shrinks and we may need to lower further.
+
+**Expected Outcome:**
+At price 90, full capacity 4.64B, zero marketing:
+- Revenue: 90 × 4.64B = 417.9B
+- Production cost: 81.26 × 4.64B + 2.5 × 4.64B = 376.7B + 11.6B = 388.3B
+- Fixed cost: 58.9B
+- Total cost: 447.2B
+- This is still a loss of ~29B... 
+
+Wait — let me recalculate. The production cost formula is: 81.26 × q + (5.00/2) × q × q / K. At q = K = 4,643,570,530:
+- Cost = 81.26 × 4.64B + 2.5 × 4.64B = 376.7B + 11.6B = 388.3B
+
+Revenue at price 90 selling 4.64B = 417.9B. Gross margin = 417.9 - 388.3 = 29.6B. Minus fixed cost 58.9B = -29.3B loss.
+
+This means even at full capacity with price 90, we lose money. We need price high enough OR volume high enough. Let me reconsider...
+
+Actually, the key insight from Q4: at price 92, demand was 5.8B but we only had 3.6B to sell (plus inventory). We sold 5.39B total. The profit was +137B. Let me reverse-engineer Q4:
+- Revenue: 92 × 5.39B = 495.8B
+- Production cost: 81.26 × 3.6B + 2.5 × 3.6B² / 4.64B = 292.5B + 2.5 × 2.79B = 292.5B + 7.0B = 299.5B
+- Fixed cost: 58.9B
+- Marketing: 0
+- Holding cost: minimal (started with 1.84B inventory, ended with 0)
+- Profit ≈ 495.8 - 299.5 - 58.9 - holding = ~137B ✓
+
+So the key was: price 92 × high volume sold (5.39B) minus moderate production cost. The issue is we can only produce 4.64B per quarter. But we had 1.84B inventory to draw from.
+
+**REVISED STRATEGY:**
+
+The real play is: produce at full capacity (4.64B) AND price low enough that demand exceeds capacity, so we sell all 4.64B. Then the question is whether 4.64B × (price - avg_cost) - fixed_cost > 0.
+
+At price 92, full capacity:
+- Revenue: 92 × 4.64B = 427.2B
+- Production cost: 388.3B (as calculated above)
+- Gross margin: 38.9B
+- Fixed cost: 58.9B
+- Net: -20B loss
+
+At price 95, full capacity (if demand still ≥ 4.64B):
+- Revenue: 95 × 4.64B = 441.1B
+- Production cost: 388.3B
+- Gross margin: 52.8B
+- Fixed cost: 58.9B
+- Net: -6.1B loss
+
+At price 100, full capacity:
+- Revenue: 100 × 4.64B = 464.4B
+- Production cost: 388.3B
+- Gross margin: 76.1B
+- Fixed cost: 58.9B
+- Net: +17.2B profit
+
+But at price 100, demand was only 3.5-4.0B, so we couldn't sell all 4.64B. We'd have inventory buildup.
+
+The Q4 magic was having 1.84B inventory from previous quarters to sell alongside 3.6B production. Now inventory is 0.
+
+**FINAL STRATEGY:**
+
+Given inventory is now 0, we need to find the price where demand ≈ 4.64B (our capacity) to maximize profit without inventory buildup.
+
+From data:
+- Price 100 → demand ~3.5-4.0B
+- Price 92 → demand ~5.8B
+
+We need demand ≈ 4.64B. Linear interpolation suggests price ≈ 95-96 might give demand ≈ 4.6B.
+
+**Optimal approach:**
+- Start at price 95, produce at full capacity 4,643,570,530.
+- If demand > 4.64B (we sell out): raise price to 97 next quarter.
+- If demand < 4.64B (inventory builds): lower price to 93 next quarter.
+- Marketing: 0 always.
+- Target: sell exactly capacity each quarter with zero inventory.
+
+At price 95, selling 4.64B:
+- Revenue: 441.1B, Production cost: 388.3B, Fixed: 58.9B
+- Profit: -6.1B (still slightly negative)
+
+At price 97, selling 4.64B:
+- Revenue: 450.4B, Production cost: 388.3B, Fixed: 58.9B  
+- Profit: +3.2B
+
+At price 98, selling 4.64B:
+- Revenue: 455.1B, Production cost: 388.3B, Fixed: 58.9B
+- Profit: +7.9B
+
+So the sweet spot is price 97-98 IF demand is ≥ 4.64B at that price. Based on Q4 (demand 5.8B at price 92), demand at 97-98 should still be well above 4.64B.
+
+**EXECUTABLE STRATEGY:**
+
+1. **Price: 96** (start here to test; expect demand well above capacity)
+2. **Quantity: 4,643,570,530** (full capacity every quarter)
+3. **Marketing: 0** (proven ineffective)
+4. **Adjustment rule:** If we sell out (demand > capacity), raise price by 2 next quarter. If inventory builds, lower price by 2. Target selling exactly capacity with zero inventory.
+5. **Expected optimal price:** ~97-98 where demand ≈ capacity. At that price, profit ≈ 3-8B per quarter before tax/interest.
+6. **If price reaches 98+ and we still sell out:** try 100 again but with full capacity — the market may have shifted.
+
+The critical difference from prior strategy: NEVER produce below capacity. The fixed cost is paid regardless, so we must maximize throughput. Price just needs to be low enough that demand ≥ capacity.

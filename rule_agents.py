@@ -23,7 +23,9 @@ class Agent:
         own = obs["own"]
         p = min(max(p, self.mkt.p_min), self.mkt.p_max)
         q = min(max(q, 0.0), self.fp.K)
-        m_cap = self.mkt.m_max * own["price"] * own["sales"]
+        m_cap = own.get("marketing_cap")                       # CT23: trần do market.py tính (A7)
+        if m_cap is None:
+            m_cap = self.mkt.m_max * own["price"] * own["sales"]
         m = min(max(m, 0.0), m_cap)
         return cfg.Action(self.fp.id, p, q, m)
 

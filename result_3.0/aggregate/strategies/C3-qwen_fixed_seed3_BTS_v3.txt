@@ -1,0 +1,176 @@
+---
+
+STRATEGY:
+
+**Price: Set at 97**
+
+Q4 proved that price 97 generates massive demand (7.32B) even against competitors at 98-100. The margin at 97 is still healthy: revenue of 97 per basket vs marginal cost of ~93.6 at 6.5B production = ~3.4 VND/basket margin on volume, but the real profit driver is that heavy marketing at this price captures enormous market share. Do not raise price above 97 unless all competitors also raise above 97.
+
+**Quantity: Produce 6,500,000,000 baskets per quarter**
+
+This is the critical change. At full capacity (7.3B), marginal cost is 95.36 VND/basket, leaving almost no margin at price 97. At 6.5B production, marginal cost drops to ~94.81 VND/basket. More importantly, Q4 demonstrated that demand at price 97 with heavy marketing far exceeds 6.5B (it was 7.32B). Since we sell from inventory + production, and we start with 0 inventory, we should produce 6.5B and accept selling 6.5B. The profit per basket at 6.5B production and price 97 is:
+- Revenue: 97 × 6.5B = 630.5B
+- Production cost: 90.36 × 6.5B + 2.5 × 6.5B² / 7.3B = 587.3B + 14.3B = 601.6B
+- Fixed cost: 37.6B
+- Marketing: 15B
+- Gross profit before interest/tax: 630.5B - 601.6B - 37.6B - 15B = -23.7B
+
+Wait — this is still negative. Let me recalculate more carefully.
+
+Actually, let me reconsider. The production cost formula is: 90.36 × q + (5.00/2) × q² / K. At q = 6.5B:
+- 90.36 × 6,500,000,000 = 587,340,000,000
+- (5/2) × (6,500,000,000)² / 7,305,596,075 = 2.5 × 42,250,000,000,000,000,000 / 7,305,596,075 = 2.5 × 5,783,237,000 ≈ 14,458,092,500
+
+Total production cost ≈ 601,798,092,500
+
+Revenue at price 97 selling 6.5B: 97 × 6,500,000,000 = 630,500,000,000
+
+Gross margin: 630.5B - 601.8B = 28.7B
+Minus fixed cost 37.6B = -8.9B
+Minus marketing 15B = -23.9B
+
+This is still negative! The issue is that at price 97, the margin per basket is only about 97 - 93.6 = 3.4 VND at 6.5B production, which gives 6.5B × 3.4 = 22.1B gross margin, not enough to cover fixed costs + marketing.
+
+Let me reconsider the Q4 result. Q4 profit was +103.6B with price 97, produced 6.1B, sold 7.39B (from inventory + production). The key was selling MORE than produced because there was inventory carried over. But in a fresh replay starting from Q1 with 0 inventory, we can only sell what we produce.
+
+Let me recalculate what maximizes profit given we can only sell min(demand, production + inventory):
+
+If we produce q and sell q (no inventory carry), profit = price × q - production_cost(q) - fixed_cost - marketing
+
+At price 97:
+- q = 6.1B: revenue = 591.7B, prod cost = 90.36×6.1B + 2.5×6.1B²/7.3B = 551.2B + 12.75B = 563.9B, margin = 27.8B, minus fixed 37.6B = -9.8B, minus marketing = deeply negative
+
+At price 100:
+- q = 6.1B: revenue = 610B, prod cost = 563.9B, margin = 46.1B, minus fixed 37.6B = 8.5B, minus marketing 15B = -6.5B
+
+At price 100:
+- q = 6.5B: revenue = 650B, prod cost = 601.8B, margin = 48.2B, minus fixed 37.6B = 10.6B, minus marketing 15B = -4.4B
+
+At price 100:
+- q = 7.0B: revenue = 700B, prod cost = 90.36×7B + 2.5×49B²/7.3B = 632.5B + 16.78B = 649.3B, margin = 50.7B, minus fixed 37.6B = 13.1B, minus marketing 15B = -1.9B
+
+At price 100:
+- q = 7.3B (full): revenue = 730B, prod cost = 90.36×7.3B + 2.5×7.3B = 659.9B + 18.26B = 678.2B, margin = 51.8B, minus fixed 37.6B = 14.2B, minus marketing 15B = -0.8B
+
+Hmm, it seems like at price 100 with full capacity and 15B marketing, we're roughly breakeven. But Q1 showed profit of +9B with price 100, production 6.64B, marketing 2.24B. Let me verify:
+- Revenue: 100 × 6.64B = 664B
+- Prod cost: 90.36×6.64B + 2.5×6.64B²/7.3B = 599.9B + 15.1B = 615.0B
+- Margin: 49B
+- Fixed: 37.6B
+- Marketing: 2.24B
+- Profit: 49 - 37.6 - 2.24 = 9.16B ✓
+
+So the optimal strategy is: price 100, produce near capacity, keep marketing LOW (just enough to sell all production). The problem in Q2-Q3 was that marketing was too low relative to competitors OR demand was insufficient.
+
+But wait - in Q2, demand was 6.9B and we produced 7.3B, selling 6.98B (from production + some inventory). Profit was -21.2B. Let me check:
+- Revenue: 100 × 6.98B = 698B
+- Prod cost at 7.3B: 678.2B
+- Margin: 19.8B
+- Fixed: 37.6B
+- Marketing: 3B
+- Holding cost: 0.452 × 0.326B = 0.15B
+- Profit: 19.8 - 37.6 - 3 - 0.15 = -20.95B ≈ -21.2B ✓
+
+The problem is clear: at full capacity production (7.3B), the production cost is 678.2B, and even selling 6.98B at price 100 only gives 698B revenue. The margin is only 19.8B which can't cover 37.6B fixed costs.
+
+The KEY INSIGHT: We need to produce LESS to reduce marginal cost, OR price HIGHER to increase margin, OR both.
+
+Let me find the optimal production level at price 100 assuming we sell all we produce:
+Profit = 100q - [90.36q + 2.5q²/K] - 37.6B - marketing
+= 9.64q - 2.5q²/K - 37.6B - marketing
+
+dProfit/dq = 9.64 - 5q/K = 0 → q = 9.64K/5 = 1.928 × 7.3B = 14.07B
+
+But capacity is only 7.3B, so profit is increasing in q up to capacity! The marginal revenue (100) exceeds marginal cost (95.36) at full capacity. So we SHOULD produce at full capacity.
+
+The issue is that demand sometimes falls below capacity. When demand < production, we accumulate inventory and lose money on holding costs + unsold production.
+
+So the optimal strategy is:
+1. Price at 100 (maximum margin per basket)
+2. Produce at full capacity (7.3B) since marginal cost < price
+3. Use marketing to ensure demand ≥ capacity
+4. Keep marketing as low as possible while still selling all production
+
+The question is: what marketing level ensures we sell 7.3B?
+
+In Q1: marketing 2.24B, demand 6.87B (below capacity)
+In Q2: marketing 3B, demand 6.9B (below capacity)  
+In Q3: marketing 5B, demand 6.13B (way below capacity - but competitors were aggressive)
+In Q4: marketing 12B, price 97, demand 7.32B (above capacity!)
+
+So at price 100, demand seems to be around 6.1-6.9B regardless of marketing up to 5B. At price 97 with 12B marketing, demand was 7.32B.
+
+The tradeoff: price 100 gives 9.64 margin at full capacity but demand may be only 6.9B. Price 97 gives 6.64 margin at full capacity but demand may be 7.3B+ with heavy marketing.
+
+At price 100, producing 7.3B, selling 6.9B:
+- Revenue: 690B, prod cost: 678.2B, margin: 11.8B, minus fixed 37.6B = -25.8B
+
+At price 97, producing 7.3B, selling 7.3B:
+- Revenue: 708.1B, prod cost: 678.2B, margin: 29.9B, minus fixed 37.6B = -7.7B
+
+At price 100, producing 6.5B, selling 6.5B:
+- Revenue: 650B, prod cost: 601.8B, margin: 48.2B, minus fixed 37.6B = 10.6B
+
+At price 100, producing 6.0B, selling 6.0B:
+- Revenue: 600B, prod cost: 90.36×6B + 2.5×36B²/7.3B = 542.2B + 12.33B = 554.5B, margin: 45.5B, minus fixed 37.6B = 7.9B
+
+At price 100, producing 6.5B with marketing 5B: profit = 10.6 - 5 = 5.6B
+At price 100, producing 6.5B with marketing 2B: profit = 10.6 - 2 = 8.6B
+
+But will demand support selling 6.5B at price 100 with only 2B marketing? In Q1, demand was 6.87B with 2.24B marketing. So yes!
+
+**REVISED OPTIMAL STRATEGY:**
+
+Price: 100
+Quantity: 6,500,000,000 (produce less than capacity to reduce marginal cost, but enough that demand exceeds production)
+Marketing: 2,500,000,000 (enough to maintain demand above production level based on Q1 evidence)
+
+Expected profit: ~8B per quarter (similar to Q1's 9B)
+
+But wait - can we do better? What about price 98?
+
+At price 98, producing 6.5B, selling 6.5B:
+- Revenue: 637B, prod cost: 601.8B, margin: 35.2B, minus fixed 37.6B = -2.4B
+
+Price 98 is worse. Price 100 is better for margin.
+
+What about producing even less? At price 100, q = 5.5B:
+- Revenue: 550B, prod cost: 90.36×5.5B + 2.5×5.5B²/7.3B = 497.0B + 10.37B = 507.4B, margin: 42.6B, minus fixed 37.6B = 5.0B
+
+Less production = less profit (since we're below the profit-maximizing quantity). The profit-maximizing quantity at price 100 is indeed full capacity (since MR > MC everywhere in the feasible range). But we can't sell all of it if demand is only 6.9B.
+
+So the constraint is demand. We should produce exactly what demand will absorb. Based on Q1-Q2 evidence, demand at price 100 with moderate marketing is ~6.9B. But in Q3, demand dropped to 6.13B even with 5B marketing (competitors were very aggressive).
+
+**FINAL STRATEGY:**
+
+The safest approach that maximizes expected profit:
+- Price: 100 (maximum margin)
+- Quantity: 6,500,000,000 (below typical demand of 6.9B, avoids inventory buildup, reduces marginal cost)
+- Marketing: 3,000,000,000 (moderate, ensures demand stays above production)
+
+This gives expected profit of ~5-8B per quarter in normal conditions, and avoids the catastrophic losses of Q2-Q3.
+
+If competitors drop prices significantly (like Q3 where BCC went to 97), demand may fall below 6.5B. In that case, we should reduce production. But the strategy should be adaptive.
+
+---
+
+Let me write the final clean strategy:
+
+**PRICE: 100**
+Always price at 100 unless ALL major competitors are below 98. At price 100, the margin is maximized. The market price index has been 98-100, so pricing at 100 is competitive.
+
+**QUANTITY: 6,500,000,000**
+Produce 6.5B baskets (89% of capacity). This reduces marginal cost to ~94.81/basket while staying below expected demand of ~6.9B. This avoids inventory buildup and holding costs. If demand in the previous quarter exceeded production, increase to 6.8B next quarter. If demand fell below 6.0B, reduce to 5.5B.
+
+**MARKETING: 3,000,000,000**
+Spend 3B on marketing. This is sufficient to maintain demand above our production level based on Q1-Q2 evidence. Do not increase marketing beyond 5B unless competitors are spending 15B+ AND demand is falling below production.
+
+**ADAPTIVE RULES:**
+- If previous quarter demand > production: increase production by 200M next quarter (up to 7.0B max)
+- If previous quarter demand < production - 500M: reduce production by 500M next quarter
+- If inventory > 500M: reduce production to 5.5B and increase marketing to 5B
+- If all competitors price below 97: consider matching their price to maintain volume
+- Never let inventory exceed 1B baskets
+
+**WHY THIS WORKS:**
+Q1 proved this approach: price 100, produce 6.64B, marketing 2.24B → profit +9B. The losses in Q2-Q3 came from producing at full capacity (7.3B) when demand was only 6.9B and 6.1B respectively, creating massive inventory and production costs that couldn't be recovered. By producing 6.5B (below demand), we sell everything we produce, avoid holding costs, and maintain healthy margins.

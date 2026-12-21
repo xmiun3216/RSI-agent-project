@@ -1,0 +1,112 @@
+---
+
+## STRATEGY (Version 19)
+
+### Core Principles
+
+1. **Price at 105, not 103.** Across Q25-Q28, demand at price 103 ranged 4.31B-5.08B (average 4.61B) — essentially identical to demand at price 102 in Q25 (4.70B). The market price index is 102.9, meaning competitors are already pricing well above 100. Our 103 was only 0.1 points above market, yet demand didn't collapse. This proves demand is far more inelastic than the strategy assumed. At price 105 (2.1 points above market), the revenue gain over 103 is ~9.3B per quarter at 4.6B volume — pure margin since production cost is unchanged. Even a 5% demand drop (4.61B → 4.38B) still yields more revenue at 105 than at 103 with full volume.
+
+2. **Production = 95% of last quarter's demand, capped at capacity K.** The 97% rule caused inventory to build from 0 to 271M across Q26-Q28 because demand was declining (5.08B → 4.37B → 4.31B). At 95%, production tracks demand more closely while still capturing most unmet demand when demand exceeds capacity. The 5% buffer prevents the catastrophic overproduction that caused Q24's -42B loss.
+
+3. **Marketing at 3.6B is stable. Keep it.** No evidence it helps or hurts. Do not change.
+
+4. **Inventory is manageable but must be controlled.** At 271M inventory, holding cost is ~110M/quarter plus 3% loss (~8M) — trivial. But inventory growth signals overproduction. Target: inventory below 200M at end of quarter.
+
+### Pricing Rules
+
+- **Set price at 105.** This is the default and should remain unless demand collapses.
+- **If demand falls below 3.5B at price 105**, lower price to 103 next quarter.
+- **If demand falls below 3.0B at price 103**, lower price to 101.
+- **If demand exceeds 5.0B at price 105 for two consecutive quarters**, raise price to 107.
+- **Never go above 108 or below 98.**
+
+### Production Rules (CRITICAL)
+
+- **Base production = last quarter's actual demand × 0.95.** This captures most demand while leaving a 5% safety margin against demand volatility.
+- **Cap production at capacity K (4.64B).** Never exceed this.
+- **Floor production at 3.5B** (unless inventory exceeds 800M, in which case floor drops to 2.8B).
+- **If inventory at quarter start exceeds 300M**, subtract 300M from production target.
+- **If inventory at quarter start exceeds 600M**, subtract 600M from production target and consider price cut to 103.
+- **If last quarter's demand was below 3.5B**, produce 3.5B (floor) unless inventory exceeds 800M.
+
+### Marketing Rules
+
+- **Spend 3.6B VND per quarter.**
+- **Do not increase above 4.0B** unless demand drops below 3.0B and price is already at 103.
+- **Do not decrease below 3.0B.**
+
+### Inventory Management
+
+- **At the start of every quarter, check inventory level.**
+  - Inventory < 300M: normal production rules apply. Holding cost is negligible.
+  - Inventory 300M-600M: reduce production by 300M below normal target.
+  - Inventory > 600M: reduce production to 3.5B and consider price cut to 103 to accelerate sales.
+- **Target: inventory below 200M at end of quarter.** Zero inventory is ideal but not worth aggressive production cuts that sacrifice sales.
+
+### Profit Calculation at Price 105
+
+- At price 105 and 4.6B baskets sold:
+  - Revenue: 105 × 4.6B = 483B
+  - Production cost at 4.6B: 81.26 × 4.6B + 2.5 × 4.6B² / 4.64B ≈ 373.8B + 11.4B = 385.2B
+  - Marketing: 3.6B
+  - Fixed cost: 58.9B
+  - Gross profit: 483 - 385.2 - 3.6 - 58.9 = 35.3B
+  - After interest (1.67B) and tax: ~26.9B net
+
+- At price 105 and 4.3B baskets sold:
+  - Revenue: 105 × 4.3B = 451.5B
+  - Production cost at 4.3B: 81.26 × 4.3B + 2.5 × 4.3B² / 4.64B ≈ 349.4B + 9.9B = 359.3B
+  - Gross profit: 451.5 - 359.3 - 3.6 - 58.9 = 29.7B
+  - After interest and tax: ~22.4B net
+
+- At price 103 and 4.6B baskets sold (for comparison):
+  - Revenue: 103 × 4.6B = 473.8B
+  - Production cost: 385.2B
+  - Gross profit: 473.8 - 385.2 - 3.6 - 58.9 = 26.1B
+  - After interest and tax: ~19.5B net
+
+**Price 105 adds ~9.2B gross profit per quarter compared to price 103 at the same volume.** Even if demand drops 5% at price 105 (from 4.6B to 4.37B), the revenue gain still outweighs the volume loss.
+
+### Break-Even Analysis at Price 105
+
+- Break-even volume: solve 105 × Q = 81.26Q + 2.5Q²/4.64B + 58.9B + 3.6B
+- Approximately 3.1B baskets at price 105 (vs 3.3B at price 102, vs 3.4B at price 103).
+- This gives us a much wider safety margin. Even if demand drops to 3.1B, we break even.
+
+### Key Insight: Why Price 105 Now
+
+The evidence from Q25-Q28 is unambiguous: demand at price 103 (4.31B-5.08B) was essentially the same as demand at price 102 (4.70B). The market price index is 102.9, meaning the average competitor is already pricing at ~103. Our 103 was at parity — yet demand didn't collapse. This proves the demand curve is far flatter than assumed.
+
+At price 105, we are 2.1 points above market. This is a modest premium. Given that demand was insensitive to the 0.1-point premium at 103, a 2.1-point premium should not meaningfully reduce demand. The revenue gain of 9.2B per quarter is enormous relative to our current profit margins.
+
+The risk is bounded: if demand drops below 3.5B at price 105, we immediately lower to 103 next quarter. The break-even at 105 is only 3.1B baskets — far below any demand level we've observed.
+
+### What We've Learned
+
+- Demand at price 103 is highly volatile (4.31B-5.08B) but averages ~4.6B — essentially the same as at price 102.
+- The market price index is 102.9, meaning competitors price well above 100. Our 103 was at parity.
+- Demand is inelastic in the 102-103 range. The 105 price is a test of whether it remains inelastic at 105.
+- Production at 97% of demand caused inventory buildup when demand was declining. 95% is safer.
+- Marketing at 3.6B has no measurable impact on demand but also no negative impact. Keep it.
+- Fixed cost of 58.9B requires ~3.1B baskets at price 105 to break even. Higher price gives more safety margin.
+- Inventory holding cost is trivial (0.406 VND/basket/quarter). Do not over-react to moderate inventory levels.
+- The catastrophic Q24 loss (-42B) was caused by producing at full capacity (4.64B) when demand was only 3.88B. The 95% rule prevents this.
+
+### Decision Tree for Each Quarter
+
+1. Check inventory level → determine production adjustment.
+2. Check last quarter's actual demand → set base production at 95% of that demand.
+3. Apply inventory adjustment (subtract 300M if inventory > 300M, etc.).
+4. Cap production at capacity K. Floor at 3.5B (or 2.8B if inventory > 800M).
+5. Set price at 105 (or adjust per pricing rules).
+6. Set marketing at 3.6B.
+7. Execute.
+
+### Monitoring
+
+- **Every quarter, compare actual demand to production.** If demand > production by more than 300M, we underproduced. Increase production by 200M next quarter (but never above capacity).
+- **If demand < production by more than 300M**, we overproduced. Reduce production by the excess next quarter.
+- **Track inventory.** If inventory exceeds 300M for two consecutive quarters, cut production aggressively and consider price cut to 103.
+- **Watch market price index.** If it drops below 100, consider matching at 102.
+- **If profit is negative for two consecutive quarters**, reassess price (try 103) and production (reduce to 4.0B).
+- **If demand at 105 is below 3.8B**, lower price to 103 next quarter.

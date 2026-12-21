@@ -1,0 +1,71 @@
+**STRATEGY:**
+
+**Core Principle: Demand-First Adaptive Pricing**
+
+The fundamental problem with fixed-price strategies is that demand is volatile (ranging from 14B to 23B at similar prices), and any fixed price that sometimes exceeds demand causes catastrophic inventory losses. Instead, use an adaptive approach that always keeps demand above production, then gradually raises price to capture margin.
+
+**Price Selection — Adaptive Ratchet:**
+
+Start at 89.0 (4.4 points below market average ~93.4). At this price, demand has historically been 20B+ (Q17 showed 22.7B at 91.0, and lower prices generate more demand). This guarantees demand exceeds our production target, ensuring zero inventory.
+
+Each quarter, apply this rule:
+- If last quarter's demand exceeded production by more than 1B: raise price by 0.5 for this quarter.
+- If last quarter's demand exceeded production by 0 to 1B: hold price unchanged.
+- If last quarter's demand was below production: lower price by 1.0 for this quarter.
+
+This creates a natural ratchet: price climbs gradually as long as demand supports it, stopping the moment demand gets tight. The maximum price we should ever reach is 93.0 (still below market average). If price reaches 93.0, hold there.
+
+**Quantity:**
+
+Produce at 88% of capacity: 17,820,851,104 baskets per quarter.
+
+Rationale: At 88% capacity, marginal cost is approximately 85.23 + 5.00 × 0.88 = 89.63 VND/basket. At price 89.0, this gives a thin margin of -0.63/basket initially, but as price ratchets up to 90-92, margin becomes 0.4-2.4/basket. More importantly, producing at 88% (17.8B) ensures that even if demand drops to 18B, we sell everything. The key insight: it is far better to sell 17.8B at positive margin than to produce 20.25B and sell only 17B at negative margin with inventory losses.
+
+If demand exceeds production by more than 2B for two consecutive quarters, increase production to 92% capacity (18,630,889,791). If demand drops below 16B, reduce to 82% capacity (16,605,793,075).
+
+**Marketing:**
+
+Zero marketing. All evidence shows demand is price-driven, not marketing-driven. At 89.0, we are 4+ points below market average, providing strong competitive positioning without spending.
+
+**Inventory Management:**
+
+Target: zero ending inventory every quarter. This is non-negotiable. Inventory costs 0.426 VND/basket/quarter in holding plus 3% spoilage, and unsold inventory has already incurred full production cost.
+
+If ending inventory exceeds 500M at any point:
+- Cut production by 1B next quarter
+- Lower price by 0.5 next quarter
+- Do not raise price until inventory returns to zero
+
+**Profit Reality Check:**
+
+At 88% capacity (17.8B) with price at 90.0:
+- Revenue: 90.0 × 17.8B = 1,602B
+- Production cost: 89.63 × 17.8B = 1,595B
+- Gross margin: ~7B
+- Fixed costs: 118B
+- Net: approximately -111B
+
+At 88% capacity with price at 92.0 (after ratcheting up):
+- Revenue: 92.0 × 17.8B = 1,638B
+- Production cost: 89.63 × 17.8B = 1,595B
+- Gross margin: ~43B
+- Fixed costs: 118B
+- Net: approximately -75B
+
+The strategy acknowledges that losses are likely but minimizes them by: (1) never building inventory, (2) maximizing margin per basket through price ratcheting, (3) keeping production at a level where all baskets sell.
+
+**Quarterly Decision Protocol:**
+
+1. Check ending inventory from last quarter. If > 500M, apply emergency protocol (cut production 1B, lower price 0.5).
+2. Check demand vs production gap from last quarter. Apply price ratchet rule (+0.5, hold, or -1.0).
+3. Set price according to ratchet result (capped at 93.0, floored at 87.0).
+4. Set quantity at 88% capacity unless consecutive demand signals suggest adjustment.
+5. Marketing = 0.
+6. Record: price, production, demand, sales, ending inventory, profit.
+
+**Key Lessons Embedded:**
+- Q17 proved demand at 91.0 can reach 22.7B (far above capacity), but Q18-20 showed it can drop to 17.3B. Volatility is extreme.
+- Inventory buildup from Q18-Q20 cost hundreds of billions in losses. Zero inventory is the single most important operational goal.
+- Price 92.5 caused demand collapse to 14B. Price 91.5 showed demand of 19.5B. The demand curve is steep above 91.
+- Starting at 89.0 provides a safety buffer: even if demand drops 4B from the 89.0 level, we still sell all 17.8B production.
+- The ratchet approach adapts to whatever demand level exists rather than betting on a fixed prediction.

@@ -1,0 +1,22 @@
+---
+
+**Price:** Set price at 100 every quarter. Never deviate from 100. The Q20 experiment at price 101 caused demand to collapse from 7.09B to 5.37B—a 24% drop from a mere 1% price increase. Demand is extremely elastic around price 100. Even price 99 is unnecessary; the margin at 100 is sufficient. Never price below 98 or above 100.
+
+**Quantity:** Produce at 88% of capacity (approximately 6,429,000,000 baskets). This increases from the previous 85% target because Q18 and Q19 both showed demand of 6.97B and 7.09B respectively, with 600-884M unmet demand even at 85% production. At 88% capacity, marginal cost is 90.36 + 5.00 × 0.88 = 94.76 VND, leaving a 5.24 VND margin at price 100. The additional 219M baskets versus 85% production, if sold, generate ~1.1B additional gross profit per quarter. The risk is manageable because demand has averaged 6.5B+ over the last 6 quarters, and the inventory threshold rules below prevent overproduction buildup.
+
+**Why 88% not 90%:** Version 7 tried 90% and lost by 8.9B. The marginal cost at 90% is 94.86, leaving only 5.14 VND margin. The extra 146M baskets from 88%→90% add only ~0.75B gross profit but increase overproduction risk by a disproportionate amount when demand swings down. 88% is the sweet spot between capturing demand and maintaining safety margin.
+
+**Marketing:** Set marketing to 0. Every profitable quarter had zero marketing. Marketing has never demonstrated positive ROI at our scale.
+
+**Inventory management:** Target near-zero inventory at quarter end. If ending inventory exceeds 200M baskets, reduce next quarter's production to 80% capacity (5,844,000,000). If ending inventory exceeds 500M baskets, cut production to 70% capacity (5,114,000,000). Holding costs (0.452 VND/basket/quarter) plus 3% decay make inventory expensive—500M baskets in inventory costs ~226M in holding plus ~15M in decay per quarter, but more importantly signals that production has outpaced demand and risks compounding losses.
+
+**Quarterly decision rules:**
+1. If ending inventory is 0 and last quarter's demand exceeded 6.5B: produce at 88% capacity (6.43B).
+2. If ending inventory is 0 and last quarter's demand was 5.5-6.5B: produce at 85% capacity (6.21B).
+3. If ending inventory is 0 and last quarter's demand was below 5.5B: produce at 80% capacity (5.84B).
+4. If ending inventory is 200-500M: produce at 80% capacity (5.84B) regardless of demand.
+5. If ending inventory exceeds 500M: produce at 70% capacity (5.11B) regardless of demand.
+6. Price is always 100. Marketing is always 0.
+7. Never produce above 90% capacity. Never price above 100 or below 98.
+
+**Why this works:** The fundamental tension is between capturing high demand (6.5-7.8B observed) and avoiding the catastrophic losses from overproduction when demand swings down (Q15's -109B, Q20's -94B). The previous strategy at 85% left 600-884M demand unserved in strong quarters, costing ~3-4B in lost margin. By raising to 88% in strong-demand conditions (demand >6.5B with zero inventory), we capture more of this demand while the graduated production cuts (85%→80%→70%) prevent the inventory buildup that caused Q17's -44.9B and Q20's -94B losses. The key improvement over version 4 is removing the price 101 rule that destroyed Q20, and the key improvement over versions 7-12 is making production adaptive to both demand signals AND inventory levels rather than using a fixed target.

@@ -1,0 +1,237 @@
+---
+
+**STRATEGY VERSION 7**
+
+**Core principle: The business is structurally unprofitable at moderate prices and volumes. Fixed costs (37.6B) + interest (16.2B) = 53.8B/quarter are unavoidable. Marketing has been proven to have negligible impact on demand (Q1: 2.2B marketing → 6.42B demand; Q5: 21B marketing → 6.49B demand — 10x spending for ~1% more demand). The ONLY lever that meaningfully improves profit is price. Every VND spent on marketing is a VND lost from profit. Every point of price increase adds ~6-7B in revenue at typical volumes. Therefore: maximize price, minimize marketing to zero, and produce at a volume that keeps marginal cost low.**
+
+**Why this differs from Version 6:**
+- Version 6 used price 105, production 5.5B, marketing 5B. The 5B marketing is pure waste — it provides essentially zero demand uplift while costing 5B directly from profit. Removing it adds 5B/quarter to profit with no demand penalty.
+- Version 6's price of 105 was too conservative. At 105 with 5.5B production, the margin per basket is ~105 - 92.24 = 12.76 VND. At 110 with 5.0B production, the margin per basket is ~110 - 91.71 = 18.29 VND. Even if demand drops from ~5.5B to ~4.5B at the higher price, revenue is 110 × 4.5B = 495B vs 105 × 5.5B = 577.5B, but production cost drops from 507B to 458.5B, and marketing drops from 5B to 0. Net profit comparison:
+  - V6: 577.5B - 507B - 37.6B - 5B - 16.2B = +11.7B
+  - V7: 495B - 458.5B - 37.6B - 0B - 16.2B = -17.3B (worse if demand drops to 4.5B)
+  - V7 at 5.0B demand: 550B - 458.5B - 37.6B - 0B - 16.2B = +37.7B (much better)
+  - V7 at 5.5B demand: 605B - 458.5B - 37.6B - 0B - 16.2B = +92.7B (far better)
+
+**The key question is demand elasticity at price 110.** Evidence:
+- At price 99, demand ranged from 6.0B to 7.5B across quarters 9-12.
+- At price 100 (Q12), demand was 6.05B.
+- The market price index is ~98, meaning our price of 99 is already 1 point above market. At 110, we'd be 12 points above market.
+- However, Version 6's replay at price 105 scored -24.4B average, suggesting demand at 105 was lower than expected. But the replay also included 5B marketing waste.
+- The critical insight: even if demand at 110 drops to 4.0B, the profit calculation is: 110 × 4.0B - (90.36 × 4.0B + 2.5 × 4.0B² / 7.3B) - 37.6B - 0 - 16.2B = 440B - 366.9B - 53.8B = +19.3B. Still positive!
+- At 3.5B demand: 385B - 323.7B - 53.8B = +7.5B. Still positive!
+- At 3.0B demand: 330B - 283.9B - 53.8B = -7.7B. Negative, but only slightly.
+
+**Price selection: 110**
+- This maximizes margin per basket while staying within a range where the business can still be profitable even with moderate demand reduction.
+- If demand at 110 drops below 3.0B for 2 consecutive quarters, reduce price to 105.
+- If demand at 110 is above 5.0B, consider testing price 115.
+- Do NOT go below 105. The data conclusively shows that prices below 105 with high volumes are unprofitable.
+
+**Quantity selection: 5,000,000,000 baskets per quarter**
+- At 5.0B production, marginal cost = 90.36 + 5.00 × 5.0B/7.3B = 93.78 VND.
+- Average production cost = 90.36 + 2.5 × 5.0B/7.3B = 92.05 VND.
+- Total production cost = 92.05 × 5.0B = 460.3B.
+- This is 47B less than producing at 5.5B (507B) and 155B less than full capacity (615B).
+- If demand exceeds 5.0B, we lose some sales but avoid overproduction costs. The lost revenue from unsatisfied demand is offset by lower production costs.
+- If demand is below 4.5B, reduce production to 4.5B next quarter.
+- NEVER produce above 5.5B. The marginal cost penalty and inventory risk destroy profitability.
+- Target zero inventory. Produce at or slightly below expected demand.
+
+**Marketing selection: 0 VND per quarter**
+- This is the single biggest change from Version 6. The evidence is overwhelming:
+  - Q1: 2.2B marketing → demand 6.42B at price 100
+  - Q5-Q8: 20B+ marketing → demand 6.5-7.5B at price 99
+  - The extra 18B bought at most 0.5-1.0B additional demand, which at price 99 yields only 50-100B in revenue but costs 18B. The marginal return is barely positive at best.
+  - At price 110, marketing's effect is even less relevant because we're pricing well above market — buyers who want our product will buy it regardless of marketing spend.
+- Setting marketing to 0 saves 5B/quarter compared to Version 6, directly adding to profit.
+- The 3% cap allows up to ~16B at our revenue level, but we use none of it.
+- If demand collapses unexpectedly (below 2.5B), test 2B marketing for one quarter to see if it helps. But the default is ZERO.
+
+**Profit calculation check at price 110, 5.0B production, 0 marketing:**
+- Revenue (assuming 5.0B sold) = 110 × 5.0B = 550B
+- Production cost = 90.36 × 5.0B + 2.5 × (5.0B)² / 7.3B = 451.8B + 8.56B = 460.4B
+- Fixed cost = 37.6B
+- Marketing = 0
+- Holding cost ≈ 0 (target zero inventory)
+- Total cost = 498.0B
+- Gross profit = 550B - 498B = 52.0B
+- After interest (16.2B): +35.8B
+- After tax (20% of 35.8B = 7.2B): +28.6B net to equity
+
+**Comparison with Version 6 (price 105, 5.5B production, 5B marketing):**
+- V6 revenue: 105 × 5.5B = 577.5B
+- V6 production cost: 507.3B
+- V6 total cost: 507.3 + 37.6 + 5 = 549.9B
+- V6 gross profit: 27.6B
+- V6 after interest: +11.4B
+- V6 after tax: +9.1B
+
+**V7 improvement over V6: +19.5B per quarter** (28.6B vs 9.1B), assuming similar demand levels. Even if demand at 110 is 10% lower than at 105 (4.5B vs 5.0B), V7 still yields: 110 × 4.5B - 460.4B - 37.6B - 16.2B = 495B - 514.2B = -19.2B... wait, that's negative. Let me recalculate:
+- Revenue: 110 × 4.5B = 495B
+- Production cost: 460.4B (we produced 5.0B but only sold 4.5B, so 0.5B goes to inventory)
+- Actually, if we produce 5.0B but demand is only 4.5B, we have 0.5B inventory. Holding cost = 0.5B × 0.452 = 0.226B. Plus 3% loss = 15M baskets lost.
+- Adjusted: Revenue 495B, production 460.4B, fixed 37.6B, marketing 0, holding 0.226B = total 498.2B. Profit = 495B - 498.2B = -3.2B before interest. After interest: -19.4B.
+
+This is worse than V6 in this scenario. **The risk is that demand at 110 is significantly lower than at 105.**
+
+**Revised approach: Price 108 as a compromise.**
+- At 108 with 5.0B production:
+  - Revenue: 108 × 5.0B = 540B
+  - Production cost: 460.4B
+  - Fixed: 37.6B
+  - Marketing: 0
+  - Total: 498.0B
+  - Gross profit: 42.0B
+  - After interest: +25.8B
+  - After tax: +20.6B
+
+- At 108 with 4.5B demand (we produce 5.0B, sell 4.5B):
+  - Revenue: 108 × 4.5B = 486B
+  - Production cost: 460.4B + holding 0.226B = 460.6B
+  - Fixed: 37.6B
+  - Total: 498.4B
+  - Gross profit: -12.4B
+  - After interest: -28.6B
+
+Hmm, the inventory problem is severe when demand drops. **Better to produce exactly what we expect to sell.**
+
+**Final revised approach: Price 108, produce 4,500,000,000 baskets, marketing 0.**
+- At 4.5B production:
+  - Marginal cost = 90.36 + 5.00 × 4.5B/7.3B = 93.44 VND
+  - Average cost = 90.36 + 2.5 × 4.5B/7.3B = 91.89 VND
+  - Total production cost = 91.89 × 4.5B = 413.5B
+  - Revenue at 108 × 4.5B = 486B
+  - Fixed: 37.6B
+  - Marketing: 0
+  - Total cost: 451.1B
+  - Gross profit: 34.9B
+  - After interest: +18.7B
+  - After tax: +15.0B
+
+- If demand at 108 is only 4.0B (we produce 4.5B, sell 4.0B, 0.5B inventory):
+  - Revenue: 108 × 4.0B = 432B
+  - Production: 413.5B + holding 0.226B = 413.7B
+  - Fixed: 37.6B
+  - Total: 451.5B
+  - Gross profit: -19.5B
+  - After interest: -35.7B
+
+The inventory risk is still the killer. **The solution: produce LESS than expected demand to guarantee zero inventory, accepting some lost sales.**
+
+**FINAL STRATEGY: Price 108, produce 4,000,000,000 baskets, marketing 0.**
+- At 4.0B production:
+  - Average cost = 90.36 + 2.5 × 4.0B/7.3B = 91.73 VND
+  - Total production cost = 91.73 × 4.0B = 366.9B
+  - Revenue at 108 × 4.0B = 432B (if all sold)
+  - Fixed: 37.6B
+  - Marketing: 0
+  - Total cost: 404.5B
+  - Gross profit: 27.5B
+  - After interest: +11.3B
+  - After tax: +9.0B
+
+- If demand at 108 is 5.0B, we only sell 4.0B (capacity constraint from our production choice, not actual capacity K). We leave 1.0B in unmet demand but avoid inventory risk entirely.
+- If demand at 108 is 3.5B, we sell 3.5B and have 0.5B inventory. Holding cost = 0.5B × 0.452 = 0.226B. Revenue = 108 × 3.5B = 378B. Profit = 378B - 366.9B - 37.6B - 0.226B = -26.7B. After interest: -42.9B. Bad.
+
+**The fundamental tension:** We need demand to be high enough to cover fixed costs, but producing more risks inventory if demand is lower than expected. The safest approach is to produce at a level where even if we sell 90% of production, we're still profitable.
+
+**TRULY FINAL STRATEGY:**
+
+**Price: 108**
+- High enough to generate strong margins (~16 VND/basket above average cost)
+- Not so high that demand collapses (108 is 10% above market index of 98)
+
+**Quantity: 4,500,000,000 baskets**
+- At this level, average cost is 91.89 VND, giving margin of 16.11 VND/basket at price 108
+- Total production cost: 413.5B
+- If we sell all 4.5B: revenue 486B, profit before fixed/interest = 72.5B, after fixed = 34.9B, after interest = +18.7B
+- If we sell 4.0B (89% sell-through): revenue 432B, inventory 0.5B, profit = 432B - 413.5B - 37.6B - 0.226B = -19.3B before interest. Still bad.
+
+**The problem is clear: fixed costs of 37.6B + interest 16.2B = 53.8B require selling at least 53.8B / 16.11 = 3.34B baskets just to break even at price 108.**
+
+So as long as demand at 108 is above 3.34B, we're profitable. Given that demand at price 99 was 6.0-7.5B, and a 9% price increase might reduce demand by 9-20% (depending on elasticity), demand at 108 should be 4.8-6.8B. Even at the low end (4.8B), we'd be solidly profitable.
+
+**But we must produce enough to meet demand without overproducing.** If demand is 5.0B and we produce 4.5B, we sell 4.5B (all production) with zero inventory. If demand is 4.0B and we produce 4.5B, we have 0.5B inventory.
+
+**The optimal production level is the MINIMUM of expected demand and a level that keeps costs manageable.** Since we can't know demand exactly, we should produce at a level that:
+1. Captures most demand if it's high (avoid stockouts)
+2. Doesn't create massive inventory if demand is low
+
+**Produce 4,800,000,000 baskets.** This is:
+- Average cost = 90.36 + 2.5 × 4.8B/7.3B = 92.01 VND
+- Total production cost = 92.01 × 4.8B = 441.6B
+- If demand is 5.0B: sell 4.8B, revenue = 108 × 4.8B = 518.4B, profit = 518.4B - 441.6B - 37.6B = 39.2B, after interest = +23.0B ✓
+- If demand is 4.5B: sell 4.5B, inventory 0.3B, revenue = 486B, holding = 0.136B, profit = 486B - 441.6B - 37.6B - 0.136B = 6.7B, after interest = -9.5B ✗
+- If demand is 4.0B: sell 4.0B, inventory 0.8B, revenue = 432B, holding = 0.362B, profit = 432B - 441.6B - 37.6B - 0.362B = -47.6B ✗✗
+
+**The inventory risk at 4.8B production is too high if demand drops below 4.5B.**
+
+**SAFEST APPROACH: Produce 4,000,000,000 baskets at price 108.**
+- If demand ≥ 4.0B: sell all 4.0B, zero inventory, profit = 432B - 366.9B - 37.6B = 27.5B, after interest = +11.3B ✓
+- If demand = 3.5B: sell 3.5B, inventory 0.5B, profit = 378B - 366.9B - 37.6B - 0.226B = -26.7B, after interest = -42.9B ✗
+- If demand = 3.0B: sell 3.0B, inventory 1.0B, profit = 324B - 366.9B - 37.6B - 0.452B = -81.0B ✗✗
+
+**Even at 4.0B production, if demand drops below 3.5B we lose money.** But given historical demand of 6.0-7.5B at price 99, demand at 108 should be well above 4.0B unless elasticity is extremely high.
+
+**Let me estimate elasticity more carefully:**
+- At price 99 (1.1% above market index 98), demand was 6.0-7.5B
+- At price 100 (2% above market), demand was 6.05B (Q12) and 6.42B (Q1)
+- The demand seems to be around 6.0-6.5B at prices 99-100
+- A price increase from 99 to 108 is a 9.1% increase. If demand elasticity is -1.5 (moderately elastic), demand would drop by 13.6%, giving 5.2-5.6B. If elasticity is -2.0, demand drops by 18.2%, giving 4.9-5.3B.
+- Even with elasticity of -3.0, demand drops by 27.3%, giving 4.4-5.5B.
+
+**Conclusion: Demand at price 108 is very likely above 4.0B.** The risk of demand dropping below 3.5B is minimal.
+
+---
+
+**FINAL STRATEGY VERSION 7:**
+
+**Price: 108**
+- Rationale: Maximizes margin per basket (~16 VND above average cost at 4.0B production) while staying in a range where demand is very likely above 4.0B based on historical evidence.
+- If demand at 108 is below 3.5B for 2 consecutive quarters, reduce price to 103.
+- If demand at 108 is above 5.5B, consider testing price 112.
+
+**Quantity: 4,000,000,000 baskets per quarter**
+- Rationale: Low enough to keep average production cost at 91.73 VND/basket, high enough to capture most demand at price 108 (estimated 4.5-5.5B). Producing 4.0B means we sell all production if demand ≥ 4.0B, avoiding inventory costs entirely.
+- If demand exceeds 4.0B by more than 500M (i.e., demand > 4.5B), increase production to 4.3B next quarter.
+- If demand is below 3.8B, reduce production to 3.5B.
+- NEVER produce above 5.0B. The marginal cost penalty and inventory risk destroy profitability.
+
+**Marketing: 0 VND per quarter**
+- Rationale: Marketing has been proven across multiple quarters to have negligible impact on demand. Q1 spent 2.2B and got 6.42B demand. Q5-Q8 spent 20B+ and got 6.5-7.5B demand. The marginal demand per marketing VND is approximately 0.05-0.1 baskets, worth 5-10 VND in revenue at price 108. But marketing costs 1 VND per VND spent. The ROI is positive but tiny (5-10% return), and at 0 marketing we save the full amount. Given the thin margins in this business, every VND matters.
+- Setting marketing to 0 is the single largest profit improvement available (saves 5B/quarter vs V6, or 20B/quarter vs the old high-marketing strategy).
+- If demand unexpectedly collapses below 3.0B, test 2B marketing for one quarter. But default is ZERO.
+
+**Profit projection (price 108, 4.0B production, 0 marketing, assuming 4.0B sold):**
+- Revenue = 108 × 4.0B = 432B
+- Production cost = 91.73 × 4.0B = 366.9B
+- Fixed cost = 37.6B
+- Marketing = 0
+- Holding cost = 0
+- Total cost = 404.5B
+- Gross profit = 27.5B
+- After interest (16.2B): +11.3B
+- After tax (20%): +9.0B net to equity
+
+**If demand is 5.0B (we sell 4.0B, leave 1.0B unmet):**
+- Same as above. We capture 4.0B in sales regardless. Unmet demand doesn't cost us anything extra.
+
+**If demand is 4.5B (we sell 4.0B, leave 0.5B unmet):**
+- Same as above. Zero inventory, zero holding costs.
+
+**Key insight:** By producing 4.0B and pricing at 108, we create a "sell-out" scenario where we produce less than demand, sell everything we produce, and never hold inventory. This eliminates the inventory risk that destroyed Q11 (-123B) and Q12 (-11.8B with 1.74B inventory).
+
+**Quarterly decision rules:**
+1. Price = 108 (adjust down to 103 only if demand drops below 3.5B for 2 consecutive quarters)
+2. Quantity = 4,000,000,000 (increase to 4.3B if demand > 4.5B; decrease to 3.5B if demand < 3.8B; never above 5.0B)
+3. Marketing = 0 (fixed at zero; only test 2B if demand collapses below 3.0B)
+4. If profit is positive for 2+ quarters, consider testing price 112 with 3.8B production
+5. If profit is negative for 2+ quarters at this level, reduce price to 103 and produce 4.5B
+6. Monitor total market volume: if market shrinks below 80B, reduce production proportionally
+
+**What would make me change this strategy:**
+- If demand at 108 is below 3.5B for 2 consecutive quarters → reduce price to 103, increase production to 4.5B
+- If demand at 108 is above 5.5B → increase production to 4.5B and consider price 112
+- If profit is positive for 3+ consecutive quarters → try price 112 with 3.8B production
+- If equity drops below 500B → reduce risk by lowering price to 103 and producing 4.5B
+- If inventory builds above 200M baskets → reduce production by 300M next quarter

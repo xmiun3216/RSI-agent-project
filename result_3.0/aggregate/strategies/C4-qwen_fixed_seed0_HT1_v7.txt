@@ -1,0 +1,46 @@
+---
+
+**STRATEGY:**
+
+**Pricing:**
+Set price at the market price index plus 0.25 points (e.g., if market index is 99.92, set price at 100.17). This keeps our price essentially at market level, which is where demand is maximized. The evidence is clear: pricing 2+ points above market (Q8 at 101 vs market 98.78) caused demand to collapse from 18.5B to 13.8B. Pricing at or within 0.5 points of market (Q9-Q12) consistently generated demand of 17.5B-20.2B. The tiny premium of 0.25 adds margin without triggering demand sensitivity. If the market index is not available, default to price 100.
+
+**Quantity:**
+Produce at 95% of capacity (approximately 19.24B baskets). This is the critical improvement over prior approaches:
+- At 95% capacity, marginal cost is 85.23 + 5.00 × 0.95 = 90.00 VND/basket, still well below our price of ~100.
+- At full capacity (Q12), marginal cost was 90.23 VND/basket AND we produced 20.25B while demand was only 19.29B, creating 500M in inventory that cost holding fees and 3% loss.
+- At 85% capacity (Q10-Q11), we left 2-3B baskets of demand unserved, losing 200-300B in potential revenue.
+- 95% capacity (19.24B) sits in the sweet spot: it captures nearly all demand (which ranges 17.5B-20.2B at market pricing) while avoiding the inventory risk of full-capacity production.
+
+Specifically: produce min(19.24B, expected demand from prior quarter). If prior quarter had zero inventory and demand exceeded production, produce at 95% capacity. If prior quarter had any inventory, reduce production by 1B from prior quarter's production.
+
+**Marketing:**
+Spend ZERO on marketing. This is permanently settled. Q3-Q4 proved marketing destroys profits: 54.7B spent generated insufficient incremental revenue to cover costs. Even in the best marketing quarter, the combination of price cuts and marketing spend destroyed ~110B in value. Marketing is not effective in this commodity market. Never use it.
+
+**Quarterly decision rules:**
+
+1. If prior quarter profit was positive AND demand exceeded production AND zero inventory: produce at 95% capacity next quarter (19.24B). Consider raising price by 0.25 if market index is rising.
+2. If prior quarter profit was positive AND demand was below production: reduce production to match prior quarter's demand exactly.
+3. If prior quarter had ANY inventory: reduce production by 1.5B from prior quarter's production level. Do not produce more than prior quarter's sales.
+4. If prior quarter profit was negative: reduce price to market index (no premium), reduce production to 85% capacity (17.2B), keep marketing at zero.
+5. If demand at current price is below 15B baskets: the price is too high relative to market, reduce price to market index minus 0.5.
+6. Never spend on marketing under any circumstances.
+7. Never produce above 95% capacity (19.24B) under any circumstances.
+
+**Expected profit profile:**
+At price 100.25 (market + 0.25), producing 19.24B baskets, zero marketing:
+- Revenue: 100.25 × 19.24B = 1,928.8B
+- Production cost: 85.23 × 19.24B + 2.5 × 19.24B² / 20.25B = 1,639.8B + 45.7B = 1,685.5B
+- Fixed cost: 118.1B
+- Total cost: ~1,803.6B
+- Gross profit: ~125B
+- After interest (10.6B) and tax (20%): ~91B net
+
+If demand is 19.5B (slightly above our production), we sell all 19.24B with zero inventory. If demand is 18B, we still sell 18B with 1.24B inventory — manageable but we should reduce next quarter. The key is that 95% capacity production captures most demand while limiting downside from inventory.
+
+**Key principles:**
+1. Price at market level (index + 0.25) — never significantly above, never significantly below.
+2. Produce at 95% capacity — enough to capture demand, not so much that inventory builds.
+3. Zero marketing — permanently.
+4. Inventory is the enemy — if any appears, cut production aggressively next quarter.
+5. This is a low-margin commodity market. The winning strategy is tight production-demand matching at market price, not margin maximization through premium pricing or volume maximization through full capacity.

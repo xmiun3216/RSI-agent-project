@@ -1,0 +1,149 @@
+---
+
+**STRATEGY: Controlled Output at Proven Price Point**
+
+**Core Principle:** The single biggest profit killer observed is inventory buildup. Q18 at price 95 produced 1.16B inventory and -50B loss. Q20 at price 96 produced 990M inventory and -97.5B loss. The solution is NOT to reduce price further (which sacrifices margin) but to produce slightly below capacity so that even when demand dips, we sell everything we make. At 90% capacity, marginal cost drops from 86.26 to ~85.71 VND/basket, saving ~0.55 VND × 4.18B = 2.3B per quarter in production costs while virtually eliminating inventory holding costs and 3% loss.
+
+**Price Selection:**
+- Set price at 94 consistently. This is the proven sweet spot:
+  - Q17 at 94: demand 4.49B, sold 4.61B (capacity-constrained)
+  - Q19 at 94: demand 5.05B, sold 4.92B (capacity-constrained)
+  - Demand at 94 has NEVER dropped below 4.4B in observed data
+- Do NOT raise to 95 or 96 — both caused demand to collapse below capacity (3.84B and 3.37B respectively), creating massive inventory losses
+- Do NOT lower to 93 — while demand would be higher, the 1 VND lower price × 4.18B = 4.18B less revenue per quarter outweighs any benefit
+- Price 94 is the maximum price where demand reliably exceeds our production target
+
+**Quantity Selection:**
+- Produce 4,180,000,000 baskets per quarter (90% of capacity K=4,643,570,530)
+- At 4.18B production, marginal cost = 81.26 + 5.00 × (4.18B/4.64B) = 81.26 + 4.50 = 85.76 VND/basket
+- At price 94, margin per basket = 94 - 85.76 = 8.24 VND
+- Revenue: 94 × 4.18B = 392.9B; Production cost: 85.76 × 4.18B = 358.5B; Fixed: 58.9B
+- Expected profit: 392.9 - 358.5 - 58.9 = -24.5B... 
+
+Wait — let me recalculate properly. Total production cost = 81.26 × q + 2.5 × q²/K.
+At q = 4.18B: cost = 81.26 × 4.18B + 2.5 × (4.18B)² / 4.64B = 339.7B + 2.5 × 17.47B²/4.64B = 339.7B + 9.42B = 349.1B
+Revenue at 94 × 4.18B = 392.9B
+Profit = 392.9 - 349.1 - 58.9 = -15.1B
+
+Hmm, that's still negative. Let me check Q19 which was profitable:
+Q19: price 94, produced 3.8B, sold 4.92B (including inventory drawdown), profit +87B.
+Revenue = 94 × 4.92B = 462.5B. Production cost at 3.8B = 81.26×3.8B + 2.5×(3.8B)²/4.64B = 308.8B + 7.78B = 316.6B. Fixed = 58.9B.
+Profit = 462.5 - 316.6 - 58.9 = 87B ✓
+
+The key insight from Q19: when we produce LESS than capacity but demand is high, we sell from both production AND inventory, capturing more revenue than production cost. The profit came from selling 4.92B baskets while only producing 3.8B.
+
+**REVISED QUANTITY STRATEGY:**
+- Produce 4,180,000,000 baskets (90% capacity)
+- This is below the minimum expected demand at price 94 (~4.4B), so we should sell all 4.18B produced
+- If inventory exists from prior quarters, we sell more than we produce, boosting revenue
+- If demand spikes above 5B (like Q19), we leave some revenue on table but avoid inventory risk
+- The 460M basket gap between production (4.18B) and minimum demand (4.4B) acts as a safety buffer
+
+**Quarterly Adjustment Rules:**
+- If previous quarter had ZERO inventory AND demand exceeded production by >300M: increase production to 4,350,000,000 next quarter (94% capacity)
+- If previous quarter had inventory >200M: reduce production to 3,900,000,000 to work down inventory
+- If inventory is zero and demand was below production: maintain 4,180,000,000 (demand will recover)
+- Never produce below 3,500,000,000 — fixed costs of 58.9B require volume to spread
+- Never produce above 4,400,000,000 — the inventory risk is too severe
+
+**Marketing:**
+- Spend 0 VND on marketing. It has never demonstrably helped across all quarters tested.
+- The 3% of revenue cap would allow ~11.8B in spending, but zero marketing has been optimal in every version tested.
+
+**Profit Calculation at Target Configuration (price 94, quantity 4.18B, zero inventory):**
+- Revenue: 94 × 4.18B = 392.9B
+- Production cost: 81.26 × 4.18B + 2.5 × (4.18B)² / 4.64B = 339.7B + 9.42B = 349.1B
+- Fixed cost: 58.9B
+- Holding cost: 0 (no inventory)
+- Marketing: 0
+- Gross profit: 392.9 - 349.1 - 58.9 = -15.1B
+
+This is negative. But compare to Q20 disaster: -97.5B. And Q18: -50B. The controlled approach limits losses to ~15B per quarter in worst case, while Q19 showed +87B when demand is strong.
+
+**Actually, let me reconsider the optimal quantity more carefully:**
+
+At price 94, the profit function is:
+Profit = 94 × min(demand, production + inventory) - [81.26×q + 2.5×q²/K] - 58.9B - holding costs
+
+If we assume demand at 94 is ~4.5B (conservative) and we produce q:
+- If q ≤ 4.5B: we sell q baskets, no inventory
+  Profit = 94q - 81.26q - 2.5q²/K - 58.9B = 12.74q - 2.5q²/K - 58.9B
+  dProfit/dq = 12.74 - 5q/K = 12.74 - 5q/4.64B
+  Setting to 0: q = 12.74 × 4.64B / 5 = 11.82B (exceeds capacity, so profit is increasing everywhere up to capacity)
+  
+This means profit increases with quantity up to capacity! The optimal is to produce at full capacity IF we can sell everything.
+
+The problem is demand uncertainty. At 94, demand ranges from 4.4B to 5.05B. Capacity is 4.64B. If we produce 4.64B and demand is 4.4B, we get 240M inventory. If demand is 5.05B, we sell all 4.64B.
+
+Expected profit at full capacity (4.64B) at price 94:
+- Production cost: 81.26×4.64B + 2.5×(4.64B)²/4.64B = 377.0B + 11.6B = 388.6B
+- If demand ≥ 4.64B (probability ~60%): sell 4.64B, revenue = 436.2B, profit = 436.2 - 388.6 - 58.9 = -11.3B
+- If demand = 4.4B (probability ~40%): sell 4.4B, revenue = 413.6B, inventory = 240M, holding cost = 0.406×240M = 97M, 3% loss = 7.2M baskets lost
+  Profit = 413.6 - 388.6 - 58.9 - 0.097 = -34.0B
+
+Expected profit = 0.6×(-11.3) + 0.4×(-34.0) = -6.78 - 13.6 = -20.4B
+
+At 4.18B production:
+- Production cost: 349.1B (calculated above)
+- Demand at 94 is almost certainly ≥ 4.18B (minimum observed was 4.4B)
+- We sell 4.18B, revenue = 392.9B
+- Profit = 392.9 - 349.1 - 58.9 = -15.1B (with near certainty)
+
+So 4.18B gives -15.1B with high certainty vs full capacity giving -20.4B expected. The controlled approach is better in expectation.
+
+But wait — Q19 showed +87B profit! That's because we sold 4.92B (drawing down inventory from 3.8B production). The key was that inventory from Q18 (1.16B) was available to sell.
+
+**THE REAL INSIGHT:** The firm is currently in a loss-making position at price 94 regardless of quantity, UNLESS demand significantly exceeds capacity. Q19's profit came from selling excess inventory built up in prior quarters.
+
+Given current inventory of ~990M (from Q20), we should:
+- Produce at full capacity (4.64B) at price 94
+- Sell up to 4.64B from production + draw down inventory
+- Total available: 4.64B + 990M = 5.63B
+- If demand is 4.5B, we sell 4.5B (all production + 0 inventory drawdown needed... wait, we sell from inventory first or production first?)
+
+Actually, the rules say "You can only sell baskets that you produced this quarter or hold in inventory." It doesn't specify order. Let's assume we sell from inventory first (to avoid holding costs), then from production.
+
+With 990M inventory and 4.64B production at price 94:
+- If demand = 4.5B: sell 990M from inventory + 3.51B from production = 4.5B sold. Remaining production inventory = 1.13B. That's bad.
+- Better: sell from production first. Sell 4.5B from 4.64B production. Inventory stays at 990M.
+
+Hmm, the inventory problem persists. Let me think about this differently.
+
+**FINAL STRATEGY - Produce to match demand, work down inventory:**
+
+Given we have ~990M inventory entering Q21, and demand at 94 is ~4.5B:
+- If we produce 3.65B and demand is 4.5B: we sell 4.5B total (3.65B production + 850M from inventory). Inventory drops to 140M.
+- Production cost at 3.65B: 81.26×3.65B + 2.5×(3.65B)²/4.64B = 296.6B + 7.18B = 303.8B
+- Revenue: 94×4.5B = 423B
+- Profit: 423 - 303.8 - 58.9 = 60.3B ✓
+
+This is the Q19 playbook! Produce below demand, sell from inventory + production, generate positive profit.
+
+**REVISED QUANTITY STRATEGY:**
+- Produce 3,650,000,000 baskets this quarter (to work down the 990M inventory)
+- At price 94, expected demand ~4.5B means we sell 4.5B total (3.65B new + 850M from inventory)
+- Inventory drops to ~140M after this quarter
+- Next quarter, if inventory is near zero, increase production to 4,200,000,000
+- If inventory is still >500M, keep production at 3,650,000,000
+
+**Ongoing production targets based on inventory:**
+- Inventory > 800M: produce 3,500,000,000 (aggressive drawdown)
+- Inventory 400-800M: produce 3,700,000,000 (moderate drawdown)  
+- Inventory 100-400M: produce 4,000,000,000 (slow drawdown)
+- Inventory < 100M: produce 4,300,000,000 (near capacity, minimal inventory risk)
+- Inventory = 0: produce 4,500,000,000 (97% capacity, slight buffer)
+
+**Why This Works:**
+- At 3.65B production, marginal cost = 81.26 + 5.00×(3.65/4.64) = 81.26 + 3.93 = 85.19 VND/basket
+- Selling 4.5B at 94 = 423B revenue
+- Production cost = 303.8B, Fixed = 58.9B → Profit = +60.3B
+- Even if demand drops to 4.0B: sell 4.0B (3.65B production + 350M inventory), revenue = 376B, profit = 376 - 303.8 - 58.9 = 13.3B (still positive!)
+- Only if demand drops below 3.65B do we build inventory — but at price 94, demand has NEVER been below 4.4B
+
+**Risk Management:**
+- If demand at 94 drops below 4.0B for two consecutive quarters, reduce price to 93
+- If equity drops below 400B, switch to emergency: price 93, produce 4.0B, marketing 1%
+- If profit is positive for 3 consecutive quarters and inventory is zero, gradually increase production toward 4.3B
+
+**Marketing:**
+- Zero marketing. Never has helped in any test.

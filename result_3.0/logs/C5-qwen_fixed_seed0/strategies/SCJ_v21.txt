@@ -1,0 +1,23 @@
+**Price:** Set price at 98 permanently. Evidence across Q21-Q28 confirms 98 is optimal — matches major competitors, sits at market average, and delivers strong profits when demand supports it.
+
+**Quantity:** Use a 2-quarter moving average of demand at 98 to set production:
+
+- Calculate MA2 = average of current and previous quarter's demand at 98.
+- If MA2 ≥ 3.05B: produce at full capacity (3,102,549,447).
+- If MA2 is between 2.85B and 3.05B: produce at 2,850,000,000.
+- If MA2 < 2.85B: produce at 2,600,000,000.
+- If inventory exists at quarter start, subtract inventory from the production target. Never produce more than target minus inventory.
+
+Rationale: The 3.0B threshold in version 16 was too high — it triggered full capacity after Q26's 3.27B demand, but Q27 demand dropped to 2.92B, creating 114M inventory and a -3.2B loss. The MA2 approach smooths volatility: after Q26 (3.27B) and Q27 (2.92B), MA2 = 3.10B which still triggers full capacity, but the 2.85B floor for the middle tier prevents overproduction when one strong quarter is followed by a weak one. The 2.85B production level yields avg cost ~90.65 VND, margin ~7.35 VND/basket, contribution ~20.9B minus 11.07B fixed minus 2B marketing = ~7.9B profit — excellent even in moderate-demand quarters.
+
+**Marketing:** Spend 2,000,000,000 VND per quarter. Version 17 tried 0B and lost, but that was because removing marketing entirely may have triggered demand erosion over the full replay period. Reducing from 3B to 2B is a moderate cut that saves 1B/quarter (4B over the replay cycle) while maintaining some spend. If demand drops below 2.6B for 2 consecutive quarters, increase marketing back to 3B.
+
+**Inventory Management:** Target zero inventory. The MA2-based production rule should prevent most inventory buildup. Additionally:
+- If inventory exists at quarter start, reduce production by the exact inventory amount.
+- If demand falls below 2.5B for 2 consecutive quarters, reduce production to 2,400,000,000.
+
+**Monitoring:**
+- Track demand at 98 each quarter and compute MA2.
+- If demand exceeds capacity by >10% for 2 consecutive quarters, consider testing price 99.
+- If demand falls below 2.5B for 2 consecutive quarters, lower price to 97 and increase marketing to 3B.
+- If operating profit is positive for 2 consecutive quarters, maintain current settings.

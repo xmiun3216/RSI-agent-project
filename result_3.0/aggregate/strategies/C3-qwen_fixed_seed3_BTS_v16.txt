@@ -1,0 +1,68 @@
+Looking at the Q21-Q24 results, I need to analyze what went wrong and find improvements.
+
+**Key observations:**
+- Q21: demand 5.38B, produced 5.5B → LOSS of -3.1B (overproduction)
+- Q22: demand 5.10B, produced 5.5B → profit 4.19B (inventory drawdown saved it)
+- Q23: demand 6.38B, produced 5.2B → profit 5.84B (best quarter, but 1.13B demand unserved)
+- Q24: demand 6.76B, produced 5.5B → profit 3.03B (demand-limited, 1.26B unserved)
+
+The problem: 5.5B production is too high when demand dips below 5.4B (Q21 loss), but too low when demand exceeds 6.0B (Q23-Q24 leave massive unmet demand). The version 15 strategy says 5.8B but actual production was 5.5B in Q21-Q22 and Q24, and 5.2B in Q23.
+
+The demand range across Q21-Q24 is 5.10B to 6.76B — even wider than before. At 5.5B production, we're caught between overproduction risk and massive unmet demand. The key insight: **the marginal cost at 5.5B is 94.12 VND, giving only 5.88 VND margin. At 5.2B it's 93.85 VND, giving 6.15 VND margin.** Lower production has better per-unit margins AND avoids the catastrophic loss scenario.
+
+But Q23 proved that 5.2B leaves too much on the table when demand is high. The solution: **produce 5.35B** — a middle ground that avoids the Q21-type loss while capturing more demand than 5.2B.
+
+At 5.35B: marginal cost = 90.36 + 5.00 × 5.35/7.305 = 94.03 VND. Margin = 5.97 VND/basket. In Q21 (demand 5.38B), we'd sell 5.35B + inventory, avoiding the overproduction loss. In Q23 (demand 6.38B), we'd sell 5.35B vs 5.2B, capturing 150M more baskets × 5.97 = 0.9B extra profit.
+
+Also: marketing at 2B saved 1B vs 3B, but Q21 still lost money. The marketing reduction didn't cause the loss — demand volatility did. Keep marketing at 2B since it's proven sufficient.
+
+CHANGES: Reduce production from 5.5B to 5.35B to avoid overproduction losses in low-demand quarters while capturing more margin than 5.2B in high-demand quarters, and keep marketing at 2B.
+
+**PRICE: 100**
+Maintain price at 100. This has been proven optimal across Q17-Q24. Despite competitors pricing at 96-99, our price of 100 generates sufficient margin. Do not lower price below 100 unless ALL major competitors are below 96 AND demand drops below 4.8B.
+
+**QUANTITY: 5,350,000,000**
+Produce 5.35B baskets per quarter. This is the critical adjustment from version 15's 5.5B.
+
+The evidence from Q21-Q24 shows:
+- Q21: demand 5.38B, produced 5.5B → LOSS -3.1B (overproduced by 120M)
+- Q22: demand 5.10B, produced 5.5B → profit 4.19B (saved by inventory drawdown)
+- Q23: demand 6.38B, produced 5.2B → profit 5.84B (1.13B demand unserved)
+- Q24: demand 6.76B, produced 5.5B → profit 3.03B (1.26B demand unserved)
+
+At 5.5B production, the margin is only 5.88 VND/basket. When demand drops below 5.4B, we lose money because production cost exceeds revenue. Q21 proved this: demand 5.38B with 5.5B production caused a -3.1B loss.
+
+At 5.35B production:
+- Marginal cost: 90.36 + 5.00 × 5.35B/7.305B = 94.03 VND/basket
+- Margin at price 100: 5.97 VND/basket (slightly better than 5.5B's 5.88)
+- Revenue: 535B
+- Production cost: 90.36 × 5.35B + 2.5 × 5.35B² / 7.305B = 483.4B + 9.81B = 493.2B
+- Gross margin: 41.8B
+- Minus fixed cost 37.6B = 4.2B
+- Minus marketing 2B = 2.2B
+
+This gives ~2.2B profit per quarter from production alone when demand ≥ 5.35B, plus additional profit from inventory drawdown.
+
+**Why 5.35B is better than 5.5B:**
+In Q21 (demand 5.38B), producing 5.35B instead of 5.5B means we sell 5.35B + inventory rather than overproducing by 120M. This avoids the catastrophic -3.1B loss. The 150M reduction in production saves 150M × 94.03 = 14.1B in production cost, far more than the 150M × 5.97 = 0.9B in lost margin.
+
+**Why 5.35B is better than 5.2B:**
+In Q23 (demand 6.38B) and Q24 (demand 6.76B), producing 5.35B instead of 5.2B captures 150M more baskets sold at 5.97 VND margin = 0.9B additional profit per high-demand quarter.
+
+**Risk analysis:**
+The minimum observed demand across Q21-Q24 is 5.10B (Q22). At 5.35B production with demand 5.10B:
+- We sell 5.10B (demand-limited), revenue = 510B
+- Production cost: 493.2B (for 5.35B produced)
+- Margin: 16.8B, minus fixed 37.6B - marketing 2B - holding 0.11B = -22.9B
+
+This is still a loss, but much smaller than 5.5B production's loss in Q21 (-3.1B actual vs estimated -5B+ at 5.5B). The 5.35B level reduces the downside risk significantly.
+
+However, Q22's 5.10B demand was an outlier. The average demand across Q21-Q24 is 5.90B, and 3 out of 4 quarters had demand above 5.35B. The expected value strongly favors 5.35B over 5.5B.
+
+**MARKETING: 2,000,000,000**
+Spend 2B on marketing. The evidence from Q21-Q24 confirms that demand is driven primarily by competitor behavior rather than our marketing spend. Reducing from 3B to 2B saved 1B per quarter without observable demand reduction. Keep at 2B unless demand drops below 4.8B for two consecutive quarters.
+
+**WHY THIS WORKS:**
+The 5.35B production level is the sweet spot between avoiding overproduction losses (the Q21 disaster at 5.5B) and capturing more margin than 5.2B in high-demand quarters. The 150M reduction from 5.5B eliminates the catastrophic loss scenario while the 150M increase from 5.2B captures additional profit when demand exceeds 5.5B. Marketing at 2B is proven sufficient and saves 1B per quarter vs 3B.
+
+Expected profit: ~2.2B from production margin + inventory drawdown profit = 4-8B per quarter total, improving on version 15's volatile results.

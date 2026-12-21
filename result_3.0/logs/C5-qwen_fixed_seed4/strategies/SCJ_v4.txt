@@ -1,0 +1,17 @@
+STRATEGY:
+
+PRICE: Set price at 99. This is the key improvement. At price 100, demand was 2.1-2.6B (well below capacity). At price 98, demand was 2.9-3.0B (near capacity). Price 99 should capture demand around 2.7-2.9B while earning 2 more VND per basket in margin than price 98. At 95% capacity production (~2.95B), this should nearly eliminate inventory buildup. The margin at 99 is ~5.61 VND/basket vs 4.61 at 98 — a 21% margin improvement per unit.
+
+QUANTITY: Produce at 95% of capacity (approximately 2,947,000,000 baskets). This matches expected demand at price 99 and avoids the inventory accumulation that destroyed profits in Q5-Q6. If inventory from prior quarters exists, reduce production by the inventory amount to draw it down. Never produce more than expected demand.
+
+MARKETING: Maintain maximum marketing (3% cap of last quarter's revenue). Marketing sustains demand levels. Reducing marketing in prior versions (v1, v2, v3) consistently hurt profits by 11-17B per quarter. The demand drop from Q2-Q4 (~3B) to Q5-Q6 (~2.1-2.5B) at price 100 was likely price-driven, not marketing-driven. Keep marketing maxed.
+
+INVENTORY MANAGEMENT: If ending inventory exceeds 200M baskets, reduce next quarter's production by 300M to draw it down faster. Holding costs (0.442/basket/quarter) plus 3% loss per quarter make excess inventory very expensive.
+
+ADAPTIVE RULES:
+- If demand at price 99 exceeds 2.9B for two consecutive quarters, consider raising to 100.
+- If demand at price 99 drops below 2.5B, reduce price to 98 next quarter.
+- If competitors cluster below 97, hold at 99 rather than following them down — margin preservation is more important than chasing marginal demand.
+- If competitors raise above 100, consider raising to 100-101.
+
+KEY PRINCIPLE: At near-full capacity, price is the dominant profit lever. Each 1-point price increase adds ~3B VND in revenue at 3B baskets sold. The goal is to find the highest price that still generates demand near or above production level, then produce just enough to match that demand without building inventory.

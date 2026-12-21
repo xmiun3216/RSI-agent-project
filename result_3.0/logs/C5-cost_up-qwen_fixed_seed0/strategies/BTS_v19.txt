@@ -1,0 +1,50 @@
+## STRATEGY
+
+### Core Principle
+Maximize profit by balancing margin per basket against demand volume, while absolutely avoiding inventory. The firm has ~53.8B in fixed+interest costs per quarter. Q25 proved that high demand + zero inventory = massive profit (+68.1B). Q27 proved that overproduction relative to demand = catastrophic loss (-65.3B). The optimal approach produces close to expected demand at a price that maximizes total margin (margin × volume).
+
+### Pricing Rule
+**Set price at 100 every quarter.**
+
+Rationale: Q25-Q28 data shows demand at price 102 ranged from 4.44B to 6.15B — highly volatile. At price 100 (Q21-Q24), demand averaged ~6.08B with less variance. The margin difference between price 100 and 102 is only 2 VND per basket, but the volume difference can be 1-1.5B baskets. At 72% K production:
+- Price 100: avg cost = 90.36 + 2.50×0.72 = 92.16, margin = 7.84 VND/basket
+- Price 102: avg cost = 92.16, margin = 9.84 VND/basket
+
+But at price 102, demand has been as low as 4.44B (60.8% K), risking inventory if we produce 72% K (5.26B). At price 100, demand has never dropped below 5.46B (74.7% K), making 72% K production safe.
+
+Expected profit comparison at 72% K production:
+- Price 100: sell ~5.26B at 7.84 margin = 41.2B gross margin, minus 37.6B fixed = +3.6B operating profit
+- Price 102: sell min(5.26B, demand). If demand=5.5B, sell 5.26B at 9.84 = 51.8B, minus 37.6B = +14.2B. But if demand=4.4B, sell 4.4B at 9.84 = 43.3B, minus 37.6B = +5.7B, PLUS 860M inventory disaster.
+
+The risk-adjusted advantage of price 100 is clear: demand is more predictable and never drops below production level at 72% K.
+
+### Production Rule
+**Produce 72% of K every quarter (5,260,029,174 baskets).**
+
+Rationale: At price 100, historical demand ranges from 5.46B to 6.64B (74.7% to 90.9% K). Producing 72% K (5.26B) is safely below the minimum observed demand, guaranteeing zero inventory. This leaves some demand unserved (~200M-1.4B), but the margin per basket at 72% K is 7.84 VND, so each unserved basket represents lost profit of 7.84 VND.
+
+Why not 75% K (5.48B)? At price 100, minimum demand was 5.46B — producing 5.48B would create inventory in the worst case. The 20M excess is small but the principle of zero inventory is paramount.
+
+Why not 70% K (5.11B)? At price 100, demand is always above 5.46B, so 70% K leaves 350M+ demand unserved unnecessarily. At 7.84 VND margin, that's 2.7B in lost profit per quarter.
+
+### Inventory Management
+- If inventory > 0 at start of quarter: reduce production to 65% K (4,748,637,449).
+- If inventory = 0: produce 72% K (5,260,029,174).
+
+### Marketing Rule
+**Spend 0 VND on marketing.** No evidence marketing improves demand in this market.
+
+### Quarterly Decision Checklist
+1. Check inventory from last quarter.
+2. If inventory = 0: produce 72% K = 5,260,029,174.
+3. If inventory > 0: produce 65% K = 4,748,637,449.
+4. Set price at 100.
+5. Set marketing at 0.
+6. Never exceed 75% K under any circumstances.
+
+### Key Lessons
+- Price 100 demand (Q21-Q24): 5.46B-6.64B, avg 6.08B. Never below 74.7% K.
+- Price 102 demand (Q25-Q28): 4.44B-6.15B, avg 5.15B. Highly volatile, dropped to 60.8% K.
+- Zero inventory quarters yield +16B to +82B profit. Any inventory yields -65B to -78B loss.
+- At 72% K and price 100, margin is 7.84 VND/basket. Selling 5.26B yields 41.2B gross margin vs 37.6B fixed cost = positive operating profit even before considering that we may sell from inventory in high-demand quarters.
+- The cost function changed: base cost is now 90.36 (was 94.88), making margins significantly better at all production levels.

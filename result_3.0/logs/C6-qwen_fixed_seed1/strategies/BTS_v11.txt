@@ -1,0 +1,40 @@
+**STRATEGY VERSION 10**
+
+**Core principle: Price 105 with 5.5B production and 0 marketing maximizes total profit by balancing margin per basket against demand stability. Q16 proved price 105 generates 5.27B demand (vs 2.78-4.92B volatile at 108), and the higher volume more than compensates for the 3 VND lower margin.**
+
+**Price: 105**
+- Q16 at price 105: demand 5.27B, sold 5.39B, profit +254.3B
+- Q13-15 at price 108: demand ranged 2.78B-4.92B (extremely volatile), profits ranged +144.8B to -142.2B
+- At 105, margin per basket ≈ 105 - 92.24 = 12.76 VND (at 5.5B production)
+- At 108, margin per basket ≈ 108 - 91.73 = 16.27 VND (at 4.0B production)
+- But total profit = margin × volume - fixed costs. Higher volume at 105 more than offsets lower margin.
+- Q16 profit at 105: +254.3B vs Q13 best at 108: +144.8B
+
+**Quantity: 5,500,000,000 baskets per quarter**
+- At 5.5B production: avg cost = 90.36 + 2.5 × 5.5B/7.3B = 92.24 VND
+- Total production cost = 92.24 × 5.5B = 507.3B
+- Revenue at 105 × 5.5B = 577.5B (if all sold)
+- Gross profit = 577.5B - 507.3B - 37.6B = 32.6B, after interest = +16.4B
+- If demand is 5.27B (Q16 level): sell 5.27B from 5.5B production + 0.49B inventory = 5.76B available, sell min(5.76B, 5.27B) = 5.27B, inventory builds 0.23B
+- Actually need to account for existing 0.49B inventory from Q16. Produce 5.0B to help clear inventory while meeting demand.
+
+**Revised Quantity: 5,000,000,000 baskets**
+- At 5.0B: avg cost = 90.36 + 2.5 × 5.0B/7.3B = 92.05 VND
+- Total production cost = 92.05 × 5.0B = 460.3B
+- With 0.49B existing inventory: available = 5.49B
+- If demand = 5.27B: sell 5.27B, ending inventory = 0.22B (manageable)
+- Revenue = 105 × 5.27B = 553.4B
+- Production cost = 460.3B, holding cost = 0.22B × 0.452 = 0.1B
+- Fixed = 37.6B, total cost = 498.0B
+- Gross profit = 553.4B - 498.0B = 55.4B, after interest = +39.2B
+
+**Marketing: 0 VND**
+- Confirmed worthless across all quarters. Zero marketing saves billions.
+
+**Quarterly decision rules:**
+1. Price = 105 (reduce to 100 only if demand drops below 3.5B for 2 consecutive quarters)
+2. Quantity = 5,000,000,000 (reduce to 4.5B if inventory exceeds 1.0B; increase to 5.5B if demand consistently exceeds 5.5B and inventory is zero)
+3. Marketing = 0 (fixed)
+4. If profit is negative for 2 consecutive quarters at this level, reduce price to 100 and produce 6.0B
+5. If profit exceeds 200B for 2 consecutive quarters, consider testing price 108 with 5.0B production
+6. Target inventory below 500M at all times

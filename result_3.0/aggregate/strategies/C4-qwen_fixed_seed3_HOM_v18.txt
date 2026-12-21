@@ -1,0 +1,54 @@
+---
+
+**STRATEGY: Price, Quantity, and Marketing Decisions (Version 16)**
+
+**Core Principle: The market price index is the anchor for all pricing decisions. Our firm must price 3 points below the market index to generate demand that fills capacity. The evidence from Q21-Q24 is unambiguous: at price 94 (market index ~97, gap = 3), demand was 4.3-5.6B, filling or exceeding capacity. At price 96 (gap = 1), demand crashed to 3.64B, causing a -91.5B loss. The gap between our price and the market index is the single most important variable determining demand. Marketing must be maximized because demand at the optimal gap is highly variable and we need every stimulus to ensure demand fills capacity.**
+
+**PRICE (set each quarter):**
+- Calculate the gap: gap = market price index − our price.
+- Target gap = 3. This means: price = market price index − 3.
+- If market index is 97.35, set price = 94.35 (round to nearest 0.5: 94.5).
+- If market index is 96.0, set price = 93.0.
+- If market index is 98.0, set price = 95.0.
+- If market index is 95.0, set price = 92.0.
+- Do NOT set a fixed price independent of the market index. The market index has moved from ~100 down to ~97 over the simulation, and our pricing must track it.
+- If last quarter's demand exceeded capacity (sold = capacity) AND demand was more than 500M above capacity, consider reducing the gap to 2.5 (price = market index − 2.5) to capture extra margin. At gap 2.5, margin at full capacity = (market index − 2.5) − 86.26. If market index = 97, margin = 94.5 − 86.26 = 8.24 VND/basket × 4.64B = 38.2B contribution.
+- If last quarter's demand was below capacity (sold < capacity), increase the gap to 3.5 (price = market index − 3.5) to stimulate demand.
+- NEVER allow the gap to be less than 2. At gap < 2, demand has historically been too low to fill capacity, leading to inventory buildup and massive losses.
+- NEVER allow the gap to exceed 5. At gap > 5, we sacrifice too much margin for demand we don't need.
+
+**QUANTITY (set each quarter):**
+- Produce at full capacity (K = 4,643,570,530) as the default. At the target gap of 3, demand has been 4.3-5.6B — sufficient to fill capacity in most quarters.
+- If inventory exceeds 200M at quarter start, reduce production by 200M below capacity to draw down inventory.
+- If inventory exceeds 500M at quarter start, reduce production by 400M below capacity AND increase gap to 4 for one quarter to clear stock aggressively.
+- If inventory is 0 and demand exceeded capacity last quarter, maintain full capacity production.
+- NEVER produce below 4.0B unless inventory exceeds 500M. The fixed cost of 58.9B is paid regardless, so we need maximum throughput to cover it.
+
+**MARKETING (set each quarter):**
+- Set marketing at 100% of the maximum allowed (3% of last quarter's revenue).
+- Rationale: At the target gap of 3, demand is highly variable (Q22: 5.65B, Q23: 4.29B, Q24: 5.21B). This variability means demand sometimes falls near or below capacity. High marketing provides a buffer against demand shortfalls. The cost of marketing (~10-15B) is far less than the cost of a demand shortfall (Q21 at 96 lost -91.5B due to demand crash).
+- Evidence: Q22 at price 94 with marketing 10.9B yielded demand 5.65B and profit +69.6B. Q24 at price 94 with marketing 12.6B yielded demand 5.21B. High marketing correlates with strong demand at the optimal price gap.
+- If demand exceeds capacity by more than 1B for two consecutive quarters AND inventory is 0, reduce marketing to 80% of cap (saving ~2-3B/quarter) since demand is robustly above capacity.
+- If demand falls below capacity for two consecutive quarters, maintain 100% marketing and consider increasing gap to 3.5.
+
+**INVENTORY MANAGEMENT:**
+- If inventory exceeds 300M at quarter start: reduce production by 300M below capacity, increase gap to 4 for one quarter.
+- If inventory exceeds 600M at quarter start: reduce production by 500M below capacity, increase gap to 5 for one quarter, set marketing to 100% cap.
+- If inventory is 0 and demand exceeded capacity: maintain full capacity, target gap 3.
+- Inventory costs 0.406 VND/basket/quarter plus 3% decay. On 500M inventory, that's ~203M holding + 15M decay = ~218M/quarter. Not catastrophic but avoidable.
+
+**WHY THIS APPROACH:**
+The fundamental insight from Q21-Q24 is that demand is a function of the price gap relative to the market index, not an absolute price level. Q21 at price 96 with market index 96.96 (gap = 0.96) produced demand of only 3.64B — a catastrophic 1B shortfall. Q22 at price 94 with market index 96.99 (gap = 2.99) produced demand of 5.65B — 1B above capacity. Q23 at price 94 with market index 96.98 (gap = 2.98) produced demand of 4.29B — slightly below capacity. Q24 at price 94 with market index 97.35 (gap = 3.35) produced demand of 5.21B — above capacity.
+
+The pattern is clear: gap of ~3 produces demand of 4.3-5.6B (average ~5.0B), which fills capacity in most quarters. Gap of ~1 produces demand of ~3.6B, which is 1B below capacity and causes massive losses.
+
+By anchoring price to the market index minus 3, we automatically adapt to market conditions. If the market index rises to 99, we price at 96. If it falls to 95, we price at 92. The gap remains constant at 3, and demand should remain stable.
+
+The previous strategies (versions 13-15) tried fixed prices of 93-95 without tracking the market index. They failed because they didn't account for the market index's movement. Version 16 tracks the index dynamically.
+
+Marketing at 100% cap is justified because demand variability at the optimal gap is high (range of 1.3B between Q23 and Q22). We need maximum marketing stimulus to push demand toward the upper end of that range and ensure capacity is filled. The cost of marketing (~10-15B) is small relative to the profit at stake (+69.6B in Q22) and the loss from demand shortfalls (-91.5B in Q21).
+
+**RISK MITIGATION:**
+- The main risk is that the gap of 3 may not be sufficient if market conditions change. Monitor demand closely and adjust gap by ±0.5 based on whether demand fills capacity.
+- The secondary risk is that marketing at 100% cap may not be sustainable if revenue drops. The cap is 3% of last quarter's revenue, so if revenue drops, marketing drops proportionally — this is automatic and self-correcting.
+- The tertiary risk is inventory buildup if demand drops unexpectedly. The inventory management rules above handle this by reducing production and increasing the gap temporarily.

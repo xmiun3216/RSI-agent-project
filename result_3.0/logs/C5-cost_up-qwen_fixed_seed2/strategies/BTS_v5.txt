@@ -1,0 +1,22 @@
+STRATEGY:
+
+**Production:** Produce 5,500,000,000 baskets per quarter (approximately 75% of capacity K). This reduces the marginal cost of production from 95.36 VND/basket at full capacity to approximately 94.13 VND/basket, creating meaningful per-unit margins even at moderate prices. Do NOT produce at full capacity — the cost curve is too steep and leads to either unsold inventory or negative margins.
+
+**Pricing:** Set price at 101. At this price with 5.5B production, the margin is approximately 6.87 VND/basket. If demand exceeds 5.5B, do not raise price — instead hold at 101 and accept the capacity constraint. If demand drops below 4.5B, lower price to 99 in the next quarter. If demand is between 4.5B and 5.5B, hold price at 101.
+
+**Marketing:** Spend 5,000,000,000 VND per quarter on marketing (well below the 3% cap). Previous experiments showed that marketing at 19-22B VND/quarter consumed all gross margin without generating proportionally more demand. A moderate 5B spend should maintain reasonable demand while preserving profitability. If demand drops significantly below 4.5B for two consecutive quarters, increase marketing to 8B. If demand consistently exceeds 5.5B, consider reducing marketing to 3B.
+
+**Inventory management:** Never let inventory exceed 500M baskets. If inventory builds up, reduce production the following quarter to 4.5B to work through it. Holding costs (0.452/basket/quarter) and 3% loss per quarter make excess inventory very expensive.
+
+**Key principles:**
+- The firm has massive fixed costs (37.6B) plus interest (16.2B) = ~53.8B/quarter overhead. To break even, we need approximately 53.8B in gross margin. At 6.87/basket margin, we need ~7.8B baskets sold — which exceeds our reduced production. This means we will likely still lose money, but the goal is to MINIMIZE losses.
+- Producing less reduces both the per-unit cost AND avoids inventory holding losses. The trade-off is lower volume, but at full capacity the margin was so thin (1.64 at price 97, or negative at price 95) that volume didn't help.
+- Marketing at 20B+ was the single largest controllable cost and previous versions proved it doesn't pay for itself. Cut it aggressively.
+- Price 101 is above the market average (~98) but competitors like QNC sustain 102. We should be able to capture demand at 101 with moderate marketing, especially if we're not flooding the market with excess supply.
+
+**Quarterly decision rules:**
+1. If last quarter profit improved vs prior quarter, keep current settings.
+2. If demand was below 4.5B, reduce price by 1 point next quarter (floor at 97).
+3. If demand was above 5.5B and we sold all production, consider increasing production to 6.0B next quarter.
+4. If inventory exceeds 500M, cut production to 4.5B next quarter.
+5. Never produce above 6.5B baskets regardless of demand signals — the marginal cost becomes too high.

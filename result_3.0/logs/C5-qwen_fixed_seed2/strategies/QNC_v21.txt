@@ -1,0 +1,53 @@
+**Price Selection:**
+- Default price: 97. This price has generated the strongest profits historically (Q26: +46.1B, Q19: +54.2B) and sits only 0.3 points above the market average of ~96.7, keeping us competitive.
+- If demand drops below 4.5B at price 97 for two consecutive quarters, lower price to 96. A single weak quarter is noise — demand is volatile and one bad quarter does not justify a price change.
+- If demand exceeds 5.5B at price 97 for two consecutive quarters, test price 98. Do not test on a single strong quarter.
+- Never go below 96. At 96 with zero marketing, gross margin is 96 - 94.27 = 1.73 VND/basket at full capacity, which barely covers fixed costs. This is a floor, not a target.
+
+**Quantity Selection — Moving Average Rule:**
+- **Core rule: Produce min(K, 5-quarter moving average of observed demand).** This replaces the old demand-matching rule (produce = last quarter's demand), which failed because it systematically underproduces when demand is trending upward. In Q28, last quarter's demand was 4.24B, so we produced 4.24B — but actual demand was 6.34B, and we could only sell 4.47B (limited by inventory + production), missing 1.87B in potential sales. The moving average smooths out quarter-to-quarter volatility and tracks the underlying demand level more accurately.
+- **Calculation:** At the start of each quarter, compute the average of the last 5 quarters' observed demand. If fewer than 5 quarters of data are available, use the average of all available quarters. Produce that average, capped at capacity K.
+- **Current 5-quarter average (Q24–Q28):** (4.68 + 4.44 + 4.64 + 4.24 + 6.34) / 5 = 4.87B baskets. This is 93% of capacity and 15% above what the demand-matching rule would have produced (4.24B).
+- **Why not produce at full capacity?** Demand at price 97 has ranged from 4.24B to 6.34B over the last 5 quarters, averaging 4.87B. Full capacity (5.246B) is 7.7% above this average, which would create inventory in below-average demand quarters. The moving average captures the true demand level while avoiding systematic overproduction.
+- **Why not use last quarter's demand?** Demand is highly volatile (standard deviation ~0.8B around the mean). Last quarter's demand is a noisy predictor — it was 4.24B in Q27 but 6.34B in Q28, a 50% swing. The 5-quarter average is far more stable and predictive.
+- **Exception for inventory clearance:** If ending inventory from last quarter exceeds 200M baskets, reduce production by the inventory amount (but never below 0). This clears stock over 1-2 quarters.
+- **Exception for strong demand:** If last quarter's demand exceeded capacity K, produce at full capacity K. We cannot produce more than K, so we capture all we can.
+
+**Marketing Selection:**
+- Set marketing at 3,000,000,000 VND per quarter (3B). This is a significant increase from 1B, justified by the following analysis:
+  - Competitors spend far more: HT1 spends 5B, BTS spends 2B, SCJ spends 3B. Our 1B spend is the lowest among major firms.
+  - In Q28, demand was 6.34B at price 96 — 50% above the 5-quarter average. This suggests demand can be much higher when conditions are right. Higher marketing spend helps capture more of this demand.
+  - The marginal cost of marketing is 3B VND per quarter. At price 97, each additional basket sold generates 97 - 94 = 3 VND of margin (at high production levels). So 3B marketing needs to generate just 1B additional baskets sold to break even. Given that demand has been as high as 6.34B, the upside from increased marketing is substantial.
+  - Marketing at 3B is 0.6% of sales revenue, well within the 3% limit.
+- Only decrease marketing below 3B if demand drops below 4.0B AND price is already at 96. In that case, reduce to 1B as a diagnostic test.
+
+**Inventory Management:**
+- If ending inventory exceeds 200M baskets, cut production by the inventory amount next quarter (but never below 0).
+- Holding costs (0.446/basket) and 3% loss per quarter make inventory expensive. At 500M inventory, that's 223M VND holding + 15M VND lost product per quarter, plus the production cost of unsold baskets (~94 VND/basket × 500M = 47B wasted).
+- The moving average production rule should prevent inventory buildup in the first place, making this a fallback rather than a primary tool.
+
+**Quarterly Decision Logic:**
+1. Check last quarter's ending inventory. If > 200M, reduce production target by that amount.
+2. Compute the 5-quarter moving average of observed demand (or average of all available quarters if fewer than 5). Set production = min(K, moving average), adjusted down for inventory clearance if needed.
+3. If last quarter's demand exceeded capacity K, set production = K.
+4. Set price at 97. If demand was below 4.5B at 97 for two consecutive quarters, set price at 96. If demand exceeded 5.5B for two consecutive quarters, test 98.
+5. Set marketing = 3,000,000,000 VND.
+
+**Expected Financial Impact:**
+- With moving average production at ~4.87B and price 97:
+  - Revenue: 97 × 4.87B = 472.4B
+  - Production cost: 89.27 × 4.87B + 2.5 × 4.87B² / 5.246B ≈ 434.7B + 11.3B = 446.0B
+  - Fixed cost: 17.8B
+  - Marketing: 3.0B
+  - Holding cost: ~0 (no inventory if production matches demand)
+  - Gross profit: 472.4 - 446.0 - 17.8 - 3.0 = ~5.6B
+  - After interest (10.9B): ~-5.3B (loss, but much better than -39B disaster quarters)
+  - In strong demand quarters (5.5B+): profit could be 15-25B
+- The key improvement over demand-matching is capturing more demand in upward-trending quarters. In Q28, demand-matching would have produced 4.24B and missed 1.87B in sales. The moving average produces 4.87B, capturing 640M more baskets and generating ~1.9B additional revenue.
+- The key improvement over fixed production (versions 16-18) is adaptability. The moving average adjusts to demand trends over time, whereas fixed production at 4.8B or 95% capacity ignores demand signals entirely.
+
+**Key Principles:**
+1. Demand is volatile but has a stable underlying average (~4.87B over the last 5 quarters). The moving average captures this average while filtering out noise.
+2. The greatest risk is not low demand — it is systematic underproduction when demand trends upward. The moving average prevents this by tracking the trend rather than reacting to the last quarter's noise.
+3. Marketing at 3B is a modest investment that can significantly boost demand in strong quarters. The downside risk (3B lost if marketing has no effect) is small compared to the upside (capturing 1B+ additional baskets in high-demand quarters).
+4. Price at 97 remains optimal. It is competitive with the market average and has generated the highest profits historically.

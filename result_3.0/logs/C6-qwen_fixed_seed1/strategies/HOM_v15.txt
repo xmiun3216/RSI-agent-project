@@ -1,0 +1,63 @@
+---
+
+**STRATEGY (Version 13):**
+
+**PRICING RULE — LOCKED AT 98:**
+Price is set at 98.00 every quarter without exception. This price has been empirically validated across 20 quarters. At 97, demand was lower. At 99, demand collapsed. The demand cliff is between 98 and 99. Do NOT change price.
+
+**MARKETING RULE — ZERO ALWAYS:**
+Spend exactly 0 VND on marketing. Marketing has never been shown to increase demand sufficiently to justify its cost.
+
+**QUANTITY RULE — PATTERN-AWARE PRODUCTION:**
+
+The demand data shows a clear alternating high-low pattern:
+- Q14=3.97, Q15=3.90, Q16=3.82, Q17=4.49, Q18=3.89, Q19=4.58, Q20=4.32
+
+High quarters: ~4.3-4.6B. Low quarters: ~3.8-3.9B. The pattern is volatile but tends to alternate.
+
+**NEW PRODUCTION FORMULA:**
+
+1. Determine the most recent quarter's demand (call it D_last).
+2. Determine current inventory (call it I).
+3. Classify D_last as HIGH (≥4.2B) or LOW (<4.2B).
+4. Calculate target production:
+   - If I = 0 and D_last is HIGH: produce min(K, D_last + 200M)
+   - If I = 0 and D_last is LOW: produce min(K, D_last + 100M)
+   - If I > 0: produce max(0, D_last - I + 100M), capped at K
+5. Never produce more than K (4.64B).
+
+**WHY THIS DIFFERS FROM VERSION 8:**
+Version 8 uses a 2-quarter average. When demand alternates (e.g., Q19=4.58, Q20=4.32), the average is ~4.45B, which underproduces relative to the actual next-quarter demand. By using the most recent quarter directly as the anchor, we capture the current demand level more accurately. The buffer of 200M (when inventory is 0 and demand was high) captures unmet demand without risking large inventory buildup.
+
+**WHY THIS DOESN'T REPEAT VERSION 10 OR 11:**
+- Version 10 used last quarter's demand with only a 100M buffer and produced below demand when inventory >100M. This was too conservative — it lost 765M/quarter vs version 8.
+- Version 11 used last quarter's demand with a 100M buffer and a 300M inventory threshold. This lost 6.1B/quarter vs version 8.
+- The key difference here: we use a LARGER buffer (200M) when inventory is 0 and demand was high, because the data shows demand frequently exceeds production by 200-600M baskets. We only reduce production aggressively when inventory is already substantial (>200M).
+
+**INVENTORY MANAGEMENT:**
+- If inventory > 200M: produce max(0, D_last - I + 50M) to slowly clear inventory.
+- If inventory > 500M: produce max(0, D_last - I) — do not add to inventory at all.
+- Holding cost is 0.406/basket/quarter plus 3% decay, so excess inventory is costly but not catastrophic at moderate levels.
+
+**PROFIT MATH:**
+At price 98, production cost at 4.3B is approximately:
+- 81.26 × 4.3B + 2.5 × 4.3B² / 4.64B = 349.4B + 9.97B = 359.4B
+- Revenue at 4.3B sold: 98 × 4.3B = 421.4B
+- Gross margin: 421.4B - 359.4B = 62.0B
+- Fixed cost: 58.9B
+- Net profit: ~3.1B (before interest/tax)
+
+At 4.5B production with 4.5B sold:
+- Production cost: 81.26 × 4.5B + 2.5 × 4.5B² / 4.64B = 365.7B + 10.9B = 376.6B
+- Revenue: 98 × 4.5B = 441.0B
+- Gross margin: 64.4B
+- Fixed cost: 58.9B
+- Net profit: ~5.5B
+
+The margin is thin. Every basket of unsold inventory costs ~86 VND in production with zero revenue recovery. The priority is: sell what you produce, don't overproduce.
+
+**DEMAND MONITORING PROTOCOL:**
+Each quarter, record demand. Track whether it's HIGH or LOW. Use the most recent quarter as the primary anchor for production decisions. Do NOT average multiple quarters — the alternating pattern makes averages misleading.
+
+**SIMPLICITY PRINCIPLE:**
+Price 98, zero marketing, produce to match the most recent quarter's demand plus a small buffer. The buffer captures unmet demand (which has been 200-600M in recent quarters) without risking the catastrophic inventory buildup that destroyed profits in Q9-Q10.

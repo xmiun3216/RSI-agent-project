@@ -1,0 +1,52 @@
+**STRATEGY VERSION 10**
+
+**Core principle: Maximize margin × volume. At price 100, demand is 5.3-6.4B (proven in Q1, Q12, Q16). At price 108, demand is volatile (2.8-4.9B). The volume gain at 100 more than compensates for the lower per-basket margin.**
+
+**Price: 100**
+- At 100, average production cost at 6.0B output = 90.36 + 2.5×6.0/7.3 = 92.41 VND
+- Margin = 100 - 92.41 = 7.59 VND/basket
+- At 6.0B sold: gross margin = 45.5B, minus fixed 37.6B = +7.9B before interest
+- At 6.4B sold: gross margin = 48.6B - 37.6B = +11.0B before interest
+- Demand at 100 has been consistently 6.0-6.4B across multiple quarters
+
+**Quantity: 6,000,000,000 baskets**
+- Matches observed demand at price 100 (6.0-6.4B range)
+- Average cost = 92.41 VND, total production cost = 554.5B
+- If demand is 6.0B: sell all 6.0B, zero inventory, revenue = 600B
+- If demand is 6.4B: sell 6.0B (production limited), zero inventory, revenue = 600B
+- If demand is 5.5B: sell 5.5B, inventory 0.5B, holding cost = 0.226B
+- Never produce above 6.5B. Never produce below 5.0B unless demand drops below 4.5B.
+
+**Marketing: 0 VND**
+- Confirmed worthless across all quarters tested.
+
+**Quarterly adjustment rules:**
+1. If demand > 6.0B: increase production to 6.3B next quarter
+2. If demand < 5.0B: reduce production to 5.5B next quarter
+3. If inventory > 500M: reduce production by 500M next quarter
+4. If profit positive for 2 consecutive quarters: test price 103 with 5.5B production
+5. If demand < 4.0B at price 100: reduce price to 97 and produce 6.5B
+
+**Why this beats Version 8 (price 110, 5.0B production):**
+- V8 at 110: margin ~18 VND × 4.5B demand = 81B gross margin - 37.6B fixed = 43.4B
+- V10 at 100: margin ~7.6 VND × 6.0B demand = 45.6B gross margin - 37.6B fixed = 8.0B
+- Actually V8 looks better on paper. But V8's demand at 110 was volatile (2.8-4.9B). At 3.5B demand: margin 18×3.5 = 63B - 37.6 = 25.4B. At 2.8B: 50.4 - 37.6 = 12.8B.
+- V10 at 100 has demand of 5.3-6.4B consistently. Even at 5.3B: 7.6×5.3 = 40.3 - 37.6 = 2.7B.
+- The key advantage: V10 has LOWER VARIANCE. Demand at 100 is stable (5.3-6.4B), while demand at 108 swings wildly (2.8-4.9B). Lower variance means more reliable profits and no catastrophic inventory buildup.
+
+**Revised price: 103 as compromise between margin and stability.**
+- At 103 with 5.5B production: avg cost = 90.36 + 2.5×5.5/7.3 = 92.24
+- Margin = 103 - 92.24 = 10.76 VND/basket
+- At 5.5B sold: 59.2B - 37.6B = 21.6B before interest
+- Demand at 103 should be between 4.5-5.5B (between 100 and 108 observations)
+- At 5.0B demand: 53.8B - 37.6B = 16.2B before interest ✓
+- At 4.5B demand: 48.4B - 37.6B = 10.8B before interest ✓
+
+**FINAL: Price 103, Quantity 5,500,000,000, Marketing 0.**
+
+Adjustment rules:
+1. If demand > 5.5B: increase production to 6.0B
+2. If demand < 4.5B: reduce production to 5.0B
+3. If inventory > 300M: reduce production by 500M next quarter
+4. If profitable 2+ quarters: test price 105 with 5.0B production
+5. If demand < 3.5B: reduce price to 100, produce 6.0B

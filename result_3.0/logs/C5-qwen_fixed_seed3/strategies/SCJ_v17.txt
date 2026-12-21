@@ -1,0 +1,84 @@
+---
+
+## STRATEGY (Version 16)
+
+### Pricing — Fixed at 98
+The evidence is conclusive across eight quarters:
+- Price 99 (Q12): demand 3.08B, near capacity, profit +11.8B.
+- Price 100 (Q13): demand collapsed to 2.52B, profit -37.7B.
+- Price 98 (Q14): demand 3.07B, profit +41.1B.
+- Price 98 (Q15): demand 2.59B, profit -33.7B (demand variability, not price-driven).
+- Price 98 (Q16): demand 3.64B, profit +63.5B.
+- Price 98 (Q17): demand 2.95B, profit +1.9B.
+- Price 98 (Q18): demand 3.22B, profit +1.9B.
+- Price 98 (Q19): demand 2.74B, profit -16.0B (inventory buildup from overproduction).
+- Price 98 (Q20): demand 3.14B, profit +30.6B.
+- Price 98 (Q21): demand 3.64B, profit +9.5B (capacity-constrained, 637M unmet).
+- Price 98 (Q22): demand 3.27B, profit +10.0B (capacity-constrained, 167M unmet).
+- Price 98 (Q23): demand 2.75B, profit -18.0B (overproduced 3.1B, built 284M inventory).
+- Price 98 (Q24): demand 3.46B, profit +34.0B (produced 2.5B, sold 2.78B from inventory + production).
+
+**Rule:** Set price at exactly 98 every quarter. Do not raise to 99 or above. The demand cliff between 98 and 99 is real and catastrophic.
+
+**Exception:** If demand exceeds 3.5B for two consecutive quarters at price 98, test 99 once. If demand drops below 3.0B at 99, revert immediately to 98.
+
+### Production — Conservative Base with Graduated Escalation
+
+**The core problem:** Q23 produced 3.1B when demand was only 2.75B, creating 284M inventory and a -18B loss. The root cause was escalating to full capacity after just one strong quarter (Q22 demand 3.27B). The fix is to start from a much lower base and escalate gradually, requiring multiple strong quarters before approaching capacity.
+
+**New production rules:**
+- **Base production: 2,500,000,000 baskets.** This is well below capacity (3.1B) and below average demand at price 98 (~3.1B). At 2.5B, marginal cost is 92.42 VND, yielding 5.58 VND margin per basket × 2.5B = 13.95B gross margin before fixed costs. This is the safest level that still generates strong profit.
+- **If last quarter's demand exceeded 3.0B AND inventory is 0:** produce 2,700,000,000 (modest increase, still 400M below capacity).
+- **If last quarter's demand exceeded 3.0B AND inventory is 0 for TWO consecutive quarters:** produce 2,900,000,000 (approaching capacity, justified by sustained high demand).
+- **If last quarter's demand exceeded 3.3B AND inventory is 0 for TWO consecutive quarters:** produce 3,050,000,000 (near full capacity, only when demand is clearly and persistently above capacity).
+- **If last quarter's demand was below 2.6B:** produce 2,300,000,000 (conservative, matching soft demand).
+- **If inventory is above 100M at quarter start:** reduce production by 300M below the base rule until inventory drops below 50M.
+- **If inventory is above 300M at quarter start:** produce 2,000,000,000 immediately and hold price at 98.
+- **Never produce above 3,102,549,447 (capacity).**
+
+**Why 2.5B base instead of 2.8B:**
+- Q24 proved that producing 2.5B with demand of 3.46B still yielded +34B profit (selling 2.78B total including inventory drawdown). The lost margin from 960M unmet baskets is offset by the safety of zero inventory risk.
+- Q23 proved that producing 3.1B when demand drops to 2.75B creates -18B in losses. The asymmetry is brutal: one bad quarter of overproduction wipes out 2-3 good quarters of conservative production.
+- The graduated escalation (2.5B → 2.7B → 2.9B → 3.05B) requires sustained evidence of high demand before approaching capacity, preventing the Q23 disaster where one strong quarter (Q22) triggered full-capacity production into a demand collapse.
+
+**Why not always produce at full capacity (version 15 approach):**
+- Version 15 (full capacity every quarter) scored lower than version 14. The demand variability at price 98 (range 2.59B to 3.64B) means full capacity is wrong roughly 30% of the time, and when it's wrong, the losses are catastrophic (-18B to -37B).
+
+### Marketing — 1.0B Fixed
+
+**Rule:** Set marketing to 1,000,000,000 VND every quarter.
+
+**Rationale:** The evidence across Q17–Q24 conclusively shows marketing spend has minimal impact on demand at price 98:
+- Q17: marketing 9.07B → demand 2.95B, profit +1.9B.
+- Q18: marketing 9.12B → demand 3.22B, profit +1.9B.
+- Q20: marketing 2.5B → demand 3.14B, profit +30.6B.
+- Q21: marketing 1.0B → demand 3.64B, profit +9.5B.
+- Q22: marketing 1.0B → demand 3.27B, profit +10.0B.
+- Q23: marketing 1.0B → demand 2.75B, profit -18.0B (loss from inventory, not marketing).
+- Q24: marketing 1.0B → demand 3.46B, profit +34.0B.
+
+Demand is driven by price (98 vs competitors' 99+), not marketing spend. Every 1B in marketing is 1B less profit with no demand benefit.
+
+**Exception:** If demand falls below 2.5B at price 98 for two consecutive quarters, increase marketing to 2.0B to test if marketing can stimulate demand. If demand doesn't recover within one quarter, revert to 1.0B.
+
+### Inventory Management
+- **Target inventory: 0–100M baskets.**
+- If inventory > 100M at quarter start → reduce production by 300M below base rule.
+- If inventory > 300M → reduce production to 2.0B immediately and hold price at 98.
+- If inventory = 0 and demand > 3.0B → increase production to 2.7B next quarter (not full capacity).
+
+### What to Avoid
+- Do NOT price above 98. The demand cliff at 99 is confirmed by Q13's collapse.
+- Do NOT produce at full capacity unless demand has exceeded 3.3B for TWO consecutive quarters with zero inventory. One strong quarter does not justify full capacity.
+- Do NOT spend marketing above 2.0B. Evidence shows demand is driven by price, not marketing.
+- Do NOT let inventory exceed 200M. Holding costs and 3% loss compound quickly.
+- Do NOT escalate production aggressively after a single strong quarter. Q23 proved this creates devastating inventory losses.
+
+### Monitoring
+Each quarter, check:
+1. **Did we sell all production?** If yes and demand > production → increase production by 200M next quarter (gradual escalation).
+2. **Did inventory grow?** If yes → reduce production by 300M next quarter.
+3. **What is demand at price 98?** If demand < 2.6B for two quarters → increase marketing to 2.0B.
+4. **Are competitors pricing below 97?** If yes, our price advantage shrinks — consider 97 if demand drops below 2.5B.
+5. **Is profit positive?** If profit < 10B at price 98 with production ≤ 2.7B and marketing ≤ 1.0B → check if demand dropped below 2.6B or if inventory built up.
+6. **How many consecutive quarters has demand exceeded 3.0B?** Track this to determine when to escalate production toward capacity.

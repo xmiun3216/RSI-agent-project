@@ -1,0 +1,23 @@
+STRATEGY:
+
+PRICE: Set price dynamically based on the market price index (MPI) reported each quarter. The default price is 95.5. Each quarter, compute:
+- If MPI ≥ 97.0: price = MPI − 0.5
+- If MPI is 96.0–96.99: price = 95.5
+- If MPI < 96.0: price = MPI − 1.0
+
+This ensures we are always 0.5–1.0 points BELOW the market average, making us the most price-competitive firm. The Q16 data proves this works: at price 95.5 with MPI at 96.56, demand was 8.18B — far exceeding our capacity — and profit was +248B. At price 97 (Q13–Q15), demand was volatile and collapsed when competitors undercut us. Being the price leader (lowest) is more valuable than a 1.5-point margin premium because it guarantees demand exceeds capacity, allowing us to sell every basket produced at near-full margin.
+
+QUANTITY: Produce at full capacity 7,305,596,075 baskets every quarter. At price 95.5, marginal cost at full capacity is 95.36, giving a margin of only 0.14 VND/basket — but this is irrelevant because demand at 95.5 consistently exceeds 8B (Q16 proved this). The real profit driver is that we sell ALL production plus any inventory carryover at a price that guarantees maximum volume. If inventory exceeds 1.5B at quarter end, reduce next quarter's production by 500M to clear stock. Never let inventory exceed 2B.
+
+MARKETING: Spend 3,000,000,000 VND per quarter. This is the level used in Q16 which produced +248B profit. At 3B, marketing helps maintain demand stability without destroying margins. Do NOT exceed 3B under any circumstances. Do NOT reduce below 2B — the marginal demand boost from 3B vs 2B is worth far more than the 1B cost when demand is already near capacity.
+
+ADAPTIVE RULES:
+- If demand exceeds 8B for two consecutive quarters at current price, raise price by 0.5 (but never above MPI − 0.3).
+- If demand drops below 6B for two consecutive quarters, lower price by 1.0.
+- If inventory exceeds 1.5B at quarter end, reduce next quarter's production by 500M.
+- If inventory exceeds 3B at quarter end, reduce next quarter's production by 1.5B and lower price by 1.0.
+- If profit is negative for two consecutive quarters despite these settings, lower price by 1.5 and increase marketing to 4B.
+- Never spend more than 4B on marketing in any quarter.
+- Never set price above 97 under any circumstances.
+
+RATIONALE: The fundamental insight from Q13–Q16 is that demand is extremely price-sensitive relative to competitors. When we priced at 97 while competitors averaged 96, demand collapsed from 8.4B to 4.6B over three quarters. When we dropped to 95.5 (below all competitors), demand exploded to 8.2B and profit was +248B. The profit function is highly nonlinear: at 95.5 we sell 8B+ baskets (clearing capacity and inventory), while at 97 we might sell 4.6B or 8.4B depending on competitor actions. The expected value strongly favors the lower price because: (1) it guarantees demand exceeds capacity, eliminating inventory risk; (2) the 1.5-point price reduction costs ~11B in lost revenue per basket but the 3.5B additional baskets sold (8B vs 4.6B) generate 333B in additional revenue; (3) inventory holding costs and 3% quarterly loss are eliminated. Even though per-unit margin at 95.5 is thin (0.14 at full capacity), the volume guarantee means we always sell everything we produce, and the profit from Q16 (+248B) demonstrates the strategy works spectacularly when we undercut the market.

@@ -12,6 +12,14 @@ Cách cài đặt luật:
 - Bản được giữ (accepted) thì Claude viết lại từ chính bản đó; bản viết lại chạy chu kỳ sau.
 - Sau chu kỳ cuối (end_t >= T) chỉ ghi grade, không gọi Claude (bản viết lại không còn kỳ nào để chạy).
 
+Luật mới (nhóm chốt 16/12/2026 theo REVIEW_GD23_RUN.md, mục A2; cfg.PARAMS):
+- rsi_grade = "relative_small_mean": grade = LN TB của hãng − LN TB của 1 DN nhỏ cùng chu kỳ, trong cùng run
+  (runner ghi cột small_mean_profit vào history). Bỏ được cú sốc chung (mùa vụ, nhiễu cầu cả thị trường).
+- rsi_rule = "rewrite_from_best": best_grade = TB grade các lần chạy của bản tốt nhất (không lấy max);
+  bản mới có grade < best_grade thì bị loại và Claude viết NGAY bản khác từ bản tốt nhất (không có chu kỳ
+  chạy lại); bản mới có grade >= best_grade thì thành bản tốt nhất và Claude viết tiếp từ nó.
+  Cách cũ ("mean_profit_cycle", "revert_to_best") vẫn giữ để so sánh.
+
 Khởi tạo: RSIAgent(fp, mkt, *, log_dir=None, mock=False, client=None, claude_client=None).
   claude_client(prompt) -> {"text", "tokens_in", "tokens_out", "model"}; thay cho API Claude thật (dùng khi test).
   None và mock=False: tự tạo client Claude từ cfg.LLM (khóa lấy từ biến môi trường cfg.LLM["claude_key_env"]).
@@ -28,11 +36,13 @@ import config as cfg
 from llm_agent import StaticLLMAgent, _fmt, append_jsonl, make_claude_client
 
 OUTER_TOKENS = {"<<VERSION>>", "<<STRATEGY>>", "<<START_T>>", "<<END_T>>", "<<RESULTS>>",
-                "<<GRADE>>", "<<BEST_VERSION>>", "<<BEST_GRADE>>"}
+                "<<GRADE>>", "<<BEST_VERSION>>", "<<BEST_GRADE>>", "<<GRADE_DEF>>", "<<NOTE>>"}
+GRADES = ("mean_profit_cycle", "relative_small_mean")
+RULES = ("revert_to_best", "rewrite_from_best")
 REQUIRED_IN_STRATEGY = ("price", "quantity", "marketing", "PLANS", "INSIGHTS", "JSON")
 BAD_STOP = ("max_tokens", "refusal")       # stop_reason của Claude khiến chiến lược không dùng được
 LOG_FIELDS = ("firm_id", "cycle", "version", "grade", "best_version", "best_grade",
-              "accepted", "next_version", "strategy_path", "start_t", "end_t")
+              "accepted", "next_version", "rewrite_base", "strategy_path", "start_t", "end_t")
 
 
 def _as_rows(history) -> list[dict]:
@@ -67,14 +77,15 @@ class RSIAgent(StaticLLMAgent):
     kind = "llm_rsi"
 
     def __init__(self, fp, mkt, *, log_dir=None, mock: bool = False, client=None, claude_client=None):
-        if cfg.PARAMS["rsi_grade"] != "mean_profit_cycle" or cfg.PARAMS["rsi_rule"] != "revert_to_best":
-            raise NotImplementedError("RSIAgent chỉ cài rsi_grade='mean_profit_cycle', rsi_rule='revert_to_best'")
+        if cfg.PARAMS["rsi_grade"] not in GRADES or cfg.PARAMS["rsi_rule"] not in RULES:
+            raise NotImplementedError(f"RSIAgent chỉ cài rsi_grade trong {GRADES}, rsi_rule trong {RULES}")
         super().__init__(fp, mkt, log_dir=log_dir, mock=mock, client=client)
         self.claude_client = claude_client
         self.versions: dict[int, str] = {0: self.strategy}      # v0 = base_strategy.txt (đã điền biên)
         self.version = 0                                         # bản đang chạy
         self.best_version: int | None = None
         self.best_grade: float | None = None
+        self.grades: dict[int, list[float]] = {}                 # mọi grade của từng bản (rewrite_from_best lấy TB)
         self.cycle = 0
         self.rsi_log: list[dict] = []
         self._s1 = False                                         # đã thấy đối thủ trong obs => S1
@@ -98,14 +109,31 @@ class RSIAgent(StaticLLMAgent):
 
     # ---- vòng ngoài
     def grade(self, history) -> float:
-        """CT9: grade = lợi nhuận trung bình của chu kỳ (rsi_grade = mean_profit_cycle)."""
+        """CT9: grade = lợi nhuận TB của chu kỳ (mean_profit_cycle), trừ thêm LN TB của 1 DN nhỏ cùng chu kỳ
+        nếu rsi_grade = relative_small_mean (cột small_mean_profit do runner ghi)."""
         rows = _as_rows(history)
         if not rows:
             raise ValueError("history rỗng")
-        return float(sum(float(r["profit"]) for r in rows) / len(rows))
+        g = sum(float(r["profit"]) for r in rows) / len(rows)
+        if cfg.PARAMS["rsi_grade"] == "relative_small_mean":
+            if any("small_mean_profit" not in r for r in rows):
+                raise KeyError("rsi_grade = relative_small_mean cần cột small_mean_profit trong history")
+            g -= sum(float(r["small_mean_profit"]) for r in rows) / len(rows)
+        return float(g)
 
     def accept_or_rollback(self, version: int, grade: float) -> bool:
-        """CT9: cập nhật bản tốt nhất. True = giữ; False = loại (chu kỳ sau quay về best_version)."""
+        """CT9: cập nhật bản tốt nhất. True = giữ; False = loại.
+        revert_to_best: chạy lại bản tốt nhất lấy max; rewrite_from_best: lấy TB các lần chạy."""
+        self.grades.setdefault(version, []).append(grade)
+        if cfg.PARAMS["rsi_rule"] == "rewrite_from_best":
+            if self.best_version is None or version == self.best_version:
+                self.best_version = version
+                self.best_grade = sum(self.grades[version]) / len(self.grades[version])
+                return True
+            if grade >= self.best_grade:
+                self.best_version, self.best_grade = version, grade
+                return True
+            return False
         if self.best_version is None:
             self.best_version, self.best_grade = version, grade
             return True
@@ -117,22 +145,37 @@ class RSIAgent(StaticLLMAgent):
             return True
         return False
 
-    def _build_outer_prompt(self, rows, version, grade, start_t, end_t) -> str:
+    def _build_outer_prompt(self, rows, version, grade, start_t, end_t, base=None) -> str:
+        """base = bản đưa cho Claude viết lại (mặc định = bản vừa chạy). Khác bản vừa chạy khi bản đó bị loại
+        (rewrite_from_best): Claude thấy bản tốt nhất, kèm kết quả và grade của bản vừa thua."""
         tpl = (Path(cfg.PROMPTS_DIR) / "rsi_outer.txt").read_text(encoding="utf-8")
         assert set(re.findall(r"<<[A-Z_]+>>", tpl)) <= OUTER_TOKENS, "rsi_outer.txt có token lạ"
         idx_key = "P_bar" if self._s1 else "P_tilde"        # đúng chỉ số giá agent thấy (CT20)
+        base = version if base is None else base
         lines = [f"Quarter {int(r['t'])}: price {_fmt(r['price'], 2)}; produced {_fmt(r['quantity'])}; "
-                 f"marketing {_fmt(r['marketing'])}; sold {_fmt(r['B'])}; inventory {_fmt(r['I'])}; "
+                 f"marketing {_fmt(r['marketing'])}; demand {_fmt(r.get('D'))}; sold {_fmt(r['B'])}; "
+                 f"inventory {_fmt(r['I'])}; "
                  f"profit {_fmt(r['profit'])}; equity {_fmt(r['equity'])}; "
                  f"market price index {_fmt(r.get(idx_key), 2)}; total market sales {_fmt(r.get('Q'))}"
                  for r in rows]
+        if cfg.PARAMS["rsi_grade"] == "relative_small_mean":
+            gdef = ("average profit per quarter of your firm minus the average profit per quarter of one "
+                    "typical small firm in the same market and the same quarters (VND); this removes market-wide "
+                    "ups and downs such as seasons")
+        else:
+            gdef = "average profit per quarter, VND"
+        note = "" if base == version else (
+            f"The results above come from version {version}, which scored below the best version so far "
+            f"(version {base}). The strategy shown at the top is version {base}: write an improved version of it, "
+            f"using what the results of version {version} tell you.")
         text = tpl
-        for tok, val in (("<<VERSION>>", str(version)), ("<<START_T>>", str(start_t)),
+        for tok, val in (("<<VERSION>>", str(base)), ("<<START_T>>", str(start_t)),
                          ("<<END_T>>", str(end_t)), ("<<GRADE>>", _fmt(grade)),
-                         ("<<BEST_VERSION>>", str(self.best_version)), ("<<BEST_GRADE>>", _fmt(self.best_grade))):
+                         ("<<BEST_VERSION>>", str(self.best_version)), ("<<BEST_GRADE>>", _fmt(self.best_grade)),
+                         ("<<GRADE_DEF>>", gdef), ("<<NOTE>>", note)):
             text = text.replace(tok, val)
         # chiến lược và kết quả thay sau cùng để nội dung của chúng không bị coi là token
-        return text.replace("<<STRATEGY>>", self.versions[version]).replace("<<RESULTS>>", "\n".join(lines))
+        return text.replace("<<STRATEGY>>", self.versions[base]).replace("<<RESULTS>>", "\n".join(lines))
 
     def call_claude(self, prompt: str) -> dict:
         """CT23: gọi Claude viết chiến lược mới. Trả {"text", "tokens_in", "tokens_out", "model"}."""
@@ -177,11 +220,13 @@ class RSIAgent(StaticLLMAgent):
         self.cycle += 1
         accepted = self.accept_or_rollback(ran, grade)
         gone = self.exited or not bool(rows[-1].get("active", True))   # CT10: hãng đã rời thị trường
+        rewrite_base = None
         if end_t >= cfg.T or gone:
             next_version = None                                    # không còn kỳ nào (hoặc hãng đã rời) để chạy bản mới
-        elif accepted:
-            self._outer_base = ran
-            text = self._rewrite(self._build_outer_prompt(rows, ran, grade, start_t, end_t), end_t)
+        elif accepted or cfg.PARAMS["rsi_rule"] == "rewrite_from_best":
+            base = ran if accepted else self.best_version          # bị loại: viết ngay từ bản tốt nhất
+            self._outer_base = rewrite_base = base
+            text = self._rewrite(self._build_outer_prompt(rows, ran, grade, start_t, end_t, base), end_t)
             next_version = max(self.versions) + 1
             self.versions[next_version] = text
             self._write_strategy(next_version)
@@ -192,6 +237,7 @@ class RSIAgent(StaticLLMAgent):
         rec = {"firm_id": self.fp.id, "cycle": self.cycle, "version": ran, "grade": grade,
                "best_version": self.best_version, "best_grade": self.best_grade,
                "accepted": accepted, "next_version": next_version,
+               "rewrite_base": rewrite_base,
                "strategy_path": self._strategy_path(ran), "start_t": start_t, "end_t": end_t}
         self.rsi_log.append(rec)
         if self.log_dir is not None:
@@ -212,7 +258,8 @@ def _cycle(t0, profits):
     return [_row(t0 + i, p) for i, p in enumerate(profits)]
 
 
-def _selftest():
+def _selftest_old():
+    """Luật cũ (mean_profit_cycle, revert_to_best, T = 20): giữ để chắc cách cũ vẫn đúng."""
     import json
     import tempfile
     import numpy as np
@@ -345,7 +392,8 @@ def _selftest():
                              equity=out["equity"][0], P_bar=out["P_bar"], P_tilde=out["P_tilde"], Q=out["Q"]))
             if t % cfg.PARAMS["rsi_cycle"] == 0 and t < cfg.T:
                 agent.end_of_cycle(hist[-cfg.PARAMS["rsi_cycle"]:])
-        return _simulate(lambda f, m: RSIAgent(f, m, log_dir=d, mock=True), scen, seed, on_period=on_period)
+        return _simulate(lambda f, m: RSIAgent(f, m, log_dir=d, mock=True), scen, seed, n_periods=cfg.T,
+                         on_period=on_period)
 
     for scen in ("S1", "S2"):
         base, _ = _simulate(lambda f, m: MainFirmDummy(f, m), scen, seed=7)
@@ -389,7 +437,76 @@ def _selftest():
         pass
     finally:
         cfg.PARAMS["rsi_rule"] = old
-    print("PASS rsi_loop.py  (grade 102,5; giữ/loại/quay về bản tốt nhất; log; định dạng; 20 kỳ S1/S2)")
+
+
+class _Params:
+    """Tạm đổi cfg.PARAMS / cfg.T trong lúc tự kiểm tra."""
+    def __init__(self, T=None, **kw):
+        self.T, self.kw = T, kw
+
+    def __enter__(self):
+        self.old = ({k: cfg.PARAMS[k] for k in self.kw}, cfg.T)
+        cfg.PARAMS.update(self.kw)
+        if self.T is not None:
+            cfg.T = self.T
+
+    def __exit__(self, *a):
+        cfg.PARAMS.update(self.old[0])
+        cfg.T = self.old[1]
+
+
+def _selftest_new():
+    """Luật nhóm chốt 16/12/2026: grade tương đối, TB thay max, bản thua thì viết ngay từ bản tốt nhất."""
+    import json
+    import tempfile
+    import calibration
+    firms, mkt, _ = calibration.calibrate()
+    fp = firms[0]
+    jl = lambda p: [json.loads(l) for l in open(p, encoding="utf-8")]
+    rel = lambda t0, prof, small: [dict(r, small_mean_profit=small) for r in _cycle(t0, prof)]
+    with _Params(rsi_grade="relative_small_mean", rsi_rule="rewrite_from_best"):
+        ag = RSIAgent(fp, mkt, mock=True)
+        assert ag.grade(rel(1, [101, 102, 103, 104], 2.5)) == 100.0          # 102,5 − 2,5
+        try:
+            ag.grade(_cycle(1, [1, 2, 3, 4]))                                 # thiếu small_mean_profit
+            raise AssertionError
+        except KeyError:
+            pass
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            ag = RSIAgent(fp, mkt, log_dir=d, mock=True)
+            # năm tốt cho cả thị trường: LN cao nhưng DN nhỏ cũng cao -> grade tương đối không bị đội
+            r1 = ag.end_of_cycle(rel(1, [100] * 4, 0))       # v0 = 100 -> best, viết v1 từ v0
+            assert (r1["accepted"], r1["next_version"], r1["rewrite_base"], r1["best_grade"]) == (True, 1, 0, 100.0)
+            r2 = ag.end_of_cycle(rel(5, [190] * 4, 100))     # v1 = 90 < 100 -> loại, viết NGAY v2 từ v0
+            assert (r2["version"], r2["accepted"], r2["next_version"], r2["rewrite_base"], r2["best_version"]) \
+                == (1, False, 2, 0, 0)
+            assert ag.version == 2 and (d / "strategies/HT1_v2.txt").exists()
+            pr = jl(d / "llm_calls.jsonl")[-1]["prompt"]
+            assert "version 1, which scored below" in pr and "CURRENT STRATEGY (version 0)" in pr
+            assert "typical small firm" in pr and ag.versions[0] in pr and "<<" not in pr
+            r3 = ag.end_of_cycle(rel(9, [130] * 4, 20))      # v2 = 110 >= 100 -> best, viết v3 từ v2
+            assert (r3["accepted"], r3["best_version"], r3["best_grade"], r3["rewrite_base"]) == (True, 2, 110.0, 2)
+            # TB thay max: nếu bản tốt nhất chạy lại, best_grade = TB các lần chạy
+            ag2 = RSIAgent(fp, mkt, mock=True)
+            ag2.accept_or_rollback(0, 100.0)
+            ag2.accept_or_rollback(0, 60.0)
+            assert ag2.best_grade == 80.0
+            # mỗi chu kỳ đều có bản mới: không có chu kỳ chạy lại
+            log = jl(d / "rsi_log.jsonl")
+            assert [r["version"] for r in log] == [0, 1, 2] and [r["next_version"] for r in log] == [1, 2, 3]
+            assert [tuple(r) for r in log] == [LOG_FIELDS] * 3
+            # chu kỳ có end_t >= T: chỉ chấm, không viết
+            r = ag.end_of_cycle(rel(cfg.T - 3, [1] * 4, 0))
+            assert r["next_version"] is None and r["rewrite_base"] is None
+
+
+def _selftest():
+    with _Params(T=20, rsi_grade="mean_profit_cycle", rsi_rule="revert_to_best"):
+        _selftest_old()
+    _selftest_new()
+    print("PASS rsi_loop.py  (luật cũ: grade 102,5, quay về bản tốt nhất, 20 kỳ S1/S2; "
+          "luật mới: grade tương đối, TB thay max, bản thua thì viết ngay từ bản tốt nhất)")
 
 
 if __name__ == "__main__":

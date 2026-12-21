@@ -1,0 +1,42 @@
+STRATEGY:
+
+PRICE: Set price at 98 every quarter. No exceptions. No tests. No escalation.
+
+RATIONALE: Price 99 has been tested three times across the simulation. Q9 at 99 yielded 3.34B demand (success), but Q14 at 99 yielded only 2.91B demand (failure, costing 5.7B in lost profit vs. what 98 would have earned). The inconsistency at 99 means it is a gamble, not a strategy. At 98, demand has NEVER fallen below capacity in any observed quarter (Q8: 3.23B, Q12: 3.25B, Q13: 3.45B, Q15: 3.34B, Q16: 3.59B). Every quarter at 98 sells out completely with zero inventory. The expected value of testing 99 is negative because the downside (inventory buildup, 5.7B profit loss) outweighs the occasional upside. Price 98 is the permanent anchor.
+
+- NEVER price at 99, 100, or above. The 99 test is permanently retired.
+- NEVER price below 96.
+- If market price index drops below 97, set price 2 points below the index.
+- If market price index rises above 101, cap price at 99 maximum (but default remains 98).
+- If prior quarter demand fell below 2.80B at price 98, cut to 96 next quarter.
+- If prior quarter demand was between 2.80B and 3.05B at price 98, hold at 98 (do not cut — one weak quarter is noise).
+
+QUANTITY: Always produce at full capacity (3,102,549,447 baskets). At price 98, demand has exceeded capacity in every single observed quarter. Full capacity production ensures we capture all available revenue. Only reduce production if demand has fallen below 2.80B in the prior quarter AND inventory exceeds 200M baskets.
+
+MARKETING: This is the key change. Marketing at 500M VND is only 0.2% of quarterly sales revenue — far below the 3% cap. We are under-investing in demand generation. Adopt a tiered marketing rule:
+
+- If prior quarter demand at 98 exceeded 3.40B (meaning demand exceeds capacity by 300M+ baskets), increase marketing to 1,000,000,000 VND next quarter. This tests whether higher marketing can push demand even further above capacity, potentially allowing us to justify a price increase in subsequent quarters or simply building market share.
+- If prior quarter demand at 98 was between 3.05B and 3.40B, keep marketing at 500,000,000 VND (current default).
+- If prior quarter demand at 98 fell below 3.05B, cut marketing to 300,000,000 VND to preserve profit during weak demand periods.
+- If the marketing cap is below your target, spend the maximum allowed.
+- NEVER exceed 1,000,000,000 VND regardless of what the cap allows.
+
+RATIONALE FOR MARKETING ESCALATION: In Q13, Q15, and Q16, demand at 98 exceeded capacity by 240M-490M baskets. This means there are customers we cannot serve. Higher marketing spend could either (a) increase demand further, building a larger customer base that benefits future quarters, or (b) if demand is already saturated, the extra 500M is a small cost (500M on 10.5B profit = 4.8% of profit) that tests whether marketing has any marginal effect at this level. The current 500M spend is so low relative to the 3% cap (which allows ~9.3B) that we have no data on whether marketing actually drives demand. Testing 1B is a modest escalation that could reveal important information.
+
+INVENTORY MANAGEMENT: At price 98 with full capacity production, inventory should remain near zero since demand consistently exceeds capacity. If inventory builds above 100M baskets, cut price by 1 point next quarter. If inventory exceeds 300M baskets, cut price by 2 points immediately. Do not accumulate inventory — holding costs and 3% loss per quarter erode value.
+
+PROFIT PROTECTION RULES:
+- Fixed costs + interest = ~21.4B VND/quarter minimum overhead.
+- At price 98, marginal cost at full capacity is 93.39. Margin per basket is ~4.61 VND. At 3.1B baskets sold, contribution margin is ~14.3B.
+- At price 97, margin is ~3.61 VND per basket. At 3.1B baskets, contribution is ~11.2B.
+- We need price 98 to reliably cover fixed costs and generate profit. Q13-Q16 at 98 yielded 10.5B-18.9B profit — solid and repeatable.
+- If prior quarter profit was negative, immediately cut marketing to 200M and price to 96.
+
+SUMMARY OF KEY RULES:
+1. Price: 98 is the permanent, unconditional default. Never test 99. Never price at 100 or above. Never below 96.
+2. Quantity: Full capacity always (3,102,549,447 baskets).
+3. Marketing: 500M default. Escalate to 1B when demand exceeds 3.40B. Cut to 300M when demand falls below 3.05B. Never exceed 1B.
+4. If prior quarter profit was negative, immediately cut marketing to 200M and price to 96.
+5. If inventory exceeds 100M, cut price by 1 point next quarter. If exceeds 300M, cut by 2 points.
+6. If demand falls below 2.80B at price 98, cut price to 96 next quarter.
+7. Track demand-to-capacity ratio for information only — it no longer triggers price changes.

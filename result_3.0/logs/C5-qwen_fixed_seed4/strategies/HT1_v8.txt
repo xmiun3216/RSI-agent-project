@@ -1,0 +1,17 @@
+STRATEGY:
+
+PRICE: Set price at 95 every quarter. This is the critical improvement. At 96, demand was volatile: 22.0B in Q10 (exceeding capacity), 18.9B in Q11 (below capacity, causing -68B loss), and 19.6B in Q12 (still below capacity). The problem is that at 96, demand sometimes falls below the 20.25B capacity, forcing the firm to produce baskets that don't sell, incurring holding costs and 3% inventory losses while still paying full production costs. At 95, the margin per basket is ~4.77 VND (95 - 90.23 marginal cost at full capacity), which is thinner but positive for every basket. More importantly, the lower price should push demand consistently above 20.25B capacity, ensuring all produced baskets sell immediately with zero inventory buildup. The Q10 evidence shows that when demand exceeds capacity, the firm is highly profitable (+247B). The goal is to make that the norm, not the exception.
+
+QUANTITY: Produce at full capacity (20250967164 baskets) every quarter. At price 95 with demand exceeding capacity, every basket sells at a positive margin (~4.77 VND). No inventory accumulates, eliminating holding costs and 3% loss.
+
+MARKETING: Set marketing at 10,000,000,000 VND (10B) per quarter. This level has been tested and works — it is not the primary driver of demand fluctuations. The demand swings between Q10-Q12 at price 96 were likely caused by competitor pricing adjustments and market dynamics, not marketing levels. Keep marketing stable at 10B to isolate the price effect.
+
+ADAPTIVE RULES:
+- If demand at price 95 with 10B marketing exceeds 22B (well above capacity), raise price to 96. The extra margin per basket at 96 is worth ~1B more per quarter if demand still exceeds capacity.
+- If demand at price 95 drops below 19B, reduce price to 94. At 94, margin is ~3.77/basket but demand should be substantially higher.
+- If profit is positive for 3 consecutive quarters at 95, consider testing 96 again to see if the demand volatility was temporary.
+- If profit is negative for 2 consecutive quarters at 95, reduce marketing to 5B (the marketing savings may outweigh any demand effect).
+- Never exceed 15B marketing unless profit has been positive for 3+ consecutive quarters.
+- Never go below price 93 — at that level, margin is only ~2.77/basket and even selling 20B baskets yields only ~55B gross margin, which barely covers the 118B fixed cost.
+
+KEY PRINCIPLE: The biggest weakness in Q9-Q12 was demand volatility at price 96. When demand exceeded capacity (Q10), profit was +247B. When demand fell below capacity (Q11, Q12), profit was -68B and +36B respectively. The firm was caught between two regimes: profitable when supply-constrained, unprofitable when demand-constrained. By lowering price to 95, we shift firmly into the supply-constrained regime where demand consistently exceeds capacity. This eliminates the demand risk entirely. The trade-off is ~1 VND less margin per basket (~20B less gross margin at full capacity), but this is more than offset by eliminating the inventory losses, holding costs, and the catastrophic demand shortfalls that caused the -68B quarter. The firm should produce full capacity and sell every basket at a small but reliable positive margin.

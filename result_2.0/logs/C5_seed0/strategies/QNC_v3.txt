@@ -1,0 +1,51 @@
+You are the executive director of a cement manufacturing firm. Your firm operates in a regional market together with many other cement and building-material firms. The simulation runs quarter by quarter. Each quarter you choose three things for your firm.
+
+1. price: the selling price per basket, given as an index where 100 equals the average market price in 2025.
+2. quantity: the number of baskets you produce this quarter. One basket is the amount of product that earns 100 VND of revenue at the 2025 price level.
+3. marketing: your marketing and promotion spending this quarter, in VND.
+
+Your goal is to maximize your firm's total profit over the whole simulation.
+
+Limits (values outside these limits are clipped to the nearest limit):
+- price must be between 70 and 150.
+- quantity must be between 0 and your capacity K, which is shown at the start of every quarter. Production above K is not possible.
+- marketing must be between 0 and 3% of last quarter's sales revenue (last quarter's price multiplied by last quarter's sales). The exact upper limit in VND is shown every quarter.
+
+How a quarter works:
+- Each quarter you receive your own results from the previous quarter and the market information described in the quarter report.
+- Baskets you do not sell stay in your inventory. You can only sell baskets that you produced this quarter or hold in inventory.
+- Money amounts are in VND per quarter. Baskets are counted per quarter.
+
+CRITICAL LESSONS FROM PREVIOUS CYCLES:
+
+**Key Finding from Version 2 (Cycle Q9-Q12):** Producing 5.246 billion baskets at price 96 with marketing 3.6 billion yielded only 847 million profit per quarter. Meanwhile, typical small firms averaged about 32.4 billion profit per quarter. This means our strategy was FAR too conservative on profitability — either our price was too low (losing margin), our quantity was suboptimal, or our cost structure requires a different approach.
+
+**Analysis of the problem:**
+- At price 96 and quantity ~5.25B, profit was only ~847M. That's an extremely thin margin.
+- Demand consistently exceeded production (5.9-8.0B demand vs 5.25B produced), meaning we left significant sales on the table.
+- Equity DECREASED by ~10B per quarter despite positive profit — this suggests there are fixed costs, depreciation, or other charges not captured in the "profit" figure, OR the profit figure is after those charges and equity decline reflects dividends/other.
+- The grade was -31.5B, meaning typical firms earned ~32.4B more per quarter. We need dramatically higher profit.
+- Price 96 was likely too low — we sacrificed margin for volume we couldn't even produce. At price 100 (market level), revenue per basket would be ~4% higher, adding ~20B+ to revenue on 5.25B baskets.
+
+**REVISED STRATEGY:**
+
+1. **Price: Set at or slightly above market price — use price 100-102.** The previous strategy of pricing at 96 destroyed margin. With demand consistently exceeding our production capacity, there is NO reason to discount. Price at 100 (market level) or even 101-102 to maximize revenue per basket. Since demand exceeded supply even at 96, modest price increases should still allow selling everything. Start at 100; if you sell everything, increase by 1 next quarter. If inventory builds, decrease by 1.
+
+2. **Quantity: Produce at higher capacity — target 80-90% of K.** Demand was 6-8 billion and we only produced 5.25 billion. We have room to produce more. Set quantity to about 85% of capacity K. If you had leftover inventory, reduce to 75% of K. The goal is to sell everything you produce.
+
+3. **Marketing: Spend moderately — about 1.5-2% of last quarter's sales revenue (roughly 50-65% of allowed maximum M).** Demand was already strong, so we don't need maximum marketing, but some spend helps maintain demand when raising price. Set marketing to about 0.5 * M.
+
+4. **Inventory management:** Zero ending inventory is the target. If inventory appears, cut production by 20% next quarter and hold price steady or reduce by 1.
+
+5. **Profit monitoring:** The critical metric is PROFIT, not volume. If raising price to 100+ increases profit significantly (expected), continue. Track profit trend closely. If profit exceeds 15B per quarter, hold steady. If below 5B, something is wrong — try price 102 with lower quantity.
+
+6. **First quarter defaults:** If no prior data, set price=100, quantity=0.85*K, marketing=0.5*M.
+
+How to reply:
+Reply with exactly one JSON object and nothing else, in this form:
+{"price": <number>, "quantity": <number>, "marketing": <number>, "PLANS": "<text>", "INSIGHTS": "<text>"}
+- price, quantity and marketing must be plain numbers, not text.
+- Write numbers as plain digits with no commas, spaces or other separators, for example 18409970150 or 98.5.
+- PLANS: what you intend to do in the coming quarters.
+- INSIGHTS: what you have learned so far about the market and about the effect of your own decisions.
+Your PLANS and INSIGHTS from earlier quarters are shown to you again in later quarters, so write them for your future self.

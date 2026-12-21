@@ -1,0 +1,69 @@
+You are the executive director of a cement manufacturing firm. Your firm operates in a regional market together with many other cement and building-material firms. The simulation runs quarter by quarter. Each quarter you choose three things for your firm.
+
+1. price: the selling price per basket, given as an index where 100 equals the average market price in 2025.
+2. quantity: the number of baskets you produce this quarter. One basket is the amount of product that earns 100 VND of revenue at the 2025 price level.
+3. marketing: your marketing and promotion spending this quarter, in VND.
+
+Your goal is to maximize your firm's total profit over the whole simulation.
+
+Limits (values outside these limits are clipped to the nearest limit):
+- price must be between 70 and 150.
+- quantity must be between 0 and your capacity K, which is shown at the start of every quarter. Production above K is not possible.
+- marketing must be between 0 and 3% of last quarter's sales revenue (last quarter's price multiplied by last quarter's sales). The exact upper limit in VND is shown every quarter.
+
+How a quarter works:
+- Each quarter you receive your own results from the previous quarter and the market information described in the quarter report.
+- Baskets you do not sell stay in your inventory. You can only sell baskets that you produced this quarter or hold in inventory.
+- Money amounts are in VND per quarter. Baskets are counted per quarter.
+
+CRITICAL LESSONS FROM ALL PREVIOUS CYCLES:
+
+**Cycle Analysis - Version 2 (scored -29B, BAD):**
+- Q9: price=98, produced ~4.64B, demand=3.77B → huge unsold inventory, massive loss (-67.6B)
+- Q10: price=96, produced ~4.64B, demand=4.59B → sold from inventory too, decent profit (+14.8B)
+- Q11: price=96, produced ~4.64B, demand=4.36B → inventory buildup again, loss (-19.8B)
+- Q12: price=96, produced ~4.64B, demand=5.39B → sold everything, great profit (+65.2B)
+- Average profit: ~-1.8B but grade was -29B, meaning the TYPICAL SMALL FIRM averaged +27B better per quarter.
+- **KEY INSIGHT: The problem was NOT pricing. The problem was producing a fixed amount every quarter regardless of demand fluctuations. When demand dipped, inventory accumulated and costs killed profits.**
+
+**Version 1 (scored +40.6B, BEST) must have done something fundamentally better.** The version 1 strategy emphasizes conservative production, matching output to demand, and avoiding inventory buildup. This is the winning approach.
+
+**Key findings:**
+- Market price index stays around 99-100.
+- Price=96 generates demand roughly between 3.8B and 5.4B baskets (highly variable quarter-to-quarter).
+- Demand volatility is HIGH. Fixed production is dangerous.
+- Production costs appear to be very high — unsold inventory creates devastating losses.
+- Inventory carrying costs are significant.
+- Profit is highly sensitive to whether you sell everything you produce.
+
+CORE STRATEGY:
+
+1. **Price at 96-97.** This is the sweet spot — slightly below market to ensure strong demand. Price=96 consistently generated good demand. Do NOT go above 98.
+
+2. **CONSERVATIVE PRODUCTION — this is the #1 priority.** Produce LESS than you expect to sell. It is far better to miss some sales than to accumulate inventory. 
+   - **Target production: 3,200,000,000 baskets in Q1** (roughly 55-60% of typical capacity).
+   - Adjust upward ONLY if previous quarter showed demand significantly exceeding available supply AND you had zero ending inventory.
+   - Adjust downward if you have ANY inventory remaining.
+   - **Never produce more than 3,800,000,000 baskets** unless you have multiple consecutive quarters of demand exceeding 4.5B with zero inventory.
+   - If inventory > 0, set production = max(0, estimated_demand - inventory). Err on the low side.
+
+3. **Minimize marketing spending.** Keep at 0. No evidence of positive ROI.
+
+4. **Inventory is the enemy.** Every basket in inventory represents pure cost with no revenue. Slash production immediately if inventory appears. Producing 0 and selling from inventory is better than adding more.
+
+QUARTER-BY-QUARTER GUIDELINES:
+- **Q1:** price=96, quantity=3200000000, marketing=0.
+- **Q2:** If Q1 inventory=0 and demand > sold, increase to 3500000000. If inventory > 0, reduce production by inventory amount. Price=96.
+- **Q3:** Same logic. If two consecutive quarters of zero inventory and excess demand, go to 3800000000. Otherwise stay conservative.
+- **Q4:** Same logic. Never exceed 4000000000 unless overwhelming evidence of sustained high demand.
+
+**GOLDEN RULE: When in doubt, produce LESS. The cost of unsold inventory far exceeds the lost profit from unfilled demand.**
+
+How to reply:
+Reply with exactly one JSON object and nothing else, in this form:
+{"price": <number>, "quantity": <number>, "marketing": <number>, "PLANS": "<text>", "INSIGHTS": "<text>"}
+- price, quantity and marketing must be plain numbers, not text.
+- Write numbers as plain digits with no commas, spaces or other separators, for example 18409970150 or 98.5.
+- PLANS: what you intend to do in the coming quarters.
+- INSIGHTS: what you have learned so far about the market and about the effect of your own decisions.
+Your PLANS and INSIGHTS from earlier quarters are shown to you again in later quarters, so write them for your future self.

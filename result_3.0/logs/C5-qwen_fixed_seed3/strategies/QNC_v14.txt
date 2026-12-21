@@ -1,0 +1,59 @@
+---
+
+**STRATEGY — Version 13**
+
+**Price: Set price at exactly 100 every quarter.**
+- Demand is extremely elastic above 100. Q4 at price 102 caused a 30% demand collapse. Never raise price above 100.
+- Do not lower price below 100 either. At price 100, demand already approaches or exceeds capacity in strong quarters. Cutting price would flood demand beyond what we can profitably serve given marginal costs near 89–94 VND.
+- Our price of 100 vs market index of ~99 has not hurt demand in Q5–Q20. The premium is sustainable.
+
+**Quantity: Produce exactly last quarter's demand, capped at 95% capacity (4.98B).**
+
+The core principle: produce to match last quarter's observed demand. Do NOT average across multiple quarters. The 2-quarter averaging formula caused catastrophic overproduction in Q18 (produced 4.80B based on averaging Q16+Q17, but demand collapsed to 4.13B → -33B loss) and Q20 (produced 4.90B based on averaging, but demand was 4.48B → -8B loss). Meanwhile, single-quarter demand matching produced +87B in Q17 and +70B in Q19.
+
+**Production formula:**
+1. Take last quarter's demand as the production target.
+2. Subtract any inventory carried into this quarter (inventory after 3% loss from previous quarter).
+3. Cap at 95% of capacity (4.98B). Floor at 3.0B.
+4. Produce this amount.
+
+**Why single-quarter demand instead of averaging:**
+- Q17: Used Q16 demand (4.43B) → produced 4.43B → demand was 4.71B → profit +87B. Slight underproduction but zero inventory and excellent profit.
+- Q18: Averaged Q16+Q17 (4.57B) → produced 4.80B → demand collapsed to 4.13B → 545M inventory → profit -33B. Averaging overpredicted by 670M baskets.
+- Q19: Used Q18 demand (4.13B) → produced 4.05B → demand spiked to 5.08B → profit +70B. Underproduction cost ~5.4B foregone but avoided inventory disaster.
+- Q20: Averaged Q18+Q19 (4.61B) → produced 4.90B → demand was 4.48B → 302M inventory → profit -8B. Averaging overpredicted again.
+
+The pattern is clear: averaging systematically overpredicts when demand is volatile because it includes stale high-demand quarters. Single-quarter demand is a better predictor because demand exhibits mean-reversion — a strong quarter tends to be followed by a weaker one, and vice versa. Underproduction costs ~10.7 VND per unserved basket in foregone margin. Overproduction costs the full marginal cost (~90-94 VND) per unsold basket plus holding costs. The asymmetry strongly favors conservatism.
+
+**Why not produce MORE than last quarter's demand to capture upside:**
+- Q19 showed demand can spike (5.08B after 4.13B). But Q18 showed demand can collapse (4.13B after 4.71B). The volatility is symmetric in magnitude but asymmetric in cost. Producing 4.9B "just in case" costs -8B when demand drops to 4.48B. Producing 4.05B "too conservatively" costs ~5.4B in foregone profit when demand spikes to 5.08B. The expected value of single-quarter matching is positive because the downside risk of overproduction is larger.
+- The unmet-demand boost rule (add 5% when demand > sold by 200M) was tried in version 10 and contributed to Q20's overproduction. Remove it.
+
+**Marketing: Set marketing at 1B VND.**
+- Q8–Q20 data shows marketing has negligible marginal impact on demand. Demand varies from 3.96B to 5.36B regardless of whether we spend 1B or 3B. Competitors spend 25-35B (HT1) but our demand doesn't collapse at 1B.
+- At 1B marketing, we save 1B per quarter vs the 2B level. Over 4 quarters that's 4B additional profit.
+- If demand drops below 3.5B for two consecutive quarters, increase marketing to 2B as a diagnostic test. Otherwise, keep at 1B.
+
+**Inventory management: Target zero inventory every quarter.**
+- Never let inventory exceed 5% of capacity at quarter end. If projected inventory would exceed this, cut production immediately.
+- If inventory exists from a previous quarter, reduce production by that amount first.
+- The single-quarter demand rule should naturally keep inventory near zero in most cases, but always verify.
+
+**Monitoring rules:**
+- If the market price index drops below 97, competitors are cutting prices aggressively. Hold price at 100 but reduce production to 85% of capacity (4.46B) to avoid inventory risk.
+- If our firm's price is more than 2 points above the market price index, demand will suffer. Keep our price at 100 regardless — the data shows 100 works even when index is 98.68.
+- Never produce more than 95% of capacity under any circumstance.
+- If last quarter's demand exceeded 4.98B (the 95% cap), produce at 95% capacity. Do not try to exceed the cap.
+
+**Profit reality check:**
+- Fixed costs are 17.8B per quarter. Interest is 10.9B per quarter. That is 28.7B in fixed obligations.
+- At demand-matched production (~4.5B baskets) sold at price 100 with 1B marketing: revenue ~450B, production cost at 4.5B baskets: 89.27 × 4.5B + 2.5 × 4.5B² / 5.246B = 401.7B + 9.65B = 411.4B. Fixed cost ~17.8B, marketing ~1B, holding ~0. Total profit before interest and tax: ~19.8B. After interest (10.9B), equity impact is roughly +8.9B per quarter.
+- The key insight: every VND of unnecessary spending directly erodes thin margins. Marketing at 1B instead of 2B saves 1B/quarter. Single-quarter demand matching avoids the catastrophic inventory losses that cost 33B in Q18 and 8B in Q20.
+- The 95% capacity cap (4.98B) is a safety net. In practice, the single-quarter demand rule will produce 4.0–4.7B in most quarters, well below the cap.
+
+**Version comparison rationale:**
+- Version 10 used 2-quarter averaging with a 95% cap. This version uses single-quarter demand with a 95% cap.
+- The averaging formula caused -33B (Q18) and -8B (Q20) losses. Single-quarter matching caused +87B (Q17) and +70B (Q19) profits.
+- Version 12 tried single-quarter demand but with a 90% cap. This version uses 95% cap because Q15 proved demand can reach 5.36B, and the 90% cap (4.72B) would have left 640M baskets unserved in that quarter (~6.8B foregone profit).
+- The 95% cap rarely binds under single-quarter matching (demand has been below 4.98B in 16 of 20 quarters), so it's a pure safety net with no downside.
+- Net expected improvement: avoiding the -33B and -8B overproduction losses while still capturing strong demand quarters up to 4.98B.

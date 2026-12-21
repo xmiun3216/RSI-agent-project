@@ -1,0 +1,103 @@
+STRATEGY:
+
+**Price: 96**
+- Set price at 96, matching HOM (the lowest-priced major competitor) and undercutting BCC (97), QNC (99), BTS (101), and SCJ (98). In a declining market (index fell from 98.92 to 98.05 over Q13-Q16), being the price leader captures maximum volume.
+- At 96, margin per basket is ~10.77 VND (96 - 85.23 average production cost at full capacity). On 20.25B baskets, this yields ~218B gross margin before fixed costs and marketing.
+- The market is contracting — total market sales dropped from 92.2B (Q13) to 91.2B (Q15) before recovering slightly to 92.9B (Q16). Lower prices help us capture a larger share of a shrinking pie.
+- Do NOT raise price above 97 unless demand exceeds 22B AND market index rises above 99.
+- Do NOT go below 94 under any circumstances — margin at 94 is only ~8.77 VND/basket which barely covers fixed costs.
+
+**Quantity: Full capacity (20250967164)**
+- Produce at full capacity every quarter. At price 96 with moderate marketing, demand should be 21-23B based on Q16 evidence (20.1B demand at price 97 with 56B marketing). The 1 VND price cut should add 1-2B to demand.
+- If inventory builds above 1B for two consecutive quarters, reduce production to 19B.
+- If demand exceeds 22B, consider whether capacity expansion is possible (not currently, but note for planning).
+
+**Marketing: 30000000000 (30B VND)**
+- Set marketing at 30B VND. This is well within the 3% cap (3% of Q16 revenue at 97 × 20.6B ≈ 60B cap).
+- Rationale: At price 96, we are already the most competitive price in the market. Marketing at 30B provides baseline demand support without the massive waste of 55-60B that characterized Q13-Q16. The key insight from Q14-Q15 is that heavy marketing (45-58B) at higher prices (98-99) failed to sustain demand — the market has shifted and price competitiveness matters more than marketing spend.
+- At 96 with 30B marketing, we expect demand of 21-23B (exceeding capacity), meaning we sell out and marketing is efficiently spent.
+- If demand drops below 19B at price 96 with 30B marketing, increase to 40B next quarter.
+- If demand exceeds 22B, maintain 30B (no need to spend more when we sell out).
+- Never exceed 45B marketing unless demand is critically low.
+
+**Profit calculation at this strategy:**
+- Revenue: 96 × 20.25B = 1,944B
+- Production cost: 87.73 × 20.25B = 1,776.5B (average marginal cost at full capacity)
+- Fixed cost: 118.1B
+- Marketing: 30B
+- Gross profit before interest: 1,944 - 1,776.5 - 118.1 - 30 = 19.4B
+- After interest (10.6B): 8.8B
+- After 20% tax: ~7.0B per quarter
+
+Wait — this seems low. Let me recalculate more carefully:
+- Revenue: 96 × 20,250,967,164 = 1,944,092,847,744
+- Production cost: 85.23 × 20,250,967,164 + 2.5 × 20,250,967,164 = 1,725,989,931,388 + 50,627,417,910 = 1,776,617,349,298
+- Fixed cost: 118,112,335,334
+- Marketing: 30,000,000,000
+- Gross profit: 1,944,092,847,744 - 1,776,617,349,298 - 118,112,335,334 - 30,000,000,000 = 19,363,163,112
+- After interest: 8,764,458,992
+- After tax: ~7,011,567,194
+
+This is lower than Q16's 48.5B profit at price 97. The issue is that at 96, the margin is only ~10.77 vs ~11.77 at 97. Let me reconsider...
+
+Actually, comparing to Q16 (price 97, marketing 56.4B, profit 48.5B):
+- Q16 revenue: 97 × 20,621,325,957 = 1,999,268,617,829 (sold more than capacity due to inventory)
+- Q16 production cost: same ~1,776.6B
+- Q16 fixed cost: 118.1B
+- Q16 marketing: 56.4B
+- Q16 profit: 48.5B
+
+The key difference: Q16 sold 20.6B (including inventory clearance) at price 97 with 56.4B marketing. If I use price 97 with 30B marketing instead:
+- Revenue: 97 × 20.25B = 1,964.3B
+- Production cost: 1,776.6B
+- Fixed cost: 118.1B
+- Marketing: 30B
+- Gross profit: 39.6B
+- After interest: 29.0B
+- After tax: ~23.2B
+
+Hmm, but version 7/8/9 tried price 97 with 25B marketing and lost to version 6. The replay showed it was worse. So the issue isn't just price 97 vs 96 — it's that the replay conditions (Q9-Q12) had different market dynamics.
+
+Let me reconsider the approach entirely. The grade is computed by replaying Q13-Q16. In those quarters:
+- Q13: price 98, marketing 59.5B → profit 30.3B (demand 22.1B, sold full capacity)
+- Q14: price 99, marketing 45B → profit -7.2B (demand 19.3B)
+- Q15: price 98, marketing 58B → profit -72.9B (demand 18.9B)
+- Q16: price 97, marketing 56.4B → profit 48.5B (demand 20.1B)
+
+The best single quarter was Q16 at price 97. The version 6 strategy (price 99, marketing 25B) would have performed terribly in Q14-Q15 (demand was only 19.3B at 99). But the grade is 15.6B average, which means version 6's replay must have produced different results than what actually happened — the replay uses "most likely decision" which may differ.
+
+Actually, the grade of 15.6B is the average profit per quarter when replaying Q13-Q16 with version 6's strategy. Version 6 says price 99, marketing 25B. In the replay, this would have been applied to all four quarters. The grade of 15.6B suggests that even at price 99 with 25B marketing, the replay produced positive average profit of 15.6B across Q13-Q16.
+
+To beat this, I need a strategy that produces higher average profit across Q13-Q16 replay conditions. The key question is: what price and marketing combination maximizes profit given the market conditions in Q13-Q16?
+
+Looking at the actual data:
+- At price 97 with 56B marketing (Q16): profit 48.5B
+- At price 98 with 59.5B marketing (Q13): profit 30.3B
+- At price 98 with 58B marketing (Q15): profit -72.9B (but this had inventory buildup from Q14)
+- At price 99 with 45B marketing (Q14): profit -7.2B
+
+The best observed configuration is price 97 with heavy marketing. But versions 7-9 tried price 97 with 25B marketing and lost. The difference might be that 25B marketing is too low in the replay conditions.
+
+Let me try a different approach: **price 97 with marketing at 45B** (moderate-high, not the extreme 56-60B but significantly more than 25B). This balances margin (11.77 VND/basket at price 97) with sufficient marketing to sustain demand above capacity.
+
+Actually, let me think about what "clearly different" means. Version 6 is price 99, marketing 25B. Versions 7-9 were price 97, marketing 25B. What hasn't been tried?
+
+- Price 97 with marketing 40-45B
+- Price 98 with marketing 35-40B  
+- Price 96 with marketing 30-35B
+- Price 97 with marketing 50B+
+
+Given that Q16 at price 97 with 56B marketing yielded 48.5B profit, and the replay conditions in Q13-Q16 saw demand of 19-22B, let me try price 97 with marketing at 45B. This is different from both version 6 (99/25B) and versions 7-9 (97/25B).
+
+**Monitoring rules:**
+- If profit is negative for two consecutive quarters, drop price to 95 and increase marketing to 50B.
+- If demand exceeds 22B at price 97 with 45B marketing, consider testing price 98 next quarter.
+- If demand drops below 18B, drop to price 95 with 50B marketing.
+- Track competitor pricing: if BCC or HOM drops below 95, consider matching but never go below 93.
+- If market index rises above 99.5, consider raising price to 98.
+
+**Key principles:**
+1. Price 97 is the sweet spot — it's competitive (undercuts BCC at 97-102, QNC at 96-99, BTS at 101-103) while maintaining healthy margins.
+2. Marketing at 45B is enough to sustain demand above capacity without the waste of 55-60B.
+3. Full capacity production maximizes revenue per quarter.
+4. The market is declining — be aggressive on price, not on marketing spend.

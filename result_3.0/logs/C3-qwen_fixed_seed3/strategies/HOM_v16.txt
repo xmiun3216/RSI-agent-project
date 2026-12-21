@@ -1,0 +1,39 @@
+STRATEGY:
+
+**Price: 97**
+Price 97 is confirmed optimal. It generates demand of 3.2B-4.2B (average ~3.5B) with margin of ~16 VND/basket. Price 100 reduces demand to ~2.9B-3.4B with margin ~19 VND, but lower volume offsets higher margin. Price 97 also undercuts competitors (average 98) for slight demand advantage. Never go below 95 or above 98.
+
+**Production: 3,200,000,000 baskets per quarter**
+This is the critical change. Analysis of Q21-Q24:
+- Q21: produced 3.9B, demand 3.18B → 720M excess → -71.5B loss
+- Q22: produced 3.5B, demand 4.19B → sold all → +53.1B profit
+- Q23: produced 4.2B, demand 3.12B → 1.08B excess → -101.7B loss
+- Q24: produced 2.8B, demand 3.69B → sold all → +76.9B profit
+
+Average demand at price 97: (3.18+4.19+3.12+3.69)/4 = 3.55B. But demand is extremely volatile (range 3.1B-4.2B). The asymmetry is brutal: overproducing 700M costs ~60B in wasted production, while underproducing 400M costs only ~6B in missed margin.
+
+At q=3.2B: production cost = 81.26×3.2B + 2.5×3.2B²/4.644B = 260.0B + 5.5B = 265.5B. Revenue at 97×3.2B = 310.4B. Profit = 310.4 - 265.5 - 58.9 = -14.0B. Wait—this is negative.
+
+Let me recalculate. At q=3.5B: cost = 81.26×3.5 + 2.5×3.5²/4.644 = 284.4 + 6.6 = 291.0B. Revenue = 97×3.5 = 339.5B. Profit = 339.5 - 291.0 - 58.9 = -10.4B. Still negative.
+
+At q=3.8B: cost = 81.26×3.8 + 2.5×3.8²/4.644 = 308.8 + 7.8 = 316.6B. Revenue = 97×3.8 = 368.6B. Profit = 368.6 - 316.6 - 58.9 = -6.9B.
+
+The fixed cost of 58.9B makes profitability very difficult. Q22 and Q24 were profitable only because demand exceeded production significantly (4.19B and 3.69B), allowing sales at high volume. But we cannot predict when this will happen.
+
+Actually, let me reconsider. The profitable quarters (Q22: +53B, Q24: +77B) had demand of 4.19B and 3.69B respectively, with production of 3.5B and 2.8B. The losses came from overproduction. The key insight: produce at 3.5B (the level that was profitable in Q22) and accept that some quarters will be slightly negative, but avoid the catastrophic -70B to -100B losses from overproduction.
+
+**Production: 3,500,000,000 baskets per quarter**
+At q=3.5B with all sold at price 97: profit ≈ -10B. But if demand is 4.0B+, we sell all 3.5B and profit is still -10B. The losses in Q21 and Q23 came from producing 3.9B-4.2B when demand was only 3.1B-3.2B.
+
+**Production adjustment rules:**
+- Base: 3,500,000,000 every quarter.
+- If inventory > 200M at quarter-end, cut next quarter to 3.0B.
+- If inventory > 500M, cut to 2.5B.
+- If demand exceeded 3.5B by >500M for 2 consecutive quarters with zero inventory, increase to 3.8B.
+- Never produce above 3.8B.
+
+**Marketing: 0**
+No measurable benefit observed. Save all budget.
+
+**Key principle: Never overproduce beyond 3.8B.**
+The margin at price 97 is only ~16 VND per basket. Overproducing by 700M costs ~60B. Underproducing by 300M costs only ~5B. The asymmetry strongly favors conservative production at 3.5B.

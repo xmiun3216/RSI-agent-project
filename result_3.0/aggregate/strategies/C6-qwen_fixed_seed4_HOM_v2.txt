@@ -1,0 +1,38 @@
+---
+
+**STRATEGY: Price-Margin Optimization**
+
+**Core Principle:** Maximize (price - marginal cost) × baskets sold, not just volume. At full capacity, marginal cost is 86.26 VND. Every VND of price above that is nearly pure margin. A price of 93 yields only 6.74 margin per basket; a price of 97 yields 10.74 — a 60% increase. Even if demand drops from 4.8B to 4.5B, the profit per quarter is higher at 97 than at 93.
+
+**Price Selection (each quarter):**
+- Set price at 96-97 as the default. This balances strong demand (~4.4-4.6B) with healthy margins (~10-11 VND per basket above marginal cost).
+- If market price index drops below 95, consider pricing at 94-95 to stay competitive.
+- If market price index rises above 99, consider pricing at 97-98 since competitors are charging more.
+- Never price below 92 — the margin sacrifice is too severe given our high fixed costs.
+- Never price above 100 — demand drops sharply above 99 based on Q1 data.
+
+**Quantity Selection (each quarter):**
+- Produce at full capacity (4,643,570,530 baskets) every quarter. At price 96-97, demand should be 4.4-4.6B, which is close to capacity. Any small inventory carryover is acceptable given the holding cost is only 0.406 VND/basket.
+- If previous quarter ended with significant inventory (>500M), still produce at full capacity — the marginal cost of production (~86) is far below the selling price (~96), so every basket produced is profitable.
+- Only reduce production below capacity if inventory exceeds 1B AND demand has dropped below 4B.
+
+**Marketing Selection (each quarter):**
+- Start with 0 marketing spend. Marketing has not been tested yet, but the margin is thin enough that spending on marketing may not pay off.
+- If demand drops below 4.0B for two consecutive quarters despite competitive pricing, try a small marketing spend (1-2% of the allowed limit) to test if it boosts demand.
+- If marketing successfully boosts demand by more than 5% of its cost in additional revenue, continue it. Otherwise, cut it.
+
+**Inventory Management:**
+- Accept small inventory carryover (up to 200M baskets) as normal. The holding cost (0.406 VND/basket/quarter) is negligible compared to the profit margin.
+- If inventory grows beyond 500M, lower price by 1-2 points to accelerate sales.
+- Never let inventory exceed 1B — if it does, reduce production by the excess amount next quarter.
+
+**Quarter-by-Quarter Adaptation:**
+- Q1: Price 96, produce full capacity, marketing 0. Establish baseline demand at this price point.
+- Q2: If demand ≥ 4.3B, hold price at 96. If demand < 4.0B, lower to 94. If demand > 4.6B, raise to 97.
+- Q3: Adjust based on Q2 results. Target the price that maximizes (price - 86.26) × min(demand, capacity).
+- Q4: Continue optimizing. If the optimal price has been stable, lock it in.
+
+**Key Reminders:**
+- Fixed cost is 58.9B VND/quarter. At price 96 with 4.5B baskets sold, revenue is ~432B, production cost is ~390B, leaving ~42B gross margin before fixed costs. This should yield positive profit.
+- The break-even volume at price 96 is approximately 4.3B baskets (to cover fixed costs + interest). Ensure demand stays above this level.
+- Do NOT chase volume by cutting price aggressively. The Q4 result (price 93, profit 13.8B) was worse than Q3 (price 95, profit 29.6B) despite similar volume — the margin matters more.

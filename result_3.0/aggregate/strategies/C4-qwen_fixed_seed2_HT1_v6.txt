@@ -1,0 +1,29 @@
+---
+
+**STRATEGY (Version 4):**
+
+**Price:**
+- Always set price = 102.
+- Rationale: Across Q5–Q8, demand ranged from 16.6B to 19.8B regardless of market conditions, and our price was always 100. The market price index never dropped below 99.3. Demand appears inelastic to our pricing within the 95–105 range. At price 102, each basket earns 2 VND more in margin (102 − 90.23 = 11.77 vs 100 − 90.23 = 9.77 at full capacity). On 17.5B baskets, that is ~35B additional profit per quarter. Even if demand drops 5% (from 17.5B to 16.6B), the higher margin more than compensates: 16.6B × 11.77 = 195B vs 17.5B × 9.77 = 171B.
+- Do NOT go below 100. The evidence shows no demand benefit from lower prices.
+- Do NOT go above 105. Version 3 tested 105–108 and underperformed, suggesting demand does drop meaningfully above that level.
+
+**Quantity:**
+- Produce 17,500,000,000 baskets (17.5B) every quarter, regardless of recent demand figures.
+- This is a fixed production target chosen because:
+  - It is below the average demand of recent quarters (~17.9B), so inventory stays near zero or draws down.
+  - It avoids the catastrophic overproduction that caused Q6 (18.5B produced, 16.6B demanded → 2.3B inventory → −42B profit) and Q8 (20B produced, 16.6B demanded → 2.7B inventory → −146B profit).
+  - At 17.5B production, marginal cost is 85.23 + 5.00 × 17.5/20.25 = 89.55 VND, giving margin of 12.45 VND/basket at price 102.
+  - Even in the worst demand quarter (16.6B), we sell from inventory with minimal excess (only ~0.9B new inventory, manageable holding cost of ~384M).
+- Exception: If inventory at the start of the quarter exceeds 1.5B baskets, reduce production to 16.0B to draw it down.
+- Exception: If inventory is zero AND last quarter's demand exceeded 19B, increase production to 18.5B to capture upside.
+
+**Marketing:**
+- Set marketing = 0.
+- Rationale: Across Q1–Q8, marketing spend showed no measurable effect on demand relative to market-wide trends. The demand fluctuations (15.3B to 19.8B) correlate with market conditions, not our marketing. Every VND spent on marketing is a VND lost from profit with no return.
+
+**Rationale for this version:**
+- The single biggest lesson from Q5–Q8: inventory is catastrophic. Q7 (zero inventory, 19.7B sold) earned +325B. Q8 (2.7B inventory, 17.3B sold) lost −146B. The difference is 471B in one quarter. A conservative production target of 17.5B prevents inventory buildup even when demand dips unexpectedly.
+- The second lesson: price 100 leaves money on the table. Demand has been robust (16.6–19.8B) at price 100 across all market conditions. Raising to 102 captures additional margin with minimal demand risk. The market price index has never dropped below 99.3, suggesting the market supports prices above 100.
+- Expected profit at this operating point: 17.5B sold × 102 price = 1,785B revenue. Production cost: 17.5B × 89.55 = 1,567B. Fixed cost: 118B. Total cost: 1,685B. Gross profit: ~100B before interest and tax. With inventory drawdown from existing stock, actual sold may be 17.5–18B, boosting profit further.
+- Risk mitigation: If demand drops below 16B for two consecutive quarters, reduce production to 16B. If market price index drops below 98, reduce price to 100 (but not below).

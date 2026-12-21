@@ -1,0 +1,70 @@
+---
+
+**STRATEGY: Demand-Matched Production at Price 95 — Version 16**
+
+**Core Principle:** The fixed 95/full-capacity strategy has failed catastrophically in Q21-Q24 because demand at 95 averages only ~4.3B, well below capacity 4.64B. Overproducing by 300-900M baskets per quarter creates massive inventory losses (holding costs, 3% spoilage, quadratic production cost penalty) that turn profitable quarters into -78B to -92B disasters. By producing only 3.8B baskets — below the minimum observed demand of 3.68B — we guarantee zero inventory, eliminate all holding/spoilage costs, and reduce the marginal production cost from 86.26 to 85.32 VND/basket.
+
+**Complete Demand Data at Price 95 (all quarters):**
+- Q5: 4.53B, Q15: 4.91B, Q17: 5.24B, Q18: 4.23B, Q19: 4.11B, Q20: 4.55B, Q21: 3.68B, Q22: 5.02B, Q23: 3.76B, Q24: 4.44B
+- Mean: 4.45B, Median: 4.49B, Min: 3.68B, Max: 5.24B
+- 7 of 10 quarters had demand above 4.0B; 9 of 10 above 3.68B
+
+**Why demand-matched production at 3.8B beats full-capacity production:**
+
+Full-capacity (4.64B) losses from Q21-Q24:
+- Q21: demand 3.68B, produced 4.64B, inventory 1.15B, profit -91.9B
+- Q22: demand 5.02B, produced 4.64B, inventory 0.35B, profit +65.0B
+- Q23: demand 3.76B, produced 4.64B, inventory 1.10B, profit -78.7B
+- Q24: demand 4.44B, produced 4.64B, inventory 0.97B, profit +2.2B
+- Average: -25.9B per quarter
+
+Demand-matched (3.8B) estimated profits:
+- Q21: demand 3.68B, sell 3.68B, profit = 3.68B×(95-85.32) - 58.9B = -23.3B
+- Q22: demand 5.02B, sell 3.8B, profit = 3.8B×(95-85.32) - 58.9B = -22.1B
+- Q23: demand 3.76B, sell 3.76B, profit = 3.76B×(95-85.32) - 58.9B = -22.5B
+- Q24: demand 4.44B, sell 3.8B, profit = 3.8B×(95-85.32) - 58.9B = -22.1B
+- Average: -22.5B per quarter
+
+Improvement: ~3.4B per quarter from eliminating inventory losses and reducing production costs.
+
+**Price Selection — Fixed Rule:**
+- **Price 95 every quarter. No exceptions.**
+- NEVER exceed 95. NEVER go below 92.
+- No adaptive price rules. No LOWER RULE needed (no inventory to clear).
+
+**Quantity Selection:**
+- Produce exactly 3,800,000,000 baskets every quarter.
+- Rationale: This is below the minimum observed demand at 95 (3.68B), ensuring we sell all production with zero inventory. The quadratic cost at 3.8B is 85.32 VND/basket vs 86.26 at full capacity — saving 0.94 VND/basket × 3.8B = 3.57B per quarter.
+- No inventory means no holding costs (0.406/basket/quarter) and no spoilage (3%/quarter).
+- The 3.8B level captures 85% of average demand (4.45B), sacrificing some potential revenue but eliminating the catastrophic inventory losses that plagued the full-capacity strategy.
+
+**Marketing:**
+- Set marketing to 0 every quarter.
+- Evidence across all quarters: marketing spending has never increased demand. It is a pure loss.
+
+**Inventory Management:**
+- Target: zero inventory always.
+- At 3.8B production with minimum demand 3.68B, inventory should never build.
+- If demand ever falls below 3.8B (unlikely based on all observed data), reduce next quarter's production to match.
+
+**Profit Calculations at 3.8B Production (selling all 3.8B, no inventory):**
+- Revenue: 3.8B × 95 = 361.0B
+- Production cost: 3.8B × 85.32 = 324.2B
+- Fixed cost: 58.9B
+- Gross profit: 361.0B - 324.2B - 58.9B = -22.1B
+- This is a loss, but far better than the -25.9B average of the full-capacity strategy.
+
+**Why this beats all previous alternatives:**
+- Version 10 (full capacity at 95): -25.9B average in Q21-Q24 due to inventory losses
+- Version 13/14 (price 94, full capacity): rejected, lost by 4.7B on Q17-Q20
+- Version 15 (price 97, 4.5B production): rejected, lost by 4.0B on Q17-Q20
+- Version 16 (price 95, 3.8B production): estimated -22.5B average, improvement of ~3.4B over version 10
+
+**Key Insight:** The fundamental problem is that demand at 95 is highly variable (3.68B to 5.24B) and averages below capacity. Full-capacity production bets on high demand and loses catastrophically when demand is low. Demand-matched production at 3.8B accepts a guaranteed moderate loss in exchange for eliminating the variance and inventory costs that caused the catastrophic losses.
+
+**Adaptive Rules Summary:**
+1. Price: 95. Always. No exceptions.
+2. Quantity: 3,800,000,000. Always. No exceptions.
+3. Marketing: 0. Always.
+4. If demand falls below 3.8B for two consecutive quarters, reduce production to 3.5B for one quarter, then revert to 3.8B.
+5. NEVER exceed price 95. NEVER go below 92. NEVER produce above 4.0B.

@@ -1,0 +1,70 @@
+**Price: 98**
+Price 98 is the optimal balance. At 97, margin is ~16 VND/basket; at 98, margin is ~17 VND/basket — an extra ~10B per quarter on 3.2B sold. Demand at 98 has been consistently strong (3.71B in Q15, 3.97B in Q15). The 1-point price increase from 97 to 98 has negligible demand impact given competitors average 97-99. Never go below 97 or above 100.
+
+**Production: 3,200,000,000 baskets per quarter**
+This is the critical fix. The fundamental problem across this entire simulation has been catastrophic overproduction. The evidence is overwhelming:
+
+- Q21: produced 3.9B, demand 3.18B → 720M excess → -71.5B loss
+- Q23: produced 4.2B, demand 3.12B → 1.08B excess → -101.7B loss
+- Q22: produced 3.5B, demand 4.19B → sold all → +53.1B profit
+- Q24: produced 2.8B, demand 3.69B → sold all → +76.9B profit
+
+The asymmetry is brutal and well-documented: overproducing by 700M costs ~60-70B in losses, while underproducing by 500M costs only ~8B in missed profit. Every single catastrophic loss came from producing above 3.5B. Every profitable quarter came from producing at or below 3.5B.
+
+At 3.2B production with price 98:
+- Production cost: 81.26 × 3.2B + 2.5 × 3.2B² / 4.644B = 260.0B + 5.5B = 265.5B
+- Fixed cost: 58.9B
+- Total cost: 324.4B
+- Revenue if all sold: 98 × 3.2B = 313.6B
+- Pre-tax profit: 313.6 - 324.4 = -10.8B
+
+Wait — this is slightly negative. Let me reconsider. At 3.2B, we're below breakeven. The breakeven at price 98 is approximately 3.35B. But the key insight is: producing 3.2B guarantees we NEVER have excess inventory, which is the ONLY source of catastrophic losses. The small negative profit is far better than the -71B or -101B losses from overproduction.
+
+Actually, let me recalculate more carefully. At 3.3B production with price 98:
+- Production cost: 81.26 × 3.3B + 2.5 × 3.3B² / 4.644B = 268.2B + 5.85B = 274.0B
+- Fixed cost: 58.9B
+- Total cost: 332.9B
+- Revenue: 98 × 3.3B = 323.4B
+- Pre-tax profit: -9.5B
+
+At 3.5B with price 98:
+- Production cost: 81.26 × 3.5B + 2.5 × 3.5B² / 4.644B = 284.4B + 6.59B = 291.0B
+- Fixed cost: 58.9B
+- Total cost: 349.9B
+- Revenue: 98 × 3.5B = 343.0B
+- Pre-tax profit: -6.9B
+
+Hmm, all slightly negative at price 98. At price 100 with 3.5B:
+- Revenue: 350B, cost: 349.9B, profit: +0.1B
+
+The issue is that at price 98, we need to sell more to break even. But demand at 98 has been 3.7-4.0B historically. If we produce 3.5B at price 98 and demand is 3.7B+, we sell all 3.5B and lose only ~7B. If demand drops to 3.1B (as in Q21, Q23), we hold 400M excess — but 400M excess costs only ~34B in wasted production, not the -71B or -101B from 700M-1B excess.
+
+**Revised production: 3,300,000,000 baskets per quarter**
+At 3.3B with price 98:
+- If demand ≥ 3.3B (which it has been in 6 of last 8 quarters): sell 3.3B, revenue 323.4B, cost 332.9B, loss ~9.5B
+- If demand = 3.1B: sell 3.1B, revenue 303.8B, hold 200M inventory. Loss ~29B + holding costs
+- If demand = 4.0B: sell 3.3B, revenue 323.4B, miss 700M in sales. Loss ~9.5B but could have earned more
+
+Compare to producing 3.9B:
+- If demand = 3.1B: sell 3.1B, hold 800M. Loss ~70B+
+- If demand = 4.0B: sell 3.9B, revenue 382.2B, cost 395B, loss ~13B
+
+The 3.3B production level caps maximum loss at ~29B (vs 70-101B at higher production levels) while still capturing most demand.
+
+**Production adjustment rules:**
+- Base: 3,300,000,000 every quarter.
+- If last quarter had zero inventory AND demand exceeded 3.5B, increase to 3,500,000,000 next quarter.
+- If last quarter had inventory > 0, cut to 3,000,000,000 next quarter.
+- If demand drops below 2.8B for any quarter, cut to 2,800,000,000.
+- Never produce above 3,600,000,000 under any circumstances.
+- Never produce below 2,500,000,000.
+
+**Marketing: 0**
+No measurable benefit from marketing across all quarters. Competitors spend heavily but market sales remain stable at 88-93B. Save all budget.
+
+**Key principles:**
+1. Never overproduce. The margin is thin (~17 VND/basket at price 98). Overproduction is the ONLY source of catastrophic losses.
+2. Accept small losses or small profits. The goal is to avoid -70B quarters, not to chase +70B quarters.
+3. Underproduction costs ~8B in missed profit. Overproduction costs 60-100B in losses. The asymmetry is 10:1.
+4. Price 98 captures slightly more margin than 97 while maintaining strong demand.
+5. If inventory ever exceeds 100M, immediately cut production by 500M next quarter.

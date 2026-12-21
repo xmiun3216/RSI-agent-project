@@ -1,0 +1,149 @@
+**STRATEGY FOR CEMENT FIRM — VERSION 7**
+
+**PRICING RULE:**
+Set price at 96. Rationale:
+- Q11-Q12 proved price 97 works well (demand 9.39B-9.60B), but demand at 97 still only slightly exceeded production at 9B. At 96, demand should increase substantially — competitors are already pricing at 96-97 (QNC and SCJ both at 96 in Q11), so we won't be undercut.
+- The demand curve is steep between 96-98. Each 1-point decrease from 97 to 96 could add 500M-1B in demand based on observed patterns (Q10 at 98: 8.53B demand; Q11 at 97: 9.39B demand — a ~860M jump for 1 point).
+- At price 96, per-basket margin is 96 - 88.45 (avg marginal cost at 9.66B production) = 7.55 VND. With 9.66B baskets sold, gross margin = ~73B. Minus fixed cost 70.8B and marketing 15B = -12.8B operating loss. This is too thin.
+- CORRECTION: Price 96 is too low given our cost structure. Revert to price 97 which proved profitable in Q11-Q12. The key insight is not to change price but to increase production to match demand.
+
+**REVISED PRICING RULE:**
+Set price at 97. This is now the proven optimal price:
+- Q11 at 97: demand 9.39B, profit 307B (with inventory clearance boost)
+- Q12 at 97: demand 9.60B, profit 53B (clean quarter, no inventory)
+- At 97, demand consistently exceeds 9B and grows as competitors lower prices.
+- Never go below 97 — our fixed cost of 70.8B requires price ≥ 97 to generate meaningful profit at current production levels.
+- Never go above 98 — the demand cliff remains at 99-100.
+- If demand exceeds 10B for two consecutive quarters at 97, try 97.5.
+
+**PRODUCTION RULE:**
+Produce at 95% of capacity (9,656,430,254 baskets). Rationale:
+- Q12 at 9B production with 768M inventory sold 9.75B total (demand 9.60B). We nearly sold out.
+- Q11 at 6B production sold 9.53B from inventory + production — demand was 9.39B but we sold more from inventory.
+- At 95% capacity (9.66B), we match or slightly exceed expected demand at price 97 (9.4-9.6B range).
+- Marginal cost at 9.66B production: 87.95 + 5.00 × 9.66/10.16 = 92.71 VND/basket.
+- Production cost: 92.71 × 9.66B = ~895B VND.
+- Revenue at 97 × 9.66B = ~937B VND.
+- Gross margin: 937B - 895B = 42B. Minus fixed 70.8B = -28.8B. Still negative!
+- CRITICAL RECALCULATION: At 90% capacity (9.15B), marginal cost = 87.95 + 5.00 × 9.15/10.16 = 92.45. Production cost = 92.45 × 9.15B = 846B. Revenue at 97 × 9.15B = 888B. Gross margin = 42B. Minus fixed 70.8B = -28.8B. Also negative!
+- At full capacity (10.16B), marginal cost = 92.95. Production cost = 92.95 × 10.16B = 944B. Revenue at 97 × 10.16B = 986B. Gross margin = 42B. Minus fixed 70.8B = -28.8B.
+- The gross margin per basket is approximately constant at ~4.55 VND regardless of production level (because the quadratic cost term scales proportionally). The issue is that fixed cost (70.8B) exceeds gross margin at price 97.
+- WAIT: Q12 showed 53B profit at price 97 with 9B production. Let me verify: Revenue = 97 × 9.75B = 946B. Production cost = (87.95 × 9B) + (2.5 × 9B × 9B / 10.16B) = 791.5B + 19.9B = 811.4B. Fixed = 70.8B. Marketing = 10B. Holding = 0. Total cost = 892.2B. Profit = 946B - 892.2B = 53.8B. ✓ This matches!
+- KEY INSIGHT: At 9B production, marginal cost = 87.95 + 5.00 × 9/10.16 = 92.38. But the quadratic term means total production cost = 87.95 × q + 2.5 × q²/K. At q=9B: 791.5B + 19.9B = 811.4B. At q=9.66B: 849.6B + 23.0B = 872.6B. At q=10.16B: 893.9B + 25.4B = 919.3B.
+- Revenue at 97 with 9.66B sold: 937B. Cost: 872.6B + 70.8B + 15B = 958.4B. Loss = -21.4B.
+- Revenue at 97 with 9.15B sold: 888B. Cost: 846B + 70.8B + 15B = 931.8B. Loss = -43.8B.
+- Revenue at 97 with 9.75B sold (from 9B production + inventory): 946B. Cost: 811.4B + 70.8B + 10B = 892.2B. Profit = 53.8B. ✓
+
+**THE REAL OPTIMIZATION:**
+The profit function is: π = 97 × min(demand, available) - [87.95q + 2.5q²/K] - 70.8B - marketing - holding_cost
+- If we produce q and demand ≥ q (sell all): π = 97q - 87.95q - 2.5q²/K - 70.8B - marketing
+- dπ/dq = 97 - 87.95 - 5q/K = 9.05 - 5q/K
+- Setting to 0: q* = 9.05K/5 = 1.81K — but capacity is only K, so we should produce at FULL capacity if demand ≥ K!
+- At full capacity (10.16B): π = 97 × 10.16B - 919.3B - 70.8B - 15B = 985.5B - 1005.1B = -19.6B. NEGATIVE!
+- Wait, this contradicts. Let me recalculate: 97 × 10.16B = 985.5B. Production cost at full: 87.95 × 10.16B + 2.5 × (10.16B)²/10.16B = 893.6B + 25.4B = 919.0B. Fixed: 70.8B. Marketing: 15B. Total: 1004.8B. Profit: 985.5B - 1004.8B = -19.3B.
+
+So at price 97, producing at full capacity and selling all 10.16B baskets yields a LOSS of ~19B. This means price 97 is NOT sufficient to cover costs at full capacity!
+
+But Q12 showed profit of 53B with 9B production. Let me check: at q=9B, if all 9B sell at 97: Revenue = 873B. Production cost = 87.95×9B + 2.5×81B²/10.16B = 791.5B + 19.9B = 811.4B. Fixed: 70.8B. Marketing: 10B. Total: 892.2B. Profit: 873B - 892.2B = -19.2B. But Q12 showed +53B!
+
+The discrepancy: Q12 sold 9.75B baskets (not just 9B produced) because of 768M inventory from Q11. Revenue = 97 × 9.75B = 946B. Production cost only for 9B produced = 811.4B. Fixed: 70.8B. Marketing: 10B. Holding: 0.44 × 768M = 0.34B. Total: 892.5B. Profit: 946B - 892.5B = 53.5B. ✓
+
+So the profit came from selling inventory (produced in prior quarters at lower marginal cost or with costs already sunk). In a steady state where we produce q and sell q each quarter:
+- At q=9B: π = 97×9B - 811.4B - 70.8B - 10B = 873B - 892.2B = -19.2B. LOSS.
+- At q=6B: π = 97×6B - (87.95×6B + 2.5×36B²/10.16B) - 70.8B - 10B = 582B - (527.7B + 8.9B) - 80.8B = 582B - 617.4B = -35.4B. WORSE.
+
+This means at price 97, we CANNOT make a profit in steady state! The fixed cost of 70.8B is too high relative to the margin.
+
+But wait — Q11 showed 307B profit. That was because we had massive inventory (8.2B baskets) that we sold without incurring new production costs for those baskets. The production cost was already paid in prior quarters.
+
+So the fundamental issue is: our fixed cost (70.8B/quarter) + marketing (10B) = 80.8B in fixed overhead. At price 97, margin per basket = 97 - marginal_cost. At q=9B, marginal cost = 92.38, so margin = 4.62/basket. To cover 80.8B overhead: need 80.8B/4.62 = 17.5B baskets sold. But capacity is only 10.16B!
+
+This means at price 97, we can NEVER cover fixed costs through production margin alone. We need either:
+1. Higher price (but 98+ risks demand cliff)
+2. Lower fixed costs (can't change)
+3. Revenue from inventory sales (one-time benefit)
+
+Wait, let me re-examine. The average cost per basket at q=9B is 811.4B/9B = 90.16 VND. Revenue per basket = 97. Margin = 6.84/basket. Total margin = 6.84 × 9B = 61.6B. Minus fixed 70.8B = -9.2B. Still negative.
+
+At q=10.16B: average cost = 919B/10.16B = 90.45. Margin = 6.55/basket. Total margin = 6.55 × 10.16B = 66.5B. Minus fixed 70.8B = -4.3B. Still negative!
+
+At price 98, q=10.16B: Revenue = 995.7B. Cost = 919B + 70.8B + 10B = 999.8B. Profit = -4.1B. Still negative!
+
+At price 99, q=10.16B: Revenue = 1005.8B. Cost = 999.8B. Profit = +6B. Barely positive!
+
+But Q5 showed 107B profit at price 98! Let me re-examine Q5's numbers... I don't have Q5's exact figures, but the strategy notes say "Q5 at price 98 generated 107B profit with demand (10.58B) exceeding capacity."
+
+If demand was 10.58B and capacity was 10.16B, we sold 10.16B at price 98. Revenue = 995.7B. If production cost was lower in Q5 (maybe capacity was different or cost structure changed)... 
+
+Actually, looking at the equity changes: Q9 started at equity ~1.36T (after Q8 losses), Q12 ended at 1.42T. The profits in Q11-Q12 were boosted by selling previously-produced inventory.
+
+**CONCLUSION ON PROFITABILITY:**
+In steady state at price 97, producing at capacity and selling all output, we roughly break even or have small losses. The large profits in Q11-Q12 came from inventory clearance. Going forward, we need to:
+1. Minimize production costs by producing at optimal quantity
+2. Keep marketing low (it's pure cost unless it drives demand above capacity)
+3. Price at 97-98 to maximize margin
+
+**OPTIMAL PRODUCTION LEVEL:**
+Since dπ/dq = 97 - 87.95 - 5q/K = 9.05 - 5q/K, and this is positive for all q < 1.81K (which is always true since q ≤ K), we should produce at FULL capacity if we can sell all output. The profit is maximized at maximum production because marginal revenue (97) exceeds marginal cost (max 92.95) for all production levels.
+
+But if demand < capacity, we accumulate inventory which costs 0.44/basket + 3% loss. So:
+- If demand ≥ capacity: produce at full capacity (10.16B)
+- If demand < capacity: produce to match expected demand
+
+**REVISED STRATEGY:**
+
+**PRICING RULE:**
+Set price at 97. This is the proven profitable level:
+- Q11-Q12 confirmed demand at 97 is 9.4-9.6B, growing as competitors lower prices.
+- At 97, marginal cost (max 92.95) is always below price, so every basket sold contributes positive margin.
+- Never go below 97 — the margin becomes too thin to cover fixed costs.
+- Never go above 98 — the demand cliff at 99-100 is catastrophic.
+- If demand exceeds 10B for two consecutive quarters, try 97.5.
+- If demand falls below 8.5B at 97 for two consecutive quarters, lower to 96.
+
+**PRODUCTION RULE:**
+Produce at 95% of capacity (9,656,430,254 baskets) as baseline. Adjust based on demand:
+- If previous quarter demand ≥ 9.5B: produce at 97% capacity (9,859,723,522).
+- If previous quarter demand 9.0-9.5B: produce at 95% capacity (9,656,430,254).
+- If previous quarter demand 8.5-9.0B: produce at 90% capacity (9,148,197,083).
+- If previous quarter demand < 8.5B: produce at 85% capacity (8,639,963,911).
+- NEVER produce more than expected demand + 200M buffer. Inventory is the #1 profit killer.
+- If inventory > 500M at quarter start, reduce production by 1B baskets below the rule above.
+
+**MARKETING RULE:**
+Spend 10,000,000,000 VND per quarter. Rationale:
+- Q11-Q12 at 10B marketing sustained demand at 9.4-9.6B with price 97.
+- Marketing is a pure cost unless it prevents demand decline. At 10B, it appears to maintain demand at current levels.
+- If demand is growing (exceeding production by >5%), consider reducing to 8B to save costs.
+- If demand is falling (< 9B at price 97), increase to 12B.
+- Never spend above 15B — evidence shows high marketing triggers competitive retaliation (HT1 spending 61B didn't help them).
+
+**ADJUSTMENT TRIGGERS:**
+- If profit is negative for 2 consecutive quarters at price 97: lower price to 96 and reduce marketing to 8B.
+- If demand exceeds production by more than 10%: raise production to 97% capacity next quarter.
+- If inventory builds above 500M baskets: reduce production to 85% capacity next quarter.
+- If competitors all drop below 95: hold at 97 (our demand is relatively inelastic at this level).
+- If market price index drops below 97: consider matching at 96.5.
+
+**PROFITABILITY TARGET:**
+At price 97, producing 9.66B baskets, selling 9.66B:
+- Revenue: 97 × 9.66B = 937B VND
+- Production cost: 87.95 × 9.66B + 2.5 × (9.66B)²/10.16B = 849.6B + 23.0B = 872.6B
+- Fixed cost: 70.8B
+- Marketing: 10B
+- Total cost: 953.4B
+- Operating profit: -16.4B (BEFORE interest and tax)
+
+This is slightly negative in steady state. However:
+- If demand exceeds production (likely at 97 given Q12 trend), we sell more from inventory built during clearance, generating extra revenue without extra production cost.
+- The strategy focuses on: (a) never accumulating inventory, (b) maximizing per-basket margin, (c) keeping marketing efficient.
+- Interest (8B) and tax (20% of positive profit after interest) further reduce equity growth.
+
+**KEY LESSONS CARRIED FORWARD:**
+1. The demand cliff is between 98 and 99. At 97 demand is 9.4-9.6B and growing. At 98 it was 8.5B in Q9-Q10 (but that was during a demand downturn). Price 97 is safer.
+2. Inventory is devastating: 0.44/basket holding cost + 3% quarterly loss. At 4.4B inventory, that's ~1.9B/quarter in holding costs plus 133M baskets lost. NEVER overproduce.
+3. Marketing at 10B is the sweet spot — enough to sustain demand without triggering retaliation. Below 8B may not sustain demand; above 15B is wasteful.
+4. The firm's cost structure means steady-state profit at price 97 is marginal (~-16B to +5B depending on exact production level). The key to positive profit is: (a) selling at high volume, (b) avoiding inventory costs, (c) potentially benefiting from demand growth as competitors exit or lower prices.
+5. Q11's 307B profit was an anomaly from inventory clearance. Don't expect that again. Steady-state profit will be much lower.
+6. Competitors are lowering prices (HT1 at 97, QNC/SCJ at 96). This may increase market demand over time, benefiting our position at 97.
+7. The quadratic cost function means producing at full capacity has marginal cost of 92.95, which is still below price 97. Every basket sold at 97 contributes 4.05+ VND of margin. The challenge is covering the 70.8B fixed cost.

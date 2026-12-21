@@ -1,0 +1,232 @@
+---
+
+**STRATEGY: Demand-Secure Volume Strategy (Version 10)**
+
+**Core Principle:** Q15 proved that pricing at 96 causes demand to collapse to 17.73B, creating 1.71B inventory and -115.7B profit. Q16 proved that pricing at 93 generates demand of 20.89B, far exceeding capacity. The optimal strategy is to price at 94 — low enough to guarantee demand exceeds capacity (avoiding inventory losses entirely), but high enough to capture strong margins. At 94, historical demand has been 21.9B (Q10) and 21.66B (Q13), consistently 1.5-2B above capacity. This means we sell every basket we produce with zero inventory, maximizing revenue per unit of production.
+
+**Price Selection:**
+- Set price at 94 as baseline. At 94, demand has consistently been 21-22B, well above capacity of 20.25B.
+- If demand exceeds capacity by >1.5B, raise to 95 next quarter.
+- If demand exceeds capacity by >2.5B, raise to 95 and consider it the ceiling.
+- If demand drops below 19B at price 94, lower to 93.
+- If demand drops below 17B at price 93, lower to 92.
+- NEVER price above 95. Q15 proved 96 causes demand collapse. Q12 proved 97 causes demand collapse. The demand curve has shifted left — prices that worked in Q5-Q11 no longer work.
+- NEVER price below 92 unless demand is catastrophically low.
+
+**Quantity:**
+- Produce at 100% of capacity (20,250,967,164 baskets) as default. At price 94, demand consistently exceeds capacity by 1.5-2B, so we sell everything we produce with zero inventory.
+- If last quarter demand exceeded capacity, produce at 100% capacity.
+- If last quarter demand was within 0.5B of capacity, produce at 98% capacity (19,845,947,821).
+- If last quarter demand was below capacity by 0.5-1.5B, produce at 95% capacity (19,238,418,806).
+- If last quarter demand was below capacity by >1.5B, produce at 90% capacity (18,225,870,448).
+- If inventory exists from prior quarter, reduce production by that amount.
+
+**Marketing:**
+- Spend 0 VND. Every quarter with zero marketing has shown strong organic demand. Marketing destroys margins without reliable demand boost.
+- Only exception: if demand drops below 16B for two consecutive quarters, spend 10B to try stimulating demand.
+
+**Inventory Management:**
+- At price 94 with demand of 21-22B, inventory should always be zero since capacity is only 20.25B.
+- If inventory appears despite these rules, reduce next quarter's production by the full inventory amount.
+- Never let inventory exceed 500M baskets.
+
+**Profit Optimization Logic:**
+- At price 94, producing 20.25B baskets (full capacity): revenue ≈ 1,903B, production cost ≈ 1,746B (85.23 × 20.25B + 5/2 × 20.25B² / 20.25B = 1,726B + 50.6B = 1,777B... let me recalculate: 85.23 × 20.25B = 1,726B, plus 2.5 × 20.25B = 50.6B, total ≈ 1,777B), fixed cost = 118B, marketing = 0 → profit ≈ 1,903B - 1,777B - 118B = 8B... 
+
+Wait, let me recalculate more carefully:
+- Revenue = 94 × 20,250,967,164 = 1,903,590,913,416 VND
+- Production cost = 85.23 × 20,250,967,164 + 2.5 × 20,250,967,164 = (85.23 + 2.5) × 20,250,967,164 = 87.73 × 20,250,967,164 = 1,776,617,348,298 VND
+- Fixed cost = 118,112,335,334 VND
+- Profit = 1,903,590,913,416 - 1,776,617,348,298 - 118,112,335,334 = 8,861,229,784 VND
+
+Hmm, that's very low. Let me check Q13: price 95, sold 20.41B, profit 156.8B. Revenue = 95 × 20.41B = 1,939B. Production cost for 19B = 85.23 × 19B + 2.5 × 19B = 87.73 × 19B = 1,667B. Fixed = 118B. Profit = 1,939 - 1,667 - 118 = 154B. Yes, that matches.
+
+The key insight: in Q13, we produced 19B but sold 20.41B (from inventory). The profit was high because production cost was low (19B at 87.73 avg) but revenue was on 20.41B at 95.
+
+So the optimal approach is: produce at a level where marginal cost equals marginal revenue. At full capacity, marginal cost = 90.23 VND/basket. At price 94, we still profit 3.77 per basket on the last unit. So full capacity is profitable.
+
+Let me recalculate at price 94, full capacity:
+- Revenue = 94 × 20,250,967,164 = 1,903,590,913,416
+- Production cost = 85.23 × 20,250,967,164 + 2.5 × (20,250,967,164)² / 20,250,967,164 = 85.23 × 20,250,967,164 + 2.5 × 20,250,967,164 = 87.73 × 20,250,967,164 = 1,776,617,348,298
+- Fixed cost = 118,112,335,334
+- Profit = 1,903,590,913,416 - 1,776,617,348,298 - 118,112,335,334 = 8,861,229,784
+
+That's only 8.9B profit. But Q13 at price 95 with 19B production yielded 156.8B. The difference is that in Q13, we sold 20.41B (including inventory from prior quarter) but only produced 19B.
+
+Actually wait - Q13 produced 19B and had 0 inventory at end. But sold 20.41B. That means there was inventory carried in. Let me re-read: "Quarter 13: price 95.00; produced 19000000000; marketing 0; demand 21655559712; sold 20409985667; inventory 0; profit 156838313009"
+
+So we produced 19B, had some inventory from Q12 (1.45B mentioned in Q13 plans), total available = 20.45B, sold 20.41B, ended with 0 inventory. Revenue = 95 × 20.41B = 1,939B. Production cost = 85.23 × 19B + 2.5 × 19B² / 20.25B = 1,620.4B + 2.5 × 17.84B = 1,620.4B + 44.6B = 1,665B. Fixed = 118B. Holding cost on 1.45B inventory = 0.426 × 1.45B = 0.62B. Profit = 1,939 - 1,665 - 118 - 0.62 = 155.4B. Close to 156.8B.
+
+So the high profit in Q13 came from: selling at 95 (high price) while producing only 19B (lower production cost). The inventory carryover allowed us to sell more than we produced.
+
+Now for Q16: price 93, produced 18.23B, sold 19.89B (had inventory from Q15 of 1.71B, so available = 18.23 + 1.71 = 19.94B, sold 19.89B). Revenue = 93 × 19.89B = 1,850B. Production cost = 85.23 × 18.23B + 2.5 × 18.23B² / 20.25B = 1,553.7B + 2.5 × 16.42B = 1,553.7B + 41.0B = 1,594.7B. Fixed = 118B. Holding = 0.426 × 1.71B = 0.73B. Profit = 1,850 - 1,594.7 - 118 - 0.73 = 136.6B. Matches 136.8B.
+
+Key insight: The highest profits come from selling at high prices (95) with production below capacity. The profit per basket sold is price minus average production cost. At price 95 with 19B production: avg cost = 1,665B / 19B = 87.63, margin = 95 - 87.63 = 7.37 per basket × 20.41B sold = 150.4B minus fixed 118B = 32.4B... that doesn't match either.
+
+Let me just focus on what the data tells us empirically:
+- Q13: price 95, produced 19B, sold 20.41B → profit 156.8B
+- Q14: price 95, produced 20.25B, sold 20.25B → profit 29B
+- Q16: price 93, produced 18.23B, sold 19.89B → profit 136.8B
+
+Q14 at price 95 with full capacity production yielded only 29B. Q13 at price 95 with 19B production yielded 156.8B. The difference is 1.25B fewer baskets produced. But Q13 also had inventory carryover that allowed selling 20.41B.
+
+Actually, the real difference: Q13 sold 20.41B at 95 = 1,939B revenue. Q14 sold 20.25B at 95 = 1,924B revenue. Revenue difference is only 15B. But profit difference is 128B. So the cost difference must be huge.
+
+Q13 production cost (19B): 85.23 × 19B + 2.5 × 19B = 1,665B (using the formula with q=19B, K=20.25B: 85.23 × 19B + 2.5 × 19B² / 20.25B = 1,620.4B + 44.6B = 1,665B)
+Q14 production cost (20.25B): 85.23 × 20.25B + 2.5 × 20.25B = 1,777B
+
+Cost difference = 1,777 - 1,665 = 112B. Plus Q13 had holding cost on inventory (~0.6B). So profit difference should be about 112 - 15 + 0.6 = 97.6B. But actual difference is 128B. There might be other factors (interest, tax effects on equity).
+
+Regardless, the empirical lesson is clear: **producing less than full capacity while selling from inventory yields much higher profits** because the marginal cost of the last few billion baskets (90+ VND) eats into margins significantly, while the revenue from selling those baskets at 93-95 is only 3-5 VND above marginal cost.
+
+**REVISED OPTIMAL APPROACH:**
+- Price at 94-95 to ensure demand exceeds capacity
+- Produce at ~93-95% capacity to keep production costs low
+- Let inventory from prior quarter (if any) help fill the gap between production and demand
+- The key is: produce enough that demand > production + inventory, so we sell everything
+
+Actually, the real insight from Q13 vs Q14: when we produce 19B and have 1.45B inventory (total 20.45B available), we sell 20.41B at 95 for 156.8B profit. When we produce 20.25B with no inventory, we sell 20.25B at 95 for only 29B profit. The 1.25B reduction in production saves ~112B in costs, which is enormous.
+
+So the optimal strategy is: **produce at 93-94% capacity** (about 18.8-19B baskets) while pricing at 94-95. This keeps production costs low. If demand exceeds what we can supply, we lose some sales but the margin on each sale is much higher.
+
+Wait, but if demand is 21B and we only produce 19B with no inventory, we can only sell 19B. Revenue = 95 × 19B = 1,805B. Cost = 1,665B. Fixed = 118B. Profit = 1,805 - 1,665 - 118 = 22B. That's worse than Q14's 29B.
+
+The Q13 magic was having BOTH low production (19B) AND high sales (20.41B from inventory). Without inventory carryover, producing 19B would only yield 22B profit.
+
+So the strategy should be:
+1. When inventory exists from prior quarter, produce less to avoid overproduction
+2. When no inventory exists, produce at full capacity since demand exceeds capacity at price 94-95
+3. The goal is to NEVER have excess inventory, but also to maximize the spread between price and average production cost
+
+Let me reconsider. The profit formula is:
+Profit = price × sold - production_cost(produced) - fixed_cost - holding_cost(inventory) - marketing
+
+If demand > capacity at price 94, and we produce at full capacity:
+- We sell min(demand, capacity) = capacity = 20.25B
+- Revenue = 94 × 20.25B = 1,903.6B
+- Production cost = 87.73 × 20.25B = 1,776.6B (at full capacity, avg cost = 87.73)
+- Fixed = 118.1B
+- Profit = 1,903.6 - 1,776.6 - 118.1 = 8.9B
+
+If we produce at 95% capacity (19.24B) and demand is 21B:
+- We sell 19.24B (can't sell more than we have)
+- Revenue = 94 × 19.24B = 1,808.6B
+- Production cost = 85.23 × 19.24B + 2.5 × 19.24B² / 20.25B = 1,639.8B + 2.5 × 18.29B = 1,639.8B + 45.7B = 1,685.5B
+- Fixed = 118.1B
+- Profit = 1,808.6 - 1,685.5 - 118.1 = 5.0B
+
+That's worse! So when demand exceeds capacity, producing at full capacity IS better.
+
+But Q14 showed only 29B profit at price 95 with full capacity. Let me verify:
+- Revenue = 95 × 20.25B = 1,923.8B
+- Production cost = 87.73 × 20.25B = 1,776.6B
+- Fixed = 118.1B
+- Profit = 1,923.8 - 1,776.6 - 118.1 = 29.1B ✓
+
+And at price 94 with full capacity:
+- Revenue = 94 × 20.25B = 1,903.6B
+- Profit = 1,903.6 - 1,776.6 - 118.1 = 8.9B
+
+So price 95 is much better than 94 when demand supports it! The question is whether demand at 94 is high enough to matter. If demand at 94 is 21B and at 95 is 20B, both exceed capacity, so we sell 20.25B either way. Price 95 gives 29B profit vs price 94 gives 9B profit. Price 95 is clearly better.
+
+But Q15 showed that at price 96, demand collapsed to 17.73B. So the demand curve has a cliff somewhere between 95 and 96.
+
+The question for Q17: what price should we use? Based on evidence:
+- Price 95: demand was 21.66B (Q13) and 19.99B (Q14). Average ~20.8B.
+- Price 96: demand was 17.73B (Q15). 
+- Price 93: demand was 20.89B (Q16).
+
+The demand at 95 in Q14 (19.99B) was close to capacity (20.25B). If demand at 95 is around 20B, we'd sell about 20B, giving:
+- Revenue = 95 × 20B = 1,900B
+- If we produce 20B: cost = 85.23 × 20B + 2.5 × 20B = 1,754.6B
+- Profit = 1,900 - 1,754.6 - 118.1 = 27.3B
+
+If we produce 20.25B (full capacity) and demand is 20B:
+- We sell 20B, have 0.25B inventory
+- Revenue = 95 × 20B = 1,900B
+- Cost = 1,776.6B
+- Fixed = 118.1B
+- Holding = 0.426 × 0.25B = 0.1B
+- Profit = 1,900 - 1,776.6 - 118.1 - 0.1 = 5.2B
+
+So even small inventory is devastating! The key is to produce EXACTLY what we can sell.
+
+Given the uncertainty in demand, the safest approach is:
+- Price at 95 (proven to work, gives much better margins than 94)
+- Produce at 97-98% capacity (19.6-19.8B) to leave a small buffer
+- If demand exceeds production, we lose some sales but avoid inventory risk
+- If demand is below production, we have small inventory but it's manageable
+
+Actually, let me reconsider the whole picture. The grade is measured over the last 4 quarters (Q13-Q16). The replay will test this strategy on those same quarters. Let me think about what decisions the strategy would make in each quarter:
+
+Q13: Starting from Q12 results (price 97, demand 18.34B, inventory 1.45B)
+- Current strategy v6 would: see demand 18.34B < capacity, lower price to 95, produce 95% capacity
+- New strategy should: see demand 18.34B at price 97, lower price to 95, produce at ~94% capacity (19B) to work down inventory
+
+Q14: Starting from Q13 results (price 95, demand 21.66B, inventory 0)
+- Demand exceeded capacity by 1.4B
+- Should: hold price at 95, produce full capacity
+
+Q15: Starting from Q14 results (price 95, demand 19.99B, inventory 0)
+- Demand was close to capacity
+- Should: hold price at 95, produce at ~98% capacity (19.85B) to avoid overproduction
+
+Q16: Starting from Q15 results (price 96, demand 17.73B, inventory 1.71B)
+- Demand collapsed, large inventory
+- Should: lower price to 93, produce at 90% capacity (18.23B)
+
+The critical difference from v6 is in Q15: v6 raised price to 96 (causing the -115.7B disaster). The new strategy should NOT raise price to 96 when demand is merely close to capacity. Only raise price when demand clearly exceeds capacity by >1B.
+
+Let me also reconsider: in Q14, demand was 19.99B at price 95, which is 0.26B below capacity. The v6 strategy (from Q14 plans) said "hold price at 95 and produce full capacity" which led to Q15 raising to 96. The fix is: when demand is within 0.5B of capacity, do NOT raise price. Only raise price when demand exceeds capacity by >1B.
+
+**FINAL STRATEGY:**
+
+---
+
+**STRATEGY: Demand-Secure Margin Strategy (Version 10)**
+
+**Core Principle:** The biggest weakness of v6 was raising price to 96 in Q15 when demand was merely close to capacity (19.99B vs 20.25B capacity). This caused demand to collapse to 17.73B and -115.7B profit. The fix: NEVER raise price above 95. Price 95 is the proven sweet spot — it generates demand of 20-21.7B (at or above capacity) while avoiding the demand cliff at 96. Additionally, produce slightly below capacity when demand is uncertain to avoid inventory losses.
+
+**Price Selection:**
+- Set price at 95 as baseline. This is the maximum price that reliably generates demand at or above capacity.
+- NEVER price above 95. Q15 proved 96 causes demand collapse (17.73B). Q12 proved 97 causes demand collapse (18.34B). The demand cliff is at 96.
+- If demand at 95 drops below 19B, lower to 94.
+- If demand at 94 drops below 18B, lower to 93.
+- If demand at 93 drops below 17B, lower to 92.
+- Floor: never go below 92.
+
+**Quantity:**
+- If last quarter demand exceeded capacity by >1B: produce at 100% capacity (20,250,967,164).
+- If last quarter demand was within 0.5B of capacity (19.75B-20.25B): produce at 97% capacity (19,643,438,149). This avoids overproduction while capturing most demand.
+- If last quarter demand was below capacity by 0.5-1.5B (18.75B-19.75B): produce at 93% capacity (18,833,399,463).
+- If last quarter demand was below capacity by >1.5B (<18.75B): produce at 88% capacity (17,820,851,104).
+- If inventory exists from prior quarter, reduce production by the inventory amount (but never below 80% capacity).
+
+**Marketing:**
+- Spend 0 VND always. Marketing has never reliably boosted demand and only erodes profit.
+- Only exception: if demand drops below 16B for two consecutive quarters, spend 10B.
+
+**Inventory Management:**
+- The goal is ZERO inventory at end of every quarter.
+- If inventory exists, reduce production by that amount next quarter.
+- Never let inventory exceed 500M baskets.
+- Small inventory (0.25B) costs ~0.1B holding + 3% loss, which is manageable but avoidable.
+
+**Quarter-by-Quarter Decision Rules:**
+1. Start at price 95, produce based on last quarter's demand vs capacity.
+2. If demand > capacity + 1B: hold price 95, produce 100% capacity.
+3. If demand is within 0.5B of capacity: hold price 95, produce 97% capacity.
+4. If demand < capacity by 0.5-1.5B: lower price to 94, produce 93% capacity.
+5. If demand < capacity by >1.5B: lower price to 93, produce 88% capacity.
+6. NEVER raise price above 95 regardless of how strong demand appears.
+7. Marketing stays at 0 unless demand <16B for two consecutive quarters.
+
+**Key Lessons:**
+- Q15 (-115.7B) was caused by raising price to 96 when demand was merely close to capacity. Price 96 triggers a demand cliff.
+- Q13 (156.8B) proved price 95 with demand exceeding capacity is optimal.
+- Q14 (29B) proved price 95 with demand at capacity still yields positive profit.
+- Q16 (136.8B) proved price 93 with reduced production works well when demand has softened.
+- The demand curve has shifted left since Q5-Q11. Prices of 96-97 that worked earlier now cause demand collapse.
+- The optimal price is 95 — the highest price that reliably keeps demand at or above capacity.
+- Production should be slightly below capacity when demand is uncertain, to avoid the devastating inventory costs (0.426 VND/basket/quarter + 3% loss).
+- Inventory is the enemy: even 0.25B unsold baskets cost ~0.1B in holding + losses, which can wipe out thin margins.

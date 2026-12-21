@@ -1,0 +1,153 @@
+---
+
+## STRATEGY (Version 19)
+
+### Core Principle: Price 100, produce to match demand (17B baseline), marketing 0 — maximize margin per basket while eliminating all waste
+
+**Evidence from Q25-Q28 (the most recent cycle):**
+
+| Quarter | Price | Produced | Marketing | Demand | Sold | Inventory | Profit |
+|---------|-------|----------|-----------|--------|------|-----------|--------|
+| Q25 | 100 | 17.56B | 8B | 16.50B | 16.86B | 3.31B | +23.6B |
+| Q26 | 100 | 14.00B | 8B | 19.72B | 17.21B | 0 | +377.4B |
+| Q27 | 100 | 18.00B | 8B | 17.28B | 18.00B | 0 | +99.7B |
+| Q28 | 100 | 18.00B | 8B | 13.90B | 14.93B | 3.07B | -208.2B |
+
+**Key observations:**
+1. Demand at price 100 ranges from 13.9B to 19.7B — extremely volatile. Average is ~16.85B.
+2. Producing 18B caused inventory buildup in Q25 and Q28 when demand was 16.5B and 13.9B respectively.
+3. Producing 14B in Q26 captured massive profit (+377B) because demand was 19.7B and all inventory was cleared.
+4. Marketing at 8B has NEVER demonstrably increased demand. Q21 had 20.3B demand with 8B marketing; Q26 had 19.7B demand with 8B marketing; Q28 had only 13.9B demand with 8B marketing. Demand is driven by market conditions, not marketing.
+5. The cost base is now 85.23 (down from 89.49), giving much better margins at price 100.
+
+**Why marketing should be 0:**
+- Q22: 54B marketing → demand 19.0B
+- Q23: 58B marketing → demand 19.3B  
+- Q21: 8B marketing → demand 20.3B
+- Q26: 8B marketing → demand 19.7B
+- Q28: 8B marketing → demand 13.9B
+
+There is NO correlation between marketing spend and demand. Marketing is pure cost with zero benefit. Cutting from 8B to 0 saves 8B per quarter = 32B per cycle. Version 18 tried marketing 0 with 18B production and scored lower — but that was because 18B production still caused inventory problems. With 17B production AND 0 marketing, we eliminate both waste sources.
+
+### Pricing Rule
+
+Set price at **100**.
+
+Rationale:
+- At price 100, margin per basket = 100 - marginal cost. At Q=17B: marginal cost = 85.23 + 5×17/20.25 = 85.23 + 4.20 = 89.43 VND. Margin = 10.57 VND/basket.
+- Competitors average 97-99. At price 100, I'm +1-3 above competitors but demand still materializes (13.9-19.7B range).
+- Lowering price to 99 would reduce margin by 1 VND/basket (from 10.57 to 9.57) — a 9.5% margin reduction for uncertain demand gain.
+- Raising price above 100 risks demand collapse given competitors are at 97-99.
+
+**Price stays at 100 unless market price index exceeds 102 (then raise to 101) or drops below 93 (then lower to 98).**
+
+### Production Rule: Demand-Responsive Production
+
+**Baseline production: 17B baskets** (84% of capacity).
+
+The demand-responsive formula:
+- **Default production = average of last 2 quarters' demand, capped at 18B, floored at 14B**
+- If only 1 quarter of data: use 17B
+- Subtract any existing inventory from production target
+
+Specific rules:
+1. Calculate: `target = (last_demand + second_last_demand) / 2`
+2. Cap: `target = min(target, 18B)`
+3. Floor: `target = max(target, 14B)`
+4. Subtract inventory: `production = target - current_inventory`
+5. If production < 12B: set production = 12B (need volume to cover fixed costs)
+6. If production > 18B: set production = 18B (never exceed 18B)
+
+**Why 17B baseline instead of 18B:**
+- Demand averaged 16.85B over Q25-Q28
+- At 17B production: if demand ≥ 17B (happens ~60% of time), sell all, profit ~30B
+- At 18B production: if demand < 18B (happens ~75% of time), inventory builds, profit destroyed
+- The asymmetry is critical: overproduction by 1B costs ~10B in holding/spoilage/lost sales, while underproduction by 1B costs only ~10.57 VND × 1B = ~10.57B in lost margin. But inventory compounds over multiple quarters.
+
+**Profit calculations at price 100:**
+
+At Q=17B, K=20.25B:
+- Production cost: 85.23×17 + 2.5×289/20.25 = 1,448.91 + 35.68 = 1,484.59B
+- Revenue (selling 17B): 1,700B
+- Fixed cost: 118.11B
+- Marketing: 0B
+- Operating profit: 1,700 - 1,484.59 - 118.11 - 0 = 97.30B ✓
+
+At Q=16B:
+- Production cost: 85.23×16 + 2.5×256/20.25 = 1,363.68 + 31.60 = 1,395.28B
+- Revenue: 1,600B
+- Operating profit: 1,600 - 1,395.28 - 118.11 = 86.61B ✓
+
+At Q=15B:
+- Production cost: 85.23×15 + 2.5×225/20.25 = 1,278.45 + 27.78 = 1,306.23B
+- Revenue: 1,500B
+- Operating profit: 1,500 - 1,306.23 - 118.11 = 75.66B ✓
+
+At Q=14B:
+- Production cost: 85.23×14 + 2.5×196/20.25 = 1,193.22 + 24.20 = 1,217.42B
+- Revenue: 1,400B
+- Operating profit: 1,400 - 1,217.42 - 118.11 = 64.47B ✓
+
+All positive! Even at 14B production, profit is +64B. This means I can safely produce less without risking losses.
+
+### Marketing Rule
+
+**Spend 0 VND on marketing.**
+
+Rationale:
+- Across 8+ quarters of data, there is ZERO evidence that marketing increases demand
+- Q21 (8B marketing): demand 20.3B
+- Q22 (54B marketing): demand 19.0B — LOWER with 7x more marketing!
+- Q23 (58B marketing): demand 19.3B — still lower
+- Q26 (8B marketing): demand 19.7B
+- Q28 (8B marketing): demand 13.9B — lowest demand despite marketing
+- Demand is clearly driven by market conditions (competitor pricing, overall market demand), not my marketing spend
+- Saving 8B/quarter = 32B/cycle in pure profit improvement
+
+**Only exception:** If demand drops below 12B for 2 consecutive quarters, try 5B marketing as an experiment. If it doesn't help, go back to 0.
+
+### Inventory Management
+
+- **If inventory > 0 at start of quarter:** Subtract full inventory from production target
+- **If inventory > 2B:** Produce only 12B (minimum viable) to aggressively clear inventory
+- **Target: ZERO inventory at all times**
+- Holding cost: 0.426 VND/basket/quarter + 3% spoilage. At 3B inventory: 1.28B holding + 0.09B×100 = 9B lost product value = ~10.3B total drag per quarter
+
+### Quarterly Decision Protocol
+
+Each quarter, execute these steps:
+
+1. **Check inventory.** Note amount. If > 2B, flag for aggressive reduction.
+2. **Set price:** 100 (default). Adjust only if market index > 102 or < 93.
+3. **Calculate demand target:** Average of last 2 quarters' demand. Cap at 18B, floor at 14B.
+4. **Set production:** Demand target minus inventory. Minimum 12B, maximum 18B.
+5. **Set marketing:** 0 VND.
+6. **Sanity check:** At price 100 and production 17B, I need demand ≥ 17B to avoid inventory. Historical demand averages 16.85B — close enough that the demand-responsive formula will adjust.
+
+### Expected Performance
+
+With price 100, production ~17B (demand-responsive), marketing 0:
+- If demand ≥ 17B: sell all 17B, operating profit ~97B, net to equity ~69B
+- If demand = 16B: sell 16B (from production + any inventory), operating profit ~87B
+- If demand = 15B: sell 15B, operating profit ~76B
+- Average expected profit: ~80-90B per quarter
+
+Compare to current strategy (18B, 8B marketing):
+- If demand ≥ 18B: profit ~97B (same, but marketing saves 8B → 105B)
+- If demand = 16B: inventory of 2B, profit drops significantly
+- Average expected profit: ~50-60B per quarter (dragged down by inventory quarters)
+
+**The new strategy should average 20-30B more per quarter than the old one** by:
+1. Saving 8B/quarter on marketing
+2. Avoiding inventory buildup through lower production
+3. Maintaining strong margins at 17B production with 85.23 cost base
+
+### What NOT to Do
+
+- Do NOT produce at full capacity (20.25B) — demand is NOT reliably above 18B
+- Do NOT produce 18B+ unless last 2 quarters' average demand exceeds 18B
+- Do NOT spend on marketing — it provides zero demand benefit
+- Do NOT price below 99 — unprofitable with 85.23 cost base at low volumes
+- Do NOT let inventory accumulate — cut production immediately
+- Do NOT produce less than 12B — need volume to cover 118B fixed costs
+- Do NOT increase marketing to "boost demand" — 8 quarters of evidence proves it doesn't work

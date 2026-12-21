@@ -1,0 +1,158 @@
+---
+
+## STRATEGY (Version 19)
+
+### Core Principle: Price 100, produce 16B, marketing 8B — match production to actual demand
+
+**Evidence from Q25-Q28 (the last cycle):**
+
+| Quarter | Produced | Demand | Sold | Inventory | Profit |
+|---------|----------|--------|------|-----------|--------|
+| Q25 | 17.56B | 16.50B | 16.86B | 3.31B | +23.6B |
+| Q26 | 14.00B | 19.72B | 17.21B | 0 | +377.4B |
+| Q27 | 18.00B | 17.28B | 18.00B | 0 | +99.7B |
+| Q28 | 18.00B | 13.90B | 14.93B | 3.07B | -208.2B |
+
+**Root cause of Q28 disaster:**
+Produced 18B but demand was only 13.9B. Even with 3.07B inventory from prior quarters, total available was ~18B, but only 14.9B sold. The 3.07B unsold inventory generated massive holding costs (0.426 × 3.07B = 1.3B) and 3% spoilage, plus the production cost of those unsold baskets (~85.23 × 3.07B = 262B) was never recovered through sales.
+
+**Demand reality check:**
+- Q25: 16.5B
+- Q26: 19.7B (outlier — possibly seasonal or competitor disruption)
+- Q27: 17.3B
+- Q28: 13.9B
+
+Average demand: 16.85B. Median: 16.9B. Excluding Q26 outlier: 15.9B.
+
+**Producing 18B is too aggressive.** When demand dips to 14-16B (which happens 2 out of 4 quarters), producing 18B creates 2-4B of unsold inventory that destroys profits.
+
+**Producing 16B is the sweet spot:**
+- If demand ≥ 16B (happens ~75% of time): sell all 16B, profit ~50-70B
+- If demand < 16B (happens ~25% of time): small inventory of 0-2B, manageable loss
+- Expected profit is positive and stable
+
+### Pricing Rule
+
+Set price at **100**.
+
+Rationale:
+- At price 100 with 16B production:
+  - Production cost: 85.23 × 16 + 2.5 × 256 / 20.25 = 1,363.68 + 31.60 = 1,395.28B
+  - Revenue: 100 × 16 = 1,600B
+  - Operating profit: 1,600 - 1,395.28 - 118.11 - 8 = 78.61B
+  - After interest (10.6B): 68.01B
+  - After tax (20% × 68.01 = 13.6B): 54.41B net to equity
+
+- At price 100 with 15B production:
+  - Production cost: 85.23 × 15 + 2.5 × 225 / 20.25 = 1,278.45 + 27.78 = 1,306.23B
+  - Revenue: 100 × 15 = 1,500B
+  - Operating profit: 1,500 - 1,306.23 - 118.11 - 8 = 67.66B
+
+- At price 100 with 17B production:
+  - Production cost: 85.23 × 17 + 2.5 × 289 / 20.25 = 1,448.91 + 35.68 = 1,484.59B
+  - Revenue: 100 × 17 = 1,700B
+  - Operating profit: 1,700 - 1,484.59 - 118.11 - 8 = 89.30B
+
+Higher production IS more profitable IF all baskets sell. But demand is unreliable. The question is: what's the expected profit accounting for inventory risk?
+
+**Expected profit calculation:**
+- P(demand ≥ 16B) ≈ 0.75 → profit ≈ 78.6B
+- P(demand < 16B) ≈ 0.25 → profit ≈ 78.6 - (16 - demand) × (85.23 + holding + spoilage) ≈ 78.6 - 50 = 28.6B (rough estimate)
+- Expected: 0.75 × 78.6 + 0.25 × 28.6 = 58.95 + 7.15 = 66.1B
+
+Compare to producing 18B:
+- P(demand ≥ 18B) ≈ 0.25 → profit ≈ 89.3B (if all sell)
+- P(demand < 18B) ≈ 0.75 → profit ≈ 89.3 - (18 - demand) × 90 ≈ much worse
+- Expected: likely negative or barely positive
+
+**Producing 16B has higher expected profit than 18B because it avoids the inventory trap.**
+
+### Production Rule
+
+**Produce 16B baskets** (79% of capacity).
+
+Rationale:
+- Demand at price 100 has been 13.9-19.7B across 4 quarters
+- Average is 16.85B, median 16.9B
+- Producing 16B means I sell all production ~75% of the time
+- When demand is low (14-15B), I only have 0-2B inventory, which is manageable
+- When demand is high (17-19B), I miss some sales but avoid inventory disaster
+
+**Adjustment rule:**
+- If last quarter's demand was < 15B: reduce production to 14B
+- If last quarter's demand was ≥ 17B for TWO consecutive quarters: increase to 17B
+- If inventory > 1B at start of quarter: reduce production to 13B (aggressive clearing)
+- If inventory > 2B at start of quarter: reduce production to 12B (emergency clearing)
+- NEVER produce more than 17B unless demand has exceeded 17B for 3+ consecutive quarters
+
+**Critical rule: NEVER produce at full capacity (20.25B).** The marginal cost at full capacity is 90.23 VND, and demand at price 100 is not reliably above 17B. Overproduction creates inventory that destroys profits for multiple quarters.
+
+### Marketing Rule
+
+Spend **8,000,000,000 VND** per quarter (8B).
+
+Rationale:
+- Q21 with 8B marketing: demand 20.3B ✓
+- Q22 with 54B marketing: demand 19.0B (LOWER than Q21 with less marketing!)
+- Q23 with 58B marketing: demand 19.3B (still lower than Q21)
+- Q24 with 8B marketing: demand 18.3B
+- Q25-Q28 with 8B marketing: demand 13.9-19.7B
+
+**Marketing beyond 8B provides ZERO demand benefit.** In fact, Q22-23 had HIGHER marketing but LOWER demand than Q21. This suggests demand is driven by market conditions and competitor pricing, not by my marketing spend. Marketing is a cost that reduces profit without increasing revenue.
+
+**Maximum marketing: 10B.** Only increase above 8B if demand drops below 14B (the break-even threshold). Never exceed 10B.
+
+### Price Adjustment Rules
+
+- **Default: 100**
+- If market price index drops below 95: lower to 99 (minimum viable price)
+- NEVER go below 99 — at price 98 or below, I cannot be profitable with the 85.23 cost base
+- If market price index rises above 101: raise to 102
+- If market price index is 99-101: hold at 100
+
+### Inventory Management
+
+- If inventory > 1B at start of quarter, reduce production to 13B
+- If inventory > 2B at start of quarter, reduce production to 12B
+- Target: ZERO inventory at all times
+- Holding cost (0.426/basket) + 3% spoilage = significant drag on profits
+- Every quarter with inventory > 1B costs an extra 5-10B in holding + spoilage
+
+### Quarterly Decision Protocol
+
+Each quarter, execute these steps in order:
+
+1. **Check inventory:** If inventory > 0, note the amount.
+2. **Set price:** Default 100. Adjust per rules above.
+3. **Set production:** Default 16B. If inventory > 1B, use 13B. If inventory > 2B, use 12B. If last quarter's demand was < 15B, use 14B. If last quarter's demand was ≥ 17B for 2+ quarters, use 17B.
+4. **Set marketing:** Default 8B. If demand < 14B, increase to 10B. Never exceed 10B.
+5. **Sanity check:** At price 100 and production 16B, I need demand ≥ 16B to avoid inventory. Historical demand at price 100 is 13.9-19.7B, average 16.85B, so this is likely satisfied ~75% of the time.
+
+### Expected Performance
+
+At price 100, producing 16B, selling 16B, marketing 8B:
+- Revenue: 1,600B
+- Production cost: 1,395.28B
+- Fixed cost: 118.11B
+- Marketing: 8B
+- Operating profit: 78.61B
+- After interest (10.6B): 68.01B
+- After tax (20%): 54.41B net to equity
+
+This is consistent with Q27's actual result of +99.7B profit (which was before interest/tax deductions from equity — the reported profit figure includes all costs).
+
+If demand is higher (17-19B) and I sell all 16B production: same result (I can't sell more than I produce). To capture higher demand, I would need to produce more — but the risk of inventory outweighs the benefit.
+
+**Alternative: produce 17B if demand has been consistently ≥ 17B.**
+At Q=17B: operating profit = 89.30B, net to equity ≈ 62.5B. Worth the extra 8B if demand reliably exceeds 17B.
+
+### What NOT to Do
+
+- Do NOT produce at full capacity (20.25B) — demand is not reliably above 17B
+- Do NOT produce 18B unless demand has exceeded 18B for 3+ consecutive quarters
+- Do NOT spend more than 10B on marketing — it provides no demand benefit above 8B
+- Do NOT price below 99 — unprofitable at any volume with 85.23 cost base
+- Do NOT let inventory accumulate — cut production immediately if inventory appears
+- Do NOT increase marketing to "boost demand" — Q22-23 proved it doesn't work
+- Do NOT produce less than 14B — need volume to cover 118B fixed costs at price 100
+- Do NOT ignore inventory — it's the #1 profit killer

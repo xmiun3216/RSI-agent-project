@@ -1,0 +1,56 @@
+---
+
+**STRATEGY: Profit-Maximizing Output at Optimal Price (Version 16)**
+
+**Core Principle:** Price at 95 captures maximum revenue per basket while demand still exceeds capacity. Produce at full capacity to serve all demand. Use zero marketing since demand naturally exceeds supply at this price point.
+
+**Price Selection:**
+- Set price at 95. Evidence from Q21: at price 95, demand was 4.53B (exceeding capacity 4.64B), profit was +70.7B. This is 1 VND higher than 94, adding ~4.6B in revenue per quarter at full capacity.
+- If demand drops below 4.2B (indicating demand weakness), reduce price to 94 next quarter.
+- If demand drops below 3.8B at price 94, reduce price to 93 next quarter.
+- NEVER price above 95. Historical evidence: price 96 caused demand collapse to 3.4B and -97B loss (Q20). The demand cliff between 95-96 is severe and unpredictable.
+- NEVER price below 93 — at lower prices, per-basket margin is too thin to cover costs profitably.
+
+**Quantity Selection:**
+- Produce at full capacity: 4,643,570,530 baskets per quarter.
+- At price 95, demand has been observed at 4.53B+ (Q21), which is close to capacity. Full capacity ensures we capture all available demand.
+- If inventory builds above 200M at end of quarter, reduce production to 4.2B next quarter.
+- If inventory builds above 500M, reduce production to 3.5B next quarter.
+- Never produce below 3.0B — fixed costs of 58.9B require substantial volume to spread.
+
+**Marketing:**
+- Spend 0 VND on marketing. Demand at price 95 naturally exceeds or matches capacity without marketing support.
+- Marketing costs money and reduces profit. Only use marketing if inventory builds above 500M AND demand has dropped below 4.0B for two consecutive quarters.
+- If marketing is ever needed, spend 1% of last quarter's sales revenue (not the full 3%).
+
+**Quarterly Decision Algorithm:**
+1. Read last quarter's demand and inventory levels.
+2. If last quarter's demand was ≥ 4.2B: set price = 95 (demand is strong, maintain premium).
+3. If last quarter's demand was 3.8B–4.2B: set price = 94 (demand is moderate, reduce slightly).
+4. If last quarter's demand was < 3.8B: set price = 93 (demand is weak, reduce further).
+5. Set quantity = full capacity (4,643,570,530) unless inventory > 200M, then reduce per rules above.
+6. Set marketing = 0 unless emergency conditions are met.
+
+**Why Price 95 Beats Price 94:**
+- At price 95 with 4.6B sold: revenue = 95 × 4.6B = 437B vs 94 × 4.6B = 432.4B. That's 4.6B more revenue.
+- Production cost is identical (same quantity): ~398B at full capacity.
+- Fixed costs identical: 58.9B.
+- Net profit difference: +4.6B per quarter in favor of price 95.
+- Q21 proved this works: price 95 generated +70.7B profit with demand 4.53B.
+- The risk is that demand at 95 might be lower than at 94 in some quarters, but the adaptive rule (drop to 94 if demand < 4.2B) provides a safety net.
+
+**Risk Management:**
+- If two consecutive quarters show losses at price 95, drop to 94 immediately.
+- If equity drops below 450B, switch to emergency mode: price 93, produce 4.2B, marketing 1% to maximize volume and rebuild equity.
+- If equity drops below 400B, switch to survival mode: price 92, produce full capacity, marketing 2% to maximize revenue regardless of margin.
+- Always maintain at least 1 quarter of fixed costs (59B) in equity as buffer.
+- Monitor inventory every quarter. Any inventory above 200M triggers production reduction next quarter.
+
+**Key Lessons Embedded:**
+- Price 96+ is catastrophic (demand collapses to 3.4B, losses of 97B+).
+- Price 95 is the sweet spot when demand is strong (4.5B+).
+- Price 94 is the reliable fallback when demand is moderate (4.0-4.5B).
+- Price 93 is the emergency floor when demand is weak (<4.0B).
+- Full capacity production is optimal when demand exceeds capacity.
+- Zero marketing is optimal when demand naturally exceeds supply.
+- Inventory is the enemy — any buildup signals overproduction or pricing too high.

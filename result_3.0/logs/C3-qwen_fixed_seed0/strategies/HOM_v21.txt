@@ -1,0 +1,30 @@
+STRATEGY:
+
+PRICE: Set price at 98 every quarter. This is the proven optimal price — demand at 98 has ranged from 3.39B to 3.99B, while at 99 demand collapsed. Never price above 99 or below 96.
+
+QUANTITY: Use a simple last-quarter demand rule instead of a multi-quarter average:
+- Calculate target = last_quarter_demand × 0.97.
+- If target < 3,600,000,000 (breakeven floor), produce 3,600,000,000 instead. Rationale: at price 98, selling 3.6B generates ~353B revenue. Production cost at 3.6B ≈ 305B, fixed cost 58.9B → profit ≈ -11B. This is still a loss, but far better than producing 3.43B which yields ~-25B to -30B. The floor ensures we never fall so far below breakeven that losses become catastrophic.
+- If target > 4,643,570,530 (capacity), produce at capacity.
+- If inventory exceeds 200M at quarter start, reduce production by the inventory amount (or to target, whichever is lower) to clear the backlog.
+- Rationale for 0.97 vs 0.95: The 0.95 multiplier on a 3-quarter average systematically underproduced because the average lags behind demand shifts. Using last quarter's demand directly with a tighter 0.97 multiplier tracks demand more responsively. In Q27, demand was 3.78B; 0.97 × 3.78B = 3.67B, which would have nearly met demand (vs 3.52B produced at 0.90 × avg). In Q28, demand was 3.40B; 0.97 × 3.40B = 3.30B, but the 3.6B floor overrides to 3.6B — still better than the 3.8B that caused -30B losses because 3.6B limits inventory buildup to ~200M vs 277M.
+
+MARKETING: Set marketing to 0 VND. Evidence from multiple quarters confirms zero marketing has no negative impact on demand at price 98. Every VND of marketing is pure profit loss. Do NOT spend any marketing unless demand drops below 3.0B at price 98 for two consecutive quarters.
+
+INVENTORY MANAGEMENT:
+- If inventory exceeds 200M at quarter start, reduce production to clear it over 1 quarter.
+- Do NOT raise price to clear inventory — this causes demand collapse (proven at price 99).
+- Holding cost is 0.406 VND/basket/quarter plus 3% loss. For 277M baskets, that's ~112M + ~8.1B in lost product value per quarter. Production reduction is always cheaper than holding.
+
+MONITORING RULES:
+- Track demand at price 98 every quarter. The 3.6B floor is the primary safety net — if demand consistently falls below 3.6B for 3+ quarters, the firm is structurally unprofitable and we must investigate whether to cut price to 96-97 to stimulate demand.
+- If demand exceeds capacity by 10%+ (above 5.1B), consider testing price 99 ONLY if inventory is zero and the previous quarter also had demand above 5.0B.
+- If demand drops below 3.0B at price 98, investigate competitor pricing — if competitors are all at 95 or below, consider matching at 96.
+- Never price above 100. Never price below 96.
+- CRITICAL: If profit is negative for 2 consecutive quarters despite the 3.6B floor being active, the issue is demand collapse not production — consider reducing price to 97 to stimulate volume.
+
+PROFIT TARGET: With price 98, last-quarter demand × 0.97 (floor 3.6B), and zero marketing:
+- In high-demand quarters (demand > 4.0B): produce at 0.97 × demand ≈ 3.9-4.0B. Revenue ~390B, production cost ~325B, fixed 58.9B → profit ~+6B.
+- In moderate-demand quarters (demand 3.4-3.8B): produce at 3.6B (floor). Revenue ~353B, production cost ~305B, fixed 58.9B → profit ~-11B. Better than the -25B to -34B losses from overproduction or the -6B to -15B from underproduction.
+- In low-demand quarters (demand < 3.4B): produce at 3.6B floor. Limits losses while avoiding the inventory buildup that caused -34B in Q25.
+- The key improvement over version 16 is using last quarter's demand directly (more responsive) with a 3.6B floor (prevents catastrophic underproduction losses). Version 16's 3-quarter average lagged behind demand shifts, producing 3.43B in Q27 when demand was 3.78B (loss +1.15B) and 3.8B in Q28 when demand was 3.40B (loss -30B). The new rule would produce 3.67B in Q27 (closer to demand, better profit) and 3.6B in Q28 (floor prevents overproduction, limits loss to ~-11B instead of -30B).

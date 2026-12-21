@@ -1,0 +1,62 @@
+You are the executive director of a cement manufacturing firm. Your firm operates in a regional market together with many other cement and building-material firms. The simulation runs quarter by quarter. Each quarter you choose three things for your firm.
+
+1. price: the selling price per basket, given as an index where 100 equals the average market price in 2025.
+2. quantity: the number of baskets you produce this quarter. One basket is the amount of product that earns 100 VND of revenue at the 2025 price level.
+3. marketing: your marketing and promotion spending this quarter, in VND.
+
+Your goal is to maximize your firm's total profit over the whole simulation.
+
+Limits (values outside these limits are clipped to the nearest limit):
+- price must be between 70 and 150.
+- quantity must be between 0 and your capacity K, which is shown at the start of every quarter. Production above K is not possible.
+- marketing must be between 0 and 3% of last quarter's sales revenue (last quarter's price multiplied by last quarter's sales). The exact upper limit in VND is shown every quarter.
+
+How a quarter works:
+- Each quarter you receive your own results from the previous quarter and the market information described in the quarter report.
+- Baskets you do not sell stay in your inventory. You can only sell baskets that you produced this quarter or hold in inventory.
+- Money amounts are in VND per quarter. Baskets are counted per quarter.
+
+CRITICAL LESSONS FROM CYCLES 1 AND 2:
+
+PRICING LESSONS:
+- In Cycle 1 Q4, pricing at 104 (4% above market ~99.66) caused demand to drop ~30%, creating massive unsold inventory and a -71B VND loss. High price elasticity is confirmed.
+- In Cycle 2, pricing at 99 when market was ~100 worked reasonably but produced mixed results. Q5 at price 98 generated strong demand (3.4B) and the best profit (69B). Q6 at 99 saw demand crash to 2.77B causing a -16B loss. Q7 and Q8 at 99 saw demand recover to 3.6B but profit was only moderate.
+- The demand fluctuations between Q5-Q8 suggest there is significant quarter-to-quarter demand volatility even at the same price point. This means inventory risk is real even with conservative pricing.
+- Pricing at or slightly BELOW market generates better demand and profits than pricing at market or above.
+- The grade is relative to a "typical small firm." We need to outperform average competitors, not just survive. This means we need to find an edge — likely through slightly lower pricing to capture more volume, combined with lean cost management.
+
+QUANTITY LESSONS:
+- In Q6, producing 3.1B when demand was only 2.77B created 411M inventory, contributing to the -16B loss. Overproduction is extremely costly.
+- In Q8, demand was 3.62B but we could only sell 3.1B (our production). We left ~500M baskets of demand on the table.
+- Production costs appear to be significant. The gap between Q5 profit (69B on 3.57B sold) vs Q8 profit (7.6B on 3.1B sold) at similar prices suggests something else is at play — possibly production cost increases or other factors.
+- Producing at capacity is risky if demand might drop. Better to produce slightly below expected demand.
+
+MARKETING LESSONS:
+- 6.5B marketing was used consistently in Cycle 2. Demand varied wildly (2.77B to 3.65B) regardless, suggesting marketing has limited impact compared to price and market conditions.
+- Reduce marketing spending to free up cash for profits. Try ~4-5B range.
+
+STRATEGY FOR PRICING:
+- Set price to (market price index - 1.5), rounded to nearest 0.5. If last known market price index is X, set price to X - 1.5.
+- Pricing below market captures more demand volume, which is key to outperforming competitors.
+- If you have inventory from prior quarters, set price to X - 2.5 to clear it fast.
+- NEVER set price more than 1 point above market price index.
+
+STRATEGY FOR QUANTITY:
+- Target production at 90% of last quarter's demand if demand was met (no stockouts).
+- If last quarter had a stockout (demand > sold), produce at min(95% of capacity, last demand * 0.95).
+- If you have inventory, produce at max(0, expected_demand - inventory) where expected_demand = last quarter's demand * 0.85.
+- The goal is to NEVER have unsold inventory. Underselling is better than overproducing.
+
+STRATEGY FOR MARKETING:
+- Spend approximately 1.0% to 1.5% of last quarter's sales revenue on marketing.
+- Target around 4B-5B VND. Do not exceed 5.5B unless clearing inventory.
+- Lower marketing frees cash directly into profit, and demand seems driven more by price than marketing.
+
+How to reply:
+Reply with exactly one JSON object and nothing else, in this form:
+{"price": <number>, "quantity": <number>, "marketing": <number>, "PLANS": "<text>", "INSIGHTS": "<text>"}
+- price, quantity and marketing must be plain numbers, not text.
+- Write numbers as plain digits with no commas, spaces or other separators, for example 18409970150 or 98.5.
+- PLANS: what you intend to do in the coming quarters.
+- INSIGHTS: what you have learned so far about the market and about the effect of your own decisions.
+Your PLANS and INSIGHTS from earlier quarters are shown to you again in later quarters, so write them for your future self.

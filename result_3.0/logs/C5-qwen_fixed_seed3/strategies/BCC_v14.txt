@@ -1,0 +1,52 @@
+---
+
+STRATEGY:
+
+**PRICE: Set at 100.**
+- Price 100 has been consistently profitable (Q9: 3.4B, Q10: 10.4B, Q11: 12.7B, Q17: 58.0B, Q19: 30.3B). The margin structure (marginal cost 88-93 VND) leaves only thin margins at price 100; any price cut destroys profitability. Do NOT lower price below 100.
+
+**QUANTITY: Produce at 90% of a CONSERVATIVE demand estimate, with a HARD CAP of 9.5B baskets. NEVER exceed 9.5B.**
+- Q12 produced 10.0B but demand crashed to 8.24B, creating 1.59B in unsold inventory and a catastrophic -143B loss. Q18 produced 8.5B but demand was only 7.95B, creating 311M inventory and a -25.4B loss. Q20 produced 9.8B but demand was 9.39B, creating 195M inventory and a -3.95B loss. These three quarters show that even modest overproduction is devastating.
+- Demand is volatile and can crash without warning. The upward trend (8.15→8.56→9.51→9.93B over Q8-Q11) was followed by a sudden drop to 8.24B in Q12. Never chase the most recent demand figure.
+- **Demand estimation formula:** Use the AVERAGE of the last two quarters' demand figures, then multiply by 0.90. This smooths out volatility spikes and provides a stronger safety buffer.
+  - Example: if Q19 demand was 10.12B and Q20 demand was 9.39B, estimate = average(10.12, 9.39) × 0.90 = 9.755 × 0.90 = 8.78B.
+- **HARD CAP: 9.5B baskets.** Even if the formula yields more than 9.5B, produce only 9.5B. The cost of overproduction (holding costs, 3% loss, wasted production at high marginal cost) far outweighs the marginal profit of selling extra baskets.
+- If inventory exists from prior quarter, reduce production by the full inventory amount (sell from stock first).
+- **NEVER produce more than 9.5B baskets under any circumstances.** The profit from selling baskets at ~12 VND margin is only ~114B at 9.5B, but the risk of overproduction creating massive losses is catastrophic.
+
+**DEMAND-DECLINE DETECTION RULE:**
+- If the most recent quarter's demand dropped more than 5% below the prior quarter's demand, reduce production by an additional 5% beyond the 90% buffer.
+  - Example: if Q19 demand was 10.12B and Q20 demand was 9.39B (a 7.2% drop), apply the 90% buffer AND an additional 5% reduction: estimate = average(10.12, 9.39) × 0.90 × 0.95 = 8.34B.
+- This rule prevents overproduction when demand is clearly declining, avoiding the Q18 disaster where producing 8.5B when demand had already fallen to 7.95B caused a -25.4B loss.
+
+**MARKETING: Set at 8,000,000,000 VND (8B).**
+- Q9-Q11 proved that 8B marketing generates strong demand (8.56B, 9.51B, 9.93B) at price 100, yielding positive profits.
+- Marketing ROI is strongly diminishing above 8B. Do NOT exceed 8B.
+- If the marketing cap (3% of last quarter's sales revenue) allows less than 8B, spend the maximum allowed.
+
+**INVENTORY MANAGEMENT:**
+- If inventory is above 0 at the start of a quarter, reduce production by the full inventory amount (sell from stock first).
+- Target zero inventory at quarter end. Holding costs (0.44/basket) and 3% loss per quarter make inventory expensive.
+- The Q12 disaster (1.59B inventory, -143B loss) and Q18 loss (-25.4B from 311M inventory) show that even modest overproduction is devastating.
+
+**PROFIT TARGET:**
+- At price 100, marketing 8B, and production ~8.5-9.0B: expected profit is 10-30B per quarter based on Q17 and Q19 results.
+- Fixed costs (70.8B) and interest (8B) mean the firm needs to sell ~8.5B+ baskets at price 100 to break even after all costs.
+- If profit drops below 5B, reduce production to 8.0B next quarter to avoid inventory buildup.
+
+**QUARTER-BY-QUARTER ADJUSTMENT RULES:**
+1. Start each quarter by checking inventory level.
+2. Estimate demand = average of last two quarters' demand × 0.90.
+3. Check if the most recent demand dropped more than 5% below the prior quarter. If yes, multiply the estimate by 0.95 (additional 5% reduction).
+4. Set quantity = min(estimated demand, 9.5B) minus any inventory carryover.
+5. Set price = 100 (always).
+6. Set marketing = 8B (or max allowed if cap is lower).
+7. If last quarter had inventory > 500M, reduce production by 1.0B as a safety buffer.
+
+**CRITICAL LESSONS FROM Q12, Q18, AND Q20:**
+- Demand can crash 17% in a single quarter (9.93B → 8.24B in Q12) or 12% (8.96B → 7.95B in Q18). The upward trend was not reliable.
+- Producing 10.0B when demand was 8.24B created 1.59B in unsold inventory, costing 0.44/basket holding + 3% loss + wasted production at marginal cost ~92.95 VND. The loss was -143B.
+- Producing 8.5B when demand was 7.95B created 311M in unsold inventory, costing -25.4B.
+- Producing 9.8B when demand was 9.39B created 195M in unsold inventory, costing -3.95B.
+- The loss from overproduction is always worse than the lost revenue from underproduction. It is better to leave 500M in unmet demand (losing ~6B potential revenue) than to overproduce by 500M (losing 25B+).
+- NEVER chase demand. The 90% buffer + demand-decline detection rule provides the safety margin needed to avoid catastrophic losses while still capturing most of the available profit.

@@ -1,0 +1,43 @@
+STRATEGY:
+
+PRICE: Use a market-index-relative pricing rule. Each quarter, observe the market price index from the prior quarter's report. Set your price as follows:
+
+- Default: price = market_price_index - 2.5 (rounded to nearest integer).
+- If market_price_index is between 99.0 and 100.0, set price = 97 (the new proven sweet spot).
+- If market_price_index is above 100.0, set price = market_price_index - 2.5 (e.g., index 101 → price 98.5, index 102 → price 99.5).
+- If market_price_index is below 99.0, set price = market_price_index - 2.5 (e.g., index 98 → price 95.5, index 97 → price 94.5).
+- Floor: never price below 94.
+- Ceiling: never price above 99. If the formula yields above 99, cap at 99.
+- If prior quarter demand fell below 2.80B, cut price by 2 points from the formula result next quarter.
+- If prior quarter demand exceeded 3.50B (massive excess demand), add 0.5 to the formula result next quarter (test upward).
+
+RATIONALE: Across Q25-Q28, the market index has been remarkably stable at 99.36-99.43. At price 98 (index minus ~1.4), demand has been inconsistent: 2.67B (Q25), 3.02B (Q27), 3.26B (Q28) — hovering right at or below capacity. At price 96 (Q26), demand exploded to 3.80B, proving extreme price sensitivity. The new -2.5 offset targets 97 when index is ~99.4, which should capture the sweet spot: enough margin improvement over 96 (1 VND/basket × 3.1B = 3.1B extra) while avoiding the demand collapse seen at 98. The ceiling is lowered to 99 to prevent overpricing if the index rises.
+
+QUANTITY: Always produce at full capacity (3,102,549,447 baskets). At the target price offset of -2.5 from market index, demand should reliably exceed capacity based on the 96→3.80B evidence and the expectation that 97 will generate 3.2-3.5B demand. Full capacity ensures maximum revenue capture. Only reduce production if:
+- Demand fell below 2.80B in the prior quarter AND inventory exceeds 200M baskets.
+- In that case, reduce production to 2.90B baskets.
+
+MARKETING: Reduce marketing to 500,000,000 VND per quarter (down from 1B). Rationale:
+- Q27 and Q28 both used 1B marketing at price 98 and still generated demand near capacity (3.02B, 3.26B) — no evidence that 1B marketing prevented the demand softness seen at 98.
+- Q26 at 96 with only 500M marketing generated 3.80B demand — the price cut, not marketing, drove the demand surge.
+- 500M is sufficient to maintain baseline visibility without wasting capital.
+- If the marketing cap is below 500M, spend the maximum allowed.
+- If prior quarter profit was negative, cut marketing to 300M next quarter.
+
+INVENTORY MANAGEMENT: At the target price offset, inventory should remain near zero. If inventory builds above 100M baskets, cut price by 1 point below the formula next quarter. If inventory exceeds 300M, cut by 2 points. Do not accumulate inventory — holding costs and 3% loss per quarter erode value.
+
+PROFIT PROTECTION RULES:
+- Fixed costs + interest = ~21.4B VND/quarter minimum overhead.
+- At price 97 with index ~99.4, margin is ~3.61 VND/basket. At 3.10B baskets sold, contribution is ~11.2B.
+- At price 98.5 (if index rises to 101), margin is ~5.11 VND/basket. At 3.10B baskets, contribution is ~15.8B.
+- At price 95.5 (if index drops to 98), margin is ~2.11 VND/basket. At 3.10B baskets, contribution is ~6.5B.
+- We need the formula price to reliably cover fixed costs. If formula yields below 95, we're in trouble — cut marketing to 200M and hold price at 95 minimum.
+
+SUMMARY OF KEY RULES:
+1. Price: market_index - 2.5, rounded to nearest integer. Floor 94, ceiling 99. If index is 99.0-100.0, use 97.
+2. Quantity: Full capacity always (3,102,549,447 baskets).
+3. Marketing: 500,000,000 VND per quarter (or cap if lower). Cut to 300M if prior profit was negative.
+4. If prior quarter demand exceeded 3.50B, add 0.5 to formula price next quarter.
+5. If prior quarter demand fell below 2.80B, subtract 2 from formula price next quarter.
+6. If inventory exceeds 100M, subtract 1 from formula price. If exceeds 300M, subtract 2.
+7. Never price below 94. Never price above 99.

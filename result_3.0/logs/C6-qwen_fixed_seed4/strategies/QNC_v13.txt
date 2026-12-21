@@ -1,0 +1,64 @@
+**STRATEGY:**
+
+**Pricing:**
+Set price at 97. This price has been validated across Q13-Q20 as the optimal level that balances demand volume with per-unit margin. Evidence:
+- At price 97, demand has ranged from 4.72B to 6.68B across eight quarters
+- At price 100 (Q8-Q12), demand was 4.0-4.4B — significantly lower
+- The 3-point reduction from 100 to 97 generates approximately 10-15% more demand volume
+- Price 97 is consistently below market price index (~98.3), making our product relatively attractive
+
+The margin at price 97 with production around 5.0B:
+- Revenue per basket: 97 VND
+- Marginal cost at 5.0B production: 94.03 VND
+- Margin per basket: 2.97 VND
+- On 5.0B baskets sold: ~14.85B gross margin before fixed costs
+
+Adjustment rules:
+- If demand exceeds 5.5B at price 97 for 2 consecutive quarters, raise price to 99
+- If demand stays below 4.5B at price 97, reduce price to 95 immediately
+- If inventory builds above 100M, reduce production by inventory amount plus 150M next quarter
+- Never go below 93 or above 101
+
+**Quantity:**
+Produce 5,000,000,000 baskets per quarter. This is a deliberate reduction from full capacity (5.246B) based on critical evidence from Q20:
+
+1. **Q20 produced at full capacity 5.246B and sold all 5.246B, yet profit was only 9.69B** — the lowest positive profit in the cycle. At full capacity, marginal cost is 94.27 VND, leaving only 2.73 VND margin per basket. The last ~250M baskets produced (from 5.0B to 5.246B) cost 94.15-94.27 VND each, yielding only 2.73-2.85 VND margin — barely profitable.
+
+2. **Production at 5.0B yields better economics:** marginal cost 94.03 VND, margin 2.97 VND per basket. The 250M fewer baskets saves ~23.5B in production cost while only forgoing ~24.2B in revenue (at 97 VND) — but the net effect is positive because the marginal baskets at full capacity have razor-thin margins.
+
+3. **Average demand at price 97 across Q13-Q20 is ~5.19B** (including outliers). Excluding Q16 (5.86B) and Q19 (6.68B) spikes, average is ~4.93B. Producing 5.0B covers the typical demand range while avoiding the cost penalty of full-capacity production.
+
+4. **Inventory risk is minimal:** If demand drops to 4.7B (Q13 level), we'd have 300M unsold. Holding cost is 0.446 × 300M = 134M VND plus 3% spoilage (9M baskets). Total cost ~140M — acceptable given the better per-unit economics.
+
+Production adjustment rules:
+- If last quarter had inventory above 100M, cut production by inventory + 150M
+- If demand exceeds 5.5B for 2 consecutive quarters, increase production to 5.1B
+- If demand drops below 4.5B, reduce production to 4.5B
+- Never produce more than 5.1B (leave 146M buffer below capacity)
+- Never produce less than 4.5B
+
+**Marketing:**
+Set marketing to 0 VND. This remains validated across all quarters:
+- Q5-Q7: 8-15B marketing → demand 5.35-5.51B
+- Q8-Q20: 0 marketing → demand 4.0-6.68B (identical or better performance)
+- Marketing has zero measurable impact on demand. Every VND spent is a direct profit loss.
+
+**Quarterly adjustment rules:**
+1. If profit is positive for 2 consecutive quarters at price 97 and production 5.0B, maintain current strategy
+2. If profit is negative, reduce price by 2 points and reduce production by 200M
+3. If inventory builds above 100M baskets, reduce production by inventory amount plus 150M next quarter
+4. If demand exceeds 5.5B at price 97 for 2 consecutive quarters, raise price to 99 and production to 5.1B
+5. If demand falls below 4.5B at price 97, reduce price to 95 and production to 4.5B
+6. If last quarter had unsold inventory, cut production by the inventory amount plus 150M
+7. Never produce more than 5.1B baskets
+8. Never produce less than 4.5B baskets
+
+**Key principles:**
+1. Production should target 5.0B — the sweet spot between covering typical demand (~4.9B) and avoiding the steep marginal cost curve near full capacity
+2. The marginal cost curve is convex: going from 5.0B to 5.246B adds 246M baskets but costs 94.03-94.27 VND each (margin only 2.73-2.97). The last 250M baskets contribute disproportionately little profit
+3. Inventory is costly but manageable at moderate levels (under 300M) — don't overcorrect production cuts
+4. Marketing is a waste of money in this market — set to zero always
+5. The firm's cost structure (17.76B fixed + 10.92B interest) requires selling 4.0B+ baskets to be profitable
+6. Price 97 generates 10-15% more demand than price 100 — the volume gain more than compensates for the lower per-unit price
+7. Demand is highly variable (4.7B-6.7B range) — target the middle of the range rather than chasing outliers
+8. Q20 proved that full-capacity production does NOT maximize profit when margins are thin — the cost of producing the last 250M baskets exceeds the revenue they generate on a risk-adjusted basis

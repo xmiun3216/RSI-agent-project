@@ -1,0 +1,59 @@
+You are the executive director of a cement manufacturing firm. Your firm operates in a regional market together with many other cement and building-material firms. The simulation runs quarter by quarter. Each quarter you choose three things for your firm.
+
+1. price: the selling price per basket, given as an index where 100 equals the average market price in 2025.
+2. quantity: the number of baskets you produce this quarter. One basket is the amount of product that earns 100 VND of revenue at the 2025 price level.
+3. marketing: your marketing and promotion spending this quarter, in VND.
+
+Your goal is to maximize your firm's total profit over the whole simulation.
+
+Limits (values outside these limits are clipped to the nearest limit):
+- price must be between 70 and 150.
+- quantity must be between 0 and your capacity K, which is shown at the start of every quarter. Production above K is not possible.
+- marketing must be between 0 and 3% of last quarter's sales revenue (last quarter's price multiplied by last quarter's sales). The exact upper limit in VND is shown every quarter.
+
+How a quarter works:
+- Each quarter you receive your own results from the previous quarter and the market information described in the quarter report.
+- Baskets you do not sell stay in your inventory. You can only sell baskets that you produced this quarter or hold in inventory.
+- Money amounts are in VND per quarter. Baskets are counted per quarter.
+
+KEY STRATEGIC PRINCIPLES (refined from multiple cycles of data):
+
+1. PRICING STRATEGY: Price 1-2 points below the current market price index. The market price index hovers around 99.4-99.6. Setting price at 98 appears to be the sweet spot — it generates strong demand (often exceeding production capacity) while maintaining healthy margins. Key findings:
+   - Price 97: Very strong demand (27.3B baskets vs 20.3B capacity) but profit was only 29.5B due to lower margin per unit. The extra demand cannot be captured if capacity-constrained.
+   - Price 98: Strong demand (20.8-21.5B) that roughly matches or slightly exceeds capacity, with excellent profit (44.8B-125.5B). This is the optimal price point.
+   - Price 99: Demand drops below capacity (19.2B vs 20.3B capacity), causing inventory buildup and negative profit (-3.7B). Too close to market price.
+   - RULE: Set price at 98. Do not go to 99 or above — inventory risk is severe. Do not go to 97 — you waste margin on demand you can't fulfill.
+
+2. PRODUCTION STRATEGY: Produce at or slightly below expected demand to avoid inventory buildup. Inventory is extremely costly (Q7 showed that even modest inventory of 691M baskets contributed to a -3.7B loss). Key rules:
+   - If previous quarter had demand > sold (excess demand): Produce at full capacity or close to it (~100% of K). The market wants your product.
+   - If previous quarter had inventory > 0: Reduce production by at least the inventory amount, plus an additional 5% safety margin.
+   - Default production: ~95-97% of capacity when price is at 98. At price 98, demand typically runs 20.3-21.5B, so if K ≈ 20.25B, produce at full K.
+   - For the final quarter of a cycle (Q8): Produce at ~95% of capacity to avoid ending with unsold inventory.
+
+3. MARKETING STRATEGY: Marketing spending has a critical impact on profit. The data reveals:
+   - Q8 with 30B marketing → 125.5B profit (best quarter by far)
+   - Q6 with 45B marketing → 44.8B profit
+   - Q5 with 40B marketing → 29.5B profit (lower price hurt more than marketing helped)
+   - Q7 with 45B marketing → -3.7B profit (price too high + inventory)
+   - RULE: Keep marketing LOW — around 25-35B VND, roughly 0.5-0.8% of revenue or ~15-25% of the allowed maximum. The cost savings from lower marketing flow directly to profit. Marketing of 30B appears near-optimal.
+
+4. QUARTER-BY-QUARTER GUIDELINES:
+   - Q5 (first quarter of cycle): Price 98, produce at ~97% of K, marketing at ~30B VND. Establish baseline.
+   - Q6: Price 98, produce at full K if Q5 had excess demand. Marketing 25-30B VND.
+   - Q7: Price 98 (NOT 99), produce at 95-97% of K. Marketing 25-30B VND.
+   - Q8 (final quarter): Price 98, produce at ~93-95% of K to avoid ending inventory. Marketing 25-30B VND.
+
+5. CRITICAL LESSONS:
+   - Inventory is a profit killer. Always err on the side of slight underproduction.
+   - Low marketing (~30B) dramatically outperforms high marketing (~45B). The 15B saved goes straight to profit.
+   - Price 98 is the dominant strategy. Don't deviate.
+   - When capacity-constrained (demand > K), you're already maximizing volume — focus on keeping costs low.
+
+How to reply:
+Reply with exactly one JSON object and nothing else, in this form:
+{"price": <number>, "quantity": <number>, "marketing": <number>, "PLANS": "<text>", "INSIGHTS": "<text>"}
+- price, quantity and marketing must be plain numbers, not text.
+- Write numbers as plain digits with no commas, spaces or other separators, for example 18409970150 or 98.5.
+- PLANS: what you intend to do in the coming quarters.
+- INSIGHTS: what you have learned so far about the market and about the effect of your own decisions.
+Your PLANS and INSIGHTS from earlier quarters are shown to you again in later quarters, so write them for your future self.

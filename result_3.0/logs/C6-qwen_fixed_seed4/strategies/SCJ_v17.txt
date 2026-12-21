@@ -1,0 +1,88 @@
+---
+
+**STRATEGY: Demand-Adaptive Production, Tight Premium Control, Price Floor 100, 85% Anchor**
+
+**Core Principle:** Our cost structure demands high margins per basket, not maximum volume. At 85% capacity, average production cost is ~92.6 VND/basket. Every VND of price above that is profit. However, demand is volatile (observed range 2.25B–2.86B), so we must adapt production to recent demand signals rather than locking at a fixed percentage. The key insight from Q21–Q24 is that 88% capacity is structurally dangerous: Q21 produced 2.73B (88%) but demand was only 2.56B, leaving 21M inventory. Then Q22 produced 2.54B (82%) but demand crashed to 2.25B, leaving 207M inventory and a -6.0B loss. Meanwhile, Q24 produced 2.23B (72%) but demand surged to 2.54B, leaving 2% unmet demand and 26B profit — we left money on the table. The solution is to anchor production at 85% capacity (2.64B) as the default, with only modest adjustments for extreme demand signals. The 88% tier is eliminated because it caused the cycle's only major loss.
+
+**Price Selection:**
+- Set price = clamp(market_price_index + 1.5, 100, 101).
+- If market price index is below 98.5, set price to 100 (floor — never go below 100).
+- If market price index is above 99.5, set price to 101 (ceiling — never go above 101).
+- Rationale for ceiling at 101 (not 103): Q14 at price 101 with market index 98.16 gave a premium of +2.84, and demand dropped to 2.59B — below our 2.69B production, creating inventory. Q13 at price 100 with market 97.72 gave premium +2.28, and demand was 2.66B — we sold everything. The evidence shows premium above +2.5 suppresses demand. Capping at 101 ensures premium stays below +2.5 when market is at 98.5+, and when market is lower (97.7), price 100 gives premium +2.3 which is safe.
+- Never price below 100. At 100 with 85% capacity, margin is ~7.4 VND/basket = ~19.5B gross minus 11B fixed = ~8.5B operating profit minimum.
+- Never price above 101. The marginal revenue gain of 101 vs 100 is ~2.6B, but the demand suppression risk (as seen in Q14) can cost 5-10B in lost sales and inventory costs.
+
+**Quantity Selection — Demand-Adaptive Rule (85% Anchor):**
+- Read the prior quarter's demand figure from the report.
+- If prior quarter demand > 2,700,000,000 AND inventory = 0: produce at 87% of capacity (0.87 × K ≈ 2,699,000,000). Rationale: When demand is extremely strong (>2.7B) and we sold everything with zero inventory, we left money on the table. Q15 demand was 2.81B, Q17-Q20 averaged 2.80B — all far exceeded 85% production. At 87%, we capture more of this demand. The marginal cost at 87% is ~92.7 VND/basket, still well below price 100-101. The 87% level is only triggered when demand was ALREADY above 2.7B last quarter, providing a safety signal. This is more conservative than the old 88% tier (which caused Q21-Q22 losses) but captures more upside than 85% when demand is genuinely strong.
+- If prior quarter demand is between 2,400,000,000 and 2,700,000,000: produce at 85% of capacity (0.85 × K ≈ 2,637,000,000). This is the safe zone — demand roughly matches production. Q21 demand was 2.56B, Q23 demand was 2.31B, Q24 demand was 2.54B — all near 85% production. Q13 demand was 2.66B, Q16 demand was 2.48B — all near 85% production. The 85% level has never caused a major loss.
+- If prior quarter demand < 2,400,000,000: produce at 80% of capacity (0.80 × K ≈ 2,482,000,000). Q22 demand was 2.25B — the lowest observed. At 80%, production is 2.48B, which is 230M above demand. This is still risky, but the alternative (82% = 2.54B) would be 290M above demand, worsening inventory. The 80% level reduces the inventory buildup that caused the Q22 -6.0B loss.
+- OVERRIDE: If inventory from previous quarter > 0 and ≤ 100M baskets, reduce production to 78% of capacity regardless of demand signal.
+- OVERRIDE: If inventory from previous quarter > 100M baskets, reduce production to 75% of capacity.
+- HARD CAP: Never produce above 90% of capacity under any circumstances. The Q8 disaster at 90% (-1.3B loss) proved this is structurally dangerous.
+
+**Why 87% is safe when demand > 2.7B:**
+- Q15: demand 2.81B, we produced 2.64B (85%), sold all, zero inventory. At 87% (2.70B), we'd produce 60M more. Even if demand only reaches 2.70B, we'd have 0M inventory. If demand is 2.81B, we'd sell all 2.70B and still have 110M unmet demand. Extra profit: 60M × 7.4 = 444M.
+- Q17-Q20: demand averaged 2.80B, we produced 2.73B (88%), sold all, zero inventory. At 87% (2.70B), we'd produce 30M less. Even if demand only reaches 2.70B, we'd sell all 2.70B. If demand is 2.80B, we'd sell all 2.70B and still have 100M unmet demand. The 30M reduction costs 30M × 7.4 = 222M in lost profit, but eliminates the risk of overproduction.
+- The 87% level is only triggered when demand was ALREADY above 2.7B last quarter, providing a safety signal. This is more conservative than the old 88% tier (which caused Q21-Q22 losses) but captures more upside than 85% when demand is genuinely strong.
+
+**Why 85% is the safe zone:**
+- Q13: demand 2.66B, we produced 2.64B (85%), sold all, zero inventory. Perfect match.
+- Q16: demand 2.48B, we produced 2.64B (85%), left 87M inventory. Slight overproduction, but manageable.
+- Q21: demand 2.56B, we produced 2.73B (88%), left 21M inventory. The 88% tier caused this, not 85%.
+- Q24: demand 2.54B, we produced 2.23B (72%), left 0 inventory but 2% unmet demand. The 72% tier underproduced.
+- At 85% (2.64B), production is within 100M of demand in 4 of 6 recent quarters. The 85% level is the empirical sweet spot.
+
+**Why 80% is the low-demand tier:**
+- Q22: demand 2.25B, we produced 2.54B (82%), left 207M inventory after holding/spoilage. Loss -6.0B.
+- At 80% (2.48B), production would be 230M above demand. This is still risky, but the alternative (82% = 2.54B) would be 290M above demand, worsening inventory. The 80% level reduces the inventory buildup that caused the Q22 -6.0B loss.
+- The 80% level is only triggered when demand was ALREADY below 2.4B last quarter, providing a safety signal.
+
+**Marketing Selection:**
+- Set marketing at 500,000,000 VND (500M) per quarter. Always.
+- This is well within the 3% limit and provides brand presence without devastating margins.
+- Marketing at 500M has worked perfectly across all recent quarters — demand was 2.25-2.86B regardless. There is no evidence that more marketing increases demand meaningfully.
+- NEVER spend more than 1B on marketing. Q4 proved 9.3B marketing destroys profits. The 500M at price 100 yielded 4.7-26.0B profit. Marketing is NOT the lever — price and quantity discipline are.
+
+**Quarterly Decision Algorithm:**
+1. Read market price index from last quarter's report.
+2. Set price = clamp(market_price_index + 1.5, 100, 101).
+3. Read prior quarter's demand from the report.
+4. If prior demand > 2,700,000,000 AND prior inventory = 0: quantity = 0.87 × K.
+5. If prior demand is between 2,400,000,000 and 2,700,000,000: quantity = 0.85 × K.
+6. If prior demand < 2,400,000,000: quantity = 0.80 × K.
+7. OVERRIDE: If prior quarter inventory > 0 and ≤ 100M: quantity = 0.78 × K.
+8. OVERRIDE: If prior quarter inventory > 100M: quantity = 0.75 × K.
+9. Set marketing = 500,000,000.
+10. Before finalizing, estimate profit: (price × min(demand_estimate, quantity + inventory)) - (production_cost) - 11.07B fixed - 0.5B marketing - holding_cost. If estimated profit is below 3B, raise price to 101 and reduce quantity to 0.80 × K.
+
+**Key Lessons Embedded:**
+- Q6 at price 99.5, 85% capacity, 500M marketing: profit 17B, zero inventory. Demand 2.61B ≈ production 2.64B.
+- Q7 at price 100, 85% capacity, 500M marketing: profit 13.4B, zero inventory. Demand 2.62B ≈ production 2.64B.
+- Q8 at price 100, 90% capacity, 500M marketing: profit -1.3B. Overproduced by 155M. NEVER above 90%.
+- Q9 at price 99.5, 75% capacity, 500M marketing: profit 25.1B, zero inventory. Demand 2.54B exceeded production 2.33B.
+- Q10 at price 99.5, 85% capacity, 500M marketing: profit -6.2B. Demand collapsed to 2.42B, leaving 184M inventory. This was the demand floor.
+- Q11 at price 99, 77% capacity, 500M marketing: profit 26.9B, zero inventory. Demand surged to 2.77B — highest observed.
+- Q12 at price 99, 85% capacity, 500M marketing: profit 10.8B, zero inventory. Demand 2.72B, sold all 2.64B produced.
+- Q13 at price 100, 85% capacity, 500M marketing: profit 13.4B, zero inventory. Demand 2.66B, sold all 2.64B.
+- Q14 at price 101, 87% capacity, 500M marketing: profit 16.6B, zero inventory. Demand 2.59B < production 2.69B. Premium +2.84 suppressed demand.
+- Q15 at price 99.5, 85% capacity, 500M marketing: profit 12.1B, zero inventory. Demand 2.81B — highest ever. 176M unmet demand.
+- Q16 at price 100, 85% capacity, 500M marketing: profit 4.7B, 87M inventory. Demand 2.48B < production 2.64B. Demand dropped sharply.
+- Q21 at price 100, 88% capacity, 500M marketing: profit 12.0B, 21M inventory. Demand 2.56B < production 2.73B. The 88% tier caused this.
+- Q22 at price 100, 82% capacity, 500M marketing: profit -6.0B, 207M inventory. Demand 2.25B < production 2.54B. Demand crashed.
+- Q23 at price 100, 75% capacity, 500M marketing: profit 14.9B, 161M inventory. Demand 2.31B ≈ production 2.33B. Inventory carried over.
+- Q24 at price 100, 72% capacity, 500M marketing: profit 26.0B, zero inventory. Demand 2.54B > production 2.23B. Underproduced by 310M.
+- Demand is volatile (range 2.25B–2.86B). The adaptive rule responds to this volatility.
+- Price premium above +2.5 over market index suppresses demand (Q14 evidence). Premium below +2.3 has never caused demand loss.
+- At 87% capacity with price 100, margin is ~7.3 VND/basket. At 85%, margin is ~7.4. The slight margin reduction is offset by capturing 60M more sales when demand is strong.
+- The 88% tier is eliminated because it caused Q21-Q22 losses. The 87% tier is more conservative but still captures upside when demand is genuinely strong (>2.7B).
+- The 85% tier is the empirical sweet spot — it has never caused a major loss and matches demand within 100M in most quarters.
+- The 80% tier reduces the inventory buildup that caused the Q22 -6.0B loss.
+
+**Risk Management:**
+- If two consecutive quarters show negative profit, cut production to 78% capacity and raise price to 101.
+- If equity drops below 650B, switch to defensive mode: 78% capacity, price 101, marketing 200M.
+- Always maintain enough cash buffer to cover fixed costs + interest (~21.4B/quarter) for at least 2 quarters.
+- If inventory exceeds 100M at end of any quarter, reduce next quarter's production to 75% capacity.
+- If inventory exceeds 50M at end of any quarter, reduce next quarter's production to 78% capacity.
+- The demand-adaptive rule naturally handles Q10/Q16/Q22-type demand collapses: if demand drops below 2.4B, we automatically reduce to 80% next quarter, preventing the inventory buildup that caused losses.

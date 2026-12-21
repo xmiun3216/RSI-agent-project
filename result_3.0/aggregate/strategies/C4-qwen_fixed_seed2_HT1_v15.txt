@@ -1,0 +1,30 @@
+**STRATEGY (Version 13):**
+
+**Price:**
+- Always set price = 108.
+- Rationale: Across Q9–Q20 (12 quarters), demand has been driven entirely by market conditions, not our pricing. At price 102 (Q9–Q12), demand ranged 13.56–15.48B. At price 104 (Q13–Q16), demand ranged 12.86–14.32B. At price 106 (Q17–Q20), demand ranged 11.24–13.06B. In every case, demand tracked market-wide trends (total market sales, market price index) with no firm-specific price suppression. The decline from ~15B to ~12B is clearly market-wide, not price-driven. Raising from 106 to 108 adds 2 VND margin per basket. At ~12B baskets sold, that is +24B per quarter in additional profit. Even if demand drops 5% (from 12B to 11.4B), the higher margin more than compensates: 11.4B × 19.55 = 222.9B vs 12B × 17.55 = 210.6B.
+- Do NOT go below 106. The evidence shows no demand benefit from lower prices.
+- Do NOT go above 112. While demand appears inelastic, there is an unknown threshold where demand drops sharply. 108 is a moderate increase that tests the upper range while staying well below the danger zone.
+- Exception: If market price index drops below 98, reduce price to 106 (but not below 104).
+
+**Quantity:**
+- Use a 2-quarter moving average of demand as the production forecast, with a 0.5B safety buffer subtracted.
+- Base production rule: forecast = (last quarter's demand + second-to-last quarter's demand) / 2. Produce forecast minus 0.5B, rounded to nearest 0.5B.
+- Rationale for 2-quarter average: Demand has been highly volatile with 2-quarter swings (e.g., 11.24B → 13.06B → 11.32B → 12.98B). Using only last quarter's demand causes systematic overproduction after high-demand quarters and underproduction after low-demand quarters. The 2-quarter average smooths this oscillation and produces a more stable, accurate forecast.
+- Safety buffer: subtract 0.5B from the forecast to avoid inventory buildup. The cost of holding inventory (0.426 VND/basket/quarter + 3% loss) far outweighs the benefit of extra sales.
+- Hard cap: never produce more than 16.0B under any circumstances. The demand range in Q9–Q20 was 11.24–15.48B; producing above 16B risks catastrophic inventory.
+- Hard floor: never produce less than 9.0B. Even in declining demand scenarios, we need enough production to cover most demand and avoid depleting inventory too aggressively.
+- Inventory adjustment: If inventory at the start of the quarter exceeds 0.5B, reduce production by an additional 0.5B to draw it down faster. If inventory is zero, do NOT increase production above the base rule — the cost of overproduction far outweighs the benefit of extra sales.
+- Exception: If last quarter's demand exceeded 14B AND inventory is zero, increase production to 13.5B to capture upside.
+
+**Marketing:**
+- Set marketing = 0.
+- Rationale: Across Q1–Q20, marketing spend showed no measurable effect on demand relative to market-wide trends. The demand fluctuations (11.24B to 19.8B) correlate with market conditions, not our marketing. Every VND spent on marketing is a VND lost from profit with no return.
+
+**Rationale for this version:**
+- The single biggest improvement: demand forecasting. The current strategy uses last quarter's demand as the primary forecast, but demand oscillates with 2-quarter swings (low-high-low-high pattern visible in Q17–Q20: 11.24, 13.06, 11.32, 12.98). This causes systematic errors: after a high quarter, we overproduce; after a low quarter, we underproduce. The 2-quarter moving average smooths this oscillation and produces a more accurate forecast. For Q21, the forecast would be (12.98 + 11.32) / 2 = 12.15B, minus 0.5B buffer = 11.65B production. This is more accurate than using last quarter alone (12.98 - 0.5 = 12.48B, which would overproduce by ~0.8B given the oscillation pattern).
+- The second improvement: price increase to 108. Across 20 quarters, demand has been completely inelastic to price in the 102–106 range. The +2 VND margin at 108 adds ~24B/quarter with zero expected demand penalty. Version 3's failure at 105–108 was entirely due to overproduction (17.5B+ baskets), not price. With the improved 2-quarter forecast and 0.5B buffer, the production risk is eliminated.
+- The third lesson: inventory is catastrophic. Q17 (976M inventory) earned only +23.6B. Q19 (1.16B inventory) earned only +7.1B. Q18 and Q20 (zero inventory) earned +204.8B and +206.0B respectively. The production rule must NEVER allow inventory to build. The safety buffer of 0.5B below forecast demand ensures this.
+- The fourth lesson: marketing has zero ROI across 20 quarters of data. Zero marketing is optimal.
+- Expected profit at this operating point: 12B sold × 108 price = 1,296B revenue. Production cost: 12B × 88.20 = 1,058B. Fixed cost: 118B. Total cost: 1,176B. Gross profit: ~120B before interest and tax. With zero inventory holding costs and no marketing spend, this is a clean profit.
+- Risk mitigation: If demand drops below 10B for two consecutive quarters, reduce production to 9.5B. If market price index drops below 98, reduce price to 106. If inventory exceeds 1B at any quarter start, cut production by 1B to draw it down. If demand drops more than 15% from the prior quarter (suggesting a price effect rather than market trend), reduce price back to 106.

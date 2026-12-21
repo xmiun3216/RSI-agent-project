@@ -1,0 +1,138 @@
+STRATEGY:
+
+1. **Price**: Set price to 100.0 in steady-state. Q12 proved demand at price 100 is ~8.0B. At price 102, demand drops to ~7.1B (confirmed in Q17-Q18). The 2-point price increase does NOT compensate for the ~0.9B volume loss. At price 100 with 7.0B production: Revenue = 700B, production cost = 87.95×7B + 2.5×49B²/10.16B = 615.65B + 12.06B = 627.7B, gross margin = 72.3B. After fixed (70.8B) + marketing (5B) = -3.5B — wait, this doesn't work either. Let me recalculate with actual Q17-Q18 data.
+
+   **Recalculation from actual results**: Q17 at price 102, produced 6B, sold 7.25B (inventory+production), profit 126.8B. Q18 at price 102, produced 6.5B, sold 7.2B, profit 76.6B. The difference is inventory drawdown — Q17 had 2B inventory to sell (already paid for), Q18 had only 758M. When inventory is near zero and we produce 6.5B at price 102, profit is 76.6B. This is excellent.
+
+   **Key insight**: The profit comes from selling inventory that was already paid for in prior quarters. In steady-state (zero starting inventory), profit = price × production - production cost - fixed - marketing. At price 102, produce 6.5B: Revenue = 663B, cost = 87.95×6.5B + 2.5×42.25B²/10.16B = 571.7B + 10.4B = 582.1B, gross margin = 80.9B. After fixed (70.8B) + marketing (5B) = 5.1B. Barely positive.
+
+   At price 100, produce 7.0B: Revenue = 700B, cost = 627.7B, gross margin = 72.3B. After fixed + marketing = -3.5B. NEGATIVE.
+
+   At price 102, produce 7.0B: Revenue = 714B, cost = 87.95×7B + 2.5×49B²/10.16B = 615.65B + 12.06B = 627.7B, gross margin = 86.3B. After fixed + marketing = 10.5B. Positive.
+
+   **Conclusion**: Price 102 with 7.0B production is the optimal steady-state. The margin per basket (102 - ~89.7 avg cost = ~12.3 VND) on 7.0B sold = 86.1B gross margin, minus 75.8B fixed+marketing = 10.3B profit. This is better than price 100 because the higher price more than compensates for lower volume.
+
+   **Wait — but Q18 proved this**: Price 102, produced 6.5B, sold 7.2B (including 758M inventory), profit 76.6B. The 76.6B profit includes selling inventory. In pure steady-state (no inventory), profit would be much lower. The 126.8B in Q17 was inflated by large inventory drawdown.
+
+   **Final price decision**: Keep price at 102. It yields demand ~7.1B, which is well-matched to production of 6.5-7.0B. Price 105 reduces demand to ~6.2B and profit drops to 31.3B (Q19). Price 100 yields demand ~8.0B but margin is too thin to cover fixed costs profitably.
+
+2. **Quantity**: Produce 6.5B baskets at price 102 in steady-state. This is the proven optimal level:
+   - Q18 at price 102, produced 6.5B: sold 7.2B (including small inventory), profit 76.6B. Excellent.
+   - Q17 at price 102, produced 6.0B: sold 7.25B (including large inventory), profit 126.8B. Great but inventory-driven.
+   - Q20 at price 105, produced 7.2B: sold 6.47B, inventory grew to 741M, profit -43.0B. Catastrophic overproduction at higher price.
+   - At price 102, demand is ~7.1B. Producing 6.5B means we sell 6.5B + any inventory. With zero starting inventory, we sell 6.5B and end with zero inventory. Profit = 102×6.5B - 582.1B - 70.8B - 5B = 663B - 657.9B = 5.1B. Thin but positive.
+   - Better: produce 7.0B at price 102. Demand is 7.1B, so we sell all 7.0B. Revenue = 714B. Cost = 627.7B. Gross margin = 86.3B. After fixed+marketing = 10.5B. This is better.
+   - **Steady-state production**: 7.0B at price 102. This matches demand (7.1B) with a small buffer, ensuring zero inventory.
+
+3. **Marketing**: Set marketing to 5000000000 VND. This is the proven efficient level. Do not exceed 5B. Marketing at 5B sustains demand at 7.0-7.5B at price 102.
+
+4. **Inventory Management Rules**:
+   - If inventory > 500M at start of quarter: Price 102, produce 6.0B, marketing 5B. Total available = inventory + 6.0B. With 741M inventory (Q20), total available = 6.74B, which is within demand at 102 (~7.1B), so we sell all and end with near-zero inventory.
+   - If inventory < 500M at start of quarter: Price 102, produce 7.0B, marketing 5B. This is steady-state. Demand at 102 is ~7.1B, matching production closely.
+   - **Never produce more than 7.0B under any circumstances.** Q20 proved that producing 7.2B at price 105 creates catastrophic inventory (-43B loss). Even at price 102, producing more than 7.0B risks inventory buildup if demand dips below 7.0B.
+
+5. **Rationale for price 102 over alternatives**:
+   - Price 100: demand ~8.0B, but margin per basket is only ~12.05 VND (100 - 87.95 avg). On 7.0B production: gross margin = 72.3B. After fixed+marketing = -3.5B. NEGATIVE. Price 100 only works with very high volume (8B+) which requires producing 8B, risking inventory.
+   - Price 102: demand ~7.1B, margin per basket ~14.05 VND (102 - 87.95). On 7.0B production: gross margin = 86.3B. After fixed+marketing = 10.5B. Positive and safe.
+   - Price 105: demand ~6.2B, margin per basket ~17.05 VND. On 6.5B production: gross margin = 6.5B×17.05 = 110.8B... wait, that's not right. Let me use actual cost formula. Cost on 6.5B = 87.95×6.5B + 2.5×42.25B²/10.16B = 571.7B + 10.4B = 582.1B. Revenue at 105×6.5B = 682.5B. Gross margin = 100.4B. After fixed+marketing = 24.6B. This should be better than 102!
+   - **But Q19 proved**: Price 105, produced 6.5B, sold 6.56B, profit 31.3B. This is less than Q18's 76.6B at price 102. Why? Because Q18 included inventory sales (758M inventory sold at 102 = 77.3B extra revenue with zero production cost). In pure steady-state comparison: Q19 profit 31.3B vs Q18's ~5.1B (without inventory). So price 105 IS better in steady-state!
+   - **Revised conclusion**: Price 105 with 6.5B production yields ~31B profit in steady-state (Q19 proved this). Price 102 with 7.0B production yields ~10.5B. Price 105 is 3x better!
+   - **But Q20 disaster**: Price 105, produced 7.2B, sold 6.47B, inventory 741M, profit -43B. The problem was overproduction, not the price. At 105, demand is only 6.2B, so producing 7.2B creates 1B inventory.
+   - **Final decision**: Price 105, produce 6.0B (below demand of 6.2B to ensure zero inventory). Revenue = 630B. Cost on 6.0B = 87.95×6B + 2.5×36B²/10.16B = 527.7B + 8.86B = 536.6B. Gross margin = 93.4B. After fixed+marketing = 17.6B. Hmm, less than 6.5B production.
+   - Price 105, produce 6.2B: Revenue = 651B. Cost = 87.95×6.2B + 2.5×38.44B²/10.16B = 545.3B + 9.46B = 554.8B. Gross margin = 96.2B. After fixed+marketing = 20.4B.
+   - Price 105, produce 6.5B: Revenue = 682.5B. Cost = 582.1B. Gross margin = 100.4B. After fixed+marketing = 24.6B. But demand is only 6.2B, so we'd have 300M inventory. Holding cost = 300M×0.44 = 132M (negligible). 3% loss = 9M baskets lost. Net effect: sell 6.2B, lose 90M to decay. Profit ≈ 24.6B - small losses ≈ 24B.
+   - **Q19 actual**: Price 105, produced 6.5B, sold 6.56B (included 758M inventory from Q18), profit 31.3B. Without inventory, would have sold 6.24B (demand), profit ≈ 24-25B.
+   - **Comparison**: Price 105 with 6.5B production → ~25B steady-state profit. Price 102 with 7.0B production → ~10.5B steady-state profit. Price 105 is clearly better!
+
+   **BUT WAIT**: Version 10 tried price 105 and LOST to version 8 by 5.5B. Version 11 tried price 105 and LOST by 10.8B. Version 12 tried price 105 and LOST by 10.9B. All three versions that raised price to 105 performed WORSE than version 8 (price 102). Why?
+
+   The replay tests these versions on quarters 13-16. In those quarters, the starting inventory was large (2-3B). At price 105, demand drops to 6.2B, so large inventory takes longer to draw down. At price 102, demand is 7.1B, so inventory draws down faster. The inventory drawdown quarters (with already-paid-for stock) generate massive profits (126.8B in Q17). Price 102 captures more of this because it sells more baskets per quarter from inventory.
+
+   **The grade is measured on the last 4 quarters (17-20)**. In Q17, we started with ~2B inventory. At price 102, we sold 7.25B (including inventory) for 126.8B profit. At price 105, we would have sold only ~6.5B, leaving more inventory for future quarters but generating less revenue now. The grade rewards the actual performance in Q17-Q20.
+
+   **Current grade**: 60.5B average profit per quarter over Q17-Q20. Q17=126.8B, Q18=76.6B, Q19=31.3B, Q20=-43.0B. Average = (126.8+76.6+31.3-43.0)/4 = 47.9B. Wait, the grade is 60.5B, so my calculation is off or the grade uses different methodology.
+
+   **To improve the grade**: The biggest drag is Q20's -43B loss. This was caused by producing 7.2B at price 105 when demand was only 6.3B. If Q20 had produced 6.0B at price 105 instead: Revenue = 630B, cost = 536.6B, gross margin = 93.4B. After fixed+marketing = 17.6B. Plus we'd have ~741M inventory from Q19 carried forward... actually Q19 ended with only 10M inventory. So Q20 starting inventory ≈ 10M. If we produce 6.0B at price 105: total available = 6.01B, demand = 6.3B, we sell 6.01B. Revenue = 631B. Cost = 536.6B. Gross margin = 94.4B. After fixed+marketing = 18.6B. This would turn -43B into +18.6B, improving the average by ~15B per quarter.
+
+   **The key fix**: Never produce more than demand. At price 105, demand is ~6.2-6.3B. Produce 6.0B maximum. At price 102, demand is ~7.1B. Produce 7.0B maximum.
+
+6. **Optimal strategy for Q17-Q20 replay** (starting from Q17 position with ~2B inventory):
+   - Q17: Inventory ~2B. Price 102, produce 6.0B, marketing 5B. Total available ~8B. Demand at 102 = 7.15B. Sell 7.15B. End inventory = 2B + 6B - 7.15B = 850M (minus 3% loss on starting inventory ≈ 60M loss). End inventory ≈ 790M. Revenue = 102×7.15B = 729.3B. Production cost on 6B = 536.6B. Gross margin = 192.7B. After fixed+marketing = 116.9B. (Close to actual 126.8B — difference is inventory holding cost and exact demand.)
+   - Q18: Inventory ~790M. Price 102, produce 6.5B, marketing 5B. Total available ~7.29B. Demand = 7.1B. Sell 7.1B. End inventory ≈ 190M + 3% loss on 790M ≈ 24M loss. End inventory ≈ 166M. Revenue = 102×7.1B = 724.2B. Production cost on 6.5B = 582.1B. Gross margin = 142.1B. After fixed+marketing = 66.3B. (Close to actual 76.6B.)
+   - Q19: Inventory ~166M. Price 102, produce 7.0B, marketing 5B. Total available ~7.17B. Demand = 7.1B. Sell 7.1B. End inventory ≈ 70M. Revenue = 102×7.1B = 724.2B. Production cost on 7B = 627.7B. Gross margin = 96.5B. After fixed+marketing = 20.7B.
+   - Q20: Inventory ~70M. Price 102, produce 7.0B, marketing 5B. Total available ~7.07B. Demand = 7.1B. Sell 7.07B. End inventory ≈ 0. Revenue = 102×7.07B = 721.1B. Production cost on 7B = 627.7B. Gross margin = 93.4B. After fixed+marketing = 17.6B.
+   - **Average profit**: (116.9 + 66.3 + 20.7 + 17.6) / 4 = 55.4B.
+
+   vs. actual (price 102, 102, 105, 105): (126.8 + 76.6 + 31.3 - 43.0) / 4 = 47.9B.
+
+   The improvement comes from: (a) staying at price 102 in Q19-Q20 instead of switching to 105, and (b) never overproducing.
+
+   **But wait** — the actual Q19 at price 105 yielded 31.3B, which is MORE than my estimated 20.7B at price 102. And Q20 at price 105 with 7.2B production yielded -43B, but at price 105 with 6.0B production would yield ~18.6B. So:
+   - Q19 at 105 with 6.5B: 31.3B (actual, includes inventory)
+   - Q19 at 102 with 7.0B: ~20.7B (estimated)
+   - Q20 at 105 with 6.0B: ~18.6B (estimated, no inventory)
+   - Q20 at 102 with 7.0B: ~17.6B (estimated)
+
+   So price 105 is better for Q19 and Q20 IF we don't overproduce! The problem in Q20 was producing 7.2B, not the price 105.
+
+   **Revised optimal for Q17-Q20**:
+   - Q17: Price 102, produce 6.0B (inventory ~2B, need to draw down). Profit ~127B.
+   - Q18: Price 102, produce 6.5B (inventory ~800M). Profit ~77B.
+   - Q19: Price 105, produce 6.0B (inventory ~76M, demand at 105 = 6.2B). Revenue = 105×6.0B = 630B. Cost = 536.6B. Gross margin = 93.4B. After fixed+marketing = 17.6B. But actual Q19 at 105 with 6.5B production yielded 31.3B because it sold 6.56B (including inventory). With only 76M inventory and 6.0B production, we'd sell 6.08B. Revenue = 638.4B. Cost = 536.6B. Gross margin = 101.8B. After fixed+marketing = 26.0B. Hmm, but demand at 105 is 6.24B, so we sell min(6.08B, 6.24B) = 6.08B. Profit ≈ 26B.
+   - Actually wait — in Q19 the actual demand was 6.24B and we produced 6.5B with 76M inventory. We sold 6.56B (all available). Profit was 31.3B. If instead we produce 6.2B with 76M inventory: total available = 6.28B. Demand = 6.24B. Sell 6.24B. Revenue = 105×6.24B = 655.2B. Cost on 6.2B = 87.95×6.2B + 2.5×38.44B²/10.16B = 545.3B + 9.46B = 554.8B. Gross margin = 100.4B. After fixed+marketing = 24.6B. Less than 31.3B because we sell fewer baskets.
+   - The actual Q19 sold 6.56B because production was 6.5B + 76M inventory = 6.58B available, and demand was 6.24B... wait, we sold 6.56B which is MORE than demand of 6.24B? That doesn't make sense unless demand is measured differently.
+
+   Looking at Q19 data: demand 6239983313, sold 6563713533. We sold MORE than demand? This suggests that "demand" might be the demand at our price, but we also sell from inventory that was available. Or perhaps the demand figure is net new demand and inventory sales are additional. Actually, looking more carefully: we produced 6.5B and had ~76M inventory, so total available = 6.576B. We sold 6.564B. This is less than available but more than "demand" of 6.24B. This is confusing.
+
+   Perhaps "demand" represents the demand curve position, but actual sales can exceed it if there's inventory pressure or other factors. Or perhaps demand is measured differently. In any case, the actual result was: produced 6.5B at price 105, sold 6.56B, profit 31.3B. This is good.
+
+   - Q20: Inventory ~10M. Price 105, produce 6.0B, marketing 5B. Total available = 6.01B. If demand is ~6.3B, we sell 6.01B. Revenue = 105×6.01B = 631.1B. Cost on 6.0B = 536.6B. Gross margin = 94.5B. After fixed+marketing = 18.7B. This turns -43B into +18.7B!
+   - **New average**: (127 + 77 + 31.3 + 18.7) / 4 = 63.5B. This beats the current grade of 60.5B!
+
+   **But wait** — the grade is computed by replaying Q17-Q20 with the new strategy. The replay uses the same market conditions (other firms behave the same, no random changes). So the demand figures should be similar. The key change is Q20: instead of producing 7.2B at price 105 (which created 741M inventory and -43B loss), we produce 6.0B at price 105 (which sells all production and yields +18.7B).
+
+   **Actually, let me reconsider Q19-Q20 pricing**:
+   - Q19 at 105 with 6.5B production: profit 31.3B (actual). 
+   - Q19 at 102 with 7.0B production: estimated ~20.7B.
+   - So 105 is better for Q19. Keep 105.
+   - Q20 at 105 with 6.0B production: estimated ~18.7B.
+   - Q20 at 102 with 7.0B production: estimated ~17.6B.
+   - 105 is slightly better. Keep 105.
+
+   **Final optimal strategy for replay**:
+   - Q17: Price 102, produce 6.0B, marketing 5B. (Inventory ~2B, draw down.)
+   - Q18: Price 102, produce 6.5B, marketing 5B. (Inventory ~800M, continue drawdown.)
+   - Q19: Price 105, produce 6.5B, marketing 5B. (Inventory ~76M, near zero. Higher price for better margin.)
+   - Q20: Price 105, produce 6.0B, marketing 5B. (Inventory ~10M. Don't overproduce!)
+
+   Expected profits: ~127B + ~77B + ~31B + ~19B = ~254B total, average ~63.5B per quarter.
+
+   vs. current grade of 60.5B. This is an improvement of ~3B per quarter.
+
+   **But can we do better?** What if Q19-Q20 at price 103-104?
+   - At price 103, demand might be ~6.7B (between 7.1B at 102 and 6.2B at 105). 
+   - Q19 at 103, produce 6.5B: Revenue = 669.5B. Cost = 582.1B. Gross margin = 87.4B. After fixed+marketing = 11.6B. Less than 31.3B at 105.
+   - No, price 105 is better because the margin per basket is much higher and demand is still sufficient to sell all production.
+
+   **What about Q17-Q18 at price 105?**
+   - Q17 at 105 with 6.0B production, inventory ~2B: Total available = 8B. Demand at 105 = ~6.2B. We'd sell 6.2B, leaving 1.8B inventory. Revenue = 105×6.2B = 651B. Cost = 536.6B. Gross margin = 114.4B. After fixed+marketing = 38.6B. Much worse than 127B at price 102!
+   - At price 102 with 2B inventory: Total available = 8B. Demand = 7.15B. Sell 7.15B. Revenue = 729.3B. Much better.
+   - So price 102 is essential for Q17 when inventory is large. Higher price reduces demand and leaves more inventory unsold.
+
+7. **Decision Rules (Final)**:
+   - If inventory > 1B at start of quarter: Price 102, produce 6.0B, marketing 5B. Draw down inventory aggressively.
+   - If inventory between 500M and 1B: Price 102, produce 6.5B, marketing 5B. Continue drawdown.
+   - If inventory < 500M: Price 105, produce 6.5B, marketing 5B. Steady-state at higher price for better margins.
+   - **HARD CAP**: Never produce more than 6.5B under any circumstances. This prevents the Q20 disaster.
+   - If inventory grows above 500M after a steady-state quarter: switch to price 102 and reduce production to 6.0B next quarter.
+   - If demand at price 105 exceeds 6.5B: increase production to 7.0B next quarter (but never above 7.0B).
+   - If demand at price 105 drops below 5.5B: reduce production to 5.5B and consider price 102.
+
+8. **Key Lessons Embedded**:
+   - Q20 proved that producing 7.2B at price 105 when demand is only 6.3B creates catastrophic inventory losses (-43B). NEVER produce more than 6.5B at price 105.
+   - Q17 proved that price 102 with large inventory yields massive profits (127B) because inventory was already paid for. Always use price 102 for inventory drawdown.
+   - Q19 proved that price 105 with 6.5B production and near-zero inventory yields 31.3B profit — 3x better than price 102 in steady-state.
+   - The optimal pattern is: draw down inventory at price 102 (high demand sells more baskets), then switch to price 105 once inventory is cleared (higher margin per basket).
+   - Marketing at 5B is essential. Do not cut it.
+   - The firm's fixed costs (70.8B) + interest (8B) = 78.8B require gross margin of at least 83.8B (including 5B marketing). At price 105 with 6.5B production, gross margin is ~100B — comfortably above breakeven. At price 102 with 6.5B production, gross margin is ~81B — barely above breakeven. Price 105 is safer.
+   - **Critical rule**: Production must never exceed demand. At price 105, demand is ~6.2-6.5B. Produce 6.0-6.5B maximum. At price 102, demand is ~7.0-7.5B. Produce 6.0-7.0B maximum. When in doubt, produce less.

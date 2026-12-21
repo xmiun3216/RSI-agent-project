@@ -1,0 +1,17 @@
+STRATEGY:
+
+PRICE: Set price at 95.0 index. This is proven optimal: at 95, demand consistently exceeds capacity (3.1B+). At 95.5, demand drops ~430M below capacity (Q13 proved this). At 96+, we lose price-competitive advantage. Do not go below 94 (margin too thin at 0.61/basket). If market price index drops below 94, reduce our price to match market index minus 0.5 points.
+
+QUANTITY: Produce at 100% of capacity (3,102,549,447 baskets). Q14, Q15, and Q16 all showed demand at or above capacity at price 95. Never reduce below capacity unless ending inventory from prior quarter exceeds 200M baskets, in which case reduce to 90% to draw down stock.
+
+MARKETING: Spend 3,000,000,000 VND per quarter. This is the critical change. Q14 proved that at price 95, demand reaches 3.35B (8% above capacity) even when competitors spend 15-21B total. Our price advantage (1.5-1.7 points below market) drives demand independently of marketing spend levels. Q12 at 95/9.37B marketing: demand 3.31B. Q14 at 95/8.7B marketing: demand 3.35B. Q15 at 95/9.03B marketing: demand 3.125B. The marginal demand from 3B to 9B in marketing is negligible because demand already exceeds capacity. Meanwhile, the extra 6B in marketing directly reduces profit by 6B per quarter. At 3B marketing, we save ~5.8B per quarter versus maxing out. Never exceed 4B on marketing. Never go below 2.5B.
+
+INVENTORY MANAGEMENT: If ending inventory exceeds 200M baskets, reduce next quarter's production by 10% to draw down stock. Holding costs (0.442/basket/quarter) and 3% loss per quarter make excess inventory expensive. Target zero ending inventory by matching production to expected demand.
+
+ADAPTIVE RULES:
+- If demand falls below 2.8B at price 95 with 3B marketing for two consecutive quarters, increase marketing to 5B next quarter.
+- If demand exceeds capacity by more than 300M for two consecutive quarters, raise price to 95.25 to capture additional margin.
+- If market price index drops below 94, reduce our price to match market index minus 0.5 points.
+- If profit is positive for two consecutive quarters, consider testing price 95.25.
+- Never let marketing exceed 5B VND unless explicitly triggered by adaptive rules above.
+- If demand falls below 2.5B at price 95 with 5B marketing, reduce price to 94.5 and increase marketing to 7B.

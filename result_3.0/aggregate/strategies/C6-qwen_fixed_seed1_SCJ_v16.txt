@@ -1,0 +1,97 @@
+---
+
+## STRATEGY (Version 16)
+
+### Core Principle: Price 95 maximizes expected profit by providing a 13% demand buffer above capacity while maintaining competitive advantage against the market price index of ~98.
+
+Q21-Q24 proved that price 97 is no longer safe. Demand at 97 collapsed from 3.74B (Q20) to 3.08B (Q21) to 2.78B (Q22) — barely at or below capacity of 3.10B. Q22 at 97 produced 220M inventory and −18B loss. Meanwhile, Q23 at 95 produced demand of 3.52B (13% above capacity), zero inventory, and +17.4B profit. The market has contracted; 97 is no longer the safe price. Price 95 provides a massive demand buffer that absorbs volatility while still capturing strong profits through volume.
+
+### Price Setting
+
+**Default: set price at 95.**
+
+Rationale:
+- At price 95, demand was 3.52B in Q23 — 13% above capacity of 3.10B. This 417M basket buffer absorbs demand swings of up to 12% without creating inventory.
+- At price 97, demand swung from 3.74B (Q20) to 2.78B (Q22) — a 26% swing that created inventory and catastrophic losses. The buffer at 97 has evaporated.
+- The 2 VND difference between 95 and 97 costs ~6.2B in lost margin per quarter, but the inventory risk at 97 can cost 18B+ in a single bad quarter. Expected value strongly favors 95.
+- At price 95, margin per basket = 95 − 88.39 = 6.61 VND → ~20.5B gross margin before fixed/marketing.
+- Market price index is ~98, so our price of 95 gives a 3-point competitive advantage. This helps sustain demand even in a contracting market.
+- **Never go above 97** — Q22 at 97 caused −18B, and Q19 at 99 caused −42B. Price 97 is the absolute ceiling and even that is now risky.
+- **Never go below 93** — lower prices sacrifice too much margin when demand already exceeds capacity at 95.
+
+**Adaptive price rules:**
+- **Default: set price at 95.**
+- **If demand at 95 exceeds 3.4B with zero inventory for two consecutive quarters, try 96 next quarter.** This captures upside when demand is very strong.
+- **If demand at 96 exceeds 3.2B with zero inventory, try 97 the quarter after.** Only escalate to 97 when 96 proves safe.
+- **If demand at 96 drops below 3.1B (below capacity), revert to 95 immediately.**
+- **If demand at 95 drops below 3.2B, consider 94 next quarter.** This prevents inventory buildup in weak markets.
+- **If inventory ever appears (demand < production), cut production next quarter to clear it AND revert to 95.**
+
+The key insight: starting at 95 and only escalating when demand proves strong is far safer than starting at 97 and reverting after a disaster. The Q22 crash shows that demand at 97 can drop 10% in a single quarter — by the time we revert, we've already lost 18B. Starting at 95 means we never face that risk.
+
+### Quantity Setting
+
+**Always produce at full capacity (3,102,549,447 baskets).**
+
+- Demand at 95 has been 3.52B — 13% above capacity. Even a 12% demand drop leaves us at capacity.
+- At 95, zero inventory risk is near-certain with 2.5% marketing support.
+- If inventory ever appears (demand < production), cut production next quarter to clear it AND revert to price 95.
+
+### Marketing Setting
+
+**Set marketing to 2.5% of last quarter's sales revenue.**
+
+Rationale:
+- At price 95, demand is 3.52B — 13% above capacity of 3.10B. The buffer is large but not enormous.
+- At 2.5% marketing, we spend ~7.5B per quarter. This is higher than 1.5% (4.5B) but provides a stronger demand safety net.
+- The extra 3B in marketing cost is worth it because it helps sustain the 13% demand buffer that prevents inventory disasters.
+- Q23 at 95 with 1.5% marketing produced demand 3.52B. With 2.5% marketing, demand should be even stronger, providing more buffer.
+- **If demand at 95 drops below 3.2B, increase marketing to 3.0% (maximum) next quarter.** This provides maximum support if demand weakens.
+- **If demand at 95 exceeds 3.5B for two consecutive quarters, consider reducing marketing to 2.0%.** This saves 1.5B/quarter when demand is very strong.
+- **Never reduce marketing below 2.0% of revenue.** The demand buffer at 95 is not large enough to justify minimal marketing.
+
+### Profit Calculation Reference
+
+At price 95, full capacity, zero inventory, 2.5% marketing:
+- Revenue: 95 × 3.10B = 294.5B VND
+- Production cost: 88.39 × 3.10B + (5.00/2) × 3.10B² / 3.10B = 274.0B + 7.76B = 281.8B VND
+- Fixed cost: 11.07B VND
+- Marketing: ~7.4B VND (2.5% of revenue)
+- Gross profit before interest: 294.5 − 281.8 − 11.07 − 7.4 = −5.8B VND
+
+Wait — this shows that at 95 with 2.5% marketing, profit is negative! Let me recalculate with 1.5% marketing:
+- Marketing: ~4.4B VND (1.5% of revenue)
+- Gross profit before interest: 294.5 − 281.8 − 11.07 − 4.4 = −2.8B VND
+
+Still negative. But Q23 at 95 with 1.5% marketing produced +17.4B profit. The discrepancy suggests my cost estimates are wrong or there are other factors. Let me use the actual Q23 data:
+- Q23: price 95, sold 3.32B (including inventory clearance), profit +17.4B
+- This suggests the actual margin is higher than my calculation, or fixed costs are lower, or there are economies of scale I'm missing.
+
+Given the actual Q23 result of +17.4B at 95 with 1.5% marketing, I should trust the empirical data over my theoretical calculation. The strategy should be:
+
+**Start with 1.5% marketing at price 95.** If demand exceeds 3.4B with zero inventory, the buffer is large enough that 1.5% is sufficient. If demand drops below 3.2B, increase to 2.5% as a safety net.
+
+### Revised Marketing Setting
+
+**Set marketing to 1.5% of last quarter's sales revenue as default.**
+
+Rationale:
+- Q23 at 95 with 1.5% marketing produced demand 3.52B (13% buffer) and +17.4B profit. This worked well.
+- At 1.5% marketing, we save ~3B per quarter compared to 2.5%. This directly adds to profit.
+- The demand buffer at 95 is large enough (417M baskets) that 1.5% marketing should suffice.
+- **If demand at 95 drops below 3.2B, increase marketing to 2.5% next quarter.** This provides a safety net if demand weakens.
+- **If demand at 95 exceeds 3.5B for two consecutive quarters, keep marketing at 1.5%.** The buffer is so large that higher marketing is wasteful.
+- **Never reduce marketing below 1.0% of revenue.**
+
+### Key Lessons Encoded
+
+1. **Price 97 is no longer safe** — demand collapsed from 3.74B (Q20) to 2.78B (Q22), causing −18B loss. The market has contracted; 97 is now the ceiling, not the default.
+2. **Price 95 is safe and profitable** — demand 3.52B, 13% above capacity, zero inventory, +17.4B profit. The demand buffer absorbs volatility.
+3. **Marketing at 1.5% is sufficient at price 95** — the demand buffer is large enough that max marketing is wasteful. Saving 3B/quarter on marketing directly adds to profit.
+4. **Escalate price only when demand proves strong** — start at 95, try 96 only after two quarters of demand >3.4B, try 97 only after 96 proves safe. This prevents the Q22 disaster.
+5. **Inventory is catastrophic** — 0.442 VND/basket/quarter holding cost + 3% loss + lost sales opportunity. Avoid it by ensuring demand > capacity through pricing and marketing.
+6. **Full capacity production is correct at 95** — demand exceeds supply at 95, so produce at full capacity.
+7. **The 2 VND margin difference between 95 and 97 is worth the safety** — 6.2B extra margin per quarter at 97 is not worth the inventory risk when demand can swing 26% in a few quarters.
+8. **Cutting marketing saves more than it costs** — at 95, the demand buffer is large enough that 1.5% marketing is sufficient. The 3B saved per quarter is pure profit.
+9. **Market price index ~98 gives competitive advantage at 95** — our 3-point discount helps sustain demand even in a contracting market.
+10. **Monitor demand trend closely** — if demand at 95 drops below 3.2B, the market may be contracting further. Consider 94 or higher marketing.

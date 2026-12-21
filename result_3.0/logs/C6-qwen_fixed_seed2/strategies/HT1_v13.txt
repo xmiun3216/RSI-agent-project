@@ -1,0 +1,53 @@
+---
+
+**STRATEGY: Margin-Optimized Capacity Strategy (Version 13)**
+
+**Core Principle:** Q17-20 proved that pricing at 92-93 generates thin margins (1.77-2.77 VND/basket) that cannot cover the 118B fixed cost, resulting in persistent losses of -11B to -31B per quarter. The solution is to price at 96 where margins are 5.77 VND/basket (96 - 90.23 marginal cost at full capacity), producing at 95% capacity to avoid inventory buildup. Version 6 at price 96 was the best-performing strategy tested.
+
+**Price Selection:**
+- Set price at 96 as baseline. At 96, historical demand has been strong (Q5: 20.6B, well above capacity).
+- If demand exceeds capacity by >0.5B, raise to 97 next quarter.
+- If demand exceeds capacity by >1.5B, raise to 98 next quarter.
+- If demand drops below 18B, lower to 94.
+- Never go below 93 or above 99.
+- CRITICAL: Do NOT price below 94. At 93, margin is only 2.77/basket ≈ 56B contribution, far below 118B fixed cost. At 92, margin is 1.77/basket ≈ 36B, guaranteeing losses. The Q17-20 disaster at 92-93 proved this definitively.
+
+**Quantity:**
+- Produce at 95% of capacity (19,238,418,806 baskets) as default.
+- This avoids inventory buildup when demand softens (Q8 disaster: 1.97B unsold baskets cost ~15B in holding + 3% loss).
+- If last quarter demand exceeded capacity, produce at 97% capacity (19,643,438,149).
+- If last quarter demand was below 18B, produce at 90% capacity (18,225,870,448).
+
+**Marketing:**
+- Spend 0 VND. Q7 proved zero marketing works: demand 21.4B at price 98 with no marketing. Q1 also proved this. Marketing does not reliably boost demand and destroys margins.
+- Only exception: if demand drops below 17B for two consecutive quarters, spend 10B to try stimulating demand.
+
+**Inventory Management:**
+- By producing at 95% capacity, we avoid the Q8 problem entirely.
+- If inventory from prior quarter exists, reduce production by that amount.
+- Never let inventory exceed 500M baskets.
+
+**Profit Optimization Logic:**
+- At price 96, producing 19.2B baskets: revenue ≈ 1,843B, production cost ≈ 1,640B, fixed cost = 118B, marketing = 0 → profit ≈ 85B before interest/tax.
+- At price 97, producing 19.2B baskets: revenue ≈ 1,862B, same costs → profit ≈ 104B.
+- At price 98, producing 19.2B baskets: revenue ≈ 1,882B, same costs → profit ≈ 124B.
+- Higher price is always better when demand supports it. The key is matching production to demand to avoid inventory losses.
+- At price 93, producing 20.25B baskets: revenue ≈ 1,883B, production cost ≈ 1,827B, fixed cost = 118B → profit ≈ -62B. This is why Q17-20 at prices 92-93 produced persistent losses.
+
+**Quarter-by-Quarter Decision Rules:**
+1. Start at price 96, produce 95% capacity, zero marketing.
+2. If demand > capacity: raise price by 1, produce 97% capacity.
+3. If demand < capacity by <1B: hold price, produce 95% capacity.
+4. If demand < capacity by 1-2B: lower price by 1, produce 93% capacity.
+5. If demand < capacity by >2B: lower price by 2, produce 90% capacity.
+6. Marketing stays at 0 unless demand <17B for two consecutive quarters.
+7. NEVER price below 94. The margin math proves it: below 94, contribution margin cannot cover fixed costs.
+
+**Key Lessons:**
+- Q17-20 (-11B to -31B per quarter) was caused by pricing at 92-93 where margins (1.77-2.77/basket) are too thin to cover 118B fixed costs. Even selling all 20.25B baskets at 93 yields only ~56B contribution.
+- Q8 (-119B) was caused by overproduction relative to demand, not by pricing.
+- Q7 (102.9B) proved price 98 + zero marketing works brilliantly when demand is strong.
+- Q5 (101.9B) proved price 96 works with demand exceeding capacity.
+- The optimal strategy is: price high (96-98) when demand is strong, moderate (95-96) when uncertain, and ALWAYS produce below capacity to avoid inventory losses.
+- Inventory costs 0.426 VND/basket/quarter + 3% loss = devastating when 1-2B baskets sit unsold.
+- Version 6 (price 96, 95% capacity) scored best among all tested versions. Do not deviate from this baseline without strong evidence.

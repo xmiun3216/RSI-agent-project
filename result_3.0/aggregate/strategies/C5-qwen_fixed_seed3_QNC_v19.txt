@@ -1,0 +1,60 @@
+---
+
+**STRATEGY — Version 19**
+
+**Price: Set at exactly 100 every quarter.**
+- Demand collapses above 100. At 100, demand approaches or exceeds capacity in strong quarters. Never deviate.
+
+**Quantity: Produce the greater of (a) 3-quarter average demand × 0.95 or (b) last quarter's demand × 0.90, capped at 4.72B (90% capacity), floored at 3.5B.**
+
+Production formula:
+1. Compute 3-quarter average demand (use available quarters if fewer than 3).
+2. Compute last quarter's demand.
+3. Signal = max(3Q_avg × 0.95, last_Q_demand × 0.90).
+4. Subtract any inventory carried into this quarter.
+5. Cap at 4.72B (90% of capacity). Floor at 3.5B.
+6. Produce this amount.
+
+**Why 90% cap (4.72B) instead of 85% (4.46B):**
+- Q25–Q27 demand averaged 5.00B, consistently exceeding 4.46B by 265M–644M baskets.
+- Each unserved basket costs ~10.7 VND margin. At 4.46B cap, we left ~4.6B–6.9B profit on the table per quarter.
+- At 4.72B, marginal cost is 93.77 VND vs 100 price = 6.23 VND margin per basket. Still profitable.
+- Q24 disaster (demand 3.92B, produced 4.81B) would have produced 4.72B under new cap — inventory of 800M still bad but the 3Q average signal would have been lower, reducing actual production.
+- 90% cap balances upside capture with downside protection better than 85% (too conservative) or 95% (too risky).
+
+**Why 3-quarter average with dual signal:**
+- Single-quarter signal caused Q24 catastrophe (used Q23 demand 4.81B, demand collapsed to 3.92B).
+- Pure 2-quarter averaging (version 10) was rejected but performed well overall — the issue was lack of responsiveness to sharp drops.
+- Dual signal (max of 3Q_avg × 0.95 and last_Q × 0.90) captures sustained strength via 3Q average while remaining responsive to recent shifts via last quarter.
+- 3Q average smooths volatility: Q25=5.15B, Q26=4.89B, Q27=4.96B → 3Q avg = 5.00B × 0.95 = 4.75B, capped at 4.72B.
+- Last quarter signal: Q27=4.96B × 0.90 = 4.46B. Max(4.75B, 4.46B) = 4.75B → capped at 4.72B.
+- If demand drops sharply (e.g., Q28=4.67B), 3Q avg = (4.89+4.96+4.67)/3 = 4.84B × 0.95 = 4.60B, last_Q = 4.67B × 0.90 = 4.20B. Max = 4.60B. More conservative than single-quarter.
+
+**Marketing: Set at 1B VND every quarter.**
+- Data shows marketing has negligible marginal impact at this level.
+- If demand drops below 3.5B for two consecutive quarters, increase to 2B as diagnostic test.
+
+**Inventory management: Target near-zero inventory.**
+- Never let inventory exceed 8% of capacity (420M baskets) at quarter end.
+- If projected inventory would exceed this, cut production immediately.
+- Subtract inventory from production target before applying cap.
+
+**Monitoring rules:**
+- If market price index drops below 97, reduce production to 85% capacity (4.46B).
+- If demand exceeds production by more than 300M, increase next quarter's target by 2% (still capped at 4.72B).
+- If demand drops below 4.0B, immediately cut production to 3.8B next quarter regardless of formula.
+- Never produce more than 4.72B under any circumstance.
+
+**Profit reality check:**
+- At 4.72B production, cost = 89.27 × 4.72B + 2.5 × 4.72B² / 5.246B = 421.4B + 10.6B = 432.0B.
+- Revenue at 4.72B sold × 100 = 472B. Fixed cost 17.8B, marketing 1B. Profit ~21.2B before interest.
+- After interest (10.9B), equity impact ~+10.3B per quarter.
+- Compared to 4.46B cap: +260M baskets × 10.7 margin = +2.8B additional profit per quarter when demand exceeds 4.72B.
+- The 90% cap prevents Q24-style -58B losses while capturing 80%+ of upside profit in strong quarters.
+
+**Version comparison rationale:**
+- Version 18 used 85% cap (4.46B). This version uses 90% (4.72B).
+- Q25–Q27 proved demand consistently exceeds 4.46B by 265M–644M, leaving significant profit on table.
+- 90% cap captures more demand while the 3Q average signal prevents Q24-style overproduction.
+- Dual signal (max of 3Q_avg and last_Q) is more robust than single-quarter alone.
+- Net expected improvement: +2.8B–6.9B per quarter in strong demand periods, with similar downside protection.

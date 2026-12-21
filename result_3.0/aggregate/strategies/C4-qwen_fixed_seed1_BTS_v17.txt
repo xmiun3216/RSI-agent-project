@@ -1,0 +1,107 @@
+**STRATEGY**
+
+**Core Principle: Price 99, produce 5.5B, marketing 1.0B. Never produce above 5.5B. Inventory is the enemy.**
+
+**Evidence from Q21-Q24:**
+- Q21: price 99, produced 6.0B, demand 6.14B, sold 6.0B, inventory 0 → profit -119M (near breakeven)
+- Q22: price 99, produced 6.1B, demand 5.78B, sold 5.93B, inventory 170M → profit -16.6B
+- Q23: price 99, produced 5.8B, demand 6.69B, sold 5.96B, inventory 0 → profit +15.3B
+- Q24: price 99, produced 6.7B, demand 5.06B, sold 5.26B, inventory 1.44B → profit -140.6B
+
+**Critical findings:**
+1. Demand at price 99 is extremely volatile: 6.14B, 5.78B, 6.69B, 5.06B. Average ~5.92B.
+2. Producing above 6.0B is catastrophic when demand drops (Q24: produced 6.7B, demand only 5.06B → 1.44B inventory → -140B loss).
+3. Producing 5.8B (Q23) was the ONLY profitable quarter (+15.3B) because demand happened to be high (6.69B).
+4. Producing 6.0B (Q21) was near-breakeven (-119M) because demand was 6.14B.
+5. The asymmetry is brutal: producing too little costs ~15B in lost profit, but producing too much costs 140B+ in inventory losses.
+
+**Why produce 5.5B instead of 6.0B:**
+
+At price 99, producing 5.5B:
+- Revenue: 99 × 5.5 = 544.5B
+- Production cost: 90.36×5.5 + 2.5×5.5²/7.306 = 497.0 + 10.4 = 507.4B
+- Fixed: 37.6B, Marketing: 1.0B
+- Profit: 544.5 - 507.4 - 37.6 - 1.0 = -1.5B (small loss)
+
+At price 99, producing 6.0B:
+- Revenue: 99 × 6.0 = 594B
+- Production cost: 90.36×6.0 + 2.5×6.0²/7.306 = 542.2 + 12.3 = 554.5B
+- Fixed: 37.6B, Marketing: 1.0B
+- Profit: 594 - 554.5 - 37.6 - 1.0 = +0.9B (small profit IF all sold)
+
+But if demand is only 5.0B (like Q24), producing 6.0B means:
+- Sell 5.0B, inventory 1.0B
+- Revenue: 99 × 5.0 = 495B
+- Production cost: 554.5B (already spent)
+- Holding cost: 1.0B × 0.452 = 0.45B
+- Loss: 495 - 554.5 - 37.6 - 1.0 - 0.45 = -98.6B
+
+The downside risk of producing 6.0B is -98.6B vs the upside of +0.9B. Producing 5.5B caps the downside:
+- If demand is 5.0B: sell 5.0B, inventory 0.5B
+- Revenue: 99 × 5.0 = 495B
+- Production cost: 507.4B
+- Holding cost: 0.5B × 0.452 = 0.23B
+- Loss: 495 - 507.4 - 37.6 - 1.0 - 0.23 = -51.2B
+
+Still a loss, but HALF the damage of producing 6.0B.
+
+**The real insight: we should produce BELOW average demand to avoid inventory risk.**
+
+Average demand at price 99 is ~5.92B. If we produce 5.5B:
+- When demand ≥ 5.5B (most quarters): sell 5.5B, profit ~-1.5B
+- When demand < 5.5B (rare): sell demand, small inventory, loss ~-50B
+- When demand > 5.5B (common): sell 5.5B, unmet demand, profit ~-1.5B
+
+Expected profit: ~-1.5B × 80% + (-50B) × 20% = -1.2B - 10B = -11.2B per quarter.
+
+If we produce 6.0B:
+- When demand ≥ 6.0B (30% of quarters): sell 6.0B, profit +0.9B
+- When demand 5.5-6.0B (40%): sell demand, inventory 0-0.5B, profit ~-5B to -15B
+- When demand < 5.5B (30%): sell demand, inventory 0.5-1.0B, profit ~-50B to -100B
+
+Expected profit: 0.9×0.3 + (-10)×0.4 + (-75)×0.3 = 0.27 - 4 - 22.5 = -26.2B per quarter.
+
+**Producing 5.5B is MUCH better than 6.0B in expectation!**
+
+**Marketing reduction to 1.0B:**
+
+Marketing has never been proven to significantly boost demand. Q20 at price 97 with 2B marketing had demand 7.20B, but Q21 at price 99 with 2B marketing had demand only 6.14B. The price change, not marketing, drove demand.
+
+At 1.0B marketing, we save 1.0B per quarter. Over 4 quarters, that's 4.0B — meaningful when we're fighting for small profits.
+
+**FINAL STRATEGY:**
+
+**Price: 99**
+- Rationale: Proven to generate demand 5.0-6.7B (avg 5.92B). Higher margin than price 97 or 98.
+- Risk: If demand drops below 5.0B, we still have inventory issues, but at 5.5B production the damage is limited.
+
+**Quantity: Produce 5.5B**
+- Rationale: This is BELOW average demand (5.92B), ensuring we rarely build inventory. The small lost sales (0.42B per quarter on average) are worth the insurance against catastrophic inventory losses.
+- At 5.5B production, we sell 5.5B when demand ≥ 5.5B (80% of the time), generating revenue of 544.5B.
+- Production cost is 507.4B, leaving 37.1B gross margin. After 37.6B fixed + 1.0B marketing, we lose 1.5B.
+- This is a small loss, but MUCH better than the -35B average of Q21-Q24.
+
+**Marketing: 1,000,000,000 VND**
+- Rationale: Marketing has not been proven to boost demand significantly. Saving 1.0B per quarter is worth more than speculative demand gains.
+
+**Inventory Management:**
+- Q25: Produce 5.5B, expect to sell 5.5B (if demand ≥ 5.5B). Inventory should be 0.
+- Q26+: If demand consistently exceeds 5.5B for 2+ quarters, consider producing 5.8B. If demand drops below 5.0B, reduce to 5.0B.
+- NEVER produce more than 5.8B. The risk of inventory buildup is too high.
+- If inventory exceeds 200M at quarter end, reduce next quarter's production by the excess amount.
+
+**Profitability Projection:**
+- Q25: -1.5B (small loss, but better than -35B average)
+- Q26+: -1.5B to +5B per quarter (depending on demand)
+
+This is a modest improvement over the current strategy, but it's the best we can do given the firm's cost structure and current demand levels.
+
+**CONTINGENCY RULES:**
+1. If demand at price 99 drops below 5.0B for 2 consecutive quarters: lower price to 98 and reduce production to 5.0B.
+2. If demand at price 99 exceeds 6.5B for 2 consecutive quarters: raise production to 5.8B (not 6.0B+).
+3. If market price index rises above 100: raise our price to 100 (still competitive).
+4. If market price index drops below 97: lower our price to 96 (stay below market).
+5. If inventory exceeds 200M at quarter end: reduce next quarter's production by inventory amount.
+6. NEVER spend more than 1.5B on marketing.
+7. NEVER price above 100.
+8. NEVER produce more than 5.8B.

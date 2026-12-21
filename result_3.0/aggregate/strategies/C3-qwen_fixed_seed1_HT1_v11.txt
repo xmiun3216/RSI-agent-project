@@ -1,0 +1,45 @@
+**STRATEGY: Price 94, Reduced Production (93% capacity), Marketing 35B**
+
+**Price: 94**
+- Q16 at 96 yielded only 17.86B demand (88.2% capacity) while competitors BCC was at 95 and QNC at 93. At 94, we undercut BCC by 1 point and match QNC, capturing maximum price-sensitive demand.
+- Q13 at 95 generated 20.07B demand. At 94, demand should exceed 20B even in a softening market, based on the price-demand relationship observed throughout the simulation.
+- The 7.32B inventory MUST be cleared. At 94 with reduced production, demand exceeding production will draw down inventory rapidly.
+- Margin at 94: 94 - 85.23 = 8.77 VND/basket (at reduced production of 18.8B, marginal cost is ~85.23 + 5.00 × 18.8/20.25 = 89.87, so margin ≈ 4.13/basket on new production, but inventory baskets have zero marginal cost).
+
+**Quantity: 18800000000 (approximately 93% of capacity)**
+- CRITICAL FIX: Q15-Q16 proved that producing full capacity (20.25B) while demand falls to 17.86B causes massive inventory accumulation. Each excess basket costs 0.426 VND/quarter to hold plus 3% loss per quarter.
+- At 93% capacity (18.8B), if demand is 18-20B, we sell all production plus draw from inventory. If demand is 20B+, we still clear inventory.
+- This prevents the catastrophic inventory buildup that turned +91B profit (Q14) into -175B loss (Q16).
+- Production cost at 18.8B: 85.23 × 18.8B + 2.5 × 18.8B² / 20.25B ≈ 1,599B + 437B = ~1,600B VND (vs ~1,786B at full capacity).
+- Savings of ~186B in production cost per quarter far exceeds any lost revenue from slightly lower output.
+
+**Marketing: 35B VND (same as proven effective)**
+- 35B has been consistent across Q13-Q16 and demand has been driven primarily by price, not marketing.
+- Q11 showed 55B marketing at 98 was ineffective. Q13-Q16 showed 35B at 95-96 works adequately.
+- At price 94 with 35B marketing, demand should be strong enough to clear inventory without additional spend.
+- Marketing cap this quarter: 3% × (96 × 18.3B) ≈ 52.7B. We use 35B (66% of cap), leaving room to increase if needed.
+
+**Monitoring rules:**
+- If demand at 94 exceeds 20B (clearly above production): raise price to 95 next quarter and increase production to 95% capacity (19.2B).
+- If demand at 94 is 18-20B: hold price 94 and production at 18.8B. This is the sweet spot - selling production plus modest inventory clearance.
+- If demand at 94 falls below 18B: drop price to 93 and increase marketing to 45B next quarter.
+- If inventory drops below 3B: increase production to 95% capacity (19.2B) and evaluate raising price to 95-96.
+- If inventory drops below 1.5B: return to full capacity production and price 96 for maximum margin.
+- Never produce more than 95% capacity until inventory is below 2B.
+
+**Expected outcome for Q17:**
+- Price 94, demand ~19-20B, production 18.8B, sold ~19-20B (production + inventory draw)
+- Revenue: 94 × ~19.5B = ~1,833B VND
+- Production cost: ~1,600B VND
+- Marketing: 35B VND
+- Fixed cost: 118B VND
+- Holding cost: 0.426 × ~5B = ~2B VND
+- Estimated profit: 1,833 - 1,600 - 35 - 118 - 2 = ~78B VND
+- Inventory drops from 7.32B to ~5.5B (net clearance ~1.8B)
+- Key improvement: stopping the inventory hemorrhage while maintaining positive profit through lower production costs and competitive pricing.
+
+**Why this beats version 7:**
+- Version 7 produced full capacity (20.25B) at price 95-96. When demand softened to 17.86B, the 2.4B excess per quarter accumulated as inventory, generating massive holding costs and 3% losses.
+- This version produces only 18.8B, ensuring production never significantly exceeds demand. Even in soft demand (18B), we only accumulate 0.8B excess instead of 2.4B.
+- The 186B saved in production costs per quarter is the single largest lever available. At full capacity, marginal cost is 90.23/basket; at 93% capacity, it's ~89.87/basket. But the real saving is not producing 1.45B baskets that may not sell.
+- Price 94 (vs 95-96) ensures demand stays above production, enabling inventory clearance without the risk of demand collapse seen at higher prices.

@@ -1,0 +1,43 @@
+---
+
+**STRATEGY: "Efficient Volume Play"**
+
+**Core principle:** Price at 97, produce at 85% of capacity (≈2.64B baskets), spend ~4B on marketing. This replicates the conditions of Q3 — the only profitable quarter — while eliminating the inventory buildup that destroyed profits in Q1, Q2, and Q4.
+
+**Price: 97**
+- At price 97, demand consistently exceeded capacity (Q3: 3.43B demand vs 3.10B capacity). There is no benefit to pricing higher — it reduces demand below what we can serve.
+- At price 97, revenue per basket (97) comfortably exceeds average production cost at 85% capacity (~92.6 VND), giving ~4.4 VND gross margin per basket before fixed costs.
+- At price 102 (Q4), demand dropped to 2.48B — well below capacity — and we accumulated 537M baskets in inventory, incurring holding costs and 3% spoilage. This destroyed profitability.
+- Do NOT raise price above 98. The demand curve is elastic enough that even 1-2 points above 97 causes significant demand loss.
+
+**Quantity: 2,640,000,000 (85% of capacity)**
+- At 85% capacity, marginal cost is 88.39 + 5.00 × 0.85 = 92.64 VND per basket. Average cost is slightly lower due to the quadratic term.
+- At price 97, this yields a gross margin of ~4.4 VND per basket × 2.64B = ~11.6B VND gross margin.
+- Fixed cost is 11.07B, so gross margin barely covers fixed costs. Marketing at 4B means we need volume to push through.
+- Produce LESS than capacity to ensure we sell everything produced. Unsold inventory costs 0.442 VND/basket/quarter plus 3% spoilage — this is pure waste.
+- If demand in a quarter exceeds production (as in Q3), accept the lost sales rather than overproduce. The marginal basket at full capacity costs 93.39 VND, leaving only 3.61 VND margin — not enough to justify inventory risk.
+- Adjust quantity based on actual sell-through: if inventory grows above 100M baskets, reduce next quarter's production by 200M. If inventory is zero and demand exceeds production, increase by 100M (but never above 90% capacity = 2.79B).
+
+**Marketing: 4,000,000,000 VND**
+- Q3 proved that 5B marketing was sufficient to generate 3.43B demand at price 97. Reduce slightly to 4B to improve net profit.
+- Do NOT spend above 5B. In Q1 and Q2, spending 8.46B on marketing did not generate enough incremental demand to justify the cost — those quarters were deeply unprofitable.
+- Marketing limit is 3% of last quarter's revenue. At price 97 × 2.64B sold ≈ 256B revenue, the limit is ~7.7B. We stay well below at 4B.
+- If demand drops below 2.5B in a quarter despite 4B marketing, consider increasing to 5B next quarter. If demand stays above 3B, maintain 4B.
+
+**Inventory management:**
+- Target zero inventory at quarter end. Inventory is the single biggest profit destroyer observed.
+- Holding cost: 0.442 VND/basket/quarter. Spoilage: 3% per quarter. On 500M baskets, that's 221M VND holding + 15M baskets lost (worth ~1.46B at price 97). Total cost of carrying 500M inventory ≈ 1.68B per quarter.
+- If we enter a quarter with inventory, factor it into production: produce (target sales - existing inventory). Never produce more than needed.
+
+**Quarterly decision rules:**
+1. Price = 97 (fixed, do not change unless market price index drops below 95, in which case match the market index).
+2. Quantity = min(2,640,000,000, previous quarter's demand × 0.95). Never exceed 2,790,000,000 (90% capacity).
+3. Marketing = 4,000,000,000 (fixed baseline). Adjust ±1B based on demand vs. production gap.
+4. If inventory > 200M at quarter start, reduce production by the excess inventory amount.
+5. If profit is negative for two consecutive quarters, reduce marketing to 3B and production to 2.4B.
+
+**What to avoid:**
+- Pricing at 100 or above. Margins are too thin and demand drops.
+- Producing at full capacity. The last 15% of capacity has the highest marginal cost and creates inventory risk.
+- Marketing above 5B. Diminishing returns are evident — Q1/Q2 spent 8.46B with poor results.
+- Ignoring inventory. Every unsold basket is a loss.

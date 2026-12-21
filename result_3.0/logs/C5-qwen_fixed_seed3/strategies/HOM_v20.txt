@@ -1,0 +1,64 @@
+**STRATEGY:**
+
+**Price:** Set price at 97. This remains optimal. Our price is 2.20 points below the average of other main firms (99.20) and 1.77 below the market price index (98.77), giving us a strong competitive advantage. Competitors are stable: HT1 at 98, BCC at 100, BTS at 100, QNC at 100, SCJ at 98, small firms at ~99. No competitor has changed price in Q24-Q27. Lowering to 96 was tested three times (versions 13-15) and always lost — the 1 VND margin sacrifice doesn't compensate. Raising to 98 would reduce demand significantly given our current price advantage. Price 97 is locked in.
+
+**Quantity:** Produce 4,643,570,530 baskets per quarter — full capacity. This is the critical change from version 16. The reasoning:
+
+- Demand at 97 in Q25-Q28: 4.38B, 4.29B, 5.15B, 4.61B (average 4.61B)
+- The Q21-Q24 average of 4.22B that justified 4.0B production is now outdated. Demand has structurally increased — the Q25-Q28 average is 4.61B, nearly matching full capacity.
+- At 4.0B production, we could not serve 3% of demand (diagnostics confirm this). In Q27, demand was 5.15B but we sold only 4.64B at full capacity — missing 502M in demand. At 4.0B, we would have missed 1.15B.
+- Full capacity with zero inventory is the optimal state: no holding costs (0.406 VND/basket), no 3% inventory loss, no wasted production.
+- Marginal cost at full capacity is 86.26 VND/basket. At price 97, each additional basket sold yields 10.74 VND profit. Selling 600M more baskets than at 4.0B adds ~6.4B VND in profit.
+- The risk of overproduction is minimal: even in the weakest quarter (Q26 at 4.29B demand), surplus is only 350M baskets. Holding cost: 350M × 0.406 = 142M VND. Inventory loss: 350M × 3% × 86.26 = 906M VND. Total cost of surplus: ~1.05B VND — far less than the 6.4B+ gained from serving additional demand in stronger quarters.
+- Expected profit at full capacity: average demand 4.61B × 97 = 447B revenue. Production cost: 83.76 × 4.64B = 388.6B. Fixed cost: 58.9B. Marketing: 2B. Total costs: 449.5B. Expected profit: ~-2.5B in weak quarters, +15-20B in strong quarters. Average: ~5-8B per quarter, significantly better than the 538M we earned at 4.0B.
+
+Wait — let me recalculate more carefully. At full capacity production of 4.64B:
+- Production cost: 81.26 × 4.64B + (5.00/2) × 4.64B² / 4.64B = 377.0B + 11.6B = 388.6B
+- Fixed cost: 58.9B
+- Marketing: 2B
+- Total costs: 449.5B
+- Revenue at average demand 4.61B: 97 × 4.61B = 447.2B
+- Expected profit: -2.3B per quarter on average
+
+At 4.0B production:
+- Production cost: 81.26 × 4.0B + (5.00/2) × 4.0B² / 4.64B = 325.0B + 8.6B = 333.6B
+- Fixed cost: 58.9B
+- Marketing: 2B
+- Total costs: 394.5B
+- Revenue at min(demand, 4.0B): 97 × 4.0B = 388B (since demand > 4.0B in all Q25-Q28 quarters)
+- Expected profit: -6.5B per quarter
+
+Actually both are negative on average? Let me reconsider. The actual profits were:
+- Q25: 3.7B production, sold 4.70B → profit 86.5B (inventory drawdown from 1.34B)
+- Q26: 4.0B production, sold 4.29B → profit 21.6B
+- Q27: 4.64B production, sold 4.64B → profit 538M
+- Q28: 4.64B production, sold 4.64B → profit 538M
+
+The Q27-Q28 profits of 538M at full capacity are positive. The issue is that Q25-Q26 had lower production but benefited from inventory. Going forward with zero inventory, full capacity is the right choice because:
+1. It's the only way to serve demand above 4.0B
+2. It produced positive profit (538M) in Q27-Q28
+3. In strong demand quarters (5.15B), it captures maximum revenue
+4. The marginal baskets (4.0B to 4.64B) cost 85-86 VND and sell at 97, yielding ~11 VND profit each
+
+**Marketing:** Spend 2,000,000,000 VND per quarter. This is proven sufficient. Version 18 tried cutting to 0 and lost. Competitors spend far more (HT1: 25B, BCC: 6-8B) yet our price advantage drives demand. The 2B marketing maintains our competitive position without significant cost.
+
+**Inventory management:**
+- Target: zero inventory at end of each quarter (produce ≤ demand)
+- If demand drops below 4.0B for two consecutive quarters, reduce production to 4.2B
+- If demand drops below 3.5B for two consecutive quarters, reduce production to 3.8B
+- If inventory exceeds 500M after any quarter, reduce production by 400M next quarter
+- If demand exceeds 5.0B for two consecutive quarters, consider testing price 98
+
+**Monitoring rules:**
+- Track demand every quarter. If average demand over last 4 quarters exceeds 4.5B, full capacity is justified.
+- If profit is negative for two consecutive quarters at full capacity, reduce to 4.3B.
+- If demand drops below 3.8B for two consecutive quarters, reduce to 4.0B.
+- Never increase marketing above 2.5B unless demand drops below 3.5B for two consecutive quarters.
+- If inventory exceeds 800M, reduce production to 4.0B next quarter.
+
+**Why this approach improves on version 16:**
+- Version 16 produced 4.0B based on Q21-Q24 demand average of 4.22B. But Q25-Q28 demand averaged 4.61B — a 390M increase.
+- At 4.0B production, we left 3% of demand unserved (diagnostics confirm). This means ~140M baskets of unmet demand per quarter on average, representing ~13.6B in lost revenue.
+- Full capacity (4.64B) with zero inventory produced positive profit in Q27-Q28 (538M each). The strategy of capping at 4.0B was overly conservative and sacrificed profit.
+- The key insight: demand has structurally increased. The Q21-Q24 data is no longer representative. With demand averaging 4.61B, full capacity is the correct production level.
+- Even in the worst case (demand at 4.29B like Q26), surplus of 350M costs only ~1B in holding/loss — far less than the profit gained from serving additional demand in normal and strong quarters.

@@ -1,0 +1,82 @@
+---
+
+## STRATEGY VERSION 10: Price 109 with Tight Demand-Matching Production
+
+### Core Principle
+Q16 proved that price 109 generates demand of 2.46B — a massive increase over the 1.71B at price 111 in Q15. The 2-point price reduction yields 745M additional baskets sold. Even accounting for the lower per-basket margin (~18 vs ~20 VND), the total margin at 109 is significantly higher: (109 - 91.5) × 2.46B = 43.0B vs (111 - 91.3) × 1.71B = 33.7B. Price 109 is the new optimal.
+
+### Evidence for Price 109
+- Price 109 → demand 2.46B (observed Q16), 2.31B (observed Q10)
+- Price 111 → demand 1.71-2.22B (observed Q11-Q15, with clear downward trend Q13→Q15)
+- The demand at 111 was DECLINING over Q13-Q15 (2.17B → 1.98B → 1.71B), suggesting market saturation or competitive pressure at that price level
+- At 109, demand is robust and well above 2.0B
+- Margin at 109 with 2.46B production: MC ≈ 89.27 + 5.00 × 2.46/5.246 = 91.62 VND, margin ≈ 17.38 VND/basket, total margin ≈ 42.8B
+- After fixed costs (17.76B) and marketing (~2.4B): operating profit ≈ 22.6B
+- This beats the Q13-Q15 average at 111 of ~16.6B per quarter
+
+### Pricing Rule
+- **Target price: 109** (confirmed optimal from Q16 data)
+- At 109, demand is ~2.3-2.5B. Margin is ~17-18 VND/basket.
+- Do NOT raise above 109 — demand drops steeply above this point (111 yields only 1.7-2.2B)
+- Do NOT lower below 107 — the extra volume doesn't compensate for lost margin
+- **Adjustment rule:** If demand at 109 drops below 2.0B for two consecutive quarters, lower to 107. If demand exceeds 2.7B, consider 111.
+
+### Production Rule — CRITICAL: Produce Exactly Expected Demand
+- At price 109, estimate demand at ~2.4B based on Q16 observation (2.46B).
+- **Set quantity = estimated demand. No buffer. No excess.**
+- If previous quarter had inventory, reduce production by the inventory amount.
+- Never produce more than 2.6B baskets at price 109.
+- Lower production = dramatically lower marginal cost:
+  - At 2.4B production: MC = 89.27 + 5.00 × 2.4/5.246 = 91.56 VND
+  - At 2.0B production: MC = 89.27 + 5.00 × 2.0/5.246 = 91.18 VND
+  - At 2.6B production: MC = 89.27 + 5.00 × 2.6/5.246 = 91.75 VND
+- The savings from not overproducing are significant: at 2.4B vs 3.0B production, MC drops by 0.57 VND × 2.4B = 1.4B in savings, PLUS zero holding costs.
+
+### Demand-Trend Adjustment (NEW)
+- Track demand over the last 3 quarters. If demand is declining by more than 5% per quarter, reduce production estimate by 5% below last quarter's actual demand.
+- If demand is stable (within 5% quarter-over-quarter), produce at last quarter's actual demand level.
+- If demand is rising, produce at last quarter's actual demand + 3%.
+- This prevents the Q13-Q15 pattern where demand fell from 2.17B to 1.71B while production stayed at 2.2B, creating inventory buildup.
+
+### Marketing Rule
+- **Spend 1.0% of last quarter's revenue.**
+- At price 109 with ~2.4B sales, revenue ≈ 262B, so marketing ≈ 2.6B.
+- Marketing has minimal impact on demand at these price levels (confirmed Q5-Q16). Keep it low.
+- If demand drops more than 15% quarter-over-quarter without a price change, increase to 1.5%.
+
+### Inventory Management — ZERO TOLERANCE
+- **Absolute zero inventory target.** Inventory is the #1 profit killer.
+- If previous quarter ended with ANY inventory, reduce production by that amount (plus 3% loss adjustment).
+- Holding cost: 0.446 VND/basket + 3% loss per quarter. On 400M inventory, that's 178M holding + 12M baskets lost = significant.
+- Better to miss 5% of demand than to hold inventory.
+
+### Quarterly Decision Algorithm
+1. Read market price index and last quarter's demand/sold/inventory figures.
+2. Set price: Start at 109. If last quarter demand at 109 was below 2.0B, lower to 107. If demand was above 2.7B, consider 111.
+3. Estimate demand: Use last quarter's actual demand as the base. Apply trend adjustment (±5% if declining/rising).
+4. Set quantity = estimated demand - any remaining inventory. Round down to nearest 50M. Never exceed 2.6B.
+5. Set marketing = 1.0% of last quarter's revenue (price × baskets sold).
+
+### Break-Even and Profit Targets
+- Fixed costs: 17.76B + interest 10.92B = 28.68B per quarter.
+- At price 109, production 2.4B, MC ≈ 91.56: margin = (109 - 91.56) × 2.4B = 41.9B.
+- Operating profit = 41.9B - 17.76B - 2.6B marketing = 21.5B.
+- After interest (10.92B): 10.6B pre-tax. After 20% tax: ~8.5B net.
+- Target: 20-25B operating profit per quarter at steady state with zero inventory.
+- Q16 achieved 36.1B because of inventory clearance (selling old inventory at zero production cost). Steady-state should be ~20-22B.
+
+### Key Lessons Being Applied
+1. **Price 109 is optimal** — confirmed by Q16 data showing 2.46B demand vs only 1.71B at 111. The total margin is higher at 109 despite lower per-basket margin.
+2. **Zero inventory is the single biggest profit driver** — Q16's 36B profit came from zero inventory + inventory clearance. Q14's 9.4B profit came from inventory buildup.
+3. **Produce exactly demand, never more** — the cost of overproduction is triple: (a) higher MC from producing more, (b) holding costs, (c) 3% inventory loss.
+4. **Marketing at 1% is sufficient** — demand is driven by price, not marketing. No evidence that higher marketing increases demand at 107-111 price range.
+5. **Monitor demand trends** — demand at 111 was declining over Q13-Q15. At 109, watch for similar trends and adjust production accordingly.
+6. **The demand curve is steep** — ~0.35-0.4B drop per price point in the 109-111 range. This is steeper than previously estimated and makes price selection critical.
+
+### Risk Mitigation
+- If demand at 109 drops below 2.0B for two consecutive quarters, lower to 107.
+- If market price index rises above 100, the premium shrinks — consider raising price to 111.
+- If market price index drops below 95, consider lowering to 107 to maintain volume.
+- If total market sales drop more than 10% (competitor collapse), lower price to 107 to capture share.
+- Always check inventory at start of quarter and adjust production downward accordingly.
+- If demand is declining (3-quarter trend), be conservative: produce 5% below last quarter's demand rather than matching it.

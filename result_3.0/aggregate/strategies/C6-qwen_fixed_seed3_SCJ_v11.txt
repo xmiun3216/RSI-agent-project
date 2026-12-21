@@ -1,0 +1,84 @@
+---
+
+**STRATEGY VERSION 10**
+
+**Core principle: Price at 99, produce at the minimum of (last quarter's demand, last quarter's sales) with a 1.15× recovery multiplier when demand rebounds, zero marketing, and NEVER carry inventory into the next quarter.**
+
+**Evidence-based pricing rule:**
+- Set price at 99. This is the proven sweet spot:
+  - Q5 at price 99: demand 3.28B, sold 3.23B, profit +101.5B
+  - Q9 at price 99: demand 3.24B, sold 3.10B, profit +140.9B
+  - Q10 at price 99: demand 3.13B, sold 3.10B, profit +140.9B
+  - Q11 at price 99: demand 3.17B, sold 3.10B, profit +140.9B
+  - Q16 at price 99: demand 3.11B, sold 2.56B (constrained by underproduction), profit +43.2B
+- At price 99, margin is approximately 99 - 93.39 = 5.61 VND/basket at full capacity. With 3.1B baskets sold, gross margin ≈ 17.4B. Combined with the fact that demand at 99 has been 2.2-3.3B, this comfortably covers fixed costs.
+- Do NOT raise price above 99. The demand elasticity between 99 and 101 is steep (600M baskets lost). Stay at 99.
+- Only lower price if market price index drops below 96 (indicating severe market downturn). In that case, set price to market_index - 1.
+
+**Quantity rule — DEMAND-RESPONSIVE PRODUCTION WITH RECOVERY:**
+
+The critical lesson from Q13-Q16: using last quarter's demand alone as the production target causes massive underproduction when demand rebounds. In Q16, demand was 3.11B but we produced only 2.21B (based on Q15's demand of 2.21B), losing 546M in sales and ~3.3B in profit. The fix: use the MINIMUM of (last quarter's demand, last quarter's sales) as the baseline, and apply a recovery multiplier when demand rebounds.
+
+**Step 1: Compute the baseline.**
+- baseline = min(last quarter's demand, last quarter's sales)
+- Rationale: Sales is capped by what was available (production + inventory). If demand > sales, the true demand signal is higher than sales suggests. But if sales < demand because we chose to produce less, demand is the better signal. Taking the minimum prevents overreacting to either metric alone.
+
+**Step 2: Compute the target production.**
+- If last quarter's demand > baseline × 1.10 (demand is rebounding):
+  - target = min(capacity, baseline × 1.15)
+  - Rationale: When demand jumps significantly (e.g., from 2.21B to 3.11B), a 15% increase from baseline captures most of the rebound without overproducing. The 1.15× multiplier is conservative enough to avoid inventory buildup while capturing far more upside than the old rule.
+- If last quarter's demand ≤ baseline × 1.10 (demand is stable or declining):
+  - target = baseline
+  - Rationale: When demand is stable or falling, produce exactly at the baseline to avoid overproduction.
+
+**Step 3: Adjust for inventory.**
+- If inventory > 0 at the start of the quarter: production = max(0, target - inventory)
+- This ensures we clear inventory as fast as possible without overproducing.
+
+**Step 4: Never exceed capacity.**
+- production = min(production, capacity)
+
+**Worked examples from Q13-Q16 data:**
+- Q13: inventory=211M, Q12 demand=2.85B, Q12 sales=2.89B. Baseline=min(2.85B, 2.89B)=2.85B. Demand stable (2.85B ≤ 2.85B×1.10). Target=2.85B. Production=2.85B-211M=2.64B. (Old rule produced 2.89B — slightly overproduced.)
+- Q14: inventory=575M, Q13 demand=2.47B, Q13 sales=2.52B. Baseline=min(2.47B, 2.52B)=2.47B. Demand stable. Target=2.47B. Production=2.47B-575M=1.90B. (Old rule produced 2.53B — overproduced by 630M, creating 395M inventory.)
+- Q15: inventory=395M, Q14 demand=2.64B, Q14 sales=2.70B. Baseline=min(2.64B, 2.70B)=2.64B. Demand stable. Target=2.64B. Production=2.64B-395M=2.25B. (Old rule produced 2.25B — same, but still ended with 362M inventory because demand dropped to 2.21B.)
+- Q16: inventory=362M, Q15 demand=2.21B, Q15 sales=2.27B. Baseline=min(2.21B, 2.27B)=2.21B. Demand rebounded (3.11B > 2.21B×1.10=2.43B). Target=min(3.10B, 2.21B×1.15)=2.54B. Production=2.54B-362M=2.18B. Hmm — still underproduces because inventory drag is large.
+
+**Revised recovery rule for high-inventory situations:**
+When inventory is large (>200M) AND demand rebounded significantly (>1.30× baseline), the inventory drag prevents adequate production. In this case:
+- If demand > baseline × 1.30 AND inventory > 200M:
+  - target = min(capacity, baseline × 1.30)
+  - This allows more aggressive production to capture the demand rebound even with inventory drag.
+- Q16 revised: baseline=2.21B, demand=3.11B > 2.21B×1.30=2.87B. Target=min(3.10B, 2.21B×1.30)=2.87B. Production=2.87B-362M=2.51B. This would have sold ~2.51B (all produced), capturing 970M more sales than the old rule's 2.21B production.
+
+**Simplified production algorithm (use this every quarter):**
+1. baseline = min(last quarter's demand, last quarter's sales)
+2. If last quarter's demand > baseline × 1.30 AND inventory > 200M: target = min(capacity, baseline × 1.30)
+3. Else if last quarter's demand > baseline × 1.10: target = min(capacity, baseline × 1.15)
+4. Else: target = baseline
+5. production = max(0, min(capacity, target - inventory))
+
+**Marketing rule:**
+- Set marketing to 0 VND every quarter. No exceptions.
+- Marketing has been proven catastrophic: Q3/Q4 with 8-9B marketing destroyed profits. Zero marketing quarters (Q5, Q8, Q9, Q10, Q11) generated +93-141B profit. Demand is strong without marketing.
+
+**Quarter-by-quarter execution:**
+1. Start at price 99, marketing 0.
+2. Determine production quantity using the simplified algorithm above.
+3. After each quarter, check inventory:
+   - If inventory = 0 and demand ≥ capacity: produce at full capacity next quarter.
+   - If inventory = 0 and demand < capacity: produce at demand level next quarter.
+   - If inventory > 0: use the simplified algorithm.
+4. If demand drops below 2.0B at price 99 for two consecutive quarters: consider lowering price to 97 and reducing production to 2.0B.
+5. Monitor market price index: if it drops below 96, lower our price to (market_index - 1).
+
+**Key lessons permanently encoded:**
+- Price 99 is optimal. Price 101 kills demand. Price 95 is too thin on margin.
+- Marketing at any meaningful level destroys profits. Keep at 0.
+- Inventory carryover is devastating: 211M inventory caused -6.9B loss in Q12, 575M caused -24.0B in Q13. Clear inventory aggressively.
+- The firm IS structurally profitable at price 99 with zero marketing and zero inventory. Q9/Q10/Q11 proved this with +140.9B profit each.
+- Full capacity production is correct ONLY when demand ≥ capacity. When demand drops below capacity, match production to demand.
+- **CRITICAL NEW LESSON: Underproduction is nearly as costly as overproduction.** Q16 proved this: demand was 3.11B but we produced only 2.21B, losing 546M in sales (~3.3B in lost profit). The production rule must account for demand rebounds, not just last quarter's demand level.
+- **The baseline must use min(demand, sales), not demand alone.** When we underproduce, sales < demand, and using demand alone would cause us to overproduce on the next iteration. Using the minimum prevents this feedback loop.
+- **The recovery multiplier (1.15× or 1.30×) is essential.** Demand can rebound sharply (Q15→Q16: 2.21B→3.11B, +41%). Without a recovery rule, we systematically underproduce during rebounds.
+- The only way to lose money is: (a) pricing too high, (b) marketing too high, or (c) carrying inventory. This strategy eliminates all three risks while capturing demand rebounds.

@@ -1,0 +1,58 @@
+---
+
+## STRATEGY (Version 10)
+
+### Pricing — Fixed at 98
+The evidence across Q13–Q16 is clear:
+- Price 100 (Q13): demand collapsed to 2.52B, profit -37.7B. Catastrophic.
+- Price 99 (Q12): demand 3.08B, profit +11.8B. Good but risky — only one data point.
+- Price 98 (Q14): demand 3.07B, profit +41.1B. Excellent.
+- Price 98 (Q15): demand 2.59B, profit -33.7B. Weak — demand softened.
+- Price 98 (Q16): demand 3.64B, profit +63.5B. Very strong.
+
+**Rule:** Set price at 98 every quarter. Do not raise above 98. Do not lower below 97.
+
+**Why 98 and not 99:** At 99, we have only one quarter of data (Q12) showing demand near capacity. At 98, we have three quarters of data showing demand ranges from 2.59B to 3.64B — highly variable but averaging ~3.1B. The margin at 98 is ~4.6 VND/basket × 3.1B = ~14.3B gross margin, which is strong. The risk of pricing at 99 and hitting a demand cliff (like Q13 at 100) is not worth the extra 1 VND/basket.
+
+**Exception:** If demand exceeds 3.3B at price 98 for two consecutive quarters (indicating strong demand), consider testing 99 once. If demand falls below capacity at 99, immediately revert to 98.
+
+### Production — Demand-Adaptive
+The key lesson from Q13–Q15: producing at full capacity (3.1B) when demand is only 2.5–2.6B creates massive inventory buildup (528M–601M), which destroys profit through holding costs and unsold production.
+
+**Rule:**
+- If last quarter's demand was ≥ 3.0B → produce at full capacity (3,102,549,447).
+- If last quarter's demand was 2.7B–3.0B → produce 2.9B.
+- If last quarter's demand was < 2.7B → produce 2.6B.
+- If inventory > 200M at end of quarter → reduce production by 400M next quarter regardless of demand.
+- If inventory > 400M at end of quarter → reduce production to 2.2B next quarter.
+
+**Rationale:** At price 98, marginal cost at full capacity is 93.39 VND, yielding 4.6 VND margin. But if we produce 3.1B and only sell 2.6B, we pay holding costs on 500M+ baskets and lose 3% of them. The cost of overproduction far exceeds the margin gained. Better to produce closer to expected demand.
+
+### Marketing — 30% of Cap
+HT1 spends 35B VND per quarter on marketing — more than 10× our spend. This is likely stealing demand from us. Our marketing at 1.5–2.0B (roughly 15–20% of cap) has been insufficient to maintain demand when competitors ramp up.
+
+**Rule:** Set marketing to 30% of the maximum allowed cap (cap = 3% of last quarter's price × last quarter's sales).
+
+At price 98 and sales of ~3.0B, cap = 3% × 98 × 3.0B = 8.82B. Marketing at 30% = 2.65B. This is ~0.65B more than our current spend but provides meaningful demand support against HT1's 35B.
+
+**Exception:** If demand exceeds 3.2B (near or above capacity), reduce marketing to 20% of cap — we don't need to stimulate demand we already have.
+
+### Inventory Management
+- Target: end each quarter with inventory < 100M.
+- If inventory > 100M → reduce production by 300M next quarter.
+- If inventory > 300M → reduce production by 600M next quarter.
+- If inventory = 0 and demand > 3.0B → resume full capacity production.
+
+### What to Avoid
+- Do NOT price above 98. The demand cliff at 99–100 is confirmed by Q13's disaster.
+- Do NOT produce at full capacity when demand is below 3.0B. Inventory buildup destroys profit.
+- Do NOT spend less than 25% of marketing cap. HT1's 35B spend requires us to defend our share.
+- Do NOT spend more than 35% of marketing cap. Diminishing returns are steep above 30%.
+
+### Monitoring
+Each quarter, check:
+1. **What was demand?** If demand < 2.7B, reduce production and consider whether price 97 is needed.
+2. **What is inventory?** If > 200M, cut production aggressively.
+3. **What are competitors doing?** If HT1 reduces marketing below 25B, we may reduce ours to 25% of cap.
+4. **Is profit positive?** If profit is negative for two consecutive quarters at price 98, lower to 97 and boost marketing to 35% of cap.
+5. **Did we sell out?** If sold = capacity and demand > capacity, consider testing 99 next quarter.

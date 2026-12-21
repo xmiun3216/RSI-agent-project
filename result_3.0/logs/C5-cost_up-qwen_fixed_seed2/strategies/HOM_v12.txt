@@ -1,0 +1,47 @@
+---
+
+STRATEGY:
+
+**Pricing:**
+- Default price: 97. This is the critical change from version 9. At 98, demand has been below capacity in 3 of the last 4 quarters (Q14: 4.11B, Q16: 4.18B), causing massive inventory losses. At 97, demand should increase by ~400M baskets (based on observed price elasticity of ~400M per VND), bringing demand to ~4.58B — nearly matching capacity. This eliminates inventory buildup while maintaining strong sales volume.
+- If demand at 97 exceeds capacity by more than 200M (inventory = 0, unmet demand > 200M), raise to 98 next quarter.
+- If demand at 97 is below 4.0B, lower to 96.
+- Never go above 98. Q14 at 99 lost 36B; Q16 at 98 lost 28.8B. The margin gain from higher prices is always destroyed by demand collapse.
+- Never go below 96. Below 96, margin (≤7.74 VND) cannot cover the 81.26 VND production cost even at full capacity.
+
+**Quantity:**
+- Default: produce 4,200,000,000 baskets. This is the critical change from version 9. At full capacity (4.64B), any demand shortfall creates catastrophic inventory losses (Q14: -36B, Q16: -28.8B). At 4.2B production, we eliminate inventory risk entirely while still capturing strong revenue.
+- The cost savings from producing 4.2B vs 4.64B is ~36B per quarter (443M × ~81.5 VND marginal cost). This dwarfs any inventory holding cost or spoilage.
+- EXCEPTION — capacity utilization: If the last TWO consecutive quarters had demand exceeding 4.5B at price 97 (meaning demand is strong enough to nearly fill capacity), increase production to 4,500,000,000 baskets. This captures ~300M extra sales at ~15.74 VND margin = ~4.7B extra revenue, while the 300M extra production costs ~24.5B — only worth it if demand reliably exceeds 4.5B.
+- If inventory from last quarter is above 100M, reduce production by the inventory amount (don't produce more than needed to meet expected demand).
+
+**Marketing:**
+- Default: 3,000,000,000 VND per quarter. Marketing has never shown proportional returns above 3B when we're price-competitive.
+- If demand drops below 3.5B for two consecutive quarters, increase to 5B to try to stimulate demand.
+- Never exceed 5B. The marginal return is very low.
+- Never go below 2B. Some baseline marketing is needed to maintain market presence.
+
+**Quarterly decision rules:**
+1. Start each quarter by checking last quarter's inventory, demand vs. capacity, and profit.
+2. If last quarter sold out (inventory = 0, demand > capacity) at price 97: raise price to 98, produce 4.2B, marketing 3B.
+3. If last quarter had inventory buildup at price 97: lower price to 96, produce 4.0B, marketing 3B.
+4. If last quarter had inventory buildup at price 98: lower price to 97, produce 4.2B, marketing 3B.
+5. If two consecutive quarters of demand below 4.0B: increase marketing to 5B and consider price 96.
+6. If demand exceeds 4.5B for two consecutive quarters at 97: increase production to 4.5B next quarter.
+
+**Key principles:**
+1. Price 97 is the new sweet spot: it generates 15.74 VND margin × 4.2B = ~66.1B gross revenue, which comfortably covers fixed costs (58.9B) + marketing (3B) = 61.9B, yielding ~4.2B profit even in conservative scenarios. When demand is strong, profit rises significantly.
+2. Production at 4.2B is the safe default: it eliminates the catastrophic inventory losses that destroyed Q14 (-36B) and Q16 (-28.8B). The 36B in saved production costs is worth far more than the marginal revenue from producing 443M extra baskets that may not sell.
+3. The price-quantity combination (97, 4.2B) is designed to be robust: even if demand drops to 4.0B, we still sell all 4.2B produced (with 200M buffer) and earn positive profit. At 98 with 4.64B production, a demand drop to 4.1B creates 540M inventory and massive losses.
+4. Marketing is a cost, not an investment, when we're already price-competitive. Spend the minimum (3B) needed.
+5. Only increase production when demand has PROVEN it can absorb the extra volume for two consecutive quarters. Never produce at full capacity speculatively.
+
+**What to avoid:**
+- Never price at 99 or above. Q14 proved this loses 36B.
+- Never produce at full capacity (4.64B) unless demand has exceeded 4.5B for two consecutive quarters. Q14 and Q16 proved full capacity production into weak demand is catastrophic.
+- Never spend more than 5B on marketing unless demand is severely depressed (below 3.5B).
+- Never increase marketing to compensate for pricing too high. Fix the price first.
+- Never hold inventory above 200M. If inventory is building, cut production immediately.
+
+**Version 10 rationale:**
+Version 9's default of price 99 with full capacity production failed catastrophically in Q14 (-36B) and Q16 (-28.8B) because demand at 98-99 is consistently below capacity. Version 10 shifts to a conservative but profitable baseline: price 97 with 4.2B production. This combination ensures we always sell what we produce, never accumulate inventory, and maintain positive profit even in weak demand scenarios. The strategy can scale up (raise price to 98, increase production to 4.5B) when demand proves strong, but it never starts from a position of maximum risk.

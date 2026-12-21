@@ -1,0 +1,44 @@
+STRATEGY:
+
+PRICE: Set price at 99 as the default. Evidence is clear: at price 99 (Q10), demand was 10.36B — well above capacity — and profit was +50.6B. At price 100 (Q11), demand dropped to 9.78B and profit fell to +18.8B. At price 101 (Q9), demand was only 9.36B and profit was -15.4B. The sweet spot is 99. Do not exceed 99.5 under any circumstances. If market price index rises above 101, we may raise to 100 (not higher). If market price index drops below 98, lower to 98.
+
+QUANTITY — DEMAND-ADAPTIVE PRODUCTION (REVISED):
+The core lesson from Q25-Q28 is that demand at price 99 is highly variable (ranging from 8.0B to 10.5B) and unpredictable. The previous 95%-of-estimated-demand rule failed because it still overproduced when demand dropped sharply (Q27: produced 9.34B, demand was 8.03B → 728M inventory → -66.5B loss). The revised rule uses a 90% buffer and adds a momentum check:
+
+1. Estimate demand using the most conservative of two methods:
+   - Method A: Average of the last two quarters' observed demand.
+   - Method B: The most recent quarter's demand (no averaging).
+   - Use the LOWER of Method A and Method B as the demand estimate. This prevents averaging from masking a sharp recent decline.
+
+2. Target production = 0.90 × demand estimate, but never exceed capacity K and never go below 70% of capacity.
+
+3. If inventory at the start of the quarter exceeds 200M baskets, reduce target production by the full inventory amount (to draw down inventory to zero). If inventory exceeds 500M, reduce production to 70% of capacity minimum.
+
+This approach would have produced:
+- Q26: min(avg(9.76B, 9.34B), 9.34B) = 9.34B → target 8.41B (vs actual 9.5B → would have saved ~1B overproduction, but Q26 demand was 9.34B so we'd miss ~930M in sales — acceptable tradeoff given Q27 risk)
+- Q27: min(avg(9.34B, 8.03B), 8.03B) = 8.03B → target 7.23B (vs actual 9.34B → would have avoided 728M inventory entirely, saving ~50B+ in losses)
+- Q28: min(avg(8.03B, 10.49B), 10.49B) = 9.26B → target 8.33B (vs actual 7.7B → would have captured more of the 10.49B demand, adding ~630M in sales)
+
+The 90% buffer provides stronger protection against demand drops while the momentum check (using the lower of average vs. most recent) prevents the averaging from masking sudden declines.
+
+INVENTORY MANAGEMENT: If inventory at the start of a quarter exceeds 200M baskets, reduce production to draw down inventory to zero. If inventory exceeds 500M baskets, reduce production to 70% of capacity. Never allow inventory to grow beyond 500M. Holding costs and 3% inventory loss compound quickly — Q12 showed 1.09B inventory led to -89.8B profit, and Q27 showed 728M inventory led to -66.5B profit.
+
+MARKETING: Set marketing at 5,000,000,000 VND (5B). Evidence across Q9-Q28 shows marketing at 5-6B has not prevented demand drops when price is at 99. Marketing appears to have minimal marginal impact on demand in this market. Saving 1B per quarter versus the previous 6B target adds directly to profit. If demand drops below 8B at price 99 with 5B marketing for two consecutive quarters, increase to 7B as a diagnostic.
+
+PROFIT TARGET AND ADJUSTMENT RULES:
+- Target: positive operating profit above 15B per quarter.
+- If profit is negative at price 99 with 5B marketing and demand-adaptive production, lower price to 98 and reduce production to 85% of estimated demand.
+- If market price index rises above 101, raise our price to 100 (maximum).
+- If market price index drops below 98, lower our price to 97.
+- Never let marketing exceed 7B.
+- Never produce below 70% of capacity and never above capacity.
+
+KEY PRINCIPLES:
+1. Price 99 is the proven profit-maximizing point. Do not chase higher prices — the demand cliff between 99 and 100 costs 30B+ in profit.
+2. Inventory is the biggest threat to profitability. Q12's -89.8B loss, Q20's -84.4B loss, and Q27's -66.5B loss were all driven by 700M-1B unsold baskets. Production must be conservative enough to avoid this.
+3. Demand is volatile (8.0B to 10.5B range at price 99). A fixed production target cannot handle this volatility. Use the demand-adaptive rule: produce 90% of the LOWER of (average of last two quarters) and (most recent quarter's demand).
+4. Marketing has minimal marginal impact — keep it at 5B and reallocate that savings to profit.
+5. The market price index has been stable at ~99.36-99.43. We should price at 99 (slightly below market index) to maximize demand while maintaining healthy margins.
+6. Fixed cost is 70.8B per quarter regardless of production. At 9.0B baskets sold at price 99, revenue is ~891B, variable cost is ~830B (at 9.0B production, marginal cost ~92.38), leaving ~61B to cover fixed costs and marketing — yielding ~-15B operating profit. We need to sell closer to 10B to be solidly profitable. However, the cost of overproducing by 500M+ baskets (50B+ in losses) far exceeds the cost of underproducing by 500M (3-5B in foregone margin). Always err on the side of underproduction.
+7. The asymmetry of risk strongly favors conservative production: producing 500M too few costs ~3B in foregone margin, but producing 500M too many costs ~500M × (92.38 + holding + 3% loss) ≈ 50B+ in losses. The 90% rule and momentum check are designed to exploit this asymmetry.
+8. When demand rebounds sharply (like Q28's 10.49B after Q27's 8.03B), the momentum check will use the lower recent value, preventing overproduction. We accept missing some upside in exchange for avoiding catastrophic downside.

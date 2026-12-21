@@ -1,0 +1,25 @@
+STRATEGY:
+
+**Price Selection:**
+Set price at 101. Rationale: In all four quarters, demand has exceeded or nearly matched capacity (20.25B baskets). When demand exceeds capacity, the optimal strategy is to raise price to maximize margin per unit sold, since every basket produced will be sold regardless. At price 101 with marginal cost ~90 VND at full capacity, margin is ~11 VND/basket vs only ~5-7 VND at prices 95-97. The market price index has been declining (99.58 → 97.67), so pricing at 101 is still competitive relative to the market average. If market price index drops below 95, reduce price to 98 to maintain demand above capacity.
+
+**Quantity:**
+Produce at full capacity (20,250,967,164 baskets) every quarter. Demand has exceeded capacity in every quarter observed. There is no benefit to producing less since unsold inventory incurs holding costs and 3% loss.
+
+**Marketing:**
+Set marketing to 0 for the first quarter. Then in subsequent quarters, set marketing to the minimum amount that keeps demand above 21B baskets (slightly above capacity). Based on observations:
+- Q1: 0 marketing → demand 18.3B (below capacity)
+- Q2: 50B marketing → demand 21.6B (above capacity)
+- Q3: 55B marketing → demand 21.7B (above capacity)
+- Q4: 57.7B marketing → demand 22.1B (above capacity)
+
+The jump from Q1 to Q2 suggests marketing is critical for demand. However, the marginal effect from 50B to 57.7B is small (21.6B to 22.1B). Start at 45B marketing (slightly below Q2's 50B which achieved 21.6B demand). If demand drops below 20.5B, increase marketing by 5B next quarter. If demand stays above 21B, hold or reduce marketing slightly.
+
+**Quarter-by-quarter rules:**
+1. If previous quarter demand > capacity: raise price by 1 point (max 105), reduce marketing by 5B.
+2. If previous quarter demand < capacity by more than 1B: lower price by 2 points (min 95), increase marketing by 5B.
+3. If previous quarter demand is within 1B of capacity: hold price, hold marketing.
+4. Always produce at full capacity.
+5. Marketing cap: never exceed 3% of last quarter's revenue.
+
+**Key principle:** Since capacity is the binding constraint, maximize revenue per basket (price) rather than chasing volume. Marketing should be the minimum effective dose to keep demand above capacity, not maximum spend.

@@ -1,0 +1,53 @@
+---
+
+**STRATEGY — Version 16**
+
+**Price: Set at exactly 100 every quarter.**
+- Demand collapses above 100. At 100, demand approaches capacity in strong quarters. Never deviate.
+
+**Quantity: Produce 85% of capacity (4.46B) as hard cap, adjusted by demand signal.**
+
+Production formula:
+1. Take last quarter's demand as the signal.
+2. Apply 5% safety haircut: target = demand × 0.95.
+3. Subtract any inventory carried into this quarter.
+4. Cap at 4.46B (85% of capacity). Floor at 3.0B.
+5. Produce this amount.
+
+**Why 85% instead of 95%:**
+- Q24 produced 4.81B but demand was only 3.92B, creating 800M inventory and -58B loss. The 95% cap allowed this catastrophe.
+- At 85% (4.46B), even if demand drops to 3.9B, we'd hold only ~500M inventory (manageable cost ~223M holding + 3% loss).
+- Underproduction costs ~10.7 VND margin per basket. Overproduction costs 90+ VND per basket wasted. Asymmetric risk demands conservative cap.
+- Q21–Q24 demand ranged 3.92B–4.81B. The 4.46B cap captures most upside while preventing Q24-style disasters.
+
+**Why single-quarter signal with 5% haircut:**
+- Q23 demand 4.81B → Q24 demand 3.92B shows demand can drop 18% in one quarter. Single-quarter signal is most responsive.
+- 5% haircut provides buffer against mean reversion. If demand is 4.5B, we produce 4.28B — slight underproduction costs ~235M × 10.7 = 2.5B foregone profit, far less than overproduction risk.
+- Version 13 tried single-quarter with 10% haircut and lost to version 10. The 5% haircut is less conservative while still preventing overproduction.
+
+**Marketing: Set at 1B VND every quarter.**
+- Data shows marketing has negligible marginal impact. 1B saves 1B/quarter vs 2B level.
+- If demand drops below 3.5B for two consecutive quarters, increase to 2B as diagnostic test.
+
+**Inventory management: Target near-zero inventory.**
+- Never let inventory exceed 10% of capacity (525M baskets) at quarter end.
+- If projected inventory would exceed this, cut production immediately.
+- Subtract inventory from production target before applying cap.
+
+**Monitoring rules:**
+- If market price index drops below 97, reduce production to 80% capacity (4.20B).
+- If demand exceeds production by more than 500M, increase next quarter's target by 3% (still capped at 4.46B).
+- Never produce more than 4.46B under any circumstance.
+
+**Profit reality check:**
+- At 4.46B production, cost = 89.27 × 4.46B + 2.5 × 4.46B² / 5.246B = 398.1B + 9.5B = 407.6B.
+- Revenue at 4.46B sold × 100 = 446B. Fixed cost 17.8B, marketing 1B. Profit ~19.6B before interest.
+- After interest (10.9B), equity impact ~+8.7B per quarter.
+- The 85% cap prevents Q24-style -58B losses while capturing most upside in strong quarters.
+
+**Version comparison rationale:**
+- Version 10 used 95% cap (4.98B). This version uses 85% (4.46B).
+- Q24 proved 95% cap is too risky: produced 4.81B, demand 3.92B, -58B loss.
+- 85% cap would have produced 4.46B in Q24, holding only 540M inventory (manageable ~240M cost).
+- Single-quarter signal with 5% haircut is more responsive than 2-quarter averaging while less aggressive than raw single-quarter (version 14).
+- Net expected improvement: preventing catastrophic losses while maintaining 80–90% of upside profit.

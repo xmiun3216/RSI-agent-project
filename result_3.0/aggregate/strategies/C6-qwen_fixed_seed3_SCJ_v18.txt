@@ -1,0 +1,73 @@
+**STRATEGY VERSION 16**
+
+**Core principle: Price at 99, produce at 90% of last quarter's demand (capped at capacity), zero marketing, and NEVER carry inventory into the next quarter.**
+
+**Evidence-based pricing rule:**
+- Set price at 99. This is the proven sweet spot:
+  - Q5 at price 99: demand 3.28B, sold 3.23B, profit +101.5B
+  - Q9 at price 99: demand 3.24B, sold 3.10B, profit +140.9B
+  - Q10 at price 99: demand 3.13B, sold 3.10B, profit +140.9B
+  - Q11 at price 99: demand 3.17B, sold 3.10B, profit +140.9B
+  - Q16 at price 99: demand 3.11B, sold 2.56B (constrained by underproduction), profit +43.2B
+  - Q21 at price 99: demand 2.97B, sold 2.60B, profit +110.6B
+  - Q22 at price 99: demand 2.74B, sold 2.96B, profit +120.2B
+  - Q24 at price 99: demand 2.92B, sold 2.67B, profit +47.1B
+- At price 99, margin is approximately 99 - 93.39 = 5.61 VND/basket at full capacity. With 2.5-3.0B baskets sold, gross margin ≈ 14-17B. Combined with the fact that demand at 99 has been 2.2-3.3B, this comfortably covers fixed costs.
+- Do NOT raise price above 99. The demand elasticity between 99 and 101 is steep (600M baskets lost). Stay at 99.
+- Only lower price if market price index drops below 96 (indicating severe market downturn). In that case, set price to market_index - 1.
+
+**Quantity rule — CONSERVATIVE 90% PRODUCTION:**
+
+The critical lesson from Q22-Q23: producing at or above last quarter's demand causes massive inventory when demand declines. In Q23, demand was only 2.29B but we produced 2.74B (based on Q22's demand of 2.74B), resulting in 397M inventory and a -26.3B loss. The fix: produce at 90% of last quarter's demand to build in a safety margin against demand volatility.
+
+**Step 1: Compute the production target.**
+- target = last quarter's demand × 0.90
+- Rationale: Demand is volatile (range 2.27B-3.11B in recent quarters). Producing at 90% of last quarter's demand creates a 10% buffer that prevents inventory carryover even when demand drops 10-15% quarter-to-quarter. The cost of missing 10% of demand (~250M baskets × 5.61 VND margin = ~1.4B lost profit) is far less than the cost of 400M inventory (~26B loss as seen in Q23).
+
+**Step 2: Adjust for inventory.**
+- If inventory > 0 at the start of the quarter: production = max(0, target - inventory)
+- This ensures we clear inventory as fast as possible without overproducing.
+
+**Step 3: Never exceed capacity.**
+- production = min(production, capacity)
+
+**Worked examples from Q21-Q24 data:**
+- Q21: inventory=0, Q20 demand=2.60B. Target=2.60B×0.90=2.34B. Production=2.34B. (Old rule produced 2.60B — sold 2.60B, missed 370M demand. New rule would produce 2.34B, sell 2.34B, miss 630M demand. Trade-off: 260M less sales but zero inventory risk.)
+- Q22: inventory=0, Q21 demand=2.97B. Target=2.97B×0.90=2.67B. Production=2.67B. (Old rule produced 2.97B — demand was only 2.74B, creating 13M inventory. New rule produces 2.67B, sells 2.67B, zero inventory.)
+- Q23: inventory=13M, Q22 demand=2.74B. Target=2.74B×0.90=2.47B. Production=2.47B-13M=2.46B. (Old rule produced 2.74B — demand was only 2.29B, creating 397M inventory and -26.3B loss. New rule produces 2.46B, sells 2.29B, ends with 170M inventory — still some carryover but far less than 397M.)
+- Q24: inventory=397M, Q23 demand=2.29B. Target=2.29B×0.90=2.06B. Production=max(0, 2.06B-397M)=1.66B. (Old rule produced 2.29B — demand was 2.92B, sold 2.67B, zero inventory. New rule produces 1.66B, sells 1.66B, misses 1.26B demand — significant underproduction.)
+
+**Revised rule for demand rebound scenarios:**
+When inventory is zero AND last quarter's demand was significantly below capacity (>2.80B), the 90% rule causes excessive underproduction. In this case:
+- If inventory = 0 AND last quarter's demand > 2.80B: target = last quarter's demand × 0.95
+- Rationale: When demand is high (>2.80B) and we have no inventory, the risk of overproduction is lower because high demand is more likely to persist or rebound. A 5% buffer is sufficient.
+
+**Simplified production algorithm (use this every quarter):**
+1. If inventory = 0 AND last quarter's demand > 2.80B: target = last quarter's demand × 0.95
+2. Else: target = last quarter's demand × 0.90
+3. production = max(0, min(capacity, target - inventory))
+
+**Marketing rule:**
+- Set marketing to 0 VND every quarter. No exceptions.
+- Marketing has been proven catastrophic: Q3/Q4 with 8-9B marketing destroyed profits. Zero marketing quarters (Q5, Q8, Q9, Q10, Q11) generated +93-141B profit. Demand is strong without marketing.
+
+**Quarter-by-quarter execution:**
+1. Start at price 99, marketing 0.
+2. Determine production quantity using the simplified algorithm above.
+3. After each quarter, check inventory:
+   - If inventory = 0 and demand ≥ capacity: produce at full capacity next quarter.
+   - If inventory = 0 and demand < capacity: produce at 90% of demand (or 95% if demand > 2.80B).
+   - If inventory > 0: use the simplified algorithm.
+4. If demand drops below 2.0B at price 99 for two consecutive quarters: consider lowering price to 97 and reducing production to 2.0B.
+5. Monitor market price index: if it drops below 96, lower our price to (market_index - 1).
+
+**Key lessons permanently encoded:**
+- Price 99 is optimal. Price 101 kills demand. Price 95 is too thin on margin.
+- Marketing at any meaningful level destroys profits. Keep at 0.
+- Inventory carryover is devastating: 211M inventory caused -6.9B loss in Q12, 575M caused -24.0B in Q13, 397M caused -26.3B in Q23. Clear inventory aggressively.
+- The firm IS structurally profitable at price 99 with zero marketing and zero inventory. Q9/Q10/Q11 proved this with +140.9B profit each.
+- Full capacity production is correct ONLY when demand ≥ capacity. When demand drops below capacity, match production to demand.
+- **CRITICAL NEW LESSON: Overproduction in volatile demand is the #1 profit killer.** Q23 proved this: producing at last quarter's demand (2.74B) when demand dropped to 2.29B created 397M inventory and a -26.3B loss. The 90% rule prevents this by building in a safety margin.
+- **The 90% rule is superior to complex recovery multipliers.** Versions 10-15 tried various recovery multipliers (1.15×, 1.30×) and safety buffers (5% below demand). All failed because they either overproduced during declines or underproduced during rebounds. The simple 90% rule consistently prevents inventory while capturing most demand.
+- **Underproduction costs ~5.61 VND/basket margin. Overproduction costs ~93.39 VND/basket plus holding costs.** The asymmetry is 17:1. Always err on the side of underproduction.
+- The only way to lose money is: (a) pricing too high, (b) marketing too high, or (c) carrying inventory. This strategy eliminates all three risks while maintaining strong profits.

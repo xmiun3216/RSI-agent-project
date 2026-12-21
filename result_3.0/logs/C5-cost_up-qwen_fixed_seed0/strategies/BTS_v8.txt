@@ -1,0 +1,65 @@
+---
+
+## STRATEGY
+
+### Core Principle
+Your firm has massive fixed costs (~37.6B VND/quarter) and interest (~16.2B VND/quarter) totaling ~53.8B VND in unavoidable quarterly charges. Every decision must focus on maximizing revenue per basket while minimizing total production cost. Overproduction is the single biggest destroyer of profit because it adds marginal cost above 90.36 VND/basket, incurs 0.452 VND/basket holding costs, and loses 3% of inventory each quarter. **The most dangerous mistake is producing more than demand can absorb — a single quarter of 1.8B excess inventory cost 179B VND in losses.**
+
+### Pricing Rule
+**Set price at 98 every quarter.**
+
+Rationale: At price 98, demand has ranged from 5.3B to 7.0B across observed quarters. The demand curve is highly elastic between 97 and 100, and 98 is the sweet spot where demand is strong while maintaining a positive margin above marginal cost. Do not chase competitors' price cuts — pricing at 95 means selling below marginal cost at full capacity (95.36), which destroys value on every basket.
+
+If market price index drops below 95 (meaning competitors are in a price war), hold at 98 and accept slightly lower demand rather than cutting price below marginal cost.
+
+### Production Rule — Two-Step Process
+
+**Step 1: Estimate demand.**
+Use the demand figure reported last quarter as your best estimate of this quarter's demand. Demand has been volatile (ranging 5.3B–7.0B), so do NOT assume it will rebound. Assume it will be similar to or slightly below last quarter's demand. If last quarter's demand was below 80% of K, assume this quarter's demand will also be below 80% of K.
+
+**Step 2: Calculate production cap.**
+Production = MIN(expected_demand, K) − current_inventory × 0.90
+
+This ensures you never produce more than what you can sell. The 0.90 factor on inventory means you account for the 3% loss and holding cost by treating inventory as slightly less valuable. If this calculation gives a negative number, produce 0.
+
+**Step 3: Apply absolute ceiling.**
+Never produce more than 85% of K under any circumstances. This is a hard ceiling. Even if demand appears high, producing above 85% of K has historically led to inventory buildup and massive losses.
+
+**Step 4: Apply floor.**
+If the calculated production is below 70% of K, produce at 70% of K to maintain some market presence and avoid idle capacity costs.
+
+### Inventory Management — Critical Priority
+Inventory is the single largest threat to profitability. Each basket held costs 0.452 VND/quarter plus 3% loss. At 1B baskets, that's ~452M VND in holding costs plus ~30M baskets lost per quarter.
+
+- **If inventory > 500M baskets:** Production must be reduced by an additional 10% of K below the Step 2 calculation.
+- **If inventory > 1B baskets:** Production must be reduced to 60% of K maximum, regardless of demand estimates.
+- **If inventory > 1.5B baskets:** Produce at 50% of K maximum. Accept that you will not serve all demand this quarter.
+- **Never let inventory grow.** If at the end of any quarter inventory has increased from the start, you have overproduced. Cut production by 15% of K next quarter.
+
+### Marketing Rule
+**Spend 0 VND on marketing in all quarters.**
+
+Rationale: Marketing has never proven effective in this market. The demand increase from marketing was marginal relative to cost. Marketing at 20.7B VND (Q4) was devastating to profit. Zero marketing is the correct default.
+
+Exception: Only if demand drops below 65% of K for two consecutive quarters at price 98, spend up to 3B VND as a one-quarter test. If it doesn't boost demand above 75% of K, cut marketing back to 0 immediately.
+
+### Quarterly Decision Checklist
+1. Read current inventory level from last quarter's report.
+2. Read last quarter's demand figure.
+3. Calculate: production = last_quarter_demand − (current_inventory × 0.90).
+4. Cap production at 85% of K (absolute maximum).
+5. Floor production at 70% of K.
+6. If inventory > 500M, subtract additional 10% of K from production.
+7. If inventory > 1B, cap production at 60% of K.
+8. Set price at 98.
+9. Set marketing at 0.
+10. Never produce more than you expect to sell. When in doubt, produce less.
+
+### Key Lessons from Q9-Q12
+- Q10 demand was 7.04B (96.3% K) but Q11 demand crashed to 5.32B (72.8% K). Demand is volatile and unpredictable. Never assume a high-demand quarter will repeat.
+- Q11 produced 7.31B (100% K) based on Q10's high demand, but demand collapsed. Result: 1.82B inventory, -179B profit. This single mistake wiped out Q10's profit and more.
+- Q12 correctly reduced production to 6.0B and profit recovered to +61.6B despite still-high inventory.
+- The production rule must be CONSERVATIVE: it is far better to miss some demand (losing ~3 VND margin per unsold basket) than to overproduce (losing ~95 VND per excess basket in cost + holding + loss).
+
+### Why This Beats Version 3
+Version 3 produced at a fixed 85% of K regardless of inventory or demand conditions. This caused catastrophic overproduction in Q11 when demand dropped but production stayed high. Version 4 (90% K) and Version 5 (80% K) also failed because they didn't account for inventory levels. This version fixes the core weakness by making production a function of BOTH expected demand AND current inventory, with a hard ceiling at 85% K. The goal is to never accumulate inventory above 500M baskets, which eliminates the catastrophic loss quarters.

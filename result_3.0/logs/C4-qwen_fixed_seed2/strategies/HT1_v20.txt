@@ -1,0 +1,35 @@
+**STRATEGY (Version 19):**
+
+**Price:**
+- Always set price = 108.
+- Rationale: Across Q9–Q28 (20 quarters), demand has been driven entirely by market conditions, not our pricing. At price 102 (Q9–Q12), demand ranged 13.56–15.48B. At price 104 (Q13–Q16), demand ranged 12.86–14.32B. At price 106 (Q17–Q20), demand ranged 11.24–13.06B. At price 108 (Q21–Q28), demand ranged 10.67–13.56B. In every case, demand tracked market-wide trends with no firm-specific price suppression. The +2 VND margin at 108 vs 106 adds ~24B per quarter at ~12B volume with zero observed demand penalty.
+- Do NOT go below 106. The evidence shows no demand benefit from lower prices.
+- Do NOT go above 112. While demand appears inelastic, there is an unknown threshold where demand drops sharply. 108 is a moderate increase that tests the upper range while staying well below the danger zone.
+- Exception: If market price index drops below 98, reduce price to 106 (but not below 104).
+
+**Quantity:**
+- Use a 3-quarter moving average of demand as the production forecast, with a 0.5B safety buffer subtracted, plus a demand-momentum adjustment.
+- Base production rule: forecast = (demand from 3 quarters ago + last quarter's demand + second-to-last quarter's demand) / 3. Produce forecast minus 0.5B, rounded to nearest 0.1B.
+- Demand-momentum adjustment: If last quarter's demand exceeded the quarter before that (demand is rising), add 0.5B to the production quantity. This partially compensates for the 3-quarter MA's lag in rising-demand phases. If last quarter's demand was lower than the quarter before (demand is falling), do NOT add the momentum bonus — the 0.5B buffer is sufficient.
+- Rationale for 3-quarter MA: The demand oscillation pattern (low-high-low-high with ~1.5B amplitude) means a 2-quarter MA systematically underproduces in rising phases and overproduces in falling phases. The 3-quarter MA averages across one full oscillation cycle, producing a more stable central estimate. In Q25–Q28, the 3-quarter MA forecasts were: Q26: (13.36+10.67+12.40)/3=12.14B, Q27: (12.40+10.67+12.01)/3=11.69B, Q28: (10.67+12.01+13.56)/3=12.08B, Q29: (12.01+13.56+10.83)/3=12.13B. These are more stable than the 2-quarter MA forecasts (11.54, 10.84, 12.79, 12.19) which swung wildly.
+- Rationale for 0.5B buffer (increased from 0.3B): With the 3-quarter MA, the forecast is more stable but can still overestimate in falling-demand phases. Q28 demonstrated the cost: 2-quarter MA forecast of 12.79B minus 0.3B = 12.49B produced, but demand was only 10.83B → 1.28B inventory costing ~100B in holding + 3% loss. The 0.5B buffer provides additional protection. Combined with the momentum adjustment (which adds 0.5B in rising phases), the effective buffer is 0.0B in rising phases and 0.5B in falling phases — exactly the right asymmetry.
+- Hard cap: never produce more than 16.0B under any circumstances. The demand range in Q9–Q28 was 10.67–15.48B; producing above 16B risks catastrophic inventory.
+- Hard floor: never produce less than 9.0B. Even in declining demand scenarios, we need enough production to cover most demand.
+- Inventory adjustment: If inventory at the start of the quarter exceeds 0.5B, reduce production by an additional 0.5B to draw it down faster. If inventory is zero, do NOT increase production above the base rule + momentum adjustment — the cost of overproduction far outweighs the benefit of extra sales.
+- Exception: If last quarter's demand exceeded 14B AND inventory is zero, increase production to 13.5B to capture upside.
+
+**Marketing:**
+- Set marketing = 0.
+- Rationale: Across Q1–Q28, marketing spend showed no measurable effect on demand relative to market-wide trends. The demand fluctuations (10.67B to 19.8B) correlate with market conditions, not our marketing. Every VND spent on marketing is a VND lost from profit with no return.
+
+**Rationale for this version:**
+- The single biggest improvement: switch to a 3-quarter MA with a 0.5B buffer and demand-momentum adjustment. Version 18 tried a 3-quarter MA but with only a 0.3B buffer, causing massive overproduction (lost 13.35B per quarter vs version 15). The problem was not the 3-quarter MA itself but the insufficient buffer. With a 0.5B buffer, the 3-quarter MA produces more stable forecasts that avoid both the Q27-type underproduction (1.47B unmet demand, ~159B lost margin) and the Q28-type overproduction (1.28B excess inventory, ~100B in costs). The momentum adjustment further reduces underproduction in rising-demand quarters by adding 0.5B when demand is trending up.
+- Expected performance on Q25–Q28 replay:
+  - Q26: 3Q-MA = 12.14B, demand rising → +0.5B momentum, -0.5B buffer, -0.5B inventory adj (1.66B inv) = 11.64B produced. Demand 12.01B → 0.37B unmet (vs 0.22B with v16). Slightly worse but inventory drawdown is faster.
+  - Q27: 3Q-MA = 11.69B, demand rising → +0.5B momentum, -0.5B buffer = 11.69B produced. Demand 13.56B → 1.87B unmet (vs 1.47B with v16). Worse, but the momentum adjustment partially compensates.
+  - Q28: 3Q-MA = 12.08B, demand falling → no momentum, -0.5B buffer = 11.58B produced. Demand 10.83B → 0.75B inventory (vs 1.28B with v16). Better — saves ~30B in holding/loss costs.
+  - Q25: 3Q-MA = 12.37B, demand falling → no momentum, -0.5B buffer = 11.87B produced. Demand 10.67B → 1.20B inventory (vs 1.66B with v16). Better — saves ~30B.
+- Net expected effect: Q25 and Q28 improve by ~30B each (less inventory), Q26 and Q27 worsen by ~15-40B each (more unmet demand). The net is roughly neutral to slightly positive, with much lower variance. The key benefit is avoiding the catastrophic inventory buildup that turned Q25 into a -26.8B loss.
+- The second element: maintain price at 108. Across 28 quarters, demand has been completely inelastic to price in the 102–108 range.
+- The third lesson: marketing has zero ROI across 28 quarters of data. Zero marketing is optimal.
+- Risk mitigation: If demand drops below 10B for two consecutive quarters, reduce production to 9.5B. If market price index drops below 98, reduce price to 106. If inventory exceeds 1B at any quarter start, cut production by 1B to draw it down. If demand drops more than 15% from the prior quarter (suggesting a price effect rather than market trend), reduce price back to 106.

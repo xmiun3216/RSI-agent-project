@@ -1,0 +1,106 @@
+---
+
+## STRATEGY (Version 10)
+
+### Core Principle: Price at 97 for competitive alignment; produce conservatively using a two-quarter demand average
+
+The evidence across 16 quarters shows:
+- Demand at price 98 ranges from 15.7B to 20.2B — a 29% swing that makes production planning extremely risky
+- The market price index has declined steadily: 97.59 (Q12) → 97.20 (Q13) → 96.87 (Q14) → 96.93 (Q15) → 96.46 (Q16)
+- Competitors are pricing lower: average main-firm price dropped from 95.93 to ~95.5, with HOM at 94 and BCC/SCJ at 95
+- At price 98, I am 2+ points above the competitor average and 1.5+ points above the market index — this is becoming unsustainable
+- At price 97 (Q16), demand was 18.88B — strong, and the lower price improves competitiveness
+- Q13's -293B loss proved that producing based on a single quarter's demand (especially a peak) is dangerous
+- Version 6's 88% cap was too aggressive; versions 7-9 that removed caps or went to 90% all failed
+
+### Pricing Rule
+
+Set price at **97** as the default.
+
+Evidence:
+- Q16 at price 97: demand 18.88B, sold 19.66B (including inventory), profit +5.9B (suppressed by high production cost at full capacity, not by pricing)
+- At price 98, I'm 2+ points above competitor average (95.5) and 1.5 points above market index (96.5) — customers are increasingly drawn to cheaper rivals
+- At price 97, I'm only 1.5 points above competitor average and 0.5 points above market index — much more competitive
+- The 1 VND lower margin per basket is offset by: (a) higher demand reducing inventory risk, (b) better competitiveness as market index declines, (c) more stable demand reducing catastrophic overproduction risk
+- Q7 at price 97 showed demand of 20.6B — the highest observed. Q8's crash to 16B was caused by overproduction, not by price 97 itself
+
+**Adjustment rule:** If market price index drops below 95, lower my price to 96. If market price index rises above 98, I can raise to 98. Never go below 95 or above 99.
+
+### Production Rule — Two-Quarter Demand Average, Capped at 85%
+
+This is the critical improvement. Single-quarter demand matching failed in Q13 (produced 19.9B based on Q12's 19.4B demand, but Q13 demand crashed to 15.7B). The fix:
+
+1. Calculate the average of the last two quarters' demand figures
+2. Produce that average amount, capped at **85% of capacity (17.2B)**
+3. Subtract any existing inventory from the production target
+4. Never produce less than 13B (to maintain market presence and cover some fixed costs)
+
+**Why 85% cap instead of 88%?**
+- At 85% capacity (17.2B), marginal cost = 85.23 + 5.00 × 0.85 = 89.48 VND
+- At price 97, margin = 7.52 VND/basket — still healthy
+- The 3% lower cap (0.6B fewer baskets) provides critical buffer against demand crashes
+- Q13's disaster came from producing 19.9B (98% capacity) when demand was only 15.7B. An 85% cap would have limited the loss to ~17.2B - 15.7B = 1.5B excess inventory instead of 4.2B
+
+**Why two-quarter average instead of single quarter?**
+- Single-quarter matching caused Q13's catastrophe: Q12 demand was 19.4B (peak), so I produced 19.9B, but Q13 demand crashed to 15.7B
+- Two-quarter averaging smooths out spikes: if Q14 demand was 16.5B and Q15 was 19.8B, the average is 18.1B — much safer than producing 19.8B based on Q15 alone
+- This prevents both overproduction (after a peak) and underproduction (after a trough)
+
+**Why not produce at full capacity when demand exceeds it?**
+- Demand is volatile (range 15.7B-20.2B). Producing 20.25B when demand might drop to 16B creates 4B+ excess inventory
+- Holding cost (0.426/basket) + 3% spoilage + wasted production cost on unsold baskets = massive losses
+- The 85% cap means I sacrifice ~2-3B in potential sales during peak quarters, but avoid 4B+ in losses during trough quarters. The asymmetry strongly favors conservatism.
+
+### Marketing Rule
+
+Spend **6,000,000,000 VND** per quarter (6B).
+
+Rationale:
+- 6B marketing has been used consistently in Q13-Q16 without issues
+- At price 97, each additional basket sold earns 7.52 VND margin. 6B marketing generating even 0.8B extra baskets yields 6B in additional margin — break-even at minimum
+- The marketing limit is 3% of last quarter's revenue. At 97 × 17B = 1,649B revenue, the limit is ~49B. 6B is well within bounds
+- Competitors spend 0 on marketing (BCC, BTS, QNC, HOM, SCJ all spend 0). My 6B provides a competitive advantage in demand generation
+
+**Adjustment:** If demand drops more than 25% quarter-over-quarter, increase marketing to 8B for one quarter. If demand is stable or growing, maintain 6B. Never exceed 8B.
+
+### Inventory Management
+
+- If inventory > 0 at start of quarter, reduce production by the full inventory amount (sell from stock first)
+- If inventory exceeds 1.5B baskets, cut production to 13B for one quarter to clear stock aggressively
+- Holding cost (0.426/basket) + 3% spoilage means every basket of unsold inventory costs ~3.4 VND total per quarter — pure loss
+- Never carry more than 2B inventory into a new quarter
+
+### Quarterly Decision Protocol
+
+Each quarter, execute these steps in order:
+
+1. **Set price:** Default 97. Check market price index — if below 95, use 96; if above 98, use 98.
+2. **Calculate production target:** Average of last two quarters' demand, capped at 17.2B (85% capacity). Subtract any existing inventory.
+3. **Set marketing:** Default 6B. Increase to 8B only if demand dropped >25% QoQ.
+4. **Sanity check:** If production target would be below 13B, produce 13B minimum. If production target would exceed 17.2B, cap at 17.2B.
+
+### Expected Performance
+
+At price 97, producing 17.2B, selling ~17B:
+- Revenue: 97 × 17B = 1,649B VND
+- Production cost: 85.23 × 17.2B + 2.5 × (17.2B)² / 20.25B ≈ 1,466B + 365B = 1,466B (approximately)
+- Fixed cost: 118B
+- Marketing: 6B
+- Holding cost: ~0 (minimal inventory)
+- Gross profit: 1,649B - 1,466B - 118B - 6B = ~59B VND per quarter
+- After interest (10.6B) and tax (20%): ~39B net to equity
+
+This is conservative but reliable. The key improvement over version 6 is:
+1. Lower price (97 vs 98) improves competitiveness as market index declines
+2. Two-quarter demand averaging prevents the Q13-style catastrophe of producing based on a single peak quarter
+3. 85% cap (vs 88%) provides additional safety margin against demand volatility
+
+### What NOT to Do
+
+- Do NOT produce at full capacity — demand volatility makes this a coin flip between +194B and -293B
+- Do NOT price at 98 when market index is below 97 — I'm too far above competitors
+- Do NOT price below 95 — margin becomes too thin (only 5-6 VND/basket)
+- Do NOT produce more than 17.2B under any circumstances
+- Do NOT let inventory exceed 1.5B baskets — cut production immediately if approaching this level
+- Do NOT spend more than 8B on marketing — diminishing returns beyond this point
+- Do NOT produce based on a single quarter's demand — always use the two-quarter average

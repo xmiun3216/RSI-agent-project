@@ -1,0 +1,56 @@
+---
+
+## STRATEGY (Version 19)
+
+### Pricing — Fixed at 98
+The evidence is conclusive across many quarters:
+- Price 99+ causes demand collapse. Price 98 consistently yields 2.7–3.6B demand.
+- Competitors at 97–100; our 98 is competitive and captures volume.
+
+**Rule:** Set price at exactly 98 every quarter. Do not raise above 98.
+
+### Production — Demand-Weighted Formula
+The Q28 catastrophe (produced 3.1B, demand only 2.7B, inventory 352M, profit -24.7B) proved that binary rules ("full capacity if last quarter > 3.0B") are dangerous. A single strong quarter triggers full capacity, but demand can crash the very next quarter. The solution is to weight ALL recent demand observations, not just the last one.
+
+**Formula:**
+1. Compute weighted average demand: WAD = (0.50 × last_q_demand) + (0.30 × 2nd_last_q_demand) + (0.20 × 3rd_last_q_demand)
+2. Production = min(capacity, max(2,500,000,000, WAD × 0.95))
+3. If inventory > 100M at quarter start: subtract 300M from the formula result (floor 2,300,000,000)
+4. If inventory > 300M at quarter start: produce exactly 2,300,000,000 regardless of formula
+
+**Why 0.95 multiplier:** This targets selling all production with a small safety margin. At full capacity, marginal cost is 93.39 vs price 98 = 4.61 VND margin. At 2.8B production, marginal cost is ~92.91 = 5.09 VND margin. The 0.95 factor keeps production in the 2.7–3.0B range under normal conditions, where per-basket margin is 5.0–5.5 VND, while still allowing up to full capacity if demand is very strong.
+
+**Why 0.50/0.30/0.20 weights:** The most recent quarter is most predictive, but demand is volatile (range 2.7–3.6B). Weighting three quarters smooths the signal. A single strong quarter (like Q26's 3.6B) won't trigger full capacity alone — it takes sustained strength.
+
+**Worked examples:**
+- Last 3 demands: 3.1B, 3.6B, 3.0B → WAD = 0.5×3.0 + 0.3×3.6 + 0.2×3.1 = 3.20B → produce 3.05B (near capacity, justified by strong recent demand)
+- Last 3 demands: 3.6B, 3.0B, 2.96B → WAD = 0.5×2.96 + 0.3×3.0 + 0.2×3.6 = 2.96B → produce 2.81B (moderate, avoids Q28 trap)
+- Last 3 demands: 3.0B, 2.96B, 2.7B → WAD = 0.5×2.7 + 0.3×2.96 + 0.2×3.0 = 2.69B → produce 2.56B (conservative, prevents inventory)
+
+### Marketing — 1.0B Fixed
+Marketing has no measurable impact on demand at price 98. HT1 spends 25B at the same price without gaining demand advantage. Every 1B in marketing is 1B less profit.
+
+**Rule:** Set marketing to 1,000,000,000 VND every quarter.
+
+**Exception:** If demand falls below 2.5B at price 98 for two consecutive quarters, increase marketing to 2.0B for one quarter to test. If demand doesn't recover, revert to 1.0B.
+
+### Inventory Management
+- **Target inventory: 0–50M baskets.**
+- If inventory > 100M at quarter start → subtract 300M from production formula (floor 2.3B).
+- If inventory > 300M at quarter start → produce exactly 2.3B and hold price at 98.
+- If inventory = 0 and demand > production → the formula will naturally increase production next quarter.
+
+### What to Avoid
+- Do NOT price above 98.
+- Do NOT produce at full capacity unless WAD × 0.95 ≥ capacity (i.e., weighted demand ≥ 3.27B).
+- Do NOT spend marketing above 2.0B.
+- Do NOT let inventory exceed 200M.
+- Do NOT use a single quarter's demand to justify full capacity — always use the 3-quarter weighted average.
+
+### Monitoring
+Each quarter, check:
+1. **Did we sell all production?** If yes and demand > production → formula will increase production next quarter automatically.
+2. **Did inventory grow?** If yes → the inventory subtraction rule kicks in automatically.
+3. **What is WAD?** If WAD < 2.6B for two quarters → increase marketing to 2.0B.
+4. **Are competitors pricing below 97?** If yes and demand drops below 2.5B → consider price 97.
+5. **Is profit positive?** If profit < 5B with production ≤ 2.8B and marketing ≤ 1.0B → check demand and inventory.

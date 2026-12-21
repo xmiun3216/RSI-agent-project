@@ -1,0 +1,42 @@
+STRATEGY:
+
+PRICE: Set price at 97 every quarter. This remains the proven optimal price point. Do not raise price (Q4 at 105 was catastrophic; versions 4-6 at 98-99 all lost money). Do not lower price (version 7 at 95 lost money).
+
+QUANTITY: Produce 4,826,341,177 baskets every quarter (92% of capacity). This is a fixed level that does not change based on last quarter's demand. The rationale is:
+
+1. Demand has been extremely volatile quarter-to-quarter (swings of ±20%: from 4.33B to 5.25B in Q22-Q23 alone). Last quarter's demand is a poor predictor of this quarter's demand. A fixed production level based on the long-run average is more reliable.
+
+2. The long-run average demand across Q12-Q24 is approximately 4.85B. Producing at 92% capacity (4.83B) is very close to this average, meaning we're almost always within 5% of optimal production regardless of which direction demand swings.
+
+3. At 92% capacity, the marginal cost of production is 89.27 + 5.00 × 4,826,341,177 / 5,246,023,019 = 93.87 VND per basket. At price 97, each basket sold yields ~3.13 VND gross margin above marginal cost. Every basket sold is profitable.
+
+4. The 92% level is slightly higher than the old 90% fixed strategy (4.72B), capturing ~106M more baskets per quarter in high-demand periods. This adds ~330M in profit per quarter when demand exceeds 4.72B, while the additional overproduction risk in low-demand quarters is modest (~100M extra inventory vs 90% level, costing ~45M in holding + 3M in losses).
+
+5. Why 92% and not 95%: At 95% capacity (4.98B), the marginal cost rises to 94.03 VND, reducing per-basket margin to ~2.97 VND. More critically, when demand drops to 4.3-4.5B (which happens ~30% of quarters), 95% capacity leaves 500-680M excess inventory costing ~223-303M in holding fees plus 3% loss. At 92%, the same low-demand scenario leaves only 380-500M excess, costing ~170-223M. The 3% reduction in capacity saves ~50-80M in holding costs during low-demand quarters while only sacrificing ~106M in potential sales during high-demand quarters — a favorable trade-off given that low-demand quarters are more damaging to equity.
+
+6. Why not adaptive: Versions 13 and 15 tried 3-quarter rolling averages and lost to version 12 by 43.7M per quarter. The adaptive approach (version 12) works marginally better than rolling averages, but both reactive approaches suffer from the fundamental problem that demand swings ±20% quarter-to-quarter. A fixed level at 92% is a compromise: it's higher than the old 90% (capturing more upside) but doesn't chase demand up and down (avoiding the overproduction that caused -48B in Q21 and -47B in Q24).
+
+MARKETING: Set marketing to 0 every quarter. Marketing has never improved financial performance.
+
+QUARTER-BY-QUARTER INSTRUCTIONS:
+1. Price: 97
+2. Quantity: 4,826,341,177 (fixed every quarter, no adaptation)
+3. Marketing: 0
+
+CONTINGENCY RULES:
+- If demand exceeds 5.0B for three consecutive quarters, consider raising production to 94% capacity (4,931,261,638). This would only trigger after sustained high demand, not a single spike.
+- If demand falls below 3.5B, reduce production to 85% capacity (4,459,119,566) to avoid catastrophic inventory buildup.
+- Never produce at full capacity (5,246,023,019) under any circumstances.
+- Never spend on marketing regardless of circumstances.
+
+RATIONALE SUMMARY:
+The adaptive strategy (version 12) produces min(last_quarter_demand, 95%_capacity). This works but has a critical flaw: it produces 5.25B in quarters following high-demand quarters (Q21, Q24) and 4.33B in quarters following low-demand quarters (Q22, Q23). The result is catastrophic losses in high-production/low-demand quarters (-48B, -47B) and missed opportunities in low-production/high-demand quarters (Q23: demand 5.25B but only produced 4.33B, leaving 918M unserved).
+
+A fixed 92% capacity strategy eliminates this whipsaw effect. Every quarter, we produce 4.83B regardless of what happened last quarter. This means:
+- In high-demand quarters (5.0B+): we sell all 4.83B and leave some demand unserved, but we don't overproduce. Lost profit vs adaptive: ~150M in missed sales.
+- In moderate-demand quarters (4.5-5.0B): we sell most of 4.83B with minimal excess. Nearly identical to adaptive.
+- In low-demand quarters (4.3-4.5B): we produce 4.83B instead of 4.33B (adaptive would produce less). Excess inventory of ~400M costs ~178M in holding + 5M in losses. But we avoid the catastrophic scenario where adaptive produces 5.25B after a high-demand quarter and demand crashes to 4.3B (the Q21/Q24 disaster costing -48B).
+
+The key insight: the adaptive strategy's worst-case scenario (producing 5.25B when demand is 4.3B) costs -48B. The fixed 92% strategy's worst-case scenario (producing 4.83B when demand is 4.3B) costs perhaps -5B in excess inventory. The fixed strategy trades ~150M in upside for ~43B in downside protection — an overwhelmingly favorable trade.
+
+Expected performance: approximately 15-20B profit per quarter in normal conditions, vs the adaptive strategy's average of ~-17B per quarter over Q21-Q24 (dragged down by two catastrophic overproduction quarters). Even if the fixed strategy underperforms the adaptive strategy in individual quarters, it should dramatically outperform on average by avoiding the tail-risk disasters.

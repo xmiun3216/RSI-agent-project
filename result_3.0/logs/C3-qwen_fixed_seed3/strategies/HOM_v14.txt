@@ -1,0 +1,47 @@
+STRATEGY:
+
+**Price: 100**
+Price 100 is the optimal price. Evidence from Q17-Q20:
+- Q17 at price 100: demand 3.72B, profit +40.4B
+- Q20 at price 97: demand 3.83B, profit +34.8B
+
+Despite lower demand at 97, profit was 5.6B LOWER than at 100. The margin per basket at price 100 (~18.7 VND) is 18% higher than at 97 (~15.9 VND). The extra 113M baskets sold at 97 generates only 1.8B additional revenue, but the 3 VND lower margin on 3.5B baskets costs 10.5B. Net effect: price 100 is clearly superior.
+
+Version 12 tried price 97 and lost by 3.7B. The Q20 experiment at 97 confirmed it: profit was lower despite higher demand. Never go below 100.
+
+**Production: 3,500,000,000 baskets per quarter**
+Demand at price 100 over the last 4 quarters: 3.72B, 3.00B, 2.90B, 3.83B. Average = 3.36B. But Q18-Q19 were anomalies (possibly seasonal dips or competitor actions). Q17 and Q20 show demand regularly reaches 3.7-3.8B.
+
+At production 3.5B:
+- Production cost: 81.26 × 3.5B + 2.5 × 3.5B² / 4.644B = 284.4B + 6.6B = 291.0B
+- Fixed cost: 58.9B
+- Total cost: 349.9B
+- Revenue if all sold at 100: 350B
+- Profit if all sold: +0.1B (near breakeven on production, but inventory clearing from prior quarters adds significantly)
+
+When starting with zero inventory and demand ≥ 3.5B:
+- Sell 3.5B at 100 = 350B revenue
+- Profit ≈ 350 - 291 - 58.9 = +0.1B
+
+When demand is 3.7B+ and we have inventory carryover, profit jumps significantly (Q17 earned +40.4B partly from clearing 417M inventory at high margin).
+
+The key insight: production of 3.5B with zero inventory is near-breakeven, but any inventory carryover converts directly to profit. The strategy should aim to build inventory in high-demand quarters and clear it in low-demand quarters.
+
+**Production adjustment rules:**
+- Base: 3.5B every quarter.
+- If demand exceeded 3.5B by >200M for 2 consecutive quarters with zero inventory, increase to 3.7B.
+- If demand drops below 3.2B, reduce to 3.3B (not lower — 3.2B leaves too much margin on the table).
+- If inventory > 200M at quarter-end, cut next quarter by 300M.
+- If inventory > 400M at quarter-end, cut next quarter by 500M.
+- Never produce above 3.8B unless demand has exceeded 3.7B for 3+ consecutive quarters.
+- Never produce below 3.0B unless demand drops below 2.8B.
+
+**Marketing: 0**
+No measurable benefit from marketing across all quarters. Competitors spend heavily (HT1 at 35B, QNC at 15B) but market sales remain stable at 89-92B. Our demand is driven by price positioning, not marketing. Save all budget.
+
+**Key principles:**
+1. Price 100 always. Never go below 100 (proven lower profit) or above 100 (demand collapse risk).
+2. Produce at 3.5B — the level that balances near-breakeven production with sufficient volume to capture demand.
+3. Never overproduce. The asymmetry remains brutal: overproducing 400M costs ~34B in wasted production, while underproducing 200M costs only ~3B in missed margin.
+4. Inventory is both a liability (holding costs, 3% loss) and an asset (free margin when sold). Aim to keep inventory between 0-200M.
+5. The fixed cost of 58.9B means we MUST sell at least 3.15B baskets to cover all costs. Production below 3.2B risks structural losses even with perfect demand matching.

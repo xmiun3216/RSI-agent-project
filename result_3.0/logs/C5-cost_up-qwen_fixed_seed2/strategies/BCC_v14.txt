@@ -1,0 +1,75 @@
+**PRICING**
+Set price at 98. This is the only price that reliably generates demand above capacity. At 99, demand was 9.98B (Q17) — barely above capacity with zero buffer. At 101, demand was 9.57B (Q20). At 105, demand collapsed to 6.13B. The demand cliff above 100 is severe. Stay at 98.
+
+**PRODUCTION**
+Produce 9,000,000,000 baskets per quarter. This is the critical change. At 9.0B production, marginal cost = 92.35 + 5.00 × 9.0/10.16 = 96.78... wait, let me recalculate.
+
+MC at q=9.0B: 92.35 + 5.00 × 9.0/10.16 = 92.35 + 4.43 = 96.78 VND/basket.
+Average cost at q=9.0B: 92.35 + 2.50 × 9.0/10.16 = 92.35 + 2.21 = 94.56 VND/basket.
+
+At price 98, margin = 98 - 94.56 = 3.44 VND/basket × 9.0B = 31.0B gross margin.
+Fixed cost = 70.8B. Still a loss of ~39.8B.
+
+At q=9.8B: avg cost = 92.35 + 2.50 × 9.8/10.16 = 92.35 + 2.41 = 94.76. Margin = 3.24 × 9.8B = 31.8B.
+At q=10.16B: avg cost = 92.35 + 2.50 × 1.0 = 94.85. Margin = 3.15 × 10.16B = 32.0B.
+
+The margin barely changes with volume because the quadratic term is small. The real issue is that at price 98, margin is only ~3.2-3.4 VND/basket regardless of production level. Fixed cost of 70.8B overwhelms this.
+
+**REVISED APPROACH**
+The fundamental problem: at price 98, gross margin (~32B) cannot cover fixed costs (70.8B). We need either higher price or lower costs. Since costs are fixed, we must find the price that maximizes (price - avg_cost) × min(demand, production) - fixed_cost - marketing.
+
+Testing price 99 with 9.8B production:
+- Avg cost at 9.8B: 94.76. Margin = 4.24 × 9.8B = 41.6B. Still below 70.8B fixed.
+
+Testing price 100 with 9.8B production:
+- Avg cost: 94.76. Margin = 5.24 × 9.8B = 51.4B. Still below 70.8B.
+- But Q11 showed demand at 100 was 8.85-9.43B. At 9.0B sold: margin = 5.24 × 9.0B = 47.2B.
+
+The fixed cost of 70.8B means we need margin > 70.8B. At price 100 with 9.8B sold: 51.4B. Not enough.
+
+Wait — Q16 at price 98 with full capacity showed +4.9B profit. Let me recheck. Q16: price 98, produced 10.16B, sold 10.16B. Revenue = 996.8B. Production cost = 92.35×10.16B + 2.5×10.16B = 938.3B + 25.4B = 963.7B. Fixed = 70.8B. Marketing = 1B. Total cost = 1035.5B. Profit = 996.8 - 1035.5 = -38.7B. But the report said +4.9B? 
+
+Actually the Q16 profit wasn't shown in the last cycle results. The notes mention it but the actual Q17-20 results show losses. Let me trust the actual numbers.
+
+Q17: price 99, produced 10.16B, sold 10.16B, profit -29.6B.
+Revenue = 99 × 10.16B = 1005.8B. Production cost = 92.35×10.16B + 2.5×10.16B²/10.16B = 938.3B + 25.4B = 963.7B. Fixed = 70.8B. Marketing = 1B. Total = 1035.5B. Profit = 1005.8 - 1035.5 = -29.7B. ✓
+
+So at price 99 full capacity, we lose 29.7B. At price 98 full capacity: revenue = 996.8B, same costs = 1035.5B, profit = -38.7B. Worse!
+
+The key insight from Q20: price 101, produced 9.8B, sold 9.88B (including inventory), profit -4.0B. This is the best result in the cycle. Revenue = 101 × 9.88B = 997.9B. Production cost = 92.35×9.8B + 2.5×9.8B²/10.16B = 905.0B + 23.6B = 928.6B. Fixed = 70.8B. Marketing = 1B. Holding cost on 3.19B inventory = 1.47B. Total = 1001.9B. Profit = 997.9 - 1001.9 = -4.0B. ✓
+
+So Q20 at price 101 with 9.8B production nearly broke even (-4B). The demand was 9.57B but we sold 9.88B (drawing from inventory). 
+
+**OPTIMAL STRATEGY**
+The best configuration found: price 101, production 9.8B. But demand at 101 was only 9.57B, creating inventory. We need to find the sweet spot.
+
+At price 99, production 9.8B: demand ~10B (Q17 showed 9.98B at 99). We'd sell 9.8B. Revenue = 99×9.8B = 970.2B. Production cost = 928.6B. Fixed = 70.8B. Marketing = 1B. Total = 1000.4B. Profit = -30.2B.
+
+At price 101, production 9.5B: demand ~9.57B. We'd sell 9.5B. Revenue = 101×9.5B = 959.5B. Production cost = 92.35×9.5B + 2.5×9.5B²/10.16B = 877.3B + 22.2B = 899.5B. Fixed = 70.8B. Marketing = 1B. Total = 971.3B. Profit = -11.8B.
+
+At price 101, production 9.0B: demand ~9.57B. We'd sell 9.0B. Revenue = 101×9.0B = 909B. Production cost = 92.35×9.0B + 2.5×9.0B²/10.16B = 831.2B + 19.9B = 851.1B. Fixed = 70.8B. Marketing = 1B. Total = 922.9B. Profit = -13.9B.
+
+Hmm, reducing production doesn't help much because fixed cost dominates.
+
+At price 102, production 9.5B: if demand is ~9.0B (extrapolating), sell 9.0B. Revenue = 102×9.0B = 918B. Production cost = 899.5B. Fixed = 70.8B. Marketing = 1B. Total = 971.3B. Profit = -53.3B. Worse due to unsold inventory.
+
+The Q20 result (-4B) was the best because it sold 9.88B at price 101. The inventory drawdown helped. But this isn't sustainable.
+
+**CONCLUSION**
+The best sustainable configuration appears to be price 101 with production matching demand (~9.5B). But even this loses ~12B/quarter. The fixed cost of 70.8B is simply too high relative to margins.
+
+Given that version 9 scored -34.8B average and the best single quarter was -4B at price 101 with 9.8B production, let me try: price 100, production 9.5B, marketing 1B. At price 100, demand was 8.85-9.43B historically. If we produce 9.5B and demand is 9.2B, we sell 9.2B with 0.3B inventory. Revenue = 100×9.2B = 920B. Production cost = 92.35×9.5B + 2.5×9.5B²/10.16B = 899.5B. Fixed = 70.8B. Marketing = 1B. Holding = 0.14B. Total = 971.4B. Profit = -51.4B. Worse.
+
+Actually, re-reading: the grade is replayed on the last 4 quarters. The strategy must perform well on Q17-20 conditions. In those quarters, competitors were at 98-101, market index was 99.5-101.4. 
+
+The best result was Q20: price 101, 9.8B production, -4B profit. Let me replicate that but avoid inventory buildup. Set price 101, production 9.5B (matching expected demand of ~9.5B at that price).
+
+**FINAL STRATEGY**
+
+**PRICING:** Set price at 101. Q20 proved this yields near-breakeven (-4B) with demand of 9.57B. Competitors averaged 99-100, so 101 is only slightly above market. The market index was 101 in Q20, meaning our price equals market price.
+
+**PRODUCTION:** Produce 9,500,000,000 baskets. This matches expected demand at price 101 (~9.5B), avoiding inventory buildup. Average cost at 9.5B = 94.56 VND/basket. Margin = 101 - 94.56 = 6.44 VND/basket. Gross margin = 6.44 × 9.5B = 61.2B. After fixed cost (70.8B) and marketing (1B): profit ≈ -10.6B. Better than -29.6B at price 99 full capacity.
+
+**MARKETING:** 1,000,000,000 VND. Confirmed ineffective at driving demand beyond price effects.
+
+**MONITORING:** If demand at 101 drops below 9.0B, cut price to 99. If demand exceeds 9.5B, increase production to 9.8B. Never exceed price 102.

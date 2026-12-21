@@ -1,0 +1,32 @@
+STRATEGY:
+
+PRICE: Set price at 98 every quarter. This price has consistently generated demand across all quarters tested. Do not raise above 98 — testing showed demand drops below capacity at 100+, creating costly inventory. Do not lower below 98 — margin per basket shrinks without gaining meaningful extra demand since demand is already below capacity at 98.
+
+MARKETING: Set marketing to ZERO every quarter. Evidence across Q9–Q24 is conclusive: zero marketing consistently achieves demand equal to or higher than any marketing level tested. Every VND spent on marketing is a direct loss with no demand benefit. Never spend on marketing.
+
+QUANTITY: Use a demand-responsive production rule instead of a fixed target. The core principle: produce exactly what was demanded last quarter, then adjust for inventory. This directly addresses the catastrophic losses from overproduction in Q21 (17B produced, 15.3B demand, 1.1B inventory, -47B loss) and Q23 (19.25B produced, 14.4B demand, 4.2B inventory, -335B loss), while also addressing underproduction losses in Q22 (16B produced, 19.3B demand, 2.2B unmet) and Q24 (15.5B produced, 18.0B demand, 2.7B unmet).
+
+PRODUCTION RULE (apply in order, first matching rule wins):
+
+1. If inventory at end of last quarter exceeded 2.0B: produce 14,000,000,000. This aggressively draws down dangerous inventory levels. The holding cost and 3% loss on 2B+ inventory costs ~7B+ per quarter and compounds.
+
+2. If inventory at end of last quarter exceeded 0.5B (but ≤ 2.0B): produce last quarter's demand minus 500,000,000, floored at 14,000,000,000. This draws down moderate inventory while still meeting most demand.
+
+3. If inventory at end of last quarter was ≤ 0.5B AND last quarter's demand was below 16.0B: produce 14,500,000,000. In low-demand periods with no inventory, produce conservatively to avoid building inventory.
+
+4. If inventory at end of last quarter was ≤ 0.5B AND last quarter's demand was between 16.0B and 18.0B: produce last quarter's demand, capped at 18,500,000,000. Match demand closely in moderate periods.
+
+5. If inventory at end of last quarter was ≤ 0.5B AND last quarter's demand was above 18.0B: produce last quarter's demand, capped at 19,500,000,000. In high-demand periods with no inventory, produce aggressively to capture full demand. The lost margin from underproduction (~12.77 VND/basket) far exceeds the inventory risk from slight overproduction (~3.4 VND/basket).
+
+6. If this is the first quarter with no prior demand data: produce 17,000,000,000 as a conservative default.
+
+WHY THIS DIFFERS FROM PREVIOUSLY REJECTED VERSIONS:
+- Version 12 (rejected): Used last quarter's demand capped at 19.5B but had a different inventory adjustment and no aggressive trough response. The new version adds Rule 1 (aggressive drawdown above 2B inventory) and Rule 3 (conservative 14.5B in low-demand periods), which directly address the Q23 catastrophe where 4.24B inventory accumulated.
+- Version 15 (rejected): Similar concept but with a different inventory correction factor. The new version uses a simpler, more aggressive approach: above 2B inventory, cut to 14B unconditionally. Between 0.5B-2B, subtract 500M from demand. This is more decisive and avoids the gradual drawdown that allowed inventory to persist.
+
+KEY PRINCIPLES:
+- The demand oscillation pattern (Q9-Q24): 17.7, 19.9, 19.5, 17.6, 18.6, 17.3, 19.05, 17.48, 19.27, 18.12, 17.34, 16.46, 15.34, 19.28, 14.42, 18.04. Average ~17.9B. Oscillation is extreme — swings of 4-5B between consecutive quarters. A fixed production target cannot handle this.
+- Underproduction costs ~12.77 VND per missed basket in lost margin. Overproduction costs ~3.4 VND per unsold basket (holding + loss). But inventory compounds: 2B unsold = ~6.8B loss per quarter, and it persists.
+- The asymmetry favors matching demand closely: when demand is high, produce high (capped at 19.5B). When demand is low, produce low (14-14.5B). Never produce a fixed amount regardless of demand signals.
+- Fixed cost (118B) and interest (10.6B) are paid regardless. Every quarter of positive profit after these costs adds to equity. The goal is consistent positive profit, not maximum single-quarter profit.
+- Never spend on marketing. Never raise price above 98 or lower below 98.

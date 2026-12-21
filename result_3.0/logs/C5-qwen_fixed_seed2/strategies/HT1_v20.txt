@@ -1,0 +1,38 @@
+STRATEGY (Version 19):
+
+1. Price: 97. Proven optimal across all quarters. Market average is 96.62-96.78 — we're only 0.22-0.38 above, well within competitive range. No change needed.
+
+2. Quantity: 85% of capacity (17,213,322,089 baskets). This level is the critical fix:
+   - At 92% (18.63B), demand collapsed below production in 2 of 4 quarters (Q25: 16.0B, Q28: 16.0B), causing massive inventory buildup (2.1-2.3B baskets) and losses of -154B to -168B per quarter.
+   - At 85% (17.21B), ALL 11 observed demand quarters (range 16.0-20.5B) would have resulted in zero inventory. Even the two lowest-demand quarters (16.0B) are only 1.2B below this level.
+   - Production cost at 17.21B: 85.23×17.21B + 2.5×(17.21B)²/20.25B = 1,467B + 36.6B = 1,503.6B
+   - Revenue at 97×17.21B = 1,669.7B (if all sold)
+   - Gross margin: 1,669.7 - 1,503.6 = 166.1B
+   - Less fixed (118.1B) + marketing (5B) = 123.1B
+   - Net profit: 166.1 - 123.1 = 43.0B per quarter when demand ≥17.21B
+   - In low-demand quarters (16.0B): sell 16.0B, revenue 1,552B, profit ~10B — still positive, no inventory losses.
+   - The 10B profit-per-quarter difference vs 92% in high-demand quarters is FAR outweighed by avoiding -160B losses in low-demand quarters.
+
+3. Marketing: 5,000,000,000 VND (5B). Maintain. Competitors achieve strong demand with 0-5B. Our 5B is sufficient and well within limits.
+
+4. Inventory management: Target zero inventory at ALL times. If ANY inventory remains at quarter end, reduce next quarter's production by the full inventory amount plus 0.5B safety margin. Never produce above 87% capacity (17.62B) under any circumstances.
+
+5. Adaptive production rules:
+   - Base production: 85% capacity (17.21B) every quarter.
+   - If demand exceeds 19B for TWO consecutive quarters AND zero inventory was maintained, increase to 88% (17.82B) for one quarter.
+   - If demand exceeds 20B for TWO consecutive quarters AND zero inventory was maintained, increase to 90% (18.23B) for one quarter.
+   - If demand falls below 16.5B in any quarter, immediately cut to 80% (16.2B) for the next quarter.
+   - If profit is negative for any quarter, cut to 80% (16.2B) for the next quarter.
+   - Never exceed 90% capacity (18.23B) regardless of demand signals.
+
+6. Why 85% beats 92%: The expected value calculation is decisive:
+   - At 92% (18.63B): ~50% chance of demand ≥18.63B (profit ~53B) and ~50% chance of demand <18.63B (loss -150B to -170B). Expected: 0.5×53 + 0.5×(-160) = -53.5B per quarter.
+   - At 85% (17.21B): ~82% chance of demand ≥17.21B (profit ~43B) and ~18% chance of demand <17.21B (profit ~10B). Expected: 0.82×43 + 0.18×10 = 37.1B per quarter.
+   - Difference: 37.1 - (-53.5) = 90.6B per quarter advantage for 85%.
+   - Even if demand is high 75% of the time: 0.75×53 + 0.25×(-160) = -0.25B at 92% vs 0.75×43 + 0.25×10 = 34.75B at 85%. Still 35B advantage.
+
+7. Monitoring:
+   - If market average drops below 95, consider price 96.
+   - If demand exceeds 20B for three consecutive quarters with zero inventory, consider 88% as new base.
+   - If two consecutive quarters have demand below 16B, cut to 75% (15.19B) and reduce marketing to 3B.
+   - Never let inventory exceed 0.5B baskets under any circumstance.

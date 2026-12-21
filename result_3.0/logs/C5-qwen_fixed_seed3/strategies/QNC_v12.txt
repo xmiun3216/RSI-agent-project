@@ -1,0 +1,64 @@
+---
+
+**STRATEGY — Version 10**
+
+**Price: Set price at exactly 100 every quarter.**
+- Demand is extremely elastic above 100. Q4 at price 102 caused a 30% demand collapse. Never raise price above 100.
+- Do not lower price below 100 either. At price 100, demand already approaches or exceeds capacity in strong quarters. Cutting price would flood demand beyond what we can profitably serve given marginal costs near 89–94 VND.
+- Our price of 100 vs market index of ~99 has not hurt demand in Q5–Q16. The premium is sustainable.
+
+**Quantity: Produce last quarter's observed demand, capped at 95% of capacity.**
+
+This is the core change from Version 9. The old 2-quarter averaging formula systematically underproduced because it took the minimum of two volatile numbers, dragging production down even when demand was surging. In Q15, demand was 5.36B but we produced only 4.39B (based on the average of Q13 and Q14 demands), leaving 940M baskets of unmet demand — roughly 10B in foregone profit. The averaging rule is inappropriate for a market with demand swings of 3.96B to 5.36B.
+
+**New production rule (simple and direct):**
+1. Base production = last quarter's observed demand (the "demand" figure from the quarter report).
+2. Subtract any inventory carried into this quarter from the base.
+3. Cap at 95% of capacity (4.98B). This is the hard ceiling.
+4. Floor at 3.5B. Never produce less than this unless demand has been below 3.5B for two consecutive quarters.
+5. Produce this amount.
+
+**Why 95% cap instead of 90%:**
+- Demand has exceeded 4.72B (90% of capacity) in 4 of the last 5 quarters: Q13=4.54B, Q14=4.39B, Q15=5.36B, Q16=4.43B. The 90% cap left significant revenue on the table.
+- At 95% capacity (4.98B), the marginal cost of the last basket is 89.27 + 5.00 × 4.98B / 5.246B = 94.02 VND. At price 100, margin is still ~6 VND per basket. Every basket produced and sold at this margin adds profit.
+- The inventory risk at 95% is manageable: if demand drops to 4.0B and we produce 4.98B, we hold 980M inventory. Holding cost is 980M × 0.446 = 437M VND plus 3% loss (29M baskets × ~93 VND = 2.7B). Total risk ~3.1B. This is far less than the 10B+ we lose by underproducing in strong quarters.
+- The old 90% cap was designed to prevent inventory buildup, but the real protection against inventory is the demand-matched rule itself: we produce what was demanded last quarter, not a fixed percentage. The cap is just a safety ceiling, not the primary control.
+
+**Why not produce at 100% capacity:**
+- At full capacity (5.246B), marginal cost is 94.27 VND, leaving only 5.73 VND margin. If demand drops even 5%, we hold 250M+ inventory.
+- The 5% buffer (95% cap) provides margin protection and inventory safety without significant revenue sacrifice.
+
+**Handling extreme demand quarters:**
+- If last quarter's demand exceeded 5.0B (near or above capacity), produce at 95% cap (4.98B). We cannot produce more than capacity anyway, and the 5% buffer protects against a sharp drop.
+- If last quarter's demand was below 4.0B, produce at last quarter's demand (not the average), floored at 3.5B. Do NOT apply an additional 5% reduction — the demand figure already reflects the downturn. Adding a further reduction just deepens the underproduction.
+- If last quarter had significant unmet demand (demand exceeded sold by more than 200M), add 2% to the base production to capture some overflow, still capped at 95%.
+
+**Marketing: Set marketing at 1B VND.**
+- Q8 with 3B marketing achieved demand of 5.24B. Q9 with 3B marketing achieved demand of 5.07B. Q11 with 2B marketing achieved demand of 4.92B. Q12 with 2B marketing achieved demand of 3.96B. Q13–Q16 with 1B marketing achieved demands of 4.54B, 4.39B, 5.36B, 4.43B.
+- The demand variation (3.96B to 5.36B) is clearly driven by market conditions, not our marketing spend. Competitors like HT1 spend 35B on marketing but our demand doesn't collapse when we spend 1B.
+- At 1B marketing, we save 1–2B per quarter vs higher levels. Over 4 quarters that's 4–8B additional profit.
+- If demand drops below 3.5B for two consecutive quarters, increase marketing to 2B as a diagnostic test. Otherwise, keep at 1B.
+
+**Inventory management: Target zero inventory every quarter.**
+- Subtract inventory from production before producing. If we have 700M inventory, produce 700M less than the demand-matched target.
+- Never let inventory exceed 5% of capacity at quarter end. If projected inventory would exceed this, cut production immediately.
+
+**Monitoring rules:**
+- If the market price index drops below 97, competitors are cutting prices aggressively. Hold price at 100 but reduce production to 85% of capacity (4.46B) to avoid inventory risk.
+- If our firm's price is more than 2 points above the market price index, demand will suffer. Keep our price at 100 regardless — the data shows 100 works even when index is 98.68.
+- If demand exceeds production by more than 500M (significant unmet demand), increase next quarter's production by 3% above the demand-matched level, still capped at 95%.
+
+**Profit reality check:**
+- Fixed costs are 17.8B per quarter. Interest is 10.9B per quarter. That is 28.7B in fixed obligations.
+- At demand-matched production (~4.5B baskets) sold at price 100 with 1B marketing: revenue ~450B, production cost at 4.5B baskets: 89.27 × 4.5B + 2.5 × 4.5B² / 5.246B = 401.7B + 9.65B = 411.4B. Fixed cost ~17.8B, marketing ~1B, holding ~0. Total profit before interest and tax: ~19.8B. After interest (10.9B), equity impact is roughly +8.9B per quarter.
+- At 4.98B (95% cap) sold at price 100 with 1B marketing: revenue ~498B, production cost: 89.27 × 4.98B + 2.5 × 4.98B² / 5.246B = 444.6B + 11.8B = 456.4B. Fixed ~17.8B, marketing ~1B. Profit ~22.8B. After interest: ~11.9B positive.
+- The key insight: every VND of unnecessary spending directly erodes thin margins. Marketing at 1B instead of 2B saves 1B/quarter. Demand-matched production avoids the catastrophic inventory losses that cost 40–64B in Q10 and Q12.
+- The 95% capacity cap means we can produce up to 4.98B, capturing most of the demand even in strong quarters (Q15 demand was 5.36B — we'd produce 4.98B and sell 4.98B, leaving only 380M unserved vs 940M unserved under the 90% cap).
+
+**Version comparison rationale:**
+- Version 9 used 2-quarter averaging with a 90% cap. This version uses last quarter's demand directly with a 95% cap.
+- The averaging rule underproduced in volatile markets: when Q13 demand was 4.54B and Q14 was 4.39B, the average was 4.47B, but Q15 demand surged to 5.36B. We produced 4.39B and missed 940M in demand.
+- The 95% cap captures more demand in strong quarters (up to 4.98B vs 4.72B) while the demand-matched rule still prevents overproduction in weak quarters.
+- The inventory risk at 95% is modest (~3B worst case) compared to the revenue upside (~10B in strong quarters).
+- Net expected improvement: capturing 200–500M more baskets in strong quarters at ~6 VND margin = 1.2–3.0B additional profit per quarter, with minimal additional inventory risk.
+- Risk: if demand drops sharply after a strong quarter, we produce at the high level and hold inventory. But the demand-matched rule means we only produce last quarter's demand — if last quarter was strong, this quarter is likely to be similar (demand has shown persistence, not mean-reversion, in the data).

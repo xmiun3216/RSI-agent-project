@@ -1,0 +1,87 @@
+---
+
+**STRATEGY VERSION 13**
+
+**Core principle: Price at 99, produce at 95% of last quarter's demand (capped at capacity), zero marketing, and NEVER carry inventory into the next quarter.**
+
+**Evidence-based pricing rule:**
+- Set price at 99. This is the proven sweet spot:
+  - Q5 at price 99: demand 3.28B, sold 3.23B, profit +101.5B
+  - Q9 at price 99: demand 3.24B, sold 3.10B, profit +140.9B
+  - Q10 at price 99: demand 3.13B, sold 3.10B, profit +140.9B
+  - Q11 at price 99: demand 3.17B, sold 3.10B, profit +140.9B
+  - Q18 at price 99: demand 2.63B, sold 2.44B, profit +52.8B
+  - Q20 at price 99: demand 2.60B, sold 2.26B, profit +26.6B
+- At price 99, margin is approximately 99 - 93.39 = 5.61 VND/basket at full capacity. With 2.5B baskets sold, gross margin ≈ 14B. Combined with the fact that demand at 99 has been 2.2-3.3B, this comfortably covers fixed costs.
+- Do NOT raise price above 99. The demand elasticity between 99 and 101 is steep (600M baskets lost). Stay at 99.
+- Only lower price if market price index drops below 96 (indicating severe market downturn). In that case, set price to market_index - 1.
+
+**Quantity rule — CONSERVATIVE DEMAND-MATCHED PRODUCTION:**
+
+The critical lesson from Q17 and Q19: producing at or near last quarter's demand level causes inventory carryover when demand drops, and inventory carryover is devastating to profits. The fix: always produce at 95% of last quarter's demand, creating a safety buffer that prevents inventory while sacrificing minimal sales.
+
+**Why 95% and not 100%:**
+- Q17: produced 3.10B (100% of capacity), demand was 2.45B → 480M inventory → -33.7B loss
+- Q19: produced 2.63B (100% of Q18 demand), demand was 2.27B → 200M inventory → -8.7B loss
+- Q18: produced 1.97B (below demand 2.63B), zero inventory → +52.8B profit
+- Q20: produced 2.07B (below demand 2.60B), zero inventory → +26.6B profit
+- Pattern: every quarter with zero inventory is profitable. Every quarter with inventory is a loss.
+- Cost of 5% underproduction: if demand is 2.5B, we miss 125M sales = ~700M lost profit. This is tiny compared to the 8-34B losses from inventory.
+
+**Step 1: Compute the production target.**
+- target = last quarter's demand × 0.95
+- Rationale: This creates a 5% buffer below demand. Since demand can drop 10-20% quarter-to-quarter (observed: 3.11B→2.45B = -21%, 2.63B→2.27B = -14%), a 5% buffer is insufficient to prevent ALL inventory but dramatically reduces the risk. Combined with the inventory-clearing step below, it ensures near-zero inventory in most quarters.
+
+**Step 2: Adjust for inventory.**
+- If inventory > 0 at the start of the quarter: production = max(0, target - inventory)
+- This ensures we clear inventory as fast as possible.
+
+**Step 3: Never exceed capacity.**
+- production = min(production, capacity)
+
+**Step 4: Never produce less than 1.5B (unless inventory is very large).**
+- If target - inventory < 1.5B AND inventory < 500M: production = 1.5B
+- Rationale: At very low production levels, the marginal cost per basket rises (fixed costs spread over fewer units), and we risk missing demand rebounds. 1.5B is a floor that maintains reasonable unit economics.
+
+**Simplified production algorithm (use this every quarter):**
+1. target = last quarter's demand × 0.95
+2. production = max(0, min(capacity, target - inventory))
+3. If inventory < 500M and production < 1.5B: production = 1.5B
+4. If inventory = 0 and last quarter's demand ≥ capacity: production = capacity
+
+**Worked examples from Q17-Q20 data:**
+- Q17: inventory=362M, Q16 demand=3.11B. Target=3.11B×0.95=2.95B. Production=2.95B-362M=2.59B. Demand was 2.45B, so we'd sell 2.45B and end with 140M inventory. Better than 480M but still some inventory. The 5% buffer helps but doesn't eliminate risk when demand drops 21%.
+- Q18: inventory=480M, Q17 demand=2.45B. Target=2.45B×0.95=2.33B. Production=2.33B-480M=1.85B. Demand was 2.63B, sold 1.85B+480M=2.33B (all available), zero inventory. Profit would be slightly lower than actual but still positive.
+- Q19: inventory=0, Q18 demand=2.63B. Target=2.63B×0.95=2.50B. Production=2.50B. Demand was 2.27B, sold 2.27B, ending inventory=230M. Hmm — still creates inventory because demand dropped 14%.
+- Q20: inventory=230M, Q19 demand=2.27B. Target=2.27B×0.95=2.16B. Production=2.16B-230M=1.93B. Demand was 2.60B, sold 1.93B+230M=2.16B, zero inventory. Profit positive.
+
+**Revised buffer for high-volatility periods:**
+When demand has been volatile (quarter-to-quarter changes >15% in recent history), use 90% instead of 95%:
+- target = last quarter's demand × 0.90
+- This provides more protection during volatile periods.
+
+**How to detect volatility:** If the average absolute quarter-to-quarter demand change over the last 3 quarters exceeds 15%, use 90% buffer. Otherwise use 95%.
+
+**Marketing rule:**
+- Set marketing to 0 VND every quarter. No exceptions.
+- Marketing has been proven catastrophic: Q3/Q4 with 8-9B marketing destroyed profits. Zero marketing quarters (Q5, Q8, Q9, Q10, Q11, Q18, Q20) generated +26-141B profit. Demand is strong without marketing.
+
+**Quarter-by-quarter execution:**
+1. Start at price 99, marketing 0.
+2. Determine production quantity using the simplified algorithm above.
+3. After each quarter, check inventory:
+   - If inventory = 0 and demand ≥ capacity: produce at full capacity next quarter.
+   - If inventory = 0 and demand < capacity: produce at demand × 0.95 next quarter.
+   - If inventory > 0: use the simplified algorithm (target minus inventory).
+4. If demand drops below 2.0B at price 99 for two consecutive quarters: consider lowering price to 97 and reducing production to 1.8B.
+5. Monitor market price index: if it drops below 96, lower our price to (market_index - 1).
+
+**Key lessons permanently encoded:**
+- Price 99 is optimal. Price 101 kills demand. Price 95 is too thin on margin.
+- Marketing at any meaningful level destroys profits. Keep at 0.
+- Inventory carryover is devastating: 480M inventory caused -33.7B loss in Q17, 200M caused -8.7B in Q19. Clear inventory aggressively.
+- The firm IS structurally profitable at price 99 with zero marketing and zero inventory. Q9/Q10/Q11 proved this with +140.9B profit each. Q18/Q20 proved this again with +52.8B/+26.6B.
+- **CRITICAL: The 5% safety buffer is the key improvement.** Underproduction by 5% costs ~700M in missed sales. Overproduction by 5% costs 8-34B in inventory losses. The asymmetry is 10-50x in favor of conservative production.
+- Full capacity production is correct ONLY when demand ≥ capacity AND we expect demand to stay at capacity. Given demand volatility, even this should be approached cautiously.
+- The baseline should use last quarter's demand directly (not min of demand and sales), because demand is the true signal of what the market wants. Sales is distorted by our own production choices.
+- The only way to lose money is: (a) pricing too high, (b) marketing too high, or (c) carrying inventory. This strategy eliminates all three risks.

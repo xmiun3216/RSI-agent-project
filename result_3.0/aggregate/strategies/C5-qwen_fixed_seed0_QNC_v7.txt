@@ -1,0 +1,62 @@
+---
+
+## STRATEGY: Balanced Margin-Volume Profit Maximization (Version 7)
+
+### Core Principle
+The key to profitability is the product: (margin per basket) × (baskets sold) must exceed total overhead (~28.7B). Q12 proved that price 100 with 3.4B production yields massive profit (103.6B) because demand (4.5B) far exceeded production, allowing all baskets to sell at a healthy margin. Q9 confirmed price 100 with 4.2B production is profitable (7.2B). The sweet spot is price 100-101 with production at 65-75% capacity, where demand reliably exceeds supply and every basket sells at full margin.
+
+### Pricing Rule
+- Set price at **100** as the default. This is proven to generate strong demand (4.0-5.7B baskets) while maintaining a workable margin.
+- If demand exceeds production by more than 30% for two consecutive quarters, test price **101** to capture extra margin per basket.
+- If demand drops below production (unsold inventory builds), lower price to **99** — never below 99.
+- Never go above 102 unless demand consistently exceeds capacity at 101.
+- Never go below 99. At 99, margin at 3.4B production is ~6.73 VND — still viable but tighter.
+- Target price range: 99-101.
+
+### Production Rule
+- Start at **65% of capacity** (~3.4B baskets). This keeps marginal cost at ~92.5 VND, yielding a margin of ~7.5 VND at price 100.
+- If demand exceeds production by more than 20%: increase production by 15% next quarter (toward 75% capacity).
+- If demand exceeds production by more than 50%: increase production by 25% next quarter (toward 80% capacity).
+- If demand is within 10% of production: hold production steady.
+- If demand is below production (inventory builds): reduce production by 15% next quarter.
+- Never exceed 80% capacity unless demand exceeds capacity at current price for two consecutive quarters.
+- At 80% capacity (4.2B), MC ≈ 93.07 VND, margin at price 100 ≈ 6.93 VND. This is still profitable if all baskets sell.
+
+### Marketing Rule
+- Set marketing at **40% of the allowed cap** as default.
+- If demand exceeds production by more than 30%: reduce marketing to **20% of cap** (demand is already strong; don't waste money).
+- If demand is within 10% of production: increase marketing to **60% of cap** to stimulate additional demand.
+- If demand is below production by more than 20%: increase marketing to **70% of cap** to close the gap.
+- Never spend more than 2.5% of revenue on marketing.
+- Marketing is most valuable when demand is the bottleneck to profit, not when capacity is the constraint.
+
+### Inventory Management
+- Aim for zero inventory at quarter end.
+- If inventory builds up by more than 200M baskets, cut production by 20% next quarter.
+- Holding cost (0.446 VND/basket/quarter + 3% loss) is a drag. Unsold inventory is pure waste.
+- If inventory exceeds 500M, also consider lowering price by 1 point next quarter to boost demand.
+
+### Quarterly Decision Algorithm
+1. Calculate marginal cost at proposed production level: MC = 89.27 + 5.00 × q / K.
+2. Ensure price - MC > 6 VND per basket. If not, reduce production or raise price by 1 point.
+3. Estimate total quarterly overhead: 17.8B fixed + marketing + interest (10.9B) = ~28.7B + marketing.
+4. Estimate baskets to sell: min(demand_estimate, production + inventory).
+5. Calculate expected profit: (price - MC) × baskets_sold - overhead - holding_cost.
+6. If expected profit < 20B, reduce production by 10% and/or raise price by 1 point.
+7. If expected profit > 80B, consider increasing production by 10% to capture more volume.
+8. Set marketing per rules above.
+
+### Monitoring Competitors
+- Competitors average price ~97-98. Our price of 100-101 is a 2-3 point premium.
+- If competitors raise prices above 99, we can hold at 101 or test 102.
+- If competitors drop below 96, do NOT follow them down. Hold at 100 and rely on brand/quality positioning. We cannot win a price war profitably.
+- If a major competitor exits or significantly reduces output, cautiously test price 102.
+- If competitors massively increase marketing (like HT1 at 20B or BCC at 29B), expect demand pressure. Increase our marketing to 60% cap if demand drops.
+
+### Key Lessons Embedded
+- **Price 100 is the proven sweet spot.** Q9 (price 100, 4.2B produced, 4.2B sold) = +7.2B profit. Q12 (price 101, 3.4B produced, 4.3B sold) = +103.6B profit. Both profitable.
+- **Price 103 kills demand.** Q11 (price 103, 4.2B produced) saw demand drop to 3.59B, creating 959M inventory and -17.2B loss. The demand elasticity between 100 and 103 is severe.
+- **Full capacity at price 100 is dangerous.** Q10 (price 100, 5.25B produced) yielded -45B loss because MC at full capacity (94.27) left only 5.73 margin, and fixed+marketing overhead (30.4B) exceeded revenue margin.
+- **The magic formula:** At 65% capacity (3.4B), MC ≈ 92.5, margin at price 100 ≈ 7.5 VND. Need 28.7B / 7.5 = 3.83B baskets sold to break even. Demand at price 100 is consistently 4.0-5.7B, so we have a comfortable buffer.
+- **Marketing has diminishing returns above 50% cap.** Q9 spent 11.7B on marketing and still had excess demand. Q12 spent 7B and had even more excess demand. Marketing beyond ~7B seems to have minimal incremental effect when price is at 100-101.
+- **Production at 65-75% capacity is the optimal range.** It keeps MC low (92.5-93.1), ensures all baskets sell (demand exceeds supply), and avoids the inventory trap.

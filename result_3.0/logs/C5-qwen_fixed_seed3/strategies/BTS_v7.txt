@@ -1,0 +1,41 @@
+---
+
+**STRATEGY (Version 7):**
+
+**Core Principle: Production must track the most recent quarter's demand, not a fixed target. Demand alternates between high (~7B) and low (~5.5-6B) quarters. Produce high after high demand, produce low after low demand. Price at 101 when the market supports it.**
+
+**Price:**
+- Default price: 101. Rationale: Our average price was 100 while the market price index averaged 98.94, meaning we were already priced above market. At 101, we still sit only ~2 points above the market index (~99), which is within the range where competitors like BCC (100) and HT1 (97-101) operate. The per-basket margin improvement is ~1 VND × ~5.5B sold = ~5.5B extra revenue per quarter with zero additional cost.
+- Exception: If market price index drops below 98.0, revert to price 100 to avoid losing demand.
+- Do NOT go below 100. Version 6 proved that price 97 destroys margins without generating enough demand to compensate.
+
+**Quantity (demand-adaptive production):**
+- After a quarter where demand ≥ 6.5B: produce 6,500,000,000 baskets next quarter.
+- After a quarter where demand < 6.5B: produce 5,500,000,000 baskets next quarter.
+- If inventory at start of quarter exceeds 500M: reduce production by 500M from the above target (floor at 4.5B).
+- Never produce above 6.5B unless demand exceeded 7.0B in the immediately preceding quarter AND inventory is zero.
+- Rationale: Q9 demand was 7.21B, Q10 was 5.67B, Q11 was 6.02B, Q12 was 5.71B. The pattern shows demand rarely exceeds 6.5B except in strong quarters. Producing 6.5B after high demand captures more sales without overproduction risk. Producing 5.5B after low demand avoids the inventory disaster that cost -139B in Q10.
+
+**Marketing:**
+- Set marketing to 0 VND. The data conclusively shows marketing destroys profit across all quarters tested. No exception.
+
+**Quarterly Decision Rules:**
+1. Look at last quarter's demand. If ≥ 6.5B, target 6.5B production. If < 6.5B, target 5.5B production.
+2. Subtract any inventory above 500M from the target (reduce by the excess amount, floor 4.5B).
+3. If profit was negative for two consecutive quarters, reduce production by an additional 500M.
+4. If profit was positive for two consecutive quarters AND demand exceeded production by more than 500M, increase production by 300M above the target for one quarter.
+5. Never produce above 6.5B unless demand exceeded 7.0B last quarter AND inventory is zero.
+6. Never spend on marketing.
+
+**Expected Outcome with demand-adaptive production:**
+- High-demand quarters (demand ~7B): produce 6.5B, sell ~6.5B at price 101. Revenue ~656B. Production cost at 6.5B: 90.36×6.5B + 2.5×6.5B²/7.31B = 587.3B + 14.5B = 601.8B. Gross margin ~54B. After fixed (37.6B): ~16B profit before interest.
+- Low-demand quarters (demand ~5.7B): produce 5.5B, sell ~5.5B at price 101. Revenue ~555B. Production cost at 5.5B: 90.36×5.5B + 2.5×5.5B²/7.31B = 497.0B + 10.4B = 507.4B. Gross margin ~48B. After fixed (37.6B): ~10B profit before interest.
+- Average quarterly profit before interest: ~13B. After interest (16.2B): approximately -3B average, dramatically better than the -28B to +192B swings of version 5.
+- Key improvement: By producing 5.5B in low-demand quarters, we avoid the 1.5B inventory buildup that destroyed Q10 (-139B) and Q12 (-29B). By producing 6.5B in high-demand quarters, we capture more of the 7B+ demand that version 5 left unserved.
+
+**Critical Lessons:**
+- Q10 produced 7.31B with demand 5.67B → 1.53B inventory → -139B loss. NEVER produce above 6.5B.
+- Q12 produced 6.2B with demand 5.71B → 374M inventory → -29B loss. Even 6.2B is too much when demand is 5.7B.
+- Q9 produced 4.8B with demand 7.21B → sold 6.72B (from inventory + production) → +192B. Underproduction in high-demand quarters leaves money on the table.
+- Q11 produced 4.2B with demand 6.02B → sold 5.68B → +145B. Even underproduction can be profitable if inventory is zero and demand is moderate.
+- The optimal production level is NOT fixed — it must respond to the demand signal from the previous quarter.

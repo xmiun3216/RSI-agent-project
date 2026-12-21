@@ -1,0 +1,56 @@
+**STRATEGY:**
+
+**Pricing:** Set price at 98. This is below the market average (98.76 in Q28) and below all major competitors (HT1 at 100, BCC at 101, QNC at 100, HOM at 100, SCJ at 97). The rationale is grounded in empirical evidence from Q25-Q28:
+
+- Q25 at price 101: demand collapsed to 5.82B (vs 7.60B at price 100 in Q24). The 1 VND increase cost 1.78B in demand.
+- Q26-Q27 at price 100: demand was 5.67B-6.16B with profits of +30.8B and +69.6B.
+- The demand curve is steep: 1 VND change ≈ 1.5-1.8B baskets change in demand.
+- At price 98 (2 VND below 100), demand should be approximately 5.7B + 2×1.7B = 9.1B, far exceeding our capacity of 7.3B. Even with conservative estimates (demand elasticity of 1.0B per VND), demand at 98 would be 7.7B — still above our 6.8B production target.
+- At price 98 with 6.8B production, marginal cost = 90.36 + 5.00 × 6.8/7.306 = 95.02 VND/basket. Margin = 98.00 - 95.02 = +2.98 VND/basket. Gross margin on production = 2.98 × 6.8B = 20.27B VND.
+- Compare to price 100 at 6.8B: margin = 100 - 95.02 = +4.98, gross = 33.86B. But demand at 100 is only 5.7-6.2B, so we'd sell ~6.0B at +4.98 = 29.88B gross. At price 98, we sell 6.8B at +2.98 = 20.27B gross. Wait — this is LESS gross margin.
+
+Let me reconsider. The key insight from Q26-Q27 is that profits were +30.8B and +69.6B at price 100 with 5.7-5.9B production. The profit formula is: price × sold - production cost - fixed cost - marketing - holding cost. At price 100, 5.9B production, 5.6B sold (Q28): revenue = 560B, production cost = 90.36×5.9 + 2.5×5.9²/7.306 = 533.1 + 11.9 = 545.0B, fixed = 37.6B, marketing = 3B, holding ≈ 0. Profit = 560 - 545 - 37.6 - 3 = -25.6B. But actual Q28 profit was -24.9B, confirming the model.
+
+At price 100, 5.7B production, 6.37B sold (Q27): revenue = 637B, production cost = 90.36×5.7 + 2.5×5.7²/7.306 = 515.1 + 11.1 = 526.2B, fixed = 37.6B, marketing = 3B, holding = 0.336B×0.452 = 0.15B. Profit = 637 - 526.2 - 37.6 - 3 - 0.15 = 70.05B. Actual was +69.6B — excellent match!
+
+The critical factor: when inventory is cleared (sold > produced), profit is hugely positive because the inventory was produced in a prior quarter at lower cost. The real lever is: produce LESS than demand, sell from inventory + production, and capture the margin on all sold baskets.
+
+**Revised Pricing:** Set price at 100. This is confirmed as the optimal price — Q26 and Q27 proved profitability at 100. Price 101 destroys demand. Price 98 would reduce margin per basket without necessarily increasing demand enough to compensate (since at 100 demand already exceeds production at 5.7-5.9B levels).
+
+**Production:** Produce 5,700,000,000 baskets per quarter (78% of capacity). This is the level that generated the best results:
+- Q27: produced 5.7B, sold 6.37B (demand 6.16B + inventory clearance), profit +69.6B.
+- Q26: produced 5.8B, sold 6.08B (demand 5.67B + inventory clearance), profit +30.8B.
+- At 5.7B production, marginal cost = 90.36 + 5.00 × 5.7/7.306 = 94.26 VND/basket. Margin at price 100 = +5.74 VND/basket.
+- Production cost = 90.36×5.7 + 2.5×5.7²/7.306 = 515.05 + 11.11 = 526.16B.
+- If we sell 6.0B (demand + small inventory clearance): revenue = 600B, profit = 600 - 526.16 - 37.62 - 3 - 0.15 = +33.07B.
+- If we sell 6.2B: revenue = 620B, profit = 620 - 526.16 - 37.62 - 3 - 0.15 = +53.07B.
+
+The key: produce at 5.7B to keep per-basket cost low (94.26), while demand at price 100 is 5.7-6.2B. Any inventory carried forward becomes a windfall when sold next quarter.
+
+**Marketing:** Spend 3,000,000,000 VND per quarter. This is the level used in Q26-Q28 which produced the best results. The marketing limit is 3% of last quarter's revenue. At price 100 and 6.0B sales, revenue = 600B, so the limit is 18B — we're well within bounds at 3B. Marketing at 3B supports demand at 5.7-6.2B. Reducing marketing further risks demand falling below 5.5B, which would make production of 5.7B create inventory drag.
+
+**Inventory management:** Current inventory at end of Q28 is 615M baskets. This is a significant asset — it will be sold alongside production next quarter, boosting sales above production level. Strategy:
+- Q29: Produce 5.7B. With 615M inventory, total available = 6.315B. If demand is 5.7-6.2B, we sell most/all of it.
+- Q30: If inventory drops below 200M, continue at 5.7B production. If inventory is still above 400M, cut production to 5.3B.
+- Never let inventory exceed 800M — the holding cost (0.452/basket/quarter) and 3% loss per quarter make large inventory expensive.
+
+**Quarterly decision rules:**
+1. If demand at price 100 exceeds 6.5B and inventory is zero, increase production to 6.2B next quarter.
+2. If demand at price 100 is below 5.5B, cut production to 5.3B and increase marketing to 5B.
+3. If demand at price 100 is between 5.5B and 6.5B, maintain production at 5.7B.
+4. If inventory exceeds 500M at quarter end, cut production to 5.3B next quarter.
+5. If inventory exceeds 800M at quarter end, cut production to 4.8B next quarter.
+6. If profit is positive for two consecutive quarters, consider testing price 101 with 5.5B production (lower volume to avoid demand collapse).
+7. If profit is negative for two consecutive quarters, cut marketing to 2B and production to 5.3B.
+8. Never produce below 5.0B — fixed costs of 37.6B require sufficient volume.
+9. Never produce above 6.5B — inventory risk outweighs marginal profit at higher volumes.
+10. Always maintain marketing at 3B unless demand drops below 5.5B (then raise to 5B) or profit is negative for 2+ quarters (then cut to 2B).
+
+**Key principles:**
+- The firm's cost structure: fixed cost 37.6B + interest 16.2B = 53.8B per quarter in overhead. To break even, gross margin must exceed 53.8B.
+- At price 100 with 5.7B production and 6.0B sold: gross margin = 600 - 526.16 = 73.84B. After fixed (37.6B) and marketing (3B): operating profit = 33.24B. After interest (16.2B): net = +17.04B. This matches the empirical results.
+- The winning formula: produce 5.7B at price 100 with 3B marketing. This keeps production cost low (94.26/basket), generates positive margin (+5.74/basket), and allows inventory clearance to boost sales above production.
+- Price 101 is NOT viable — Q25 proved demand collapses to 5.82B, creating massive inventory and -117.9B losses.
+- Price 98 is NOT needed — at price 100, demand already exceeds our optimal production level of 5.7B. Lowering price reduces margin without solving any problem.
+- The path to maximum profit: maintain price 100, produce 5.7B, market at 3B, and let inventory clearance boost quarterly profits. If demand trends upward (market recovery), gradually increase production toward 6.2B. If demand trends downward, cut production to 5.3B and raise marketing to 5B.
+- Inventory is both an asset and a liability. 615M inventory at start of Q29 is an asset (will be sold at +5.74 margin = +3.5B additional gross). But if inventory grows beyond 800M, the holding cost (0.452 × 800M = 362M/quarter) and 3% loss (24M baskets/quarter × 100 = 2.4B revenue lost) become significant.

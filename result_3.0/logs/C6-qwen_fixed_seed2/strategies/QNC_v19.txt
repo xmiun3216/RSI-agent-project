@@ -1,0 +1,91 @@
+---
+
+## STRATEGY VERSION 19: Price 109 with Demand-Spike Capture and Conservative Floor
+
+### Core Principle
+Price 109 remains optimal. The biggest improvement opportunity is not price or marketing — it is **production volume**. Q28 revealed demand of 3.15B at price 109, far above the 2.2-2.4B range we had been targeting. We produced only 2.3B and left 850M baskets of demand unserved, forfeiting approximately 15B in gross margin. The fix is to raise the production target to capture upside demand spikes while maintaining a conservative floor based on recent demand.
+
+### Evidence for Price 109
+- Q25 at 109: demand 2.26B, profit 35.3B (inventory drawdown boosted this)
+- Q26 at 109: demand 2.40B, profit 31.5B (clean quarter, zero inventory)
+- Q27 at 109: demand 2.22B, profit 22.6B (solid, zero inventory)
+- Q28 at 109: demand 3.15B, profit 22.6B (demand spiked but we only produced 2.3B — massive missed opportunity)
+- At 109, margin ≈ 17.5 VND/basket at 2.3B production. The margin-volume tradeoff consistently favors 109 over 107 or 111.
+
+### Pricing Rule
+- **Default price: 109.**
+- Do NOT lower to 107 — the margin loss (2.1 VND/basket × 2.5B = 5.3B) is not recovered by extra volume.
+- Do NOT raise to 111 — demand drops too steeply (observed 1.7-2.0B at 111 in earlier cycles).
+- **Exception:** If market price index rises above 100, consider 111. If market price index drops below 94, consider 107.
+
+### Production Rule — Demand-Spike Capture with Conservative Floor
+
+The key insight from Q28: demand at 109 is not stable at 2.2-2.4B. It can spike to 3.15B. Producing only 2.3B when demand is 3.15B costs ~15B in missed margin. The production target must be set higher to capture upside, while still avoiding the overproduction catastrophe of Q24.
+
+**Step 1: Estimate demand for this quarter.**
+- Look at the last 3 quarters' demand at price 109.
+- Take the MAXIMUM of those three values as the primary demand estimate.
+- Rationale: demand is volatile and can spike. Missing a spike costs more than holding a small amount of inventory. The cost of 100M unsold baskets is ~0.446 VND × 100M = 44.6M holding cost + 3M baskets lost = ~300M total. The cost of missing 100M demand is 17.5 VND × 100M = 1.75B in lost margin. The asymmetry strongly favors overproduction over underproduction.
+
+**Step 2: Apply the production cap.**
+- Cap production at the maximum of the last 3 quarters' demand at 109.
+- Never exceed 3.2B (observed maximum demand is 3.15B in Q28).
+- Never exceed capacity K.
+
+**Step 3: Subtract inventory.**
+- If previous quarter ended with ANY inventory, reduce production by that inventory amount.
+- Never produce more than (estimated demand - inventory).
+
+**Step 4: Set quantity.**
+- quantity = min(max of last 3 quarters' demand, 3.2B) minus any remaining inventory.
+- Round down to nearest 50M.
+- Floor: never produce less than 2.2B (the minimum observed demand at 109 in recent quarters).
+
+### Why This Fixes the Q28 Missed Opportunity
+In Q28, demand was 3.15B but we produced only 2.3B. With the new rule:
+- Max of last 3 quarters (Q25: 2.26B, Q26: 2.40B, Q27: 2.22B) = 2.40B → this would still be conservative.
+- But if Q28's 3.15B becomes part of the window, the max jumps to 3.15B.
+- The rule adapts: after one spike quarter, production rises for the next 3 quarters to capture the higher demand level.
+- If the spike was temporary and demand returns to 2.3B, we'll have ~800M excess inventory for one quarter. Cost: 800M × 0.446 = 357M holding + 24M baskets lost ≈ 1.4B. This is much less than the 15B we'd miss by staying at 2.3B if demand stays high.
+
+### Marketing Rule
+- **Spend 1.0% of last quarter's revenue.**
+- At price 109 with ~2.5B sales, revenue ≈ 272B, so marketing ≈ 2.7B.
+- Marketing has minimal impact on demand at 109 (confirmed across Q21-Q28). Keep it at 1%.
+- If demand drops more than 20% quarter-over-quarter without a price change, increase to 1.5% as a diagnostic test.
+
+### Inventory Management — Minimize but Tolerate Small Buildup
+- Target zero inventory, but accept that small inventory (up to 200M) is acceptable if it results from capturing a demand spike.
+- Holding cost: 0.446 VND/basket + 3% loss per quarter. On 200M inventory, that's 89M holding + 6M baskets lost = ~0.5B in costs. This is acceptable.
+- If inventory exceeds 500M, reduce next quarter's production by 1.5× the excess to clear it faster.
+
+### Quarterly Decision Algorithm
+1. Read market price index and last quarter's demand/sold/inventory figures.
+2. Set price: Default 109. Adjust only if market price index is extreme (>100 or <94).
+3. Estimate demand: Take the MAXIMUM of the last 3 quarters' demand at price 109. Cap at 3.2B.
+4. Set quantity = estimated demand minus any remaining inventory. Round down to nearest 50M. Floor at 2.2B. Cap at 3.2B.
+5. Set marketing = 1.0% of last quarter's revenue (price × baskets sold).
+
+### Break-Even and Profit Targets
+- Fixed costs: 17.76B per quarter.
+- At price 109, production 2.5B, MC ≈ 91.68: margin = (109 - 91.68) × 2.5B = 43.3B.
+- Operating profit = 43.3B - 17.76B - 2.7B marketing = 22.8B.
+- At production 3.0B, MC ≈ 92.13: margin = (109 - 92.13) × 3.0B = 50.6B.
+- Operating profit = 50.6B - 17.76B - 2.7B marketing = 30.1B.
+- Target: 25-35B operating profit per quarter with zero inventory.
+
+### Key Lessons Being Applied
+1. **Price 109 is optimal** — confirmed across Q21-Q28. The margin-volume tradeoff favors 109.
+2. **Underproduction is now the bigger risk** — Q28 showed demand can spike to 3.15B. Missing 850M of demand costs ~15B in margin. The asymmetry (1.75B lost per 100M missed vs 0.5B cost per 100M excess) favors higher production.
+3. **The 3-quarter max rule captures demand spikes** — by using the maximum of recent demand, production rises after a spike and stays elevated for 3 quarters, capturing sustained high demand.
+4. **Marketing at 1% is sufficient** — no evidence that higher marketing increases demand at 109.
+5. **Zero inventory is still preferred** — but small inventory from spike capture is acceptable given the cost asymmetry.
+
+### Risk Mitigation
+- If demand at 109 drops below 2.0B for two consecutive quarters, lower to 107.
+- If market price index rises above 100, consider raising to 111.
+- If market price index drops below 94, consider lowering to 107.
+- If total market sales drop more than 10% (competitor collapse), lower price to 107 to capture share.
+- Always check inventory at start of quarter and adjust production downward accordingly.
+- If inventory exceeds 500M after a demand spike that didn't sustain, aggressively reduce production by 1.5× the excess to clear inventory within 2 quarters.
+- The 3-quarter max rule naturally decays: if demand stays low, the max drops as old high-demand quarters fall out of the window.

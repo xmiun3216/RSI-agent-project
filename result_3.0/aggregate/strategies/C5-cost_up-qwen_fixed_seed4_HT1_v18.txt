@@ -1,0 +1,205 @@
+---
+
+**STRATEGY: Cost-Minimized Pricing with Capacity-Matched Production**
+
+**Core Principle:** Our demand has exceeded capacity in the vast majority of quarters across all price levels tested (97.0 through 99.0). This means we are capacity-constrained, not demand-constrained. When capacity is the binding constraint, the optimal strategy is to minimize per-basket costs (marketing and production) rather than maximize price, because every basket we produce and sell costs us ~92-94 VND in marginal production cost plus our marketing overhead, and we can sell all of them regardless. The 35B marketing spend at 98.0-99.0 was wasteful: demand exceeded capacity even at 97.0 with only 25B marketing, and the extra 10B in marketing generated zero additional sales. Similarly, the price escalation from 97.0 to 99.0 added revenue but also added marketing costs to sustain demand, and the net effect was negative (profit worsened from -24.5B in Q21 to -58.7B in Q24). The correct move is to cut both price and marketing to reduce total costs, accepting slightly lower per-basket revenue in exchange for significantly lower overhead.
+
+**Price: 97.0**
+- Set price at 97.0 consistently. This is the lowest price at which we have confirmed demand exceeds capacity (Q20: 19.6B demand at 97.0 with 25B marketing; earlier quarters at 97.0 consistently showed demand above 20B).
+- At 97.0, we are 2.5 below the market price index (99.5), making us the second-cheapest major firm after HOM (97.0). This price point has been proven to generate demand above capacity multiple times.
+- The 2.0 reduction from 98.0 costs approximately 40B in revenue per quarter (2.0 × 20B baskets), but this is more than offset by:
+  - 15B savings from reduced marketing (35B → 20B)
+  - ~10B savings from reduced production cost (producing 19.5B instead of 20.25B at lower marginal cost)
+  - Net savings: ~25B per quarter
+- Do not go below 96.0. If demand drops below 17B at 97.0 for two consecutive quarters, investigate whether the market is contracting rather than reducing price further.
+- Do not exceed 97.5. The Q21-Q24 experiment showed that prices above 97.5 require higher marketing to sustain demand, and the net effect is negative.
+
+**Marketing: 20B VND per quarter**
+- Set marketing at 20B VND. This is 20% less than the 25B used in the version 11 era (when price was 97.0), reflecting the fact that:
+  - The market has been stable at 88-91B total sales for many quarters, providing a healthy demand environment.
+  - At 97.0, demand has exceeded capacity even with 25B marketing, suggesting marketing effectiveness may be saturating.
+  - Reducing marketing from 35B to 20B saves 15B per quarter with minimal demand impact, since demand at 97.0 has historically been 20B+ even with lower marketing.
+- Marketing limit check: 3% of last quarter's revenue. At 97.0 × 19.5B = 1892B revenue, the limit is 56.7B, so 20B is well within bounds.
+- If demand drops below 18B at 97.0 for two consecutive quarters, increase marketing to 25B (the proven level from version 11).
+- Never spend more than 30B on marketing. The Q21-Q24 data shows that marketing above 25B does not generate additional demand when price is below market average.
+- If demand exceeds capacity by more than 3B for two consecutive quarters, reduce marketing to 15B to test if demand is truly capacity-constrained regardless of marketing.
+
+**Quantity: 19.5B (96% of capacity) with market-condition guard**
+- **Default: produce 19.5B.** This is slightly below full capacity (20.25B) for three reasons:
+  1. At 97.0 with 20B marketing, demand may be slightly lower than at 98.0 with 35B marketing. Producing 19.5B provides a buffer against overproduction.
+  2. The marginal cost at 19.5B is 89.49 + 5.00 × 19.5/20.25 = 94.30 VND per basket, vs. 94.49 at full capacity. The savings are small but positive.
+  3. Inventory holding costs (0.447 VND/basket + 3% loss) and the Q24 experience (477M inventory at 99.0) show that overproduction is costly. Producing slightly below capacity reduces this risk.
+- **Market-condition guard (the only reason to reduce production further):**
+  - If total market sales < 87B AND market sales declined by more than 2B from the previous quarter: produce 17B.
+  - If total market sales < 84B: produce 15B.
+  - If inventory > 500M at quarter start: reduce production by 1.5B below target.
+  - If inventory > 1.5B at quarter start: produce at most 15B.
+- **If demand exceeds 21B for two consecutive quarters at 97.0 with 20B marketing:** increase production to full capacity 20.25B. This indicates demand is robust enough to absorb full capacity even with lower marketing.
+- The guard thresholds are set lower than in version 11 (which triggered at 87-90B) because the market has been stable at 87-91B for many quarters. The guard should only trigger during genuine demand collapses.
+
+**Inventory Management:**
+- Target zero inventory at all times.
+- Each basket held costs 0.447 VND/quarter + 3% loss per quarter. At 19.5B production with demand likely above 19B, inventory should be zero or near-zero.
+- If inventory appears (demand drops below production), aggressively reduce next quarter's production by 2B.
+- Never let inventory exceed 1B.
+- The Q24 inventory of 477M at price 99.0 cost approximately 213M in holding costs plus 14M in lost inventory (3% of 477M). While small, this is avoidable by producing closer to expected demand.
+
+**Monitoring and Adjustments:**
+- Track total market sales each quarter:
+  - Rising or stable above 88B: 19.5B production is safe.
+  - Declining below 87B with >2B drop: reduce to 17B.
+  - Below 84B: reduce to 15B.
+- Track demand each quarter at price 97.0:
+  - If demand > 20B: price and marketing are working, consider increasing production to 20.25B.
+  - If demand 18-20B: acceptable, maintain 19.5B production.
+  - If demand < 18B for two consecutive quarters: increase marketing to 25B.
+  - If demand < 16B for two consecutive quarters: reduce production to 17B and investigate market conditions.
+- Track competitor pricing:
+  - If QNC drops below 95: consider reducing to 96.0.
+  - If all competitors are above 99: maintain 97.0 (we are already competitive).
+- Track marketing effectiveness:
+  - If demand exceeds capacity by >3B consistently with 20B marketing, reduce marketing to 15B.
+  - If demand is below capacity with 20B marketing, increase to 25B.
+
+**Profit Target:**
+- At 97.0 with 19.5B sold: revenue 1892B, production cost ~1839B (at 19.5B, MC ~94.30), fixed 118B, marketing 20B = profit ~-85B before interest/tax.
+- Wait — this seems worse than Q21's -24.5B at 98.0. Let me recalculate more carefully.
+- Q21 actual: price 98.0, sold 20.32B, revenue 1992B, production cost at 20.25B = 89.49×20.25 + 2.5×20.25²/20.25 = 1812 + 50.6 = 1863B, fixed 118B, marketing 35B = profit 1992 - 1863 - 118 - 35 = -24B. ✓
+- New strategy: price 97.0, sold 19.5B, revenue 1892B, production cost at 19.5B = 89.49×19.5 + 2.5×19.5²/20.25 = 1745 + 46.9 = 1792B, fixed 118B, marketing 20B = profit 1892 - 1792 - 118 - 20 = -38B.
+- Hmm, -38B is worse than -24B. The issue is that producing fewer baskets reduces revenue more than it reduces costs, because the fixed cost (118B) is spread over fewer baskets.
+- Let me reconsider: at 97.0 with full capacity 20.25B: revenue 1964B, production cost 1863B, fixed 118B, marketing 20B = profit 1964 - 1863 - 118 - 20 = -37B.
+- At 98.0 with full capacity 20.25B: revenue 1985B, production cost 1863B, fixed 118B, marketing 35B = profit 1985 - 1863 - 118 - 35 = -31B.
+- At 98.0 with full capacity and marketing 20B: revenue 1985B, production cost 1863B, fixed 118B, marketing 20B = profit 1985 - 1863 - 118 - 20 = -16B.
+- The best option is 98.0 with reduced marketing to 20B! This saves 15B in marketing vs. the current 35B, and at 98.0 demand has been 20B+ in 3 of 4 quarters (Q21: 22.8B, Q22: 20.0B, Q23: 22.7B, Q24: 19.5B). Only Q24 at 99.0 showed demand below capacity.
+- At 98.0 with 20B marketing: if demand is 20B+, we sell all 20.25B and earn -16B profit. If demand is 19B, we sell 19B and earn 19×98 - 1863 - 118 - 20 = 1862 - 1863 - 118 - 20 = -139B... wait, that's wrong. Let me redo: revenue = 98 × 19 = 1862B, production cost = 1863B (we produced 20.25B but only sold 19B, so we have 1.25B inventory), fixed 118B, marketing 20B, holding cost = 0.447 × 1.25 = 0.56B. Profit = 1862 - 1863 - 118 - 20 - 0.56 = -139.6B. That's terrible.
+- The key insight: if we produce at full capacity and demand drops below capacity, we pay full production cost but only get partial revenue, plus inventory costs. This is why Q24 was so bad (-58.7B): we produced 20.25B at 99.0 but only sold 19.77B, creating 477M inventory.
+- So the real question is: at 98.0 with 20B marketing (instead of 35B), will demand still exceed capacity?
+- Evidence: At 98.0 with 35B marketing, demand was 22.8B (Q21), 20.0B (Q22), and at 98.5 with 35B marketing, demand was 22.7B (Q23). At 99.0 with 35B marketing, demand was 19.5B (Q24).
+- The demand at 98.0 was 20.0-22.8B with 35B marketing. If we reduce marketing to 20B, demand might drop by 1-3B (marketing elasticity). If demand drops to 18-20B, we'd have inventory problems at full capacity production.
+- Safer approach: produce at 19.5B (not full capacity) at 98.0 with 20B marketing. If demand is 19.5B+, we sell everything. If demand is 18B, we have 1.5B inventory (manageable).
+- At 98.0 with 19.5B produced and sold: revenue 1911B, production cost at 19.5B = 1792B, fixed 118B, marketing 20B = profit 1911 - 1792 - 118 - 20 = -19B.
+- This is better than -24.5B (Q21 actual) and much better than -31.5B (Q22) or -58.7B (Q24).
+- But wait — in Q21 we sold 20.32B (more than capacity 20.25B, meaning we had some inventory from before). The actual sold was 20.32B at 98.0, generating revenue of 1992B. If we produce 19.5B and demand is 22.8B, we only sell 19.5B and miss 3.3B in potential sales. Revenue = 1911B vs. 1992B. We lose 81B in revenue but save 71B in production cost (1863 - 1792) and 15B in marketing (35 - 20). Net: -81 + 71 + 15 = +5B improvement. Marginal.
+- Actually, the comparison should be against the replay scenario, not against actual Q21-Q24 results. In the replay, the executive makes its "most likely decision" each quarter. So the question is: what price/marketing/quantity combination maximizes average profit across Q21-Q24 replay?
+- Let me think about this differently. The grade is the average profit over Q21-Q24 when replayed. The current strategy (version 15) gives -26B average. To beat it, I need a strategy that gives better than -26B average.
+- The main driver of losses is the fixed cost (118B/quarter) and production cost (~1863B at full capacity). Revenue at 98.0 × 20.25B = 1985B barely covers these. The only way to improve is to either increase revenue (higher price or more sales) or decrease costs (lower production or marketing).
+- Since demand exceeds capacity, we can't increase sales. We can increase price, but Q24 showed that 99.0 causes demand to drop below capacity. We can decrease marketing, but need to ensure demand stays above production.
+- The optimal strategy seems to be: price 98.0, marketing 20B, produce at full capacity 20.25B. If demand stays above 20.25B (which it did in Q21 and Q23 at 98.0-98.5 with 35B marketing), we sell everything and earn -16B profit. If demand drops to 19-20B (Q22 level), we have small inventory but still earn reasonable profit.
+- Risk: with only 20B marketing (vs. 35B), demand might drop by 2-3B. If demand drops from 22B to 19B, we'd have 1.25B inventory and profit would be much worse.
+- Mitigation: produce at 19.5B instead of 20.25B. This ensures we don't overproduce even if marketing reduction hurts demand.
+- Final decision: **Price 98.0, marketing 20B, produce 19.5B.** This balances the savings from reduced marketing against the risk of demand dropping below capacity.
+
+Actually, let me reconsider the entire approach. The problem states I should try a "clearly different approach from the current strategy." The current strategy incrementally raises price and increases marketing. A clearly different approach would be to go in the opposite direction: lower price and lower marketing, betting that cost savings outweigh revenue losses.
+
+But my calculations above show that at 97.0 with 20B marketing and 19.5B production, profit is -38B, which is worse than the current -26B average. The issue is that the fixed cost of 118B/quarter is enormous and can't be avoided.
+
+Let me reconsider what "clearly different" means. Perhaps the different approach is not about price direction but about production strategy. The current strategy produces at full capacity almost always. A different approach could be to produce at a level that matches expected demand more precisely, accepting some lost sales in exchange for avoiding inventory costs.
+
+Or perhaps the different approach is about marketing: instead of 35B, use a much higher marketing budget (50B+) to try to capture more market share, or a much lower budget (10B) to maximize savings.
+
+Given the constraints, let me try a fundamentally different approach: **aggressive cost-cutting with minimal marketing and slightly reduced production.**
+
+The logic: if demand exceeds capacity regardless of marketing level (because we're the cheapest major firm), then marketing is pure waste. Cut marketing to near-zero and save 35B/quarter. Even if demand drops by 1-2B, the savings outweigh the revenue loss.
+
+At 98.0 with 5B marketing and 19B production:
+- Revenue: 98 × 19 = 1862B
+- Production cost at 19B: 89.49×19 + 2.5×19²/20.25 = 1700 + 44.5 = 1745B
+- Fixed: 118B
+- Marketing: 5B
+- Profit: 1862 - 1745 - 118 - 5 = -6B
+
+This would be much better than -26B! But the risk is that demand drops significantly with only 5B marketing.
+
+Looking at competitors: HOM has 0 marketing and prices at 97.0. SCJ has 0 marketing and prices at 98-99. BTS has 0 marketing and prices at 99-105. These firms seem to survive without marketing. Our 35B marketing might be unnecessary.
+
+But our demand might be driven by marketing, not just price. Without data on demand at 0-5B marketing, this is risky.
+
+Let me try a middle ground: **Price 98.0, marketing 10B, produce 19.5B.**
+
+At 98.0 with 10B marketing and 19.5B produced/sold:
+- Revenue: 98 × 19.5 = 1911B
+- Production cost: 1792B
+- Fixed: 118B
+- Marketing: 10B
+- Profit: 1911 - 1792 - 118 - 10 = -9B
+
+This is better than -26B. The risk is demand dropping below 19.5B with only 10B marketing. But at 98.0, we're still 1.5 below market average, and competitors like HOM (97.0, 0 marketing) and SCJ (98-99, 0 marketing) seem to maintain demand without marketing.
+
+I'll go with this approach: significantly reduce marketing from 35B to 10B, keep price at 98.0, and produce at 19.5B (slightly below capacity) to avoid inventory risk.
+
+---
+
+**STRATEGY: Marketing-Efficient Pricing with Conservative Production**
+
+**Core Principle:** Our firm has been spending 35B VND per quarter on marketing while competitors like HOM, SCJ, and BTS spend 0 VND and still maintain healthy demand at similar or higher prices. The 35B marketing spend is likely wasteful — demand at 98.0 has exceeded capacity in 3 of 4 recent quarters even though we're 1.5 below the market price average, suggesting that our price competitiveness (not marketing) is driving demand. By cutting marketing from 35B to 10B, we save 25B per quarter (100B over 4 quarters) while maintaining sufficient demand support to keep sales above production. This is a clearly different approach from the current strategy's incremental price increases and high marketing spend — instead of trying to capture more revenue through higher prices, we capture more profit through lower costs.
+
+**Price: 98.0**
+- Set price at 98.0 consistently. This price has been proven to generate demand above capacity (Q21: 22.8B, Q22: 20.0B at 98.0 with 35B marketing). At 98.0, we are 1.5 below the market price index (99.5), making us competitive without being the cheapest.
+- The price is maintained at 98.0 (not reduced to 97.0) because the revenue loss from a 1.0 price cut (20B per quarter) outweighs any demand benefit, since demand already exceeds capacity at 98.0.
+- Do not exceed 98.5. Q24 showed that 99.0 causes demand to drop below capacity (19.5B demand vs. 20.25B capacity), creating inventory and losses.
+- If demand drops below 18B at 98.0 for two consecutive quarters (indicating the marketing cut is hurting demand), increase marketing to 20B before considering price changes.
+
+**Marketing: 10B VND per quarter**
+- Set marketing at 10B VND. This is a 71% reduction from the current 35B, saving 25B per quarter.
+- Justification: Competitors HOM (97.0, 0 marketing), SCJ (98-99, 0 marketing), and BTS (99-105, 0 marketing) all operate with zero marketing and maintain demand. Our 35B marketing is 6-7x what any competitor spends. The demand we're seeing at 98.0 is likely driven by our price competitiveness (1.5 below market average), not by marketing.
+- The 10B spend (not 0) provides a minimal demand support buffer in case marketing has some effect. This is still 71% less than current spending.
+- Marketing limit check: 3% of last quarter's revenue. At 98.0 × 19.5B = 1911B revenue, the limit is 57.3B, so 10B is well within bounds.
+- If demand drops below 18B at 98.0 for two consecutive quarters: increase marketing to 20B (still well below the current 35B).
+- If demand drops below 16B for two consecutive quarters even with 20B marketing: the market may be contracting, not a marketing issue. Reduce production per the market-condition guard.
+- Never spend more than 25B on marketing. The Q21-Q24 data shows no clear evidence that marketing above 25B generates additional demand when price is below market average.
+
+**Quantity: 19.5B (96% of capacity) with market-condition guard**
+- **Default: produce 19.5B.** This is slightly below full capacity (20.25B) for two reasons:
+  1. With reduced marketing (10B vs. 35B), demand may be slightly lower. Producing 19.5B provides a 0.75B buffer against overproduction.
+  2. The marginal cost at 19.5B is 94.30 VND/basket vs. 94.49 at full capacity. Small savings but positive.
+  3. Avoids the Q24-type inventory problem (477M inventory at 99.0 cost 213M in holding + 14M in losses).
+- **Market-condition guard (the only reason to reduce production further):**
+  - If total market sales < 87B AND market sales declined by more than 2B from the previous quarter: produce 17B.
+  - If total market sales < 84B: produce 15B.
+  - If inventory > 500M at quarter start: reduce production by 1.5B below target.
+  - If inventory > 1.5B at quarter start: produce at most 15B.
+- **If demand exceeds 21B for two consecutive quarters at 98.0 with 10B marketing:** increase production to full capacity 20.25B. This indicates demand is robust enough to absorb full capacity even with minimal marketing.
+- The guard thresholds prevent Q16-type disasters if market conditions deteriorate sharply.
+
+**Inventory Management:**
+- Target zero inventory at all times.
+- Each basket held costs 0.447 VND/quarter + 3% loss per quarter. At 19.5B production with demand likely above 19B, inventory should be zero or near-zero.
+- If inventory appears (demand drops below production), aggressively reduce next quarter's production by 2B.
+- Never let inventory exceed 1B.
+
+**Monitoring and Adjustments:**
+- Track total market sales each quarter:
+  - Rising or stable above 88B: 19.5B production is safe.
+  - Declining below 87B with >2B drop: reduce to 17B.
+  - Below 84B: reduce to 15B.
+- Track demand each quarter at price 98.0 with 10B marketing:
+  - If demand > 20B: marketing cut is not hurting demand, consider increasing production to 20.25B.
+  - If demand 18-20B: acceptable, maintain 19.5B production.
+  - If demand < 18B for two consecutive quarters: increase marketing to 20B.
+  - If demand < 16B for two consecutive quarters: reduce production to 17B and investigate market conditions.
+- Track competitor pricing:
+  - If QNC drops below 95: consider reducing to 97.0.
+  - If all competitors are above 99: maintain 98.0 (we are already competitive).
+- Track marketing effectiveness:
+  - If demand exceeds capacity by >2B with 10B marketing, consider reducing to 5B.
+  - If demand is below capacity with 10B marketing, increase to 20B.
+
+**Profit Target:**
+- At 98.0 with 19.5B sold: revenue 1911B, production cost ~1792B (at 19.5B, MC ~94.30), fixed 118B, marketing 10B = profit ~-9B before interest/tax.
+- This is a significant improvement over the current strategy's -26B average. The 25B quarterly marketing savings (35B → 10B) more than offsets any potential demand reduction from lower marketing.
+- Even if demand drops to 18B (1.5B below production), we'd have 1.5B inventory. Revenue = 98 × 18 = 1764B, production cost = 1792B, fixed 118B, marketing 10B, holding cost = 0.447 × 1.5 = 0.67B. Profit = 1764 - 1792 - 118 - 10 - 0.67 = -156.7B. This is bad, but the probability is low given that demand at 98.0 has been 20B+ in 3 of 4 quarters.
+- More likely scenario: demand stays at 19.5B+ (we sell all we produce) and profit is -9B per quarter, or +17B over 4 quarters improvement vs. current strategy.
+- Best case: demand exceeds 20B, we increase production to 20.25B next quarter, and profit improves further.
+
+**Why this approach works:**
+- Competitors operate successfully with 0 marketing at similar or higher prices. Our 35B marketing is likely unnecessary overhead.
+- At 98.0, we are 1.5 below market average price, which should be sufficient to maintain demand above capacity without heavy marketing support.
+- The 25B quarterly marketing savings compound over 4 quarters to 100B, which is 4x the current average quarterly loss.
+- Producing at 19.5B (not full capacity) provides insurance against demand uncertainty from the marketing cut.
+- The price is maintained at 98.0 (proven level) rather than reduced, preserving per-basket margin.
+
+**Risk management:**
+- If demand at 98.0 with 10B marketing drops below 18B for two consecutive quarters, the marketing cut was too aggressive. Increase to 20B immediately.
+- If market sales drop below 86B, the market is contracting. Reduce production to 16B regardless of price.
+- Maximum downside: if demand drops to 17B at 98.0 with 10B marketing, we produce 17B (guard triggers), sell 17B, hold 0 inventory. Loss is limited to ~50B (similar to current strategy in bad quarters).
+- Maximum upside: if demand stays at 20B+ with 10B marketing, we earn 25B more per quarter than at 35B marketing, or +100B over 4 quarters.

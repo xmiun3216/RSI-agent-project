@@ -1,0 +1,52 @@
+**Price: 100**
+Price 100 is confirmed optimal across Q25-Q28. At 100, demand ranges 6.9-8.9B with average ~7.7B. Competitors cluster at 95-102. Price 100 captures maximum margin without destroying demand. Never go above 100 or below 98.
+
+**Quantity: 7,000,000,000 (baseline)**
+The critical lesson from Q28: producing 8.5B when demand was only 6.9B created 1.44B inventory and caused -130.8B loss. The cost of overproduction far exceeds any benefit from capturing upside demand.
+
+Demand is highly volatile: 8.07B (Q25), 6.94B (Q26), 8.95B (Q27), 6.89B (Q28). Average demand at price 100 is ~7.7B. Producing 7.0B means:
+- In low-demand quarters (~6.9B): sell 7.0B, build only ~100M inventory (manageable)
+- In high-demand quarters (~8.9B): sell 7.0B, miss ~1.9B demand but avoid catastrophic inventory
+- Expected profit: 7.0B × 100 - 7.0B × 91.4 - 70.8B = 700B - 640B - 70.8B = -10.8B operating loss, BUT with inventory drawdown from prior quarters, actual sales exceed production, adding pure-margin revenue
+
+Wait — let me recalculate. At 7.0B production, marginal cost = 87.95 + 5.00 × 7.0/10.16 = 87.95 + 3.44 = 91.39 VND. Total production cost = 7.0B × 91.39 = 639.7B. Revenue from 7.0B sold at 100 = 700B. Gross margin = 60.3B. Minus fixed cost 70.8B = -10.5B operating loss.
+
+This is worse than 7.5B production! At 7.5B: marginal cost = 87.95 + 3.69 = 91.64. Production cost = 7.5B × 91.64 = 687.3B. Revenue from 7.5B = 750B. Gross margin = 62.7B. Minus fixed 70.8B = -8.1B.
+
+The firm needs inventory drawdown to be profitable. Each basket sold from inventory generates ~100 VND pure revenue. The strategy must ensure we sell MORE than we produce by drawing down inventory.
+
+**Revised production strategy:**
+- Entering Q29 with 1.44B inventory: produce 6.5B. Total available = 6.5B + 1.44B = 7.94B. Expected demand ~7.7B. Sell ~7.7B. End inventory ~240M.
+- Q30: If inventory < 500M, produce 7.0B. Total available = 7.0B + 240M = 7.24B. Sell ~7.2B. End inventory ~0.
+- Q31 onward: Once inventory near zero, produce 7.5B baseline.
+
+**Production formula:**
+- If inventory > 1B: produce 6.0B
+- If inventory 500M-1B: produce 6.5B
+- If inventory < 500M: produce 7.0B
+- If inventory = 0 for 2+ consecutive quarters AND demand exceeded 8B in the last quarter: produce 7.5B
+- NEVER produce above 7.5B unless inventory has been zero for 3+ consecutive quarters
+- NEVER produce above 8.0B under any circumstance
+
+**Why 7.0B baseline instead of 7.5B:**
+Q28 proved that demand can drop to 6.9B unexpectedly. At 7.5B production with zero inventory, a 6.9B demand quarter creates 600M inventory. At 7.0B production, the same quarter creates only 100M inventory. The asymmetry is critical: overproduction by 600M costs ~264M in holding + 18M spoilage = ~282M, while the 600M unsold baskets represent 600M × 91.64 = 55B in wasted production cost. Underproduction by 600M only costs ~600M × (100 - 91.64) = 5B in lost margin. Overproduction is 11x more costly than underproduction.
+
+**Inventory drawdown protocol (critical for Q29):**
+The firm carries 1.44B inventory entering Q29. This MUST be cleared aggressively.
+- Q29: Produce 6.0B. Total available = 6.0B + 1.44B = 7.44B. Expected demand ~7.7B. Sell ~7.44B (slight unmet demand). End inventory ~0.
+- Q30: Produce 7.0B. Total available = 7.0B. Expected demand ~7.7B. Sell ~7.0B. End inventory ~0.
+- Q31: Produce 7.0B. Continue steady state.
+
+**Marketing: 0 VND**
+No measurable impact observed across all quarters. Competitors spend minimally. Zero marketing saves billions.
+
+**Monitoring:**
+1. Track inventory every quarter — if it exceeds 500M after one quarter of drawdown, cut production to 5.5B
+2. Track demand at price 100 — if it drops below 6.5B for two consecutive quarters, consider price 99
+3. If profit is positive for two consecutive quarters with inventory near zero, consider increasing to 7.5B
+4. Never go below price 98 — at 96 the firm is structurally unprofitable
+5. NEVER produce above 7.5B until inventory has been at zero for at least 3 consecutive quarters
+6. NEVER produce above 8.0B under any circumstance — Q28 proved this causes catastrophic losses
+
+**Why this fixes the biggest weakness:**
+Q28's -130.8B loss was caused by producing 8.5B when demand was only 6.9B. The 1.44B excess inventory cost: holding (1.44B × 0.44 = 634M) + spoilage (1.44B × 3% × 100 = 4.3B) + wasted production cost (1.44B × 92.1 = 132.6B) = ~137.5B in losses. By capping production at 7.0-7.5B and aggressively drawing down inventory, we avoid this catastrophe. The trade-off is slightly lower revenue in high-demand quarters, but the risk-adjusted return is far superior.

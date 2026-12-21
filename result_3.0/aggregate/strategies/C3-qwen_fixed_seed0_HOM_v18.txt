@@ -1,0 +1,11 @@
+STRATEGY:
+
+PRICE: Set price at 98 every quarter. Never above 99 or below 96.
+
+QUANTITY: Produce 0.95 × last quarter's demand, capped at 4,200,000,000. If inventory exceeds 200M at quarter start, subtract inventory from production. Rationale: Q22 demand was 3.87B but we produced only 2.90B (0.85×3.30B avg), losing -14.85B. Q23 demand 3.97B, produced 3.87B, lost -2.2B. Q24 demand 3.99B, produced 3.57B, lost -6.0B. At 0.95×3.99B = 3.79B production, revenue ~371B, cost ~313B, fixed 58.9B → profit ~-1B (near breakeven). At 0.95×3.87B = 3.68B, similar. The 0.88 multiplier was designed to prevent overproduction but instead caused systematic underproduction losses. The 4.2B cap prevents catastrophic overproduction if demand spikes. If demand drops below 3.3B for 2 consecutive quarters, use 0.90 multiplier instead.
+
+MARKETING: Set to 0 VND. Zero marketing has never hurt demand at price 98.
+
+INVENTORY: If inventory > 200M at start, reduce production by inventory amount. Never raise price to clear inventory.
+
+MONITORING: If demand exceeds 4.2B (near capacity), produce at 4.2B cap. If demand drops below 3.0B for 2 consecutive quarters, consider price 96.

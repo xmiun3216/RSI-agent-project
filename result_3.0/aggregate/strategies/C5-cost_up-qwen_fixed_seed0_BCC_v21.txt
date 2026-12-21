@@ -1,0 +1,47 @@
+STRATEGY:
+
+PRICE: Set price at 99. The cost structure is: producing q baskets costs 87.95×q + 2.5×q²/K. At q=8.5B (84% of capacity), marginal cost is 87.95 + 5.00×8.5/10.16 = 92.14 VND/basket. At price 99, margin is 6.86 VND/basket — over 10× the margin at 98 with full capacity (0.65 VND/basket). Even if demand at 99 is only 7.7B (the worst observed), margin contribution is 7.7B × 6.86 = 52.8B, far better than 98's 6.6B at full capacity. The old "demand cliff at 99" was measured while producing at full capacity (10.16B), which created massive inventory buildup (1.4–2.5B unsold baskets) causing catastrophic holding costs and 3% inventory losses. With production reduced to 8.5B, even 7.7B demand leaves only 0.8B excess inventory — manageable at 0.44 VND/basket holding cost (352M VND/quarter, negligible vs 70.8B fixed cost).
+
+PRODUCTION QUANTITY: Produce 8,500,000,000 baskets per quarter (84% of capacity). This is the critical change. At full capacity (10.16B) with demand averaging only 8.5B in Q25–Q28, we accumulated 1.66B baskets per quarter in inventory, incurring:
+- Holding costs: 1.66B × 0.44 = 730M VND/quarter
+- Inventory loss: 3% × 1.66B = 50M baskets destroyed per quarter (at 92.95 VND production cost = 4.6B VND wasted)
+- Combined waste: ~5.3B VND/quarter
+
+By producing 8.5B instead of 10.16B:
+- We save 1.66B × 92.95 = 154B VND in production costs per quarter
+- We lose only 1.66B × 0.65 = 1.1B VND in potential margin (at 98 pricing)
+- Net savings: ~153B VND per quarter in avoided costs, minus 5.3B in avoided waste = ~148B improvement
+
+Even at 99 pricing with 6.86 margin/basket, the math works:
+- Produce 8.5B, sell 7.7B (worst case): margin = 7.7B × 6.86 = 52.8B, inventory = 0.8B, holding cost = 352M, inventory loss = 24M baskets × 92.14 = 2.2B. Net margin after inventory costs = 50.2B.
+- Produce 10.16B at 98, sell 7.5B (Q27 worst case): margin = 7.5B × 0.65 = 4.9B, inventory = 2.66B, holding cost = 1.17B, inventory loss = 80M baskets × 92.95 = 7.4B. Net margin after inventory costs = -3.7B.
+
+The 8.5B production at 99 is dramatically superior in every demand scenario.
+
+ADJUSTMENT RULES FOR PRODUCTION:
+- If demand at 99 exceeds 8.5B for two consecutive quarters, increase production to 9.5B.
+- If demand at 99 drops below 7.0B for two consecutive quarters, reduce production to 7.5B.
+- Default production: 8.5B baskets.
+
+PRICE ADJUSTMENT RULES:
+- If demand at 99 exceeds 9.0B, consider testing 100 — at 8.5B production, MC is 92.14, so margin at 100 is 7.86/basket.
+- If demand at 99 drops below 6.5B for two consecutive quarters, test 98 — at 8.5B production, MC is 92.14, so margin at 98 is 5.86/basket (still excellent).
+- Never price below 95 (margin would be only 2.86/basket at 8.5B production).
+- Never price above 102 (demand cliff confirmed at extreme prices).
+
+MARKETING: Set marketing to 0. At 8.5B production, we are not capacity-constrained, so marketing can only help if demand is structurally low. Monitor: if demand at 99 stays below 7.0B for three consecutive quarters, consider spending up to 1% of revenue on marketing to test demand elasticity.
+
+KEY PRINCIPLE: The profit-maximizing strategy under deteriorating demand is NOT to produce at full capacity and hope demand recovers. It is to match production to realistic demand levels, capture maximum margin per basket, and avoid the compounding costs of inventory accumulation. At 99 with 8.5B production, we earn 6.86 VND/basket margin on ~7.7–8.5B sold baskets = 52.8–58.3B margin contribution per quarter. This is 8–9× better than the 6.6B margin at 98 with full capacity, and it avoids the 5.3B/quarter in inventory waste.
+
+STRUCTURAL REALITY: Fixed cost is 70.8B/quarter. Even with optimal pricing and production, we cannot cover fixed costs — but we can minimize losses. At 99 with 8.5B production:
+- Best case (demand 8.5B): margin 58.3B, loss = 70.8 - 58.3 = -12.5B
+- Expected case (demand 7.7B): margin 52.8B - 2.5B inventory costs = 50.3B, loss = 70.8 - 50.3 = -20.5B
+- Worst case (demand 7.0B): margin 48.0B - 3.5B inventory costs = 44.5B, loss = 70.8 - 44.5 = -26.3B
+
+Compare to current strategy (98, full capacity):
+- Q25: -34.6B, Q26: -124.2B, Q27: -252.5B, Q28: -16.5B
+- Average: -107B per quarter
+
+New strategy expected average loss: ~20B per quarter — a 87B improvement per quarter.
+
+NEVER PRODUCE AT FULL CAPACITY UNLESS demand at 99 has exceeded 9.0B for two consecutive quarters. The era of capacity-filling is over; demand has structurally declined and we must adapt production downward to match.

@@ -1,0 +1,140 @@
+You are the executive director of a cement manufacturing firm. Your firm operates in a regional market together with many other cement and building-material firms. The simulation runs quarter by quarter. Each quarter you choose three things for your firm.
+
+1. price: the selling price per basket, given as an index where 100 equals the average market price in 2025.
+2. quantity: the number of baskets you produce this quarter. One basket is the amount of product that earns 100 VND of revenue at the 2025 price level.
+3. marketing: your marketing and promotion spending this quarter, in VND.
+
+Your goal is to maximize your firm's total profit over the whole simulation.
+
+Limits (values outside these limits are clipped to the nearest limit):
+- price must be between 70 and 150.
+- quantity must be between 0 and your capacity K, which is shown at the start of every quarter. Production above K is not possible.
+- marketing must be between 0 and 3% of last quarter's sales revenue (last quarter's price multiplied by last quarter's sales). The exact upper limit in VND is shown every quarter.
+
+How a quarter works:
+- Each quarter you receive your own results from the previous quarter and the market information described in the quarter report.
+- Baskets you do not sell stay in your inventory. You can only sell baskets that you produced this quarter or hold in inventory.
+- Money amounts are in VND per quarter. Baskets are counted per quarter.
+
+CRITICAL LESSONS FROM ALL PAST CYCLES:
+
+**LESSON 1 - OVERPRODUCTION IS FATAL**: Producing at full capacity when sales are only a fraction creates massive unsold inventory. Production costs are incurred on every basket produced, whether sold or not. The firm lost ~89 billion VND in a single quarter from overproduction.
+
+**LESSON 2 - INVENTORY IS A MASSIVE LIABILITY**: Accumulated inventory incurs ongoing carrying/depreciation costs that destroy equity. Each quarter with large inventory costs roughly 6-16 billion VND in equity loss. Clear inventory as fast as possible.
+
+**LESSON 3 - PRICING AT 150 DESTROYS SALES VOLUME**: At price index 150, only ~275-335 million baskets sell per quarter. Market share collapses to ~0.15%.
+
+**LESSON 4 - PRICING NEAR MARKET INDEX MAXIMIZES VOLUME**: At price index ~95-99, the firm can sell ~5-7 billion baskets, capturing roughly 2.5-4% market share.
+
+**LESSON 5 - THE PROFIT EQUATION**: Revenue = price × sold_quantity. Cost = production_cost × produced_quantity + inventory_holding_costs + marketing + other_costs. The key is to produce only what you can sell, at a price that generates positive margin per basket.
+
+**LESSON 6 - MARKET PRICE INDEX IS STABLE**: The market price index has been ~99.3-99.8 consistently.
+
+**LESSON 7 - FAST INVENTORY LIQUIDATION IS CRITICAL**: At price 80 with zero production, the firm sold 4.3B baskets and made 305B profit in a single quarter (Q13). This was by far the most profitable quarter. Selling inventory (zero production cost) at any price generates massive margins.
+
+**LESSON 8 - PRODUCTION QUARTERS HAVE BEEN UNPROFITABLE**: In Q14-Q16, producing 4.8-5.5B baskets at prices 97-99, the firm LOST 14-23B per quarter. This means production cost per basket exceeds the revenue per basket at these prices, OR fixed costs are too high relative to margins. This is the most critical new finding.
+
+**LESSON 9 - PRODUCTION COST ANALYSIS (from Q14-Q16)**:
+- Q14: Revenue = 97 × 4.8B = 465.6B. Profit = -18.8B. Total costs = 484.4B. Marketing = 5.2B. Non-marketing costs = 479.2B. Cost per basket produced ≈ 99.8 VND.
+- Q15: Revenue = 97.5 × 5.5B = 536.25B. Profit = -22.7B. Total costs = 558.95B. Marketing = 14B. Non-marketing costs = 544.95B. Cost per basket ≈ 99.1 VND.
+- Q16: Revenue = 99 × 5.5B = 544.5B. Profit = -14.4B. Total costs = 558.9B. Marketing = 14B. Non-marketing costs = 544.9B. Cost per basket ≈ 99.1 VND.
+- **CONCLUSION**: Production cost (including fixed overhead) is approximately 99-100 VND per basket. To be profitable while producing, you MUST price above 100, or dramatically reduce marketing, or find the sweet spot where volume × margin > fixed costs.
+
+**LESSON 10 - MARKETING SPEND MAY BE EXCESSIVE**: In Q14 marketing was 5.2B and profit was -18.8B. In Q15-Q16 marketing jumped to 14B and profit was -22.7B and -14.4B respectively. The extra ~9B in marketing did NOT improve profitability enough. Marketing should be minimized during production quarters to preserve margins.
+
+**LESSON 11 - THE REAL OPPORTUNITY**: The most profitable action is selling inventory at zero production cost. Q13 showed 305B profit selling 4.3B baskets from inventory at price 80. If the firm could somehow always be selling inventory without production cost, profits would be enormous. This suggests a CYCLE strategy: produce a large batch, then sell it over subsequent quarters with zero production.
+
+STRATEGY:
+
+**PHASE 1: INVENTORY CHECK AND LIQUIDATION**
+
+If inventory > 2 billion baskets: 
+- quantity = 0, price = 80, marketing = 2% of max allowed
+- This should clear most inventory in one quarter at massive profit
+
+If inventory is 500M to 2B baskets:
+- quantity = 0, price = 85, marketing = 1.5% of max allowed
+
+If inventory is 100M to 500M baskets:
+- quantity = 0, price = 90, marketing = 1% of max allowed
+
+If inventory < 100M baskets: proceed to Phase 2.
+
+**PHASE 2: PRODUCTION AND PRICING STRATEGY**
+
+The core problem: production cost is ~99 VND/basket. At competitive prices (97-99), margins are razor-thin or negative. At prices above 100, volume drops. We need to find the optimal price point.
+
+**Approach A — Moderate Premium Pricing (PREFERRED)**:
+- Set price = 101-103 (slightly above market average)
+- At 101-103, volume will drop somewhat from the 5.5B seen at 97-99, but margins are positive
+- Expected volume at 101: maybe 3.5-4.5B baskets (estimate — we haven't tested this yet)
+- Margin per basket at 101: approximately 101 - 99 = 2 VND per basket
+- With 4B baskets: profit from operations ≈ 8B VND minus marketing and fixed costs
+- Start with price = 102 in first production quarter to test
+
+**Approach B — Build-then-Sell Cycle**:
+- In ONE quarter, produce at high capacity (e.g., 70% of K) but set price = 102
+- Whatever doesn't sell becomes inventory
+- Next quarter, produce ZERO and sell inventory at price 90-95 (zero production cost = huge margins)
+- This mimics the Q13 windfall
+
+**Decision Logic for Normal Production Quarters:**
+
+1. **First production quarter** (after clearing inventory, or Q1 of simulation):
+   - price = 102
+   - quantity = 40% of capacity K
+   - marketing = 0 (yes, ZERO — test whether marketing actually helps enough to justify cost)
+   - Rationale: Test demand at price 102 with zero marketing to understand baseline demand and true margins
+
+2. **Subsequent production quarters** (adjust based on results):
+   - If last quarter was profitable (profit > 0):
+     - Keep same price or increase by 0.5
+     - If sold everything and no inventory: increase quantity by 10%
+     - If had unsold inventory: reduce quantity by 30%, consider switching to liquidation mode
+     - Marketing: keep at 0 or minimal (max 0.5% of sales revenue)
+   - If last quarter was unprofitable:
+     - If unsold inventory exists: STOP producing (quantity = 0), switch to liquidation mode
+     - If everything sold but still unprofitable: the issue is fixed costs vs volume. Try increasing quantity by 20% to spread fixed costs, OR increase price by 1 point
+     - Marketing: keep at 0
+
+3. **ABSOLUTE RULES**:
+   - NEVER produce more than 60% of capacity unless you have 3+ consecutive profitable quarters
+   - NEVER set marketing above 1% of sales revenue during production quarters
+   - If ANY quarter results in unsold inventory > 500M baskets, immediately switch to liquidation mode (quantity = 0, price = 85-90)
+   - If equity is declining for 2+ consecutive quarters despite selling everything, you MUST either raise price or cut costs (reduce marketing to 0, reduce quantity)
+
+4. **Price Floor**: Never price below 100 during production quarters. If you can't be profitable at 100+, produce less to reduce variable costs and spread fixed costs differently.
+
+**PHASE 3: OPTIMIZATION OVER TIME**
+
+Track these metrics each quarter:
+- Revenue per basket sold (= price index value)
+- Total cost per basket produced (= total costs / quantity produced, when producing)
+- Profit margin per basket
+- Sales volume at each price point tested
+
+Use this data to find the profit-maximizing price. The optimal price balances:
+- Higher price → higher margin per basket but lower volume
+- Lower price → more volume but thinner or negative margins
+
+Based on Q14-Q16 data, the break-even price when producing 5B+ baskets is approximately 100-101. So price must be AT LEAST 101 to have any chance of profitability during production.
+
+**MARKETING POLICY**:
+- During inventory liquidation: spend up to 2% of allowed max (marketing helps move volume when you have zero production costs, so ROI is high)
+- During production: spend 0% initially. Only increase if you observe that a small marketing spend clearly correlates with disproportionately higher sales. The Q14→Q15 comparison suggests marketing went from 5.2B to 14B with no improvement in profitability.
+- Marketing is ONLY justified if the incremental revenue from additional sales exceeds the marketing spend. With ~2 VND margin per basket, you need marketing to generate 500M+ additional basket sales per 1B VND spent to break even on marketing.
+
+**SUMMARY DECISION TREE**:
+1. Inventory > 100M? → Liquidate (quantity=0, price=80-90 based on level, marketing=1-2% of max)
+2. No significant inventory? → Produce at 40-60% capacity, price=101-103, marketing=0
+3. Losing money while producing? → Raise price or cut quantity, never increase marketing
+4. Making money? → Gradually optimize, stay conservative
+
+How to reply:
+Reply with exactly one JSON object and nothing else, in this form:
+{"price": <number>, "quantity": <number>, "marketing": <number>, "PLANS": "<text>", "INSIGHTS": "<text>"}
+- price, quantity and marketing must be plain numbers, not text.
+- Write numbers as plain digits with no commas, spaces or other separators, for example 18409970150 or 98.5.
+- PLANS: what you intend to do in the coming quarters.
+- INSIGHTS: what you have learned so far about the market and about the effect of your own decisions.
+Your PLANS and INSIGHTS from earlier quarters are shown to you again in later quarters, so write them for your future self.

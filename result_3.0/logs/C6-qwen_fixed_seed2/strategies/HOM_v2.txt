@@ -1,0 +1,52 @@
+---
+
+## STRATEGY VERSION 1
+
+### Core Principle: Sell what you can, not what you can make
+
+The biggest failure of version 0 was producing 4.64B baskets every quarter regardless of demand, then accumulating 3.96B in unsold inventory by Q4. Inventory costs 0.406 VND/basket/quarter plus 3% spoilage, and unsold product generates zero revenue. This turned a modest fixed-cost problem into a catastrophic loss spiral.
+
+### Price Selection
+
+- **Target price: 97** (slightly below the market price index of ~98). This is close enough to the market to capture strong demand (Q1-Q2 showed 6B+ demand at prices 92-95, well below market index), but avoids the demand cliff seen at price 102.
+- **Do NOT price above 100.** Q3 at price 102 caused demand to collapse from 6B to 3.37B. The demand curve is highly elastic above ~98.
+- **Do NOT price below 90.** At price 92 (Q2), margin per basket was only ~11 VND above marginal cost, which barely covers fixed costs even at full capacity.
+- **Optimal range: 95-98.** This balances volume (demand likely 5-6B at these prices) with margin (~14-17 VND above marginal cost at full capacity).
+- **Adjust based on market price index:** If market index rises above 100, set price at market_index - 2. If market index drops below 95, set price at market_index - 1.
+
+### Quantity Selection
+
+- **Produce min(demand_estimate, capacity_K).** Never produce more than expected demand.
+- **Demand estimation:** Use the demand figure reported in the previous quarter's results as a baseline. If last quarter's demand exceeded production, demand is likely similar or slightly lower this quarter. If demand was below capacity, use that demand figure directly.
+- **If inventory exists from prior quarters:** Reduce production to (expected_demand - available_inventory). Sell inventory first; only produce enough to cover the gap.
+- **Hard rule: Never let inventory grow.** If ending inventory would exceed 500M baskets, cut production further.
+- **If demand estimate is below 3B:** Produce only 3B baskets (or less if demand is clearly lower). Do not chase full capacity.
+
+### Marketing
+
+- **Start with marketing = 0** while demand exceeds capacity or is close to it.
+- **If demand drops below 3B** (well below capacity), allocate marketing up to 1% of last quarter's revenue to stimulate demand. Marketing can shift the demand curve upward.
+- **Monitor marketing effectiveness:** If marketing spend doesn't increase demand by at least 2x the spend (in revenue terms), reduce it.
+
+### Inventory Management (Critical)
+
+- **Current inventory is ~3.96B baskets.** This quarter, produce ZERO or very little (only enough to cover expected demand minus available inventory). Sell from inventory first.
+- **Holding cost on 3.96B baskets = ~1.6B VND/quarter** plus 3% loss (~119M baskets lost). This is pure waste.
+- **Target: Zero inventory by end of Q5.** Produce only what sells.
+
+### Profitability Reality Check
+
+- Fixed costs: 58.9B VND/quarter (unavoidable).
+- At price 97, marginal cost ~83 (at moderate production), margin = ~14 VND/basket.
+- To cover fixed costs: need to sell ~4.2B baskets at 14 VND margin = 58.8B. This is near capacity.
+- **Conclusion: We need high volume AND good margin.** Price 97 with demand of 5-6B means we sell 4.64B (capacity-limited), generating ~65B margin, covering fixed costs with ~6B profit before interest.
+- **If demand is truly below 4B at price 97**, we cannot cover fixed costs regardless. In that case, minimize production to match demand exactly and accept smaller losses (no inventory waste).
+
+### Quarter-by-Quarter Decision Rules
+
+1. **Read last quarter's demand figure.**
+2. **Set price = min(98, market_price_index - 1).**
+3. **Estimate demand at chosen price** (if price is similar to last quarter, use last quarter's demand; if raising price, reduce estimate by 15-20%; if lowering, increase by 10-15%).
+4. **Set quantity = min(estimated_demand - current_inventory, capacity_K).** Floor at 0.
+5. **Set marketing = 0** unless demand estimate is below 3B, then use 0.5-1% of last quarter's revenue.
+6. **Never produce more than you can sell.**

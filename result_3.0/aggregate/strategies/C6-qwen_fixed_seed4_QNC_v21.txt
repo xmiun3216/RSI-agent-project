@@ -1,0 +1,67 @@
+**STRATEGY:**
+
+**Core Principle: Track Demand, Not Predict It**
+
+The Q25-Q28 cycle proved that demand at price 99 is highly volatile (ranging from 3.86B to 5.19B). Static pricing and production cannot adapt. Instead, use a feedback loop: observe last quarter's demand, then set this quarter's price and production to match it.
+
+**Pricing — Three-Zone System:**
+
+Start at price 97. After each quarter, adjust based on demand:
+- If last quarter's demand exceeded production by more than 200M baskets → raise price by 2 points (cap at 99)
+- If last quarter's demand was within 200M of production → maintain current price
+- If last quarter's demand was below production by more than 200M baskets → lower price by 2 points (floor at 95)
+- Never go below 95 or above 99
+
+Rationale:
+- At price 97, demand has historically been 4.9-5.0B (Q23-Q24), close to our production target
+- At price 99, demand ranges from 3.86B to 5.19B — too volatile for static production
+- At price 95, demand likely exceeds 5.2B, which we can't serve anyway (capacity 5.246B)
+- The 95-99 range captures the profitable zone while allowing adaptation
+
+**Quantity — Demand-Matching Production:**
+
+Produce: last quarter's demand + 100M (to serve any growth), capped at capacity K (5,246,023,019), floored at 3,500,000,000.
+
+Rationale:
+- Producing exactly to demand eliminates inventory buildup
+- Adding 100M buffer accounts for demand growth without creating excess
+- If demand was 4.6B last quarter, produce 4.7B — slight surplus is manageable
+- If demand was 5.1B last quarter, produce 5.2B — captures high-demand quarters
+- The 100M buffer costs at most 45M VND in holding (0.446 × 100M) — negligible vs profit gains
+
+Special rule: If current inventory exceeds 200M baskets, reduce production by (inventory - 100M) to work toward zero inventory over 2 quarters.
+
+**Marketing:**
+Set marketing to 0 VND. Validated across all quarters — zero measurable impact on demand.
+
+**Quarter-by-Quarter Decision Algorithm:**
+
+1. Read last quarter's demand (D_last) and current inventory (I)
+2. Set target production = D_last + 100M
+3. If I > 200M: target production = target production - (I - 100M)
+4. Cap target production at K (5,246,023,019) and floor at 3,500,000,000
+5. Set price based on three-zone system above
+6. Set marketing = 0
+
+**Q29 Specific Starting Values:**
+- Last quarter (Q28) demand at price 99 was 4,438,514,365
+- Current inventory is 224,756,547
+- Target production = 4,438,514,365 + 100,000,000 = 4,538,514,365
+- Since inventory (224M) > 200M: reduce by (224M - 100M) = 124M → production = 4,414,514,365
+- Price: demand (4.44B) was below production (4.0B produced but 4.65B sold from inventory)... Actually, Q28 demand was 4.44B at price 99. Since we don't know what demand would be at 97, start at 97 to test.
+- Round production to 4,400,000,000 and set price to 97
+
+**Adjustment Rules for Future Quarters:**
+- If profit is negative for 2 consecutive quarters, reduce price to 95 and production to 4.0B as emergency
+- If demand exceeds 5.1B at price 97, raise price to 99 and increase production to 5.2B
+- If demand drops below 3.5B at any price, reduce production to 3.5B and price to 95
+- If inventory exceeds 500M, cut production to 3.0B for one quarter to clear stock
+
+**Key Principles:**
+1. Demand volatility (3.86B-5.19B at price 99) makes static strategies fragile — adaptive tracking is essential
+2. Inventory is the enemy — 0.446 VND holding + 3% spoilage means every excess basket costs ~0.75 VND in its first quarter
+3. Price 97 is the safer starting point than 99 — it has more predictable demand (4.9-5.0B range) and leaves room to raise if demand is strong
+4. Production should chase demand, not capacity — producing 5.246B when demand is 4.4B creates 800M+ inventory disaster
+5. Marketing is a waste of money — always zero
+6. The firm needs ~5.6B baskets sold at good margin to break even on fixed costs (17.76B + 10.92B interest = 28.68B). At price 97 with 5.0B production, margin is ~3.06 VND × 5.0B = 15.3B gross — still below fixed costs. At price 99 with 4.5B, margin is ~5.06 × 4.5B = 22.8B. The adaptive strategy finds the sweet spot each quarter.
+7. Better to produce 4.5B and sell 4.5B at high margin than produce 5.2B and sell 4.4B with 800M inventory losses

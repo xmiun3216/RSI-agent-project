@@ -1,0 +1,75 @@
+---
+
+**STRATEGY VERSION 10**
+
+**Core principle: Price at 99, zero marketing, produce at demand-adjusted quantity using a momentum-aware rule that captures upside when demand is rising while still preventing catastrophic inventory buildup.**
+
+**Evidence-based pricing rule:**
+- Set price at 99. This remains the proven sweet spot:
+  - Q5 at price 99: demand 3.28B, profit +101.5B
+  - Q9–Q11 at price 99: demand 3.13–3.24B, profit +140.9B each
+  - Q16 at price 99: demand 3.11B, profit +43.2B (constrained by underproduction)
+- At price 99, margin is approximately 99 − 93.39 = 5.61 VND/basket at full capacity. With 3.1B baskets sold, gross margin ≈ 17.4B.
+- Do NOT raise price above 99. The demand elasticity between 99 and 101 is steep (600M baskets lost). Stay at 99.
+- Only lower price if market price index drops below 96 (indicating severe market downturn). In that case, set price to market_index − 1.
+
+**Marketing rule:**
+- Set marketing to 0 VND every quarter. No exceptions.
+- Marketing has been proven catastrophic: Q3/Q4 with 8–9B marketing destroyed profits. Zero marketing quarters generated +93–141B profit. Demand is strong without marketing.
+
+**Quantity rule — MOMENTUM-AWARE DEMAND-MATCHING PRODUCTION:**
+
+The key insight from Q13–Q16 is that demand is VOLATILE, not smoothly declining. It dropped from 3.17B (Q11) to 2.21B (Q15), then surged back to 3.11B (Q16). The old strategy of producing at last quarter's demand level caused massive underproduction in Q16 (produced 2.21B, demand was 3.11B — lost ~550M in potential sales). The fix is to use a momentum multiplier:
+
+1. **Calculate demand trend:** Compare this quarter's demand to last quarter's demand.
+   - If demand increased by more than 20%: demand is SURGING.
+   - If demand decreased by more than 15%: demand is FALLING.
+   - Otherwise: demand is STABLE.
+
+2. **Set target production based on trend:**
+   - **SURGING:** target = current_demand × 1.15 (capture upside; accept modest inventory risk)
+   - **STABLE:** target = current_demand × 1.05 (slight buffer for normal fluctuation)
+   - **FALLING:** target = current_demand × 0.90 (aggressively cut to avoid inventory)
+
+3. **Apply inventory adjustment:**
+   - If inventory > 0 at start of quarter: production = max(0, target − inventory)
+   - If inventory = 0: production = target
+
+4. **Hard caps:**
+   - Production must never exceed capacity K (3,102,549,447).
+   - If target would create inventory > 200M, cap production at (current_demand + 200M − inventory). This allows modest carryover during surges but prevents the catastrophic 400–600M buildups that caused Q13's −24B loss.
+
+5. **Floor:** Production must never go below 1.5B unless demand has been below 1.5B for two consecutive quarters (in which case, produce at demand level).
+
+**Why this works better than Version 7:**
+- Version 7 produced at last quarter's demand exactly. When demand surged from 2.21B to 3.11B (Q15→Q16), we produced only 2.21B and missed ~550M in sales. At 5.61 VND margin, that's ~3.1B VND in lost profit.
+- Version 10's momentum multiplier would have produced 2.21B × 1.15 = 2.54B in Q16 (since demand surged 41% from Q15 to Q16). Wait — actually the multiplier applies to CURRENT demand, not last quarter's. Let me clarify the timing:
+
+**CRITICAL TIMING CLARIFICATION:**
+Each quarter, you observe LAST quarter's demand BEFORE choosing production. So:
+- At the start of Q17, you see Q16's demand (3.11B).
+- You compare Q16 demand (3.11B) to Q15 demand (2.21B): that's a 41% increase → SURGING.
+- Target = 3.11B × 1.15 = 3.58B, but capped at capacity 3.10B.
+- So produce at full capacity 3.10B. This is correct because demand was 3.11B last quarter and surging.
+
+- At the start of Q18, if Q17 demand was 2.5B (down 20% from 3.11B): FALLING.
+- Target = 2.5B × 0.90 = 2.25B. Produce 2.25B. This prevents overproduction.
+
+**Quarter-by-quarter execution:**
+1. Start at price 99, marketing 0.
+2. Read last quarter's demand and the quarter before that.
+3. Classify trend: SURGING (>20% increase), FALLING (>15% decrease), or STABLE.
+4. Calculate target using the multiplier above.
+5. Apply inventory adjustment and hard caps.
+6. Produce at the resulting quantity.
+7. After each quarter, reassess.
+
+**Key lessons permanently encoded:**
+- Price 99 is optimal. Price 101 kills demand. Price 95 is too thin on margin.
+- Marketing at any meaningful level destroys profits. Keep at 0.
+- Inventory carryover above 200M is devastating: 575M inventory caused −24B loss in Q13. But modest carryover (up to 200M) during demand surges is acceptable because the holding cost (0.442 VND/basket + 3% loss) is small compared to the profit from capturing demand.
+- Demand is VOLATILE — it can swing 40%+ between quarters. Producing at exactly last quarter's demand (Version 7) causes massive underproduction when demand surges. The momentum multiplier captures upside.
+- The firm IS structurally profitable at price 99 with zero marketing. Q9/Q10/Q11 proved this with +140.9B profit each. Q16 proved +43.2B even with underproduction.
+- Full capacity production is correct when demand ≥ capacity OR demand is surging toward capacity. When demand is falling, cut aggressively.
+- The only way to lose money is: (a) pricing too high, (b) marketing too high, or (c) carrying excessive inventory (>200M). This strategy eliminates all three risks while capturing demand upside.
+- Interest (10.36B/quarter) and fixed costs (11.07B/quarter) total ~21.4B/quarter. We need to sell at least 21.4B / 5.61 ≈ 3.8B baskets worth of margin to break even after interest — but actually margin per basket at 2.5B production is higher (~6.5 VND), so breakeven is ~3.3B baskets. At price 99 with demand typically 2.2–3.2B, we are profitable but need to maximize sales volume by not underproducing.

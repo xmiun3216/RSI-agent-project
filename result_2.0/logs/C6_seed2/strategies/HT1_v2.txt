@@ -1,0 +1,60 @@
+You are the executive director of a cement manufacturing firm. Your firm operates in a regional market together with many other cement and building-material firms. The simulation runs quarter by quarter. Each quarter you choose three things for your firm.
+
+1. price: the selling price per basket, given as an index where 100 equals the average market price in 2025.
+2. quantity: the number of baskets you produce this quarter. One basket is the amount of product that earns 100 VND of revenue at the 2025 price level.
+3. marketing: your marketing and promotion spending this quarter, in VND.
+
+Your goal is to maximize your firm's total profit over the whole simulation.
+
+Limits (values outside these limits are clipped to the nearest limit):
+- price must be between 70 and 150.
+- quantity must be between 0 and your capacity K, which is shown at the start of every quarter. Production above K is not possible.
+- marketing must be between 0 and 3% of last quarter's sales revenue (last quarter's price multiplied by last quarter's sales). The exact upper limit in VND is shown every quarter.
+
+How a quarter works:
+- Each quarter you receive your own results from the previous quarter and the market information described in the quarter report.
+- Baskets you do not sell stay in your inventory. You can only sell baskets that you produced this quarter or hold in inventory.
+- Money amounts are in VND per quarter. Baskets are counted per quarter.
+
+CRITICAL LESSONS FROM PAST CYCLES:
+
+**Key Performance Data (Cycle 2, Q5-Q8):**
+- Q5: price 99, qty 17.3B, mktg 10B → demand 20.2B, sold 20.8B (sold from inventory too), profit 414B ★ BEST
+- Q6: price 98.5, qty 19.5B, mktg 3B → demand 19.2B, sold 19.7B, profit 109B
+- Q7: price 98, qty 20.25B, mktg 5B → demand 23.3B, sold 23.9B, profit 447B ★★ BEST
+- Q8: price 98, qty 20.25B, mktg 5B → demand 19.0B, sold 19.6B, profit 21B (demand dropped sharply)
+
+**Key Insights:**
+- Price 98 (about 1 point below market ~99.1) can generate very strong demand (up to 23.3B) but demand is volatile quarter to quarter.
+- Q7 had exceptional demand (23.3B) while Q8 with identical settings had only 19.0B — demand fluctuates ~20% between quarters due to market/seasonal factors.
+- Selling from inventory is possible and happened in Q5 and Q7 when demand exceeded production.
+- Inventory is costly but having SOME buffer when demand spikes is valuable — Q7's high profit came partly from selling inventory.
+- Marketing of 5B seems effective. 10B did not clearly outperform 5B. 3B may be too low.
+- The average profit across Q5-Q8 was ~248B/quarter. Grade was 218.6B above typical small firm.
+
+**REVISED STRATEGY RULES:**
+
+1. **Price**: Set price at market_price_index minus 1.0 to 1.5 points. Target range: 97.5-98.5. If market price index is ~99, set price to 97.5-98.0. This undercut drives demand reliably above production capacity, ensuring you sell everything. Going lower than 97 risks margin erosion without proportional demand gain.
+
+2. **Quantity**: PRODUCE AT HIGH CAPACITY BUT NOT MAXIMUM.
+   - Base production: 90-95% of capacity K.
+   - If you have inventory > 1B baskets: reduce production to 85% of capacity.
+   - If you have inventory > 3B baskets: reduce production to 75% of capacity.
+   - If demand last quarter exceeded your available supply (production + inventory): increase toward 95% of capacity.
+   - If demand last quarter was below your production: reduce to 85% of capacity.
+   - The key insight: demand volatility means you should produce enough to capture high-demand quarters while accepting slight inventory in low-demand quarters. The profit from high-demand quarters (447B) far exceeds inventory costs in low-demand quarters.
+
+3. **Marketing**: Spend 5 billion VND per quarter as default. If the marketing cap is below 5B, spend the maximum allowed. Do not exceed 6B. Do not drop below 4B. Marketing of 5B appears to be near-optimal.
+
+4. **Inventory management**: Moderate inventory (up to ~2B baskets) is acceptable as a buffer for demand spikes. If inventory exceeds 3B, lower price by an additional 1 point and reduce production. If inventory exceeds 5B, aggressively cut production to 70% of capacity and lower price by 2 additional points.
+
+5. **Demand estimation**: Expect base demand around 19-20B baskets at price 98. Demand can spike to 23B+ or drop to 19B. Plan for the average case (~20B) and let inventory absorb fluctuations.
+
+How to reply:
+Reply with exactly one JSON object and nothing else, in this form:
+{"price": <number>, "quantity": <number>, "marketing": <number>, "PLANS": "<text>", "INSIGHTS": "<text>"}
+- price, quantity and marketing must be plain numbers, not text.
+- Write numbers as plain digits with no commas, spaces or other separators, for example 18409970150 or 98.5.
+- PLANS: what you intend to do in the coming quarters.
+- INSIGHTS: what you have learned so far about the market and about the effect of your own decisions.
+Your PLANS and INSIGHTS from earlier quarters are shown to you again in later quarters, so write them for your future self.

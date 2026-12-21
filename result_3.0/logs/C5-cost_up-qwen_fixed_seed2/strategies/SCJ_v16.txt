@@ -1,0 +1,31 @@
+STRATEGY:
+
+**Price:** Set price at 99.00. At 99, demand has averaged 3.08B across Q16, Q22, and Q23 — well above capacity in two of three quarters. The 1 VND margin sacrifice versus 100 is more than offset by 200-400M additional baskets sold. Competitors cluster at 99-102, and at 99 we are the lowest-priced major firm, which supports demand. Do not raise to 100 — the demand volatility at 100 (ranging 2.72B-3.40B) makes full-capacity production catastrophic. Do not lower below 99 — at 97 in Q24, demand was 3.36B but we only sold 2.59B due to low production, and the margin sacrifice is unnecessary.
+
+**Quantity:** Produce the minimum of capacity K and last quarter's observed demand. This is the critical improvement over version 14.
+
+Rationale: Producing at full capacity (3.103B) has caused massive losses in Q21 (-27.2B) and Q23 (-19.8B) because demand fell below capacity, leaving 200-300M unsold baskets that incur holding costs (0.464 VND/basket) and 3% spoilage. Meanwhile, producing at 99 with demand-matching has generated strong profits (Q22: +28.2B at 2.72B production; Q24: +12.5B at 2.4B production).
+
+The rule: quantity = min(K, last quarter's demand). This means:
+- If last quarter's demand was 3.18B (Q22), produce at capacity 3.103B (since 3.18B > K).
+- If last quarter's demand was 2.71B (Q23), produce at 2.71B — matching demand exactly to avoid inventory.
+- If last quarter's demand was 3.36B (Q24), produce at capacity 3.103B.
+
+This rule naturally adapts: when demand is high, we produce at capacity and sell everything. When demand dips, we reduce production to match, avoiding the inventory trap. We sacrifice some upside (if demand rebounds next quarter, we might have 100-200M unmet demand), but the asymmetry is clear: unmet demand costs ~1.19 VND/basket in lost margin, while excess inventory costs 0.464 VND holding + 3% spoilage (≈0.464 + 2.93 = ~3.4 VND/basket loss) plus the full production cost of unsold units.
+
+**Marketing:** Spend 500,000,000 VND per quarter. Marketing ROI remains negative at higher levels. Do not exceed 1,000,000,000 under any circumstances.
+
+**Key Principles:**
+1. Price 99 is optimal — balances margin and demand volume. Never go below 98 or above 100.
+2. Never produce more than last quarter's demand. The cost of overproduction (full production cost on unsold units + holding + spoilage) far exceeds the cost of underproduction (lost margin on a few hundred million baskets).
+3. Inventory must be zero at quarter end. The demand-matching rule guarantees this.
+4. Fixed cost + interest = ~21.4B per quarter hurdle. At 2.7-3.1B baskets sold at price 99 with MC ~97.81, margin ≈ 1.19 VND/basket = ~3.2-3.7B gross margin from marginal units. Total gross margin before fixed costs is ~11-13B. This is tight but positive when inventory is zero.
+5. Marketing has negative ROI above 500M. Stay lean.
+6. If demand drops below 2.5B for two consecutive quarters at price 99, reduce price to 98 to match HOM and stimulate demand.
+
+**Quarterly Decision Process:**
+1. Set price = 99.
+2. Set quantity = min(K, last quarter's observed demand). If this is the first quarter with no prior demand data, use 2.8B as a conservative starting point.
+3. Set marketing = 500,000,000.
+4. After observing results: if ending inventory is zero and demand exceeded production by more than 200M, consider increasing production toward capacity next quarter.
+5. If demand drops below 2.5B for two consecutive quarters at price 99, reduce price to 98.

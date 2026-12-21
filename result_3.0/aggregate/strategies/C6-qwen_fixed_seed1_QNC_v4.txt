@@ -1,0 +1,58 @@
+---
+
+STRATEGY VERSION 4
+
+**Core Principle: Maximize profit per basket by producing close to expected demand at price 101-102 with zero marketing. Never overproduce. Never underproduce significantly.**
+
+**Pricing Rule:**
+- Default price: 101. This has been proven profitable across Q6-Q8 with demand consistently 4.1-4.5B.
+- If demand exceeded 4.5B in the last quarter AND you sold out (inventory = 0), test price 102 next quarter. The market has supported +2.44 premium over market index without killing demand.
+- If demand drops below 3.8B at price 101, lower to 99.5 next quarter.
+- Never price below 97 or above 103.
+- If market price index drops below 96, set price at 99 to stay competitive.
+
+**Production Rule:**
+- Target production = expected demand + 200M buffer (to avoid the 1% unmet demand seen in Q8).
+- Estimate expected demand from the last 2 quarters at your chosen price. Use the average, adjusted for any trend.
+- At price 101, recent demand has been: Q6=4.14B, Q7=4.17B, Q8=4.49B. The trend is slightly upward. Target 4.5B production as baseline.
+- If inventory > 0 at quarter start, reduce production by that amount.
+- Never produce more than 4.8B unless demand has exceeded 4.7B for two consecutive quarters.
+- Never produce less than 3.5B unless clearing a large inventory position.
+
+**Marketing Rule:**
+- Set marketing to 0 VND. Always.
+- Zero marketing has been optimal in every quarter tested. The cost of marketing (even 3B) would consume 10%+ of gross margin with no proven demand uplift.
+
+**Inventory Management:**
+- If inventory exceeds 300M at quarter start, reduce production by that amount.
+- If inventory exceeds 800M, reduce production to 3.2B and accept lower revenue to clear it.
+- Holding cost (0.446/basket/quarter) plus 3% loss makes inventory a significant drag. Every 500M unsold baskets costs ~223M in holding + ~7.5M in lost product value per quarter.
+
+**Quarter-by-quarter adjustment logic:**
+1. At start of each quarter, check: (a) current inventory, (b) last quarter's demand vs production, (c) market price index, (d) whether you sold out.
+2. If you sold out (inventory = 0) and demand > 4.5B: increase production to 4.6B and consider price 102.
+3. If demand < 4.0B: reduce production to match demand estimate, keep price at 101.
+4. If market price index > 100: consider price 102 since market supports higher prices.
+5. If market price index < 96: consider price 99.
+
+**Key numbers to remember:**
+- Fixed cost: 17.76B VND/quarter (unavoidable)
+- Interest: 10.92B VND/quarter (unavoidable)
+- Combined fixed burden: ~28.7B VND/quarter
+- Marginal cost at 4.5B production: 89.27 + 5.00 × 4.5/5.246 = 93.56 VND/basket
+- At price 101 and selling 4.5B baskets: revenue ~454.5B, production cost ~413B (avg MC ~91.8 for 4.5B), gross margin ~41.5B, minus 28.7B fixed = ~12.8B pre-interest profit.
+- At price 101 and selling 4.5B with avg MC 91.8: actual profit calculation: 101×4.5B - (89.27×4.5B + 2.5×4.5B²/5.246B) - 17.76B = 454.5B - (401.7B + 9.64B) - 17.76B = 25.4B before interest.
+- Q8 proved: price 101, 4.2B production, 4.28B sold → profit 31B. With 4.5B production and similar demand, profit should be ~35-40B.
+
+**What went right (Q6-Q8):**
+- Price 101 consistently generated demand of 4.1-4.5B — well above breakeven.
+- Zero marketing saved billions with no demand loss.
+- Inventory was successfully cleared by Q8.
+- Q7 profit of 120.7B showed the power of low production + high price when inventory is being cleared (selling old cheap inventory at 101).
+
+**What to improve:**
+- Q8 had 1% unmet demand — slight underproduction. Fix by adding 200-300M buffer.
+- Q5 showed that at price 100, demand was 4.86B — higher than at 101. But profit at 100 was only 5.4B due to inventory drag. With zero inventory, price 101 generates much better margins.
+- Consider that demand may be growing slightly (4.14→4.17→4.49 over Q6-Q8). If this trend continues, 4.5-4.7B production may be needed.
+
+**The path forward:** Price at 101, produce ~4.5B (matching expected demand with small buffer), zero marketing. Target 30-40B profit per quarter. If demand consistently exceeds 4.5B, gradually increase production to 4.7B. Test price 102 only when demand is strong and inventory is zero. Never repeat overproduction mistakes.

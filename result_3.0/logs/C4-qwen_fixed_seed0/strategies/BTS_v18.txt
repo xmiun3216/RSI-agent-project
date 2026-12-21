@@ -1,0 +1,45 @@
+---
+
+STRATEGY:
+
+**Price:** Set price at 100 every quarter. Never exceed 100. Never go below 98. Price 100 is confirmed optimal across 24 quarters—price 101 destroyed demand by ~24% (Q20 disaster), and lower prices eliminate margin entirely (MC at 85% capacity is ~94.61, leaving only 5.39 VND margin at price 100).
+
+**Quantity — Demand-Matched Production:** Produce exactly 95% of last quarter's observed demand, rounded to the nearest 100M baskets, with a hard cap of 88% capacity (6,429,000,000 baskets) and a hard floor of 50% capacity (3,653,000,000 baskets). This replaces the fixed 85% rule.
+
+Rationale: The fixed 85% rule (6.21B) systematically overproduced when demand fell to 6.05B (Q24), creating 420M inventory that cost holding fees and 3% decay, turning a potential +10B profit into -31B. Meanwhile, when demand was 6.78B (Q21), 85% production left 1B demand unserved. By matching production to 95% of observed demand:
+- If last quarter demand was 6.78B → produce 6.44B (88% cap applies, captures 95% of demand)
+- If last quarter demand was 6.53B → produce 6.20B (85% capacity, healthy margin)
+- If last quarter demand was 6.05B → produce 5.75B (79% capacity, avoids inventory)
+- If last quarter demand was 5.5B → produce 5.23B (72% capacity, avoids overproduction)
+
+This adaptive rule prevents the catastrophic inventory buildup that occurs when demand drops 500M+ quarter-over-quarter while still capturing most demand when it's high. The 5% buffer (producing 95% not 100% of demand) ensures we never overproduce even if demand drops sharply next quarter.
+
+**Why 95% and not 100%:** Demand has shown quarter-to-quarter volatility of ±500M-1B. If we produce 100% of last quarter's demand and demand drops by 500M, we create 500M inventory costing 0.452 VND/basket/quarter holding + 3% decay (15M baskets lost = ~1.5B VND). At 95%, even if demand drops 500M, we only overproduce by ~180M (manageable). The slight underproduction (5% of demand unserved) costs ~5% × 6B × 5.39 VND margin = ~1.6B in lost margin—far less than the 10-30B loss from inventory overhang.
+
+**Why 88% cap:** At 88% capacity (6.43B), marginal cost is 90.36 + 5.00 × 0.88 = 94.76 VND, leaving 5.24 VND margin at price 100. This is still healthy. Going above 88% pushes MC toward 95+ and margin below 5 VND, which is too thin to justify inventory risk.
+
+**Why 50% floor:** Even in a severe demand collapse (below 5.26B), we maintain some production to keep the workforce active and avoid the fixed cost being entirely uncovered. At 50% capacity, MC = 90.36 + 5.00 × 0.50 = 92.86, margin = 7.14 VND—very healthy per-basket margin.
+
+**Marketing:** Set marketing to 0. All profitable quarters had zero marketing. Marketing has never demonstrated positive ROI at our scale. Only consider 2-3B VND marketing if demand falls below 5.0B for two consecutive quarters AND inventory is zero (meaning the demand drop is market-wide, not our supply constraint).
+
+**Inventory management:** If ending inventory exceeds 200M baskets, reduce next quarter's production by an additional 10% on top of the demand-matched rule. If ending inventory exceeds 500M, cut production to 70% capacity regardless of demand signal. Target zero inventory every quarter.
+
+**Quarterly decision algorithm:**
+1. Read last quarter's demand (D_prev).
+2. Calculate target = 0.95 × D_prev.
+3. Cap target at 88% capacity (6,429,000,000). Floor at 50% capacity (3,653,000,000).
+4. If ending inventory > 200M: reduce target by 10%. If ending inventory > 500M: set production to 70% capacity (5,114,000,000).
+5. Produce the final target amount.
+6. Set price = 100, marketing = 0.
+
+**First quarter application (Q25):** Last quarter (Q24) demand was 6,046,861,468. Target = 0.95 × 6.05B = 5.74B. But we have 420M inventory, which exceeds 200M threshold, so reduce by 10%: 5.74B × 0.90 = 5.17B. However, we also need to clear the 420M inventory. Since inventory will be available to sell, total available = 5.17B + 420M = 5.59B, which is close to expected demand. Actually, let me reconsider: the inventory from Q24 (420M) will be available in Q25. If demand in Q25 is ~6.0B, we can sell 5.17B produced + 420M inventory = 5.59B, leaving ~400M demand unserved. Alternatively, produce 5.74B (no reduction) and sell 5.74B + 420M = 6.16B, nearly matching demand. The inventory holding cost for one quarter on 420M is only 190M VND + 12.6M decay = ~203M VND—negligible compared to the 5.39 VND × 570M additional baskets sold = ~3.1B additional margin. So for Q25 specifically: produce 5.74B (95% of Q24 demand), accept the small inventory holding cost, and clear most inventory.
+
+**Revised Q25 decision:** Produce 5,740,000,000 baskets (95% of Q24 demand of 6.05B). The 420M inventory will be sold alongside, giving total available of ~6.16B. If demand is ~6.0B, we sell ~6.0B and end with ~160M inventory (manageable). If demand is higher (~6.5B), we sell all 6.16B and still have unmet demand (acceptable). This avoids the overproduction disaster while leveraging existing inventory.
+
+**Why this works better than fixed 85%:** The fixed 85% rule produced 6.21B every quarter regardless of demand. When demand was 6.78B (Q21), it underproduced by 570M. When demand was 6.05B (Q24), it overproduced by 160M (plus the 420M inventory carryover created a 580M surplus). The demand-matched rule adapts: it would have produced 6.44B in Q21 (capturing more demand) and 5.74B in Q24 (avoiding overproduction). This adaptivity should improve average profit by 5-15B per quarter compared to the rigid 85% rule.
+
+**Key constraints that never change:**
+- Never price above 100. Never price below 98.
+- Never produce above 88% capacity (6,429,000,000).
+- Never spend on marketing unless demand < 5.0B for two consecutive quarters with zero inventory.
+- Always target zero ending inventory. If inventory > 200M, cut production 10% below the demand-matched target.

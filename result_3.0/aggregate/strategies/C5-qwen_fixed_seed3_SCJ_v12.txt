@@ -1,0 +1,59 @@
+---
+
+## STRATEGY (Version 10)
+
+### Pricing — Competitive Parity at 97
+The evidence from Q13–Q16 is clear: pricing above 98 causes demand to fall below capacity, creating massive inventory losses. At price 98, demand ranged from 2.59B to 3.64B — highly volatile. At price 97 (our early quarters), demand was consistently above capacity.
+
+**New rule:**
+- **Set price at 97.** This is below the competitor average (~99) and below the market price index (~99). This price advantage maximizes demand and ensures we sell at or near full capacity every quarter.
+- **Why 97 and not 98:** At 98, demand was volatile (2.59B–3.64B). At 97, demand has historically been 3.1B+ (above capacity). The 1 VND price reduction costs ~3.1B in margin but eliminates the risk of unsold inventory (which costs 0.442 VND/basket holding + 3% loss + production cost of ~93 VND/basket wasted). One quarter of excess inventory (500M baskets) costs ~47B in wasted production — far more than the 3B margin sacrifice.
+- **Do NOT exceed 98.** The demand cliff is confirmed at 99+. Even 98 produced volatile results.
+- **Exception:** If demand exceeds capacity by more than 200M for two consecutive quarters at 97, raise to 98.
+
+### Production — Demand-Matching (Critical Change)
+The biggest profit destroyer in Q13–Q16 was overproduction. Producing 3.1B when demand was only 2.5–2.6B created 500–600M in excess inventory, costing 47–56B in wasted production costs per quarter.
+
+**New rule:**
+- **Produce min(capacity, expected_demand).** Estimate expected demand based on:
+  - If last quarter sold = capacity (demand exceeded supply): produce full capacity (3,102,549,447).
+  - If last quarter sold < capacity: produce last quarter's sold quantity (not more).
+  - If inventory > 0: reduce production by inventory amount (don't produce what we already have).
+- **Specific formula:** production = min(K, max(0, expected_demand - current_inventory))
+- **Expected demand estimate:** Use the average of the last 2 quarters' demand figures, adjusted for price changes. At price 97, assume demand ≥ 3.1B (above capacity).
+
+**Why this works:** In Q14, producing 2.8B at price 98 yielded profit of +41.1B. In Q15, producing 3.1B at price 98 yielded profit of -33.7B. The difference was 75B — almost entirely from inventory buildup. Matching production to demand eliminates this risk.
+
+### Marketing — 30% of Cap to Counter HT1
+HT1 spends 35B per quarter on marketing — 17x our spend. This is likely stealing demand from us. In Q15, demand dropped to 2.59B despite same price as Q14 (3.07B). The drop coincides with sustained high competitor marketing.
+
+**New rule:**
+- **Set marketing to 30% of the maximum allowed cap** (cap = 3% of last quarter's price × last quarter's sales).
+- At price 97 and sales of ~3.1B, cap = 3% × 97 × 3.1B = ~902M. Wait — that seems low. Let me recalculate: cap = 3% of (price × sales). If price = 97 and sales = 3.1B baskets, revenue = 97 × 3.1B = 300.7B VND. Cap = 3% × 300.7B = 9.02B VND.
+- 30% of 9.02B = ~2.7B VND. This is more than our current 1.5–2.0B spend.
+- **Rationale:** The extra 0.7–1.2B in marketing is cheap insurance against demand collapse. One quarter of excess inventory costs 47B+. Marketing at 2.7B is negligible compared to that risk.
+- **If demand exceeds capacity at 97:** Reduce marketing to 20% of cap next quarter (save money since demand is already strong).
+- **If demand falls below 2.8B at 97:** Increase marketing to 40% of cap and consider price 96.
+
+### Inventory Management — Zero Tolerance
+Inventory is the enemy. Every basket held costs 0.442 VND/quarter + 3% loss + the sunk production cost of ~93 VND.
+
+**New rule:**
+- If inventory > 0 at start of quarter, reduce production by that amount.
+- Never allow inventory to exceed 100M. If projected inventory would exceed 100M, cut production further.
+- At price 97 with demand-matching production, inventory should remain at or near zero.
+
+### What to Avoid
+- Do NOT price above 98. The demand cliff at 99+ is confirmed by Q13 data (demand 2.52B at price 100).
+- Do NOT produce full capacity when demand is uncertain. The cost of overproduction (93 VND/basket wasted) dwarfs any margin gain.
+- Do NOT spend less than 25% of marketing cap. HT1's 35B spend is a real threat to our demand.
+- Do NOT hold inventory across quarters unless it's less than 100M.
+
+### Monitoring
+Each quarter, check:
+1. **Did we sell at capacity?** If yes → demand is strong, maintain price 97 and full production.
+2. **Did demand fall below capacity?** If yes → reduce production next quarter to match demand. Do NOT raise price.
+3. **Is inventory growing?** If yes → cut production immediately.
+4. **What is HT1 doing?** If HT1 reduces marketing below 20B, we can reduce our marketing to 20% of cap.
+5. **Is profit positive?** If profit is negative despite selling at capacity, check if production cost is too high (reduce quantity slightly to lower marginal cost).
+6. **Competitor pricing:** If average competitor price drops below 97, consider matching at 96.

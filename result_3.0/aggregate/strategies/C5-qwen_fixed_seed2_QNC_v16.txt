@@ -1,0 +1,32 @@
+**Price Selection:**
+- Default price: 97. This has generated the highest profits and aligns closely with market average (96.88).
+- If demand drops below 4.5B at price 97, lower price to 96 next quarter.
+- If demand exceeds 5.5B at price 97 for two consecutive quarters, test price 98. Do not test on a single strong quarter.
+- Never go below 96.
+
+**Quantity Selection:**
+- **Core rule: Produce 4,800,000,000 baskets every quarter.** This is the single most important change. The demand-matching rule (produce = last quarter's demand) failed because demand is highly volatile (ranging 4.48B–5.54B at price 97), and lagging production behind demand creates a systematic pattern: produce low after a weak quarter (missing strong demand), then produce high after a strong quarter (creating inventory when demand drops).
+- At 4.8B production, marginal cost is 89.27 + 5.00 × 4.8/5.246 = 93.84 VND/basket, well below the 97 price, ensuring strong per-unit margins.
+- In weak demand quarters (~4.5B), we produce 300M more than demand, creating modest inventory costing ~134M VND holding + ~9M loss — trivial compared to the 300M+ inventory disasters of the past.
+- In strong demand quarters (~5.2B+), we miss ~400M in potential sales, but avoid the catastrophic inventory buildup that caused -17B and -31B losses.
+- **Inventory clearance exception:** If ending inventory exceeds 300M baskets, reduce production by the inventory amount next quarter (never below 0).
+- **Never produce above 4.8B** unless ending inventory is zero AND last quarter's demand exceeded 5.5B. In that rare case, produce up to capacity K.
+
+**Marketing Selection:**
+- Set marketing at 1,000,000,000 VND per quarter. This level is validated by data: competitors spend 10-15B yet charge similar prices, and our demand remains strong at 1B spend.
+- Only increase to 3B if demand drops below 4.0B AND price is already at 96.
+
+**Quarterly Decision Logic:**
+1. Check ending inventory. If > 300M, reduce production by that amount.
+2. Otherwise, produce 4,800,000,000. Exception: if inventory is 0 AND last quarter's demand > 5.5B, produce full capacity K.
+3. Set price at 97. If demand was below 4.5B last quarter, set price at 96. If demand exceeded 5.5B for two consecutive quarters, test 98.
+4. Set marketing = 1,000,000,000 VND.
+
+**Expected Financial Impact:**
+- At 4.8B production, price 97, 1B marketing:
+  - Production cost: 89.27 × 4.8B + 2.5 × 4.8B² / 5.246B ≈ 428.5B + 10.9B = 439.4B
+  - Fixed cost: 17.8B; Marketing: 1.0B
+  - If demand ~5.0B: sell 4.8B, revenue = 465.6B, profit ≈ 465.6 - 439.4 - 17.8 - 1.0 = +7.4B
+  - If demand ~4.5B: sell 4.5B, revenue = 436.5B, inventory 300M, profit ≈ 436.5 - 439.4 - 17.8 - 1.0 - 0.13 = -21.8B (but much better than -31B from 407M inventory)
+  - If demand ~5.5B: sell 4.8B, revenue = 465.6B, profit ≈ +7.4B (miss 700M sales but avoid inventory risk)
+- The key improvement is eliminating the catastrophic -17B and -31B quarters by never producing more than 4.8B in normal conditions.

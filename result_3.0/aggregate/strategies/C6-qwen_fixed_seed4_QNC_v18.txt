@@ -1,0 +1,56 @@
+**STRATEGY:**
+
+**Pricing:**
+Set price at 99. Evidence:
+- At price 97, recent demand has dropped below capacity: Q23 demand 4.90B, Q24 demand 5.02B — both below capacity 5.246B
+- When demand < capacity, higher price is strictly better: same units sold at 2 VND more margin each
+- At price 99, margin per basket = 99 - 89.27 - 5.00×(4.9B/5.246B) = 99 - 93.94 = 5.06 VND per basket
+- At price 97, margin per basket = 97 - 93.94 = 3.06 VND per basket
+- Even if demand drops 10-15% at price 99 (to ~4.2-4.5B), we still sell 4.2-4.5B at 5.06 VND margin = 21.3-22.8B gross margin
+- At price 97 with 4.9B demand, we sell 4.9B at 3.06 VND margin = 15.0B gross margin
+- The 99 price captures significantly more profit per unit sold
+- Version 11 tested price 99 with 5.1B production and scored well in replay (+6.3B vs version 9), but was rejected for other reasons — the production reduction to 4.9B is the key new element
+
+Adjustment rules:
+- If demand exceeds 5.0B at price 99, raise price to 101
+- If demand drops below 3.8B at price 99, reduce price to 97
+- Never go below 95 or above 105
+
+**Quantity:**
+Produce 4,900,000,000 baskets per quarter. Rationale:
+- Q23 demand at 97 was 4.90B and Q24 demand was 5.02B — demand has fallen below capacity
+- Producing 5.246B when demand is 4.9-5.0B creates 246-346M inventory per quarter
+- Inventory costs 0.446 VND/basket holding + 3% spoilage per quarter — this destroyed Q23 profit (-12.67B) and Q24 profit (-3.86B)
+- At 4.9B production, marginal cost = 89.27 + 5.00×(4.9B/5.246B) = 93.94 VND
+- Margin at price 99: 99 - 93.94 = 5.06 VND per basket
+- Gross margin: 5.06 × 4.9B = 24.8B, minus 17.76B fixed = 7.0B operating profit before interest
+- At price 97 with 4.9B production: margin 3.06 × 4.9B = 15.0B, minus 17.76B fixed = -2.8B — still negative!
+- Price 99 is essential to cover fixed costs with reduced production
+- If demand at 99 exceeds 4.9B, we sell all 4.9B with zero inventory risk
+- If demand at 99 is below 4.9B, we build minimal inventory (manageable)
+
+Production adjustment rules:
+- If last quarter had inventory above 100M, cut production by inventory + 100M next quarter
+- If demand exceeds 5.2B at price 99 for 2 consecutive quarters, increase production to 5.1B
+- If demand drops below 4.0B at price 99, reduce production to 4.5B
+- Never produce more than capacity K
+
+**Marketing:**
+Set marketing to 0 VND. Validated across all quarters — zero measurable impact on demand.
+
+**Quarterly adjustment rules:**
+1. If profit is positive for 2 consecutive quarters at price 99 with 4.9B production, maintain current strategy
+2. If profit is negative, reduce price by 2 points and reduce production by 200M
+3. If inventory builds above 100M baskets, reduce production by inventory + 100M next quarter
+4. If demand exceeds 5.2B at price 99 for 2 consecutive quarters, raise price to 101 and increase production to 5.1B
+5. If demand falls below 4.0B at price 99, reduce price to 97 and production to 4.5B
+6. Never produce more than capacity K
+7. If profit is negative for 3 consecutive quarters, reduce price to 97 and production to 4.5B as emergency fallback
+
+**Key principles:**
+1. The Q23-Q24 disaster proved that producing at full capacity when demand drops below capacity is catastrophic — inventory holding costs and spoilage destroy profits
+2. Price 99 maximizes margin per basket (5.06 VND) which is essential when producing below capacity — at 4.9B production, price 97 only yields 3.06 VND margin which barely covers variable costs
+3. Marketing is a waste of money — set to zero always
+4. The firm's cost structure (17.76B fixed + 10.92B interest = 28.68B total fixed) requires selling 5.67B baskets at 5.06 VND margin to break even — we cannot achieve this, so we minimize losses by maximizing margin and eliminating inventory waste
+5. Inventory is the enemy — 0.446 VND holding + 3% spoilage per quarter means every unsold basket costs ~0.75 VND in its first quarter alone
+6. Better to sell fewer baskets at high margin than many baskets at thin margin with inventory losses

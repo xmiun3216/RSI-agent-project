@@ -1,0 +1,33 @@
+STRATEGY:
+
+PRICE: Set price at 96. This is the empirically proven optimal price. At price 96, demand has reached 3.04B (Q22) and 2.93B (Q24), generating strong sales volumes with ~2.6 VND margin per basket. At price 96.5, demand collapsed to 2.58B (Q23)—a 460M basket drop from just 0.5 price points higher. At price 97, demand ranges from 2.57B to 2.91B with higher per-basket margin (~3.7 VND) but far more volatile and often lower total profit. The demand curve is highly elastic between 96 and 97: the 1-point drop from 97 to 96 can boost demand by 400-500M baskets, which more than compensates for the ~1.1 VND margin loss on 2.85B baskets. Price 96 is the sweet spot that maximizes expected profit across the demand oscillation cycle.
+
+QUANTITY: Produce exactly 2,850,000,000 baskets every quarter. Do NOT match last quarter's demand. The demand data shows extreme oscillation: Q21=2.57B, Q22=3.04B, Q23=2.58B, Q24=2.93B. There is no stable pattern to match—demand alternates between ~2.57B and ~3.0B with no predictable cycle. Demand-matching produced catastrophic results: producing 3.04B in Q23 when demand crashed to 2.58B created 350M inventory and a 27.8B loss. Producing 2.58B in Q24 when demand was 2.93B left 350M in unmet demand. A fixed 2.85B target sits near the midpoint of the oscillation range, minimizing worst-case outcomes:
+- When demand is high (~3.0B): we sell 2.85B, missing ~150M in potential sales but avoiding overproduction risk. Lost margin: ~150M × 2.6 = ~390M VND.
+- When demand is low (~2.57B): we sell ~2.57B, leaving ~280M in inventory. Holding cost: 280M × 0.442 = ~124M VND, plus 3% spoilage (~8.4M baskets lost).
+- Average inventory buildup is manageable and self-correcting over the oscillation cycle.
+
+If end-of-quarter inventory exceeds 200M, reduce next quarter's production by the excess inventory amount (produce 2,850,000,000 minus inventory above 200M). This prevents inventory from spiraling. If inventory is below 200M, produce the full 2.85B.
+
+MARKETING: Spend 0 VND on marketing. Demand at price 96 has been strong without marketing support. Marketing only makes sense if demand drops below 2.4B for two consecutive quarters at price 96, indicating a structural demand problem.
+
+INVENTORY MANAGEMENT: Target end-of-quarter inventory below 200M. The fixed 2.85B production will naturally create modest inventory in low-demand quarters (~280M) and draw down inventory in high-demand quarters. If inventory exceeds 300M at quarter-end, cut next quarter's production to 2,600,000,000 to clear stock. If inventory exceeds 500M, cut production to 2,400,000,000 for rapid clearance.
+
+PROFIT TARGET: At price 96, production 2.85B, sales ~2.85B: revenue ~273.6B, production cost ~253.5B (88.39 × 2.85B + 2.5 × 2.85B² / 3.1B ≈ 253.5B), gross margin ~20.1B, minus fixed cost 11.07B = ~9.0B operating profit. This is a solid baseline. The key advantage over demand-matching is consistency: we avoid the -27.8B disaster quarters that destroy equity and compound interest costs.
+
+ADAPTIVE RULES:
+- If demand at price 96 exceeds 3.05B for two consecutive quarters: raise price to 96.5 and produce at capacity (3.1B).
+- If demand at price 96 is below 2.5B for two consecutive quarters: lower price to 95 and produce 2.9B.
+- If market price index drops below 94: reduce price to 95 and produce to match demand.
+- If market price index rises above 98: raise price to 97 and produce 2.85B.
+- If profit is negative for two consecutive quarters: cut production to 2.6B and price to 95.
+- Never let inventory exceed 400M. If it does, cut next quarter's production by 500M below 2.85B to clear stock rapidly.
+- If demand exceeds production by 300M+ for two consecutive quarters: increase production to 2.95B and consider price 96.5.
+
+KEY INSIGHTS TO REMEMBER:
+- Demand oscillates between ~2.57B and ~3.04B at price 96 with no reliable pattern. Fixed production is safer than demand-matching.
+- Price 96.5 is a trap: it kills demand (2.58B in Q23) despite only 0.5 points above 96. Never use 96.5.
+- Price 97 has higher margin but more volatile demand. Price 96 is the consistent performer.
+- Inventory holding cost (0.442/basket/quarter) is small compared to margin (2.6/basket). Modest inventory buildup is acceptable.
+- The biggest profit killer is overproduction when demand crashes. Fixed 2.85B production limits this risk.
+- Interest cost (10.36B/quarter) and fixed cost (11.07B/quarter) total 21.4B/quarter. We must produce enough to cover these costs: at 2.6 VND margin, we need ~8.2B baskets sold minimum to break even on fixed+interest. At 2.85B production, we're comfortably above this threshold.
