@@ -1,0 +1,21 @@
+STRATEGY:
+
+PRICE: Set price at 96. This has been the optimal price point, consistently generating demand of 2.5B-3.0B baskets while maintaining healthy margins. The market price index has stabilized around 96.7, so pricing at 96 keeps us slightly below market average to capture demand. Do not raise price above 96 — Q9 proved that 98 causes demand to crash by ~600M baskets. Do not lower below 95 unless market price index drops below 94.
+
+QUANTITY: Produce 2,950,000,000 baskets per quarter (95% of capacity K=3,102,549,447). This is the key improvement over version 2. In Q12, demand was 3.00B but we only produced 2.85B, leaving ~130M in unmet demand. At price 96, that's ~12.6B in lost revenue with ~92.9 VND marginal cost per basket, meaning ~12.6B in lost gross profit. Producing 2.95B captures most of this unmet demand while keeping inventory risk manageable. At 2.95B production, marginal cost is ~93.09 VND per basket, still well below price 96. Expected outcome: if demand is 3.0B, we sell ~2.95B with minimal inventory; if demand is 2.8B, we build ~150M inventory (manageable holding cost of ~66M VND).
+
+MARKETING: Spend 0 VND on marketing. Demand at price 96 has been strong without any marketing spend. Marketing only makes sense if demand drops below 2.5B for two consecutive quarters.
+
+INVENTORY MANAGEMENT: Target end-of-quarter inventory below 200M baskets. Holding cost is 0.442 VND per basket per quarter plus 3% spoilage, making inventory expensive. If we inherit inventory from a prior quarter, reduce production by the inherited amount. If inventory exceeds 300M at quarter-end, cut next quarter's production to 2.6B. If inventory exceeds 500M, cut production to 2.0B to clear stock.
+
+PROFIT TARGET: Aim for quarterly profit above 15B VND. At price 96, production 2.95B, and sales ~2.95B: revenue ~283.2B, production cost ~274.7B (2.95B × 93.09 avg), fixed cost 11.07B, giving ~-2.6B before interest. Wait — let me recalculate. Actually at 2.95B production, total production cost = 88.39 × 2.95B + (5.00/2) × 2.95B × 2.95B / 3.103B = 260.75B + 7.01B = 267.76B. Revenue at 96 × 2.95B = 283.2B. Gross profit = 283.2B - 267.76B - 11.07B = 4.37B. This is thin but positive. The key insight is that Q11 proved we can earn 39.3B when demand matches production perfectly at 2.5B output. The real profit driver is matching production to demand precisely.
+
+ADAPTIVE RULES:
+- If demand exceeds production by 200M+ for two consecutive quarters: raise production to 3.05B next quarter.
+- If demand drops below 2.6B: reduce production to 2.6B and hold price at 96.
+- If market price index drops below 94: reduce price to 94 and production to 2.5B.
+- If market price index rises above 98: raise price to 97 (not 98 — that caused the Q9 disaster).
+- If profit is negative for two consecutive quarters: cut production to 2.5B and price to 94.
+- If inventory exceeds 300M at quarter-end: cut next quarter's production by the excess amount.
+- Never let inventory exceed 500M baskets. If it does, cut next quarter's production to 2.0B.
+- If demand exceeds 3.1B (above capacity): consider price 97 next quarter to ration demand while capturing higher margin, but only if the previous quarter's inventory was below 100M.

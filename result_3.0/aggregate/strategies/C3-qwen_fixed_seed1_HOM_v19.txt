@@ -1,0 +1,22 @@
+STRATEGY:
+
+PRICE: Set price at 95. This matches the dominant competitor price (HT1, BTS, QNC, SCJ all at 95). The data is conclusive: at price 97 in Q25, demand was 3.38B; at price 95 in Q26-28, demand averaged 4.18B — a 24% increase. The 2-point premium is unsustainable when competitors cluster at 95. Do not raise above 95 unless ALL major competitors simultaneously raise above 95. Do not drop below 95 unless demand falls below 3.0B for two consecutive quarters at price 95.
+
+QUANTITY: Produce at 90% capacity (4.18B) as a fixed baseline. Rationale: Demand at price 95 has been 4.10B, 4.32B, and 4.11B over Q26-28, averaging 4.18B. Producing at 90% capacity matches this average almost exactly. The demand-matching rule from version 18 caused overproduction in Q28 (produced 4.41B vs demand 4.11B) because it chased Q27's elevated demand of 4.32B. A fixed 90% avoids this oscillation. If inventory exceeds 200M at quarter-end, reduce production to 80% next quarter. If inventory is zero and demand exceeds production by more than 200M, increase production to 93% next quarter. Never let inventory exceed 400M baskets.
+
+MARKETING: Spend 30% of the allowed cap. Rationale: Q28 spent 11.6B (100% of cap) and demand was 4.11B — essentially unchanged from Q27's 4.32B at 6B marketing. The marginal effect of marketing appears negligible in this market. At 30% cap (~3.5-4B), the spend is modest and reduces costs. If demand exceeds 4.5B for two consecutive quarters, consider testing 50% cap to confirm whether marketing truly has no effect. If demand drops below 3.5B for two consecutive quarters, reduce to 20% cap.
+
+INVENTORY MANAGEMENT: Target inventory between 0 and 200M baskets. If inventory exceeds 200M at quarter-end, reduce production to 80% capacity next quarter. If inventory is zero and demand exceeds production by more than 200M, increase production to 93% capacity next quarter. Never let inventory exceed 400M baskets.
+
+PROFIT TARGET: With ~4.18B baskets sold at 95, revenue is ~397B. Production cost at 90% capacity is approximately 81.26 × 4.18B + 2.5 × 4.18B² / 4.64B ≈ 340B + 9.4B = 349B. Fixed cost is 58.9B. Marketing is ~3.5B. Total costs ≈ 411B. This generates a loss of ~-14B per quarter. However, this is the best achievable outcome given the structural cost structure. The key improvement over version 18 is avoiding the -22.9B loss from Q28 (caused by overproduction + excessive marketing) and the -121B loss from Q25 (caused by wrong price). At 90% capacity with price 95 and 30% marketing, the loss is minimized. If demand consistently exceeds 4.3B, the unmet demand of 100-200M baskets represents lost revenue of 10-19B, which partially offsets the structural loss.
+
+ADAPTIVE RULES:
+- If two consecutive quarters show demand below 3.0B at price 95, drop price to 93.
+- If demand exceeds 4.5B at price 95, increase production to 93% capacity next quarter.
+- If competitors all drop below 95, consider matching at 94 to protect volume.
+- Never produce above 95% capacity unless demand has exceeded 95% capacity for 3+ consecutive quarters.
+- Never spend more than 50% of marketing cap unless demand is clearly being suppressed by competitor marketing AND demand exceeds 4.5B.
+- If profit is worse than -20B for two consecutive quarters despite demand above 4.0B, reduce production to 85% capacity to minimize inventory risk.
+- If inventory exceeds 400M, immediately reduce production to 75% capacity next quarter.
+- If last quarter's demand was below 3.0B, use 80% capacity for production regardless of the baseline, to avoid overproduction after a demand crash.
+- If equity drops below 400B, reduce production to 80% capacity and marketing to 20% cap until equity recovers above 450B.

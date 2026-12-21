@@ -1,0 +1,97 @@
+STRATEGY:
+
+PRICE: Set price at 97. This is the proven sweet spot. Over Q18-Q20, demand at price 97 was remarkably stable: 2.91B, 2.96B, 2.89B. The market price index has been 95.5-95.8, so we operate at a +1.2 to +1.5 premium, yet demand holds strong. At price 97 with production near capacity (3.10B), marginal cost is ~93.4 VND, giving ~3.6 VND margin per basket. This is the highest sustainable margin we have observed. Do NOT lower price to 95 or 96 to chase volume—the margin sacrifice (from 3.6 to 2.0-2.6 VND/basket) destroys profit even if volume increases by 200-400M baskets.
+
+QUANTITY: Produce at full capacity (3,102,549,447 baskets) every quarter. Do NOT match last quarter's demand. The reasoning: demand at price 97 has been 2.89-2.96B, which is 140-210M below capacity. The extra baskets produced beyond demand cost only 0.442 VND/basket/quarter in holding (plus 3% spoilage ≈ 0.11 VND), totaling ~0.55 VND per unsold basket. But if demand exceeds our production (as happened in Q18: demand 2.91B vs production 2.90B), we lose 3.6 VND per missed basket. The asymmetry strongly favors overproduction. At capacity 3.10B: production cost ≈ 290.1B, revenue at 97 × ~2.95B sold ≈ 286.2B, holding cost on ~150M inventory ≈ 0.07B, gross margin ≈ -4.0B before fixed costs. Wait—this seems negative. Let me recalculate more carefully.
+
+Actually, let me reconsider. At price 97, producing 3.10B and selling ~2.95B:
+- Revenue: 97 × 2.95B = 286.15B
+- Production cost: 88.39 × 3.10B + 2.5 × 3.10B² / 3.10B = 274.0B + 7.75B = 281.75B
+- Holding cost: 0.442 × 150M = 0.066B
+- Fixed cost: 11.07B
+- Total cost: 281.75 + 0.066 + 11.07 = 292.89B
+- Profit: 286.15 - 292.89 = -6.74B
+
+That's a loss! The problem is that producing at capacity when demand is only 2.95B means we pay production costs on 3.10B baskets but only earn revenue on 2.95B. The marginal cost at capacity is 93.39 VND, and we sell at 97, so each basket sold at capacity-level production yields only 3.61 VND margin. But the unsold 150M baskets cost us 93.39 VND each to produce with only 0.442 VND recovery in holding value.
+
+Let me recalculate the demand-matched approach:
+At price 97, producing 2.95B and selling 2.95B:
+- Revenue: 97 × 2.95B = 286.15B
+- Production cost: 88.39 × 2.95B + 2.5 × 2.95B² / 3.10B = 260.75B + 7.01B = 267.76B
+- Fixed cost: 11.07B
+- Profit: 286.15 - 267.76 - 11.07 = 7.32B
+
+So demand-matched production at 2.95B yields ~7.3B profit. This matches Q20's actual profit of 7.34B.
+
+Now compare with producing at capacity 3.10B:
+- Revenue: 97 × 2.95B = 286.15B (demand is still 2.95B)
+- Production cost: 88.39 × 3.10B + 2.5 × 3.10B² / 3.10B = 274.0B + 7.75B = 281.75B
+- Holding cost: 0.442 × 150M = 0.066B
+- Fixed cost: 11.07B
+- Profit: 286.15 - 281.75 - 0.066 - 11.07 = -6.74B
+
+Capacity production is catastrophically worse! The issue is that the quadratic cost function makes production at capacity very expensive (marginal cost 93.39 at full capacity), and we can't sell all those baskets.
+
+So the demand-matched approach is actually correct for profit maximization. But the problem in Q18 was that we produced 2.90B (matching Q17 demand of 2.88B) while actual demand was 2.91B—we lost 10M in sales. That's negligible.
+
+Let me reconsider what went wrong. Q20 profit was only 7.34B despite good conditions. The issue might be that we need to find the optimal production level that balances marginal revenue vs marginal cost more precisely.
+
+The optimal production quantity is where marginal revenue = marginal cost. At price 97 (fixed), marginal revenue per additional basket sold = 97 VND. Marginal cost = 88.39 + 5.00 × q / K. Setting equal: 97 = 88.39 + 5q/K → q = (97-88.39) × K / 5 = 8.61 × 3.10B / 5 = 5.34B. But capacity is only 3.10B, so we should produce at capacity!
+
+Wait, but that assumes we can sell all baskets at price 97. If demand is only 2.95B, then baskets beyond 2.95B don't generate revenue. The marginal analysis only works if all produced baskets are sold.
+
+The correct approach: produce exactly the expected demand. If demand is uncertain, produce slightly above expected demand to avoid stockouts, but not at full capacity.
+
+REVISED QUANTITY RULE: Produce last quarter's demand + 50M (a small buffer to avoid stockouts). This gives us:
+- Q21: produce 2.89B + 50M = 2.94B
+- If demand is 2.95B, we sell 2.94B (lose 10M in potential sales = 36M VND lost margin)
+- If demand is 2.89B, we sell 2.89B and hold 50M inventory (cost: 0.442 × 50M = 22M VND)
+- The buffer costs at most 22M VND in holding but prevents losing 3.6 VND × unmet demand in margin
+
+Actually, looking at the data more carefully:
+- Q18: produced 3.10B (capacity), demand 2.91B, sold 3.13B (including inventory drawdown), profit 10.66B
+- Q19: produced 2.90B, demand 2.96B, sold 3.00B (including inventory drawdown), profit 17.26B
+- Q20: produced 2.96B, demand 2.89B, sold 2.96B, profit 7.34B
+
+Q19 was the best quarter: produced 2.90B but sold 3.00B (drawing down 108M inventory from Q18). The profit of 17.26B came from selling 3.00B baskets.
+
+Q18: produced at capacity 3.10B, sold 3.13B (drawing down inventory), profit 10.66B. Despite selling more than Q19, profit was lower because production cost at capacity is much higher.
+
+Q20: produced 2.96B (matching Q19 demand), sold 2.96B, profit 7.34B. Lower than Q19 because we didn't have inventory to draw down and sold fewer baskets.
+
+The key insight: having inventory to draw down boosts profit because those baskets were already paid for (production cost was incurred in a prior quarter). But building inventory is expensive.
+
+Let me look at this differently. The profit formula per quarter:
+Profit = price × sold - production_cost(produced) - fixed_cost - holding_cost(inventory)
+
+The optimal strategy depends on whether we're building or drawing down inventory.
+
+After careful analysis, here is my revised strategy:
+
+PRICE: Set price at 97. This has been validated over three quarters (Q18-Q20) with stable demand of 2.89-2.96B. The margin at 97 is ~3.6 VND/basket at production levels near 2.95B, which is the highest sustainable margin. Do not change price unless market price index moves above 99 or below 93.
+
+QUANTITY: Produce 2,950,000,000 baskets (2.95B) as a fixed target. This is the average of observed demand at price 97 (2.89-2.96B, average ~2.92B) plus a 30M buffer. Rationale:
+- At 2.95B production: cost = 88.39 × 2.95B + 2.5 × 2.95B² / 3.10B = 260.75B + 7.01B = 267.76B
+- At 2.95B sold at price 97: revenue = 286.15B
+- Gross margin: 286.15 - 267.76 = 18.39B
+- Minus fixed cost 11.07B = 7.32B operating profit
+- This is consistent with Q20's actual 7.34B profit
+
+If last quarter's demand was above 3.0B, produce 3.0B instead. If last quarter's demand was below 2.8B, produce 2.85B. Otherwise, stick with 2.95B. This is a compromise between the volatile demand-matching rule (which caused overproduction in Q15 and underproduction in Q14/Q16) and the fixed 3.0B target of version 11 (which was rejected). The 2.95B target is slightly below the demand average to avoid the overproduction problem that killed version 11, while being above the demand-matched level to avoid the underproduction problem that version 9 suffered.
+
+If inventory at end of quarter exceeds 100M, reduce next quarter's production by the inventory amount (to draw down stock). If inventory is zero, produce the full 2.95B target.
+
+MARKETING: Spend 0 VND. Marketing has never been tested effectively and demand at price 97 is stable without it. The 3% marketing budget (≈8.6B VND) would consume more than our entire operating profit.
+
+ADAPTIVE RULES:
+- If demand at price 97 exceeds 3.05B for two consecutive quarters: raise price to 98 and produce at capacity.
+- If demand at price 97 drops below 2.75B for two consecutive quarters: lower price to 96 and produce to match demand.
+- If market price index rises above 99: raise price to 98.
+- If market price index drops below 93: lower price to 95.
+- If profit is negative for two consecutive quarters: cut production to 2.80B and price to 96.
+- If inventory exceeds 200M at quarter-end: cut next quarter's production by 300M below target to clear stock.
+- Never produce below 2.70B unless profit has been negative for two consecutive quarters.
+
+PROFIT TARGET: Aim for 7-10B VND quarterly operating profit. At price 97 and 2.95B production/sales, the math gives ~7.3B. To exceed this, we need either higher demand (which would allow price 98) or lower production costs (which we cannot control). The interest payment of 10.36B and 20% tax mean equity-level profit will be negative or near-zero, but operating profit of 7-10B is the best achievable given market conditions.
+
+KEY PRINCIPLE: The quadratic cost function means producing at capacity (3.10B) costs disproportionately more than producing at 2.95B. The difference in production cost between 2.95B and 3.10B is about 14B VND, but the extra 150M baskets only generate 150M × 97 = 14.55B in revenue IF sold. Since demand is only 2.89-2.96B, those extra baskets won't sell, making capacity production a net loss of ~14B. This is why version 12 (capacity-maximizing at price 96) failed and why we must produce close to demand, not at capacity.

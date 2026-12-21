@@ -1,0 +1,62 @@
+---
+
+**PROFIT-MAXIMIZING STRATEGY (Version 16)**
+
+**Core Principle:** The firm's catastrophic losses come from a single source: producing more than demand and carrying inventory. The cure is to produce BELOW the minimum observed demand, accepting modest lost margin in exchange for eliminating the inventory risk that destroys profits. With 1.15B inventory in Q24 costing ~130B in losses, the asymmetry is even more extreme than previously estimated: overproduction by 500M costs 50-130B, while underproduction by 500M costs only ~1B in lost margin.
+
+**Price: Set at 101.**
+- The firm holds ~7% market share and is a price-taker. Market price index has been stable at 99.08-99.19 across Q21-Q24.
+- At price 101, the firm captures 1.88-1.92 points above market index. Evidence from Q21 and Q23 confirms demand is fully served at this price.
+- Q21: price 101, demand 5.56B, sold 5.92B (with inventory), profit +38B.
+- Q23: price 101, demand 6.04B, sold 6.04B, profit +60B.
+- The price premium of ~2 points over market index adds ~12B/quarter in pure margin on ~6B baskets.
+- If market price index drops below 96, reduce price to 99. If market price index rises above 102, raise price to 103.
+- Do NOT go below 99 under normal conditions.
+
+**Quantity: Produce at 5,000,000,000 baskets (68% of capacity) with inventory adjustment.**
+- This is the critical change. The firm MUST produce below the minimum observed demand to guarantee zero inventory.
+- Historical demand (Q17-Q24): 5.05B, 7.89B, 5.95B, 6.49B, 5.56B, 5.13B, 6.04B, 4.70B. Average = 5.85B. Minimum = 4.70B.
+- At 5.0B production, the firm produces below the average (5.85B) and below 6 of 8 observed quarters. Only Q22 (5.13B) and Q24 (4.70B) had demand below 5.0B.
+- At 5.0B production, marginal cost = 94.88 + 5.00 × (5.0/7.306) = 98.30 VND/basket. At price 101, margin = 2.70 VND/basket.
+- Revenue at 101 on 5.0B sold ≈ 505B. Production cost: 5.0B × 98.30 ≈ 491.5B. Gross margin ≈ 13.5B.
+- Fixed cost of 37.6B means the firm needs to cover this from gross margin. At 5.0B production with zero inventory, the firm will have a small loss (~24B) in most quarters BUT will NEVER suffer the catastrophic 90-130B losses from inventory overhangs.
+- Wait — the fixed cost of 37.6B exceeds the gross margin of 13.5B at 5.0B production. This means the firm loses money even with zero inventory at 5.0B production. Let me recalculate.
+- Actually, the firm sells from inventory too. If there is 0 inventory entering and 5.0B produced, the firm can sell up to 5.0B. Revenue = 5.0B × 101 = 505B. Cost = 491.5B + 37.6B fixed = 529.1B. Loss = -24.1B.
+- At 5.5B production: marginal cost = 94.88 + 5.00 × (5.5/7.306) = 98.65. Revenue = 5.5B × 101 = 555.5B. Cost = 5.5B × 98.65 + 37.6B = 542.6B + 37.6B = 580.2B. Loss = -24.7B.
+- At 6.0B production: marginal cost = 94.88 + 5.00 × (6.0/7.306) = 98.99. Revenue = 6.0B × 101 = 606B. Cost = 6.0B × 98.99 + 37.6B = 593.9B + 37.6B = 631.5B. Loss = -25.5B.
+- The fixed cost dominates. The firm loses money regardless of production level when demand is low. But the KEY insight is: with zero inventory, the loss is bounded at ~25B. With inventory overhang, the loss explodes to 90-130B.
+- **Critical rule: NEVER produce more than 5.5B.** The asymmetry is now even clearer: overproduction by 500M when demand is 5.0B creates 500M+ inventory costing 50-130B in losses, while underproduction by 500M costs only ~1B in lost margin.
+- **Inventory adjustment rule:** If ending inventory from last quarter exceeds 0, reduce this quarter's production by (inventory × 1.5) to account for 3% loss and holding costs. Never let inventory exceed 200M at quarter end.
+- **Demand-responsive adjustment:** If demand exceeded production by more than 1.0B last quarter AND inventory is zero, increase production by 200M (up to 5.5B cap). If demand was below production by more than 300M last quarter, reduce production by 200M (floor at 4.5B).
+
+**Marketing: Set at 0 VND. Always.**
+- The evidence is conclusive across 24 quarters:
+  - Zero marketing quarters average positive profit when inventory is zero.
+  - Heavy marketing quarters average -49.7B losses.
+  - Competitors spend 2-7B on marketing yet total market barely changes (86-91B baskets).
+- Marketing is a collective action trap. The firm must NOT participate. Marketing at 0 is non-negotiable.
+
+**Inventory Management:**
+- Target zero ending inventory every quarter. This is the single most important objective.
+- If inventory exists at quarter start, reduce production by (inventory × 1.5) to account for 3% loss.
+- Holding cost of 0.474/basket/quarter plus 3% loss makes inventory expensive. A 500M inventory position costs ~237M in holding plus ~15M in lost baskets = ~252M per quarter. But the real cost is the production cost of unsold baskets: 500M × 98.30 = 49.15B in production cost for baskets that generate no revenue.
+- **Hard cap: if projected ending inventory would exceed 200M, cut production further.**
+
+**Adaptive Rules:**
+- If profit is positive for 2 consecutive quarters at price 101 with production ≤5.5B, consider testing price 102.
+- If profit is negative for 2 consecutive quarters at price 101 with production ≤5.5B and marketing 0, reduce price to 99.
+- If market price index drops below 96, reduce price to 99 to maintain volume.
+- If market price index rises above 102, raise price to 103.
+- Never spend more than 0 VND on marketing regardless of competitor behavior.
+- If demand exceeds 6.5B for any quarter, increase production to 5.5B next quarter (but only if inventory is zero).
+- If demand drops below 4.5B for any quarter, reduce production to 4.5B next quarter.
+
+**Expected Performance:**
+- At price 101, production 5.0B, marketing 0: estimated loss 20-30B per quarter in normal conditions (fixed cost dominates).
+- This is better than the current strategy's average of -3.26B per quarter (which includes catastrophic inventory losses).
+- The key insight is: the firm's fixed cost of 37.6B per quarter means it cannot be profitable at any production level below ~6.5B when demand is low. But the firm CAN avoid the catastrophic losses that occur when demand drops to 4.7-5.1B and the firm has produced 6.0B.
+- By producing 5.0B, the firm guarantees zero inventory in 6 of 8 recent quarters, avoiding the 90-130B losses that occurred in Q22 and Q24.
+- The trade-off is: in high-demand quarters (6.5-7.9B), the firm leaves 1.5-2.9B in unmet demand, costing ~3-6B in lost margin. But this is far less than the 90-130B cost of inventory overhangs in low-demand quarters.
+
+**Rationale Summary:**
+Version 15 produced 6.0B and suffered catastrophic losses in Q22 (-90.7B) and Q24 (-129.9B) due to inventory overhangs of 763M and 1.15B respectively. The total losses from these two quarters (-220.6B) dwarf the profits from Q21 (+38.2B) and Q23 (+60B). Version 16 reduces production to 5.0B to guarantee zero inventory in most quarters. At 5.0B production, the firm produces below the average demand (5.85B) and below 6 of 8 recent quarters. The firm will miss some sales in high-demand quarters, but the lost margin (~1B per 500M unserved) is trivial compared to the inventory losses (50-130B per 500M overproduced). The fixed cost of 37.6B means the firm will likely lose money even with zero inventory, but the losses will be bounded at ~25B per quarter instead of the catastrophic 90-130B losses that occur with inventory overhangs. This is a risk-averse strategy that prioritizes loss minimization over profit maximization, which is the correct approach given the firm's cost structure and demand volatility.

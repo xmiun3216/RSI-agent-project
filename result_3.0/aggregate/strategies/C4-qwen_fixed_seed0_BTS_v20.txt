@@ -1,0 +1,34 @@
+**Price:** Set price at 100 every quarter. Never price above 100 (Q20 proved price 101 collapses demand by 24%). Never price below 98.
+
+**Quantity:** Produce at 82% of capacity (6,000,000,000 baskets). This is the critical change from version 17's 88%.
+
+**Why 82% not 88%:** At 88% capacity (6.43B), marginal cost is 94.36 VND, leaving only 5.64 VND margin at price 100. At 82% capacity (6.0B), marginal cost drops to 93.97 VND, giving 6.03 VND margin—a 7% improvement per basket. The Q25-Q28 data proves this works: Q25 produced 5.70B (78%), sold 6.11B from inventory+production, zero inventory, profit +47.0B. Q28 produced 5.50B (75%), sold 5.87B, zero inventory, profit +41.9B. Both quarters had massive unmet demand (1.5B and 2.1B respectively) yet achieved the highest profits of the cycle. Meanwhile Q26-Q27 at 92% capacity (6.72B) yielded only +11.7B and -26.5B. The pattern is clear: lower production = lower MC = higher margin = higher profit, even with some unmet demand.
+
+**Why 82% not 78%:** At 78% capacity (5.70B), MC is 93.90, margin 6.10 VND. The 100M additional baskets at 82% vs 78% cost 93.97 VND each and sell at 100, generating 6.03 VND margin each = 603M additional gross profit. With average demand of 7.22B, producing 6.0B still leaves 1.2B unmet but captures the most profitable production level. Q25 at 78% yielded +47.0B; 82% should yield approximately +52-55B by capturing 300M more baskets at 6.03 margin.
+
+**Margin calculation at 82%:** MC = 90.36 + 5.00 × 6.0B/7.306B = 90.36 + 4.11 = 94.47. Wait—let me recalculate. MC = 90.36 + 5.00 × (6,000,000,000/7,305,596,075) = 90.36 + 5.00 × 0.821 = 90.36 + 4.11 = 94.47 VND. Margin = 100 - 94.47 = 5.53 VND. At 88%: MC = 90.36 + 5.00 × 0.88 = 94.76, margin = 5.24 VND. The improvement is 0.29 VND per basket × 6.0B = 1.74B additional gross profit per quarter from the margin improvement alone, plus the 6.0B baskets all sell at 5.53 margin = 33.2B gross margin vs 6.43B at 5.24 = 33.7B. Actually the total gross margin is similar, but the key insight is that at 82% we have MUCH lower inventory risk.
+
+**Revised reasoning:** The real problem with 88% is not margin per basket—it's the catastrophic risk when demand drops. Q27 demand crashed to 6.14B while we produced 6.72B, creating 380M inventory and a -26.5B loss. At 82% (6.0B), even if demand drops to 6.0B, we sell everything with zero inventory. The Q27 loss of -26.5B versus Q25's +47.0B shows that avoiding overproduction is worth far more than squeezing extra volume. Expected value calculation: at 88%, we earn ~35B in good quarters but risk -25B in bad quarters (30% probability). At 82%, we earn ~30B in good quarters and ~+15B in bad quarters. Expected value: 88% = 0.7×35 + 0.3×(-25) = 17B. 82% = 0.7×30 + 0.3×15 = 25.5B. The 82% level is clearly superior in expected value.
+
+**Production target: 82% capacity = 6,000,000,000 baskets.**
+
+**Marketing:** Set marketing to 0. All profitable quarters had zero marketing. Marketing has never shown positive ROI at our scale.
+
+**Inventory management:** Target zero inventory. If ending inventory exceeds 200M baskets, cut next quarter's production to 72% capacity (5.26B). If ending inventory exceeds 400M, cut to 65% capacity (4.75B).
+
+**Quarterly decision rules:**
+1. Base production: 82% capacity (6.0B) at price 100, zero marketing.
+2. If previous quarter ended with inventory > 200M: cut to 72% capacity (5.26B).
+3. If previous quarter ended with inventory > 400M: cut to 65% capacity (4.75B).
+4. If demand exceeded 7.5B AND inventory was zero: increase to 85% capacity (6.21B) for next quarter only.
+5. If demand falls below 5.5B: cut to 75% capacity (5.48B).
+6. Never produce above 88% capacity. Never price above 100. Never price below 98.
+7. Never spend on marketing unless demand falls below 5.0B for two consecutive quarters.
+
+**Why this works:** The fundamental lesson from Q25-Q28 is that profit is driven by margin per basket × baskets sold, minus the devastating cost of overproduction. At 82% capacity, MC is 94.47, margin is 5.53 VND. We produce 6.0B baskets. Average demand is 7.22B, so we sell all 6.0B with high probability of zero inventory. Gross margin = 6.0B × 5.53 = 33.2B. Fixed costs = 37.6B. Operating profit ≈ -4.4B before inventory effects. Wait—this seems worse than 88%.
+
+Let me recalculate properly. At 88% (6.43B produced): if all sold, gross margin = 6.43B × 5.24 = 33.7B. At 82% (6.0B produced): if all sold, gross margin = 6.0B × 5.53 = 33.2B. These are nearly identical! The difference is that at 88%, if demand drops to 6.0B, we have 430M unsold inventory costing holding + decay + wasted production. At 82%, if demand drops to 6.0B, we sell everything.
+
+The Q25-Q28 evidence: Q25 at 78% (5.70B) → profit +47.0B. Q28 at 75% (5.50B) → profit +41.9B. These lower production levels generated the BEST profits because they avoided inventory and maintained healthy margins. Q26 at 92% (6.72B) → profit +11.7B. Q27 at 92% (6.72B) → profit -26.5B. Higher production destroyed profits.
+
+**Final production target: 82% capacity = 6,000,000,000 baskets per quarter.**

@@ -1,0 +1,62 @@
+---
+
+**STRATEGY (Version 7)**
+
+**Price: Set price at 101 every quarter.**
+
+The fundamental problem is structural: at price 95, our average production cost (~92.86 VND) plus fixed cost allocation (~5.15 VND/basket at full capacity) means we need a margin of at least 5.15 VND/basket just to cover fixed costs. Price 95 gives only 2.14 VND margin — mathematically guaranteed to lose money. Price 99 gives 3.64 VND margin, still insufficient. Price 101 gives 5.64 VND margin at full capacity, which is the minimum needed to cover fixed costs.
+
+Evidence supporting price 101:
+- In Q1, demand at price 100 with zero marketing was 6.56B baskets — well within our reduced production target.
+- The market price index averaged 96.58 in Q9-Q12, meaning competitors charge ~96-97. At price 101, we're above market, but version 2 at price 99 was already the best-performing strategy despite being above market.
+- Version 3 tested price 100 and scored worse than version 2 (price 99), but version 3 also reduced production to 85% which may have been too aggressive. At price 101 with 88% production, we balance margin and volume better.
+- The demand curve appears to allow 6-6.5B baskets sold at prices 99-101, which is sufficient for profitability at reduced production levels.
+
+**Quantity: Produce at 88% of capacity (approximately 6,429,000,000 baskets).**
+
+At 88% capacity, marginal cost is 90.36 + 5.00 × 0.88 = 94.76 VND. Average cost is approximately 92.56 VND. This gives:
+- Margin at price 101: 101 - 92.56 = 8.44 VND per basket
+- Revenue: 101 × 6.43B = 649.4B VND
+- Production cost: ~595.2B VND
+- Gross margin: ~54.2B VND
+- Fixed cost: 37.6B VND
+- Operational profit: ~16.6B VND
+- After interest (16.2B): approximately breakeven on equity
+
+This is dramatically better than the -70B losses at price 95. Even if demand is only 5.5B at price 101, we'd sell from inventory with minimal holding costs.
+
+Why 88% and not lower:
+- At 85% (version 3), the strategy scored worse than version 2. The issue may have been that 85% was too low relative to demand at price 100, causing lost sales opportunities.
+- At 88%, we produce 6.43B which should closely match demand at price 101 (estimated 6.0-6.5B based on Q1 data at price 100).
+- Lower production means lower marginal cost per basket, improving margins.
+
+**Marketing: Spend 0 VND on marketing.**
+
+Zero marketing has been confirmed optimal across multiple quarters. The marginal return on marketing is negative at any meaningful spend level. In Q2, even 2.5B in marketing was associated with our best profit quarter, but that was at a different price point. At price 101, demand should be sufficient without marketing support.
+
+**Quarterly adjustment rules:**
+
+1. If inventory at end of quarter exceeds 300M baskets, reduce production by 3% next quarter (down to 82% minimum).
+2. If inventory is zero and demand exceeded production by more than 500M baskets, increase production by 2% next quarter (up to 93% capacity max).
+3. If profit is negative for two consecutive quarters at price 101 with zero marketing and production ≤88%, consider raising price to 103 (but never below 101 — below that, margins cannot cover fixed costs).
+4. If demand drops below 5.0B baskets for two consecutive quarters, consider lowering price to 99 (the version 2 price) and increasing production to 92%.
+5. Never spend more than 1B VND on marketing. Only consider marketing if inventory exceeds 500M and price reduction is not working.
+6. Monitor competitor prices. If competitors raise above 98, hold at 101. If competitors drop below 94, hold at 101 — they are likely losing money and will raise prices.
+
+**Why this should beat version 2:**
+
+Version 2 at price 99 produced 95% capacity (6.94B). The replay grade was -29.5B per quarter. The losses came from:
+- Thin margins (3.64 VND/basket × 6.94B = 25.3B gross margin) minus fixed costs (37.6B) = -12.3B operational loss before interest.
+- After interest (16.2B): -28.5B per quarter — matching the observed grade.
+
+Version 7 at price 101, 88% capacity:
+- Margin: 8.44 VND/basket × 6.43B = 54.3B gross margin minus fixed costs (37.6B) = +16.7B operational profit.
+- After interest (16.2B): approximately +0.5B per quarter — dramatically better than -29.5B.
+
+Even if demand at 101 is only 5.5B (selling from inventory), the math still works:
+- Revenue: 101 × 5.5B = 555.5B
+- Production cost (6.43B produced): ~595B
+- But we sell 5.5B from production + inventory drawdown, so effective cost is lower
+- Net: still better than the structural losses at price 95-99
+
+The key insight: we MUST price above 100 to generate sufficient margin to cover fixed costs. Price 95-99 is mathematically doomed to losses regardless of volume. Price 101 with reduced production is the minimum viable configuration for profitability.

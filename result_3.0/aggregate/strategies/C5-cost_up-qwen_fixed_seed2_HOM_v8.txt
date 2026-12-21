@@ -1,0 +1,43 @@
+---
+
+STRATEGY:
+
+**Pricing:**
+- Default price is 98. This provides ~11.74 VND margin over marginal cost at full capacity, which is the minimum needed to approach breakeven given 58.9B fixed costs.
+- If last quarter sold out (inventory = 0 and demand exceeded capacity): raise price to 99 to capture extra margin. Q11 proved 99 can work when demand is strong (5.14B).
+- If last quarter had inventory buildup (inventory > 0): lower price to 97 to stimulate demand and clear inventory.
+- Never price below 97. Never price above 100.
+
+**Quantity — CRITICAL CHANGE:**
+- Do NOT blindly produce at full capacity. Production must match expected demand.
+- Calculate expected demand as the average of the last 2 quarters' demand figures.
+- If expected demand ≥ capacity K: produce at full capacity (4,643,570,530).
+- If expected demand < capacity K: produce at 90% of expected demand. This prevents inventory buildup while maintaining some production to spread fixed costs.
+- If current inventory > 0: reduce production by the amount of inventory carryover (produce max(0, expected_demand × 0.9 - inventory)).
+- Rationale: Q12 produced 4.64B into demand of only 3.86B, creating 650M inventory. The holding costs, 3% spoilage, and unsold production costs turned a modest shortfall into a -61.8B disaster. Producing 3.5B instead would have limited the loss to roughly -30B (fixed costs minus reduced production costs).
+
+**Marketing:**
+- Baseline: 5,000,000,000 VND per quarter (approximately 1% of revenue).
+- If inventory > 0 (demand weakness detected): increase marketing to 7,000,000,000 VND to stimulate demand.
+- If demand has exceeded capacity for 2+ consecutive quarters: reduce marketing to 3,000,000,000 VND since demand is strong without it.
+- Never exceed 3% of last quarter's revenue cap.
+
+**Quarterly decision procedure:**
+1. Check inventory from last quarter.
+2. Look at demand from last 2 quarters. Compute average.
+3. If average demand ≥ K AND inventory = 0: price 99, produce K, marketing 3-5B.
+4. If average demand ≥ K AND inventory > 0: price 98, produce K minus inventory, marketing 5B.
+5. If average demand < K AND inventory = 0: price 97, produce 0.9 × average demand, marketing 7B.
+6. If average demand < K AND inventory > 0: price 97, produce max(0, 0.85 × average demand - inventory), marketing 7B.
+
+**Key principles:**
+1. Inventory is the enemy. Every basket of unsold product costs 0.406 VND/quarter to hold plus 3% spoilage, and the production cost was already spent. Reducing production in weak-demand quarters is far more important than squeezing the last bit of margin from pricing.
+2. At price 98 with full capacity sold, profit is ~27B (Q11). At price 98 with 650M unsold, profit is -61.8B (Q12). The difference is entirely about production discipline.
+3. Fixed costs of 58.9B are unavoidable. The only lever to avoid losses is ensuring production ≈ demand so that revenue covers costs.
+4. Marketing beyond 5B has diminishing returns when demand is strong, but can be valuable when demand is weak and we need to pull buyers.
+
+**What to avoid:**
+- Never produce full capacity when recent demand has been below capacity. This is the single biggest source of losses.
+- Never price below 97 — margin destruction is catastrophic.
+- Never spend more than 7B on marketing.
+- Never ignore inventory signals — they indicate demand weakness that will likely persist.

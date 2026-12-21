@@ -1,0 +1,27 @@
+**Price:** Set price at 98. Rationale: Across Q25-Q28, price 98 consistently generated demand between 16.0B and 18.9B, averaging 16.9B. The market price index averaged 97.56, meaning our 98 is only 0.44 points above market — a premium that has not suppressed demand. At 98, margin ranges from ~8.5 to ~9.3 VND/basket depending on production volume. Price 98 remains the optimal balance between capturing demand and maintaining healthy margins. The profit trajectory (36.4B → 29.8B → 82.7B → 58.9B) confirms that 98 works across varying demand conditions.
+
+**Quantity:** Produce 95% of last quarter's observed demand, capped at 85% of capacity (~17.2B) and floored at 65% of capacity (~13.2B). Rationale: The last 4 quarters reveal a critical pattern — demand is volatile (16.0B to 18.9B) but autocorrelated. When Q25 demand was 18.9B, Q26 demand was 16.0B; when Q27 demand was 16.3B, Q28 demand was 16.8B. By producing 95% of last quarter's demand, we:
+- Capture more demand when it's high (Q25: would have produced 17.2B instead of 14.0B, capturing 3.2B more baskets at ~8.5 margin = ~27B extra profit)
+- Reduce overproduction when demand drops (Q26: would have produced 17.2B capped from 18.9B×0.95, but Q26 demand was 16.0B — still some overproduction risk, but the 95% factor provides a buffer)
+- Automatically adjust down when demand contracts (Q27: would produce 15.2B from 16.0B×0.95, matching demand closely)
+
+Specific production rules:
+- Calculate target = 0.95 × last quarter's demand.
+- If target exceeds 85% capacity (17.2B): produce at 17.2B.
+- If target is below 65% capacity (13.2B): produce at 13.2B.
+- Otherwise: produce at target.
+- If inventory is 1-2B: reduce target by 1.5B (to draw down).
+- If inventory exceeds 2B: reduce target by 3B (to draw down faster).
+- If inventory is 0 and last quarter demand exceeded 18B: produce at 85% capacity (17.2B) regardless of the 95% formula, since demand spikes tend to persist.
+
+**Marketing:** Set marketing to 0. Rationale: Marketing has never been tested and the 3% cap limits spending. With the demand-tracking production approach, we are now matching supply much more closely to demand. Marketing spend would add cost without clear demand uplift evidence. Keep at 0 unless demand drops below 14B for two consecutive quarters at price 98, at which point test 1% of revenue cap.
+
+**Adjustment rules:**
+- If demand at 98 drops below 14B (below 70% of capacity), reduce price to 96 next quarter AND cut production to 70% capacity.
+- If demand at 98 exceeds 18B and inventory remains at 0, consider testing price at 99 (not 100+).
+- If inventory builds above 2B at price 98, reduce price to 96 to stimulate demand AND cut production to 65% capacity.
+- Never set price above 99. The demand cliff above 98-100 is too costly.
+- Never set price below 94 unless demand collapses below 13B, which would indicate a severe market shift.
+- Monitor market price index: if it drops below 96, our price at 98 becomes relatively expensive — consider reducing to 96.
+
+**Key principle:** The biggest threat to profit is the mismatch between production and demand. The last 4 quarters showed two failure modes: (1) underproduction leaving 8% of demand unserved (Q25: 4.9B baskets unserved), and (2) overproduction building inventory (Q26: 296M inventory). The demand-tracking formula (95% of last quarter's demand) addresses both by dynamically adjusting output to recent demand levels rather than using a fixed percentage of capacity. The 95% factor provides a slight buffer below demand to avoid inventory while capturing most of the margin opportunity. The 85% capacity cap prevents the catastrophic overproduction seen in earlier quarters, while the 65% floor ensures we don't underproduce during demand recoveries.

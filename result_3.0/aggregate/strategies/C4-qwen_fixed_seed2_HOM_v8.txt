@@ -1,0 +1,108 @@
+---
+
+## STRATEGY (Version 7)
+
+### Core Principles
+
+1. **NEVER overproduce. This is the single biggest profit killer.** Q12 produced 4.64B but demand was only 3.43B, creating 1.06B in inventory and a -90B loss. The rule is absolute: production must never exceed the PREVIOUS quarter's actual demand. If last quarter's demand was 3.5B, produce 3.5B. If it was 4.2B, produce 4.2B. Never produce at full capacity unless demand has exceeded 4.3B in the immediately preceding quarter.
+
+2. **Price at 100, not 101-103.** At price 101, demand has been wildly volatile (3.66B in Q10, 4.58B in Q11, 3.43B in Q12). At price 100 (market average), demand should be more stable and higher. The 1-3 point premium over market has not reliably boosted demand enough to justify the inventory risk. At price 100, we sell more baskets consistently, which spreads fixed costs better.
+
+3. **Marketing at 3.6B is fine. Do not change it.** It has shown no negative impact across many quarters. Do not increase it.
+
+4. **Inventory is poison.** Every basket in inventory costs 0.406 VND/quarter to hold and loses 3% per quarter. If inventory exceeds 200M at quarter start, reduce production by 400M below normal target to draw it down.
+
+### Pricing Rules
+
+- **Set price at 100.** This matches the market average and should maximize demand stability.
+- **If demand exceeds 4.3B for two consecutive quarters**, raise price to 101.
+- **If demand falls below 3.2B at price 100**, lower price to 98.
+- **Never go above 102 or below 96.**
+
+### Production Rules (CRITICAL - follow exactly)
+
+- **Production = min(4.0B, last quarter's actual demand × 0.95).** This is the hard cap.
+- **If inventory at quarter start exceeds 200M**, subtract an additional 400M from production target.
+- **If inventory at quarter start exceeds 600M**, subtract an additional 800M from production target.
+- **Floor production at 3.0B** (unless inventory exceeds 800M, in which case floor drops to 2.5B).
+- **NEVER produce more than 4.0B baskets under any circumstance.** Capacity is 4.64B but we will not use it. The marginal cost at 4.0B is ~85.5 VND and the risk of unsold inventory far outweighs the benefit of capturing marginal demand.
+- **If last quarter's demand was above 4.0B**, produce 4.0B (capped). Do not chase demand above 4.0B.
+
+### Marketing Rules
+
+- **Spend 3.6B VND per quarter** (approximately 30% of the allowed maximum based on recent revenue).
+- **Do not increase marketing above 4.0B** unless demand drops below 3.0B and price is already at 98.
+- **Do not decrease marketing below 3.0B.**
+
+### Inventory Management
+
+- **At the start of every quarter, check inventory level.**
+  - Inventory < 200M: normal production rules apply.
+  - Inventory 200M-600M: reduce production by 400M below normal target.
+  - Inventory 600M-1.0B: reduce production by 800M below normal target.
+  - Inventory > 1.0B: reduce production to 2.5B and consider price cut to 98 to accelerate sales.
+- **Target: zero inventory at end of every quarter.** This is non-negotiable.
+
+### Profit Calculation Awareness
+
+- Fixed cost is 58.9B/quarter regardless of production.
+- At price 100 and 4.0B baskets sold:
+  - Revenue: 100 × 4.0B = 400B
+  - Production cost: 81.26 × 4.0B + 2.5 × 4.0B² / 4.64B ≈ 325B + 8.6B = 333.6B
+  - Marketing: 3.6B
+  - Fixed cost: 58.9B
+  - Gross profit: 400 - 333.6 - 3.6 - 58.9 = 3.9B
+  - After interest (1.67B) and tax: ~1.8B net
+
+- At price 100 and 3.5B baskets sold:
+  - Revenue: 350B
+  - Production cost: 81.26 × 3.5B + 2.5 × 3.5B² / 4.64B ≈ 284.4B + 6.6B = 291B
+  - Marketing: 3.6B
+  - Fixed cost: 58.9B
+  - Gross profit: 350 - 291 - 3.6 - 58.9 = -3.5B (loss)
+
+- **Break-even volume at price 100 is approximately 3.6B baskets.** We MUST sell at least 3.6B to be profitable. This means production must be at least 3.6B and demand must support it.
+
+- At price 101 and 3.5B baskets sold:
+  - Revenue: 353.5B
+  - Production cost: ~291B
+  - Marketing: 3.6B
+  - Fixed cost: 58.9B
+  - Gross profit: 353.5 - 291 - 3.6 - 58.9 = 0B (barely break-even)
+
+- **At price 102 and 3.5B baskets sold:**
+  - Revenue: 357B
+  - Gross profit: 357 - 291 - 3.6 - 58.9 = 3.5B
+
+### Key Insight: Price vs. Volume Trade-off
+
+The real question is whether price 100 generates enough MORE demand than price 101 to offset the 1-point revenue loss per basket. Given the volatility observed (demand swinging from 3.4B to 4.6B at price 101), price 100 should provide more stable demand around 3.8-4.2B, which is the sweet spot for profitability.
+
+However, if demand at price 100 is NOT higher than at price 101 (i.e., demand is the same or lower), then price 101 is strictly better. We will test price 100 for one quarter and compare.
+
+### Monitoring and Adjustment
+
+- **Every quarter, compare actual demand to production.** If demand > production by more than 200M, we underproduced. Increase production by 200M next quarter (but never above 4.0B).
+- **If demand < production**, we overproduced. Reduce production by the excess next quarter.
+- **Track inventory every quarter.** The goal is zero inventory. If inventory grows two quarters in a row, cut production aggressively.
+- **Watch market price index.** If it drops below 98, consider matching it at 99.
+
+### What We've Learned So Far
+
+- Q12 disaster: produced 4.64B (full capacity) when demand was only 3.43B. Created 1.06B inventory. Loss of -90B. This single mistake wiped out Q11's +55.9B profit and more.
+- Q11 success: demand was 4.58B but we only produced 3.7B (selling from inventory + production). Profit +55.9B. This shows that UNDERPRODUCING relative to demand is far less damaging than overproducing.
+- Demand is highly volatile quarter-to-quarter (range 3.4B-4.6B at similar prices). We cannot predict it accurately. Therefore, we must produce CONSERVATIVELY and accept some lost sales rather than risk massive inventory.
+- The optimal production level appears to be 3.7-4.0B. At this level, even if demand drops to 3.4B, we only have 300-600M excess (manageable). At 4.64B production, a demand drop to 3.4B creates 1.2B excess (catastrophic).
+- Price 101-103 has not reliably boosted demand. The market price index hovers around 100, and our premium of 1-3 points may be causing demand to fluctuate more than at market price.
+- Marketing at 3.6B is stable and has no negative effects. Keep it.
+- Fixed cost of 58.9B requires at least 3.6B baskets sold at price 100 to break even. We must maintain volume above this threshold.
+
+### Decision Tree for Each Quarter
+
+1. Check inventory level → determine production adjustment.
+2. Check last quarter's demand → set base production at 95% of that demand.
+3. Apply inventory adjustment (subtract 400M if inventory > 200M, etc.).
+4. Cap production at 4.0B. Floor at 3.0B (or 2.5B if inventory > 800M).
+5. Set price at 100 (or adjust per pricing rules).
+6. Set marketing at 3.6B.
+7. Execute.

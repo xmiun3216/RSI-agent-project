@@ -1,0 +1,186 @@
+---
+
+**STRATEGY: Demand-Responsive Adaptive Pricing (Version 7)**
+
+**Core Principle:** The single biggest lesson from Q9-Q12 is that demand at any given price varies wildly quarter-to-quarter (96 yielded 6.05B in Q8 but only 4.32B in Q9). A fixed price cannot adapt to this volatility. Instead, use a feedback loop: start at the price that reliably generates demand above capacity, then ratchet up when demand is strong and cut fast when demand weakens. The asymmetry is critical — one bad quarter at too-high a price causes 20+ billion in losses, while one quarter at too-low a price costs only ~10 billion in foregone margin.
+
+**Why 94 is the anchor price:**
+- Q11 at 94: demand 5.19B (550M above capacity), sold 5.05B, profit +27.3B. The only profitable quarter in Q9-Q12.
+- At 94, margin per basket = 94 - 86.26 = 7.74 VND. At full capacity: 7.74 × 4.64B = 35.9B gross margin minus 58.9B fixed = -23B baseline. But if demand exceeds capacity and we have inventory to clear, profit jumps dramatically.
+- At 96, margin is 9.74/basket (26% better), but demand is unreliable — 3 of 4 quarters at 96 fell below capacity.
+- At 95, margin is 8.74/basket (13% better than 94), and demand should be between 94 and 96 levels — potentially the sweet spot.
+
+**Price Selection — Adaptive Ratchet System:**
+
+Start each cycle at price 94. Then apply these rules in order:
+
+1. **RAISE RULE:** If last quarter's demand exceeded capacity (4.64B) by more than 300M, raise price by 2 for this quarter. Maximum price: 97.
+2. **CUT RULE:** If last quarter's demand was below capacity (4.64B), cut price by 3 from last quarter's price. Minimum price: 91.
+3. **HOLD RULE:** If last quarter's demand was within 300M of capacity (between 4.34B and 4.94B), hold price unchanged.
+4. **NEVER exceed 97.** Q7 proved 98 causes demand collapse.
+5. **NEVER go below 91.** At 91, margin is only 4.74/basket — barely viable, but better than inventory buildup losses.
+
+**Expected price trajectory in a typical cycle:**
+- Quarter 1: Start at 94. If demand > 4.94B → raise to 96.
+- Quarter 2: At 96. If demand > 4.94B → raise to 97 (max). If demand < 4.64B → cut to 93.
+- Quarter 3: At 97 or 93. If at 97 and demand > 4.94B → hold at 97. If at 93 and demand > 4.94B → raise to 95.
+- This system naturally finds the current market's demand level without guessing.
+
+**Quantity Selection:**
+- Produce at FULL CAPACITY (4,643,570,530) every quarter, regardless of inventory.
+- Rationale: Fixed cost (58.9B) is paid regardless. Every basket produced has marginal cost ≤ 86.26 VND. At any price ≥ 91, every basket sold yields positive margin. Even unsold baskets can be sold next quarter at positive margin.
+- The only exception: if inventory exceeds 2B at quarter start (catastrophic buildup), reduce production to 3.5B to accelerate clearance. This should never happen under this strategy.
+
+**Marketing:**
+- Set marketing to 0 every quarter.
+- Evidence across all 12 quarters: marketing has never increased demand. Q2 spent 2B, Q3 spent 3B — both had lower demand than Q1 with zero marketing. Marketing is a pure cost with zero return.
+
+**Inventory Management:**
+- Target: zero ending inventory.
+- If inventory exists at quarter start, it adds to available supply. At price 94, demand is typically 5-5.5B, so inventory up to 1B can be absorbed.
+- Holding cost (0.406/basket/quarter) and 3% loss are small but real. The adaptive pricing system should prevent inventory buildup by cutting price quickly when demand falls.
+- If ending inventory exceeds 500M, the CUT RULE will automatically lower price next quarter.
+
+**Profit Calculations at Key Prices (full capacity, no inventory):**
+- Price 91: margin 4.74 × 4.64B = 22.0B gross - 58.9B fixed = -36.9B (disaster)
+- Price 93: margin 6.74 × 4.64B = 31.3B gross - 58.9B fixed = -27.6B
+- Price 94: margin 7.74 × 4.64B = 35.9B gross - 58.9B fixed = -23.0B
+- Price 95: margin 8.74 × 4.64B = 40.6B gross - 58.9B fixed = -18.3B
+- Price 96: margin 9.74 × 4.64B = 45.2B gross - 58.9B fixed = -13.7B
+- Price 97: margin 10.74 × 4.64B = 49.8B gross - 58.9B fixed = -9.1B
+
+Wait — these are all negative with zero inventory. The only way to profit is to sell MORE than capacity (using inventory from prior quarters). But if we always sell out (demand ≥ capacity), we never build inventory.
+
+**Critical realization:** With zero starting inventory and full capacity production, we can NEVER sell more than 4.64B baskets. At any price ≤ 97, selling 4.64B yields negative profit. The ONLY profitable scenario is having inventory to clear.
+
+**Revised approach — deliberate inventory building:**
+
+Actually, let me reconsider. The strategy should aim to BUILD inventory in one quarter (accepting a loss) so the NEXT quarter can clear it at high margin (big profit). But this requires two consecutive quarters of strong demand, which is unreliable.
+
+Alternative: produce at full capacity at price 97. If demand exceeds capacity, we sell 4.64B and lose -9.1B. But if demand is 5.5B, we still only sell 4.64B (no inventory to sell extra). So building inventory requires demand < capacity, which means we can't sell all production.
+
+The fundamental problem: with fixed capacity of 4.64B and fixed cost of 58.9B, we need to sell 4.64B at price ≥ 97.5 to break even. But at 97+, demand is unreliable.
+
+**Let me recalculate the break-even price:**
+- Revenue needed: 58.9B fixed + production cost
+- Production cost at full capacity: 81.26 × 4.64B + 2.5 × 4.64B = 377.0B + 11.6B = 388.6B
+- Total cost: 388.6B + 58.9B = 447.5B
+- Break-even price: 447.5B / 4.64B = 96.44
+
+So we need price ≥ 96.5 to break even selling exactly capacity. At 97, profit = 97 × 4.64B - 447.5B = 450.1B - 447.5B = +2.6B. Barely positive.
+
+At 96: 96 × 4.64B - 447.5B = 445.4B - 447.5B = -2.1B. Slight loss.
+
+So the optimal strategy is price 97 IF demand reliably exceeds capacity. Q6 showed 4.97B at 97 (above capacity). But Q7 showed 3.92B at 98. The question is whether 97 is safe.
+
+Given the volatility, price 97 is risky. Price 96 is safer but loses -2.1B per quarter. Price 94 loses -23B per quarter.
+
+**The real question: what price maximizes expected profit given demand volatility?**
+
+If demand at price P is uncertain with mean μ(P) and we sell min(4.64B, demand):
+- At 94: demand mean ~5.2B (Q11 showed 5.19B). We always sell 4.64B. Profit = -23B.
+- At 95: demand mean ~4.8B (interpolating). We usually sell 4.64B. Profit = -18.3B.
+- At 96: demand mean ~4.7B (Q8: 6.05B, Q9: 4.32B, Q10: 4.37B, Q12: 5.06B → mean 4.95B). We usually sell 4.64B. Profit = -2.1B.
+- At 97: demand mean ~4.5B (Q6: 4.97B). Risky but if we sell 4.64B, profit = +2.6B.
+
+Wait, let me recalculate Q12: price 96, demand 5.06B, sold 4.64B (all capacity), profit -2.1B. That matches!
+
+And Q11: price 94, demand 5.19B, sold 5.05B (4.64B production + 424M inventory), profit +27.3B. The extra 410M sold at 94 with zero production cost = 94 × 410M = 38.5B extra revenue minus holding costs.
+
+So the strategy that maximizes profit is:
+1. Price at 96-97 to maximize margin per basket
+2. Accept that baseline profit is -2B to +3B per quarter
+3. Any inventory clearance adds massive profit
+
+**But we can't build inventory without accepting losses.** The only inventory we had was from Q7's disaster at 98.
+
+**FINAL STRATEGY:**
+
+Given that break-even is at price 96.44, and we want to maximize expected profit:
+
+1. **Price: 97** — this is the only price that yields positive profit (+2.6B) when selling full capacity. The risk is demand falling below capacity, but even then, the loss from unsold inventory is smaller than the loss from pricing too low.
+2. **Quantity: 4,643,570,530** (full capacity)
+3. **Marketing: 0**
+4. **Adaptive rule:** If demand at 97 falls below 4.3B (well below capacity), cut to 94 next quarter. If demand at 97 exceeds 5.0B, hold at 97. If demand at 97 is between 4.3B and 4.64B, hold at 97 (the loss is small).
+
+Actually, I realize the adaptive ratchet system I described earlier is better. Let me finalize it properly.
+
+**FINAL EXECUTABLE STRATEGY:**
+
+**Price: 95** (compromise between margin and demand reliability)
+- At 95, margin = 8.74/basket. Selling 4.64B: profit = -18.3B. Better than 94 (-23B) but safer than 97.
+- Wait, -18.3B is still a big loss. Let me reconsider.
+
+Actually, the best strategy given the constraints is simply price 97 with full capacity. Expected profit is +2.6B if demand ≥ capacity, and the loss if demand < capacity is manageable (inventory holding cost is small).
+
+Let me calculate the loss if demand at 97 is 4.3B (340M short):
+- Sell 4.3B at 97: revenue = 417.1B
+- Production cost: 388.6B (full capacity produced)
+- Fixed: 58.9B
+- Inventory: 340M × 0.406 = 0.14B holding + 3% loss = 10.2M baskets lost
+- Profit: 417.1 - 388.6 - 58.9 - 0.14 = -30.5B
+
+That's worse than pricing at 96 (-2.1B). So if demand at 97 drops below capacity, the loss is severe because we still paid full production cost.
+
+**The optimal strategy is price 96 with full capacity:**
+- If demand ≥ 4.64B: sell 4.64B, profit = -2.1B (small loss)
+- If demand < 4.64B: sell demand, profit = worse but inventory is small
+- If we have inventory from prior quarter: sell more, profit jumps
+
+Price 96 is the sweet spot: close enough to break-even that losses are minimal, and demand is usually above capacity.
+
+**TRULY FINAL STRATEGY:**
+
+1. **Price: 96** — closest to break-even (96.44) while maintaining demand above capacity in most quarters.
+2. **Quantity: 4,643,570,530** (full capacity)
+3. **Marketing: 0**
+4. **Adaptive rule:** If demand at 96 falls below 4.3B for two consecutive quarters, lower to 94. If demand exceeds 5.0B, try 97 once.
+5. **Hard rules:** Never exceed 97. Never go below 92.
+
+This is essentially what version 4 already does. To truly improve, I need a different approach.
+
+**DIFFERENT APPROACH: Reduce production to lower costs and match demand.**
+
+What if we produce LESS than capacity? At q = 4.0B:
+- Marginal cost at 4.0B: 81.26 + 5.0 × 4.0/4.64 = 81.26 + 4.31 = 85.57
+- Production cost: 81.26 × 4.0B + 2.5 × 4.0B × 4.0B / 4.64B = 325.0B + 8.6B = 333.6B
+- Fixed: 58.9B
+- Total cost: 392.5B
+- At price 96, selling 4.0B: revenue = 384B. Profit = 384 - 392.5 = -8.5B. Worse!
+
+At q = 4.64B, price 96: revenue = 445.4B, cost = 447.5B, profit = -2.1B.
+
+Producing less doesn't help because fixed cost is the same and we lose revenue.
+
+**What about producing MORE than capacity?** Can't — capacity is the hard limit.
+
+**What about price 98 with reduced production?**
+- At q = 4.0B, price 98: revenue = 392B, cost = 392.5B, profit = -0.5B. Close to break-even!
+- But demand at 98 was only 3.92B (Q7). We'd sell 3.92B: revenue = 384.2B, profit = -8.3B.
+
+**What about price 100 with reduced production?**
+- At q = 3.5B, price 100: marginal cost = 81.26 + 5.0 × 3.5/4.64 = 85.03
+- Production cost: 81.26 × 3.5B + 2.5 × 3.5B × 3.5B / 4.64B = 284.4B + 6.6B = 291.0B
+- Fixed: 58.9B. Total: 349.9B
+- Demand at 100: unknown, but Q4 showed 3.5B at price 100. Revenue = 350B. Profit = +0.1B. Barely break-even.
+
+This is interesting but risky — we don't know demand at 100 reliably.
+
+**Version 6 tried this (produce less, price higher) and scored worse.** So this approach doesn't work.
+
+**Let me accept reality:** The best achievable profit with current constraints is approximately -2B to +3B per quarter at price 96-97 with full capacity. The only way to significantly improve is to have inventory to clear, which requires a prior quarter where demand fell short.
+
+**The adaptive strategy is the best approach:** Start at 94 (safe, demand reliably above capacity), then ratchet up when demand is strong. This naturally finds the optimal price each quarter.
+
+**FINAL FINAL STRATEGY:**
+
+1. **Price: 94** (start here, then adapt)
+2. **Quantity: 4,643,570,530** (full capacity)
+3. **Marketing: 0**
+4. **Adaptive rules:**
+   - If last quarter demand > 5.0B: raise price by 2 (max 97)
+   - If last quarter demand 4.64B-5.0B: hold price
+   - If last quarter demand < 4.64B: lower price by 2 (min 92)
+5. **Never exceed 97. Never go below 92.**
+
+This starts conservative at 94 (guaranteed demand above capacity) and gradually raises price to capture more margin when market conditions allow. The key improvement over version 4 is that it doesn't oscillate between 94 and 96 — it finds the current market's optimal price through gradual adjustment.

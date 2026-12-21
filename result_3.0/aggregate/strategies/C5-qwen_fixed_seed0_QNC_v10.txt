@@ -1,0 +1,63 @@
+---
+
+## STRATEGY: Demand-Matched Production at Price 101 with Conservative Marketing
+
+### Core Principle
+The data across Q12-Q16 reveals a clear pattern: **profitability requires keeping production well below capacity and marketing moderate.** Q13 (price 101, production 3.9B, marketing 5.25B) yielded +15.5B profit. Q14 (production 4.7B, marketing 11.8B) yielded +15.2B — barely better despite higher volume, because marketing ate the gains. Q15 (production 4.9B, marketing 14.3B) yielded -39B. Q16 (production 5.25B, marketing 3B) yielded -107B. The lesson is unambiguous: **produce at 70-75% capacity, spend 25% of marketing cap, and never let production exceed demand.**
+
+### Pricing Rule
+- Set price at **101**. This has been consistently profitable across Q12-Q16.
+- If demand drops below 3.0B for two consecutive quarters, lower to 100.
+- Never exceed 102. At 103, demand collapses.
+- Never go below 99. Lower prices thin the margin too much to cover overhead.
+- Target price range: 100-101.
+
+### Production Rule (CRITICAL — most important decision)
+- **Produce at 70-75% of capacity** as the hard ceiling. For K=5.246B, this means 3.67B-3.93B baskets maximum.
+- **NEVER produce more than 75% of capacity under any circumstances.** Q15 at 93% capacity lost 39B. Q16 at 100% capacity lost 107B.
+- If demand in the current quarter exceeds production by more than 30%, increase production by 5% next quarter (but never above 75% capacity).
+- If demand is within 10% of production: hold production level.
+- If demand is below production by more than 10%: reduce production by 15% next quarter.
+- If inventory exists from prior quarter, reduce production by the inventory amount.
+- **Minimum production: 55% of capacity** (2.89B) unless demand is catastrophically low (<2.5B).
+
+### Marketing Rule (REVISED — significantly reduced)
+- Set marketing at **25% of the allowed cap**.
+- Rationale: Q13 used 5.25B marketing and got 5.56B demand. Q14 used 11.8B and got 4.62B demand — LESS demand with MORE marketing. This proves marketing has diminishing returns and possibly negative effects at high levels. Q12 used 7B and got 4.53B demand. The sweet spot is 5-7B, which is roughly 25-35% of cap.
+- If demand exceeds production by more than 40%: increase marketing to 35% of cap (maximum).
+- If demand is below production: reduce marketing to 15% of cap.
+- **Never spend more than 35% of cap on marketing.** High marketing has not reliably increased demand and has destroyed profits in Q14-Q15.
+- **Never spend less than 15% of cap** (some marketing is essential).
+
+### Inventory Management
+- Target: zero end-of-quarter inventory.
+- If inventory builds up (>100M baskets), cut production by 20% next quarter.
+- If inventory exceeds 500M baskets, cut production to 60% capacity next quarter.
+- Holding cost (0.446 VND/basket + 3% loss) is manageable but avoidable.
+
+### Quarterly Decision Algorithm
+1. Calculate marginal cost at proposed production: MC = 89.27 + 5.00 × q / K.
+2. At 75% capacity (3.93B): MC = 89.27 + 3.75 = 93.02. Margin at price 101 = 7.98 VND/basket.
+3. Estimate total quarterly overhead: 17.8B fixed + marketing + interest (10.9B) = ~34B minimum.
+4. Calculate breakeven sales: overhead / margin per basket. At margin 7.98: breakeven = 34B / 7.98 = 4.26B baskets sold.
+5. **Critical check**: If expected demand < breakeven, reduce production to lower MC and reduce marketing to lower overhead. At 65% capacity (3.41B): MC = 92.52, margin = 8.48, breakeven = 34B / 8.48 = 4.01B.
+6. Set marketing at 25% of cap (adjust per rules above).
+7. Final check: estimated profit = (price × expected_sales) - (MC × production) - 17.8B - marketing - holding_cost. If negative, reduce production by 10% and reduce marketing by 5% and re-check.
+8. **HARD CAP: production ≤ 75% of capacity. No exceptions.**
+
+### Monitoring Competitors
+- Competitors average price ~98. Our 101 is +3 above them. This has worked well.
+- If competitors raise above 99, we can hold at 101 confidently.
+- If competitors drop below 96, do NOT follow. Hold price at 100 and increase marketing to 35% cap.
+- If a major competitor exits, raise price to 102 and increase production to 75% capacity.
+
+### Key Lessons Embedded
+- **Q13 is the template for recent success**: price 101, production 3.9B (74% capacity), marketing 5.25B → 15.5B profit.
+- **Q12 was the best ever**: price 101, production 3.4B (65% capacity), marketing 7B → 103.6B profit.
+- **Overproduction is catastrophic**: Q15 at 93% capacity → -39B. Q16 at 100% → -107B.
+- **Excessive marketing is wasteful**: Q14 spent 11.8B on marketing and got LESS demand than Q13's 5.25B. Marketing has diminishing/negative returns above ~7B.
+- **Price 101 is optimal**: demand is 4.0-5.5B at this price, well above 75% capacity production.
+- **The breakeven is ~4.0-4.3B baskets sold.** At 70-75% production with demand of 4.0-5.5B, we should sell all production plus some inventory drawdown.
+- **Production at 70-75% capacity keeps MC at 92.8-93.0**, giving margin of 8.0-8.2 at price 101.
+- **Inventory is the enemy**: any unsold baskets cost 0.446 VND holding + 3% loss per quarter. Match production to demand.
+- **The demand trend is declining**: Q13 had 5.56B demand, Q14 had 4.62B, Q15 had 4.28B, Q16 had 3.68B. This may be market saturation or competitor effects. Production must be conservative and responsive to demand signals.

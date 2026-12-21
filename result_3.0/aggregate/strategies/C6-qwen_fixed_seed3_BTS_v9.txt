@@ -1,0 +1,36 @@
+STRATEGY:
+
+PRICE: Set price at market price index + 1.5 points, rounded to nearest integer. This means: if market index is 97.7, price at 99; if market index is 98.4, price at 100; if market index is 99+, price at 101. The data proves this works: Q11 at price 98 (market 97.73, +0.27 above) earned 101.5B profit. Q9 at price 101 (market 98.42, +2.58 above) earned 55.9B. The sweet spot is +1.0 to +2.0 above market. At price 99 with market at 97.7, margin is ~4.0/basket. At price 100 with market at 98.4, margin is ~5.0/basket. Each additional point of price adds ~7B in revenue at 7B baskets sold. NEVER price more than 2.5 points above market — Q10 at +2.71 above market caused demand to collapse from 6.84B to 5.57B. NEVER price below market index — Q12 at price 97 (market 97.85, -0.85 below) lost 23.8B despite selling 7.36B baskets, because margin was only ~2.4/basket which cannot cover fixed costs.
+
+QUANTITY: Produce at 97% of capacity. At 97% capacity (7,086M baskets), marginal cost is 90.36 + 5.00 × 0.97 = 95.21 VND/basket. At price 99, margin is 3.79/basket. At price 100, margin is 4.79/basket. At price 101, margin is 5.79/basket. Producing at 97% rather than 95% adds ~150M baskets of volume. At price 99, this adds ~570M VND in revenue and ~14B in gross margin contribution (150M × 3.79 margin minus the slightly higher average cost). The risk is inventory if demand falls below production, but at price 99-100 with market index near 98, demand has historically been 6.5-7.1B — close to 97% capacity. If ending inventory from previous quarter exceeds 200M, reduce production to 92% capacity. If inventory exceeds 500M, reduce to 85% capacity.
+
+MARKETING: Spend 1.5% of last quarter's sales revenue on marketing. The evidence shows marketing at 1.5% is sufficient: Q9 had 8B marketing (1.15% of revenue) and demand was 6.84B. Q11 had 17.1B marketing (2.35% of revenue) and demand was 7.09B. The marginal demand gain from 8B to 17B marketing is only ~250M baskets — worth ~25B in revenue but costing 9B extra in marketing spend. Net gain is ~16B, but this assumes the demand increase is real and not just noise. Reducing marketing from 2.5% to 1.5% saves ~7B/quarter directly. At 1.5% of ~700B revenue, marketing is ~10.5B. If demand drops below 6.5B at price 99-100 for two consecutive quarters, increase marketing to 2.5%. If demand exceeds 7.0B at 1.5% marketing, hold at 1.5%.
+
+INVENTORY MANAGEMENT: Target zero ending inventory. At 97% capacity production and price 99-100, demand should be 6.5-7.1B vs production of ~7.1B. This means inventory may build slightly if demand is on the low end. If ending inventory exceeds 200M, reduce next quarter's production to 92% capacity. If ending inventory exceeds 500M, reduce to 85% capacity and consider lowering price by 1 point to stimulate demand. Holding costs are 0.452/basket/quarter plus 3% loss — at 500M inventory, that is 226M holding cost plus 15M baskets lost (worth ~1.5B at price 99). Inventory is expensive but manageable at these levels. The catastrophic losses in Q7 and Q10 came from inventory above 1B.
+
+PROFIT CALCULATION: At 97% capacity (7,086M produced), price 99, assuming 7.0B sold: revenue ~693B, production cost ~675B (avg cost ~95.21 × 7.086B), gross margin ~18B. Fixed cost 37.6B, marketing ~10.5B, interest 16.2B. This yields approximately -46B before tax. At price 100 with 7.0B sold: revenue ~700B, margin ~25B, profit ~-39B. At price 101 with 6.5B sold: revenue ~657B, margin ~22B (at lower volume, avg cost ~94.5), profit ~-45B. The break-even requires either price above 101 or significant cost reduction. The key insight: we cannot achieve positive profit at current market conditions with fixed costs of 53.8B/quarter. The best strategy is to minimize losses by maximizing margin per basket while maintaining sufficient volume.
+
+BREAK-EVEN ANALYSIS: Fixed costs + interest = 53.8B/quarter. At 7.0B baskets sold, we need 7.69 VND/basket margin to break even. At price 99 with 97% capacity, margin is 3.79 — not enough. At price 100, margin is 4.79 — still short. At price 101, margin is 5.79 — closer but demand drops to 6.5B, requiring 8.28 VND/basket margin. This means we need price 102+ to break even, but demand collapses above 102. The optimal strategy is to maximize profit (minimize loss) by finding the price × volume combination that yields the highest gross margin after marketing costs. Based on Q11's 101B profit at price 98, the market may have been more favorable then. In current conditions with market index ~98, we should target price 99-100 and accept that losses may occur, but be better than alternatives.
+
+ADAPTIVE RULES:
+- Calculate price as market index + 1.5, rounded to nearest integer. Never exceed market + 2.5. Never go below market.
+- If market index rises above 99, price at 101 (market + 2).
+- If market index falls below 97, price at 98 (market + 1).
+- If two consecutive quarters show demand below 6.5B at current price, reduce price by 1 point and increase marketing to 2.5%.
+- If demand consistently exceeds production by more than 300M (unmet demand), increase production to 99% capacity.
+- If ending inventory exceeds 200M, reduce production to 92% capacity next quarter.
+- If ending inventory exceeds 500M, reduce production to 85% capacity and price to market + 0.5.
+- NEVER produce above capacity. NEVER let inventory exceed 800M.
+- If profit is positive for two consecutive quarters, consider testing price at market + 2.0 to improve margins.
+- If marketing at 1.5% shows demand below 6.5B for two quarters, increase to 2.5%.
+- If marketing at 2.5% shows no demand improvement vs 1.5% over two quarters, reduce to 1.0%.
+
+KEY LESSONS FROM HISTORY:
+1. Price above market + 2.5 causes demand collapse (Q10 at +2.71: demand dropped 19%).
+2. Price at market + 0.3 generates maximum demand (Q11 at +0.27: demand 7.09B, profit 101.5B).
+3. Price below market destroys margin (Q12 at -0.85: profit -23.8B despite 7.36B sold).
+4. Inventory above 1B is catastrophic (Q7: 3.36B inventory caused 277B loss; Q10: 1.69B inventory caused 114B loss).
+5. Marketing at 1.5% appears sufficient — Q9 at 1.15% marketing still yielded 6.84B demand.
+6. The sweet spot is price at market + 1.0 to +1.5 with production at 95-97% capacity.
+7. Fixed costs of 53.8B/quarter are unavoidable — we must maximize volume × margin to minimize losses.
+8. Q11's 101B profit at price 98 suggests that when market conditions are favorable (market index ~97.7), pricing at market + 0.3 with high marketing can generate strong profits. Replicate this by pricing at market + 1.0-1.5 with moderate marketing.

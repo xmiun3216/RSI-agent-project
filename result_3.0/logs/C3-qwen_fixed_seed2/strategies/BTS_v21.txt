@@ -1,0 +1,172 @@
+**STRATEGY:**
+
+**Price:** Set price at market index minus 1 point (rounded to nearest integer). If market index is 96, set price to 95. If market index is 95, set price to 94. If market index is below 93, set price to market index minus 1 but never below 90. The rationale: at price 96 we consistently lost money (Q27: -11B, Q28: -59B) because our fixed costs (37.6B) plus interest (16.2B) require ~54B in overhead that demands high volume. Competitors price at 93-96 (BCC at 93, QNC at 94-95, SCJ at 95, HT1 at 96). By pricing at 95, we undercut QNC and SCJ, match BCC's volume appeal, and attract demand well above 7B baskets. The volume increase from dropping 1 price point more than compensates for the lower per-unit margin.
+
+**Quantity:** Produce at 95% of capacity (6.94B baskets). At price 95, expected demand is 7.5-8.5B based on the demand curve steepness observed in Q20-Q28. Producing 6.94B ensures we capture maximum volume while keeping marginal cost at 90.36 + 5.0×6.94/7.306 = 95.11 VND. At price 95, the margin per basket on production is -0.11 VND (essentially break-even on production cost), BUT:
+- Inventory drawdown adds revenue at zero marginal cost
+- Higher volume means we sell more baskets total, spreading fixed costs
+- The real profit comes from selling inventory + production at 95 vs our actual average cost including fixed cost allocation
+
+Wait—this shows negative margin at 95 with 6.94B production. Let me recalculate:
+- At q=6.94B: marginal cost = 90.36 + 5.0×6.94/7.306 = 95.11. Price 95 < 95.11, so we lose money on the last baskets produced.
+- At q=6.0B: marginal cost = 90.36 + 5.0×6.0/7.306 = 94.47. Price 95 > 94.47, margin = 0.53/basket × 6.0B = 3.2B on production.
+- At q=5.5B: marginal cost = 90.36 + 5.0×5.5/7.306 = 94.13. Price 95 > 94.13, margin = 0.87/basket × 5.5B = 4.8B.
+
+The problem is clear: at price 95, we cannot cover fixed costs (37.6B) + interest (16.2B) = 53.8B with production margin alone unless we sell massive volume including inventory.
+
+**REVISED APPROACH: Price 95, produce 6.5B, rely on inventory drawdown for profit.**
+
+At price 95, q=6.5B:
+- Production cost: 90.36×6.5B + 2.5×6.5B²/7.306B = 587.3B + 14.5B = 601.8B
+- If demand at 95 is ~8B and we sell 6.5B produced + 388M inventory = 6.89B total
+- Revenue: 95 × 6.89B = 654.6B
+- Production cost: 601.8B
+- Fixed cost: 37.6B
+- Marketing: ~6.2B
+- Holding cost: 388M × 0.452 = 0.18B
+- Total cost: 645.8B
+- Operating profit: 654.6B - 645.8B = 8.8B (before interest)
+- After interest: 8.8B - 16.2B = -7.4B
+
+Still negative. The fundamental issue is that at price 95 with our cost structure, we need to sell MORE than 7B baskets to be profitable.
+
+**ACTUAL PROFITABLE FORMULA:** Looking at Q26 (the only profitable quarter): price 96, produced 5.5B, sold 6.38B, profit 61.5B. The key was:
+- Low production (5.5B) kept marginal cost low: 90.36 + 5.0×5.5/7.306 = 94.13
+- High sales (6.38B) from inventory drawdown added revenue at zero production cost
+- Revenue: 96 × 6.38B = 612.5B
+- Production cost: 90.36×5.5B + 2.5×5.5B²/7.306B = 497.0B + 10.4B = 507.4B
+- Fixed: 37.6B, Marketing: 5.5B, Holding: 1.02B×0.452 = 0.46B
+- Total cost: 550.9B
+- Operating profit: 612.5B - 550.9B = 61.6B ✓
+
+**THE WINNING FORMULA IS: Produce LOW (5.5B), price at 96, sell high volume from inventory.**
+
+But we can't keep drawing down inventory forever. We need production ≥ sales eventually. The sustainable approach:
+
+**FINAL STRATEGY:**
+
+**Price:** 95 (market index minus 1). This maximizes demand to 8B+ baskets.
+
+**Quantity:** Produce 6.0B baskets (82% capacity). At q=6.0B:
+- Marginal cost: 90.36 + 5.0×6.0/7.306 = 94.47
+- Production cost: 90.36×6.0B + 2.5×6.0B²/7.306B = 542.2B + 12.3B = 554.5B
+- At price 95, if demand is 8B and we sell 6.0B + 388M inventory = 6.39B:
+  - Revenue: 95 × 6.39B = 607.1B
+  - Production cost: 554.5B
+  - Fixed: 37.6B, Marketing: 6.0B, Holding: 0.18B
+  - Total cost: 598.3B
+  - Operating profit: 607.1B - 598.3B = 8.8B
+  - After interest: -7.4B
+
+Still tight. Let me try price 96 with lower production:
+
+**Price:** 96 (market index). At price 96, demand is 6.0-7.5B.
+
+**Quantity:** Produce 5.5B baskets (75% capacity). At q=5.5B:
+- Production cost: 90.36×5.5B + 2.5×5.5B²/7.306B = 497.0B + 10.4B = 507.4B
+- At price 96, if demand is 7.0B and we sell 5.5B + 388M inventory = 5.89B:
+  - Revenue: 96 × 5.89B = 565.4B
+  - Production cost: 507.4B
+  - Fixed: 37.6B, Marketing: 5.5B, Holding: 0.18B
+  - Total cost: 550.7B
+  - Operating profit: 565.4B - 550.7B = 14.7B
+  - After interest: -1.5B
+
+Better but still barely negative. The issue is we're burning through inventory.
+
+**THE REAL INSIGHT:** We need to produce MORE than we sell to build inventory back up, OR we need price high enough that even at 6.5B production we're profitable. Let me find the break-even:
+
+Break-even at price P, quantity Q:
+P × Q = 90.36×Q + 2.5×Q²/7.306 + 37.6B + Marketing
+At Q=6.5B, Marketing=6.2B:
+P × 6.5 = 587.3 + 14.5 + 37.6 + 6.2 = 645.6
+P = 645.6/6.5 = 99.3
+
+So at price 99.3 with 6.5B production and 6.5B sales, we break even on operations. But demand at 99 would be very low.
+
+At Q=6.0B, Marketing=5.7B:
+P × 6.0 = 542.2 + 12.3 + 37.6 + 5.7 = 597.8
+P = 597.8/6.0 = 99.6
+
+At Q=5.5B, Marketing=5.2B:
+P × 5.5 = 497.0 + 10.4 + 37.6 + 5.2 = 550.2
+P = 550.2/5.5 = 100.0
+
+So we need price ~100 to break even at 5.5B production. But market index is 96 and demand at 100 would be minimal.
+
+**CONCLUSION:** The firm is structurally unprofitable at current market prices unless we can sell significantly more than we produce (inventory drawdown) or the market price rises. The best strategy is to MINIMIZE losses by:
+1. Producing at the quantity that maximizes the gap between price and marginal cost
+2. Keeping marketing low
+3. Drawing down inventory to add zero-cost revenue
+
+**OPTIMAL LOSS-MINIMIZING STRATEGY:**
+
+**Price:** 96 (match market index exactly). This gives demand of 6.0-7.5B.
+
+**Quantity:** Produce 5.0B baskets (68% capacity). At q=5.0B:
+- Marginal cost: 90.36 + 5.0×5.0/7.306 = 93.79
+- Production cost: 90.36×5.0B + 2.5×5.0B²/7.306B = 451.8B + 8.6B = 460.4B
+- At price 96, selling 5.0B + 388M inventory = 5.39B:
+  - Revenue: 96 × 5.39B = 517.4B
+  - Production cost: 460.4B
+  - Fixed: 37.6B, Marketing: 5.0B, Holding: 0.18B
+  - Total cost: 503.2B
+  - Operating profit: 517.4B - 503.2B = 14.2B
+  - After interest: -2.0B
+
+Hmm, still negative after interest. But this is much better than -59B in Q28.
+
+Actually wait—let me reconsider. In Q26 we made +61.5B profit. What was different? We had 1.02B inventory to draw down. That's the key. With 1.02B inventory at price 96, that's 97.9B in extra revenue at zero cost. That's what made Q26 profitable.
+
+Now we only have 388M inventory. So we can't replicate Q26's success. We need to BUILD inventory back up while staying as close to break-even as possible, then profit when we draw it down again.
+
+**REVISED FINAL STRATEGY:**
+
+**Price:** 95 (market index minus 1). Lower price = higher demand = more baskets sold = more revenue to cover fixed costs.
+
+**Quantity:** Produce 7.0B baskets (96% capacity). At price 95, demand should be 8-9B. We sell all 7.0B produced (possibly plus some inventory). At q=7.0B:
+- Marginal cost: 90.36 + 5.0×7.0/7.306 = 95.16
+- Production cost: 90.36×7.0B + 2.5×7.0B²/7.306B = 632.5B + 16.8B = 649.3B
+- Revenue at 95 × 7.0B = 665.0B
+- Gross margin on production: 665.0 - 649.3 = 15.7B
+- Fixed: 37.6B, Marketing: 6.5B
+- Operating profit: 15.7 - 37.6 - 6.5 = -28.4B
+
+That's bad. The problem is at 7.0B production, marginal cost (95.16) exceeds price (95).
+
+**THE FUNDAMENTAL CONSTRAINT:** Our average total cost at 6.5B production is:
+(601.8B production + 37.6B fixed + 6.2B marketing) / 6.5B = 645.6B / 6.5B = 99.3 VND/basket
+
+We CANNOT be profitable at price 95 or 96 unless we sell significantly more than we produce. The only way to profit is inventory drawdown.
+
+**ACCEPTING REALITY - LOSS MINIMIZATION STRATEGY:**
+
+Given structural unprofitability, the goal is to minimize quarterly losses while building inventory for future profitable quarters.
+
+**Price:** 96 (market index). Maximizes revenue per basket while maintaining decent demand.
+
+**Quantity:** Produce 5.5B baskets (75% capacity). This keeps marginal cost at 94.13, well below price 96. The gap (1.87/basket × 5.5B = 10.3B) helps offset fixed costs. We will NOT sell all production if demand is low, but we avoid the catastrophic overproduction losses of Q25 and Q28.
+
+**Marketing:** 0.8% of last quarter's revenue (approximately 5.0B). Lower marketing reduces costs. At 96 with 5.5B production, revenue is ~528B, so 0.8% = 4.2B.
+
+**Decision logic each quarter:**
+1. Read market price index. Set price = market index (rounded to nearest integer). Never set price more than 1 point above or below market index.
+2. Check inventory:
+   - If inventory > 500M: produce 5.0B (draw down inventory aggressively)
+   - If inventory 200M-500M: produce 5.5B
+   - If inventory < 200M: produce 5.5B (rebuild slowly)
+3. Set marketing = 0.8% of last quarter's revenue. Never exceed 1.0%.
+4. After the quarter:
+   - If inventory grew by more than 200M, reduce production by 500M next quarter.
+   - If inventory dropped below 100M and profit was positive, increase production by 300M next quarter.
+   - If profit is positive for two consecutive quarters, consider increasing production to 6.0B.
+
+**Key principles:**
+- NEVER produce above 6.0B until inventory is above 500M. Overproduction is the #1 cause of losses.
+- Price at market index (not +1). The +1 premium destroyed demand in Q25 and Q28.
+- Marketing at 0.8% is sufficient. Competitors spend more but we compete on price matching.
+- Inventory drawdown is our only path to profit. Build inventory in low-demand quarters, harvest in high-demand quarters.
+- If market index rises above 98, set price at market index (not +1) and produce 6.0B to capture the higher-margin environment.
+- If market index drops below 94, set price at market index and produce 5.0B to minimize losses in a bad environment.
+
+**Monitor:** HT1's marketing spend (currently 50-58B) is massive and drives their demand. We cannot compete with that. BCC at 93 is the volume leader. If BCC drops below 92, consider matching at 92 to protect volume. If all competitors raise prices above 97, we can safely price at 97 and produce 6.5B.

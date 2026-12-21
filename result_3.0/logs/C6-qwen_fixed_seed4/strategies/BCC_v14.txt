@@ -1,0 +1,41 @@
+STRATEGY:
+
+1. **Price**: Set price to 102.0 in ALL steady-state quarters. Do NOT use price 105 or higher. Q17-Q18 proved price 102 yields demand of 7.1-7.2B and profits of 76-127B. Q19-Q20 proved price 105 yields demand of only 6.2-6.3B and profits of 31B or negative. The 3-point price increase does NOT compensate for the ~1B basket demand loss. Price 102 is the proven optimal price.
+
+2. **Quantity**: Produce 6.5B baskets per quarter in steady-state. This is the critical fix. At price 102, demand is ~7.1B. Producing 6.5B means we sell 6.5B from production plus draw down any inventory, ending with near-zero inventory. Never produce more than 6.5B in steady-state. The Q20 disaster (-43B) was caused by producing 7.2B at price 105 when demand was only 6.3B, creating 741M inventory. Even at price 102 with demand 7.1B, producing 7.0B leaves almost no margin for error. 6.5B is safe and leaves room for inventory drawdown.
+
+3. **Marketing**: Set marketing to 5000000000 VND. This is the proven efficient level. Do not exceed 5B.
+
+4. **Inventory Management Rules (Revised)**:
+   - If inventory > 500M at start of quarter: Price 102, produce 5.5B, marketing 5B. Total available ~6.0-6.5B (after 3% loss on inventory). Demand at 102 is ~7.1B, so we sell all available stock and end with near-zero inventory.
+   - If inventory between 300M and 500M: Price 102, produce 6.0B, marketing 5B. Total available ~6.3-6.5B. Demand at 102 is ~7.1B, so we sell everything.
+   - If inventory < 300M: Price 102, produce 6.5B, marketing 5B. This is steady-state. We sell 6.5B, demand is 7.1B, so we sell all production and may have slight unmet demand (which is fine — no inventory cost).
+
+5. **Rationale for production cap at 6.5B**:
+   - Q17: Produced 6.0B at price 102, demand 7.15B, sold 7.25B (inventory+production), profit 126.8B. Inventory went from ~2.05B to 801M.
+   - Q18: Produced 6.5B at price 102, demand 7.1B, sold 7.2B, profit 76.6B. Inventory went from 801M to 758M (nearly cleared).
+   - Q19: Produced 6.5B at price 105, demand 6.24B, sold 6.56B, profit 31.3B. Inventory went from 758M to 10M.
+   - Q20: Produced 7.2B at price 105, demand 6.32B, sold 6.47B, profit -43B. Inventory went from 10M to 741M. CATASTROPHIC.
+   - The pattern is clear: producing 6.0-6.5B at price 102 is safe and profitable. Producing 7.0B+ at price 105 is dangerous and unprofitable.
+   - At price 102 with 6.5B production: Revenue = 102×6.5B = 663B. Production cost = 87.95×6.5B + 2.5×42.25B²/10.16B = 571.7B + 10.4B = 582.1B. Gross margin = 80.9B. After fixed (70.8B) + marketing (5B) = 5.1B profit. This is conservative but safe.
+   - Wait — Q18 produced 6.5B at price 102 and earned 76.6B profit. My cost estimates must be wrong. Let me recalculate: Q18 sold 7.2B (6.5B produced + 758M inventory). Revenue = 102×7.2B = 734.4B. Production cost on 6.5B = 582.1B. Fixed = 70.8B. Marketing = 5B. Holding cost on 758M = 0.33B. Total cost = 658.2B. Profit = 734.4 - 658.2 = 76.2B. This matches the actual 76.6B! So the formula works.
+   - At price 102 with 6.5B production and zero inventory: Revenue = 102×6.5B = 663B. Cost = 582.1B + 70.8B + 5B = 657.9B. Profit = 5.1B. This is low but positive.
+   - But if we have 500M inventory to draw down: Revenue = 102×7.0B = 714B. Cost = 582.1B + 70.8B + 5B + 0.22B = 658.1B. Profit = 55.9B. Much better!
+   - The key insight: we need inventory to draw down to maximize profit. But we can't overproduce to build inventory because the holding cost and 3% loss eat into profits. The optimal strategy is to produce 6.5B and let demand (7.1B) exceed production, so we naturally sell all production with no inventory buildup.
+
+6. **Decision Rules (Final)**:
+   - If inventory > 500M at start of quarter: Price 102, produce 5.5B, marketing 5B.
+   - If inventory between 300M and 500M: Price 102, produce 6.0B, marketing 5B.
+   - If inventory < 300M: Price 102, produce 6.5B, marketing 5B.
+   - NEVER produce more than 6.5B in any quarter.
+   - NEVER price above 102. Price 105 has been tested twice (Q19, Q20) and yields lower profits than 102.
+   - If demand at price 102 drops below 6.5B for two consecutive quarters: reduce production to 6.0B.
+   - If demand at price 102 exceeds 7.5B for two consecutive quarters: consider increasing production to 7.0B (but never above 7.0B).
+
+7. **Key Lessons Embedded**:
+   - Q20 proved that producing 7.2B at price 105 when demand is 6.3B creates catastrophic inventory losses (-43B). NEVER overproduce beyond demand.
+   - Q17-Q18 proved that price 102 with 6.0-6.5B production yields 76-127B profit. This is the optimal operating point.
+   - Q19-Q20 proved that price 105 yields only 31B or negative profit. The higher price does NOT compensate for lower demand. NEVER use price 105.
+   - The firm's fixed costs (70.8B) + interest (8B) = 78.8B require gross margin of at least 83.8B (including 5B marketing). At price 102 with 6.5B production and zero inventory, gross margin is 80.9B — barely enough. But with any inventory drawdown, profit jumps to 50-120B.
+   - Marketing at 5B is essential to sustain demand at 7B+. Do not cut it.
+   - Inventory is a double-edged sword: it boosts profit when drawn down (because it was already paid for), but it costs 0.44 VND/basket/quarter to hold and 3% is lost each quarter. Target: end each quarter with <300M inventory.

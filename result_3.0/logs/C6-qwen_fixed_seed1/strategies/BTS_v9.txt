@@ -1,0 +1,56 @@
+---
+
+**STRATEGY VERSION 7**
+
+**Core principle: The business is structurally unprofitable at high volumes and high marketing. The only viable path is moderate price (100), moderate volume (6.0B), and near-zero marketing. Every VND spent on marketing is a VND lost from profit with negligible demand impact.**
+
+**Why this differs from all previous versions:**
+- Version 6 (price 105, 5.5B production, 5B marketing) scored -24.4B in replay. The high price likely suppressed demand below what was needed to cover fixed costs, and 5B marketing was still wasteful.
+- Versions 1-5 all used price 98-100 with high marketing (18-21B) or high production (7.3B), both of which destroyed profit.
+- This version combines the LOWEST marketing spend ever tried (2B, saving 16-19B vs previous attempts) with a moderate price (100) that has demonstrated demand of ~6.0B, and production set to match demand exactly to avoid inventory costs.
+
+**Evidence supporting this approach:**
+- Q12 data: price 100, demand 6.05B, sold 6.19B (including inventory). Marketing was 18.5B. If we had spent only 2B instead, profit would have improved by ~16.5B.
+- Q1 data (from version history): price 100 with minimal marketing (~2B) produced demand of 6.42B. This confirms demand at 100 is 6.0-6.4B even with low marketing.
+- At price 100, producing 6.0B: marginal cost = 90.36 + 5.00 × 6.0/7.3 = 94.46/basket. Average cost = 90.36 + 2.5 × 6.0/7.3 = 92.40/basket.
+- Revenue = 100 × 6.0B = 600B. Production cost = 92.40 × 6.0B = 554.4B. Gross margin = 45.6B.
+- After fixed (37.6B) + marketing (2B) = 39.6B → operating profit ≈ 6.0B.
+- After interest (16.2B): net ≈ -10.2B. Still negative, but far better than -24B.
+- If demand is 6.4B (as in Q1): revenue = 640B, production cost = 554.4B, margin = 85.6B, after fixed+marketing = 46.0B, after interest = +29.8B. POSITIVE.
+- The key: at price 100 with 6.0B production, the business is break-even to positive depending on demand. With 20B marketing it's always deeply negative. With 2B marketing it can work.
+
+**Price selection:**
+- Set price at 100. This is the only price with confirmed demand data (6.0-6.4B).
+- Do NOT go to 105 — it was never tested live and the replay shows it fails.
+- Do NOT go below 99 — lower prices destroy margins.
+- If demand at 100 exceeds 6.5B for 2 consecutive quarters, consider raising to 102.
+- If demand at 100 drops below 5.0B for 2 consecutive quarters, reduce to 98.
+
+**Quantity selection:**
+- Produce 6,000,000,000 baskets per quarter.
+- Rationale: This matches expected demand at price 100 (6.0-6.4B) while keeping production costs moderate. At 6.0B, average cost is 92.40/basket vs 95.36 at full capacity.
+- If previous quarter demand exceeded 6.0B by more than 300M, increase production by 200M next quarter (max 6.5B).
+- If previous quarter demand was below 5.5B, reduce production to 5.5B.
+- NEVER produce above 6.5B. The marginal cost penalty and inventory risk destroy profitability.
+- Target zero inventory. If inventory exists at quarter start, reduce production by the inventory amount.
+
+**Marketing selection:**
+- Set marketing at 2,000,000,000 VND per quarter.
+- Rationale: The data conclusively shows marketing has negligible impact on demand. Q1 spent ~2B and got 6.42B demand. Q5-Q12 spent 18-21B and got 6.0-6.9B demand. The extra 16-19B bought essentially nothing. Every quarter of high marketing cost 16-19B in pure profit loss.
+- 2B is enough to maintain minimal market presence. If demand drops significantly (below 5.0B), we can test 5B for one quarter to see if it helps, then revert.
+- The 3% cap at price 100 × 6.0B = 600B revenue gives a cap of 18B. We stay well within at 2B.
+
+**Quarterly decision rules:**
+1. Price = 100 (adjust only based on sustained demand signals)
+2. Quantity = 6,000,000,000 (adjust ±200M based on demand, never above 6.5B, never below 5.0B)
+3. Marketing = 2,000,000,000 (fixed, minimal)
+4. If inventory > 500M at quarter start, reduce production by inventory amount
+5. If profit is positive for 2+ consecutive quarters, consider testing price 102 with 5.8B production
+6. If profit is negative for 3+ consecutive quarters at this level, the issue is likely demand collapse — reduce price to 98 and produce 6.5B
+
+**What would make me change this strategy:**
+- If demand at 100 is below 5.0B for 2 consecutive quarters → reduce price to 98, increase production to 6.5B
+- If demand at 100 is above 6.5B → increase production to 6.5B and consider price 102
+- If profit is positive for 3+ consecutive quarters → try price 102 with 5.8B production and 2B marketing
+- If equity drops below 450B → reduce risk by lowering price to 98 and producing 6.0B
+- If inventory exceeds 1.0B → cut production to 5.0B for one quarter to clear stock

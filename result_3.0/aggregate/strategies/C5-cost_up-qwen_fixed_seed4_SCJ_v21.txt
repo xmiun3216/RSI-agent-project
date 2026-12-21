@@ -1,0 +1,44 @@
+---
+
+**Pricing:**
+- Default price: 97.5. This is the empirically proven profit-maximizing price. At 97.5, Q25 yielded +11.9B profit and Q28 yielded +31.7B profit — the two best quarters in recent history. At 98, Q26 yielded only +2.75B and Q27 yielded -18.9B. The 0.5 VND price difference is more than offset by the demand volume difference (~300-500M additional baskets at 97.5 vs 98).
+- Adaptive pricing rule: After each quarter, calculate implied per-basket margin = (price - marginal cost at actual production level). If margin is positive and demand exceeded 3.0B, consider raising price by 0.25 next quarter. If margin is negative or demand fell below 2.6B, lower price by 0.25 next quarter. Never go below 96.5 or above 98.5.
+- Price ceiling: 98.5 is the absolute maximum. Q22-Q23 proved 98.5 causes demand collapse and massive losses. Q27 at 98 caused -18.9B. The demand curve has shifted downward since Q20 — do not chase old high-price results.
+- Price floor: 96.5. Below this, per-basket margin is deeply negative (MC at full capacity is 97.81) and the firm loses money on every basket produced.
+
+**Quantity:**
+- Produce to match expected demand, not capacity. Target production = expected demand for the quarter.
+- Expected demand estimation: Use the most recent quarter's demand as the baseline. If the last quarter's demand was D at price P, expect similar demand (±10%) at the same price next quarter, adjusting for market price index changes.
+- Production rules:
+  - If inventory > 200M: reduce production by 200M below expected demand to draw down inventory.
+  - If inventory 100-200M: produce at expected demand level (no inventory change).
+  - If inventory < 100M: produce at expected demand + 100M to build a small buffer.
+  - Never produce more than 3.0B unless inventory is below 50M AND expected demand exceeds 3.0B.
+- Rationale: Q27 produced 3.1B (full capacity) but demand was only 2.72B, creating 730M inventory that cost holding fees and 3% loss per quarter. Q28 produced 2.8B with demand 3.0B, drawing inventory down to 464M and generating +31.7B profit. Matching production to demand is critical.
+
+**Marketing:**
+- Set marketing at 0 VND per quarter. This has been correct for every quarter in the recent cycle. Marketing spending has never increased demand when we are near or above capacity-constrained levels.
+- Exception: If demand falls below 2.3B for two consecutive quarters at price 97.5 with 0 marketing, increase marketing to 2B as a demand stimulus test. If it doesn't boost demand by at least 200M within one quarter, revert to 0 immediately.
+
+**Inventory Management:**
+- Current inventory: 464M baskets (17% of average sales). This is manageable but should be reduced.
+- Target: Clear inventory below 200M within 2 quarters by producing slightly below demand.
+- Holding cost at 464M inventory: ~205M VND/quarter + 3% loss (~14M baskets = ~6M VND). This is small but avoidable.
+- If inventory exceeds 600M: immediately cut production to 2.4B for one quarter regardless of demand forecast.
+
+**Profit Maximization Framework:**
+- The firm's structural challenge is that interest (10.36B/quarter) plus fixed costs (11.07B/quarter) = 21.43B in fixed obligations per quarter.
+- At 97.5 with production ~2.8B and demand ~3.0B: Revenue ≈ 295B, production cost ≈ 248B (at 2.8B production), fixed cost 11.07B, holding cost ~0.2B. Operating profit ≈ 35.7B. After interest: +25.3B. After 20% tax: ~+20B net to equity.
+- At 98 with production 3.1B and demand ~2.7B: Revenue ≈ 274B (from 2.8B sold), production cost ≈ 288B (at 3.1B), fixed cost 11.07B, holding cost ~0.3B. Operating profit ≈ -25B. This is catastrophic.
+- The key insight: producing at full capacity when demand is below capacity is the single biggest profit destroyer. The quadratic cost function means the last 300M baskets cost 93+ VND each, while selling at 97.5-98 yields near-zero or negative margin on those units.
+
+**Monitoring and Adjustment Rules:**
+- After each quarter, compare actual demand to expected demand. If actual demand is more than 15% below expected, reduce next quarter's production by 15% as well.
+- Track market price index: if it rises above 100, competitors may be raising prices, which could increase my demand — consider holding price at 97.5 rather than lowering.
+- Track competitor pricing: if HT1 or BCC drops below 97, expect demand pressure — hold at 97.5 but do not lower further (lowering triggers a race to the bottom).
+- If profit after interest is negative for 2 consecutive quarters, cut production to 2.5B and hold price at 97.5 to minimize losses while drawing down inventory.
+- If equity drops below 350B, switch to survival mode: produce 2.5B, price 97.5, marketing 0, and focus entirely on inventory reduction and cost minimization.
+
+**Version History Awareness:**
+- Versions 16, 17, 18 all tried lowering to 97.5 but were rejected because they were tested on Q21-Q24 data where 98.5 happened to perform better in replay. However, Q25-Q28 data clearly shows 97.5 is superior: +11.9B and +31.7B at 97.5 vs +2.75B and -18.9B at 98. The strategy now uses 97.5 as default with adaptive adjustments, which should perform better on Q25-Q28 replay than the fixed 98.5 of version 13.
+- The critical improvement over rejected versions 16-18 is the production-matching-to-demand rule, which prevents the inventory accumulation that destroyed Q27 profits.

@@ -1,0 +1,41 @@
+**Price Selection:**
+- Default price: 97. This is the price that has generated the highest profits (Q17: +8.7B, Q19: +54.2B, Q21: +53.2B, Q23: +37.0B) and aligns closely with the market average (96.88), minimizing demand volatility.
+- If demand drops below 4.5B at price 97, lower price to 96 next quarter. At 96, the firm is 0.8 points below market average, which should stimulate demand enough to clear inventory and stabilize sales.
+- If demand exceeds 5.5B at price 97 for two consecutive quarters, test price 98. Do not test 98 on a single strong quarter — demand is too volatile. The Q22 test at 98 confirmed that 1-point above 97 costs ~15% in demand volume (4.74B vs 5.54B), so only test 98 when demand is consistently above 5.5B.
+- Never go below 96. At 96 with zero marketing, gross margin is 96 - 94.27 = 1.73 VND/basket at full capacity, which barely covers fixed costs. This is a floor, not a target.
+
+**Quantity Selection:**
+- **Core rule: Produce 4,983,721,868 baskets (95% of capacity K = 5,246,023,019).** This is the single most important change from version 15. The demand-matching rule (produce = last quarter's demand) failed because demand is too volatile to predict from one quarter's observation. In Q24, we produced 5.246B (full capacity) when demand was only 4.68B, creating 407M in inventory and a -31B loss. In Q22, we produced 5.246B when demand was 4.74B, creating 316M inventory and a -17B loss. The demand-matching rule was supposed to prevent this, but it was applied inconsistently and the lagged demand signal is unreliable.
+- **Why 95% capacity works:** Demand at price 97 over the last 8 quarters (Q17-Q24) has been: 5.90, 4.48, 5.18, 4.67, 5.54, 4.74, 5.26, 4.68 — averaging 5.06B. Producing 4.98B is 98.5% of this average, meaning we produce slightly below average demand. In strong quarters (demand > 4.98B), we sell all 4.98B and capture most of the upside. In weak quarters (demand < 4.98B), we produce less than full capacity, reducing the inventory buildup that caused the -39B and -31B losses. The 263M basket reduction from full capacity saves ~1.4B in marginal production costs per quarter (marginal cost at 4.98B is 94.02 vs 94.27 at full capacity, saving 0.25 VND/basket × 4.98B = 1.25B).
+- **Exception for inventory clearance:** If ending inventory from last quarter exceeds 200M baskets, reduce production by the inventory amount (but never below 0). This clears stock over 1-2 quarters. For example, if inventory is 407M, produce 4,983,721,868 - 407,125,913 = 4,576,595,955.
+- **Rationale:** The demand-matching rule was theoretically sound but failed in practice because (1) it was applied inconsistently — Q24 produced full capacity despite Q23 demand of 5.26B, which was below the 5.5B threshold for full capacity production, and (2) demand is too volatile to predict from one quarter's observation. A fixed 95% capacity rule is simpler, more robust, and directly addresses the root cause of losses: overproduction when demand drops. By producing 4.98B instead of 5.246B, we reduce the risk of inventory buildup by 263M baskets per quarter, which at 94 VND/basket production cost is 24.7B in avoided wasted production, plus 117M in holding costs and 118M in product loss per 263M baskets.
+
+**Marketing Selection:**
+- Set marketing at 1,000,000,000 VND per quarter (1B). This level is validated by 4 quarters of data: competitors spend 10-15B on marketing yet charge similar prices (95-100), and our demand remains strong at 1B spend. Marketing beyond 1B adds negligible demand while destroying profit.
+- Only increase marketing above 1B if demand drops below 4.0B AND price is already at 96. In that case, increase to 3B as a diagnostic test. If demand recovers above 4.5B with 3B marketing, reduce back to 1B next quarter.
+
+**Inventory Management:**
+- If ending inventory exceeds 200M baskets, cut production by the inventory amount next quarter (but never below 0).
+- Holding costs (0.446/basket) and 3% loss per quarter make inventory expensive. At 500M inventory, that's 223M VND holding + 15M VND lost product per quarter, plus the production cost of unsold baskets (~94 VND/basket × 500M = 47B wasted).
+- The 95% capacity production rule should prevent inventory buildup in the first place, making this a fallback rather than a primary tool.
+
+**Quarterly Decision Logic:**
+1. Check last quarter's ending inventory. If > 200M, reduce production target by the inventory amount (but never below 0).
+2. Set production = 4,983,721,868 (95% capacity), adjusted down for inventory clearance if needed.
+3. Set price at 97. If demand was below 4.5B last quarter, set price at 96. If demand exceeded 5.5B for two consecutive quarters, test 98.
+4. Set marketing = 1,000,000,000 VND.
+
+**Expected Financial Impact:**
+- With 95% capacity production (4.98B), we avoid the 263M basket overproduction that caused Q24's -31B loss and Q22's -17B loss.
+- At price 97 with demand ~5.0B and production at 4.98B:
+  - Revenue: 97 × 4.98B = 483B (assuming we sell all 4.98B)
+  - Production cost: 89.27 × 4.98B + 2.5 × 4.98B² / 5.246B ≈ 444.6B + 11.8B = 456.4B
+  - Fixed cost: 17.8B
+  - Marketing: 1.0B
+  - Holding cost: ~0 (no inventory if demand ≥ 4.98B)
+  - Gross profit: 483 - 456.4 - 17.8 - 1.0 = ~7.8B
+  - After interest (10.9B): ~-3.1B (loss, but much better than -31B)
+  - In strong demand quarters (5.5B+): profit could be 15-20B
+- The key improvement is eliminating the -31B and -17B disaster quarters by not overproducing when demand drops. The 95% capacity rule is simpler and more robust than demand-matching, which failed in practice.
+
+**Key Principle:** The firm's greatest risk is not low demand — it is overproduction when demand drops. By producing at a fixed 95% capacity (4.98B), we reduce the risk of inventory buildup by 263M baskets per quarter, which at 94 VND/basket is 24.7B in avoided wasted production. The demand-matching rule was theoretically sound but failed because demand is too volatile to predict from one quarter's observation. A fixed production rule is simpler, more robust, and directly addresses the root cause of recent losses. Price at 97 with 1B marketing remains optimal; the production rule is the single change needed to stabilize profits.

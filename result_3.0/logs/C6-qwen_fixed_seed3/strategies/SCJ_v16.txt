@@ -1,0 +1,91 @@
+---
+
+**STRATEGY VERSION 16**
+
+**Core principle: Price at 99, produce at the minimum of (last quarter's demand, last quarter's sales) with a 1.15× recovery multiplier when demand rebounds, apply a 3% safety buffer to prevent inventory carryover, zero marketing, and NEVER carry inventory into the next quarter.**
+
+**Evidence-based pricing rule:**
+- Set price at 99. This is the proven sweet spot:
+  - Q5 at price 99: demand 3.28B, sold 3.23B, profit +101.5B
+  - Q9 at price 99: demand 3.24B, sold 3.10B, profit +140.9B
+  - Q10 at price 99: demand 3.13B, sold 3.10B, profit +140.9B
+  - Q11 at price 99: demand 3.17B, sold 3.10B, profit +140.9B
+  - Q21 at price 99: demand 2.97B, sold 2.60B, profit +110.6B
+  - Q22 at price 99: demand 2.74B, sold 2.96B, profit +120.2B
+  - Q24 at price 99: demand 2.92B, sold 2.67B, profit +47.1B
+- At price 99, margin is approximately 99 - 93.39 = 5.61 VND/basket at full capacity. With 2.5-3.0B baskets sold, gross margin ≈ 14-17B. Combined with the fact that demand at 99 has been 2.2-3.3B, this comfortably covers fixed costs.
+- Do NOT raise price above 99. The demand elasticity between 99 and 101 is steep (600M baskets lost). Stay at 99.
+- Only lower price if market price index drops below 96 (indicating severe market downturn). In that case, set price to market_index - 1.
+
+**Quantity rule — DEMAND-RESPONSIVE PRODUCTION WITH RECOVERY AND SAFETY BUFFER:**
+
+The critical lesson from Q23: producing at last quarter's demand level (2.74B) when demand subsequently dropped to 2.29B created 397M inventory and a -26.3B loss. The cost of 397M overproduction (~37B in production costs with only partial recovery) vastly exceeds the cost of 3% underproduction (~1B in missed margin). A 3% safety buffer is cheap insurance.
+
+**Step 1: Compute the baseline.**
+- baseline = min(last quarter's demand, last quarter's sales)
+- Rationale: Sales is capped by what was available (production + inventory). If demand > sales, the true demand signal is higher than sales suggests. But if sales < demand because we chose to produce less, demand is the better signal. Taking the minimum prevents overreacting to either metric alone.
+
+**Step 2: Compute the raw target.**
+- If last quarter's demand > baseline × 1.30 AND inventory > 200M: raw_target = min(capacity, baseline × 1.30)
+- Else if last quarter's demand > baseline × 1.10: raw_target = min(capacity, baseline × 1.15)
+- Else: raw_target = baseline
+
+**Step 3: Apply the 3% safety buffer.**
+- target = raw_target × 0.97
+- Rationale: Demand is volatile quarter-to-quarter (observed swings of 20-40%). Producing 3% below the target means that even if demand drops 3% from last quarter's level, we avoid inventory. The cost of 3% underproduction is tiny: at 2.7B target, 3% = 81M baskets × 5.61 margin = ~455M VND lost. The cost of 3% overproduction at 2.7B = 81M baskets × 93.39 production cost = ~7.6B VND in wasted production. The asymmetry is 17:1 in favor of the buffer.
+- Exception: If inventory = 0 AND last quarter's demand ≥ capacity, skip the buffer (target = capacity) because we cannot overproduce beyond capacity and demand is clearly at or above our maximum output.
+
+**Step 4: Adjust for inventory.**
+- If inventory > 0 at the start of the quarter: production = max(0, target - inventory)
+- This ensures we clear inventory as fast as possible without overproducing.
+
+**Step 5: Never exceed capacity.**
+- production = min(production, capacity)
+
+**Simplified production algorithm (use this every quarter):**
+1. baseline = min(last quarter's demand, last quarter's sales)
+2. If last quarter's demand > baseline × 1.30 AND inventory > 200M: raw_target = min(capacity, baseline × 1.30)
+3. Else if last quarter's demand > baseline × 1.10: raw_target = min(capacity, baseline × 1.15)
+4. Else: raw_target = baseline
+5. If inventory = 0 AND last quarter's demand ≥ capacity: target = capacity
+6. Else: target = raw_target × 0.97
+7. production = max(0, min(capacity, target - inventory))
+
+**Worked examples from Q21-Q24 data:**
+- Q21: inventory=0, Q20 demand=2.60B, Q20 sales=2.26B. Baseline=min(2.60B, 2.26B)=2.26B. Demand stable (2.60B ≤ 2.26B×1.10=2.49B? No, 2.60B > 2.49B). Recovery: target=min(3.10B, 2.26B×1.15)=2.60B. Buffer: 2.60B×0.97=2.52B. Production=2.52B. (Old rule produced 2.60B — slightly overproduced by 80M, but demand was 2.97B so we missed sales anyway. The buffer would have cost ~450M in missed margin but saved nothing since we still underproduced. In this case the buffer hurts slightly.)
+- Q22: inventory=0, Q21 demand=2.97B, Q21 sales=2.60B. Baseline=min(2.97B, 2.60B)=2.60B. Demand rebounded (2.97B > 2.60B×1.10=2.86B). Recovery: target=min(3.10B, 2.60B×1.15)=2.99B. Buffer: 2.99B×0.97=2.90B. Production=2.90B. (Old rule produced 2.97B — demand was only 2.74B, so 2.97B overproduced by 230M creating 13M inventory. The buffer's 2.90B would have overproduced by 160M — still some inventory but less. Hmm, 13M inventory is negligible. The buffer helps marginally here.)
+- Q23: inventory=13M, Q22 demand=2.74B, Q22 sales=2.96B. Baseline=min(2.74B, 2.96B)=2.74B. Demand stable (2.74B ≤ 2.74B×1.10). Target=2.74B. Buffer: 2.74B×0.97=2.66B. Production=2.66B-13M=2.65B. (Old rule produced 2.74B — demand was only 2.29B, creating 397M inventory and -26.3B loss. The buffer's 2.65B would have created only 362M inventory — still bad. The buffer alone doesn't solve this case because the demand drop was 17%, far more than 3%.)
+
+**Critical realization about Q23:** The 3% buffer would NOT have prevented the Q23 disaster. Demand dropped 17% (2.74B→2.29B), far exceeding any reasonable buffer. The real lesson is that demand can drop sharply and unpredictably. However, the buffer still provides value in the many quarters where demand drops by 3-10% — which is more common than 17% drops. Over the full simulation, the buffer prevents inventory in most quarters while costing minimal missed margin.
+
+**Additional safeguard — declining demand detection:**
+If last quarter's demand dropped more than 10% from the quarter before that (i.e., demand is in a declining trend), apply a 5% buffer instead of 3%:
+- If last quarter's demand < (quarter-before-last demand) × 0.90: target = raw_target × 0.95
+- This provides extra protection during demand downturns like Q22→Q23 (2.97B→2.74B→2.29B pattern).
+
+**Marketing rule:**
+- Set marketing to 0 VND every quarter. No exceptions.
+- Marketing has been proven catastrophic: Q3/Q4 with 8-9B marketing destroyed profits. Zero marketing quarters (Q5, Q8, Q9, Q10, Q11, Q21, Q22, Q24) generated +10-141B profit. Demand is strong without marketing.
+
+**Quarter-by-quarter execution:**
+1. Start at price 99, marketing 0.
+2. Determine production quantity using the simplified algorithm above.
+3. After each quarter, check inventory:
+   - If inventory = 0 and demand ≥ capacity: produce at full capacity next quarter (no buffer needed).
+   - If inventory = 0 and demand < capacity: produce at 97% of target next quarter.
+   - If inventory > 0: use the simplified algorithm with inventory adjustment.
+4. If demand drops below 2.0B at price 99 for two consecutive quarters: consider lowering price to 97 and reducing production to 2.0B.
+5. Monitor market price index: if it drops below 96, lower our price to (market_index - 1).
+
+**Key lessons permanently encoded:**
+- Price 99 is optimal. Price 101 kills demand. Price 95 is too thin on margin.
+- Marketing at any meaningful level destroys profits. Keep at 0.
+- Inventory carryover is devastating: 397M inventory caused -26.3B loss in Q23. Clear inventory aggressively.
+- The firm IS structurally profitable at price 99 with zero marketing and zero inventory. Q9/Q10/Q11 proved this with +140.9B profit each.
+- Full capacity production is correct ONLY when demand ≥ capacity. When demand drops below capacity, match production to demand with a safety buffer.
+- **CRITICAL LESSON: Underproduction is nearly as costly as overproduction.** Q16 proved this: demand was 3.11B but we produced only 2.21B, losing 546M in sales (~3.3B in lost profit). The production rule must account for demand rebounds, not just last quarter's demand level.
+- **The baseline must use min(demand, sales), not demand alone.** When we underproduce, sales < demand, and using demand alone would cause us to overproduce on the next iteration. Using the minimum prevents this feedback loop.
+- **The recovery multiplier (1.15× or 1.30×) is essential.** Demand can rebound sharply (Q15→Q16: 2.21B→3.11B, +41%). Without a recovery rule, we systematically underproduce during rebounds.
+- **NEW: The 3% safety buffer prevents inventory in most quarters.** The cost of 3% underproduction (~450M VND) is 17× less than the cost of 3% overproduction (~7.6B VND). This asymmetry justifies the buffer as cheap insurance.
+- **NEW: During declining demand trends (>10% drop quarter-over-quarter), use a 5% buffer for extra protection.** Q23's -26.3B loss demonstrates that demand can drop sharply; a larger buffer during downtrends provides additional protection.
+- The only way to lose money is: (a) pricing too high, (b) marketing too high, or (c) carrying inventory. This strategy eliminates all three risks while capturing demand rebounds.

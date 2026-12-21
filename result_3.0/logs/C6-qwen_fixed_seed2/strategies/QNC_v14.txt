@@ -1,0 +1,44 @@
+# STRATEGY VERSION 13: Strict Inventory Cap with Price 109
+
+### Core Principle
+The primary cause of profit volatility and erosion in Q17-Q20 was **inventory accumulation** (ending Q20 with 614M baskets), which incurred holding costs (0.446 VND/basket) and suffered 3% quantity loss, while forcing inefficient production levels. The strategy shifts to **Price 109** (proven to yield the highest peak profit of 36.1B in Q16) combined with a **Hard Production Cap** that strictly limits output to estimated demand minus existing inventory, ensuring zero inventory carryover.
+
+### Evidence for Price 109 and Inventory Discipline
+- **Price 109 Performance:** Q16 at 109 yielded 36.1B profit. Q17 at 109 yielded 25.7B. Q18 at 109 yielded -24.4B (due to 506M inventory buildup). Q20 at 109 yielded 5.8B (due to 614M inventory buildup).
+- **The Inventory Trap:** The negative/low profits in Q18 and Q20 were not caused by the price, but by the inventory drag. Holding 500M+ baskets costs ~223M VND in fees plus the loss of 15M baskets (worth ~1.6B in revenue).
+- **Comparison:** Price 107 (Q19) yielded 30.0B but still left 438M inventory. Price 111 (Q11) yielded 14.2B with lower volume. Price 109 offers the best margin/volume balance *if* inventory is controlled.
+
+### Pricing Rule
+- **Target Price: 109.**
+- **Rationale:** 109 captures ~2.4-2.5B demand (based on Q16/Q17) with a healthy margin (~17-19 VND/basket). 107 captures more volume but dilutes margin too much when fixed costs are high. 111 restricts volume too much.
+- **Adjustment:** If demand at 109 drops below 2.0B for two consecutive quarters, lower to 107. If demand exceeds 2.8B, raise to 111.
+
+### Production Rule — THE HARD CAP
+- **Formula:** `Production = Estimated Demand - Current Inventory`.
+- **Constraint:** `Production` must never exceed `Estimated Demand`.
+- **Execution:**
+  1. Estimate demand at 109. Based on Q16-Q20, use a conservative estimate of **2.4B** (average of Q16/Q17, ignoring the Q18/Q20 outliers which were supply-constrained or volatile).
+  2. If Inventory > 0, reduce Production by the full Inventory amount.
+  3. **Never produce more than 2.5B baskets.** Overproduction at 109 leads to immediate inventory buildup which destroys profit.
+  4. If the calculated production is negative (Inventory > Demand), produce 0.
+
+### Marketing Rule
+- **Spend 1.0% of Last Quarter's Revenue.**
+- At 109 with ~2.4B sales, revenue is ~260B. Marketing ~2.6B.
+- This level is sufficient to maintain demand without wasting capital.
+
+### Quarterly Decision Algorithm
+1. **Check Inventory:** Read the inventory figure from the previous quarter's report.
+2. **Set Price:** 109.
+3. **Estimate Demand:** Default to 2.4B. (Adjust down if market price index < 95).
+4. **Calculate Quantity:** `Max(0, 2.4B - Inventory)`.
+5. **Set Marketing:** 1.0% of previous revenue.
+
+### Risk Mitigation
+- **Demand Shock:** If demand drops unexpectedly (e.g., to 1.8B), the Hard Cap prevents us from producing 2.4B, limiting the damage to lost sales opportunity rather than inventory buildup.
+- **Inventory Clearance:** If inventory is high (>500M), do not attempt to clear it by producing more. Accept the holding cost for one quarter and produce 0 or very little next quarter to let demand eat the stock.
+
+### Key Lessons Being Applied
+1. **Inventory is the enemy:** Q18 and Q20 proved that holding >400M baskets turns a profitable quarter into a loss or marginal profit.
+2. **109 is the sweet spot:** It outperformed 107 and 111 in peak performance (Q16).
+3. **Production must be reactive:** We cannot target a fixed production number (like 2.7B) regardless of inventory. Production must be the residual of Demand minus Inventory.

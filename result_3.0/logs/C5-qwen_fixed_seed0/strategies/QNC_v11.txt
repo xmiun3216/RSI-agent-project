@@ -1,0 +1,83 @@
+---
+
+## STRATEGY: Conservative Production at Price 101 with Strict Inventory Control
+
+### Core Principle
+The firm's greatest enemy is overproduction. Q12 proved the winning formula: price 101, production ~3.4B (65% capacity), marketing ~7B → profit 103.6B. Q13-Q14 showed moderate success at 74-90% capacity with 15B profit each. But Q15-Q16 were disasters (-39B and -107B) caused by producing 93-100% capacity while demand collapsed from 5.5B to 3.7B. The demand curve is highly volatile and unpredictable — it can swing 30% quarter-to-quarter. Therefore, production MUST stay well below demand estimates to avoid inventory buildup, which destroys profit through holding costs, 3% loss, and wasted production costs.
+
+**The rule is simple: produce at 70% of capacity. Never exceed 75%. This keeps MC low (~92.6), margin healthy (~8.4 at price 101), and ensures that even if demand drops 25%, we still sell everything we produce.**
+
+### Pricing Rule
+- Set price at **101**. This has been consistently profitable across Q12-Q16.
+- Never exceed 102. At 103, demand drops significantly.
+- Never go below 100. At lower prices, margin becomes too thin to cover overhead.
+- If demand drops below 3.0B for two consecutive quarters, lower to 100.
+- If demand exceeds 5.0B, consider 102 (but only if production is below 70% capacity).
+
+### Production Rule — THE MOST CRITICAL RULE
+- **Produce at 70% of capacity** as the default. This is approximately 3.67B baskets.
+- At 3.67B production: MC = 89.27 + 5.00 × 3.67B / 5.246B = 89.27 + 3.50 = **92.77 VND**.
+- At price 101, margin = 101 - 92.77 = **8.23 VND/basket**.
+- **HARD CAP: Never produce more than 75% of capacity (3.93B baskets).** No exceptions.
+- **HARD FLOOR: Never produce less than 60% of capacity (3.15B baskets)** unless demand was below 2.5B last quarter.
+
+#### Inventory Guard (overrides all other production rules)
+- **If inventory > 0 at the start of the quarter, reduce production by 30% from the 70% baseline.** For example, if inventory is 500M, produce at 70% × 0.70 = 49% capacity (~2.57B).
+- **If inventory > 1B at the start of the quarter, reduce production to 50% of capacity.**
+- The goal is to burn through inventory by producing less than demand, not to add to it.
+
+#### Demand-Response Adjustment (only applies when inventory is ZERO)
+- If demand exceeded production by more than 30% last quarter AND inventory is zero: increase production by 5% (up to 75% cap max).
+- If demand was within 10% of production: hold at 70%.
+- If demand was below production: reduce production by 10% next quarter (but never below 60% unless demand < 2.5B).
+
+### Marketing Rule
+- Set marketing at **25% of the allowed cap** as the baseline.
+- Rationale: Q13 used 5.25B marketing and got 5.56B demand. Q14 used 11.8B and got 4.6B demand. Q15 used 14.3B and got 4.3B demand. More marketing did NOT increase demand — it may even correlate with lower demand (possibly due to market saturation or competitor response). The marginal return on marketing is clearly diminishing.
+- **Never spend more than 30% of cap on marketing.**
+- **Never spend less than 15% of cap** (some marketing maintains baseline demand).
+- If demand drops below 3.0B: increase marketing to 35% of cap to defend demand.
+- If demand exceeds 5.0B: reduce marketing to 20% of cap (demand is strong regardless).
+
+### Inventory Management
+- **Zero inventory is the target.** Any inventory is a warning sign.
+- Holding cost is 0.446 VND/basket + 3% loss per quarter. At 500M inventory, that's 223M holding + 15M baskets lost = ~238M wasted per quarter.
+- More critically, inventory signals overproduction, which means production costs were wasted.
+- If inventory builds up at all, the Inventory Guard rule kicks in to reduce production.
+
+### Quarterly Decision Algorithm
+1. Check inventory at start of quarter. If inventory > 0, apply Inventory Guard to determine production cap.
+2. Calculate baseline production: 70% of capacity.
+3. Apply Inventory Guard if inventory > 0 (reduce by 30% or to 50% depending on level).
+4. Apply demand-response adjustment if inventory is zero (±5% based on last quarter's demand vs production).
+5. Final production = min(baseline adjusted, 75% capacity). Never exceed 75%.
+6. Calculate MC at final production: MC = 89.27 + 5.00 × q / K.
+7. Verify margin: price 101 - MC > 7 VND. If not, reduce production.
+8. Set marketing at 25% of cap (adjust per rules above).
+9. Estimate profit: (101 × expected_sales) - (MC × production) - 17.8B - marketing - holding_cost. If estimated profit < 5B, reduce production by 10% and re-check.
+
+### Monitoring Competitors
+- Competitors average price ~98. Our 101 is +3 above them. This has worked — demand remains 3.7-5.5B.
+- If competitors raise above 99, hold at 101-102 confidently.
+- If competitors drop below 96, do NOT follow. Hold at 100 and increase marketing to 35% cap.
+- If a major competitor exits, raise price to 102 and increase production to 75% capacity.
+
+### Key Lessons Embedded
+- **Q12 is the template**: price 101, production 3.4B (65%), marketing 7B → 103.6B profit.
+- **Q13-Q14 showed 74-90% capacity can work** when demand is high (5.5B), but profit was only 15B — much less than Q12's 103.6B — because marketing was excessive (5-12B vs 7B).
+- **Q15-Q16 were catastrophic** (-39B, -107B) from producing 93-100% capacity while demand collapsed. MC at full capacity (94.27) leaves only 6.73 margin — not enough to cover 35B+ overhead when sales are below 5B.
+- **Demand is volatile**: it ranged from 3.68B to 5.56B across Q13-Q16. We cannot predict it accurately. Therefore, production must be conservative enough to handle a 25-30% demand drop without creating inventory.
+- **Marketing has diminishing returns**: spending 14.3B (Q15) didn't generate more demand than spending 5.25B (Q13). The sweet spot is 25% of cap (~5-7B).
+- **The breakeven at 70% production**: MC=92.77, margin=8.23, overhead=17.8B+5B marketing=22.8B. Breakeven sales = 22.8B/8.23 = 2.77B baskets. Demand has never been below 3.0B at price 101, so we are safely above breakeven.
+- **At 75% production**: MC=93.01, margin=7.99, overhead=22.8B. Breakeven = 2.85B. Still safe.
+- **At 90% production**: MC=93.86, margin=7.14, overhead=22.8B. Breakeven = 3.19B. Getting risky if demand drops.
+- **At 100% production**: MC=94.27, margin=6.73, overhead=22.8B. Breakeven = 3.39B. Very risky — Q16 demand was only 3.68B and we produced 5.25B.
+- **Inventory is the enemy**: it costs 0.446 VND/basket + 3% loss per quarter, and signals wasted production costs.
+
+### Summary of Hard Rules
+1. Price: 101 (range 100-102).
+2. Production: 70% of capacity (range 60-75%). NEVER exceed 75%.
+3. Marketing: 25% of cap (range 15-35%).
+4. If inventory > 0: cut production by 30% from baseline.
+5. If inventory > 1B: cut production to 50% of capacity.
+6. Never produce at full capacity. Never produce above 75% capacity.

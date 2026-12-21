@@ -1,0 +1,45 @@
+**Price: 100**
+Price 100 is confirmed optimal across 8+ quarters. At 102, demand crashed 9% (Q21). At 100, demand ranges 6.9-9.0B with average ~7.8B. Competitors cluster at 95-101. Price 100 captures maximum margin without destroying demand. Never go above 100 or below 98.
+
+**Quantity: 7,000,000,000 (baseline)**
+The single most important lesson: underproduction costs ~20B in lost margin, but overproduction costs 100-200B in inventory losses. Q28 produced 8.5B against 6.9B demand, built 1.44B inventory, and lost -131B. Q22 produced 8B against 9.3B demand and earned +138B. The asymmetry is extreme: err on the side of producing LESS.
+
+At 7.0B production, marginal cost is ~91.4 VND, margin is ~8.6 VND/basket, generating ~60.2B gross margin. After 70.8B fixed cost, net is approximately -10.6B with zero inventory. This is far better than the -131B catastrophe of overproduction. When demand exceeds 7.0B, we sell 7.0B and lose some margin opportunity, but we avoid all inventory risk.
+
+**Inventory drawdown protocol (critical):**
+Entering Q29 with 1.44B inventory. This MUST be cleared aggressively.
+
+Production formula when inventory > 0:
+- Produce: max(5,000,000,000, expected_demand - current_inventory)
+- Where expected_demand = average of last 2 quarters' demand
+- This ensures we sell through inventory without rebuilding it
+
+Specific plan:
+- Q29: Produce 5.0B. Total available = 5.0B + 1.44B = 6.44B. Expected demand ~7.5B. Sell ~6.44B (some unmet demand). End inventory ~0.
+- Q30: Produce 7.0B with zero inventory. Sell ~7.0B. End inventory ~0.
+- Q31 onward: Stay at 7.0B baseline with zero inventory.
+
+**Production formula (once inventory is cleared):**
+- If inventory > 500M: produce max(5B, expected_demand - inventory)
+- If inventory 0-500M: produce 7.0B
+- If demand exceeded 8.5B for two consecutive quarters AND inventory has been zero for 2+ quarters: produce 7.5B
+- If demand dropped below 6.5B for two consecutive quarters: produce 6.5B
+- NEVER produce above 7.5B unless demand has exceeded 8.5B for 3+ consecutive quarters with zero inventory
+
+**Marketing: 0 VND**
+No measurable impact observed across 10+ quarters. Competitors spend minimally. Zero marketing saves billions.
+
+**Why this fixes the biggest weakness:**
+Q28's -131B loss was caused by producing 8.5B when demand was only 6.9B. The 1.44B excess inventory costs 0.44 VND/basket holding (~634M) plus 3% spoilage (~43M baskets lost, valued at ~91.4 VND production cost = ~3.9B). But the real damage is that production cost for 8.5B at marginal cost ~92.1 VND = ~783B, while revenue from only 7.06B sold at 100 = ~706B. The firm spent 783B to produce but only earned 706B in revenue, before even counting fixed costs.
+
+At 7.0B production with zero inventory: production cost = 7.0B × 91.4 = ~640B. Revenue from 7.0B sold at 100 = ~700B. Gross margin = ~60B. After 70.8B fixed = ~-10.6B. This is a modest loss, not a catastrophe. And if demand is 8B, we sell all 7.0B produced plus potentially draw from any small inventory, earning closer to breakeven or slight profit.
+
+The key insight: at 7.0B production, the firm is approximately breakeven (-10B to +10B depending on demand). At 7.5B, the firm is profitable (+40-80B) IF demand exceeds 7.5B, but catastrophic (-130B) if demand drops below 7.0B. Given demand volatility (range 6.9-9.0B), the safer 7.0B baseline avoids the tail risk.
+
+**Monitoring:**
+1. Track inventory every quarter — if it exceeds 500M after one quarter of drawdown, cut production to 5B next quarter
+2. Track demand at price 100 — if it drops below 6.5B for two consecutive quarters, produce 6.5B
+3. If profit is positive for two consecutive quarters with inventory at zero AND demand exceeds 8B, gradually increase production to 7.5B
+4. Never go below price 98 — at 96 the firm is structurally unprofitable
+5. Never produce above 7.5B unless demand has been above 8.5B for 3+ consecutive quarters with zero inventory
+6. The 3% spoilage on inventory is devastating — every quarter with inventory >1B costs an extra 3-4B in lost product value. Clear inventory aggressively.

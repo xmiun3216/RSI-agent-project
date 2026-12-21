@@ -1,0 +1,44 @@
+STRATEGY:
+
+PRICE: Set price at 96 as the default. The Q17-Q20 data conclusively proves that 98 is no longer viable:
+
+- Q17 at 98: demand 2.96B, profit -133M, inventory 108M
+- Q18 at 96: demand 3.78B, profit +14.3B, zero inventory
+- Q19 at 98: demand 2.82B, profit -11.7B, inventory 225M
+- Q20 at 96: demand 3.82B, profit +25.2B, zero inventory
+
+At 98, demand has fallen below capacity in every observed quarter (Q17-Q19), generating losses and inventory buildup. At 96, demand exceeds capacity by 676-719M baskets every time, selling out completely with strong profit. The margin at 96 is ~2.61 VND/basket × 3.10B sold = ~8.1B contribution, but crucially we sell ALL baskets with zero inventory holding costs and zero 3% inventory loss. At 98, we sell only 2.82-2.96B baskets, incur holding costs on unsold inventory, and lose 3% of that inventory each quarter.
+
+ESCALATION RULE (narrow and conditional):
+- Default: price = 96.
+- If prior quarter demand at 96 exceeded 3.50B (indicating very strong demand), test 97 next quarter.
+- If you tested 97 and demand exceeded 3.20B (sold out), revert to 96 next quarter.
+- If you tested 97 and demand fell below 3.10B, revert to 96 immediately.
+- NEVER price at 98 or above. The Q17-Q19 data proves 98 is a dead zone — demand consistently falls below capacity, generating losses.
+- NEVER price below 94.
+- If market price index drops below 95, set price 2 points below the index.
+- If market price index rises above 101, cap price at 97 maximum.
+
+RATIONALE FOR 96 AS DEFAULT: At 96, we reliably sell all 3.10B baskets with zero inventory risk. Profit at 96 has been +14.3B and +25.2B in Q18 and Q20 — both strongly positive. At 98, profit was -133M and -11.7B in Q17 and Q19 — both negative. The 96 price point captures the sweet spot where demand far exceeds capacity, ensuring we never hold unsold inventory. The lower per-basket margin is more than offset by selling every basket we produce.
+
+QUANTITY: Always produce at full capacity (3,102,549,447 baskets). At price 96, demand has never fallen below capacity in any observed quarter (minimum 3.78B). Full capacity production ensures we capture all available revenue. Only reduce production if demand has fallen below 3.00B in the prior quarter AND inventory exceeds 200M baskets.
+
+MARKETING: Keep marketing at 500,000,000 VND per quarter. This is non-negotiable. Marketing above 500M provides zero additional demand benefit and only erodes profit. If the cap is below 500M, spend the maximum allowed. Never exceed 500M regardless of what the cap allows.
+
+INVENTORY MANAGEMENT: At price 96 with full capacity production, inventory should remain at zero since demand exceeds capacity by 600M+ baskets. If inventory builds above 100M baskets, cut price by 1 point next quarter. If inventory exceeds 300M baskets, cut price by 2 points immediately. Do not accumulate inventory — holding costs and 3% loss per quarter erode value.
+
+PROFIT PROTECTION RULES:
+- Fixed costs + interest = ~21.4B VND/quarter minimum overhead.
+- At price 96, marginal cost at full capacity is 93.39. Margin per basket is ~2.61 VND. At 3.10B baskets sold, contribution margin is ~8.1B.
+- At price 97, margin is ~3.61 VND per basket. At 3.10B baskets, contribution is ~11.2B.
+- The key insight: at 98 we CANNOT sell 3.10B baskets — demand is only 2.82-2.96B. So the higher margin is illusory because we don't sell enough volume. At 96 we sell every basket, generating reliable positive profit.
+- OPTIMAL APPROACH: Price at 96 with marketing capped at 500M. This maximizes reliability while capturing strong volume-based profit.
+
+SUMMARY OF KEY RULES:
+1. Price: 96 is the default and anchor. Test 97 only when demand exceeds 3.50B at 96. Never price at 98 or above. Never below 94.
+2. Quantity: Full capacity always (3,102,549,447 baskets).
+3. Marketing: NEVER exceed 500M VND — this is non-negotiable.
+4. If prior quarter profit was negative, immediately cut marketing to 200M and price to 94.
+5. If inventory exceeds 100M, cut price by 1 point next quarter. If exceeds 300M, cut by 2 points.
+6. Track demand-to-capacity ratio: if demand/capacity > 1.13 at price 96, test 97 next quarter. If demand/capacity < 1.00, cut price by 2 points.
+7. After testing 97, ALWAYS revert to 96 next quarter regardless of result — 97 is a test, not a new baseline.

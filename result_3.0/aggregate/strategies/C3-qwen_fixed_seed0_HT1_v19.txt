@@ -1,0 +1,82 @@
+---
+
+STRATEGY:
+
+**PRICING RULE**
+Set price at 96. Rationale:
+- Q21-Q28 data conclusively proves 96 is the profit-maximizing price. At 96, demand ranged from 16.8B to 24.5B — averaging ~20.5B across 8 quarters. At 97, demand collapsed to 17.5B (Q19). At 95, margins are too thin.
+- Our price of 96 is below the market index (97.3-97.5 avg) and below competitor average (97.5-99), making us the most attractive option for buyers while still maintaining margins.
+- Competitors BCC (98-100), QNC (97-99), BTS (101), HOM (98), SCJ (97-99) — our 96 is competitive without being the lowest.
+- The market price index has been stable at 97.3-97.5 for five quarters. Pricing at 96 positions us 1.3-1.5 points below market average.
+
+**PRODUCTION RULE — DEMAND-RESPONSIVE**
+This is the critical improvement. The current strategy of always producing at full capacity caused catastrophic losses in Q25 (-120B) and Q28 (-231B) due to inventory buildup when demand dropped below capacity. New rule:
+
+- **If previous quarter demand was 20B or above:** Produce at 100% capacity (20,250,967,164). Demand at or above capacity justifies full production.
+- **If previous quarter demand was 18B-20B:** Produce at 95% capacity (19,238,418,806). This provides a small buffer while avoiding large inventory.
+- **If previous quarter demand was below 18B:** Produce at 88% capacity (17,820,851,104). This closely matches observed low-demand quarters and prevents inventory losses.
+- **If inventory exists at quarter start:** Reduce production by the full inventory amount (in addition to the above adjustment). Never let inventory exceed 5% of production.
+- **If two consecutive quarters show demand below 18B:** Produce at 85% capacity (17,213,322,089) and consider price reduction to 95.
+
+Rationale for this change:
+- Q25: Demand was 18.19B but we produced 20.25B → 1.78B excess inventory → -120B loss.
+- Q28: Demand was 16.8B but we produced 20.25B → 2.75B excess inventory → -231B loss.
+- Q26: Demand was 24.5B, we produced 18.47B → sold all 20.2B with zero inventory → +189.6B profit.
+- Q27: Demand was 21.18B, we produced 20.25B → sold all with zero inventory → +34.3B profit.
+- The pattern is clear: when demand ≥ 20B, full capacity is correct. When demand < 18B, full capacity creates devastating inventory losses. The holding cost (0.426/basket) and 3% loss compound with the production cost already paid.
+- At 88% capacity (17.82B), production cost is ~85.23 + 5.00 × 17.82/20.25 = 89.63 VND/basket — slightly lower marginal cost, and we avoid 2.4B+ in unsold inventory.
+
+**MARKETING RULE**
+Set marketing at 15B VND per quarter. Rationale:
+- Q21-Q28 used 15B consistently and achieved strong demand (16.8-24.5B). This is proven effective.
+- At price 96 × ~20B sold = ~1,920B revenue, the 3% limit is ~57.6B. 15B is well within bounds (0.8% of revenue).
+- Competitors spend: BCC 3B, QNC 5-15B, BTS 0, HOM 0, SCJ 3B, small firms ~0.55B. Our 15B is the highest spender.
+- Reducing marketing below 15B risks demand decline. Version 14 tried 8B and scored worse.
+- If demand exceeds 22B consistently, maintain 15B (no need to increase — we're supply-constrained anyway).
+- If demand drops below 17B for two consecutive quarters, increase to 18B to stimulate demand.
+
+**INVENTORY MANAGEMENT**
+- If inventory exists at quarter start, reduce production by the full inventory amount before applying the demand-responsive rule above.
+- Never let inventory exceed 5% of quarterly production.
+- If two consecutive quarters show inventory buildup, reduce production by an additional 5% and consider lowering price by 1 point.
+
+**ADAPTIVE RULES**
+- If market price index rises above 99, maintain price at 96 (our competitive advantage grows).
+- If market price index falls below 95, lower price to 95 (maintain competitiveness).
+- If demand exceeds capacity by more than 10% (i.e., >22.3B), consider cautiously testing price 97 next quarter — but ONLY if all major competitors (BCC, QNC, HOM) are pricing at 98 or above.
+- If demand falls below 18B, apply the demand-responsive production rule (88% capacity).
+- If profit is negative for two consecutive quarters, immediately reduce price to 94 and production to 85% capacity.
+- If demand falls below 19.5B for two consecutive quarters AND competitors are all at 98+, test price 97 for one quarter to probe demand elasticity.
+
+**WHAT NOT TO DO**
+- Do NOT price above 97. Historical data shows demand collapses above 96 (17.5B at 97 in Q19). The only exception is if competitors all move above 98 for multiple quarters.
+- Do NOT price below 94. The margin becomes too thin to cover fixed costs.
+- Do NOT increase marketing above 18B. Historical data shows no demand benefit above 15B at this price point.
+- Do NOT reduce marketing below 12B. Demand support is needed at price 96.
+- Do NOT produce at full capacity when previous quarter demand was below 19B. This caused -120B and -231B losses in Q25 and Q28.
+- Do NOT engage in price wars with BCC or SCJ. They may have different cost structures; matching their prices destroys profitability.
+- Do NOT produce at less than 85% capacity unless demand has fallen below 16B.
+
+**PROFIT CALCULATION CHECK**
+At price 96, producing full capacity 20.25B baskets with demand ≥ 20B:
+- Revenue: 96 × ~20B sold = ~1,920B
+- Production cost: ~1,776B
+- Fixed cost: 118.1B
+- Marketing: 15B
+- Gross profit: ~10B to ~190B depending on exact demand
+
+At 88% capacity (17.82B) with demand ~17B:
+- Revenue: 96 × ~17B = ~1,632B
+- Production cost: ~1,597B (lower marginal cost at reduced output)
+- Fixed cost: 118.1B
+- Marketing: 15B
+- Gross profit: ~-98B to ~-20B — still negative but much better than -231B from overproduction
+
+The key insight: when demand is low, we cannot avoid losses entirely (fixed costs of 118B are unavoidable), but we can dramatically reduce losses by not overproducing. The difference between producing 20.25B vs 17.82B when demand is 17B saves ~2.4B baskets × ~90 VND cost = ~216B in wasted production, minus the ~1.7B in lost potential sales we would have made at higher production. Net savings: ~100-150B per bad quarter.
+
+**SUMMARY OF DECISION LOGIC**
+1. Price: Always 96 (unless adaptive rules trigger).
+2. Quantity: Look at previous quarter's demand. If ≥20B → 100% capacity. If 18-20B → 95% capacity. If <18B → 88% capacity. Subtract any existing inventory.
+3. Marketing: Always 15B (unless adaptive rules trigger).
+
+This demand-responsive production rule is the single most important improvement over version 16, which blindly produced at full capacity regardless of demand signals, leading to two catastrophic quarters of losses totaling -351B.

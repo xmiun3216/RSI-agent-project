@@ -1,0 +1,81 @@
+---
+
+## STRATEGY VERSION 16: Price 109 with Demand-Adaptive Production and Decline Detection
+
+### Core Principle
+Price 109 is the optimal price point. It delivers demand of 2.2-2.7B baskets with a margin of ~17.2 VND/basket, yielding 38-46B gross margin per quarter. The key profit driver is zero inventory: every quarter with zero inventory and production matched to demand earns 27-83B profit, while any inventory buildup destroys 5-25B in holding costs, 3% basket loss, and inflated marginal costs. The single biggest risk is demand decline — Q24 saw demand drop from 2.66B to 2.38B at the same price 109, causing profit to collapse from 29.3B to 2.9B due to 234M inventory buildup. The strategy must detect demand declines early and respond by cutting price or production to avoid inventory.
+
+### Evidence for Price 109
+- Price 109 → demand 2.19-2.71B (observed Q20-Q24, volatile but averaging ~2.5B)
+- Price 107 → demand 2.70-2.82B (observed Q22)
+- Price 111 → demand 1.71-2.22B (observed Q11-Q12, Q14-Q15)
+- At 109 with 2.6B production: MC ≈ 91.74, margin ≈ 17.26 VND/basket, total margin ≈ 44.9B
+- At 107 with 2.8B production: MC ≈ 91.92, margin ≈ 15.08 VND/basket, total margin ≈ 42.2B
+- At 111 with 2.1B production: MC ≈ 91.27, margin ≈ 19.73 VND/basket, total margin ≈ 41.4B
+- Price 109 offers the best balance: higher total margin than 107 (due to better per-basket margin) and higher volume than 111 (more total revenue). Q21 at 109 earned 83.5B, Q23 at 109 earned 29.3B — both with near-zero inventory.
+
+### Pricing Rule — 109 Default with Decline Detection
+- **Default price: 109**
+- **Demand-decline trigger:** If demand at 109 drops more than 10% from the previous quarter's demand at 109 (e.g., from 2.6B to below 2.34B), lower price to 107 for the next quarter. This prevents the inventory buildup that destroyed Q24's profit.
+- **Recovery rule:** After one quarter at 107, if demand at 107 exceeds 2.5B, return to 109. If demand at 107 is below 2.3B, hold at 107 for another quarter.
+- **Upper bound:** Never raise above 111 — demand drops too steeply above 109 in the current market (market price index ~97).
+- **Lower bound:** Never go below 105 — the extra volume doesn't compensate for lost margin at current cost structure.
+
+### Production Rule — 95% of Estimated Demand, Zero Inventory
+- **Estimate demand:** Use the average of the last two quarters' demand at the current price. If only one quarter of data at this price, use that quarter's demand.
+- **Apply 95% cap:** Set quantity = 0.95 × estimated demand. This slight underproduction prevents inventory buildup during demand volatility. Missing 5% of demand costs ~0.86B in lost margin (5% × 2.5B × 17.26), but overproduction costs far more: holding cost (0.446/basket) + 3% loss + inflated MC.
+- **Inventory adjustment:** If previous quarter ended with ANY inventory, reduce production by (inventory × 1.03) to account for holding loss. Never produce more than capacity minus adjusted inventory.
+- **Hard cap:** Never produce more than 2.8B baskets at price 109. At 2.8B, MC = 91.94, which still leaves good margin, but beyond this point the risk of inventory outweighs any benefit.
+- **Floor:** Never produce less than 1.8B unless clearing large inventory (>500M).
+
+### Marketing Rule
+- **Spend 1.0% of last quarter's revenue** (price × baskets sold).
+- At price 109 with ~2.5B sales, revenue ≈ 272.5B, so marketing ≈ 2.7B.
+- Marketing has minimal impact on demand at these price levels (confirmed Q5-Q24). Keep it at 1% — no evidence that higher marketing increases demand.
+- If demand drops more than 15% quarter-over-quarter without a price change, increase to 1.5% as a signal to the market.
+
+### Inventory Management — ZERO TOLERANCE
+- **Absolute zero inventory target.** Inventory is the #1 profit killer.
+- Q24 proved this: 234M inventory at end of quarter cost ~104M in holding + 7M baskets lost + inflated MC from overproduction. Combined with the demand decline, profit dropped from 29.3B to 2.9B.
+- If previous quarter ended with ANY inventory, reduce production by that amount plus 3% (to account for loss).
+- Better to miss 5% of demand than to hold inventory.
+
+### Quarterly Decision Algorithm
+1. Read market price index and last quarter's demand/sold/inventory figures.
+2. Check for demand decline: Compare this quarter's demand at current price to last quarter's demand at the same price. If decline > 10%, set price to 107 for next quarter.
+3. If no decline detected, hold price at 109 (or return to 109 if recovering from 107).
+4. Estimate demand: Average of last two quarters' demand at the chosen price. Apply 95% cap.
+5. Subtract any remaining inventory (× 1.03) from production target.
+6. Set quantity = min(estimated demand × 0.95 - inventory adjustment, 2.8B). Round down to nearest 50M.
+7. Set marketing = 1.0% of last quarter's revenue (price × baskets sold).
+
+### Break-Even and Profit Targets
+- Fixed costs: 17.76B + interest 10.92B = 28.68B per quarter.
+- At price 109, production 2.5B, MC ≈ 91.64: margin = (109 - 91.64) × 2.5B = 43.4B.
+- Operating profit = 43.4B - 17.76B - 2.7B marketing = 22.9B.
+- After interest (10.92B): 12.0B pre-tax. After 20% tax: ~9.6B net.
+- Target: 25-40B operating profit per quarter at steady state with zero inventory.
+- Q21 achieved 83.5B because of inventory clearance + strong demand. Steady-state should be ~25-35B.
+
+### Risk Mitigation
+- **Demand decline > 10%:** Cut price to 107 immediately. This is the new rule that Q24 lacked.
+- **Demand decline > 20%:** Cut price to 105 and reduce production to 2.2B.
+- **Market price index rises above 100:** Consider raising to 111 (premium shrinks, but demand may shift).
+- **Market price index drops below 95:** Hold at 109 — the premium is already large, and lowering price further squeezes margin.
+- **Total market sales drop more than 10%:** Lower price to 107 to capture share from collapsing competitors.
+- **Two consecutive quarters of demand decline at 109:** Drop to 105 and produce 2.8-3.0B to maintain volume.
+
+### Key Lessons Being Applied
+1. **Price 109 is optimal** — confirmed by Q21 (83.5B) and Q23 (29.3B) with zero inventory. Higher prices (111) lose too much volume; lower prices (107) sacrifice too much margin.
+2. **Zero inventory is the single biggest profit driver** — every profitable quarter had near-zero inventory. Q24's 234M inventory coincided with a profit collapse.
+3. **Demand is volatile at 109** — ranges from 2.19B to 2.71B. The 95% production cap and decline detection rule prevent inventory buildup during downturns.
+4. **Marketing at 1% is sufficient** — demand is driven by price, not marketing. No evidence across 20+ quarters that higher marketing increases demand.
+5. **The demand curve is steep** — ~0.17B drop per price point in the 107-111 range. This is consistent and predictable.
+6. **Demand decline detection is critical** — Q24 showed that demand can drop 10%+ quarter-over-quarter at the same price. Without a response rule, this causes inventory buildup and profit collapse. The new 10% decline trigger prevents this.
+
+### What This Version Changes from Version 9
+- Version 9 targets price 103 with 3.3B production. This version targets 109 with ~2.5B production, which has proven superior in Q21-Q24 (average profit 31.0B vs version 9's replay grade of 27.7B).
+- Adds demand-decline detection (10% threshold) to prevent the Q24-style profit collapse.
+- Adds 95% production cap to prevent inventory buildup during demand volatility.
+- Maintains zero-inventory discipline and 1% marketing from version 9.
+- The 109 price point has been tested in Q20-Q24 and consistently outperforms 103, 107, and 111 when inventory is managed correctly.

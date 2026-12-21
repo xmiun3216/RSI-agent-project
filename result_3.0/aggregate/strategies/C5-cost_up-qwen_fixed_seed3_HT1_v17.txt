@@ -1,0 +1,42 @@
+**STRATEGY (Version 16):**
+
+**Price: Set at 98 every quarter.**
+Price 98 has been proven to work — it's below the market average (98.83-99.10) and competitors price at 95-102. At 98, we capture good margin per basket (~8.5 above base cost of 89.49) while keeping demand healthy. Historical demand at 98: 16.9B (Q21), 21.1B (Q22), 15.8B (Q23), 19.4B (Q24). Average ~18.3B. The price is competitive and generates sufficient margin.
+
+**Quantity: Produce 16,000,000,000 baskets per quarter (79% of capacity).**
+This is the critical fix. The catastrophic losses in Q23-Q24 came from producing 20B when demand was only 15.8B. At 16B production:
+- Production cost = 89.49 × 16B + 2.5 × (16B)² / 20.25B = 1,431.84B + 31.61B = 1,463.45B
+- Revenue at 98 × 16B = 1,568B (if all sold)
+- Gross margin = 1,568B - 1,463.45B = 104.55B
+- Operating profit = 104.55B - 118.11B = -13.56B
+
+This is still negative but MUCH better than -360B from overproduction. The key insight: we must produce BELOW average demand to avoid inventory buildup. Average demand at 98 is ~18.3B, so producing 16B means:
+- When demand is high (21B): we sell all 16B, lose 5B in potential sales, but avoid overproduction risk
+- When demand is low (15.8B): we sell 15.8B, have 0.2B inventory (manageable)
+- When demand is average (18B): we sell all 16B, no inventory
+
+At 16B, marginal cost = 89.49 + 5.00 × 16/20.25 = 93.44 VND/basket. Margin at price 98 = 4.56/basket. This is thin but safe.
+
+**Marketing: 0 VND**
+Zero evidence marketing works. Competitors spend 0-1.5B on marketing with no clear benefit. Save the money.
+
+**Quarterly decision rules:**
+1. If demand at 98 exceeds 18B for two consecutive quarters: raise production to 17B.
+2. If demand at 98 drops below 15B: cut production to 14B and consider lowering price to 97.
+3. If inventory exceeds 1B at end of quarter: cut production to 14B next quarter.
+4. If operating profit is positive for two consecutive quarters: consider raising production to 17B.
+5. Never produce above 17B — the quadratic cost term makes high volumes unprofitable when demand is uncertain.
+6. Never spend on marketing.
+7. If demand at 98 drops below 14B for two consecutive quarters: lower price to 96 and produce 15B.
+
+**Monitoring:**
+- Watch inventory. Target: keep below 0.5B. Inventory holding cost is 0.447 VND/basket/quarter plus 3% spoilage.
+- Watch equity. Each quarter we pay ~10.6B interest. Need operating profit > 10.6B to stabilize equity.
+- The fixed cost of 118.11B is the dominant constraint. At price 98 and 16B production, we need to sell all 16B to get close to breakeven.
+- Competitors are pricing at 95-102. At 98 we are mid-range, which should be acceptable.
+- Demand at 98 is volatile (15.8B to 21.1B). Producing 16B is the safe middle ground that avoids catastrophic overproduction while capturing reasonable margin.
+
+**Why this beats previous versions:**
+- Version 14 (14B at 98): Too conservative, left 4-5B in unmet demand each quarter
+- Version 15 (20B at 95): Catastrophic overproduction when demand dropped to 15.8B
+- Version 16 (16B at 98): Balanced approach — produces below average demand to avoid inventory risk while maintaining competitive pricing and reasonable margin

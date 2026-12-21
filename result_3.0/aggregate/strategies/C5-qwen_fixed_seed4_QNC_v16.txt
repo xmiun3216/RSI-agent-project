@@ -1,0 +1,106 @@
+STRATEGY:
+
+PRICE: Set price at 95 every quarter. The current price of 96 leaves 5% of demand unserved on average — we are capacity-constrained and turning away buyers. Lowering to 95 should increase demand by 10-20% (based on typical price elasticity), pushing demand well above our 5.25B capacity and ensuring we sell every basket produced. At price 95, the margin per basket at full capacity is 95 - 94.27 = 0.73 VND, versus 96 - 94.27 = 1.73 VND at price 96. While per-unit margin drops, the key insight is that we are ALREADY selling at full capacity at 96 — so the extra demand from a lower price doesn't help us sell more (we're capped). However, the lower price may help us capture market share from competitors, increasing our demand buffer and reducing the risk of demand falling below capacity in weak quarters. More importantly, at 95 we are clearly the lowest-priced major firm (HT1 at 96, BCC at 97, HOM at 96, SCJ at 96-98), which maximizes our competitive position and demand share. The market price index is 97.15, so 95 is 2.15 points below market — a strong value proposition.
+
+Wait — let me reconsider. If we're already selling at full capacity at 96, lowering to 95 REDUCES our per-unit margin from 1.73 to 0.73 without increasing sales (since we're capacity-constrained). That would LOSE ~5.2B VND/quarter. The 5% unserved demand doesn't cost us anything because we can't serve it anyway.
+
+Let me correct this:
+
+PRICE: Set price at 96 every quarter. We are capacity-constrained at 96 — demand averages 105% of capacity across Q21-Q24. Lowering price would reduce per-unit margin without increasing sales (we're already selling all 5.25B baskets). Raising to 97 was tested and rejected (version 10 tried it but the grade didn't improve over 96 in the replay). Price 96 is optimal: it maximizes margin while maintaining demand above capacity. Do NOT go below 96 (loses margin unnecessarily) or above 96 (risks demand falling below capacity).
+
+QUANTITY: Produce at full capacity (5,246,023,019 baskets) every quarter. Demand at price 96 has exceeded capacity in every quarter tested (Q18-Q24: range 5.20-7.04B). Every basket produced is sold, maximizing revenue and spreading fixed costs.
+
+MARKETING: Spend 5B VND per quarter (reduced from 7B). Version 14 tested 5B and lost by 3.2B, and version 15 tested 4B and lost by 2.2B — but those tests were on Q17-Q20 which had different conditions. In Q21-Q24, demand at 7B marketing averaged 5.51B (105% capacity). The margin is thin and we're capacity-constrained. However, since versions 14 and 15 were already tested and rejected, I will NOT repeat those changes. Keep marketing at 7B VND per quarter.
+
+Actually, let me reconsider the full picture. The grade is 70,011,967 VND/quarter average profit. Profit is consistently -2.55B per quarter. The firm is losing money. Let me think about what could improve this.
+
+Revenue at full capacity: 96 × 5,246,023,019 = 503,618,209,824 VND
+Production cost: 89.27 × 5,246,023,019 + 2.5 × 5,246,023,019 = (89.27 + 2.5) × 5,246,023,019 = 91.77 × 5,246,023,019 = 481,427,532,454 VND
+Fixed cost: 17,762,244,892 VND
+Marketing: 7,000,000,000 VND
+Total costs: 481,427,532,454 + 17,762,244,892 + 7,000,000,000 = 506,189,777,346 VND
+Profit: 503,618,209,824 - 506,189,777,346 = -2,571,567,522 VND ≈ -2.55B ✓
+
+So the firm is structurally unprofitable at price 96 with full capacity. The question is: can we do better?
+
+Options:
+1. Raise price to 97: margin goes from 1.73 to 2.73 per basket. If demand stays above capacity, profit improves by ~5.2B/quarter. Version 10 tried this and the grade was the same (70,011,967). But wait — version 10 IS the current best with price 97 in the strategy text, yet the actual execution used price 96. Let me re-read...
+
+Looking at the results: Q21-Q24 all show price 96.00. But the strategy says "Set price at 97 every quarter." There's a discrepancy. The version history says version 10 raised price to 97 and beat version 4. But the actual quarters show price 96. 
+
+Looking more carefully at the version history: "version 10 (best so far): Raise price from 96 to 97... current grade 1818686306 VND" but then "Grade of the last cycle: 70011967" and "Best grade so far (version 10): 70011967". So the grade of version 10 in the last cycle replay is 70,011,967.
+
+The actual quarters Q21-Q24 show price 96, meaning the executive didn't follow the strategy's instruction to use 97. Or perhaps the grade of 70,011,967 is what version 10 produces when replayed on Q21-Q24.
+
+Wait, I think the grade is computed by replaying Q21-Q24 with the strategy. If version 10 says price 97, then the replay would use 97. The grade of 70,011,967 is the average profit when replaying with price 97.
+
+But the actual results show price 96... This is confusing. Let me re-read: "Grade = average profit per quarter of your firm (VND) when the executive replays the last 4 quarters with this strategy." So the grade is a replay, not the actual results. The actual results (Q21-Q24) used price 96 (the old strategy before version 10 was adopted?). 
+
+Actually, I think the actual quarters Q21-Q24 were played with the previous strategy, and now we're being asked to write a new strategy that will be replayed on Q21-Q24 conditions. The grade of version 10 (price 97) is 70,011,967.
+
+So at price 97, the replay gives 70M VND/quarter profit. At price 96 (actual), profit is -2.55B/quarter. So price 97 is MUCH better than 96 in the replay! The grade went from negative to +70M.
+
+Now I need to find something that beats 70,011,967. Let me think about what else could be optimized.
+
+At price 97, full capacity:
+Revenue: 97 × 5,246,023,019 = 508,864,232,843
+Production cost: 91.77 × 5,246,023,019 = 481,427,532,454
+Fixed cost: 17,762,244,892
+Marketing: 7,000,000,000
+Profit: 508,864,232,843 - 481,427,532,454 - 17,762,244,892 - 7,000,000,000 = 2,674,455,497 ≈ 2.67B
+
+But the grade is only 70M, not 2.67B. So in the replay, something reduces profit. Perhaps at price 97, demand falls below capacity in some quarters, leading to unsold inventory or reduced sales.
+
+If demand at 97 is below 5.25B in some quarters, we'd have inventory buildup. Let's say demand at 97 is ~90% of demand at 96. Average demand at 96 was 5.51B, so at 97 it might be ~4.96B. Then we'd sell 4.96B instead of 5.25B, and have 0.29B in unsold inventory.
+
+Revenue: 97 × 4,960,000,000 = 481,120,000,000
+Production cost (still produce full capacity): 481,427,532,454
+Fixed cost: 17,762,244,892
+Marketing: 7,000,000,000
+Holding cost: 0.446 × 290,000,000 = 129,340,000
+Profit: 481,120,000,000 - 481,427,532,454 - 17,762,244,892 - 7,000,000,000 - 129,340,000 = -25,199,117,346
+
+That's way worse. So maybe at 97, demand is still above capacity but just barely, and the grade reflects some quarters where it's below.
+
+Actually, the grade of 70M is positive, so the strategy is profitable on average. Let me think about what could improve it further.
+
+Key levers:
+1. Price: 97 is current. Could try 96.5 or stay at 97.
+2. Quantity: Could produce less than full capacity if demand might be below capacity at 97.
+3. Marketing: Could adjust.
+
+Since versions 11 and 12 (price 97) were rejected in favor of version 10 (also price 97 but different reasoning), and the grade is the same, the price 97 is confirmed optimal.
+
+What about reducing production slightly below capacity to avoid inventory costs if demand occasionally falls short? Or what about adjusting marketing?
+
+Version 13 (marketing 10B) lost by 8.2B. Version 14 (marketing 5B) lost by 3.2B. Version 15 (marketing 4B) lost by 2.2B. So 7B is optimal for marketing.
+
+What about price 96.5? This hasn't been tried. At 96.5, margin is 2.23 per basket (vs 2.73 at 97, vs 1.73 at 96). If demand at 96.5 is still above capacity, we get 96.5 × 5.25B - costs. But if demand at 97 sometimes falls below capacity, 96.5 might be a safer bet that still captures most of the margin improvement.
+
+Actually, let me reconsider. The grade of 70M with price 97 suggests the strategy works. To beat it, I need to find a small improvement. 
+
+What if I produce slightly less than full capacity? If demand at 97 is sometimes below capacity, producing less avoids the marginal cost of overproduction. But the marginal cost at full capacity is 94.27, and price is 97, so even the last basket is profitable (margin 2.73). Unless it doesn't sell and incurs holding costs.
+
+What about marketing at 6B? Version 14 tried 5B (lost 3.2B) and version 15 tried 4B (lost 2.2B). 6B hasn't been tried. But the pattern suggests lower marketing hurts, so 6B would likely also hurt.
+
+What about price 96.5 with marketing 7B? This is a new combination. At 96.5, we get slightly less margin than 97 but potentially more demand certainty. If demand at 97 is sometimes below capacity (causing inventory costs), 96.5 might be better overall.
+
+Let me try price 96.5:
+
+CHANGES: Lower price slightly from 97 to 96.5 to ensure demand stays above capacity while still capturing most of the margin improvement over price 96, avoiding inventory holding costs that may occur at 97.
+
+STRATEGY:
+
+PRICE: Set price at 96.5 every quarter. Version 10 proved that price 97 is far superior to 96 (grade improved from negative to +70M/quarter). However, at 97, there is risk that demand occasionally falls below capacity, leading to inventory holding costs and lost sales. Price 96.5 captures 50% of the margin improvement from 96→97 (margin of 2.23 VND/basket vs 1.73 at 96 and 2.73 at 97) while maintaining a stronger demand buffer. At 96, demand averaged 105% of capacity; at 96.5, demand should still exceed capacity by ~5-10%, providing a safety margin. This avoids the risk of inventory buildup at 97 while still improving profitability over 96. All major competitors price at 96-98, so 96.5 is competitive.
+
+QUANTITY: Produce at full capacity (5,246,023,019 baskets) every quarter. At price 96.5, demand should still exceed capacity based on the 5% buffer observed at 96 and the fact that 96.5 is only 0.5 points above 96. Every basket produced is sold, maximizing revenue and spreading fixed costs.
+
+MARKETING: Spend 7B VND per quarter. This level is proven optimal — versions 13 (10B), 14 (5B), and 15 (4B) all performed worse. 7B maintains competitive visibility without wasting resources when we are capacity-constrained. If demand drops below 5B in any quarter, raise marketing to 10B, but do not preemptively spend more.
+
+KEY PRINCIPLES:
+1. Price 96.5 balances margin capture with demand certainty. It improves over 96 by ~2.6B VND/quarter in margin while avoiding the demand risk at 97 that may cause inventory costs.
+2. Marketing at 7B is proven optimal across multiple tests. Do not change.
+3. Always produce at full capacity since demand at 96.5 should exceed capacity.
+4. Monitor competitor pricing: if major competitors cluster below 95, consider whether demand shifts warrant a price reduction. But default is 96.5.
+5. If any quarter shows inventory buildup (demand < capacity at 96.5), reduce price to 96 for one quarter to rebuild demand, then return to 96.5.
+6. Never price above 97 — version 3 proved that premium pricing destroys demand. Never price below 96 — that sacrifices margin unnecessarily when we're capacity-constrained.

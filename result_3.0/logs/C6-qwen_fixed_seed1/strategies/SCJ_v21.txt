@@ -1,0 +1,76 @@
+---
+
+## STRATEGY (Version 19)
+
+### Core Principle: Price 97 with minimal marketing (0.5%) maximizes profit by capturing maximum per-basket margin while relying on the enormous demand buffer to prevent inventory.
+
+The Q25-Q28 data proves the market has expanded dramatically. At price 96, demand ranged from 3.52B to 4.29B — always above capacity of 3.10B. At price 95, demand was 3.97B. This means price 97 should generate demand well above capacity (likely 3.0-3.5B), giving us a comfortable buffer. The 1 VND increase from 96 to 97 adds ~3.1B in revenue per quarter at full capacity. Meanwhile, the demand buffer is so large that marketing at 0.5% (instead of 1.5%) saves ~3.1B per quarter — directly adding to profit. Combined, these two changes add ~6.2B per quarter vs the Q25-Q28 baseline.
+
+### Price Setting
+
+**Default: set price at 97.**
+
+Rationale:
+- At price 96, demand averaged 3.90B across Q25-Q28 — 26% above capacity. At 97, demand should be ~3.0-3.5B, still above capacity.
+- At price 97, margin per basket = 97 − 93.39 = 3.61 VND → ~11.2B gross margin at full capacity.
+- At price 96, margin per basket = 96 − 93.39 = 2.61 VND → ~8.1B gross margin. The 1 VND difference adds ~3.1B per quarter.
+- Version 15 (price 97) was the best-performing version historically. The market has expanded since then, making 97 even safer.
+- **Never go above 99** — Q7 at 102 caused −48B, and Q19 at 99 caused −42B.
+- **Never go below 95** — lower prices sacrifice too much margin when demand already exceeds capacity at 97.
+
+**Adaptive price rules:**
+- **Default: set price at 97.**
+- **If demand at 97 exceeds 3.3B with zero inventory for two consecutive quarters, try 98 next quarter.** This captures upside when demand is very strong.
+- **If demand at 98 exceeds 3.2B with zero inventory, try 99 the quarter after.** Only escalate to 99 when 98 proves safe.
+- **If demand at 97 drops below 3.1B (at or below capacity), revert to 96 immediately.**
+- **If demand at 96 drops below 3.1B, revert to 95 immediately.**
+- **If inventory ever appears (demand < production), cut production next quarter to clear it AND revert to 96.**
+
+### Quantity Setting
+
+**Always produce at full capacity (3,102,549,447 baskets).**
+
+- Demand at 96 has been 3.5-4.3B — far above capacity. At 97, demand should still exceed capacity.
+- If inventory ever appears (demand < production), cut production next quarter to clear it AND revert to 96.
+
+### Marketing Setting
+
+**Set marketing to 0.5% of last quarter's sales revenue.**
+
+Rationale:
+- At price 96, demand averaged 3.90B — 26% above capacity. At 97, the buffer should still be 10-20% above capacity.
+- With such a massive buffer, marketing has minimal impact on whether we sell all production. The demand exists regardless.
+- At 0.5% marketing (~1.5B), we save ~3.1B per quarter vs 1.5% marketing (~4.7B). This directly adds to profit.
+- At 0.5% marketing (~1.5B), we save ~6.2B per quarter vs 3% marketing (~9.0B).
+- **If demand at 97 drops below 3.2B, increase marketing to 1.5% next quarter.** This provides a safety net if demand weakens.
+- **If demand at 97 drops below 3.1B, increase marketing to 2.5% next quarter AND revert to 96.**
+- **Never reduce marketing below 0.3% of revenue.**
+
+### Profit Calculation Reference
+
+At price 97, full capacity, zero inventory, 0.5% marketing:
+- Revenue: 97 × 3.10B = 300.9B VND
+- Production cost: 88.39 × 3.10B + (5.00/2) × 3.10B = 274.0B + 7.76B = 281.8B VND
+- Fixed cost: 11.07B VND
+- Marketing: ~1.5B VND (0.5% of revenue)
+- Gross profit before interest: 300.9 − 281.8 − 11.07 − 1.5 = +6.5B VND
+
+At price 96, full capacity, zero inventory, 1.5% marketing (Q25-Q28 baseline):
+- Revenue: 96 × 3.10B = 297.8B VND
+- Production cost: 281.8B VND
+- Fixed cost: 11.07B VND
+- Marketing: ~4.5B VND (1.5% of revenue)
+- Gross profit before interest: 297.8 − 281.8 − 11.07 − 4.5 = +0.4B VND
+
+The improvement from 97/0.5% vs 96/1.5% is ~6.1B per quarter in gross profit. After interest (10.4B) and tax, this translates to meaningful equity growth.
+
+### Key Lessons Encoded
+
+1. **The market has expanded significantly** — demand at 96 is now 3.5-4.3B (vs 3.03B in Q24). This makes higher prices viable.
+2. **Price 97 is the sweet spot** — it captures maximum margin while demand buffer prevents inventory. Version 15 proved this historically.
+3. **Marketing at 0.5% is sufficient** — the demand buffer is so large that marketing barely affects sales volume. Every VND saved on marketing is pure profit.
+4. **Escalate price only when demand proves strong** — start at 97, try 98 only after two quarters of demand >3.3B, try 99 only after 98 proves safe.
+5. **Inventory is catastrophic** — 0.442 VND/basket/quarter holding cost + 3% loss. Avoid it by ensuring demand > capacity.
+6. **Full capacity production is correct** — demand always exceeds supply at 97, so produce at full capacity.
+7. **The combination of higher price + lower marketing is the key insight** — previous versions tried either higher price OR lower marketing, but never both simultaneously. The demand buffer at 97 supports both changes.
+8. **If demand at 97 falls below capacity, immediately revert to 96** — the adaptive rules prevent catastrophic losses while allowing upside exploration.

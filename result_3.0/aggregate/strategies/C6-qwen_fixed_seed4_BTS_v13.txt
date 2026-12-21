@@ -1,0 +1,87 @@
+---
+
+**STRATEGY (Version 13)**
+
+**Price:**
+Set default price at 99. The evidence from Q17-Q20 is clear:
+- Q17 at 98: profit +52.2B (but this benefited from clearing inventory from Q16)
+- Q18 at 99: profit +9.86B, zero inventory, demand 7.32B exceeded production
+- Q19 at 100: profit +5.9B, zero inventory, demand 7.36B exceeded production
+- Q20 at 100: profit +8.2B, but produced full capacity (7.31B) which raised costs
+
+At 99 with 90% capacity: margin per basket ≈ 99 - 92.61 = 6.39 VND. Revenue from 6.575B sold = 651B. Production cost = 609B. Gross margin = 42B. Fixed cost 37.6B + marketing 5B = 42.6B overhead. This is approximately breakeven to slightly positive on operating profit, but interest and tax are manageable.
+
+At 100 with 90% capacity: margin per basket ≈ 100 - 92.61 = 7.39 VND. Revenue = 657.5B. Production cost = 609B. Gross margin = 48.5B. Overhead 42.6B → operating profit +5.9B. This is better than 99.
+
+However, Q16 showed demand at 100 can collapse to 6.37B. Q19 showed demand at 100 was 7.36B. The difference may be related to market conditions or the Q16 anomaly. To be safe, default at 99 and raise to 100 only when demand has been consistently above 7B at 99.
+
+Rules:
+- Default price: 99.
+- If ending inventory = 0 AND last quarter demand exceeded production by more than 500M: raise price to 100.
+- If ending inventory > 0: cut price to 97 (floor 96).
+- If ending inventory > 1.5B: cut price to 96.
+- If demand drops below 6.5B at price 99 for two consecutive quarters: cut price to 97.
+- Absolute ceiling: 100. Absolute floor: 96.
+
+**Quantity:**
+Produce at 90% capacity (6,575,036,468 baskets) as the default. This is the single most important lesson from Q17-Q20:
+
+- Q17 at 80% capacity (5.84B): profit +52.2B — excellent, but this was a recovery quarter clearing inventory.
+- Q18 at 90% capacity (6.575B): profit +9.86B — solid, zero inventory.
+- Q19 at 90% capacity (6.575B): profit +5.9B — positive, zero inventory.
+- Q20 at FULL capacity (7.31B): profit +8.2B — despite selling 7.29B baskets, the higher production cost at full capacity (avg 95.36/basket) ate into margins. Revenue was 729B but production cost was 697B, leaving only 32B gross margin vs 42.6B overhead = -10.6B operating loss. The +8.2B profit came from inventory clearance effects, not sustainable operations.
+
+The math is clear: at 90% capacity, avg cost = 92.61/basket. At full capacity, avg cost = 95.36/basket. The 2.75 VND/basket difference × 7.31B = 20.1B extra cost at full capacity. Even if we sell 730M more baskets at price 100 (73B extra revenue), the net gain is only 73B - 20.1B = 52.9B extra gross margin, but we also pay 37.6B fixed + 5B marketing = 42.6B overhead regardless. So full capacity adds 52.9B - 0 = 52.9B to gross margin, but the overhead is the same. Wait — let me recalculate:
+
+At 90% capacity, price 100: revenue 657.5B, cost 609B, gross 48.5B, overhead 42.6B → +5.9B operating.
+At full capacity, price 100: revenue 730.6B, cost 697B, gross 33.6B, overhead 42.6B → -9.0B operating.
+
+Full capacity is WORSE because the marginal cost of the last 730M baskets (at ~95.36 VND) exceeds the price of 100 by a small amount, and the average cost rises significantly. The extra revenue from selling 730M more baskets (73B) is more than offset by the extra production cost (88B for 730M baskets at ~95.36 avg incremental cost... actually the incremental cost of the last basket at full capacity is 95.36, and the average cost of all 7.31B is 95.36).
+
+Let me be precise: at full capacity, total production cost = 90.36 × 7.31B + 2.5 × 7.31B = 660.5B + 18.3B = 678.8B. Wait, the formula is 90.36 × q + (5.00/2) × q²/K. At q = K: cost = 90.36K + 2.5K = 92.86K. At q = 0.9K: cost = 90.36 × 0.9K + 2.5 × 0.81K = 81.32K + 2.025K = 83.35K. Per basket: 92.86 at full vs 92.61 at 90%.
+
+Actually at full capacity: total cost = 92.86 × 7.31B = 678.8B. Revenue at 100 = 731B. Gross margin = 52.2B. Overhead = 42.6B. Operating profit = +9.6B.
+
+At 90% capacity: total cost = 92.61 × 6.575B = 608.9B. Revenue at 100 = 657.5B. Gross margin = 48.6B. Overhead = 42.6B. Operating profit = +6.0B.
+
+So full capacity at price 100 gives +9.6B vs 90% capacity giving +6.0B. Full capacity IS better IF we sell all production. The Q20 result of +8.2B (vs expected +9.6B) was close, with the small gap due to 13M unsold inventory.
+
+BUT: the risk is that demand drops below 7.31B at full capacity, creating inventory. Q16 showed demand can drop to 6.37B. At 90% capacity, even if demand drops to 6.5B, we only have 75M unsold — negligible. At full capacity, if demand drops to 6.5B, we have 810M unsold — massive holding costs and spoilage.
+
+The expected value calculation:
+- Full capacity: 70% chance demand > 7.3B (profit +9.6B), 30% chance demand < 7.3B (profit maybe -20B due to inventory). Expected = 0.7 × 9.6 + 0.3 × (-20) = 6.72 - 6 = +0.72B.
+- 90% capacity: 95% chance demand > 6.575B (profit +6B), 5% chance demand < 6.575B (profit maybe +2B with small inventory). Expected = 0.95 × 6 + 0.05 × 2 = 5.8B.
+
+90% capacity has higher expected value due to lower risk. Stick with 90% capacity as default.
+
+Rules:
+- Default: 90% capacity (6,575,036,468 baskets).
+- If inventory = 0 AND last quarter demand > 7.3B AND the quarter before that also had demand > 7.3B: produce full capacity (7,305,596,075). This requires TWO consecutive quarters of demand exceeding full capacity before risking full production.
+- If inventory > 2B: produce 80% capacity (5,844,476,860).
+- Never produce below 80% capacity unless inventory > 5B AND demand < 5B for two consecutive quarters.
+
+**Marketing:**
+Spend 5,000,000,000 VND per quarter. This level has consistently supported demand above 7B at prices 98-100 in Q17-Q20. Keep at 5B unless demand drops below 6B for two consecutive quarters at price ≤ 99, in which case test 7B. Never exceed 8B.
+
+**Quarterly Decision Rules (in priority order):**
+
+1. **Inventory emergency rule:** If ending inventory > 1.5B, cut price to 96 immediately. If ending inventory > 0 but ≤ 1.5B, cut price to 97. Holding cost at 1.5B inventory = 0.68B/quarter + 45M baskets lost to spoilage.
+
+2. **Price adjustment rule:** Default price 99. If inventory = 0 AND demand exceeded production by >500M for TWO consecutive quarters: raise to 100. If inventory > 0: do NOT raise price. If demand < 6.5B at price 99 for two consecutive quarters: cut to 97.
+
+3. **Production rule:** Default 90% capacity (6,575,036,468). Produce full capacity (7,305,596,075) ONLY if inventory = 0 AND demand > 7.3B for the last TWO consecutive quarters. If inventory > 2B: produce 80% capacity (5,844,476,860).
+
+4. **Marketing rule:** Default 5B. If demand < 6B for two consecutive quarters at price ≤ 99, increase to 7B. Never exceed 8B.
+
+5. **Never produce below 80% capacity** unless inventory exceeds 5B AND demand has been below 5B for two consecutive quarters.
+
+**Key Principles:**
+- The fundamental insight from Q17-Q20: at price 99-100 with 90% capacity, demand consistently exceeds production (7.1-7.4B demand vs 6.575B produced). We are capacity-constrained and should maximize margin per basket.
+- At price 100 with 90% capacity: operating profit ≈ +5.9B per quarter (confirmed by Q19).
+- At price 99 with 90% capacity: operating profit ≈ breakeven to slightly positive.
+- Full capacity production is risky: the Q20 experiment showed it barely improved profit (+8.2B vs +5.9B) while creating inventory risk. The marginal baskets cost 95.36 VND each, leaving only 4.64 VND margin at price 100.
+- The Q16 disaster (-67B) proved that overproduction at full capacity when demand drops is catastrophic. Never repeat this.
+- Interest (16.2B) and tax (20% of positive profit after interest) are unavoidable. They are manageable when the firm is profitable.
+- The target is consistent positive profit of 5-15B per quarter through pricing at 99-100 with controlled production at 90% capacity.
+- Do NOT produce at full capacity unless demand has exceeded 7.3B for TWO consecutive quarters AND inventory is zero. The risk of inventory buildup far outweighs the marginal profit gain.
+- Price 100 is the ceiling. Do not go above 100. The Q16 collapse at 100 (demand 6.37B) shows that 100 is already at the edge of demand tolerance.

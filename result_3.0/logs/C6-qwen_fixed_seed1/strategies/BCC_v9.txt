@@ -1,0 +1,29 @@
+---
+
+**STRATEGY**
+
+**Price:** Set price at 93. This is deliberately below the range tested in the last cycle (94–97) because the evidence shows demand is extremely volatile and unpredictable quarter-to-quarter (ranging from 8.7B to 12.1B at prices 96–97). At 93, the contribution margin over marginal cost (~92.5 VND at 9.2B production) is thin (~0.5 VND), but the critical advantage is that demand at 93 will almost certainly exceed 9.2B — likely 11–13B based on the observed pattern where each 1-point price reduction adds ~1–2B demand. This guarantees we sell everything we produce plus draw down inventory, generating revenue that covers fixed costs through sheer volume. The market price index is ~98, so at price 93 we are 5 points below market — a strong competitive position that should attract maximum demand.
+
+**Quantity:** Produce 9,200,000,000 baskets per quarter (approximately 90.5% of capacity). This is deliberately below the 9.5B used in version 1 because:
+- At 9.2B production, marginal cost is approximately 92.46 VND per basket (87.95 + 5.00 × 9.2/10.16).
+- Producing less reduces total production cost by ~27.5B per quarter compared to full capacity, while the revenue lost from not producing the extra 0.96B baskets is offset by the fact that those baskets would likely go to inventory anyway in low-demand quarters.
+- The lower production level means even if demand drops to 9.5B, we still sell everything produced without building inventory.
+- If demand exceeds 10B, we can draw from inventory built in prior quarters.
+
+**Inventory management:** 
+- If end-of-quarter inventory exceeds 500M baskets, reduce next quarter's production to 8.5B.
+- If end-of-quarter inventory is below 200M and demand exceeds production by more than 1B, increase production to 9.5B next quarter.
+- Never produce above 9.5B unless inventory is zero AND demand in the prior quarter exceeded 11B.
+
+**Marketing:** Maintain zero marketing spend. The cost of marketing (up to 3% of revenue ≈ 2.5B VND) would not generate enough additional demand to justify itself given the thin margins at price 93. Revisit only if demand drops below 8B for two consecutive quarters at price 93.
+
+**Price adjustment rules:**
+- If demand at 93 exceeds 12B (far above production), raise price to 94 next quarter.
+- If demand at 93 drops below 9.5B, lower price to 91 next quarter.
+- If profit is positive for two consecutive quarters at 93, try raising to 94.
+- If profit is negative for two consecutive quarters at 93, lower to 91 and reduce production to 8.8B.
+
+**Rationale for this approach vs. version 1:**
+Version 1 set price at 98 and produced 9.5B. In the last cycle, this approach led to catastrophic losses when demand collapsed (Q12: demand 8.7B at price 97, inventory 1.28B, loss -128B). The problem with version 1 is that at price 97–98, demand is highly uncertain — it can be anywhere from 8B to 12B. When demand is low, we're stuck with massive inventory losses. By pricing at 93, we create a demand floor that is reliably above our production level, ensuring we never accumulate inventory. The trade-off is thinner per-unit margins, but the elimination of inventory risk (holding costs + 3% loss + forced production cost on unsold goods) more than compensates. At 93 with 9.2B production and 11B+ demand, we sell 9.2B+ baskets at ~0.5 VND margin plus benefit from inventory drawdown revenue, generating enough total revenue to cover the 70.8B fixed cost when combined with inventory sales.
+
+**Key insight:** The biggest profit killer in this simulation is not thin margins — it is excess inventory. Q12 lost 128B primarily because 1.28B baskets sat in inventory (holding cost ~560M + 3% loss ~38M baskets × 92.46 VND cost = ~3.5B in lost production value) while fixed costs of 70.8B and interest of 8.0B were paid against only 8.9B in sales. By ensuring demand always exceeds production, we convert every basket produced into revenue in the same quarter or the next, eliminating the inventory penalty entirely.

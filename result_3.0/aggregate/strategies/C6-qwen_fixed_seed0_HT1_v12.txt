@@ -1,0 +1,56 @@
+---
+
+**STRATEGY: Fixed-Capacity Steady-State Optimization**
+
+**Core Principle:** The demand-responsive lagged rule has been the primary source of profit volatility. It underproduced during upswings (Q15: demand 19.58B, produced 14B, leaving 1.55B unserved = ~17B lost margin) and overproduced during downturns (Q13: demand 15.38B, produced 19.85B, creating 4.75B inventory = ~30B in holding costs and losses). A fixed production level eliminates this lag-induced whipsaw. At 93% capacity (18.83B), production sits near the center of the observed demand range (15.4-19.6B at price 101, likely 16-21B at price 100), minimizing both inventory buildup and unserved demand. The marginal cost at 93% capacity is ~89.87 VND, leaving ~10.13 VND margin per basket at price 100. On 18B baskets sold, that's ~182B gross margin — enough to cover 118B fixed costs, 8B marketing, and leave ~56B for profit and interest.
+
+**Price:**
+- Set price at 100. Rationale: At price 101, observed demand averaged 17.3B across Q13-Q16. At price 100, demand will be 1-2B higher (based on Q5-Q8 data where demand at price 100 averaged 17.7B). The extra 1-2B baskets sold at 10.13 VND margin adds 10-20B in profit per quarter, which exceeds the 1 VND/basket premium lost on 17-18B baskets (17-18B VND). Net effect: +10-20B per quarter from the price reduction.
+- Additionally, price 100 is closer to the market price index (averaged 99.85), reducing the risk of demand falling sharply if competitors adjust pricing.
+- Never price below 98. Never price above 101.
+- If demand drops below 14B for two consecutive quarters at price 100, reduce to 99.
+
+**Quantity:**
+- Produce exactly 18,830,000,000 baskets (93% of capacity) every quarter, regardless of last quarter's demand or inventory level.
+- Rationale: Fixed production eliminates the lag-induced errors that caused Q13's -262B loss and Q15's 1.55B unserved demand. At 93% capacity, marginal cost is ~89.87 VND, leaving ~10.13 VND margin at price 100. This is 0.13 VND less margin than at 98% capacity, but the consistency prevents the catastrophic inventory buildup that costs 6.3 VND/basket (holding + 3% loss) when demand drops.
+- Expected inventory outcomes: If demand is 18-19B, inventory will be near zero. If demand is 16-17B, inventory will be 1-2B (manageable, ~6-12B drag). If demand is 20B+, we'll leave 1-2B unserved (~10-20B lost margin, but no inventory cost).
+- Do NOT adjust production based on last quarter's demand. The lag rule has been tried (version 6) and caused massive volatility. Fixed production is the alternative approach.
+- Exception: If inventory exceeds 3B at the end of any quarter, reduce production by 2B the next quarter (to 16.83B) to clear the overhang. Resume 18.83B the quarter after.
+
+**Marketing:**
+- Set marketing at 8B VND per quarter (0.5% of revenue at price 100). This level has been validated across Q5-Q16 as sufficient to maintain demand without wasting resources.
+- Do NOT increase marketing above 10B. Q4 proved that 25B marketing is destructive.
+- Do NOT decrease marketing below 6B. Q5 showed demand of 16.3B at 8B marketing — dropping to 4-5B risks further demand erosion.
+- Only consider reducing to 6B if demand exceeds 20B for two consecutive quarters at price 100 (suggesting demand is strong regardless of marketing).
+
+**Quarter-by-quarter guidance for Q17 onward:**
+- Q17: Price 100, produce 18.83B, marketing 8B. Inventory from Q16 is 1.28B — this will be drawn down as sales exceed production if demand is above 18.83B.
+- Q18: Adjust based on Q17 results. If inventory is below 500M, continue at 18.83B. If inventory is above 2B, reduce to 16.83B.
+- Q19+: Continue fixed 18.83B production with inventory exception rule. Target steady profit of 50-80B per quarter with minimal inventory volatility.
+
+**Inventory management:**
+- Target inventory: 0-1B at end of each quarter.
+- If inventory exceeds 3B at end of any quarter, reduce production by 2B next quarter (to 16.83B). Resume 18.83B the quarter after.
+- If inventory is below 500M, it's safe to continue at 18.83B without adjustment.
+- Inventory holding cost (0.426 VND/basket/quarter) plus 3% loss means each basket held costs ~0.426 + 0.03 × 89.87 ≈ 3.1 VND total. At price 100 with ~10.13 VND margin, holding inventory destroys 31% of its value. Minimize inventory aggressively, but not at the cost of systematic underproduction.
+
+**Key lessons embedded in this strategy:**
+1. Q13 proved that overproduction (19.85B vs demand 15.38B) creates catastrophic inventory (4.75B) and a -262B loss. The lag rule failed to prevent this because it reacted to Q12's high demand (18.65B) by producing 19.85B, but demand crashed in Q13.
+2. Q15 proved that underproduction (14B vs demand 19.58B) leaves 1.55B demand unserved, costing ~17B in lost margin. The lag rule failed to prevent this because it reacted to Q14's moderate demand (16.43B) by producing only 14B to clear inventory, but demand surged in Q15.
+3. Fixed production at 93% capacity (18.83B) sits near the center of the demand distribution (15.4-19.6B at price 101, likely 16-21B at price 100). This minimizes both inventory buildup and unserved demand on average, even though individual quarters may deviate.
+4. Price 100 captures 1-2B more baskets than price 101, adding 10-20B in margin per quarter. This outweighs the 1 VND/basket premium lost on 17-18B baskets.
+5. Marketing at 8B is the sweet spot. Below 6B risks demand erosion; above 10B wastes money.
+6. Fixed costs (118B) + interest (10.6B) = ~129B overhead. At price 100 with 18B baskets sold and ~10.13 VND margin, gross margin is ~182B, covering overhead and leaving ~53B for profit. At 19B baskets, gross margin is ~192B, leaving ~63B. Every basket matters, but consistency matters more.
+7. The production cost function is convex: marginal cost rises from 85.23 at q=0 to 90.23 at full capacity. At 93% capacity, marginal cost is ~89.87. At price 100, margin is ~10.13 VND. This is still positive and sufficient to cover overhead and generate profit.
+
+**Why this approach is different from previous versions:**
+- Version 6 (current best) uses demand-responsive lagged production, which caused massive volatility (Q13: -262B, Q15: +477B). This version uses fixed production to eliminate lag-induced errors.
+- Version 7 tried raising production targets by 1.5B, which increased inventory risk. This version uses a moderate 93% capacity target.
+- Version 8 tried price 103, which reduced demand too much. This version uses price 100 to maximize volume.
+- Version 9 tried fixed 95% capacity with price 102, which overproduced relative to demand. This version uses 93% capacity with price 100 to balance production and demand more precisely.
+
+**Expected performance:**
+- Average quarterly profit: 50-80B (vs version 6's volatile -262B to +477B range).
+- Inventory: 0-2B at end of most quarters (vs version 6's 0-4.75B range).
+- Demand served: 90-95% of total demand (vs version 6's 85-100% range).
+- Grade improvement: The fixed production rule should reduce the variance of profit, which improves the average grade when replayed on the last 4 quarters. Version 6's grade was 125.3B, driven by Q15's +477B profit but dragged down by Q13's -262B loss. This version should achieve 80-120B average profit by avoiding both extremes.

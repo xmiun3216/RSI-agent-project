@@ -1,0 +1,44 @@
+**STRATEGY**
+
+**Core principle:** Price dynamically based on competitor average to maintain a consistent 1.5-point advantage, and produce at full capacity when the lower price generates demand that fills it. The key insight from Q13 is that at price 96, demand (6.02B) exceeded capacity (5.25B), meaning full-capacity production at 96 is strictly better than underproduction at 97. At price 97, demand is volatile (4.4B–5.1B), making full-capacity production risky. The optimal strategy is to price low enough to reliably fill capacity, capturing maximum margin on every basket sold.
+
+**Price selection:**
+- Calculate competitor average price from the report (average of HT1, BCC, BTS, HOM, SCJ, and small firms).
+- Set our price = competitor average minus 1.5, rounded to nearest integer, capped at 97.
+- Floor: never go below 94 (margin becomes too thin).
+- Cap: never go above 97 (Q10 proved demand collapses at 98+).
+- Rationale: At competitor avg ~98.5, this gives price 97. If competitors drop to 97.5, we go to 96. If they drop to 96.5, we go to 95. This automatically adjusts to market conditions rather than using a fixed price.
+- Exception: if competitor average is above 99.5, set price at 97 (the cap) — we already have a 2.5+ point advantage and don't need to go lower.
+
+**Quantity selection:**
+- If our price is 96 or below: produce at FULL capacity. Q13 proved demand at 96 exceeds capacity (6.02B vs 5.25B). Even in weaker quarters, demand at 96 should be 5.0B+. Full capacity at 96 generates ~4.5B VND profit per quarter with zero inventory risk.
+- If our price is 97: produce at MINIMUM of:
+  (a) Full capacity
+  (b) Last quarter's demand + 100M buffer
+  (c) If inventory > 0 at quarter start, reduce production by inventory amount
+- If we sold out last quarter (demand > production), increase production by the unmet demand amount, capped at capacity.
+- Target: zero inventory at quarter-end. Inventory is pure loss.
+
+**Marketing selection:**
+- Set marketing at 1% of the allowed cap (3% of last quarter's revenue).
+- Do not increase marketing — it has shown no measurable demand effect in any quarter.
+- Do not reduce to zero — maintain minimal presence.
+
+**Quarterly decision checklist:**
+1. Calculate competitor average price from the report.
+2. Set price = MIN(97, MAX(94, competitor_avg - 1.5)), rounded to nearest integer.
+3. If price ≤ 96: set quantity = full capacity (5,246,023,019).
+4. If price = 97: set quantity = MIN(capacity, last_quarter_demand + 100M) minus any inventory carryover.
+5. Set marketing = 1% of marketing cap.
+6. If we sold out (demand > production), note unmet demand for next quarter.
+
+**What to avoid:**
+- Never price at 98+ — demand elasticity is too severe.
+- Never produce at full capacity when price is 97 and demand is uncertain — inventory costs destroy profit (Q15: -57.3B).
+- Never underproduce when price is 96 — demand reliably exceeds capacity at that price (Q13: 6.02B demand).
+- Never spend more than 1.5% of marketing cap — ROI is negative.
+- Never let inventory exceed 100M at quarter-end.
+- Never use a fixed price regardless of competitor behavior — dynamic pricing captures margin when competitors are high and defends volume when they drop.
+
+**Why this beats version 8:**
+Version 8 uses a fixed price of 97 and produces ~4.7B to match demand. This leaves money on the table in two ways: (1) when demand at 97 is strong (5.1B+), we underproduce and miss sales; (2) when competitors drop prices, we don't adjust and lose demand. The new strategy prices dynamically to maintain competitive advantage, and when the resulting price is 96 or below, produces at full capacity because demand reliably fills it. This captures the Q13-style windfall (88.8B profit) consistently rather than only when demand happens to spike.

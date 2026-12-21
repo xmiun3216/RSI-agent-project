@@ -1,0 +1,39 @@
+STRATEGY:
+
+1. **Price**: Always set price to 102. Q22 proved demand at 102 is 9.38B — far above our previous estimate of 7.0B. At price 105, demand is only 6.2-6.3B (confirmed Q19, Q23, Q24). The 3-point price premium at 105 does NOT compensate for losing 3B+ in volume. Margin at 102 is ~14.05 VND/basket (102 - 87.95 avg cost). On 8.5B sold: gross margin = 8.5B × 14.05 = 119.4B. After fixed (70.8B) + marketing (5B) = 43.6B profit. At 105 with 6.2B sold: margin ~17.05 × 6.2B = 105.7B, after fixed+marketing = 29.9B. Price 102 is clearly superior.
+
+2. **Quantity**: Produce 8.5B baskets at price 102. This is well within demand of 9.38B, ensuring zero inventory buildup. Cost on 8.5B = 87.95×8.5B + 2.5×72.25B²/10.16B = 747.6B + 17.8B = 765.4B. Revenue = 102×8.5B = 867B. Gross margin = 101.6B. After fixed+marketing = 25.8B. Wait — let me recalculate more carefully.
+
+   Cost formula: 87.95×q + 2.5×q²/K where K = 10.165B.
+   At q = 8.5B: 87.95×8.5B + 2.5×(8.5B)²/10.165B = 747.575B + 2.5×72.25B²/10.165B = 747.575B + 17.78B = 765.35B.
+   Revenue at 102×8.5B = 867B. Gross margin = 101.65B. After fixed (70.83B) + marketing (5B) = 25.82B.
+
+   At q = 9.0B: 87.95×9B + 2.5×81B²/10.165B = 791.55B + 19.92B = 811.47B. Revenue = 102×9B = 918B. Gross margin = 106.53B. After fixed+marketing = 30.7B.
+
+   At q = 9.3B: 87.95×9.3B + 2.5×86.49B²/10.165B = 817.94B + 21.27B = 839.21B. Revenue = 102×9.3B = 948.6B. Gross margin = 109.39B. After fixed+marketing = 33.56B.
+
+   **Optimal production**: 9.0B at price 102. This captures most of the 9.38B demand while keeping marginal cost manageable. Marginal cost at 9B = 87.95 + 5×9B/10.165B = 87.95 + 4.43 = 92.38 VND, well below price of 102. Every additional basket sold adds ~9.6 VND profit.
+
+   **Production rule**: Produce 9.0B at price 102. Never exceed 9.3B (demand was 9.38B in Q22, but demand varies). If inventory > 200M at start of quarter, reduce production to 8.5B.
+
+3. **Marketing**: Set marketing to 5,000,000,000 VND. Q23 proved that spending 21.4B on marketing at price 105 yielded the same demand (6.22B) as 5B marketing in Q19 (6.24B). Marketing does NOT meaningfully boost demand. The extra 16.4B spent in Q23 was pure waste, contributing directly to Q23's -7.4B loss. Always use 5B marketing.
+
+4. **Inventory Management**:
+   - If inventory = 0 at start: Price 102, produce 9.0B, marketing 5B.
+   - If inventory 1-300M: Price 102, produce 8.5B, marketing 5B.
+   - If inventory > 300M: Price 102, produce 8.0B, marketing 5B. Draw down aggressively.
+   - **HARD CAP**: Never produce more than 9.3B. At price 102, demand is ~9.3B. Producing above this risks inventory buildup.
+
+5. **Why this beats previous versions**:
+   - Versions 10-12 failed because they used price 105 with high production, creating inventory disasters.
+   - Version 13 (current best) used price 100-102 with 7.0B production, leaving 2.38B demand unserved (Q22).
+   - This version uses price 102 with 9.0B production, capturing the full demand that Q22 revealed.
+   - Q22 at price 102 with 7.0B production yielded only 10.5B profit because we left 2.38B demand unserved. With 9.0B production: additional 2.0B baskets × (102 - ~92 marginal cost) = ~20B extra profit. Total profit should be ~30B per quarter vs ~10.5B previously.
+   - Q21 at price 102 with 6.5B production yielded 78.4B (including inventory drawdown). In steady-state with 9.0B production: ~30B per quarter consistently.
+
+6. **Key Lessons**:
+   - Demand at price 102 is 9.38B (Q22), NOT 7.0B as previously assumed. This is the single most important finding.
+   - Marketing does not boost demand. 5B is sufficient. Never spend more.
+   - Price 105 destroys value: demand drops to 6.2B, losing 3B+ in volume for only 3 extra VND per basket.
+   - Never produce more than demand. At price 102, cap production at 9.3B.
+   - Fixed costs (70.8B) + interest (8B) = 78.8B require gross margin of 83.8B+ to be profitable. At 9.0B production and price 102: gross margin = 106.5B, comfortably profitable.

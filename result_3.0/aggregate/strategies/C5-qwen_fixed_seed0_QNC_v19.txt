@@ -1,0 +1,65 @@
+---
+
+## STRATEGY: Demand-Matched Production at Price 100 with Moderate Marketing
+
+### Core Principle
+The data across Q25-Q28 reveals a stable, profitable pattern: **produce at 82-84% of capacity, spend ~2.8B on marketing, price at 100, and match production to demand.** Q25 (production 3.7B, marketing 2.8B) yielded +44B profit. Q26 (production 4.2B, marketing 2.8B) yielded +16.1B. Q27 (production 4.3B, marketing 2.8B) yielded +16.8B. Q28 (production 4.4B, marketing 2.8B) yielded +17.4B. All four quarters were profitable with zero inventory. The lesson is clear: **produce at 82-84% capacity, spend 2.8B on marketing, and keep price at 100.**
+
+### Pricing Rule
+- Set price at **100**. This has been consistently profitable across Q25-Q28.
+- If demand drops below 3.5B for two consecutive quarters, lower to 99.
+- Never exceed 101. At 102+, demand may collapse.
+- Never go below 98. Lower prices thin the margin too much to cover overhead.
+- Target price range: 99-100.
+
+### Production Rule (CRITICAL — most important decision)
+- **Produce at 82-84% of capacity** as the target. For K=5.246B, this means 4.30B-4.41B baskets.
+- **NEVER produce more than 85% of capacity under any circumstances.** Q15 at 93% capacity lost 39B. Q16 at 100% capacity lost 107B.
+- **NEVER produce less than 75% of capacity** unless demand is catastrophically low (<3.5B). Q25 at 70% (3.7B) left 381M demand unserved — that's ~2.5B in lost revenue at margin 6.73.
+- If demand in the current quarter exceeds production by more than 5%: increase production by 3% next quarter (but never above 85% capacity).
+- If demand is within 5% of production: hold production level.
+- If demand is below production by more than 5%: reduce production by 10% next quarter.
+- If inventory exists from prior quarter, reduce production by the inventory amount.
+- **Minimum production: 75% of capacity** (3.93B) unless demand is catastrophically low (<3.5B).
+
+### Marketing Rule
+- Set marketing at **2.8B VND** (approximately 22% of the allowed cap).
+- Rationale: Q25-Q28 all used 2.8B marketing and all were profitable. This level is well below the cap and avoids the diminishing returns seen at higher levels (Q14 spent 11.8B and got LESS demand than Q13's 5.25B).
+- If demand exceeds production by more than 10%: increase marketing to 3.5B (maximum 30% of cap).
+- If demand is below production by more than 10%: reduce marketing to 2.0B.
+- **Never spend more than 3.5B on marketing.** High marketing has not reliably increased demand and has destroyed profits historically.
+- **Never spend less than 2.0B** (some marketing is essential).
+
+### Inventory Management
+- Target: zero end-of-quarter inventory.
+- If inventory builds up (>100M baskets), cut production by 15% next quarter.
+- If inventory exceeds 300M baskets, cut production to 75% capacity next quarter.
+- Holding cost (0.446 VND/basket + 3% loss) is manageable but avoidable.
+
+### Quarterly Decision Algorithm
+1. Calculate marginal cost at proposed production: MC = 89.27 + 5.00 × q / K.
+2. At 84% capacity (4.41B): MC = 89.27 + 4.20 = 93.47. Margin at price 100 = 6.53 VND/basket.
+3. At 82% capacity (4.30B): MC = 89.27 + 4.10 = 93.37. Margin at price 100 = 6.63 VND/basket.
+4. Estimate total quarterly overhead: 17.8B fixed + marketing (2.8B) + interest (10.9B) = ~31.5B minimum.
+5. Calculate breakeven sales: overhead / margin per basket. At margin 6.53: breakeven = 31.5B / 6.53 = 4.82B baskets sold. Wait — this exceeds production. But we also sell from inventory if available, and the interest is taken from equity not from operating profit. Recalculate: operating overhead = 17.8B + 2.8B = 20.6B. Breakeven = 20.6B / 6.53 = 3.15B baskets. This is well below our production, confirming profitability.
+6. Set marketing at 2.8B (adjust per rules above).
+7. Final check: estimated profit = (price × expected_sales) - (MC × production) - 17.8B - marketing - holding_cost. If negative, reduce production by 10% and reduce marketing by 5% and re-check.
+8. **HARD CAP: production ≤ 85% of capacity. No exceptions.**
+
+### Monitoring Competitors
+- Competitors average price ~98. Our 100 is +2 above them. This has worked well in Q25-Q28.
+- If competitors raise above 99, we can hold at 100 confidently.
+- If competitors drop below 96, do NOT follow. Hold price at 99 and increase marketing to 3.0B.
+- If a major competitor exits, raise price to 101 and increase production to 84% capacity.
+
+### Key Lessons Embedded
+- **Q25 is the template for recent success**: price 100, production 3.7B (70% capacity), marketing 2.8B → 44B profit. But this left 381M demand unserved.
+- **Q26-Q28 show that 80-84% capacity works**: production 4.2-4.4B with demand 4.27-5.23B, all profitable with zero inventory.
+- **Overproduction is catastrophic**: Q15 at 93% capacity → -39B. Q16 at 100% → -107B. The 85% cap prevents this.
+- **Excessive marketing is wasteful**: Q14 spent 11.8B on marketing and got LESS demand than Q13's 5.25B. Marketing at 2.8B is optimal.
+- **Price 100 is optimal**: demand is 4.2-5.2B at this price, well above 82% capacity production.
+- **The breakeven is ~3.15B baskets sold** (operating costs only). At 82-84% production with demand of 4.2-5.2B, we sell all production comfortably.
+- **Production at 82-84% capacity keeps MC at 93.37-93.47**, giving margin of 6.53-6.63 at price 100.
+- **Inventory is the enemy**: any unsold baskets cost 0.446 VND holding + 3% loss per quarter. Match production to demand.
+- **Demand is stable at 4.2-5.2B** over Q25-Q28. Production at 82-84% (4.3-4.4B) captures most demand while leaving a safety buffer.
+- **The 75% cap was too conservative**: it left 7% of demand unserved on average, costing ~2.5B in lost margin per quarter. Raising to 82-84% captures this lost revenue while staying safely below the 85% hard cap.

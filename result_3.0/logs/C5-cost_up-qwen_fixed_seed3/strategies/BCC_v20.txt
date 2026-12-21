@@ -1,0 +1,34 @@
+**Price: 100**
+Price 100 is confirmed optimal across Q25-Q28. At 100, demand ranges 6.9-8.9B with average ~7.7B. Competitors cluster at 95-100. Price 100 captures maximum margin without destroying demand. Never go above 100 or below 98.
+
+**Quantity: 7,000,000,000 (baseline)**
+The single biggest lesson from Q28: demand is volatile (6.9-8.9B) and unpredictable. Producing 8.5B when demand was 6.9B created 1.4B inventory, costing -130B in losses. The safe approach is to produce BELOW average demand and accept occasional unmet demand (which costs ~4 VND/basket margin) rather than overproduce (which costs 0.44 VND holding + 3% spoilage + massive production cost on unsold units).
+
+At 7.0B production, marginal cost is ~91.4 VND, margin is ~8.6 VND/basket, generating ~60.2B gross margin. This covers the 70.8B fixed cost partially, and any inventory drawdown adds pure profit.
+
+**Inventory feedback protocol (critical):**
+Adjust production based on starting inventory each quarter:
+- If starting inventory = 0: produce 7.0B
+- If starting inventory 1-500M: produce 6.5B
+- If starting inventory 500M-1B: produce 6.0B
+- If starting inventory > 1B: produce 5.5B
+
+This ensures inventory is always being cleared, never built. The cost of unmet demand (lost margin of ~8.6 VND/basket) is far less than the cost of overproduction (production cost of ~91 VND/basket + 0.44 VND holding + 3% spoilage).
+
+**Why 7.0B baseline instead of 7.5B:**
+- Q25: produced 7.5B, demand 8.07B → sold 8.22B (good, inventory cleared)
+- Q26: produced 6.5B, demand 6.94B → sold 7.37B (good, inventory cleared)
+- Q27: produced 7.2B, demand 8.95B → sold 7.80B (good, inventory cleared)
+- Q28: produced 8.5B, demand 6.89B → sold 7.06B (CATASTROPHIC, 1.44B inventory)
+
+The pattern: demand averages ~7.7B but swings ±1B. At 7.0B production, even if demand drops to 6.9B, we only build ~0 inventory (since we sell from what we produce). If demand spikes to 8.9B, we miss ~1.9B in sales but avoid 1.4B inventory buildup. The expected value strongly favors conservative production.
+
+**Marketing: 0 VND**
+No measurable impact observed across all quarters. Competitors spend minimally. Zero marketing saves billions.
+
+**Monitoring:**
+1. Track inventory every quarter — if it exceeds 500M after one quarter, cut production by another 500M next quarter
+2. Track demand at price 100 — if it drops below 6.5B for two consecutive quarters, consider price 99
+3. If profit is positive for two consecutive quarters with inventory at zero, consider increasing to 7.5B
+4. Never go below price 98 — at 96 the firm is structurally unprofitable
+5. Never produce above 7.5B unless inventory has been at zero for 3+ consecutive quarters AND demand exceeded 8.5B in the last quarter

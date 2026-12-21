@@ -1,0 +1,25 @@
+STRATEGY:
+
+PRICE: Set price at 96 every quarter. This remains the proven optimal price — it generates demand averaging 19B baskets while competitors BCC and QNC also price at 96-97, keeping us competitive. Do not raise to 97 (demand collapses as seen in Q16) and do not lower to 95 (thinner margins lose money).
+
+QUANTITY: Produce 19,500,000,000 baskets per quarter — approximately 96% of capacity. This is the critical change from previous versions. At full capacity (20.25B), we systematically overproduce relative to average demand (~19B), causing inventory to grow from 1.87B to 5.3B over four quarters. This overproduction wastes approximately 10B VND per quarter in holding costs (0.426 VND × 5B inventory) and 3% inventory losses (0.03 × 5B × 96 = 14.4B VND in lost value). By producing 19.5B instead:
+- Marginal cost drops from 90.23 to 90.04 VND/basket (saving ~4B VND in production costs)
+- Inventory stabilizes near 0.5-1.5B instead of growing to 5B+
+- Holding costs drop from ~2.3B to ~0.5B per quarter
+- Inventory losses drop from ~14B to ~3B per quarter
+- Total savings: approximately 15B VND per quarter
+- We still cover 95%+ of average demand (19B), with only ~0.5B baskets of unmet demand per quarter (negligible lost margin of ~3B)
+
+The math: At 19.5B production with average demand 19B, inventory stays stable at ~0.5B. Production cost = 85.23×19.5B + 2.5×19.5B²/20.25B = 1,662B + 469B = 2,131B. At 20.25B production, cost = 1,726B + 513B = 2,239B. The 108B production cost savings, minus ~3B lost margin from slightly less inventory buffer, nets ~105B improvement over 4 quarters (~26B/quarter).
+
+MARKETING: Set marketing at 10,000,000,000 VND (10B) per quarter. This is the proven level — 15B was tested and rejected (version 17 lost 6.7B), 8B was tested and rejected (versions 16 and 18 each lost 10B), and 5B was tested and rejected (version 15 lost 59B). The 10B level generates sufficient demand to average 19B baskets per quarter. The demand volatility (17.5B to 19.8B) appears to be inherent market randomness rather than something marketing can fix — 15B marketing did NOT eliminate the low-demand quarters.
+
+ADAPTIVE RULES:
+- If demand at price 96 with 10B marketing and 19.5B production exceeds 20.5B for 2 consecutive quarters, increase production to 20B for those quarters to capture the upside.
+- If demand drops below 17B at price 96 with 10B marketing, reduce production to 18.5B for the next quarter to avoid further inventory buildup.
+- If profit is positive for 3 consecutive quarters, hold current settings steady.
+- If profit is negative for 2 consecutive quarters at these settings, reduce marketing to 8B and analyze whether the issue is demand or costs.
+- Never exceed 12B marketing unless profit has been positive for 4+ consecutive quarters.
+- If inventory exceeds 3B at end of any quarter, reduce next quarter's production to 18.5B.
+
+KEY PRINCIPLE: The biggest weakness in Q25-Q28 was systematic overproduction. We produced 20.25B every quarter while demand averaged only 19B. This caused inventory to balloon from 1.87B to 5.3B, incurring massive holding costs and 3% loss rates. The 5.3B inventory at end of Q28 represents approximately 25B VND in value being destroyed through holding costs and losses. By reducing production to 19.5B — still above average demand — we eliminate the overproduction problem while maintaining a small buffer for high-demand quarters. The marginal cost savings (producing 0.75B fewer baskets at ~90 VND each = 67.5B saved) combined with dramatically reduced holding/loss costs (~15B/quarter saved) makes this a clear improvement. This is NOT a demand-reduction strategy — we still produce enough to cover nearly all demand. It is an efficiency improvement that stops us from wasting resources on unsold inventory.

@@ -1,0 +1,20 @@
+**Price:** Set price at 95 as the default. Q8 at price 95 generated +29.4B profit with demand of 3.23B (exceeding capacity), while Q7 at price 96 generated -33.8B with demand collapsing to 2.64B. The 1-point price reduction more than compensates through higher volume. At 95, margin is ~6.6 VND per basket (95 - 88.39 base cost) vs only ~2.6 VND at 96 — the volume boost at 95 is worth far more than the thin margin at 96. Only raise price to 96 if demand exceeds 3.5B for two consecutive quarters (indicating we could capture more margin without losing sales). Never go below 94.
+
+**Quantity:** Produce at full capacity (K = 3,102,549,447). At price 95, demand has consistently exceeded or matched capacity (Q3: 3.45B, Q8: 3.23B). Full capacity ensures we capture all available sales. If inventory exceeds 200M at quarter end for two consecutive quarters, reduce production to 2.9B to clear stock.
+
+**Marketing:** Use a demand-responsive rule rather than a fixed percentage:
+- If last quarter's demand exceeded capacity (sold out): spend 1.5B (minimum effective level — we don't need more when demand already exceeds supply).
+- If last quarter's demand was between 2.8B and capacity: spend 2.5B (moderate boost to push demand toward capacity).
+- If last quarter's demand fell below 2.8B: spend 4B (aggressive push to recover volume, since lost sales at price 95 cost ~6.6 VND margin per basket × volume gap).
+- Never exceed 3% of last quarter's revenue cap.
+
+Rationale: Q5 spent 8.66B and sold out (overkill). Q7 spent 2B and demand collapsed to 2.64B (underkill). Q8 spent 1.5B and demand was 3.23B (sufficient). The optimal marketing level depends on whether demand is already strong enough to fill capacity. When it is, save money; when it isn't, invest to recover.
+
+**Profit discipline:** At price 95 with full capacity sold (~3.1B baskets), gross margin is approximately 3.1B × 6.6 = ~20.5B, which comfortably covers the 11B fixed cost. Marketing at 1.5-2.5B leaves ~7-8B net operating profit before interest. The key formula: maximize (price - marginal cost) × quantity sold minus marketing. Price 95 achieves this better than 96 because the volume gain (3.2B vs 2.6B) more than offsets the 1 VND lower margin.
+
+**Monitoring rules:**
+- If demand at price 95 falls below 2.8B for two consecutive quarters despite marketing at 4B, consider price 94 (but never below 94 — Q4 proved 93 destroys margins).
+- If demand at price 95 exceeds 3.5B consistently, test price 95.5 or 96 with marketing at 2.5% to see if margin improvement outweighs volume loss.
+- If inventory exceeds 300M at quarter end, cut production to 2.8B next quarter regardless of price.
+- If profit is negative for two consecutive quarters at price 95 with marketing at 4B, the problem is likely competitor pricing — check if rivals dropped below 93 and consider holding at 94 rather than following them down further.
+- Track BCC's marketing spend (29B in Q5-Q6) — if they sustain high spend, our demand may be suppressed; increase our marketing proportionally.

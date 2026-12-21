@@ -1,0 +1,72 @@
+STRATEGY:
+
+PRICE: Set price at 100. Q21-Q24 at price 101 produced demand of 18.30B, 19.67B, 20.67B, 18.99B — averaging 19.4B, which is below capacity (20.25B). This means at price 101, demand frequently falls short of production, causing inventory buildup and massive losses. At price 100, Q18 showed demand of 21.26B and Q20 showed 20.19B — both exceeding capacity. The 1 VND/basket margin sacrifice (from ~9.01 to ~8.01 at full capacity) costs ~20B on 20B baskets, but the inventory holding costs, 3% loss, and unsold production at price 101 cost far more: Q21 lost 96.8B and Q24 lost 46.7B due to overproduction at 101. At price 100, demand consistently exceeds capacity, meaning every basket produced is sold — zero inventory, zero holding costs, zero losses. The margin at price 100 with 19.5B production is 100 - 91.87 = 8.13 VND/basket, yielding ~158B gross minus 118B fixed minus 14B marketing = ~26B pre-interest profit. This is modest but reliable and positive every quarter. If input costs return to 85.23, margin at 100 with 19.5B production = 100 - 87.62 = 12.38, yielding ~241B gross minus 132B overhead = ~109B profit. Rules:
+- Default price: 100.
+- If market price index rises above 102 for two consecutive quarters AND demand exceeds 20B at price 100, consider raising to 101.
+- If competitors drop prices below 97 across the board, hold at 100 and rely on volume.
+- Never go below 99 or above 102.
+
+QUANTITY: Produce at 19.5B baskets (96.3% of capacity). This is the critical change. At price 100, demand is 20-21B, but producing at full capacity (20.25B) leaves zero buffer for demand variability. Q21 proved that even at price 101, demand can drop to 18.3B — if that happens at price 100 too (unlikely but possible), producing 20.25B creates 2B inventory and massive losses. At 19.5B production:
+- Average cost = 89.49 + 5×19.5/(2×20.25) = 91.90 VND/basket
+- If demand is 20B+, we sell all 19.5B with zero inventory — profit = 19.5B × 8.10 - 132B = 26B
+- If demand drops to 18B, we sell 18B and hold 1.5B — manageable inventory cost
+- The 0.75B reduction from full capacity sacrifices ~6B in potential revenue but prevents the 50-100B losses from overproduction
+
+Rules:
+- Default production: 19.5B.
+- If inventory at quarter start exceeds 500M, reduce production to 18.0B.
+- If inventory at quarter start exceeds 1B, reduce production to 17.0B.
+- If inventory is zero AND demand last quarter exceeded 20B, increase production to 20.0B (still below full capacity).
+- If demand last quarter was below 18B, reduce production to 18.0B.
+- Never produce below 17B unless inventory exceeds 1.5B.
+- Never produce above 20.0B (leave 250M buffer below full capacity).
+- Never produce more than 19.5B unless demand exceeded 20B last quarter AND inventory is zero.
+
+MARKETING: Spend 14B VND per quarter. At price 100 with demand exceeding capacity, marketing is not the bottleneck. The 14B spend is sufficient to maintain market presence. Rules:
+- If demand drops below 17B for two consecutive quarters, increase marketing to 17B.
+- If demand drops below 15B for three consecutive quarters, increase marketing to 20B.
+- Never exceed 20B on marketing.
+- Never go below 12B.
+
+PRODUCTION-COST AWARENESS:
+- Current input cost is 89.49 VND/basket (5% surcharge). At 19.5B production, average cost = 89.49 + 5×19.5/(2×20.25) = 91.90 VND/basket.
+- At price 100, margin = 100 - 91.90 = 8.10 VND/basket.
+- At 19.5B production: gross margin = 19.5B × 8.10 = 158B.
+- Total overhead: 118B fixed + 14B marketing = 132B.
+- Net pre-interest profit: 158B - 132B = 26B. Positive and reliable.
+- If input costs return to 85.23: avg cost = 87.62, margin = 12.38, gross = 241B, net = 109B. Excellent.
+- Break-even at price 100 with 19.5B production: 132B / 8.10 = 16.3B baskets needed. Very safe — demand has never dropped below 18B at price 100.
+
+DECISION RULES FOR EACH QUARTER:
+1. Calculate expected margin: price 100 - average production cost at planned production level
+2. Calculate total overhead: 118B fixed + marketing spend
+3. Break-even volume = overhead / margin per basket
+4. Target: margin × expected sales > overhead + 20B (desired profit floor)
+5. If break-even volume exceeds 17B, reduce marketing to 12B
+6. If demand at price 100 drops below 18B for two consecutive quarters, investigate cause (competitor pricing? demand shift?)
+
+PRODUCTION-DEMAND MATCHING:
+- Track the ratio of demand to production from last quarter.
+- If demand exceeded production by more than 1B, increase production by 500M next quarter (up to 20.0B max).
+- If demand was below production by more than 500M, decrease production by 1B next quarter.
+- Ideal: production should be 500M-1B below expected demand, ensuring all baskets sell.
+- Inventory is expensive: 0.447 VND/basket/quarter holding + 3% loss per quarter. Minimize it aggressively.
+
+MONITORING:
+- If market price index rises above 102, consider raising price to 101 only if demand exceeds 20B.
+- If market price index drops below 99, hold at 100 (do not lower further — margin becomes unsustainable).
+- If competitors drop prices below 97 across the board, hold at 100 and rely on volume.
+- If my market share drops below 18%, increase marketing by 3B rather than cutting price.
+- Track profit trajectory: if two consecutive quarters show declining profit, reduce marketing by 2B and hold price.
+- If inventory exceeds 500M at quarter end, cut production by 1.5B next quarter immediately.
+
+NEVER DO:
+- Never price below 99 (margin too thin with elevated costs)
+- Never price above 101 (Q21-Q24 proved 101 causes demand to fall below capacity, creating inventory losses)
+- Never spend more than 20B on marketing (overhead becomes unsustainable)
+- Never produce at full capacity (20.25B) — always leave at least 250M buffer
+- Never let inventory exceed 500M — cut production immediately if it does
+- Never produce more than 20.0B — this caused the Q14-Q15 and Q21 profit collapses
+- Never produce above 19.5B unless demand exceeded 20B last quarter AND inventory is zero
+- Never engage in price wars — hold at 100 and compete on reliability of supply
+- Never increase marketing above 17B unless demand drops below 17B for two consecutive quarters

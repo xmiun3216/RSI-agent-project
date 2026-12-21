@@ -1,0 +1,56 @@
+---
+
+**STRATEGY: Price 96, Capacity-Adaptive Production, Zero Marketing**
+
+**PRICE: Set at 96 — the proven optimal price**
+
+Rationale: Price 96 has been tested across seven consecutive quarters (Q22-Q28) with the best results of any price level. At price 96, demand ranges from 4.25B to 5.08B — averaging ~4.6B, which is close to capacity (4.64B). At price 97, demand collapsed to 4.02-4.30B with catastrophic losses (-26.7B, -39.4B). The 1-point price reduction from 97 to 96 is confirmed optimal.
+
+Per-basket economics at price 96:
+- Revenue per basket: 96 VND
+- Marginal cost at full capacity: 86.26 VND
+- Margin per basket: 9.74 VND
+- At 4.64B baskets: ~45.2B gross margin before fixed costs
+
+The margin is thin but positive. The key is to avoid inventory losses that turn marginal profitability into large losses.
+
+**QUANTITY: Produce at capacity, with inventory-based throttle**
+
+Primary rule: Produce at 100% of capacity (K = 4,643,570,530) when prior-quarter ending inventory is 0 or below 100M baskets.
+
+Throttle rule: If prior-quarter ending inventory exceeds 100M baskets, cut production to 95% of capacity (4,411,392,004 baskets) for one quarter. This prevents the inventory spiral that caused the -29.7B loss in Q25 (286M inventory carried from Q24, incurring holding costs and 3% spoilage on top of already-thin margins).
+
+Rationale for throttle: In Q25, we entered with 286M inventory from Q24. Even though demand was only 4.25B (below capacity), we still produced at full capacity, adding to inventory pressure. The holding cost (0.406 VND/basket/quarter) and 3% spoilage on 286M+ baskets cost ~116M VND in holding plus ~8.6M baskets lost to spoilage. While individually small, these costs matter when margins are only 9.74 VND/basket. By cutting production when inventory is high, we reduce total costs and avoid compounding losses.
+
+Evidence from Q25-Q28:
+- Q25: Inventory 286M entering, produced full capacity, demand 4.25B → -29.7B loss
+- Q26: Inventory 249M entering, produced full capacity, demand 4.37B → +0.475B profit (barely positive)
+- Q27: Inventory 249M entering, produced full capacity, demand 4.80B → +21.1B profit (inventory cleared)
+- Q28: Inventory 0 entering, produced full capacity, demand 4.33B → -2.1B loss
+
+The pattern shows that when inventory is zero and demand is near capacity, profit is marginal (-2.1B to +21.1B depending on demand). When inventory carries over, losses are amplified. The throttle rule targets the inventory-carryover scenario.
+
+**MARKETING: Set to 0 (zero) — permanently**
+
+Rationale: Unchanged and permanently proven. Zero marketing across all quarters. Demand at price 96 ranges from 4.25B to 5.08B without any marketing spend. Marketing provides no measurable demand benefit in this market. The 13.5B+ per quarter that would be spent on marketing is pure profit saved. Keep at zero permanently.
+
+**ADDITIONAL RULES:**
+
+1. Price is 96. Do NOT raise to 97 or higher. The demand collapse at 97 is confirmed catastrophic (-39.4B loss in Q21, -26.7B in Q20).
+2. Do NOT lower to 95. Version 17 tested price 95 and lost by 2.2B per quarter vs version 16. Version 18 also tested 95 and barely beat version 10 but not enough. The lower margin at 95 does not compensate for any demand gain.
+3. If demand at 96 drops below 4.0B for two consecutive quarters, lower price to 94. But do not preemptively lower — one weak quarter may be seasonal noise.
+4. Inventory throttle: If end-of-quarter inventory exceeds 100M baskets, produce at 95% capacity next quarter. If inventory is 0 or below 100M, produce at full capacity.
+5. Never spend on marketing.
+6. If any quarter shows profit below -20B at price 96 with zero inventory, the issue is likely a demand shock or cost increase. Cut production to 90% for one quarter, then return to full capacity.
+
+**EXPECTED OUTCOME:**
+- At price 96, full capacity (when inventory ≤ 100M), zero marketing:
+- Revenue: 96 × 4.64B = ~445.8B (if all sold)
+- Production cost at full capacity: 83.76 × 4.64B = ~388.7B
+- Fixed cost: 58.9B
+- Net: 445.8 - 388.7 - 58.9 = -1.8B (steady state, zero inventory)
+
+This is marginally negative in steady state, but actual results vary from -2.1B to +21.1B depending on demand fluctuations. The strategy's advantage is avoiding the large losses that occur when inventory builds up. The throttle rule should prevent the -29.7B type losses seen in Q25.
+
+**KEY DIFFERENCE FROM VERSION 16:**
+Version 16 produced at full capacity regardless of inventory levels. This version adds a throttle rule: when prior-quarter inventory exceeds 100M baskets, cut production to 95% capacity. This small change should reduce losses in high-inventory scenarios without sacrificing profit in normal scenarios (since inventory is often 0 at price 96). The price, marketing, and core production logic remain identical to version 16.

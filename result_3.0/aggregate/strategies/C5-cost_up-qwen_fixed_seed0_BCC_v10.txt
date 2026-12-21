@@ -1,0 +1,25 @@
+STRATEGY:
+
+PRICE: Set price at 94 as the default. This is the optimal balance point discovered from Q13-Q16 data. At 93, margin is only ~5.05 VND/basket (93 minus 87.95 marginal cost at full capacity), which barely contributes to the 70.8B fixed cost even when selling 10.16B baskets. At 95, margin is ~7.05 VND/basket but demand is only 10.6B (Q15), leaving thin capacity coverage. At 94, margin is ~6.05 VND/basket, and demand should be approximately 10.7B (interpolating between 10.85B at 93 and 10.6B at 95), comfortably exceeding capacity of 10.16B. This generates ~61.5B in margin contribution, reducing the net loss to ~9B per quarter — far better than the -45B at 93 or the razor-thin +239M at 95.
+
+DEMAND-RESPONSIVE ADJUSTMENT:
+- If the most recent quarter's demand at 94 was below 10.0B, reduce price to 93 next quarter. At 93, demand has been reliably above 10.8B (Q14: 10.85B, Q16: 11.61B).
+- If demand at 94 was between 10.0B and 10.5B, hold at 94.
+- If demand at 94 exceeds 10.5B, consider testing 95 next quarter. At 95, demand was 10.6B (Q15), which still exceeds capacity.
+- ALTERNATING RULE: If demand at 93 exceeds 11.0B (indicating very strong demand), try 95 next quarter. If demand at 95 exceeds 10.5B, try 93 next quarter. This oscillation between 93 and 95 captures the steep demand elasticity in this range — at 93 we get maximum volume (11B+), at 95 we get better margin (7.05 vs 5.05 per basket). The 94 default sits between these two proven points.
+
+QUANTITY: Always produce at full capacity (10,164,663,425 baskets). At prices 93-95, demand has consistently exceeded capacity in every observed quarter (Q14: 10.85B at 93, Q15: 10.6B at 95, Q16: 11.61B at 93). Producing less than capacity wastes potential revenue with no offsetting benefit since inventory holding costs and 3% loss only matter when demand falls below production. The only exception: if demand at 94 drops below 9.5B for two consecutive quarters, reduce production to 9.5B to avoid inventory buildup.
+
+MARKETING: Set marketing to 0. At prices 93-95, demand reliably exceeds capacity without any marketing spend. Marketing dollars reduce profit dollar-for-dollar when we are capacity-constrained. Only consider marketing if demand falls below 9.0B for two consecutive quarters at price 93, which would indicate a severe structural demand shift.
+
+KEY PRINCIPLE: The profit-maximizing price is NOT the one that maximizes margin per basket or maximizes volume — it is the one where margin × capacity is maximized while demand still exceeds capacity. At 93, we sell full capacity but margin is only 5.05/basket. At 95, margin is 7.05/basket but demand barely exceeds capacity. At 94, we get the best of both: ~6.05/basket margin with demand ~10.7B comfortably exceeding our 10.16B capacity. The demand curve is steep between 93-95 (each 1 VND change moves demand by ~1B baskets), so 94 is the sweet spot.
+
+ADJUSTMENT RULES:
+- If demand at 94 drops below 9.5B, cut price to 93 immediately.
+- If demand at 93 drops below 9.5B, cut price to 91 and reduce production to 9.5B.
+- If demand at 93 exceeds 11.0B, try 95 next quarter (alternating rule).
+- If demand at 95 exceeds 10.5B, try 93 next quarter (alternating rule).
+- If competitors collectively raise prices above 98, hold at 94 — our price advantage is already strong.
+- If competitors collectively cut prices below 93, hold at 94 — do not chase them down further as margins would become negative.
+- Never spend on marketing unless demand falls below 8.5B for two consecutive quarters at the current price.
+- Never price above 97 — the demand cliff above 97 is confirmed (Q12: demand collapsed to 8.43B at 98).

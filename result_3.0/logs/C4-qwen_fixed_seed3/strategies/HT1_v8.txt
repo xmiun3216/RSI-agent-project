@@ -1,0 +1,25 @@
+STRATEGY:
+
+PRICE: Set price at 98 every quarter. This price has consistently generated demand in the 17.5B–20B range. Do not raise above 98 — testing showed demand drops below capacity at 100+, creating costly inventory. Do not lower below 98 — margin per basket shrinks without gaining meaningful extra demand.
+
+QUANTITY: Produce to match expected demand, not full capacity. Use this rule:
+- If last quarter's demand was ≥ 20.25B: produce at full capacity (20,250,967,164).
+- If last quarter's demand was between 18B and 20.25B: produce at last quarter's demand level (rounded up slightly by 200M to account for inventory drawdown).
+- If last quarter's demand was below 18B: produce at last quarter's demand level.
+This prevents inventory buildup. At full capacity with demand of 17.5B, we accumulate 2.7B+ baskets costing ~1.15B/quarter in holding costs plus 3% loss per quarter. Producing to match demand eliminates this waste.
+
+MARKETING: Set marketing to ZERO every quarter. Evidence:
+- Q9: 30.5B marketing → demand 17.68B
+- Q10: 0 marketing → demand 19.86B
+- Q11: 29.5B marketing → demand 19.50B
+- Q12: 29.5B marketing → demand 17.58B
+Zero marketing produced the highest demand (19.86B) and saved 30B VND. Marketing spending shows no positive correlation with demand — it may even be counterproductive. Every VND spent on marketing is a direct reduction in profit with no observable demand benefit. Set marketing to 0 unconditionally.
+
+INVENTORY MANAGEMENT: With production matched to demand, inventory should remain near zero. If inventory exceeds 1B at end of any quarter, reduce next quarter's production by 1.5B to draw it down.
+
+QUARTER-BY-QUARTER RULES:
+1. Default: price=98, quantity=last quarter's demand (capped at capacity 20,250,967,164), marketing=0.
+2. If last quarter's demand ≥ 20.25B: produce at full capacity.
+3. If inventory > 1B at end of quarter: reduce production by 1.5B next quarter.
+4. If demand drops below 15B for two consecutive quarters: lower price to 96 to stimulate demand.
+5. Never spend on marketing.

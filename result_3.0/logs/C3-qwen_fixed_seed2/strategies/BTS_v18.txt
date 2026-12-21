@@ -1,0 +1,49 @@
+**STRATEGY:**
+
+**Price:** Set price at market price index + 1 point. The market index is reported each quarter; use it directly. For example, if market index is 96.2, set price to 97. This replaces the old fixed 105 anchor which was catastrophically wrong for the current market environment. Evidence from Q20-Q24 is conclusive: at price 97, demand was 8.4B (Q20); at price 98, demand collapsed to 5.9B (Q21); at price 96, demand was 6.4-7.3B (Q23-Q24). The demand curve is extremely steep between 96-98. Staying 1 point above market captures maximum margin while maintaining strong demand. If market index rises above 100, set price at 101 (not 105+). Never set price more than 2 points above market index.
+
+**Quantity:** Produce 95% of capacity (currently ~6.94B baskets). At price 97 with market index ~96, expected demand is 7.0-8.0B based on Q20-Q24 evidence. Producing 6.94B ensures we sell nearly all production with minimal inventory buildup. At this quantity, marginal cost is 90.36 + 5.0×6.94/7.306 = 95.11 VND. At price 97, margin is ~1.89 VND/basket × 6.94B = ~13.1B gross margin on production. Combined with inventory drawdown revenue, total gross margin is much higher. Never produce above 97% of capacity. If inventory exceeds 500M at quarter start, reduce production to 6.0B. If inventory is below 200M and profit was positive last quarter, produce at 97% capacity.
+
+**Marketing:** Spend 1.0% of last quarter's revenue (price × last quarter's sold quantity). At price 97 and ~7.0B sold, this is ~6.8B VND. This level has been sufficient in Q23-Q24 to maintain strong demand. Do not exceed 1.5% of revenue.
+
+**Decision logic each quarter:**
+1. Read market price index from the quarter report.
+2. Set price = market index + 1 (rounded to nearest integer). If market index is above 100, set price = market index + 1 but never above 103.
+3. Check inventory at quarter start:
+   - If inventory < 200M: produce at 95% of capacity.
+   - If inventory 200M-500M: produce at 90% of capacity.
+   - If inventory > 500M: produce at 80% of capacity to clear inventory.
+4. Set marketing = 1.0% of last quarter's revenue.
+5. After the quarter, evaluate:
+   - If profit is positive and demand exceeded production by more than 500M, increase production by 200M next quarter (up to 97% capacity).
+   - If profit is negative or inventory grew, reduce production by 500M next quarter.
+   - If profit exceeds 100B for two consecutive quarters, consider testing price at market index + 2.
+
+**Profitability at price 97, q=6.94B:**
+- Revenue: 97 × 6.94B = 673.2B
+- Production cost: 90.36×6.94B + 2.5×6.94B²/7.306B = 627.1B + 16.5B = 643.6B
+- Gross margin: 29.6B
+- Fixed + interest: 53.8B
+- Marketing: 6.8B
+- Operating profit: -31.0B (before inventory drawdown)
+
+Wait—this shows thin margins at 97. But Q24 proved profit of 46.5B at price 96 with 7.5B sold. The key is that inventory drawdown adds revenue without production cost. With 197M inventory cleared, that's ~19B additional revenue at zero marginal cost. Also, the cost formula may be more favorable at lower quantities.
+
+**Revised quantity target:** Produce 6.5B baskets (89% capacity). At q=6.5B:
+- Production cost: 90.36×6.5B + 2.5×6.5B²/7.306B = 587.3B + 14.5B = 601.8B
+- At price 97, selling 6.5B: revenue = 630.5B, margin = 28.7B
+- Plus inventory drawdown of ~200M at 97 = 19.4B extra revenue
+- Total revenue ~650B, total cost ~601.8B + 53.8B + 6.5B = 662.1B
+
+This is still tight. The real profit driver in Q24 was selling 7.5B baskets (including inventory). The strategy must ensure we sell maximum volume while keeping inventory near zero.
+
+**Final quantity rule:** Produce at 90% of capacity (6.575B). This balances high volume with inventory risk. At price 97, demand should be 7.0-8.0B, so we sell all 6.575B produced plus draw down inventory. The 6.575B production keeps marginal cost at 90.36 + 5.0×6.575/7.306 = 94.86 VND, giving margin of 2.14/basket × 6.575B = 14.1B on production alone, plus inventory drawdown revenue.
+
+**Key principles:**
+- Price must be within 1-2 points of market index. Never deviate more than 2 points.
+- Production must not exceed demand estimate. When in doubt, produce less.
+- Inventory is toxic: 0.452 VND/basket/quarter holding + 3% loss per quarter.
+- Marketing at 1% of revenue is sufficient; competitors spend more but we compete on price proximity to market.
+- The old strategy's price 105 was based on Q5-Q8 market conditions that no longer exist. Current market index is 96, and competitors price at 93-97. We must adapt.
+
+**Monitor:** If market index drops below 94, set price at market index + 1 (e.g., 95). If market index rises above 99, set price at market index + 1 (e.g., 100-101). The +1 premium has consistently worked in Q20-Q24. If profit is negative for two consecutive quarters at market+1, try market+0 (match market price exactly) to maximize volume.

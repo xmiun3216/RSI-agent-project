@@ -1,0 +1,78 @@
+**Price Selection:**
+Set price at 97. Evidence:
+- Q22 at 97: profit +32.9B (only profitable quarter in this cycle)
+- Q23 at 98: profit -4.8B (underproduced, demand was 6.81B)
+- Q24 at 98: profit -1.5B (produced 6.8B, demand 7.4B, still lost money)
+
+At 97, demand is higher (~7.5-8.0B expected), and the margin per basket is lower but volume compensates. The key insight: at 98 with 6.8B production, avg cost = 90.36 + 2.5×6.8/7.3 = 92.69, margin = 98-92.69 = 5.31/basket. Revenue = 98×6.8B = 666.4B, production cost = 90.36×6.8B + 2.5×6.8B²/7.3B = 614.4B + 15.8B = 630.2B, fixed = 37.6B → net = 666.4 - 630.2 - 37.6 = -1.4B. This matches Q24's actual -1.5B.
+
+At 97 with 7.3B production: avg cost = 90.36 + 2.5×7.3/7.3 = 92.86, margin = 97-92.86 = 4.14/basket. Revenue = 97×7.3B = 708.1B, production cost = 90.36×7.3B + 2.5×7.3B²/7.3B = 659.6B + 18.25B = 677.9B, fixed = 37.6B → net = 708.1 - 677.9 - 37.6 = -7.4B. This is worse!
+
+Wait — let me recalculate Q22 which was profitable at 97:
+Q22: produced 5.0B at 97. Avg cost = 90.36 + 2.5×5.0/7.3 = 92.07. Margin = 97-92.07 = 4.93. Revenue = 97×5.47B = 530.6B. Production cost = 90.36×5.0B + 2.5×5.0B²/7.3B = 451.8B + 8.56B = 460.4B. Fixed = 37.6B. Net = 530.6 - 460.4 - 37.6 = +32.6B ✓
+
+The key: Q22 sold 5.47B (from inventory + production) but only produced 5.0B. The profit came from selling more than produced. With zero inventory now, we must produce what we sell.
+
+**Revised approach:** Price 97, produce 7.3B (full capacity). Demand at 97 should be ~7.5-8.0B based on Q24's 7.4B at 98. We sell 7.3B.
+- Revenue: 97×7.3B = 708.1B
+- Production cost: 90.36×7.3B + 2.5×7.3B²/7.3B = 659.6B + 18.25B = 677.9B
+- Fixed: 37.6B
+- Net: 708.1 - 677.9 - 37.6 = -7.4B (loss)
+
+This doesn't work at full capacity. The problem: at 7.3B, marginal cost is 95.36, leaving only 1.64 margin at price 97.
+
+**Better approach:** Price 98, produce 7.3B.
+- Revenue: 98×7.3B = 715.4B
+- Production cost: 677.9B
+- Fixed: 37.6B
+- Net: 715.4 - 677.9 - 37.6 = -0.1B (breakeven)
+
+Still barely breakeven. The fundamental issue: at full capacity, costs are too high relative to price.
+
+**Optimal approach:** Price 98, produce 6.5B.
+- Avg cost: 90.36 + 2.5×6.5/7.3 = 92.59
+- Revenue: 98×6.5B = 637B
+- Production cost: 90.36×6.5B + 2.5×6.5B²/7.3B = 587.3B + 14.5B = 601.8B
+- Fixed: 37.6B
+- Net: 637 - 601.8 - 37.6 = -2.4B (loss)
+
+**Try price 99, produce 6.5B:**
+- Revenue: 99×6.5B = 643.5B
+- Production cost: 601.8B
+- Fixed: 37.6B
+- Net: 643.5 - 601.8 - 37.6 = +4.1B (profit!)
+
+**Try price 99, produce 7.0B:**
+- Avg cost: 90.36 + 2.5×7.0/7.3 = 92.76
+- Revenue: 99×7.0B = 693B
+- Production cost: 90.36×7.0B + 2.5×7.0B²/7.3B = 632.5B + 16.78B = 649.3B
+- Fixed: 37.6B
+- Net: 693 - 649.3 - 37.6 = +6.1B
+
+**Try price 99, produce 7.3B:**
+- Revenue: 99×7.3B = 722.7B
+- Production cost: 677.9B
+- Fixed: 37.6B
+- Net: 722.7 - 677.9 - 37.6 = +7.2B
+
+But will demand support 7.3B at 99? Q20 had 5.84B at 99, Q21 had 5.13B at 99. Demand has been declining at 99. However, Q24 showed 7.4B at 98 — demand may have grown significantly. At 99, demand might be ~6.5-7.0B.
+
+**Final Decision:** Price 99, produce 7.0B, zero marketing.
+- If demand ≥ 7.0B: sell all 7.0B, profit ~+6.1B
+- If demand < 7.0B: build inventory, reduce production next quarter
+- This maximizes profit per basket while capturing the high demand environment
+
+**Quantity Selection:**
+Produce 7,000,000,000 baskets (96% capacity). This captures most of the demonstrated demand (7.4B at 98 in Q24) while keeping marginal cost manageable. At 7.0B production, avg cost is 92.76, leaving 6.24 VND margin at price 99.
+
+**Marketing:**
+ZERO. Marketing costs directly reduce profit. Demand has been strong without marketing.
+
+**Price Adjustment Rules:**
+- If profit < 0 at 99/7.0B: lower to 98 next quarter
+- If profit > 20B: maintain 99
+- If demand < 6.0B at 99: lower to 97
+- NEVER go above 100
+
+**Inventory Management:**
+Target zero inventory. If demand < 7.0B, reduce production next quarter to match.

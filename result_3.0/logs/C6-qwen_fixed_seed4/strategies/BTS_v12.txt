@@ -1,0 +1,129 @@
+---
+
+**STRATEGY (Version 10)**
+
+**Core Insight:**
+Q13 at price 95 generated demand of 9.63B — far exceeding our 7.31B capacity. This means at price 95, we leave enormous margin on the table: we could sell every basket at 95 but the true demand-clearing price is much higher. Since we are capacity-constrained at any price where demand ≥ 7.31B, the optimal strategy is to find the highest price where demand still clears capacity, then produce at 90% capacity to minimize per-basket production cost.
+
+**Price:**
+Set price at 99. Reasoning:
+- At 95, demand is 9.63B (far above capacity). At 97, demand is 7.1-7.3B (barely at capacity). The demand curve is steep between 95-97.
+- At 99, demand will likely be 5.5-6.5B based on Q10-Q11 data. This is below capacity, but the margin per basket is much higher.
+- At 99 with 6.575B produced (90% capacity): avg production cost ≈ 92.61 VND/basket. Margin = 6.39 VND × 6.575B = 42.0B gross. Fixed cost 37.6B + marketing 5B = 42.6B overhead. This is roughly breakeven on operations, but interest is the main drag.
+- At 99 with 5.5B sold: revenue 544.5B, production cost 609B... wait, this doesn't work if we produce 6.575B but only sell 5.5B.
+
+**REVISED PRICE APPROACH:**
+The key tradeoff is: higher price = more margin per basket BUT less demand = unsold inventory. Since we're capacity-constrained at prices ≤ 97, we should price at the sweet spot where demand ≈ production.
+
+- Target: price where expected demand ≈ 6.575B (our 90% capacity production).
+- At 97: demand ≈ 7.1-7.3B → slightly above 6.575B production. Good fit.
+- At 98: demand ≈ 6.5-7.0B → close to 6.575B. Good fit.
+- At 99: demand ≈ 5.5-6.5B → below 6.575B production. Risk of inventory.
+
+**Final price rule:** Default price 98. This balances margin (8 VND above avg cost at 90% capacity) with demand (likely 6.5-7.0B, matching our 6.575B production).
+
+- If inventory = 0 AND demand > production: raise price by 1 (max 100).
+- If inventory > 0.5B at end of quarter: cut price by 2 (min 95).
+- If inventory > 2B at end of quarter: cut price by 3 (min 94).
+- Absolute ceiling: 100. Absolute floor: 94.
+
+**Quantity:**
+Produce at 90% capacity (6,575,036,468 baskets). Reasoning:
+- At 90% capacity, marginal cost = 90.36 + 5.00 × 0.9 = 94.86 VND/basket. Average cost ≈ 92.61 VND.
+- At full capacity, marginal cost = 95.36 VND/basket. Average cost ≈ 92.86 VND.
+- The 0.25 VND/basket average cost difference on 6.575B baskets = 1.6B VND savings.
+- More importantly: at 90% capacity, if demand is 6.5-7.0B (at price 98), we sell all production with minimal risk of inventory.
+- Exception: If inventory = 0 AND last quarter demand > 8B AND price ≤ 96: produce full capacity (demand is clearly strong enough).
+- Exception: If inventory > 1.5B: produce 80% capacity (5,844,476,860) to stop feeding inventory.
+
+**Marketing:**
+Spend 5,000,000,000 VND per quarter. Maintain current level. Evidence shows marketing at 5B supports strong demand. No evidence that 2B works (version 9 failed badly). No evidence that higher spending helps.
+
+**Quarterly Decision Rules (in priority order):**
+
+1. **Inventory emergency rule:** If ending inventory > 2B, cut price by 3 (floor 94). If ending inventory > 0.5B but ≤ 2B, cut price by 2 (floor 94).
+
+2. **Price adjustment rule:** If inventory = 0 AND demand > production: raise price by 1 (max 100). If inventory > 0: maintain current price. If inventory > 0.5B: apply emergency rule above.
+
+3. **Production rule:** Default 90% capacity (6,575,036,468). If inventory = 0 AND last quarter demand > 8B AND price ≤ 96: produce full capacity. If inventory > 1.5B: produce 80% capacity (5,844,476,860).
+
+4. **Marketing rule:** Default 5B. If demand < 5B for two consecutive quarters at price ≤ 97, increase to 7B. Never exceed 8B.
+
+5. **Never produce below 80% capacity** unless inventory exceeds 4B AND demand has been below 4.5B for two consecutive quarters.
+
+**Profitability Analysis at Price 98, 90% Capacity:**
+- Production: 6,575,036,468 baskets at avg cost 92.61 = 608.9B total production cost.
+- Revenue if all sold at 98: 6,575,036,468 × 98 = 644.4B.
+- Gross margin: 644.4 - 608.9 = 35.5B.
+- Fixed cost: 37.6B. Marketing: 5B. Total overhead: 42.6B.
+- Operating profit: 35.5 - 42.6 = -7.1B. Still negative!
+
+**CRITICAL REASSESSMENT:**
+The problem is that fixed costs (37.6B) + interest (16.2B) = 53.8B overhead is enormous. At 90% capacity with price 98, we need to sell enough to cover this.
+
+Let me recalculate what price makes us profitable at 90% capacity:
+- Need: revenue - production cost - fixed - marketing - interest ≥ 0
+- 6.575B × P - 608.9B - 37.6B - 5B - 16.2B ≥ 0
+- 6.575B × P ≥ 667.7B
+- P ≥ 101.6
+
+This means at 90% capacity, we need price ≥ 102 to be profitable! But at 102, demand collapses.
+
+**Alternative: Full capacity at higher price:**
+- At full capacity (7.31B), avg cost = 92.86. Production cost = 678.3B.
+- Need: 7.31B × P - 678.3B - 37.6B - 5B - 16.2B ≥ 0
+- 7.31B × P ≥ 737.1B
+- P ≥ 100.8
+
+Still need price > 100 for profitability at full capacity. But Q10 showed demand at 99 is only 5.7B.
+
+**The real question: what price maximizes profit given the demand curve?**
+
+From data:
+- Price 95: demand 9.63B → sell min(9.63, capacity) = 7.31B. Revenue = 694B. Cost at full cap = 678B. Profit = 694 - 678 - 37.6 - 5 - 16.2 = -42.8B. Wait, that's negative too?
+
+Let me recalculate Q13: price 95, sold 8.59B (had inventory), profit +164B.
+- Revenue: 8.59B × 95 = 816B
+- Production cost: 6.575B × 92.61 = 608.9B (produced 90% capacity)
+- Fixed: 37.6B, Marketing: 5B, Interest: 16.2B
+- Holding cost on inventory: some amount
+- 816 - 608.9 - 37.6 - 5 - 16.2 = 148.3B. Close to 164B (difference likely from inventory dynamics).
+
+So the key to profitability is: **sell more than you produce** (clear inventory) at a reasonable price, OR produce at full capacity and sell at full capacity with sufficient margin.
+
+**OPTIMAL STRATEGY:**
+The winning formula from Q13 was: price 95, produce 90% capacity, clear 2B+ inventory. The massive demand (9.63B) meant we sold 8.59B total, generating huge revenue.
+
+But we can't rely on having inventory to clear. Going forward with 0.76B inventory:
+
+**Best approach: Price 98, produce 90% capacity.**
+- If demand at 98 is ~6.5-7.0B, we sell 6.575B (our production) + 0.76B inventory = 7.34B total available.
+- Revenue: 7.34B × 98 = 719.3B
+- Production cost: 608.9B
+- Fixed + marketing + interest: 58.8B
+- Holding cost: ~0.35B
+- Profit: 719.3 - 608.9 - 58.8 - 0.35 = 51.3B ✓
+
+This works! The key is that we have 0.76B inventory to sell alongside our 6.575B production, giving us 7.34B total sales at price 98.
+
+**Quarterly Decision Rules (in priority order):**
+
+1. **Inventory emergency rule:** If ending inventory > 2B, cut price by 3 (floor 94). If ending inventory > 0.5B but ≤ 2B, cut price by 2 (floor 94).
+
+2. **Price adjustment rule:** If inventory = 0 AND demand > production: raise price by 1 (max 100). If inventory > 0: maintain current price. If inventory > 0.5B: apply emergency rule above.
+
+3. **Production rule:** Default 90% capacity (6,575,036,468). If inventory = 0 AND last quarter demand > 8B AND price ≤ 96: produce full capacity. If inventory > 1.5B: produce 80% capacity (5,844,476,860).
+
+4. **Marketing rule:** Default 5B. If demand < 5B for two consecutive quarters at price ≤ 97, increase to 7B. Never exceed 8B.
+
+5. **Never produce below 80% capacity** unless inventory exceeds 4B AND demand has been below 4.5B for two consecutive quarters.
+
+**Key Principles:**
+- Q13 proved demand at 95 is 9.63B — massively above capacity. The demand curve is very elastic below 97.
+- At 97, demand is 7.1-7.3B — barely at capacity. At 98, demand likely 6.5-7.0B. At 99, demand 5.5-6.5B.
+- The optimal price is 98: it generates enough demand to sell our 90% capacity production plus existing inventory, while providing 5.39 VND/basket margin above average cost.
+- Producing at 90% capacity (not full) keeps average cost at 92.61 vs 92.86, saving ~1.6B/quarter.
+- With 0.76B inventory to clear, total sales at 98 should be ~7.3B, generating ~51B profit.
+- Once inventory is cleared, we need to reassess: at 90% capacity with 0 inventory, price 98 gives revenue 644B vs costs 651.5B = -7.5B operating loss. We may need to raise to 99-100 or produce full capacity.
+- The strategy adapts: if inventory clears and profit is negative, raise price; if inventory builds, cut price.
+- Do NOT repeat Q14-Q16 mistakes: pricing at 97-100 at full capacity with no inventory buffer led to losses.

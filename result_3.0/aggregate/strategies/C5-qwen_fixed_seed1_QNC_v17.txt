@@ -1,0 +1,50 @@
+**STRATEGY**
+
+**Core principle:** Price 97 is the baseline. Production must closely track actual demand — not capacity, not a fixed buffer. Unsold inventory is pure loss: it costs 0.446 VND/basket/quarter to hold, loses 3% to spoilage, and ties up capital. The goal is to sell what we produce with near-zero inventory at quarter-end.
+
+**Price selection:**
+- Default price: 97.
+- If last quarter's demand exceeded our production by 500M+ baskets (we were capacity-constrained and left significant unmet demand), test price 98 this quarter. Rationale: when demand far exceeds capacity, we have pricing power. At 98, margin is ~8.73 VND/basket at full capacity vs 7.73 at 97 — an extra ~10.5B VND per quarter if demand holds above capacity. If demand at 98 drops below 4.5B, immediately revert to 97 next quarter.
+- If demand at 97 falls below 4.5B for two consecutive quarters, reduce price to 96 to defend volume.
+- If competitor average drops below 95, match at competitor average minus 1.
+- Never price below 95 — margin becomes too thin to cover fixed costs.
+- If we tested 98 and demand collapsed below 4.5B, do NOT test 98 again for at least 3 quarters.
+
+**Quantity selection:**
+- Determine inventory carryover from last quarter's report.
+- Determine last quarter's demand (not sales — demand) AND the quarter-before-last's demand.
+- Calculate a demand estimate using a weighted average:
+  - demand_estimate = 0.6 × last_quarter_demand + 0.4 × prior_quarter_demand
+- Calculate a target production using this rule:
+  - If demand_estimate exceeded our production last quarter (we sold out or nearly sold out): target = demand_estimate + 300M.
+  - If demand_estimate was below our production last quarter (we had leftover inventory): target = demand_estimate + 100M.
+  - If demand_estimate is between 4.5B and 5.0B and we had inventory: target = demand_estimate (no buffer — aggressively reduce inventory).
+- Set quantity = MIN(capacity, target) minus any inventory carryover. Never produce more than this.
+- If inventory exists at quarter start, prioritize selling inventory first; reduce production accordingly.
+- Target: zero inventory at quarter-end.
+- Rationale for weighted-average buffer: Q24 demand dropped to 4.55B from Q23's 5.22B — a 200M buffer on last quarter alone produced 595M excess inventory and -48.6B profit. The weighted average (0.6×4.55B + 0.4×5.22B = 4.82B) would have been a much better forecast, reducing excess to ~0. The 300M buffer when demand exceeds production accounts for upside risk (Q21 demand exceeded capacity by 534M). The 100M buffer when demand is below production minimizes inventory risk while still capturing some upside.
+
+**Marketing selection:**
+- Set marketing at 2% of the allowed cap (3% of last quarter's revenue). This is slightly higher than the previous 1% to test whether marketing can stimulate demand during soft periods.
+- If demand drops below 4.5B after a price reduction to 96, do NOT increase marketing further — the demand shift is structural, not marketing-driven.
+- If marketing at 2% of cap shows no demand improvement over 2 quarters, revert to 1% of cap.
+
+**Quarterly decision checklist:**
+1. Calculate competitor average price from the report.
+2. Check if last quarter's demand exceeded production by 500M+. If yes and we haven't tested 98 recently (within last 3 quarters), set price to 98. Otherwise, follow standard price rules: if competitor avg < 95 → competitor avg minus 1; if demand < 4.5B for 2 consecutive quarters → 96; else → 97.
+3. Check inventory from last quarter. Note the amount.
+4. Retrieve last quarter's demand AND the prior quarter's demand from INSIGHTS.
+5. Calculate demand_estimate = 0.6 × last_quarter_demand + 0.4 × prior_quarter_demand.
+6. Calculate target production using the weighted-average buffer rule above. Set quantity = MIN(capacity, target) minus inventory carryover.
+7. Set marketing = 2% of the marketing cap.
+8. Record both last quarter's demand and this quarter's demand for next quarter's weighted-average calculation.
+
+**What to avoid:**
+- Never produce at full capacity when demand is clearly below capacity — inventory costs destroy profit (Q15 proved this: -57.3B profit from 728M excess inventory; Q24 proved this again: -48.6B from 595M excess).
+- Never use a single-quarter buffer regardless of demand conditions — the buffer must use a weighted average of recent demand to smooth oscillation.
+- Never spend more than 2.5% of marketing cap — ROI is uncertain and may be negative.
+- Never let inventory exceed 200M at quarter-end — holding costs and spoilage compound rapidly.
+- Never price below 95 — margin too thin.
+- Never test 98 more than once every 3 quarters — demand elasticity at 98 is severe and unpredictable.
+- Never ignore the demand trend — if demand has been below 4.8B for 3+ consecutive quarters, the market has structurally softened and production must reflect that.
+- Never rely solely on last quarter's demand for production planning — demand oscillates (Q22 5.42B→Q23 5.22B→Q24 4.55B shows accelerating decline that a weighted average captures better than a single quarter).

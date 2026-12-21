@@ -1,0 +1,25 @@
+STRATEGY:
+
+PRICE: Set price at 96. This is the proven optimum based on direct evidence. At price 96, demand has been 3.04B (Q22) and 2.93B (Q24)—an average of ~2.98B. At price 97, demand collapsed to 2.57B (Q21). At price 96.5, demand was 2.58B (Q23). The demand curve is highly elastic between 96 and 96.5: a half-point increase kills 400M+ baskets. At price 96, margin per basket is approximately 2.6 VND (96 - 88.39 - marginal cost component). At 2.98B baskets sold, gross margin is ~7.7B. At price 97 with 2.57B baskets, margin is ~3.7 VND but gross margin is only ~9.5B—however, the production cost at 2.57B is lower, and the key issue is that at 97 we consistently leave 300-470M baskets of demand unserved or face inventory buildup when we misjudge. Price 96 provides stable, high-volume demand that matches our production capability.
+
+QUANTITY: Use a demand-smoothing rule. Produce the average of the last two quarters' reported demand, rounded to the nearest 50 million. If only one quarter of data is available, use that quarter's demand. If inherited inventory exists, subtract it from the production target. This rule prevents the catastrophic swings seen in Q21 (produced 2.85B, demand was 2.57B → 205M inventory) and Q23 (produced 3.04B, demand was 2.58B → 350M inventory). By averaging two quarters, we dampen the volatility that comes from demand oscillating between ~2.6B and ~3.0B at price 96.
+
+Why not pure demand-matching (current rule)? Because demand at price 96 oscillates wildly: Q22 was 3.04B, Q23 at 96.5 was 2.58B, Q24 at 96 was 2.93B. If we match Q22's 3.04B exactly, we overproduce when demand drops. If we match Q23's 2.58B, we underproduce when demand rebounds. The two-quarter average (~2.8B) is a safer middle ground that minimizes both inventory buildup and lost sales.
+
+Why not capacity-maximizing (version 12/15)? Because at price 96, demand averages 2.98B which is below capacity of 3.10B. Producing at capacity would create 120M+ inventory every quarter, costing 0.442 VND/basket/quarter plus 3% spoilage. The demand-smoothing rule targets ~2.8-2.9B production, which is close to average demand without overcommitting.
+
+MARKETING: Spend 0 VND on marketing. Demand at price 96 has been strong (2.93-3.04B) without marketing. Marketing only makes sense if demand drops below 2.5B for two consecutive quarters at price 96.
+
+INVENTORY MANAGEMENT: Target end-of-quarter inventory at zero. If inventory exceeds 150M at quarter-end, reduce next quarter's production by the full inventory amount plus 50M to clear stock. Never let inventory exceed 250M. If it does, cut next quarter's production by 400M below the demand-smoothing target to clear stock rapidly.
+
+PROFIT TARGET: Aim for 20B+ VND quarterly operating profit. At price 96, production 2.9B, sales 2.9B: revenue ~278.4B, production cost ~256.3B (88.39 × 2.9B + 5.00/2 × 2.9B × 2.9B / 3.1B ≈ 256.3B), gross margin ~22.1B, minus fixed cost 11.07B = ~11B operating profit. But Q22 proved we can earn 22.3B when demand is high and we sell 2.77B+ at good margins. The key is to avoid the -13B and -28B losses from inventory buildup.
+
+ADAPTIVE RULES:
+- If demand at price 96 exceeds 3.05B (near capacity): raise price to 96.5 next quarter and produce at capacity.
+- If demand at price 96 is below 2.5B for two consecutive quarters: lower price to 95 and produce to match demand.
+- If market price index drops below 94: reduce price to 95 and produce to match demand.
+- If market price index rises above 98: raise price to 97 and produce to match demand.
+- If profit is negative for two consecutive quarters: cut production to 2.6B and price to 95.
+- Never let inventory exceed 250M. If it does, cut next quarter's production by 400M below demand-smoothing level to clear stock rapidly.
+- If demand exceeds production by 200M+ for two consecutive quarters: increase production to match demand exactly and consider price 96.5.
+- If demand-smoothing rule produces a number below 2.5B or above 3.05B, cap it at those bounds to avoid extreme swings.

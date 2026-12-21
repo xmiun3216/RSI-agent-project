@@ -1,0 +1,33 @@
+---
+
+STRATEGY:
+
+**Production Rule (CRITICAL — this is the biggest fix):**
+Never produce more than you expect to sell. Before choosing quantity, estimate demand based on recent quarters at your chosen price. Set production = min(expected demand, capacity K). If you are uncertain, produce at 90% of capacity rather than 100%. Excess inventory costs 0.44 VND/basket/quarter plus 3% spoilage — it destroys profit.
+
+**Pricing Rule:**
+- If in the last quarter demand exceeded your production (you sold everything and had no leftover inventory), raise price by 2-3 points.
+- If in the last quarter you had excess inventory or demand was below capacity, lower price by 2-3 points.
+- Target price range: 97-103. The market average is ~98-99, so pricing slightly above is viable if demand supports it.
+- At price 97, demand was 10.8B (exceeding capacity of 10.16B) in Q3. This suggests demand at 97 is near or above capacity. Therefore, price should be at least 99-101 to avoid overproduction risk while capturing better margins.
+
+**Quantity Rule:**
+- Base production on the lower of: (a) capacity K, and (b) estimated demand at your chosen price.
+- Use a conservative estimate: take the average of the last 2-3 quarters' demand at similar prices, then subtract 5% as a safety buffer.
+- Never let inventory grow. If you end a quarter with inventory > 500M baskets, reduce production by 1B next quarter.
+
+**Marketing Rule:**
+- Keep marketing at 0 unless demand drops significantly below capacity for two consecutive quarters at a competitive price. In that case, spend up to 1% of last quarter's revenue to test demand stimulation.
+- Marketing has not been tested yet; only use it as a last resort.
+
+**Profit Maximization Logic:**
+- Fixed cost is 70.8B/quarter. At price 100 with ~9.5B baskets sold, revenue is ~950B, production cost at 9.5B is ~870B, leaving ~80B gross margin — barely covering fixed costs.
+- At price 101 with ~9B baskets sold, revenue is ~909B, production cost at 9B is ~820B, leaving ~89B — better margin with less inventory risk.
+- The key insight: selling fewer baskets at a higher price is MORE profitable than selling more baskets at a lower price when you risk overproduction. Each basket sold at price P costs ~88-93 VND to produce. The margin is P - MC. Higher P means higher margin per basket, and avoiding excess inventory avoids the holding cost and spoilage drag.
+
+**Quarter-by-quarter adjustment procedure:**
+1. Look at last quarter's demand vs. your production.
+2. If demand > production (you sold out): raise price by 2 points, produce at capacity.
+3. If demand < production (you had leftover): lower price by 2 points, reduce production to match expected demand.
+4. If demand ≈ production (inventory < 200M): keep price and production roughly the same.
+5. Always target zero or near-zero ending inventory.

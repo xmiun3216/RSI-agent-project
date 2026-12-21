@@ -1,0 +1,24 @@
+STRATEGY:
+
+1. **Price**: Set price to 102.0 always. Q22 proved demand at 102 is 9.38B — far higher than the previously assumed 7.0-7.2B. At price 105, demand is only 6.2B. The volume difference (3.18B more baskets at 102) far outweighs the 3-point price advantage of 105.
+
+2. **Quantity**: Produce 9.0B baskets. Q22 showed demand of 9.38B at price 102, but we only sold 7.0B due to production limits. Producing 9.0B captures nearly all demand while staying safely below it. Revenue = 102 × 9.0B = 918B. Production cost = 87.95 × 9B + 2.5 × 81B²/10.16B = 791.55B + 19.93B = 811.5B. Gross margin = 106.5B. After fixed (70.8B) + marketing (5B) = 30.7B profit. This is 3x better than the 10.5B estimated at 7.0B production.
+
+3. **Marketing**: Set marketing to 5,000,000,000 VND. Q23 proved that spending 21.4B on marketing at price 105 yielded demand of only 6.22B — essentially the same as with 5B marketing. Marketing does NOT meaningfully boost demand. The extra 16B+ spend was pure waste. Keep marketing at 5B.
+
+4. **Inventory Management**:
+   - If inventory > 500M at start of quarter: Price 102, produce 8.0B, marketing 5B. Total available = inventory + 8.0B. With demand ~9.38B, we sell all available and draw down inventory.
+   - If inventory < 500M: Price 102, produce 9.0B, marketing 5B. Steady-state. Demand ~9.38B exceeds production, so we sell all 9.0B with zero inventory.
+   - **HARD CAP**: Never produce more than 9.5B. At 9.0B production with 9.38B demand, we have a 380M buffer. If demand drops below 9.0B, we'd have small inventory — acceptable.
+
+5. **Why this beats previous versions**:
+   - Versions 10-12 failed because they used price 105 (demand only 6.2B) with high production, creating inventory losses.
+   - Version 13 (current best) used price 100 or 102 with 7.0B production, leaving 2.38B demand unserved in Q22.
+   - This version uses price 102 (demand 9.38B) with 9.0B production, capturing nearly all demand. The marginal cost at 9.0B is 87.95 + 5×9/10.16 = 92.38 VND/basket. Margin = 102 - 92.38 = 9.62 VND on the last basket. Still profitable.
+   - Even if demand is only 8.5B (lower than Q22's 9.38B), we sell 8.5B, have 500M inventory (holding cost = 220M, negligible), and still earn strong profit.
+
+6. **Risk mitigation**:
+   - If Q25 demand at 102 is below 8.0B: reduce production to 7.5B next quarter.
+   - If inventory exceeds 1B: reduce production to 7.5B and maintain price 102.
+   - Never raise price above 102. The demand cliff at 105 is too severe.
+   - Never cut marketing below 5B — it may sustain the high demand levels observed.

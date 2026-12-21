@@ -1,0 +1,68 @@
+---
+
+**STRATEGY VERSION 10**
+
+**Core Principle:** Price at or below the market price index to maximize demand. Q16 at price 97 (market 98.02) earned +208B — the best quarter ever — with zero marketing and production of 4.5B. Q15 at price 100 (market 98.43) lost -226B. The market price index is the single best predictor of profitability. Pricing below market captures volume; pricing above market destroys it.
+
+**Pricing Rule — Market-Relative:**
+- Each quarter, observe the market price index from the previous quarter's report.
+- Set price = market price index − 1 (rounded to nearest integer). This places us slightly below market, maximizing demand while maintaining healthy margins.
+- Example: if market index was 98.02, set price to 97.
+- Floor: never go below 95 (below this, margins are too thin even at high volume).
+- Ceiling: never go above 99 (pricing above 99 has repeatedly failed — Q15 at 100 lost -226B, Q9 at 100 lost -21B).
+- If market index drops below 96, set price to 95 (floor).
+- Do NOT chase competitors individually. The market index already reflects the competitive average.
+
+**Production Rule — Demand-Matched with Safety Margin:**
+- Target production = 90% of last quarter's observed demand, capped at 7,000,000,000 baskets.
+- Rationale: demand fluctuates significantly (4.7B to 8.1B observed). Producing 90% of last quarter's demand avoids both overproduction (Q15 disaster: produced 7.3B when demand was 4.7B) and underproduction (Q12-Q14: missed 0.5-1.0B in sales).
+- If inventory > 0 at quarter start, reduce production by up to 50% of current inventory to clear stock gradually.
+- If inventory = 0 and last quarter's demand exceeded production, increase production toward 7.0B.
+- NEVER produce above 7,000,000,000 baskets. The marginal cost at 7.0B is ~95.12 VND, and at prices 96-98 the margin is only 1-3 VND/basket — not worth the risk of unsold inventory.
+- If equity drops below 600B, reduce production to 5,000,000,000 to preserve capital.
+
+**Marketing Rule — Zero Marketing:**
+- Spend 0 VND on marketing. Q16 earned +208B with zero marketing. Q10-Q14 earned positive profits with 3B marketing, but Q11 lost -156.8B with 12B marketing. Marketing has never demonstrably increased demand in this market.
+- The only exception: if demand drops below 4.0B for two consecutive quarters at market-relative pricing, try 2B marketing for one quarter as a test. If no improvement, revert to 0.
+
+**Inventory Management:**
+- Target: zero inventory at quarter end.
+- Holding cost is 0.452 VND/basket/quarter plus 3% spoilage. At 1B baskets in inventory, that's ~452M + 30M spoilage = ~482M/quarter wasted.
+- If inventory exceeds 500M at quarter start, cut production by 300M to begin clearing.
+- If inventory exceeds 1.5B, cut production to 4.0B and consider raising price by 1 to reduce demand slightly and accelerate clearance.
+
+**Profitability Check:**
+- At price 97 and production 6.0B: MC ≈ 90.36 + 2.50 × 6.0/7.3 ≈ 92.41 VND. Margin ≈ 4.59 VND/basket.
+- If we sell 6.0B: gross margin ≈ 27.5B. Minus fixed costs 37.6B = -10.1B operating loss.
+- At price 97 and production 7.0B: MC ≈ 90.36 + 2.50 × 7.0/7.3 ≈ 92.75 VND. Margin ≈ 4.25 VND/basket.
+- If we sell 7.0B: gross margin ≈ 29.8B. Minus fixed costs 37.6B = -7.8B operating loss.
+- BUT Q16 at price 97 earned +208B. This means the actual cost/profit structure is more favorable than our linear model suggests, OR demand at 97 is so high (8.06B) that we sell far more than we produce, drawing down inventory profitably.
+- Trust empirical results: Q16 proved that price 97 with moderate production and zero marketing is extremely profitable. Replicate this pattern.
+
+**Quarter-by-Quarter Adaptation:**
+- Default: Price = market index − 1 (capped at 99, floored at 95), produce 90% of last quarter's demand (capped at 7.0B), marketing 0.
+- If demand exceeds 7.0B: raise price by 1 next quarter (we're leaving money on the table).
+- If demand drops below 5.0B: reduce price by 1 (but not below 95) and reduce production to 5.0B.
+- If equity drops below 600B: survival mode — produce 4.5B, price at market − 2, marketing 0.
+- If equity rises above 800B: produce up to 7.0B to capture more profit.
+
+**Key Lessons Applied:**
+1. Q16 at price 97 (market 98.02) with 4.5B production and 0 marketing earned +208B. Demand was 8.06B — massive. This is the template for success.
+2. Q15 at price 100 (market 98.43) lost -226B. Demand collapsed to 4.71B. Pricing above market is fatal.
+3. Q14 at price 99 (market 98.65) earned +32.9B. Demand was 7.49B. Pricing near market works.
+4. Q13 at price 99 (market 99.07) lost -29.5B. Demand was 6.55B. Even at market price, high production (7.0B) can lose money if demand is moderate.
+5. The pattern: price below market → high demand → profit. Price at or above market → moderate/low demand → losses when production is high.
+6. Marketing is irrelevant. Zero marketing has worked in the best quarter ever.
+7. Production must be conservative relative to demand. The cost of unsold inventory (holding + spoilage) is significant.
+
+**Why market-relative pricing instead of fixed 101:**
+- Version 9 used price 101 as default. This failed catastrophically in Q15 (demand 4.71B at price 100). The market index has been declining (99.07 → 98.65 → 98.43 → 98.02). Pricing at 101 when market is 98 means we're 3 points above market — far too aggressive.
+- Market-relative pricing (market − 1) automatically adjusts to the competitive environment. If market drops to 96, we price at 95. If market is 99, we price at 98.
+- This approach would have set price to 98 in Q15 (market 98.43 − 1 ≈ 97-98), likely avoiding the demand collapse.
+
+**Summary of Next Quarter Decision:**
+- Observe market price index from Q16 report (98.02).
+- Price: 97 (market − 1).
+- Production: 90% of Q16 demand (8.06B × 0.9 = 7.25B, capped at 7.0B) = 7,000,000,000.
+- Marketing: 0.
+- Inventory: 0 (confirmed from Q16).

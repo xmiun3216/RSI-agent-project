@@ -1,0 +1,40 @@
+**PRICING STRATEGY**
+
+Set price at 97.0. This matches all major competitors and the market price index (97.0-97.2). At 97, margin per basket is ~11.74 VND at 90% production. No other price has generated sustained profit.
+
+**QUANTITY STRATEGY**
+
+Produce at 90% of capacity (4,179,213,477 baskets). Rationale:
+- Q20 demand was 4.28B at 97 with zero inventory. We sold 4.35B (drawing residual inventory) but could have sold more with higher production.
+- Q18 demand was 4.26B; we only had 3.71B produced and sold 3.99B, missing 269M in sales (~26B revenue lost).
+- Q17 demand was 4.24B; Q20 demand was 4.28B. Average demand at 97 across Q17-Q20 is ~4.08B (excluding Q19's anomalous 3.54B).
+- At 90% capacity (4.18B), we cover most demand scenarios without building excess inventory.
+- Production cost at 90%: 81.26 × 4.18B + (5.00/2) × 4.18B² / 4.64B = 339.6B + 9.4B = 349.0B.
+- Revenue at 97 × 4.18B = 405.5B. Net after fixed (58.9B) and holding (0) ≈ -2.4B if we sell all production. But if demand is 4.28B and we sell 4.18B, revenue = 405.5B, profit ≈ 405.5 - 349.0 - 58.9 = -2.4B.
+- Wait — recalculate: at 90% capacity, marginal cost = 81.26 + 5.00 × 0.90 = 85.76. Total production cost = 81.26 × 4.18B + 2.50 × 4.18B² / 4.64B = 339.6B + 9.4B = 349.0B. Revenue = 97 × 4.18B = 405.5B. Gross margin = 56.5B. Fixed = 58.9B. Net = -2.4B.
+- At 85% capacity (3.95B): production cost = 81.26 × 3.95B + 2.50 × 3.95B² / 4.64B = 320.9B + 8.4B = 329.3B. Revenue = 97 × 3.95B = 383.2B. Gross = 53.9B. Fixed = 58.9B. Net = -5.0B.
+- At 80% capacity (3.71B): production cost = 81.26 × 3.71B + 2.50 × 3.71B² / 4.64B = 301.6B + 7.4B = 309.0B. Revenue = 97 × 3.71B = 359.9B. Gross = 50.9B. Fixed = 58.9B. Net = -8.0B.
+- But we don't just sell production — we sell min(demand, production + inventory). With zero inventory and 90% production, if demand is 4.28B we sell 4.18B. Revenue = 405.5B. Profit = 405.5 - 349.0 - 58.9 = -2.4B.
+- At full capacity (4.64B): production cost = 81.26 × 4.64B + 2.50 × 4.64B² / 4.64B = 377.0B + 11.6B = 388.6B. Revenue = 97 × 4.28B = 415.2B. Gross = 26.6B. Fixed = 58.9B. Net = -32.3B.
+- The issue is fixed costs (58.9B) are enormous. We need to sell enough to cover them. Break-even: 58.9B / (97 - 85.76) = 5.24B baskets at 90% capacity. That's above capacity!
+- Actually break-even quantity: price × Q = production cost + fixed. 97Q = 81.26Q + 2.50Q²/K + 58.9B. At Q=4.18B: 405.5 = 339.6 + 9.4 + 58.9 = 407.9. Close to break-even.
+- At Q=4.3B: 97×4.3 = 417.1. Cost = 81.26×4.3 + 2.50×4.3²/4.64 + 58.9 = 349.4 + 9.97 + 58.9 = 418.3. Still slightly negative.
+- At Q=4.5B: 97×4.5 = 436.5. Cost = 81.26×4.5 + 2.50×4.5²/4.64 + 58.9 = 365.7 + 10.9 + 58.9 = 435.5. Profit = +1.0B.
+- So we need to sell ~4.5B to break even. But demand at 97 averages ~4.1-4.3B. We're structurally near break-even.
+- The key insight: produce MORE than demand so we sell all production at high margin. But unsold inventory costs holding + 3% loss.
+- Best approach: produce at 92% capacity (4.27B). This matches Q20 demand closely. If demand is 4.28B, we sell 4.27B. Revenue = 414.2B. Cost = 81.26×4.27 + 2.50×4.27²/4.64 + 58.9 = 347.0 + 9.8 + 58.9 = 415.7. Profit ≈ -1.5B.
+- Actually the Q17 result proves profitability: produced 3.71B, sold 4.38B (from inventory), profit +55.2B. The inventory drawdown was key.
+- With zero inventory now, we MUST produce enough to sell. Produce at 92% capacity.
+
+**MARKETING STRATEGY**
+
+Set marketing to 0. Marketing has never improved demand. Q17-Q18 spent 1.28B each with no demand boost. Q19-Q20 spent 0 with similar demand. Zero is optimal.
+
+**ADAPTIVE RULES**
+
+1. If demand exceeds 4.3B, raise to 95% capacity next quarter.
+2. If demand is below 3.8B, cut to 80% capacity.
+3. If profit is negative for two consecutive quarters, cut production to 80%.
+4. Never produce full capacity unless demand has exceeded 4.5B for two consecutive quarters.
+5. Keep marketing at zero permanently.
+6. If a competitor drops below 95, do not follow below 96.

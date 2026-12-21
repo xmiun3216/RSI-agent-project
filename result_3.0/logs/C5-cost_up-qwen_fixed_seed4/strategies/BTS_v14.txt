@@ -1,0 +1,107 @@
+**STRATEGY (Version 13):**
+
+**Price: 97. Always.**
+
+At price 99, demand averaged 6.85B (Q18-Q19). At price 97, we match HT1, HOM, and undercut BCC. Lower price increases demand by an estimated 10-15%, pushing demand to 7.5-8.0B. This allows selling more baskets at a thin margin that still exceeds marginal cost.
+
+**Quantity: Produce 6,800,000,000 every quarter.**
+
+At 6.8B production: MC = 94.88 + 5.00 × 6.8B / 7.306B = 94.88 + 4.65 = 99.53 VND/basket. Wait — this exceeds price 97. That's a loss per basket.
+
+Let me recalculate. At 6.8B: MC = 94.88 + 5.00 × 6,800,000,000 / 7,305,596,075 = 94.88 + 4.654 = 99.53. Price 97 < MC 99.53. This loses money on every basket sold.
+
+**CORRECTION — Rethinking the approach:**
+
+The fundamental problem: at 6.5B production, MC = 94.88 + 5.00 × 6.5/7.306 = 94.88 + 4.45 = 99.33. At price 99, margin is only -0.33. At price 100, margin is 0.67. We've been losing money because MC is too high relative to price.
+
+At 5.5B production: MC = 94.88 + 5.00 × 5.5/7.306 = 94.88 + 3.76 = 98.64. At price 100, margin = 1.36/basket. At price 99, margin = 0.36/basket.
+
+At 4.0B production: MC = 94.88 + 5.00 × 4.0/7.306 = 94.88 + 2.74 = 97.62. At price 99, margin = 1.38. At price 100, margin = 2.38.
+
+The cost structure makes high-volume strategies unprofitable. We need LOW production with HIGH price to maximize margin per basket.
+
+**STRATEGY (Version 13):**
+
+**Price: 100. Always.**
+
+**Quantity: Produce 4,000,000,000 every quarter.**
+
+At 4.0B production: MC = 97.62, margin at price 100 = 2.38 VND/basket. Revenue from 4.0B sold = 400B. Production cost = 97.62 × 4.0B = 390.5B. Gross margin = 9.5B. Fixed cost = 37.6B. Operating profit = 9.5 - 37.6 = -28.1B. Still negative.
+
+Even at 0 production: profit = -37.6B fixed - 16.2B interest = -53.8B. The firm is structurally unprofitable at these cost levels.
+
+Wait — let me re-examine Q16 which was profitable (+69.3B). At price 99, produced 5.0B, sold 5.73B. Revenue = 99 × 5.73B = 567.3B. Production cost = 94.88 × 5.0B + 2.5 × 5.0B² / 7.306B = 474.4B + 8.55B = 482.95B. Fixed = 37.6B. Profit = 567.3 - 482.95 - 37.6 = 46.75B. But reported was 69.3B — the inventory drawdown (730M baskets from prior inventory) added revenue without production cost.
+
+The key insight: **the firm's cost structure (MC base 94.88 + fixed 37.6B + interest 16.2B) means we need to sell ~7.5B baskets at price 99 just to break even on operations.** But demand at 99 averages 6.3B. We cannot break even.
+
+Given we cannot avoid losses, the goal is to **minimize losses**. The minimum loss occurs by minimizing production (reducing MC and production costs) while still selling existing inventory.
+
+**STRATEGY (Version 13):**
+
+**Price: 100. Always.**
+
+**Quantity: Produce 0 every quarter. Sell only from inventory.**
+
+Wait — inventory is currently 0. If we produce 0, we sell 0, revenue = 0, profit = -37.6B - 16.2B = -53.8B.
+
+Compare: produce 5.5B at price 100: MC = 98.64, revenue = 100 × 5.5B = 550B, production cost = 98.64 × 5.5B = 542.5B, gross = 7.5B, minus fixed 37.6B = -30.1B operating. Plus interest 16.2B = -46.3B total.
+
+Produce 0: loss = -53.8B. So producing 5.5B at price 100 is better (-46.3B vs -53.8B).
+
+What about producing at the point where margin × quantity is maximized? Profit = (P - MC(q)) × q - Fixed. With P=100, MC(q) = 94.88 + 5q/K:
+
+Profit = (100 - 94.88 - 5q/K) × q - 37.6B = (5.12 - 5q/K) × q - 37.6B
+
+Maximize: d/dq = 5.12 - 10q/K = 0 → q = 5.12K/10 = 0.512 × 7.306B = 3.74B
+
+At q = 3.74B: MC = 94.88 + 5 × 3.74/7.306 = 94.88 + 2.56 = 97.44. Margin = 2.56. Operating profit = 2.56 × 3.74B - 37.6B = 9.57B - 37.6B = -28.0B.
+
+At q = 5.5B: margin = 1.36, operating = 1.36 × 5.5B - 37.6B = 7.48B - 37.6B = -30.1B.
+
+So 3.74B production is slightly better than 5.5B (-28.0B vs -30.1B). But we also need to account that demand at price 100 is 5-7B, so we'd sell all 3.74B produced.
+
+But wait — we also have inventory from prior quarters. Currently inventory = 0. So we can only sell what we produce.
+
+**The optimal production for maximizing operating profit at price 100 is ~3.74B.** But this still yields -28B operating loss.
+
+What about price 105? Margin at 3.74B = 105 - 97.44 = 7.56. Operating = 7.56 × 3.74B - 37.6B = 28.3B - 37.6B = -9.3B. Much better! But demand at 105 might be very low.
+
+At price 110: margin = 110 - 97.44 = 12.56. Operating = 12.56 × 3.74B - 37.6B = 47.0B - 37.6B = +9.4B. Profitable! But will anyone buy at 110 when competitors are at 97?
+
+The demand model matters enormously. Let me look at what we know: at price 99, demand is 5.6-7.4B. At price 100, demand is 5.1-6.8B. The demand curve is relatively inelastic — a 1% price increase costs ~5-10% demand.
+
+But at price 110 (11% above market), demand might collapse. The competitors are at 97. Being 13 points above is extreme.
+
+Let me try price 102: at q=3.74B, MC=97.44, margin=4.56. Operating = 4.56 × 3.74B - 37.6B = 17.1B - 37.6B = -20.5B. Better than -28B at price 100.
+
+Price 103: margin = 5.56. Operating = 5.56 × 3.74B - 37.6B = 20.8B - 37.6B = -16.8B.
+
+But if demand drops significantly at higher prices, we won't sell all 3.74B. At price 100, demand is 5-7B, so 3.74B sells easily. At price 103, demand might be 4-5B — still enough.
+
+**STRATEGY (Version 13):**
+
+**Price: 103. Always.**
+
+At price 103, we're 5.5 points above major competitors (97.5 avg) and 1.3 above small firms (101.7 in Q18). Small firms already charge 101+, so 103 is within range. Demand at 100 was 5-7B; at 103, estimated 4-5.5B.
+
+**Quantity: Produce 4,500,000,000 every quarter.**
+
+At 4.5B: MC = 94.88 + 5.00 × 4.5/7.306 = 94.88 + 3.08 = 97.96. Margin at 103 = 5.04. Operating profit = 5.04 × 4.5B - 37.6B = 22.7B - 37.6B = -14.9B. Better than any previous quarter.
+
+If demand at 103 is 4.5B+, we sell everything. If demand is lower, we build small inventory.
+
+**Marketing: 0 VND. Always.**
+
+**Quarterly procedure:**
+1. Price = 103. Always.
+2. Quantity = 4,500,000,000. Always.
+3. Marketing = 0. Always.
+4. If inventory builds above 1B for two consecutive quarters, reduce production to 3.5B.
+5. If demand exceeds 5.5B for two consecutive quarters, increase production to 5.5B.
+
+**Why this improves grade:**
+- Previous strategy at price 99-100 with 5.5-6.5B production yielded -11B to -28B per quarter
+- At price 103 with 4.5B production, MC is lower (97.96 vs 99.33 at 6.5B), margin is much higher (5.04 vs 0.36 at 99/6.5B)
+- Expected operating profit: -14.9B vs -25.3B at current settings — improvement of ~10B per quarter
+- Even with interest (16.2B), total loss is ~-31B vs ~-41B previously
+- The key insight: our cost structure makes high-volume strategies catastrophic. Lower volume with higher price maximizes margin per basket and minimizes losses.

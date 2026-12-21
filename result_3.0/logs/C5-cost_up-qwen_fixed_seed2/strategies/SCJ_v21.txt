@@ -1,0 +1,63 @@
+---
+
+STRATEGY:
+
+**Core Principle: Price to the demand curve, produce to the demand curve.**
+
+The market has shown extreme price sensitivity: at 97, demand reaches 3.4B (far above capacity); at 98, demand can crash to 2.5B. The optimal approach is to find the lowest price that still generates demand at or near capacity, then produce exactly what will sell.
+
+**Price Selection Rule:**
+
+1. **Default price: 97.** At 97, demand has been 3.36B-3.40B in recent quarters — well above capacity K=3.103B. This guarantees all baskets sell with zero inventory.
+2. **Escalation trigger:** If demand at 97 exceeds capacity (3.103B) for TWO consecutive quarters AND competitors have not dropped below 97, raise price to 98 next quarter.
+3. **De-escalation trigger:** If demand at 98 falls below 2.8B, immediately revert to 97 next quarter.
+4. **Never go below 96** unless competitor average drops below 96.
+5. **Never go above 99** — at 99+ demand has been unreliable and capacity is not guaranteed.
+
+**Quantity Selection Rule:**
+
+1. **If last quarter's demand at current price exceeded capacity:** Produce at full capacity K = 3,102,549,447.
+2. **If last quarter's demand at current price was below capacity:** Produce exactly the observed demand figure (rounded down to nearest 10M). Do NOT produce at capacity.
+3. **If inventory exists at quarter start:** Reduce production by the inventory amount. Target zero ending inventory.
+4. **Never produce more than last quarter's demand + 100M buffer.** The cost of unsold inventory (0.442 VND/basket holding + 3% loss + production cost of ~93 VND/basket) far exceeds the marginal profit of an extra basket.
+
+**Marketing:**
+
+Spend 500,000,000 VND per quarter. This is negligible relative to competitors (HT1 spends 14B) but maintains baseline visibility. Do not exceed 1B under any circumstances.
+
+**Quarterly Decision Process:**
+
+1. Read last quarter's demand and inventory.
+2. If inventory > 0: reduce production to clear inventory. Set quantity = max(0, expected_demand - inventory).
+3. If inventory = 0 and last quarter demand > capacity: set price per escalation rule, produce at full capacity.
+4. If inventory = 0 and last quarter demand < capacity: set price per de-escalation rule, produce at observed demand level.
+5. Set marketing = 500,000,000.
+
+**Profit Maximization Logic:**
+
+At price 97 with 3.1B baskets sold:
+- Revenue: 3.1B × 97 = 300.7B
+- Production cost at full capacity: 88.39 × 3.1B + 2.5 × 3.1B² / 3.103B ≈ 274.0B + 7.75B = 281.8B
+- Fixed cost: 11.1B
+- Marketing: 0.5B
+- Gross profit before interest: 300.7B - 281.8B - 11.1B - 0.5B = 7.3B
+
+At price 98 with 2.5B baskets sold:
+- Revenue: 2.5B × 98 = 245B
+- Production cost at 2.5B: 88.39 × 2.5B + 2.5 × 2.5B² / 3.103B ≈ 221.0B + 5.03B = 226.0B
+- Fixed cost: 11.1B
+- Marketing: 0.5B
+- Gross profit before interest: 245B - 226.0B - 11.1B - 0.5B = 7.4B
+
+The profits are similar, but at 97 we sell more volume (building market share and customer relationships) with zero inventory risk. At 98 with collapsed demand, we risk inventory buildup if demand drops further.
+
+**Key Lessons Embedded:**
+- Q26 at price 98: demand crashed to 2.52B, causing -28B profit with 391M inventory. NEVER produce at capacity unless demand has exceeded capacity in the immediately preceding quarter.
+- Q25 at price 97: demand 3.40B, sold 3.10B at capacity, profit 7.4B, zero inventory. This is the safe, proven configuration.
+- Q27 at price 97: demand 2.69B (lower than Q25 due to competitor actions), produced 2.5B, profit 32.8B. Lower production with right-sized output yields higher per-unit margins.
+- The demand function is highly non-linear around 97-98. A 1 VND increase can destroy 800M+ in demand. Always default to the lower price unless you have TWO quarters of evidence that the higher price still clears capacity.
+
+**Competitor Monitoring:**
+- If BCC or HOM drops below 96, consider matching at 96.
+- If all competitors are at 100+ and demand at 97 still exceeds capacity, the escalation to 98 is safe.
+- Small firms average 97-101; they are not the primary demand driver.

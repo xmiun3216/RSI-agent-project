@@ -1,0 +1,32 @@
+---
+
+**STRATEGY: Price, Quantity, and Marketing Decisions (Version 4)**
+
+**Core Principle: The fixed cost of 58.9B/quarter is unavoidable. At full capacity, marginal cost is 86.26 VND/basket. Every VND of margin above that goes toward covering fixed costs. Price must be high enough to generate sufficient contribution margin — 98 is the minimum price that reliably produces positive profit when capacity-constrained.**
+
+**PRICE (set each quarter):**
+- Set price at 98 as the default. At full capacity, margin = 98 - 86.26 = 11.74 VND/basket. On 4.64B baskets, contribution = ~54.5B, which nearly covers the 58.9B fixed cost. This is the minimum viable margin.
+- If market price index rises above 100, set price at 99.
+- If market price index drops below 97, set price at 96 (to preserve demand volume).
+- Do NOT go below 95. The margin loss is catastrophic given fixed costs.
+- Do NOT go above 100 unless market price index exceeds 101.
+- Key insight from Q5-Q8: At price 96, margin at capacity is only 9.74/basket → 45.2B contribution → still loses money after 58.9B fixed cost. At price 98, margin is 11.74 → 54.5B contribution → much closer to breakeven. The demand loss from 96→98 is modest (Q6 showed 4.96B demand at 97, well above capacity), so the margin gain dominates.
+
+**QUANTITY (set each quarter):**
+- Produce at full capacity (K = 4,643,570,530) as the default. Demand has exceeded capacity in 3 of the last 4 quarters (Q6: 4.96B, Q7: 4.66B, Q8: 6.33B). There is no benefit to reducing production when demand exceeds supply.
+- Only reduce production if demand drops below 4.2B for two consecutive quarters (indicating sustained weak demand). In that case, reduce to 4.0B to avoid inventory buildup.
+- If inventory exceeds 300M at quarter start, reduce production by 200M below target to draw down inventory.
+- NEVER leave baskets unsold — inventory costs 0.406 VND/basket/quarter plus 3% loss per quarter.
+
+**MARKETING (set each quarter):**
+- Set marketing at 80% of the maximum allowed (3% of last quarter's revenue). 
+- Rationale: Demand has consistently exceeded capacity (Q6-Q8), meaning marketing is not the binding constraint on sales — capacity is. However, strong marketing sustains demand at high levels, which protects against demand shocks and keeps the market price index elevated. At 80% of cap (~8-9B), we maintain strong demand while saving ~2B vs maxing out.
+- If demand drops below production for 2 consecutive quarters, increase marketing to 90% of cap to stimulate demand.
+- If demand exceeds production by more than 1B for 2 consecutive quarters (very strong demand), reduce marketing to 60% of cap since demand is already robust without it.
+
+**INVENTORY MANAGEMENT:**
+- If inventory exceeds 500M at quarter start, reduce production by 300M below target and consider a 1-point price reduction for one quarter only to clear stock.
+- If inventory is 0 and demand exceeds production, increase production toward capacity (already at default).
+
+**WHY THIS APPROACH:**
+The fundamental problem in Q5-Q8 was that price 96 at full capacity yields only 9.74 VND/basket margin → 45.2B contribution → guaranteed loss of ~13.7B after fixed costs. Price 98 yields 11.74 VND/basket margin → 54.5B contribution → loss of only ~4.4B (or profit if demand is slightly below capacity and we avoid the highest marginal cost baskets). The demand evidence strongly supports this: at price 97, demand was 4.96B (Q6) and 6.33B at 96 (Q8) — both far exceeding capacity of 4.64B. Even if demand drops 15% from 96→98, it would still be ~5.4B, well above capacity. The margin improvement of 2 VND/basket on 4.64B baskets adds 9.3B to contribution — this is the difference between a -10B quarter and a -1B quarter, or potentially positive profit. Marketing at 80% (vs 60%) provides additional demand insurance at modest cost.

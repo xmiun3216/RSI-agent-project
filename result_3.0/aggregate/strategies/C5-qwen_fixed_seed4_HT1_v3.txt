@@ -1,0 +1,27 @@
+STRATEGY:
+
+**Price: Set at 98 every quarter.**
+At price 96, demand was 20.73B (exceeding capacity of 20.25B), meaning we are supply-constrained. Lowering price further only reduces margin without selling more. At price 100, demand was only 17.35B — well below capacity, leaving unsold inventory and wasted production. Price 98 is the optimal balance: it generates enough demand to fill capacity while preserving a margin of ~7.77 VND per basket (98 - 90.23 marginal cost at full capacity) versus only ~5.77 at price 96. The extra 2 VND per basket on 20.25B baskets adds ~40.5B VND in gross margin per quarter compared to pricing at 96.
+
+**Quantity: Produce at full capacity (20,250,967,164 baskets) every quarter.**
+Since demand at price 98 is expected to be close to or above capacity (between 17.3B at price 100 and 20.7B at price 96, interpolating to ~19-20B at 98), producing at full capacity ensures we can serve all demand. The marginal cost at full capacity is 90.23 VND, still well below price 98. Any unsold inventory costs only 0.426 VND per basket to hold plus 3% loss, which is acceptable if demand falls slightly short.
+
+**Marketing: Set at the maximum allowed limit (3% of last quarter's sales revenue) every quarter.**
+Marketing drives demand. Since we are capacity-constrained, every additional unit of demand translates directly into revenue (we sell what we produce). The Q4 experiment showed that 58.3B in marketing at price 96 was too aggressive relative to the thin margin, but the problem was the low price, not the marketing level. At price 98 with better margins, maximum marketing spend is justified because:
+- It pushes demand higher, ensuring we sell all produced baskets.
+- The marginal revenue per basket sold is 98 - 90.23 = 7.77 VND, so even modest marketing ROI is positive.
+- Competitors like BTS spend 18-22B on marketing; we need to be competitive to maintain demand share.
+
+**Quarterly decision rules:**
+1. Price = 98 (fixed, do not change unless market price index drops below 95, indicating severe deflation).
+2. Quantity = K (full capacity, always).
+3. Marketing = 0.03 × (last quarter's price × last quarter's baskets sold). This is the maximum allowed.
+
+**Contingency adjustments:**
+- If demand at price 98 falls below 18B for two consecutive quarters, reduce price to 96 (proven to generate 20.7B demand).
+- If competitors drop prices below 95, consider matching to avoid demand collapse.
+- If marketing cap is very low (because prior quarter sales were weak), still spend the full cap — it's the best available.
+- Never hold inventory intentionally; produce exactly what can be sold at full capacity.
+
+**Rationale for why this beats the previous approach:**
+The previous strategy oscillated between prices 96-100 and varied marketing wildly (from 6B to 58B). This caused profit volatility. The key insight is: we are capacity-constrained at prices 96-98, so we should maximize margin per basket (higher price) while ensuring demand fills capacity (enough marketing). Price 98 with maximum marketing should yield: ~20B baskets sold × 7.77 margin = ~155B gross margin, minus 118B fixed costs, minus marketing (~18-20B at 3% cap), minus interest (~10.6B) = ~6-8B net profit per quarter minimum, with upside if demand exceeds capacity significantly.

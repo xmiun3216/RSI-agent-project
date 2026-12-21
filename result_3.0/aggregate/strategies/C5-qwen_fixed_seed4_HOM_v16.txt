@@ -1,0 +1,44 @@
+**Price:** Set price at 97. Evidence from Q21-Q24 shows that price 96 did not meaningfully boost demand over price 97. Q21 at price 97 had demand of 3.74B; Q23 at price 96 had demand of 3.92B—only 180M more despite dropping price. Meanwhile, the 1 VND per basket margin loss at price 96 costs approximately 4B VND per quarter on 4B baskets sold. The market price index is 97.0-97.2, so price 97 is slightly below market average—competitive enough. Competitors at 96 (HT1, QNC) have massive marketing budgets (15B, 7B) that drive their demand regardless of our price. Our 1-point price advantage is insufficient to overcome their marketing spend, so we should maximize margin instead.
+
+**Quantity:** Produce at 90% capacity (4.18B baskets). The reasoning:
+
+Inventory is now at 0 after Q24. This is the first time in many quarters we have zero inventory drag. Q24 proved that high production works when demand is strong: producing 4.10B at price 96 with demand of 4.89B generated 36.5B profit. The key insight is that we should produce aggressively when inventory is zero, because:
+
+1. At 90% capacity (4.18B), marginal cost is 81.26 + 5.00 × 4.18/4.64 = 85.76 VND. At price 97, margin is 11.24 VND per basket.
+2. Contribution from 4.18B sold = 47.0B VND. This still doesn't cover the 58.9B fixed cost, but it's far better than 80% capacity (3.71B) which only generates 43.6B contribution.
+3. The demand range at price 97 across Q13-Q24 is 3.74B to 4.89B, averaging about 4.2B. At 4.18B production, we sell everything in most quarters and only build small inventory in the lowest-demand quarter (3.74B), which costs only 440M baskets × 0.406 = 179M holding cost—trivial compared to the 3.4B additional contribution from producing 470M more baskets.
+4. With zero starting inventory, even if Q25 demand is 3.74B, we end with 440M inventory (manageable). If demand is 4.5B+, we sell all 4.18B and draw from nothing—still zero inventory.
+
+The math on why 90% beats 80%: At 80% (3.71B), contribution is 3.71B × 11.24 = 41.7B. At 90% (4.18B), contribution is 4.18B × 11.24 = 47.0B. The difference is 5.3B VND in additional contribution. Even in the worst case (demand 3.74B), we produce 440M extra baskets that cost us 85.76 × 440M = 37.7B to produce but only save 440M × 0.406 = 179M in holding. Wait—those unsold baskets cost 85.76 VND each to produce with no revenue. That's 37.7B in wasted production. This is why we can't just produce at full capacity blindly.
+
+Revised reasoning: Produce at 85% capacity (3.95B). At 85%, marginal cost is 81.26 + 5.00 × 3.95/4.64 = 85.51 VND. Margin at price 97 is 11.49 VND. Contribution from 3.95B = 45.4B. In the worst demand quarter (3.74B), we produce 210M extra baskets costing 210M × 85.51 = 18.0B in production with no revenue—still painful. But the average demand is 4.2B, meaning in 3 out of 4 quarters we sell all 3.95B and capture 45.4B contribution.
+
+Actually, let me reconsider. The Q24 result was extraordinary: 36.5B profit. That happened because demand was 4.89B and we produced 4.10B, selling 4.61B (drawing from inventory). The profit formula: 96 × 4.61B - production cost - 58.9B fixed - 5B marketing - holding = 36.5B. The key was selling 4.61B baskets.
+
+With zero inventory now, if we produce 4.18B and demand is 4.5B, we sell 4.18B (all we have). Revenue = 97 × 4.18B = 405.5B. Production cost = 85.76 × 4.18B = 358.5B. Profit = 405.5B - 358.5B - 58.9B - 5B = -16.9B. Still negative.
+
+The fundamental issue: fixed cost of 58.9B per quarter requires selling approximately 5.2B baskets at price 97 to break even (58.9B + 5B marketing = 63.9B overhead; at 11.24 margin, need 5.69B sold). Demand has never exceeded 4.89B. We cannot break even in any single quarter. The best we can do is minimize losses or maximize profit in high-demand quarters.
+
+Given this, the optimal strategy is to produce at the level that maximizes expected contribution while avoiding inventory buildup. Since demand averages 4.2B and we want to avoid producing more than demand in any quarter, 85% capacity (3.95B) is the sweet spot: it's below the minimum demand of 3.74B... wait, 3.95B > 3.74B. So in the worst quarter, 210M goes unsold.
+
+Let me use 82% capacity (3.81B). This is above the minimum demand (3.74B) by only 70M, meaning even in the worst quarter only 70M goes unsold (cost: 70M × 85.4 = 6.0B wasted). In average quarters (4.2B demand), we sell all 3.81B. Contribution = 3.81B × 11.49 = 43.8B.
+
+But Q24 showed demand can hit 4.89B. If we produce only 3.81B, we leave 1.08B demand unserved. That's 1.08B × 11.49 = 12.4B in foregone contribution.
+
+The tension: produce high to capture high-demand quarters, but risk inventory in low-demand quarters. With zero inventory, the risk is lower. Let me produce at 88% capacity (4.09B). In the worst quarter (3.74B), 350M unsold costs 350M × 85.7 = 30.0B wasted. In average quarter (4.2B), we sell all 4.09B. Contribution = 4.09B × 11.24 = 46.0B.
+
+Given the version history shows that 90% capacity (version 15) lost to version 10 by 10.6B, and version 10 used 80%, I should not go too high. But version 15 was tested when inventory was 846M—completely different situation. Now inventory is 0.
+
+**Final quantity decision:** Produce at 85% capacity (3.95B). This is a moderate increase from 80% that captures more demand in good quarters while limiting inventory risk in bad quarters. With zero starting inventory, even if Q25 is a bad quarter (3.74B demand), we end with 210M inventory—costing only 85M holding + 6M spoilage = trivial.
+
+**Marketing:** Spend 5 billion VND per quarter. This has been our standard for Q21-Q24. The marketing cap is 3% of last quarter's revenue. Q24 revenue was 96 × 4.61B = 442.6B, so the cap is 13.3B. We're well within limits. 5B marketing has not been proven to significantly boost demand beyond what competitors' spending drives, but reducing it risks losing share. Keep at 5B.
+
+**Monitoring rules:**
+- If demand exceeds 4.5B and inventory stays at 0, increase production to 90% (4.18B) next quarter.
+- If inventory builds above 300M after any quarter, reduce production to 80% (3.71B) next quarter.
+- If demand drops below 3.5B for two consecutive quarters, reduce price to 95 and marketing to 4B.
+- If market price index rises above 99, raise price to 98.
+- If competitors' average price drops below 95, match at 95.
+
+**Why this should improve on version 10:**
+Version 10 produced at 80% (3.71B) which was appropriate when inventory was 1.16B and we needed to draw it down. Now inventory is 0. Producing at 85% (3.95B) captures 240M more baskets per quarter in average/high-demand scenarios, adding 2.8B VND in contribution. The inventory risk is minimal with zero starting inventory—even a bad quarter only builds 210M inventory (costing ~85M in holding). The price increase from 96 to 97 adds 1 VND per basket margin on ~4B baskets = 4B VND per quarter improvement. Combined, these changes should add 5-7B VND per quarter to the grade.

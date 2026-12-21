@@ -1,0 +1,123 @@
+**STRATEGY:**
+
+**Price: Set at 100.**
+Q22 and Q23 proved that price 100 works: demand was 4.98B and 4.81B respectively, both exceeding production at 90% capacity (4.72B), and profit was nearly breakeven at -1.78B. The market price index has been stable at 99.08–99.19, and major competitors price at 97–99. At price 100, we are above major competitors but within range of small-firm average (99.55–100.51). The +1.30 premium over major competitors has not collapsed demand. Price 100 generates 3.92 VND/basket margin at 90% capacity and 4.27 VND/basket at 80% capacity — significantly better than price 99's 3.13 VND/basket at 85%. There is no reason to go lower.
+
+**Quantity: Produce at 80% of capacity (4,196,818,415 baskets).**
+This is the critical fix. Q24 produced 4,983,721,868 (95% capacity) but demand was only 4,163,877,990 — we overproduced by 820M baskets, creating 689M in unsold inventory. The inventory holding cost (0.469 VND/basket/quarter) plus 3% quarterly loss plus the wasted production cost on unsold baskets turned a potentially -2B quarter into a -70.6B disaster. The root cause: demand at price 100 has been declining (5.62B → 4.98B → 4.81B → 4.16B across Q21-Q24), and we kept increasing production. At 80% capacity, marginal cost is 93.73 + 5.00 × 0.80 = 97.73 VND/basket. At price 100, margin is 2.27 VND/basket. With 4.20B baskets sold, that's 9.53B in variable margin. After 17.76B fixed costs and 2B marketing, the operating loss is approximately -10.2B — better than Q22/Q23's -1.78B only if demand stays above 4.20B (which it has in every quarter except Q24). But the key advantage is safety: at 80% capacity, even if demand drops to 4.0B, we sell 4.0B with no inventory buildup, avoiding the catastrophic holding costs that destroyed Q24.
+
+**Why 80% and not 85% or 90%:**
+- At 90% capacity (4.72B), marginal cost is 96.08, margin at 100 is 3.92/basket. If demand is 4.72B+, profit is better than 80%. But Q24 proved demand can drop to 4.16B at price 100, creating massive inventory losses. The risk-reward is terrible: upside of ~1.5B extra margin vs downside of -68B inventory disaster.
+- At 85% capacity (4.46B), marginal cost is 95.87, margin at 100 is 4.13/basket. This was Q21's setup and worked well (demand 5.62B). But Q24's demand of 4.16B shows 85% is still risky — 300M excess baskets would incur holding costs.
+- At 80% capacity (4.20B), we are below even Q24's depressed demand of 4.16B... wait, 4.20B > 4.16B. Let me reconsider.
+
+Actually, Q24 demand was 4.16B at price 100. At 80% capacity we produce 4.20B, which still exceeds Q24 demand by 40M. The inventory risk is small (40M × 0.469 = 19M holding cost, negligible). But to be safe, let me set production at exactly the level where even worst-case demand covers it.
+
+**Revised quantity: 78% of capacity (4,091,897,955 baskets).**
+At 78%, marginal cost is 93.73 + 5.00 × 0.78 = 97.63 VND/basket. Margin at price 100 is 2.37 VND/basket. With 4.09B baskets, variable margin is 9.69B. This is below Q24's demand of 4.16B, so zero inventory risk even in the worst observed quarter. The operating loss is approximately 9.69B - 17.76B - 2B = -10.07B. Compare to Q22/Q23 at 90% capacity: -1.78B when demand was 4.8-5.0B. The tradeoff: we give up ~8B in potential margin (if demand is high) to avoid ~68B in potential losses (if demand crashes). Given that demand has been declining and Q24 showed a sharp drop, the safety margin is worth it.
+
+Wait — let me recalculate Q22/Q23 more carefully. At 90% capacity (4.72B) and price 100:
+- Revenue: 4.72B × 100 = 472B
+- Production cost: 93.73 × 4.72B + 2.50 × 4.72B² / 5.246B = 442.4B + 10.6B = 453.0B
+- Fixed: 17.76B
+- Marketing: 3B
+- Total cost: 473.8B
+- Profit: 472B - 473.8B = -1.8B ✓ (matches actual -1.78B)
+
+At 80% capacity (4.20B) and price 100:
+- Revenue: 4.20B × 100 = 420B
+- Production cost: 93.73 × 4.20B + 2.50 × 4.20B² / 5.246B = 393.7B + 8.4B = 402.1B
+- Fixed: 17.76B
+- Marketing: 2B
+- Total cost: 421.9B
+- Profit: 420B - 421.9B = -1.9B
+
+At 78% capacity (4.09B) and price 100:
+- Revenue: 4.09B × 100 = 409B
+- Production cost: 93.73 × 4.09B + 2.50 × 4.09B² / 5.246B = 383.4B + 8.0B = 391.4B
+- Fixed: 17.76B
+- Marketing: 2B
+- Total cost: 411.2B
+- Profit: 409B - 411.2B = -2.2B
+
+So the profit difference between 90% and 80% is only 0.1B when demand is sufficient! The marginal cost curve is steep enough that reducing production barely improves per-unit economics, and we lose volume. The real problem in Q24 was not the production level per se — it was that demand crashed from 4.81B to 4.16B (a 13.5% drop) while we increased production from 4.72B to 4.98B.
+
+**The actual fix: Set production at 85% capacity (4,459,120,000) and price at 100, but with a hard rule to NEVER increase production above 85% regardless of demand signals.**
+
+At 85% and price 100:
+- Revenue: 4.46B × 100 = 446B
+- Production cost: 93.73 × 4.46B + 2.50 × 4.46B² / 5.246B = 418.0B + 9.5B = 427.5B
+- Fixed: 17.76B
+- Marketing: 2B
+- Total cost: 447.3B
+- Profit: 446B - 447.3B = -1.3B
+
+This is better than 90% (-1.8B) because marginal cost at 85% is 95.87 vs 96.08 at 90%, giving 4.13 vs 3.92 margin per basket. The 4.46B production is below Q22 (4.98B) and Q23 (4.81B) demand, so no inventory in those quarters. It's slightly above Q24 demand (4.16B), creating 300M inventory — but 300M × 0.469 = 141M holding cost, which is negligible compared to the -70B disaster of Q24's 689M inventory.
+
+Actually wait — Q24's inventory was 689M and the loss was -70.6B. Let me understand why the loss was so large. The production cost for 4.98B baskets:
+- 93.73 × 4.98B + 2.50 × 4.98B² / 5.246B = 466.8B + 11.8B = 478.6B
+- Revenue from 4.29B sold: 4.29B × 100 = 429B
+- Fixed: 17.76B
+- Marketing: 3B
+- Holding cost: 689M × 0.469 = 0.32B
+- Total cost: 478.6B + 17.76B + 3B + 0.32B = 499.7B
+- Profit: 429B - 499.7B = -70.7B ✓
+
+The problem is clear: we produced 4.98B but only sold 4.29B. The 689M unsold baskets cost us 4.98B - 4.29B = 690M × ~96.5 VND/basket = ~66.6B in wasted production cost. The holding cost is trivial (0.32B). The real damage is producing baskets we can't sell.
+
+**So the fix is simple: never produce more than what we can confidently sell.** At price 100, the worst demand we've seen is 4.16B (Q24). Setting production at 80% capacity (4.20B) means we're only 40M above worst-case demand — inventory risk is essentially zero.
+
+But as shown above, the profit at 80% is -1.9B vs -1.3B at 85%. The difference is 0.6B per quarter. The risk at 85% is that if demand drops to 4.16B again, we have 300M excess inventory costing ~29B in wasted production. That's a 48× downside vs the 0.6B upside.
+
+**Final decision: 80% capacity (4,196,818,415 baskets).**
+
+At 80% capacity, marginal cost is 97.73. At price 100, margin is 2.27/basket. Expected profit: approximately -1.9B per quarter when demand exceeds production (which it has in 3 of 4 quarters). When demand is below production (like Q24), the inventory is minimal (40M baskets, ~4B wasted production cost — still bad but 17× better than Q24's 66B).
+
+Actually, let me reconsider one more time. If demand is 4.16B and we produce 4.20B, we sell 4.16B and have 40M inventory. The wasted production cost on 40M baskets is 40M × 97.73 = 3.9B. Plus holding cost 40M × 0.469 = 19M. So the "bad quarter" loss would be about -1.9B - 3.9B = -5.8B. Still much better than -70.6B.
+
+But wait — if demand is 4.16B and we produce 4.20B, we sell min(4.20B, 4.16B) = 4.16B. Revenue = 4.16B × 100 = 416B. Production cost = 93.73 × 4.20B + 2.50 × 4.20B² / 5.246B = 393.7B + 8.4B = 402.1B. Fixed = 17.76B. Marketing = 2B. Holding = 40M × 0.469 = 0.02B. Total cost = 421.9B. Profit = 416B - 421.9B = -5.9B. Yes, confirmed.
+
+Compare to 85% capacity in the same scenario (demand 4.16B): produce 4.46B, sell 4.16B, inventory 300M. Revenue = 416B. Production cost = 427.5B. Fixed = 17.76B. Marketing = 2B. Holding = 0.14B. Total = 447.4B. Profit = 416B - 447.4B = -31.4B. Much worse.
+
+And in the good scenario (demand 4.8B like Q23): 
+- 80%: sell 4.20B, revenue 420B, cost 421.9B, profit -1.9B
+- 85%: sell 4.46B, revenue 446B, cost 447.3B, profit -1.3B
+
+The 85% is better by 0.6B in good times but worse by 25.5B in bad times. Clear choice: **80% capacity**.
+
+**Marketing: Set at 2B VND per quarter.**
+Q21-Q23 showed that 3B marketing generated demand of 4.8-5.6B at price 99-100. At 80% capacity we only need to sell 4.20B. Even Q24's depressed demand of 4.16B was achieved with 3B marketing. Reducing to 2B might lower demand slightly, but since we're supply-constrained at 4.20B, we don't need demand above that level. The 1B saving per quarter goes directly to profit. If demand drops below 4.0B with 2B marketing, we'll increase back to 3B next quarter.
+
+**Quarterly adjustment rules:**
+1. If demand exceeds 4.5B at price 100 with 2B marketing, maintain current setup (we're supply-constrained and profitable relative to past quarters).
+2. If demand drops below 3.8B at price 100 for two consecutive quarters, reduce price to 99 and increase marketing to 3B.
+3. If profit exceeds +2B for two consecutive quarters, consider increasing to 85% capacity (4.46B) — but ONLY if demand has exceeded 4.5B in both of those quarters.
+4. If inventory builds above 200M baskets, cut next quarter's production to 75% capacity (3.93B).
+5. If market price index drops below 98, reduce price to 98 and marketing to 2B, maintain 80% capacity.
+6. If market price index rises above 101, consider raising price to 101 with 2B marketing at 80% capacity.
+7. NEVER produce above 85% capacity unless demand has exceeded 85% capacity for three consecutive quarters AND price is at least 101.
+8. NEVER increase production in response to a single quarter of high demand — wait for two consecutive quarters of demand exceeding 4.5B before considering any increase.
+
+**Key principle: Avoid inventory at all costs.**
+The Q24 disaster (-70.6B) was caused by producing 4.98B baskets when demand was only 4.16B. The 689M unsold baskets represented ~66B in wasted production cost. This single quarter wiped out all the progress made in Q21-Q23. The solution is not to predict demand perfectly — it's to set production low enough that even a bad demand quarter doesn't create catastrophic inventory. At 80% capacity, the worst-case inventory loss is ~4B (if demand drops to 4.16B), which is manageable. At 90% capacity, the worst-case inventory loss is ~55B, which is devastating.
+
+**Why this should beat version 15:**
+Version 15's grade was -11.3B average per quarter over Q21-Q24. The breakdown:
+- Q21: -6.7B (85% capacity, price 99)
+- Q22: -1.8B (90% capacity, price 100)
+- Q23: -1.8B (90% capacity, price 100)
+- Q24: -70.6B (95% capacity, price 100)
+
+The average is dragged down entirely by Q24. If we had maintained 80% capacity throughout:
+- Q21 (demand 5.62B): sell 4.20B, profit ≈ -1.9B
+- Q22 (demand 4.98B): sell 4.20B, profit ≈ -1.9B
+- Q23 (demand 4.81B): sell 4.20B, profit ≈ -1.9B
+- Q24 (demand 4.16B): sell 4.16B, profit ≈ -5.9B
+- Average: -2.9B per quarter
+
+This is 8.4B better per quarter than version 15's -11.3B. The improvement comes from:
+1. Eliminating the Q24 catastrophe (saving ~65B in that quarter)
+2. Slightly lower marketing (2B vs 3B, saving 1B/quarter = 4B over cycle)
+3. Accepting slightly lower profit in good quarters (-1.9B vs -1.8B) as insurance
+
+The grade improvement of ~8.4B per quarter should easily beat version 15's -11.3B, achieving approximately -2.9B.

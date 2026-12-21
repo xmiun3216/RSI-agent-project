@@ -1,0 +1,26 @@
+**Price:** Set price at 98. Rationale: Q13 at 98 yielded 307B profit with 16.45B demand. Q14 at 98 yielded 45.9B profit with 15.1B demand. Q15 at 98 yielded 109B profit with 16.7B demand. Q16 at 98 yielded 47B profit with 15.9B demand. Price 98 consistently generates demand in the 15–17B range. The margin at 98 is strong enough to produce substantial profit when production is properly calibrated. No evidence supports changing price — the demand is stable and the margin is healthy.
+
+**Quantity:** Produce at 75% of capacity (~15.2B baskets) as the default, with a demand-based cap. Rationale: The profit collapse from Q13 (307B) to Q16 (47B) was driven by overproduction. Q13 produced 14B (69% capacity) and earned 307B. Q14 produced 15.5B (76.5%) and earned 45.9B. Q15 produced 16.5B (81.5%) and earned 109B. Q16 produced 16.4B (81%) and earned 47.2B. The pattern is clear: producing above 15B at price 98 leads to inventory buildup (Q14 ended with 1.47B inventory, Q16 with 0.98B) which incurs holding costs and 3% spoilage, eroding profit. Even when demand is 16–17B, producing 16.4B means we are producing close to demand every quarter, leaving no room for demand dips. A demand of 15.1B (as in Q14) against 15.5B production creates immediate inventory.
+
+Specific rules:
+- Default production: 75% of capacity (~15.2B).
+- If inventory is 0 and previous quarter demand exceeded 17B: produce at 80% capacity (~16.2B).
+- If inventory is 0.5B or less and previous quarter demand exceeded 16B: produce at 78% capacity (~15.8B).
+- If inventory exceeds 1B: produce at 70% capacity (~14.2B) to draw down.
+- If inventory exceeds 3B: produce at 60% capacity (~12.2B) to draw down faster.
+- Never produce above 82% capacity (~16.6B) under any circumstance.
+- Never produce below 60% capacity unless inventory exceeds 5B.
+
+The key principle: it is better to leave 1–2B in unmet demand than to produce 1–2B in excess inventory. The cost of holding inventory (0.426 VND/basket/quarter + 3% spoilage + wasted production cost at ~89 VND/basket) far exceeds the lost margin from slightly lower output. At 75% capacity, MC is ~88.93 VND/basket, giving a margin of ~9.07 VND/basket at price 98. On 15.2B baskets, that is ~138B gross margin before fixed costs. With fixed costs of 118B, the net is ~20B before interest and tax — but this is conservative. In quarters where demand is 16–17B and we sell from inventory too, the effective sales volume rises and profit increases significantly, as Q13 proved (307B with only 14B production).
+
+**Marketing:** Set marketing to 0. Rationale: Marketing has never been tested and the 3% cap limits spending. Demand at 98 averages ~16B, which is well within our production range at 75% capacity. Marketing spend would add cost without clear demand uplift evidence. Keep at 0 unless demand drops below 14B for two consecutive quarters at price 98, at which point test 1% of revenue cap.
+
+**Adjustment rules:**
+- If demand at 98 drops below 14B (below 69% of capacity), reduce price to 96 next quarter.
+- If demand at 98 exceeds 18B and inventory remains at 0, consider testing price at 99 (not 100+).
+- If inventory builds above 2B at price 98, reduce price to 96 to stimulate demand AND cut production to 65% capacity.
+- Never set price above 99. The demand cliff above 98–100 is too costly.
+- Never set price below 94 unless demand collapses below 13B, which would indicate a severe market shift.
+- Monitor market price index: if it drops below 96, our price at 98 becomes relatively expensive — consider reducing to 96.
+
+**Key principle:** The biggest threat to profit is overproduction leading to inventory buildup. At 75% capacity production (~15.2B), we stay safely below the average demand at 98 (~16B), avoiding inventory accumulation while capturing strong margins. Q13 proved this works: 14B production yielded 307B profit by selling inventory alongside production. Q14 proved the risk: 15.5B production with 15.1B demand created 1.47B inventory and yielded only 45.9B profit. We must err on the side of underproduction. The cost of holding 1B+ in inventory (0.426 VND/basket/quarter + 3% spoilage + wasted production cost at ~89 VND/basket) far exceeds any lost margin from slightly lower output.

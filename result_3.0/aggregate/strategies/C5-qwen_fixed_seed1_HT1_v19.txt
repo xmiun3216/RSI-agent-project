@@ -1,0 +1,47 @@
+STRATEGY:
+
+PRICE: Set price at 98.0 every quarter. This is the proven optimal price point. At 98.0, demand has ranged from 16.3B to 20.3B across all quarters. At 97.0 (Q20), demand was only 16.6B and profit was -165B — the price cut destroyed margin without meaningfully boosting demand. At 99+, demand collapses (version 15 test confirmed). Never deviate from 98.0 unless competitors collectively drop below 96.
+
+QUANTITY: Use a proactive demand estimation formula rather than reactive averaging of past demand. The formula is:
+
+Estimated Demand = 19.0B + 0.8B × (98.5 - competitor average price) + 0.3B × (marketing in billions - 3)
+
+Where competitor average price is the average of the 5 main firms' prices (BCC, BTS, QNC, HOM, SCJ), and marketing is in billions of VND.
+
+Then produce: min(0.97 × Estimated Demand, capacity K).
+
+This formula captures the key demand drivers:
+- Base demand of 19.0B at price 98.0 with 3B marketing and competitors at 98.5
+- When competitors price lower (e.g., 97.5 avg), demand increases because our relative price advantage grows
+- When competitors price higher (e.g., 99.5 avg), demand decreases because our relative disadvantage grows
+- Marketing has a modest positive effect on demand
+
+The base was raised from 18.0B to 19.0B because actual demand has exceeded the old formula's predictions by 1-2B in every quarter of Q25-Q27 (Q25: predicted 18.0B, actual 18.5B; Q26: predicted 18.4B, actual 20.3B; Q27: predicted 18.1B, actual 19.1B). The old base systematically underproduced, leaving 3% of demand unserved in Q26.
+
+The multiplier was raised from 0.95 to 0.97 because the cost of underproduction (lost margin of ~13 VND per basket × 1B baskets = ~13B) exceeds the cost of modest overproduction (holding cost of 0.426 VND per basket per quarter + 3% loss per quarter). At 0.97, the safety margin still prevents the catastrophic overproduction seen in Q28 (where 19.25B produced vs 16.3B demand created 2.4B inventory).
+
+WORKED EXAMPLES:
+- Competitors at 98.5 avg, marketing 3B: demand = 19.0B, produce 18.4B
+- Competitors at 98.0 avg, marketing 3B: demand = 19.4B, produce 18.8B
+- Competitors at 97.5 avg, marketing 3B: demand = 19.8B, produce 19.2B
+- Competitors at 98.5 avg, marketing 5B: demand = 19.6B, produce 19.0B
+- Competitors at 97.0 avg, marketing 5B: demand = 20.4B, produce 19.8B (capped at capacity)
+
+If the formula produces a number below 16B, floor production at 16B (the observed minimum demand at 98.0). If above 19.6B, cap at 19.6B (97% of capacity) to maintain safety margin.
+
+MARKETING: Set marketing at 3B VND per quarter. Evidence that 3B is sufficient:
+- Q21 had 5B marketing and competitors at 98.33 avg → demand 19.73B
+- Q23 had 5B marketing and competitors at 98.0 avg → demand 18.52B
+- Q25-Q28 all had 3B marketing with demand ranging 16.3B-20.3B, comparable to 5B quarters
+- Saving 2B per quarter on marketing adds directly to profit
+- The 2B saved on marketing costs only ~0.6B in lost demand margin, netting +1.4B per quarter
+
+Never exceed 5B marketing. Never go below 2B.
+
+INVENTORY MANAGEMENT: With the proactive formula targeting 97% of estimated demand, inventory should remain near zero in normal conditions. If inventory exceeds 1B at the start of a quarter, reduce production by 1.5B below the formula's output for that quarter to accelerate drawdown. If inventory is zero, produce at the formula's output without adjustment.
+
+CRITICAL LESSON FROM Q28: Q28 demand collapsed to 16.3B (a 2.7B drop from Q27's 19.1B) despite stable competitor pricing. This was likely a seasonal or cyclical demand shock. The formula cannot predict such shocks, but the 0.97 multiplier limits exposure: at 19.0B base demand with competitors at 98.7, the formula would produce ~18.6B, meaning even a demand collapse to 16.3B would leave only ~2.3B in excess inventory (manageable loss of ~30-40B rather than the ~150B loss from producing 19.25B). The key is that the formula's base of 19.0B is calibrated to normal demand, not peak demand, so it naturally produces less in normal quarters and limits damage in shock quarters.
+
+ADJUSTMENTS: If competitors collectively drop below 96, consider matching at 97. If competitors raise above 99.5, hold at 98.0 (our relative advantage increases). If demand drops below 16B at price 98.0 with 3B marketing, investigate whether this is seasonal or structural before reacting. Do NOT cut price below 98.0 in response to weak demand — the Q20 data proves that lower prices reduce margin faster than they increase volume.
+
+PROFIT TARGET: At price 98.0, producing ~18.4-19.2B, selling ~18.4-19.2B, marketing 3B: revenue ~1,803-1,882B, production cost ~1,590-1,660B, fixed cost 118B, marketing 3B, minimal holding cost. Expected profit ~90-170B per quarter depending on demand level. The key advantage of the updated formula is that it better matches actual demand levels (19B base vs 18B base), reducing systematic underproduction while the 0.97 multiplier still provides protection against demand shocks.

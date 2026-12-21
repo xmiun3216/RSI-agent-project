@@ -1,0 +1,127 @@
+---
+
+## STRATEGY (Version 13)
+
+### Core Principles
+
+1. **Price at 102.** Confirmed across Q17-Q19: at price 102, profit averaged 9.1B/quarter with zero inventory in three of four quarters. The 2-point premium over market adds ~8B in revenue at 4B volume. Demand at 102 has been robust (3.5B-4.6B range). Keep price at 102 unless demand collapses below 3.2B.
+
+2. **Production cap at 4.0B — NOT 4.3B.** Q20 proved that producing 4.5B based on a single quarter's demand spike (4.63B in Q19) is catastrophic. Demand is extremely volatile (range 3.5B-4.6B quarter-to-quarter). When demand drops to 3.5B after producing 4.5B, the result is 736M unsold baskets and a -55B loss. The 4.0B cap limits worst-case overproduction to ~500M baskets (manageable inventory cost) while still capturing most average demand. At 4.0B production, marginal cost is ~85.6 VND, well below price 102.
+
+3. **Production = average of last two quarters' demand × 95%, capped at 4.0B.** Using a two-quarter average smooths out the extreme volatility. Q19 demand was 4.63B but Q18 was 3.68B — the average (4.15B) is far more representative than either single quarter. The 95% factor provides a small safety margin. This prevents both the Q20 disaster (chasing a spike) and systematic underproduction.
+
+4. **Marketing at 3.6B.** No evidence it helps or hurts. Keep stable.
+
+5. **Inventory is manageable below 500M.** Holding cost is trivial (0.406 VND/basket/quarter). Do not panic over small inventory. But above 500M, reduce production aggressively.
+
+### Pricing Rules
+
+- **Set price at 102.** This is the default.
+- **If demand falls below 3.2B at price 102**, lower price to 100 next quarter.
+- **If demand falls below 2.8B at price 100**, lower price to 98.
+- **If demand exceeds 4.5B at price 102 for two consecutive quarters**, raise price to 103.
+- **Never go above 104 or below 96.**
+
+### Production Rules (CRITICAL — REVISED)
+
+- **Base production = average of last two quarters' actual demand × 0.95.**
+  - Example: if Q18 demand was 3.68B and Q19 demand was 4.63B, base = (3.68 + 4.63)/2 × 0.95 = 3.93B.
+  - If only one quarter of history is available, use that quarter's demand × 0.95.
+- **HARD CAP: 4.0B. Never exceed this under any circumstance.** This is the single most important rule. At 4.0B, marginal cost is ~85.6 VND. If demand drops to 3.5B, we hold 500M inventory (cost ~200M/quarter — trivial). If demand drops to 3.0B, we hold 1.0B (cost ~400M/quarter — still manageable). But at 4.5B production with demand at 3.5B, we hold 1.0B AND incur massive production costs for unsold goods.
+- **Floor production at 3.5B** (unless inventory exceeds 800M, in which case floor drops to 3.0B).
+- **If inventory at quarter start exceeds 500M**, subtract 400M from production target.
+- **If inventory at quarter start exceeds 1.0B**, subtract 800M from production target and consider price cut to 100.
+- **If last quarter's demand was below 3.5B**, produce 3.5B (floor) unless inventory exceeds 800M.
+
+### Marketing Rules
+
+- **Spend 3.6B VND per quarter.**
+- **Do not increase above 4.0B** unless demand drops below 3.0B and price is already at 100.
+- **Do not decrease below 3.0B.**
+
+### Inventory Management
+
+- **At the start of every quarter, check inventory level.**
+  - Inventory < 500M: normal production rules apply. The holding cost is negligible.
+  - Inventory 500M-1.0B: reduce production by 400M below normal target.
+  - Inventory > 1.0B: reduce production to 3.2B and consider price cut to 100 to accelerate sales.
+- **Target: inventory below 500M at end of quarter.** Zero inventory is ideal but not worth aggressive production cuts that sacrifice sales.
+
+### Why 4.0B Cap Instead of 4.3B
+
+The Q20 disaster (-55B loss) happened because:
+- Q19 demand was 4.63B (a spike from the 3.68B in Q18)
+- We produced 4.5B based on that spike
+- Q20 demand dropped to 3.5B (normal level)
+- We held 736M unsold baskets and incurred massive production costs
+
+With a 4.0B cap:
+- Even if Q19 demand was 4.63B, we'd produce only 4.0B
+- If Q20 demand drops to 3.5B, we hold 500M inventory (cost ~200M — trivial)
+- Worst case loss from overproduction is bounded and manageable
+
+The 4.0B cap sacrifices some upside (when demand is genuinely high) but eliminates the catastrophic downside. Given demand volatility of ±1B quarter-to-quarter, this is the correct risk management.
+
+### Why Two-Quarter Average Instead of Single Quarter
+
+Single-quarter demand is extremely volatile:
+- Q17: 3.97B → Q18: 3.68B → Q19: 4.63B → Q20: 3.50B
+- Range: 3.5B to 4.6B (31% swing)
+
+Two-quarter average smooths this:
+- Average of Q17+Q18: 3.83B → ×0.95 = 3.63B production
+- Average of Q18+Q19: 4.15B → ×0.95 = 3.95B production
+- Average of Q19+Q20: 4.07B → ×0.95 = 3.86B production
+
+This produces more stable production levels that track the underlying demand trend rather than chasing each quarter's noise.
+
+### Profit Calculation at Price 102 with 4.0B Production
+
+- At price 102 and 3.9B baskets sold:
+  - Revenue: 102 × 3.9B = 397.8B
+  - Production cost at 3.9B: 81.26 × 3.9B + 2.5 × 3.9B² / 4.64B ≈ 316.9B + 8.2B = 325.1B
+  - Marketing: 3.6B
+  - Fixed cost: 58.9B
+  - Gross profit: 397.8 - 325.1 - 3.6 - 58.9 = 10.2B
+  - After interest (1.67B) and tax: ~6.8B net
+
+- At price 102 and 3.6B baskets sold:
+  - Revenue: 102 × 3.6B = 367.2B
+  - Production cost at 3.6B: 81.26 × 3.6B + 2.5 × 3.6B² / 4.64B ≈ 292.5B + 7.0B = 299.5B
+  - Gross profit: 367.2 - 299.5 - 3.6 - 58.9 = 5.2B
+  - After interest and tax: ~2.8B net
+
+### Break-Even Analysis at Price 102
+
+- Break-even volume: approximately 3.3B baskets at price 102.
+- This gives us a safety margin of ~300M baskets below typical demand.
+
+### What We've Learned
+
+- Demand at price 102 is volatile (3.5B-4.6B) but averages ~3.9B across Q17-Q20.
+- Price 102 adds ~8B revenue vs price 100 at same volume — confirmed profitable.
+- Single-quarter demand is unreliable for production planning due to extreme volatility.
+- The 4.3B cap is too high — it enabled the Q20 disaster. 4.0B is the maximum safe cap.
+- Marketing at 3.6B has no measurable impact on demand but also no negative impact.
+- Fixed cost of 58.9B requires ~3.3B baskets at price 102 to break even.
+- Inventory holding cost is trivial (0.406 VND/basket/quarter). Do not over-react to moderate inventory.
+- The market price index has been stable at 101.0-101.7. Our price of 102 is only 0.3-1.0 points above market.
+
+### Decision Tree for Each Quarter
+
+1. Check inventory level → determine production adjustment.
+2. Calculate two-quarter average demand → multiply by 0.95 for base production.
+3. Apply inventory adjustment (subtract 400M if inventory > 500M, etc.).
+4. Cap production at 4.0B. Floor at 3.5B (or 3.0B if inventory > 800M).
+5. Set price at 102 (or adjust per pricing rules).
+6. Set marketing at 3.6B.
+7. Execute.
+
+### Monitoring
+
+- **Every quarter, compare actual demand to production.** If demand > production by more than 300M, we underproduced slightly — but do NOT exceed 4.0B cap to chase it.
+- **If demand < production by more than 300M**, we overproduced. Reduce production by the excess next quarter (but never below floor).
+- **Track inventory.** If inventory exceeds 500M for two consecutive quarters, cut production aggressively and consider price cut to 100.
+- **Watch market price index.** If it drops below 99, consider matching at 100.
+- **If profit is negative for two consecutive quarters**, reassess price (try 100) and production (reduce to 3.5B).
+- **NEVER produce above 4.0B.** This is non-negotiable. The Q20 lesson is absolute.

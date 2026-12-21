@@ -1,0 +1,35 @@
+---
+
+STRATEGY:
+
+**Price:** Set price at 100 every quarter. Do not go below 98 under any circumstances. At price 100, we have a 5–6 VND margin per basket depending on production level. At price 95, we lose money on every basket produced at full capacity (marginal cost 95.36 > price 95). Even at price 97, the thin margin barely covers fixed costs. Q6 profit of +48.3B, Q8 profit of +78.2B, Q13 profit of +9.0B, and Q16 profit of +119.3B all came at price 100—proving that margin per basket matters more than volume, but volume still drives total profit when margin is positive.
+
+**Conditional price increase:** If ending inventory is below 200M baskets AND last quarter's demand exceeded 6.5B at price 100, raise price to 101 for the current quarter. At price 101, margin per basket is ~4.4 VND (at 80% production), still healthy. The Q7 disaster at price 105 showed demand is extremely elastic above ~102, but price 101 is only 1% above market average and should retain most demand while adding 1 VND per basket on 6.5B+ sales = +6.5B revenue. If demand at price 101 drops below 5.5B, immediately revert to price 100 next quarter. Never exceed price 101.
+
+**Quantity:** Produce at 80% of capacity (approximately 5,844,000,000 baskets) as the base target. This reduces marginal cost per basket to approximately 94.40 VND (90.36 + 5.00 × 0.80 = 94.40), giving a 5.60 VND margin at price 100. The rationale for 80% over 85%: Q15 showed that producing 6.5B when demand was only 5.12B caused a -109B catastrophe from holding costs and 3% inventory decay on 1.19B excess baskets. At 80% capacity (5.84B), even if demand drops to 5.1B, excess inventory is only ~740M baskets—manageable holding cost of ~335M plus ~67M decay loss = ~400M total, far less devastating than Q15's 1.19B excess. Meanwhile, in strong-demand quarters (Q14: 7.48B, Q16: 7.78B), we still capture 5.84B in sales at a healthy 5.60 VND margin = ~32.7B gross margin, which more than covers fixed costs.
+
+**Demand-signal production adjustment:** After each quarter, compare observed demand to what we produced. Use this signal to adjust next quarter's production:
+- If last quarter's demand exceeded production by more than 500M (strong unmet demand): increase production to 85% capacity (6.21B) next quarter.
+- If last quarter's demand was within 500M of production (balanced): maintain 80% capacity (5.84B).
+- If last quarter's demand was below production by more than 500M (overproduction): cut production to 75% capacity (5.48B) next quarter.
+- If ending inventory exceeds 300M baskets: cut production to 70% capacity (5.11B) regardless of demand signal.
+- If ending inventory exceeds 800M baskets: cut production to 60% capacity (4.38B) to aggressively clear inventory.
+
+**Why 80% not 85%:** The Q15 disaster proved that 85% (6.21B) or higher production is dangerous when demand swings downward. Demand has ranged from 5.12B to 7.78B across quarters—a 52% swing. At 80% capacity (5.84B), we are above the minimum observed demand (5.12B) by 720M, meaning even in the worst demand quarter, excess inventory is only ~720M. At 85% (6.21B), the same worst-case scenario would leave 1.09B excess—nearly the Q15 disaster level. The 80% target sacrifices ~370M baskets of potential sales in strong-demand quarters (cost: ~2.1B in lost margin) but avoids the catastrophic 1B+ inventory buildup that costs 100B+ in holding and decay. The asymmetry of risk strongly favors the conservative target.
+
+**Why not 75%:** Version 5 and version 8 both tried fixed 5.5B production and lost significantly. At 75% capacity (5.48B), we leave too much demand unserved in strong quarters (Q14: 7.48B demand, Q16: 7.78B demand). The 80% target with demand-signal adjustment captures more upside in strong quarters while maintaining safety in weak ones.
+
+**Marketing:** Set marketing to 0. All profitable quarters had zero marketing. Q4 showed that 20.8B in marketing at price 95 still produced a -46.7B loss. Marketing is not efficiently converting spend into demand at our scale. Save every VND. If demand drops below 5.0B for two consecutive quarters at price 100 with 80% production, try 3B VND marketing as a test—but do not exceed 5B without clear evidence of ROI.
+
+**Inventory management:** Target near-zero inventory at quarter end. The inventory rules above (300M and 800M thresholds) provide graduated responses. Holding costs (0.452 VND/basket/quarter) plus 3% loss per quarter make inventory expensive. At 80% production (5.84B) and typical demand of 5.1-7.8B, inventory should be near zero or slightly positive in most quarters.
+
+**Quarterly decision rules:**
+1. If profit is positive and inventory < 200M and demand > 6.5B: set price to 101, apply demand-signal production rule.
+2. If profit is positive and inventory < 200M and demand ≤ 6.5B: maintain price 100, apply demand-signal production rule.
+3. If ending inventory > 800M: cut production to 60% capacity (4.38B), keep price at 100.
+4. If ending inventory > 300M but ≤ 800M: cut production to 70% capacity (5.11B), keep price at 100.
+5. If demand falls below 5.0B at price 100: consider price 99 (not lower) and test 3B marketing.
+6. If demand exceeds 7.0B at price 100 for two consecutive quarters: increase production to 85% capacity (6.21B) regardless of demand signal.
+7. Never produce above 85% capacity. Never price above 101. Never price below 98.
+
+**Why this works:** The fundamental tension is between capturing demand upside (which can reach 7.8B) and avoiding inventory downside (which can crash to 5.1B). The 80% base target with demand-signal adjustment threads this needle: in strong-demand quarters, the signal pushes production to 85% (6.21B), capturing more volume. In weak-demand quarters, the signal cuts to 75% (5.48B), limiting inventory buildup. The hard inventory thresholds (300M, 800M) provide a safety net that prevents Q15-style catastrophes regardless of what the demand signal says. The conditional price 101 test (raised threshold to 6.5B demand) adds ~6B in revenue when conditions are favorable, while the 5.5B revert rule prevents Q9-style demand destruction. Combined, this should yield average quarterly profit of 15-25B in normal conditions, with upside to 50B+ in strong-demand quarters and limited downside of -10B to -20B in weak quarters (far better than Q15's -109B).

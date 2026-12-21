@@ -1,0 +1,51 @@
+---
+
+## STRATEGY VERSION 1: Margin-Focused Profit Maximization
+
+### Core Principle
+The current strategy of low prices + maximum marketing is structurally unprofitable. At price 96-98, the gross margin per basket (price minus marginal cost ~95.36) is only 0.64-2.64 VND, which cannot cover the 37.6B fixed cost + 20B marketing. We must pivot to higher prices with moderate marketing to achieve positive unit economics.
+
+### Pricing Rule
+- **Set price at 105** as the starting point. This gives a gross margin of ~9.64 VND/basket at full capacity (MC=95.36), or ~15-20 VND/basket at 80-85% capacity (MC ~94-94.5).
+- If demand at 105 is below 5B baskets, reduce price by 2 points next quarter (to 103).
+- If demand at 105 exceeds 6.5B, consider raising to 107.
+- Never go below 98 unless absolutely necessary to clear inventory.
+- Rationale: Q2 showed that at price 98 with 19.6B marketing, demand was 7.16B. At price 105, demand will likely be 5-6B based on observed elasticity (~0.5-0.7B demand drop per 1 price point). Even at 5.5B sold, margin of ~15 VND/basket = 82.5B gross margin, which covers fixed costs (37.6B) + moderate marketing (8-10B) + interest (16.2B) = ~64B, leaving positive profit.
+
+### Production Rule
+- **Produce at 85% of capacity = 6,210,000,000 baskets** as the target.
+- Never produce above expected demand. Overproduction creates holding costs (0.452/basket/quarter) and 3% inventory loss.
+- If previous quarter sold all production with zero inventory and demand exceeded production, increase production by 5% next quarter.
+- If previous quarter had unsold inventory, cut production by 10%.
+- At 85% capacity, marginal cost = 90.36 + 5.00 × 0.85 = 94.61 VND, giving better margins than at full capacity.
+
+### Marketing Rule
+- **Set marketing at 30% of the maximum allowed** (i.e., 0.30 × marketing cap).
+- In Q2, marketing of 19.6B boosted demand from ~6.4B to ~7.16B (+0.76B). But the cost per incremental basket was enormous. At 30% of cap (~6B), we still get meaningful demand support without destroying margins.
+- If demand drops more than 15% below the previous quarter's demand despite similar pricing, increase marketing to 50% of cap.
+- If demand is stable or growing, keep marketing at 30% of cap.
+- Never exceed 50% of the marketing cap.
+
+### Inventory Management
+- Target zero ending inventory every quarter.
+- If inventory builds above 200M baskets, cut next quarter's production by 15% and reduce price by 1 point to accelerate sales.
+- Holding costs and 3% loss on inventory are pure waste.
+
+### Profitability Check (Quarterly)
+After each quarter, compute:
+- Gross margin = (price - average MC) × baskets sold
+- Net contribution = gross margin - fixed cost - marketing - interest
+- If net contribution is negative for two consecutive quarters, reduce price by 1 point AND reduce marketing to 20% of cap (cutting costs to survive).
+- If net contribution is positive, maintain current settings.
+
+### Expected Outcome
+At price 105, production 6.2B, marketing ~6B:
+- Revenue: 105 × 6.2B = 651B
+- Production cost: ~94.61 × 6.2B = 586.6B
+- Fixed cost: 37.6B
+- Marketing: 6B
+- Gross margin before fixed/marketing: 651 - 586.6 = 64.4B
+- After fixed + marketing: 64.4 - 37.6 - 6 = 20.8B (positive!)
+- After interest (16.2B): 4.6B pre-tax profit
+
+This is modest but positive. If we can push price to 107 or reduce costs, profit improves significantly. The key insight: **it's better to earn 5-20B per quarter than lose 30-65B per quarter.**

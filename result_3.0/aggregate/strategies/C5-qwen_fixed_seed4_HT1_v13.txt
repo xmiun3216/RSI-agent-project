@@ -1,0 +1,17 @@
+STRATEGY:
+
+PRICE: Set price at 97 every quarter. Rationale: competitors (BCC 96, QNC 96, HOM 97, SCJ 98, BTS 105) average 98.47, making 97 competitive and only 1.47 below market average. The +1 VND/basket margin over 96 adds approximately 20B VND per quarter in additional profit. Version 9 tested 97 but failed because it simultaneously raised marketing to 20B — the marketing increase was the destructive element, not the price. At 10B marketing, demand at 97 should remain near 19-21B (sufficient for profitability). Do NOT raise to 98+ (demand collapses due to high elasticity). Do NOT lower to 96 or below (margin too thin — at 96 the firm barely breaks even in weak quarters).
+
+QUANTITY: Produce at full capacity (20250967164 baskets) every quarter. The marginal cost at full capacity is 90.23 VND vs price 97, giving 6.77 VND margin per basket. Even baskets that sell slowly contribute positive margin. Inventory holding cost (0.426 VND/basket/quarter) and 3% loss rate are small compared to the margin gained. Full capacity production also builds inventory buffer for high-demand quarters.
+
+MARKETING: Set marketing at 10,000,000,000 VND (10B) per quarter. This level has been proven to sustain demand at 19-21B at price 96. At price 97, demand may be slightly lower (~18-20B) but the 20B/quarter additional margin from the higher price more than compensates. Do NOT increase marketing — version 12 showed that reducing to 5B destroys demand, and version 9 showed that increasing to 20B wastes money. 10B is the proven sweet spot.
+
+ADAPTIVE RULES:
+- If demand at price 97 with 10B marketing exceeds 20B (capacity), raise price to 98.
+- If demand drops below 16B for 2 consecutive quarters at price 97, reduce price to 96.
+- If profit is negative for 2 consecutive quarters at price 97 with 10B marketing, reduce price to 96 (proven profitable fallback).
+- If profit is positive for 2 consecutive quarters at price 97, hold current settings steady.
+- Never exceed 12B marketing unless profit has been positive for 3+ consecutive quarters.
+- Never reduce marketing below 8B unless profit is deeply negative (below -50B) for 2+ consecutive quarters.
+
+KEY PRINCIPLE: The optimal strategy balances three forces: (1) price margin per basket, (2) demand volume, and (3) cost control. At price 96, margin is thin (~6 VND/basket) and the firm barely breaks even in weak quarters. At price 97, margin improves to ~7 VND/basket (+20B/quarter total) while remaining competitive against the market. Marketing at 10B is the proven level that sustains demand without wasting resources. Full capacity production ensures we capture all available demand. The combination of 97/10B/full capacity should yield average profit of 100-150B per quarter — significantly better than 96/10B which averaged only 67B per quarter over the same period.

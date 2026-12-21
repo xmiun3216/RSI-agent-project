@@ -1,0 +1,40 @@
+STRATEGY:
+
+PRICE: Set price at 98 as the default. This is the single best price point proven across multiple quarters. The escalation and de-escalation rules are deliberately narrow to avoid the volatility that destroyed Q10:
+
+- Default: price = 98.
+- If prior quarter demand exceeded 3.30B at price 98, test 99 next quarter.
+- If prior quarter demand was between 3.05B and 3.30B at price 98, hold at 98.
+- If prior quarter demand fell below 3.05B at price 98, hold at 98 (do NOT cut — 98 is already low enough).
+- If prior quarter demand fell below 2.80B at price 98, cut to 96 next quarter.
+- If you tested 99 and demand exceeded 3.10B (sold out), revert to 98 next quarter.
+- If you tested 99 and demand fell below 3.05B, revert to 98 immediately.
+- NEVER price at 100 or above. The Q10 catastrophe at price 100 (demand collapsed 720M baskets, profit -27.1B) is permanent proof that 100 is a cliff edge. Never approach it.
+- NEVER price below 96.
+- If market price index drops below 97, set price 2 points below the index.
+- If market price index rises above 101, cap price at 99 maximum.
+
+RATIONALE FOR 98 AS DEFAULT: Across Q8-Q12, demand at 98 was 3.23B and 3.25B — both times exceeding capacity of 3.10B by 130-150M baskets. This means at 98 we sell every basket we produce with zero inventory, and the margin of ~4.61 VND/basket on 3.10B baskets yields ~14.3B contribution margin. Testing 99 adds ~1 VND/basket (~3.1B extra) but introduces risk: Q9 at 99 yielded 3.34B demand (good), but the escalation chain from 99→100 was catastrophic. By anchoring at 98 and only occasionally testing 99 with strict revert rules, we capture most of the upside while eliminating downside risk.
+
+QUANTITY: Always produce at full capacity (3,102,549,447 baskets). At price 98, demand has never fallen below capacity in any observed quarter. Full capacity production ensures we capture all available revenue. Only reduce production if demand has fallen below 2.80B in the prior quarter AND inventory exceeds 200M baskets.
+
+MARKETING: Keep marketing at 500,000,000 VND per quarter. This is non-negotiable. Marketing above 500M provides zero additional demand benefit and only erodes profit. If the cap is below 500M, spend the maximum allowed. Never exceed 500M regardless of what the cap allows.
+
+INVENTORY MANAGEMENT: At price 98 with full capacity production, inventory should remain near zero since demand exceeds capacity. If inventory builds above 100M baskets, cut price by 1 point next quarter. If inventory exceeds 300M baskets, cut price by 2 points immediately. Do not accumulate inventory — holding costs and 3% loss per quarter erode value.
+
+PROFIT PROTECTION RULES:
+- Fixed costs + interest = ~21.4B VND/quarter minimum overhead.
+- At price 98, marginal cost at full capacity is 93.39. Margin per basket is ~4.61 VND. At 3.1B baskets sold, contribution margin is ~14.3B.
+- At price 99, margin is ~5.61 VND per basket. At 3.1B baskets, contribution is ~17.4B.
+- At price 97, margin is ~3.61 VND per basket. At 3.1B baskets, contribution is ~11.2B.
+- We need price 98 to reliably cover fixed costs and generate profit. Q12 at 98 yielded 10.5B profit — solid and repeatable.
+- OPTIMAL APPROACH: Price at 98 with marketing capped at 500M. This maximizes reliability while capturing strong margin.
+
+SUMMARY OF KEY RULES:
+1. Price: 98 is the default and anchor. Test 99 only when demand exceeds 3.30B. Never price at 100 or above. Never below 96.
+2. Quantity: Full capacity always (3,102,549,447 baskets).
+3. Marketing: NEVER exceed 500M VND — this is non-negotiable.
+4. If prior quarter profit was negative, immediately cut marketing to 200M and price to 96.
+5. If inventory exceeds 100M, cut price by 1 point next quarter. If exceeds 300M, cut by 2 points.
+6. Track demand-to-capacity ratio: if demand/capacity > 1.07 at price 98, test 99 next quarter. If demand/capacity < 0.95, cut price by 2 points.
+7. After testing 99, ALWAYS revert to 98 next quarter regardless of result — 99 is a test, not a new baseline.

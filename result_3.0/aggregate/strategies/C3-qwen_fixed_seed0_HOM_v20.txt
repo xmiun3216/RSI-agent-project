@@ -1,0 +1,31 @@
+STRATEGY:
+
+PRICE: Set price at 98 every quarter. This is the proven optimal price — demand at 98 has ranged from 3.30B to 5.04B, while at 99 demand collapsed. Never price above 99 or below 96.
+
+QUANTITY: Use a last-quarter demand anchor with a 0.98 multiplier:
+- production = last_quarter_demand × 0.98
+- Rationale: The 3-quarter average approach failed because it lagged behind demand shifts. In Q25, the average of (3.97, 3.99, 3.99) = 3.98B produced 3.79B, but demand dropped to 3.39B — a 15% collapse the average couldn't anticipate. In Q28, the average of (3.99, 3.48, 3.78) = 3.75B produced 3.80B, but demand was only 3.40B. Using last quarter's demand directly as the anchor captures the most recent market signal. The 0.98 multiplier provides a 2% safety buffer: if demand stays flat, we slightly underproduce (losing ~2% of potential sales but avoiding inventory); if demand drops, we're already 2% below the prior level, limiting overproduction damage.
+- Expected outcomes: If last quarter demand was 3.4B, produce 3.33B. If 3.8B, produce 3.72B. If 4.0B, produce 3.92B. All of these are well below capacity (4.64B), which is correct since demand has been below capacity for 8+ consecutive quarters.
+- Floor: Never produce below 3.2B (to ensure revenue covers fixed costs). If last_quarter_demand × 0.98 < 3.2B, produce 3.2B.
+- Cap: Never produce above 4.2B (to prevent catastrophic overproduction if demand spikes unexpectedly).
+- Inventory adjustment: If inventory exceeds 100M baskets at quarter start, reduce production by the full inventory amount (production = max(0, last_quarter_demand × 0.98 - inventory)). This clears backlog in one quarter rather than paying holding costs and 3% loss over multiple quarters.
+
+MARKETING: Set marketing to 0 VND. Evidence from multiple quarters confirms zero marketing has no negative impact on demand at price 98. Every VND of marketing is pure profit loss. Do NOT spend any marketing unless demand drops below 3.0B at price 98 for two consecutive quarters, which would suggest a structural collapse requiring intervention.
+
+INVENTORY MANAGEMENT:
+- If inventory exceeds 100M at quarter start, subtract the full inventory from production to clear it immediately.
+- Do NOT raise price to clear inventory — this causes demand collapse (proven at price 99).
+- Holding cost is 0.406 VND/basket/quarter plus 3% loss. For 300M baskets, that's ~122M holding + ~8.8B in lost product value per quarter. Production reduction is always cheaper than holding.
+
+MONITORING RULES:
+- Track demand at price 98 every quarter. The production formula automatically adapts — no complex triggers needed.
+- If demand exceeds capacity by 10%+ (above 5.1B), consider testing price 99 ONLY if inventory is zero and the previous quarter also had demand above 5.0B.
+- If demand drops below 3.0B at price 98, investigate competitor pricing — if competitors are all at 95 or below, consider matching at 96.
+- Never price above 100. Never price below 96.
+- CRITICAL: If profit is negative for 2 consecutive quarters despite production being within 5% of last quarter's demand, the issue is likely a sudden demand collapse that no production rule can predict. In that case, reduce the multiplier to 0.95 for the next quarter only.
+
+PROFIT TARGET: With price 98, last-quarter demand anchor (0.98 multiplier), and zero marketing:
+- In stable-demand quarters (demand ~3.5B): produce ~3.43B. Revenue ~336B, production cost ~280B, fixed 58.9B → profit ~-3B. This is near breakeven.
+- In recovering-demand quarters (demand rising from 3.4B to 3.8B): produce ~3.33B to 3.72B. Revenue tracks demand closely with minimal inventory.
+- In high-demand quarters (demand > 4.0B): produce ~3.92B+. Revenue ~384B, production cost ~320B, fixed 58.9B → profit ~+5B.
+- The key improvement over version 16 is eliminating the 3-quarter average lag that caused 300M+ inventory surpluses and -30B to -34B losses. By anchoring to last quarter's demand with a 0.98 multiplier, production closely tracks actual demand, minimizing inventory holding costs and 3% product losses while still capturing most available revenue.

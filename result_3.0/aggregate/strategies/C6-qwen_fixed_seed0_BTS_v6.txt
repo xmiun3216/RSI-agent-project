@@ -1,0 +1,129 @@
+---
+
+**STRATEGY (Version 4):**
+
+**Price:**
+Set price at 102. Rationale: The demand curve is steep below 105 but relatively flat between 100-105. At price 100 (Q4), demand was 5.53B; at price 105 (Q7), demand was 5.1B. The drop from 100→105 is only ~8% for a 5% price increase, suggesting demand is fairly inelastic in this range. At price 102, we expect demand of approximately 5.3-5.5B baskets. The margin per basket at price 102 with production of 7B is: 102 - (90.36 + 5.00 × 7B/7.3B) = 102 - 95.15 = 6.85 VND. At 7B baskets sold, gross margin = 6.85 × 7B = 47.95B, minus fixed costs 37.6B = ~10.3B positive operating profit. But critically, if demand at 102 is 5.5B and we produce 7B, the extra 1.5B goes to inventory at only 0.452 VND/basket holding cost = 0.68B total holding cost, which is trivial. The real advantage: at price 102, demand is likely 5.5B+, and we can sell ALL 7B produced if demand is high enough, or if demand is 5.5B, we sell 5.5B and hold 1.5B (manageable). Actually, let me reconsider.
+
+**REVISED PRICE: 103**
+At price 103, margin per basket at 7B production = 103 - 95.15 = 7.85 VND. Expected demand ~5.3B. If we produce 7B and sell 5.3B, gross margin on sold = 7.85 × 5.3B = 41.6B minus 37.6B fixed = 4B positive. But inventory of 1.7B costs 0.77B holding + 3% loss. Net ~3.2B.
+
+**ACTUALLY, let me think about what maximizes profit differently.**
+
+The key insight from Q7-Q8: at price 105, we sold 5.1-4.8B baskets and made 175-216B profit. The profit was driven by selling from inventory (which had zero production cost in the current quarter). Now inventory is nearly depleted (352M). Going forward, we must produce what we sell.
+
+**OPTIMAL APPROACH: Price 103, produce 5.5B, zero marketing.**
+
+At price 103:
+- Expected demand: ~5.3B (interpolating between 5.53B at price 100 and 5.1B at price 105)
+- Production: 5.5B (slightly above expected demand to build small buffer)
+- Marginal cost at 5.5B: 90.36 + 5.00 × 5.5/7.3 = 90.36 + 3.77 = 94.13 VND
+- Margin per basket: 103 - 94.13 = 8.87 VND
+- Revenue from 5.3B sold: 103 × 5.3B = 545.9B
+- Production cost: 94.13 × 5.5B = 517.7B
+- Gross margin: 545.9B - 517.7B = 28.2B... wait, this isn't right.
+
+Let me recalculate properly:
+- Revenue = price × sold = 103 × 5.3B = 545.9B
+- Production cost = 90.36 × 5.5B + (5.00/2) × 5.5B × 5.5B / 7.3B = 497.0B + 10.37B = 507.4B
+- Fixed cost = 37.6B
+- Holding cost on ~0.2B excess inventory = 0.09B
+- Operating profit = 545.9 - 507.4 - 37.6 - 0.09 = 0.8B
+
+That's barely positive. The issue is that at price 103, the margin is thin.
+
+**Let me reconsider the Q7-Q8 success.** In Q7, profit was 216.5B at price 105. How? Because we sold 5.48B baskets (from production 3.5B + inventory 1.98B). The inventory baskets had NO production cost in Q7 — they were already paid for. So the profit was inflated by selling previously-produced inventory.
+
+Now that inventory is depleted, the real economics are:
+- At price 105, produce 5.5B: MC = 90.36 + 5.00×5.5/7.3 = 94.13. Margin = 105 - 94.13 = 10.87 VND.
+- Revenue = 105 × 5.1B (expected demand) = 535.5B
+- Production cost = 94.13 × 5.5B = 517.7B
+- Fixed = 37.6B
+- Holding on 0.4B excess = 0.18B
+- Operating profit = 535.5 - 517.7 - 37.6 - 0.18 = -19.9B
+
+Hmm, that's negative! But wait — in Q8 at price 105, we produced 3.2B and sold 4.82B (mostly from inventory). The profit was 175B because inventory baskets were essentially free (already produced).
+
+**The fundamental challenge:** With inventory depleted, we need price high enough that (price × demand - production cost × production - fixed cost) > 0.
+
+Let me solve for breakeven at price P, producing Q, with demand D:
+- Revenue = P × D (assuming D ≤ Q, so we sell all production)
+- Cost = (90.36 + 2.5×Q/K) × Q + 37.6B
+- Breakeven: P × Q = (90.36 + 2.5×Q/K) × Q + 37.6B
+
+At Q = 5B: MC_avg = 90.36 + 2.5×5/7.3 = 92.07. Cost = 92.07 × 5B + 37.6B = 460.35B + 37.6B = 497.95B
+Breakeven price = 497.95B / 5B = 99.59. So at price 100 with 5B production, we barely break even on operations.
+
+At Q = 5B, price 105: Revenue = 105 × 5B = 525B. Cost = 497.95B. Operating profit = 27.05B. Minus interest 16.2B = 10.85B net. After 20% tax on positive: ~8.7B.
+
+At Q = 5.5B, price 105: MC_avg = 90.36 + 2.5×5.5/7.3 = 92.24. Cost = 92.24 × 5.5B + 37.6B = 507.3B + 37.6B = 544.9B. Revenue = 105 × 5.1B = 535.5B. Operating profit = -9.4B. NEGATIVE.
+
+So the key is: **produce close to what you sell, and keep price high enough.**
+
+At Q = 5B, price 105, demand 5.1B: We sell 5B (all production). Revenue = 525B. Cost = 497.95B. Op profit = 27.05B. Good!
+
+At Q = 5B, price 107, demand ~3.5B: We sell 3.5B. Revenue = 374.5B. Cost = 497.95B. Op profit = -123.45B. BAD.
+
+At Q = 4B, price 105, demand 5.1B: We sell 4B. Revenue = 420B. Cost = (90.36 + 2.5×4/7.3)×4B + 37.6B = 91.73×4B + 37.6B = 366.9B + 37.6B = 404.5B. Op profit = 15.5B. Less good.
+
+**OPTIMAL: Price 105, produce 5B (matching expected demand).**
+
+But wait — demand at 105 was 5.1B in Q7. If we produce 5B and demand is 5.1B, we sell 5B (limited by production). Revenue = 525B. Cost = 497.95B. Op profit = 27.05B. 
+
+What about price 104? Demand might be ~5.2B. Produce 5.2B: MC_avg = 90.36 + 2.5×5.2/7.3 = 92.14. Cost = 92.14×5.2B + 37.6B = 479.1B + 37.6B = 516.7B. Revenue = 104×5.2B = 540.8B. Op profit = 24.1B. Slightly less than price 105.
+
+What about price 106? Demand might be ~4.8B. Produce 4.8B: MC_avg = 90.36 + 2.5×4.8/7.3 = 92.01. Cost = 92.01×4.8B + 37.6B = 441.6B + 37.6B = 479.2B. Revenue = 106×4.8B = 508.8B. Op profit = 29.6B. BETTER!
+
+What about price 108? Demand might be ~4.2B (between 3.5B at 107 and 5.1B at 105... actually Q5 at 107 had demand 3.52B). Produce 4.2B: MC_avg = 90.36 + 2.5×4.2/7.3 = 91.80. Cost = 91.80×4.2B + 37.6B = 385.6B + 37.6B = 423.2B. Revenue = 108×4.2B = 453.6B. Op profit = 30.4B. Even better!
+
+What about price 110? Demand might be ~3.5B (similar to Q5 at 107). Produce 3.5B: MC_avg = 90.36 + 2.5×3.5/7.3 = 91.56. Cost = 91.56×3.5B + 37.6B = 320.5B + 37.6B = 358.1B. Revenue = 110×3.5B = 385B. Op profit = 26.9B. Less than 108.
+
+**So the sweet spot appears to be around price 107-108 with production matched to demand (~4-4.5B).**
+
+But wait — Q5 at price 107 had demand 3.52B, not 4.2B. Let me be more careful. The demand data points:
+- Price 100: demand 5.53B (Q4)
+- Price 105: demand 5.1B (Q7)
+- Price 107: demand 3.52B (Q5)
+- Price 112: demand 3.48B (Q6)
+
+The jump from 5.1B at 105 to 3.52B at 107 is dramatic (31% drop for 2% price increase). This suggests a demand cliff between 105 and 107. So price 105-106 is the sweet spot for high volume.
+
+At price 106, demand might be ~4.3B (midpoint between 5.1B at 105 and 3.5B at 107). Produce 4.3B: MC_avg = 90.36 + 2.5×4.3/7.3 = 91.83. Cost = 91.83×4.3B + 37.6B = 394.9B + 37.6B = 432.5B. Revenue = 106×4.3B = 455.8B. Op profit = 23.3B.
+
+Hmm, but if demand at 106 is actually closer to 5B (if the cliff is at 107), then: Revenue = 106×5B = 530B. Cost at 5B production = 497.95B. Op profit = 32.05B. 
+
+**The uncertainty is whether the demand cliff is at 106 or 107.** Given the risk, price 105 is safer.
+
+**FINAL STRATEGY:**
+
+**Price: 105**
+- This is the proven sweet spot. Demand at 105 was 5.1B (Q7). Margin is sufficient to cover fixed costs with production matched to demand.
+- If demand at 105 drops below 4.5B in Q9, lower to 103 next quarter.
+- If demand exceeds 5.5B at 105, consider raising to 106.
+
+**Quantity: 5,000,000,000 baskets**
+- Produce exactly what we expect to sell at price 105 (~5.1B demand, but produce 5B to avoid inventory).
+- If we sell all 5B and demand was higher, we miss some sales but avoid inventory costs.
+- If demand is 4.5B, we hold 0.5B inventory (cost: 0.23B holding + 3% loss = manageable).
+- Never produce more than 5.5B until inventory is fully cleared and demand consistently exceeds 5B.
+- If demand exceeds 5.5B for 2 consecutive quarters, increase production to 6B.
+
+**Marketing: 0 VND**
+- Continue zero marketing. The data confirms marketing has never generated positive ROI.
+- Demand at 105 is 5.1B without any marketing. Marketing cannot improve on this enough to justify the cost.
+- Revisit only if demand drops below 4B at price 105 for 2 consecutive quarters (suggesting market share loss to competitors).
+
+**Quarterly adjustment rules:**
+1. If profit is positive for 2 consecutive quarters at price 105 with 5B production, try price 106 next quarter. If demand holds above 4.5B at 106, stay at 106.
+2. If profit is negative, reduce price to 103 and production to 4.5B.
+3. If inventory exceeds 500M at quarter end, cut production by 500M next quarter.
+4. If inventory drops to 0 and demand exceeds production by more than 500M, increase production by 500M next quarter.
+5. Never let marketing exceed 0 until the firm has been profitable for 4 consecutive quarters.
+6. Monitor market price index: if it rises above 102, consider raising our price to 107 (since the market is moving up, demand may be less price-sensitive).
+
+**Key principles:**
+- Match production to demand exactly. Inventory is the enemy — it costs 0.452 VND/basket/quarter plus 3% loss.
+- Price 105 is the proven optimal: high enough margin (10.87 VND at 5B production) to cover fixed costs, low enough to maintain demand above 5B.
+- The demand cliff between 105 and 107 is real and dangerous. Never price above 106 without strong evidence demand supports it.
+- With inventory now at 352M (negligible), every quarter's profit reflects true unit economics. Focus on maximizing (price - average cost) × quantity sold.
+- The firm's structural challenge (37.6B fixed + 16.2B interest = 53.8B/quarter overhead) requires selling at least 5B baskets at price 105 to comfortably cover all costs.

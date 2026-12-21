@@ -1,0 +1,67 @@
+---
+
+**STRATEGY: Margin-First Adaptive Pricing (Version 13)**
+
+**Core Principle:** Q17-20 proved that pricing at 92-93 guarantees losses because the per-basket margin (1.77-2.77 VND) cannot cover fixed costs (118B/quarter). The fix is to price at 95 where the margin (4.77 VND) generates enough contribution to approach breakeven, and to reduce production when demand is soft to cut variable costs proportionally.
+
+**Cost Structure Reference:**
+- Fixed cost: 118,112,335,334 VND/quarter (unavoidable)
+- Marginal cost at full capacity (20.25B): 90.23 VND/basket
+- Marginal cost at 18B production: ~89.68 VND/basket
+- Marginal cost at 16B production: ~89.18 VND/basket
+- Interest: 10,598,704,120 VND/quarter (from equity)
+
+**Profitability Thresholds (at full capacity 20.25B):**
+- Price 93: margin 2.77 × 20.25B = 56.1B contribution → LOSS of ~62B (proven Q17-20)
+- Price 94: margin 3.77 × 20.25B = 76.3B contribution → LOSS of ~42B
+- Price 95: margin 4.77 × 20.25B = 96.6B contribution → LOSS of ~21B
+- Price 96: margin 5.77 × 20.25B = 116.8B contribution → ~breakeven
+- Price 97: margin 6.77 × 20.25B = 137.1B contribution → PROFIT of ~19B
+
+**Price Selection:**
+- Set baseline price at 95. This maximizes margin while keeping demand in a reasonable range.
+- If demand exceeds capacity by >1B: raise price by 1 (to 96).
+- If demand exceeds capacity by >2B: raise price by 2 (to 97).
+- If demand is within 1B of capacity: hold price at 95.
+- If demand is 1-2B below capacity: hold price at 95 (reduce production instead).
+- If demand is >2B below capacity: hold price at 95 (reduce production further).
+- NEVER lower price below 94. Lower prices destroy margin without solving the structural loss problem.
+- NEVER raise price above 98.
+
+**Quantity:**
+- Default: produce at 95% of capacity (19,238,418,806 baskets) when demand is near or above capacity.
+- If last quarter demand exceeded capacity: produce at 98% capacity (19,845,947,821).
+- If last quarter demand was 1-2B below capacity: produce at 92% capacity (18,630,889,791).
+- If last quarter demand was 2-4B below capacity: produce at 85% capacity (17,213,322,089).
+- If last quarter demand was >4B below capacity: produce at 78% capacity (15,795,754,388).
+- If inventory exists from prior quarter, reduce production by that amount.
+- Never let inventory exceed 300M baskets.
+
+**Marketing:**
+- Spend 0 VND. Marketing has never reliably boosted demand in this market and destroys margins.
+- Only exception: if demand drops below 16B for two consecutive quarters at price 95, spend 15B to try stimulating demand.
+
+**Quarter-by-Quarter Decision Rules:**
+1. Start at price 95, produce 95% capacity, zero marketing.
+2. If demand > capacity: raise price by 1 (max 97), produce 98% capacity.
+3. If demand within 1B of capacity: hold price, produce 95% capacity.
+4. If demand 1-2B below capacity: hold price, produce 92% capacity.
+5. If demand 2-4B below capacity: hold price, produce 85% capacity.
+6. If demand >4B below capacity: hold price, produce 78% capacity.
+7. Marketing stays at 0 unless demand <16B for two consecutive quarters.
+
+**Why This Fixes the Q17-20 Problem:**
+- At price 93 with full capacity: contribution = 56B, fixed cost = 118B → loss of 62B (proven).
+- At price 95 with 95% capacity: contribution = 4.77 × 19.24B = 91.8B, fixed cost = 118B → loss of ~26B.
+- At price 95 with 85% capacity (if demand is 17B): contribution = 4.77 × 17B = 81.1B, but variable costs are lower (avg marginal cost ~89.43 × 17B = 1,520B vs revenue 1,615B = 95B contribution), fixed cost = 118B → loss of ~23B.
+- The key insight: reducing production when demand is soft cuts variable costs, partially offsetting the fixed cost burden. At price 93, even cutting production to 17B still yields only 2.77 × 17B = 47B contribution vs 118B fixed cost = 71B loss. Price matters more than quantity for profitability.
+
+**Key Lessons:**
+- Q17-20 proved that price 92-93 at full capacity ALWAYS loses money (margin too thin vs fixed costs).
+- The structural problem is that fixed costs (118B) require a minimum contribution of 118B to break even.
+- At full capacity, this requires price ≥ 96 (margin 5.77 × 20.25B = 116.8B ≈ breakeven).
+- At 95% capacity, price 95 gives contribution ~92B (still a loss but much smaller).
+- The optimal approach is to price as high as demand allows while producing enough to avoid inventory losses.
+- If demand at 95 is strong (>20B), we should push to 96-97 where profitability is achievable.
+- If demand at 95 is weak (<18B), we reduce production to minimize losses while maintaining the higher margin.
+- Lowering price below 94 is NEVER the answer because it reduces margin without solving the fixed cost problem.

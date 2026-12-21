@@ -1,0 +1,26 @@
+**Price:** Set price at 98 as the default. Rationale: Across Q21-Q24, demand at 98 ranged from 14.2B to 19.0B — extreme volatility. The market price index has been stable at 97.61-97.67, meaning our 98 is only 0.33-0.39 points above market average. At 98, margin is ~8.5-9.0 VND per basket depending on production volume. Price 98 remains the optimal balance — it captures strong demand while maintaining healthy margins.
+
+**Price test:** If demand exceeds 16B AND inventory is 0, test price at 97 next quarter. Rationale: The demand volatility suggests we may be near a price sensitivity boundary. At 97, we lose ~1 VND per basket in margin but may capture 1-2B more baskets sold consistently. If demand at 97 exceeds 16B and profit improves, keep 97. If demand at 97 does not exceed 16B or profit worsens, revert to 98. Never test below 96 or above 99.
+
+**Quantity:** Produce at 65% of capacity (~13.2B) as the default. Rationale: Over Q21-Q24, actual sales ranged from 14.2B to 15.2B, averaging ~14.8B. However, demand was extremely volatile (14.2B-19.0B), and producing at 85% capacity (17.2B) caused catastrophic inventory buildup in Q21 (-128.8B profit) and Q23 (-164.9B profit). The conservative floor of 65% capacity ensures we never overproduce even if demand drops to its observed minimum (~14.2B). At 13.2B production, MC is ~88.49 VND/basket, giving margin ~9.51 at price 98.
+
+Specific production rules:
+- Default production: 65% of capacity (~13.2B).
+- If inventory is 0 AND previous quarter demand exceeded 16B: produce at 72% capacity (~14.6B).
+- If inventory is 0 AND previous quarter demand exceeded 18B: produce at 78% capacity (~15.8B).
+- If inventory is 1-2B: produce at 55% capacity (~11.1B) to draw down.
+- If inventory exceeds 2B: produce at 45% capacity (~9.1B) to draw down faster.
+- Never produce above 80% capacity (~16.2B) unless inventory is 0 AND previous quarter demand exceeded 18B.
+- Never produce below 45% capacity unless inventory exceeds 4B.
+
+**Marketing:** Set marketing to 0. Rationale: Marketing has never been tested and the 3% cap limits spending. With demand averaging ~16.2B at price 98 and production at 65% capacity (~13.2B), we are producing well below average demand. Marketing spend would add cost without clear demand uplift evidence. Keep at 0 unless demand drops below 13B for two consecutive quarters at price 98, at which point test 1% of revenue cap.
+
+**Adjustment rules:**
+- If demand at 98 drops below 13B (below 65% of capacity), reduce price to 96 next quarter AND cut production to 55% capacity.
+- If demand at 98 exceeds 18B and inventory remains at 0, consider testing price at 97 (not 100+).
+- If inventory builds above 2B at price 98, reduce price to 96 to stimulate demand AND cut production to 45% capacity.
+- Never set price above 99. The demand cliff above 98-100 is too costly.
+- Never set price below 94 unless demand collapses below 12B, which would indicate a severe market shift.
+- Monitor market price index: if it drops below 96, our price at 98 becomes relatively expensive — consider reducing to 96.
+
+**Key principle:** The biggest threat to profit is inventory buildup, not low demand. Over Q21-Q24, demand was extremely volatile (14.2B-19.0B), making it dangerous to produce at high levels. The two quarters where we produced at 85% capacity (17.2B) both resulted in massive losses (-128.8B and -164.9B) due to inventory buildup. The two quarters where we produced conservatively (13.0B and 12.0B) both resulted in strong profits (214.1B and 237.7B). The lesson is clear: in volatile demand conditions, conservative production is far more profitable than aggressive production, even when demand sometimes exceeds production by 4-5B baskets. The cost of unserved demand (~9.5 VND margin per basket) is far less than the cost of inventory buildup (holding costs + 3% losses + production cost of unsold baskets). 65% capacity is the new sweet spot — it matches the conservative floor of actual sales (~14.2B) while staying well below the 85% capacity that caused the -128.8B and -164.9B disasters in Q21 and Q23.

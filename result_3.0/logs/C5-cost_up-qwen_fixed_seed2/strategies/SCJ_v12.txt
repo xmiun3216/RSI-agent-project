@@ -1,0 +1,26 @@
+STRATEGY:
+
+**Price:** Set price at 100.00. The market price index has averaged 99.72 over the last cycle, and competitors (HT1 at 102, BCC at 100, BTS at 101, QNC at 99-100, HOM at 98-99) cluster around 100. At price 100, margin per basket increases by ~1 VND versus 99, which adds ~2.8B VND per quarter at typical volumes. Demand at 99 has ranged 2.58B-3.17B; at 100 it should remain above 2.5B given that competitors at 100-102 still capture significant market share. If demand drops below 2.4B for two consecutive quarters at price 100, revert to 99.
+
+**Quantity:** Produce exactly last quarter's observed demand, rounded to the nearest 50M baskets, capped at 3,050,000,000 and floored at 2,400,000,000. This demand-matching rule eliminates the overproduction that caused inventory buildup and the underproduction that left demand unserved. Specifically:
+- If last quarter demand was D, produce D rounded to nearest 50M.
+- If inventory at end of last quarter was above 0, subtract that inventory from the target: produce max(D - inventory, 2,400,000,000).
+- Never produce more than 3,050,000,000 regardless of demand signal.
+- Never produce less than 2,400,000,000.
+
+**Marketing:** Spend 500,000,000 VND per quarter. Marketing ROI remains negative at higher levels. Do not exceed 1,000,000,000 under any circumstances. If demand drops below 2.3B for two consecutive quarters, test 800M for one quarter, but revert if no improvement.
+
+**Key Principles:**
+1. Demand matching is the single most important lever. Overproduction by even 100M baskets costs ~9.3B in production cost for baskets that may not sell, plus holding costs and 3% loss. Underproduction by 100M costs ~6B in lost margin. The demand-matching rule minimizes both errors.
+2. Price 100 captures 1 VND/basket more margin than 99. At 2.8B baskets sold, that is 2.8B VND extra per quarter. Competitors at 100-102 prove the market supports this price.
+3. Inventory must be zero or near-zero at quarter end. Any inventory signals overproduction and triggers reduced production next quarter.
+4. Fixed cost + interest = ~21.4B per quarter hurdle. At 2.8B baskets sold at price 100 with MC ~92.9, margin ≈ 7.1 VND per basket = ~19.9B gross margin. This is tight but profitable. At price 99, margin was only ~6.1 VND = ~17.1B, which barely covers the hurdle.
+5. Marketing has negative ROI above 500M. Stay lean.
+6. Production cost formula: 88.39 × q + 2.50 × q² / K. At q = 2,800,000,000 and K = 3,102,549,447: cost ≈ 88.39 × 2.8B + 2.50 × (2.8B)² / 3.1B ≈ 247.5B + 6.3B = 253.8B. Revenue at 100 × 2.8B = 280B. Gross margin ≈ 26.2B before fixed costs.
+
+**Quarterly Decision Process:**
+1. Read last quarter's demand (D) and ending inventory (I).
+2. Set quantity = max(D - I, 2,400,000,000), rounded to nearest 50M, capped at 3,050,000,000.
+3. Set price = 100 (unless demand has been below 2.4B for 2+ consecutive quarters, then use 99).
+4. Set marketing = 500,000,000.
+5. If ending inventory exceeds 150M, reduce next quarter's production by an additional 200M beyond the demand-matching rule.

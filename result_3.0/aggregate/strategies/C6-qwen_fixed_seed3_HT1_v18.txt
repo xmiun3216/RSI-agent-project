@@ -1,0 +1,30 @@
+**Price:** Set price at 98. Rationale: Across Q21-Q24, demand at 98 ranged from 14.2B to 19.0B — a 34% swing that makes demand fundamentally unpredictable. The market price index has been stable at 97.61-97.67, meaning our 98 is only 0.33-0.39 points above market average. Price 98 remains the optimal level: it captures strong demand when demand is high (19.0B in Q22) and maintains healthy margins (~8-9 VND/basket). There is no evidence that a different price would improve profit given the demand volatility.
+
+**Quantity:** Produce at 60% of capacity (~12.2B baskets) as the default. Rationale: The Q21-Q24 data reveals a devastating pattern — every time we produced above 15B, demand sometimes collapsed and we accumulated massive inventory (1.97B in Q21, 2.32B in Q23), resulting in catastrophic losses (-128.8B and -164.9B). The average actual sales across Q21-Q24 is ~14.8B, but this includes inventory carryover from previous quarters. The average demand is ~16.4B, but with such extreme volatility (std dev ~2.2B), producing near average demand guarantees inventory buildup in low-demand quarters.
+
+The key insight is that profit asymmetry is brutal: producing 12B and selling 12B at price 98 yields ~98B revenue minus ~103B production cost minus 118B fixed cost = a loss, but producing 17B and only selling 14B yields 17B in production cost overhang that creates inventory holding costs, 3% losses, and forces future production cuts. The optimal strategy under high demand volatility is to produce conservatively and accept some unmet demand rather than risk inventory.
+
+Specific production rules:
+- Default production: 60% of capacity (~12.2B).
+- If inventory is 0 AND previous quarter demand exceeded 17B: produce at 65% capacity (~13.2B).
+- If inventory is 0 AND previous quarter demand exceeded 18B: produce at 70% capacity (~14.2B).
+- If inventory is 1-2B: produce at 50% capacity (~10.1B) to draw down.
+- If inventory exceeds 2B: produce at 40% capacity (~8.1B) to draw down faster.
+- If inventory is 0 AND previous quarter demand was below 14B: produce at 55% capacity (~11.1B).
+- Never produce above 75% capacity (~15.2B) under any circumstance.
+- Never produce below 40% capacity unless inventory exceeds 4B.
+
+The principle: under extreme demand volatility, the cost of overproduction (inventory holding, 3% losses, forced future cuts, negative profit quarters) far exceeds the cost of underproduction (lost margin on unserved demand). At 12.2B production, MC is ~86.73 VND/basket, giving a margin of ~11.27 at price 98. Even if we sell only 12B, revenue is 1,176B vs production cost 1,058B + fixed 118B = roughly breakeven. But if demand is 19B and we sell 12B, we still avoid the -128B disaster of overproducing. The 60% level is the safest production target that maintains positive margins while protecting against demand collapse.
+
+**Marketing:** Set marketing to 0. Rationale: Marketing has never been tested and with demand this volatile, spending on marketing adds fixed cost without reliable demand uplift. The 3% cap limits spending to ~42B (3% of ~1,400B revenue), which would further compress already thin margins. Keep at 0 unless demand drops below 12B for two consecutive quarters at price 98, at which point test 1% of revenue cap.
+
+**Adjustment rules:**
+- If demand at 98 drops below 12B (below 60% of capacity), reduce price to 96 next quarter AND cut production to 50% capacity.
+- If demand at 98 exceeds 18B and inventory remains at 0, increase production to 70% capacity (~14.2B) next quarter — but never above 75%.
+- If inventory builds above 1.5B at price 98, reduce price to 96 to stimulate demand AND cut production to 45% capacity.
+- Never set price above 99. The demand cliff above 98-100 is too costly.
+- Never set price below 94 unless demand collapses below 11B, which would indicate a severe market shift.
+- Monitor market price index: if it drops below 96, our price at 98 becomes relatively expensive — consider reducing to 96.
+- If two consecutive quarters show demand below 14B at price 98, reduce price to 96 permanently until demand recovers above 15B.
+
+**Key principle:** The biggest threat to profit is demand volatility combined with overproduction. Q21-Q24 demonstrated that demand at 98 can swing from 19.0B to 14.2B in a single quarter — a 25% drop that is completely unpredictable. Under these conditions, the only rational strategy is to produce conservatively (60% capacity) and accept that some demand will go unserved in high-demand quarters. The math is clear: one quarter of overproduction causing -128B in losses wipes out 2-3 quarters of normal profit. By producing at 12.2B, we ensure that even in the worst demand scenario (14.2B), we sell everything we produce with zero inventory. In high-demand quarters (19B), we leave ~7B demand unserved, but the lost margin (~60B) is far less than the potential inventory disaster (~130B+). Consistency and survival beat aggressive volume chasing.

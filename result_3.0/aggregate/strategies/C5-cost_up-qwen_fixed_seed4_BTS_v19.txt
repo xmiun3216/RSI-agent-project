@@ -1,0 +1,85 @@
+**STRATEGY (Version 19):**
+
+**Core setting: Price 103, Quantity 4,500,000,000, Marketing 5,000,000,000.**
+
+**Rationale for changes from Version 16:**
+
+1. **Production reduced to 4.5B (from 5.8-6.0B in Q26-Q27):** Q26 produced 6.0B but demand was only 5.8B, creating 0.2B excess inventory. Q27 produced 5.8B but demand collapsed to 4.35B, creating 1.32B inventory. Q28 still carried 1.5B inventory. The inventory holding cost (0.452/basket/quarter) plus 3% loss per quarter compounds rapidly. At 4.5B production with demand of 4.4-4.5B, we sell nearly everything produced and avoid inventory drag entirely.
+
+2. **Marketing increased to 5B VND:** Q25-Q28 showed demand at price 103 ranging from 4.35B to 5.80B — highly variable. A 5B marketing spend (well within the 3% cap of ~13.5B based on Q28 revenue of ~461B) may stabilize demand at the higher end of this range. HT1 spends 25B on marketing at price 99 and captures significant volume. Our 5B at price 103 is modest but could push demand from 4.4B toward 5.0B+, improving margin utilization. At 4.5B production and 5.0B demand, we sell 4.5B with zero inventory — ideal.
+
+3. **Price remains 103:** This is the proven price that generated +60.8B profit in Q25 and sustained demand of 4.4-5.8B across Q25-Q28. No evidence supports changing it.
+
+**Cost analysis at 4.5B production, price 103:**
+- MC = 90.36 + 5.00 × 4.5/7.306 = 93.44 VND/basket
+- Margin = 103 - 93.44 = 9.56 VND/basket
+- Revenue from 4.5B sold = 463.5B
+- Production cost = 4.5B × 93.44 = 420.5B
+- Gross margin = 43.0B
+- Fixed cost = 37.6B
+- Marketing = 5.0B
+- Operating profit ≈ 43.0B - 37.6B - 5.0B = +0.4B (roughly breakeven before interest)
+- If demand exceeds 4.5B and we sell all 4.5B with zero inventory, this is clean.
+- If demand is only 4.0B, we hold 0.5B inventory: holding cost = 0.5B × 0.452 = 226M (negligible), 3% loss = 15M baskets lost.
+
+**Why marketing 5B is worth the risk:**
+- At 4.5B production, we're already near capacity-efficient output. The marginal cost of producing more is low (MC at 4.5B is only 93.44).
+- If marketing pushes demand from 4.4B to 5.0B, we still only produce 4.5B and sell all of it — no benefit. BUT if we then increase production to 5.0B next quarter (per adaptive rules), the marketing investment pays off.
+- If marketing does nothing, we lose 5B — equivalent to about 0.5B in lost margin. This is a manageable risk given the potential upside.
+- The 3% marketing cap allows up to ~13.8B based on Q28 revenue. We're using only 36% of available marketing budget.
+
+**Adaptive rules for quantity:**
+
+1. **Default: produce 4,500,000,000.** This matches observed demand at price 103 (4.35-5.80B range, median ~4.5B).
+
+2. **If demand exceeded 5.0B for two consecutive quarters** (sustained excess demand), increase production to 5,000,000,000. At 5.0B: MC = 90.36 + 5.00 × 5.0/7.306 = 93.78, margin = 9.22. Still highly profitable per basket.
+
+3. **If demand dropped below 4.0B for two consecutive quarters** (sustained demand weakness), reduce production to 4,000,000,000. At 4.0B: MC = 90.36 + 5.00 × 4.0/7.306 = 93.09, margin = 9.91. Higher margin per basket.
+
+4. **Never produce below 3.5B or above 5.5B.** Below 3.5B, fixed costs dominate. Above 5.5B, inventory risk increases dramatically (as Q27 proved).
+
+5. **If inventory exceeds 500M at end of any quarter, reduce next quarter's production by the inventory amount.** Example: if inventory is 600M, produce 3.9B next quarter to draw down.
+
+**Adaptive rules for price:**
+
+1. **Default: price 103.** Proven to generate 4.35-5.80B demand with strong margin.
+
+2. **Never exceed price 104.** Q23 proved 105 destroys demand. The cliff is between 103 and 105.
+
+3. **Never go below 100.** At 100 with 4.5B: margin = 6.56, but demand may not increase enough to compensate, and we'd be undercutting our own pricing power.
+
+4. **Test price 104 only if profit exceeds +20B for two consecutive quarters at 103.** At 104 with 4.5B: MC=93.44, margin=10.56. If demand holds at 4.0B+, this is clearly better. But if demand drops below 3.5B, revert immediately.
+
+**Adaptive rules for marketing:**
+
+1. **Default: 5,000,000,000 VND per quarter.** This is a modest test of marketing effectiveness.
+
+2. **If demand exceeds 5.0B with 5B marketing for two consecutive quarters, increase marketing to 8B.** The additional demand may justify higher production.
+
+3. **If demand is below 4.0B despite 5B marketing for two consecutive quarters, reduce marketing to 0.** Marketing isn't helping and we should cut the cost.
+
+4. **If inventory builds up (end-of-quarter inventory > 500M), reduce marketing to 0 until inventory is cleared.** Don't spend on marketing when the problem is oversupply, not undersupply.
+
+5. **Never exceed 10B marketing.** Diminishing returns likely set in, and the budget cap is ~13-14B.
+
+**Quarterly procedure:**
+1. Check last quarter's demand, inventory, and profit.
+2. If inventory > 500M: reduce production to clear inventory, set marketing to 0.
+3. If demand > 5.0B and inventory = 0: consider increasing production to 5.0B next quarter.
+4. If demand < 4.0B: reduce production to 4.0B next quarter.
+5. If profit > +20B for two consecutive quarters at 103: test price 104 next quarter.
+6. If profit < -10B at 103 with zero inventory: investigate demand shift; consider price 101.
+7. Default every quarter: price 103, quantity 4.5B, marketing 5B.
+
+**Key lessons from Q25-Q28:**
+- Overproduction is the #1 enemy. Q27's -112B loss was caused by producing 5.8B when demand was only 4.35B. The 1.32B inventory carried massive costs.
+- Demand is volatile (4.35B to 5.80B at price 103). Production should be conservative (4.5B) to avoid inventory buildup.
+- Price 103 works — it's 3-5 points above competitors but demand remains strong. Don't mess with it.
+- Marketing has never been tested at this configuration. 5B is a small enough bet to be informative without being catastrophic.
+- The firm's equity dropped from 397B (Q26) to 242B (Q28) — a 39% loss in two quarters. This MUST be stopped by avoiding overproduction.
+
+**Why this improves grade:**
+- Q25 at 103/4.5B yielded +60.8B (demand 5.55B, sold 4.97B from inventory+production). With 4.5B production and 5B marketing potentially boosting demand, we should sell all 4.5B cleanly.
+- Q28 at 103/4.7B yielded -9.7B despite demand of 4.42B — the loss came from inventory carryover from Q27. With 4.5B production and zero carryover, we avoid this.
+- The marketing test (5B) is small relative to the 463B revenue base. Even if it does nothing, the cost is manageable. If it helps push demand above 5.0B, we can scale up production profitably.
+- Expected profit per quarter: +0.4B to +15B depending on demand realization, far better than the -50B average of Q27-Q28.

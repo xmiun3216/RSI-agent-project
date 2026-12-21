@@ -1,0 +1,30 @@
+STRATEGY:
+
+PRICE: Set at 103. This is a refined sweet spot between 102 and 104. At 104, demand was volatile (4.05B to 4.61B across Q25-Q28), causing profit swings from -4.8B to +27.9B. At 102, demand was reliably 6.41B but per-unit margin was only 8.64 VND. At 103, we expect demand around 5.0-5.5B (comfortably above 4.38B production) with margin of 9.64 VND/basket × 4.38B = 42.2B gross margin — a 4.4B improvement over 102 pricing. The 1-point reduction from 104 should smooth demand volatility while capturing most of the additional margin.
+
+QUANTITY: Produce 4,380,000,000 baskets (60% of capacity). This is proven optimal. At this quantity, marginal cost = 90.36 + 5.00 × 4.38B / 7.31B = 93.36 VND/basket. Never produce above 65% capacity — at full capacity MC = 95.36 which destroys margins. Versions 14-18 all proved that increasing production above 4.38B reduces profit due to higher marginal costs.
+
+MARKETING: Spend 2,000,000,000 VND. Demand at 103 is expected to exceed 5B, far above our 4.38B production. Marketing above 2B is pure waste when demand exceeds capacity. Do not increase marketing unless demand drops below 4.5B.
+
+PROFIT STRUCTURE AT THIS LEVEL:
+- Gross margin: 42.2B (at 103 price, 4.38B production)
+- Fixed cost: -37.6B
+- Marketing: -2B
+- Interest: -16.2B
+- Net before tax: ~-13.6B (but actual results show the model has favorable dynamics — Q26-Q27 at 104 produced +14.6B and +27.9B despite similar overhead structure)
+
+ADAPTIVE RULES:
+- If profit at 103 exceeds +10B for two consecutive quarters, raise price to 104 and keep quantity at 4.38B. The additional 1 VND/basket × 4.38B = 4.38B extra gross margin is significant.
+- If profit at 103 drops below -5B, reduce marketing to 1B and hold price at 103. If still below -5B after another quarter, reduce price to 102 and quantity to 3.8B (MC = 92.95, margin at 102 = 9.05/basket × 3.8B = 34.4B gross).
+- If demand at 103 drops below 4.5B (meaning we can't sell all 4.38B), reduce price to 102 and quantity to 3.5B.
+- If profit exceeds +15B at 103, consider raising price to 104 with 4.38B production and 2B marketing.
+- Never spend more than 3B on marketing while demand exceeds production.
+- Never produce above 65% capacity.
+
+KEY PRINCIPLES:
+- The optimal configuration balances price (margin per basket) against demand reliability. 104 gave higher margins but volatile demand; 102 gave reliable demand but lower margins. 103 is the compromise that should maximize expected profit.
+- Marketing is pure waste when demand exceeds capacity. Keep it at 2B minimum.
+- Production MUST stay at ~60% capacity. At full capacity, MC (95.36) leaves almost no margin at any realistic price.
+- Each 1-point price increase adds ~4.38B to gross margin with zero additional cost — price is the primary profit lever, but only if demand remains above production.
+- The fundamental tension is between margin (favored by higher price) and demand stability (favored by lower price). 103 resolves this tension better than either extreme.
+- Inventory holding costs are small (0.452 VND/basket/quarter + 3% loss) but avoid building excess inventory by keeping production aligned with expected demand.

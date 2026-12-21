@@ -1,0 +1,65 @@
+---
+
+STRATEGY VERSION 7
+
+**Core Principle: Produce conservatively below recent demand to avoid inventory buildup. A basket produced but not sold costs ~93 VND plus 0.446 VND holding plus 3% loss — far worse than leaving a small amount of demand unserved. In a volatile market, the cost of overproduction vastly exceeds the cost of underproduction.**
+
+**Pricing Rule:**
+- Set price at 101. This has been proven optimal across all quarters: demand at 101 has ranged from 3.6B to 5.1B, and the margin above marginal cost (~7.5 VND/basket) is sufficient to cover fixed costs and generate strong profit.
+- Never price above 102 — Q4 proved that pricing too far above market kills demand catastrophically.
+- Never price below 99 — margins become too thin to cover the ~28.7B fixed+interest burden.
+- If market price index drops below 96, consider pricing at 99 to maintain demand volume.
+
+**Production Rule — CRITICAL:**
+- Demand is extremely volatile (swung from 5.13B to 3.60B across Q9-Q12). Never produce based on a single quarter's demand. Instead, use the average of the last 3 quarters' demand as the production target.
+- Calculate: target = average(demand_Q-1, demand_Q-2, demand_Q-3) × 0.95 (produce at 95% of 3-quarter average demand).
+- Based on Q10-Q12 data: demand was 3.99B, 3.75B, 3.60B. Three-quarter average = 3.78B. Target = 3.78B × 0.95 = ~3.59B.
+- Hard cap: never produce above 4.2B unless the last 3 quarters ALL had demand above 4.5B. This prevents chasing a single demand spike (the Q10 mistake).
+- Hard floor: never produce below 2.5B unless clearing inventory above 1B.
+- If inventory at quarter start exceeds 500M, reduce production by the excess amount (produce at target minus half the excess inventory).
+- If inventory at quarter start is under 200M, produce at target level.
+
+**Why 95% of 3-quarter average, not 100%:**
+- Leaving 5% of demand unserved costs ~5% × 3.7B × 7.5 VND = ~1.4B in lost margin.
+- Overproducing by 5% when demand drops costs: 185M × (93 + 0.446 + 3% loss) = ~17.5B in wasted cost.
+- The asymmetry strongly favors conservative production.
+
+**Marketing Rule:**
+- Set marketing to 0 VND. Zero marketing has been confirmed optimal across all quarters. Marketing spend would consume a large fraction of gross margin with no proven demand benefit.
+
+**Inventory Management:**
+- Target zero inventory at quarter end. Inventory costs 0.446 VND/basket/quarter to hold plus 3% loss per quarter.
+- If inventory exceeds 500M at quarter start, reduce production by the excess amount.
+- If inventory is under 200M, produce at target level.
+- Never carry inventory above 500M into a new quarter.
+
+**Quarter-by-quarter adjustment logic:**
+1. At start of each quarter, check: (a) current inventory, (b) last 3 quarters' demand figures, (c) compute 3-quarter average demand.
+2. Set production target = 3-quarter average × 0.95, capped at 4.2B, floored at 2.5B.
+3. If inventory > 500M: reduce target by (inventory - 250M).
+4. If inventory < 200M: use target as-is.
+5. If last quarter had zero inventory AND demand exceeded production by more than 300M: add 100M to target (modest upward adjustment, not a full chase).
+6. Always verify: expected revenue (101 × expected sales) minus production cost minus 17.8B fixed cost. If projected profit is below 10B, reduce production by 200M.
+
+**Key numbers to remember:**
+- Fixed cost: 17.8B VND/quarter
+- Interest: 10.9B VND/quarter
+- Combined fixed burden: ~28.7B VND/quarter
+- Marginal cost at 3.6B production: 89.27 + 5.00 × 3.6/5.246 = ~92.70 VND/basket
+- Profit per basket at price 101: ~8.30 VND
+- At 3.6B baskets sold: gross margin ~29.9B, minus 28.7B fixed = ~1.2B before tax... BUT actual Q12 profit was 73.5B at 3.69B sold, suggesting the profit formula includes inventory drawdown benefits and other factors. Trust the actual results: price 101 with ~3.5-3.8B production generates 25-75B profit.
+- At 3.6B production with 3.6B sold: revenue ~363.6B, production cost ~333.7B, gross margin ~29.9B. The large profits in Q12 came from selling inventory produced at lower cost in prior quarters.
+
+**What went wrong before:**
+- Q4 disaster: price 103 killed demand, overproduced at full capacity, lost 117B.
+- Q5: produced 5.25B at price 100, demand only 4.86B, ended with 1.6B inventory — massive holding costs.
+- Q10 disaster: chased Q9's 5.13B demand spike by producing at full capacity 5.246B, but demand collapsed to 3.99B. Ended with 1B inventory, lost 70.6B. This was the single biggest mistake in the simulation.
+- Q11-Q12: successfully cleared inventory by reducing production to 3.8B then 3.1B, profits recovered to 27.9B and 73.5B.
+
+**What went right:**
+- Price 101 has never failed to generate demand above 3.5B.
+- Zero marketing is optimal.
+- Conservative production (3.1-3.8B) in Q11-Q12 generated strong profits by avoiding inventory costs.
+- The 3-quarter average demand filter would have prevented the Q10 disaster: at end of Q9, the 3-quarter average (Q7-Q9) would have been ~(4.49 + 4.17 + 5.13)/3 = 4.60B, and 95% = 4.37B, capped at 4.2B — far below the 5.246B that caused the disaster.
+
+**The path forward:** Price at 101, produce at 95% of 3-quarter average demand (capped at 4.2B), zero marketing. Target 25-75B profit per quarter. Adjust production based on rolling 3-quarter demand average, never single-quarter figures. Never repeat the mistakes of overproduction or overpricing.

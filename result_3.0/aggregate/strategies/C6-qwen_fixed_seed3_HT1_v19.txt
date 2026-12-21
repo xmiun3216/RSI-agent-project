@@ -1,0 +1,25 @@
+**Price:** Set price at 98. Rationale: Q25-Q28 at 98 yielded profits of 36.4B, 29.8B, 82.7B, and 58.9B respectively, averaging ~52B/quarter. Demand at 98 has ranged from 16.0B to 18.9B over the last 4 quarters, averaging ~17.0B. Market price index has been 97.45-97.61, meaning our 98 is only 0.4-0.55 points above market average, which has not suppressed demand. Price 98 remains the optimal balance — it captures strong demand while maintaining healthy margins of ~8.5-9.3 VND per basket.
+
+**Quantity:** Produce at 82% of capacity (~16.6B) as the default. Rationale: Over Q25-Q28, average demand was ~17.0B and average production was ~15.75B (78% capacity). We left 8% of demand unserved on average. Increasing to 82% (~16.6B) captures more demand while staying safely below the 85% level that was tested and rejected in earlier versions. The marginal cost at 16.6B is ~89.34 VND/basket, giving margin ~8.66 at price 98. Selling 16.6B at 98 yields ~1627B revenue vs ~1483B production cost + 118B fixed = ~26B profit floor, with upside when demand exceeds production.
+
+Specific production rules:
+- Default production: 82% of capacity (~16.6B).
+- If previous quarter demand exceeded 17.5B and inventory is 0: produce at 85% capacity (~17.2B) to capture upside.
+- If previous quarter demand was 15-17B and inventory is 0: produce at 82% capacity (~16.6B).
+- If previous quarter demand was below 15B: produce at 75% capacity (~15.2B) to avoid overproduction.
+- If inventory is 1-2B: produce at 72% capacity (~14.6B) to draw down.
+- If inventory exceeds 2B: produce at 65% capacity (~13.2B) to draw down faster.
+- Never produce above 88% capacity (~17.8B) unless inventory is 0 AND previous quarter demand exceeded 18.5B.
+- Never produce below 65% capacity unless inventory exceeds 4B.
+
+**Marketing:** Set marketing to 0. Rationale: Marketing has never been tested and the 3% cap limits spending. With demand averaging ~17.0B at price 98 and production at 82% capacity (~16.6B), we are producing close to demand levels. Marketing spend would add cost without clear demand uplift evidence. Keep at 0 unless demand drops below 14B for two consecutive quarters at price 98, at which point test 1% of revenue cap.
+
+**Adjustment rules:**
+- If demand at 98 drops below 14B (below 70% of capacity), reduce price to 96 next quarter AND cut production to 70% capacity.
+- If demand at 98 exceeds 18B and inventory remains at 0, consider testing price at 99 (not 100+).
+- If inventory builds above 2B at price 98, reduce price to 96 to stimulate demand AND cut production to 65% capacity.
+- Never set price above 99. The demand cliff above 98-100 is too costly.
+- Never set price below 94 unless demand collapses below 13B, which would indicate a severe market shift.
+- Monitor market price index: if it drops below 96, our price at 98 becomes relatively expensive — consider reducing to 96.
+
+**Key principle:** The biggest threat to profit is inventory buildup, not low demand. However, the secondary threat is leaving demand unserved. Over Q25-Q28, we left 8% of demand unserved on average while maintaining zero inventory most quarters. The 82% capacity default (~16.6B) is a measured increase from the 78% average that was actually achieved, capturing more of the ~17.0B average demand without risking the inventory buildup that destroyed profit in earlier experiments. The demand-responsive rules above allow us to scale up when demand is strong (17.5B+) and scale down when demand is weak (below 15B), adapting to the volatile demand pattern (14-19B range) rather than committing to a single fixed output level. At 16.6B production, MC is ~89.34, margin ~8.66/basket at price 98. This is the balance: produce enough to capture most demand, but never so much that we risk inventory. 82% capacity is the sweet spot — it matches the midpoint of recent demand while staying well below the levels that caused losses.

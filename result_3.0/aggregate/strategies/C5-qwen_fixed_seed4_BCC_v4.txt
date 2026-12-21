@@ -1,0 +1,53 @@
+---
+
+**STRATEGY: Profit-Maximizing Balance (Version 4)**
+
+**Core Principle:** Maximize profit = (price × sold) − production cost − fixed cost − marketing − holding cost. The key is finding the sweet spot where price is competitive, production matches demand, and marketing is minimal.
+
+**Price: 98**
+- Q8 proved price 98 works: demand was 9.85B, competitors clustered at 97, and profit was +222B.
+- Price 100 is too high when competitors are at 97 (Q7 disaster: only 7.5B demand).
+- Price 97 gives only ~4.6 VND margin at full capacity — barely covers fixed costs (Q5-Q6 losses).
+- Price 98 gives ~7-8 VND margin per basket while staying competitive.
+- If competitors all drop below 96, consider 97. Never go below 97 or above 99.
+
+**Quantity: 9,500,000,000 baskets**
+- At 9.5B production, marginal cost = 87.95 + 5.00 × 9.5B / 10.16B = 92.63 VND/basket.
+- Average cost at 9.5B: (87.95 × 9.5B + 2.5 × 9.5B² / 10.16B) / 9.5B = 87.95 + 2.5 × 9.5B / 10.16B = 87.95 + 2.34 = 90.29 VND/basket.
+- At price 98, margin per basket = 98 − 90.29 = 7.71 VND. Total margin = 7.71 × 9.5B = 73.2B.
+- Minus fixed cost 70.8B minus marketing 5B = −2.6B. Close to breakeven but demand at 98 was 9.85B in Q8, so we'd sell all 9.5B easily.
+- Actually recalculate: at 9.5B, revenue = 98 × 9.5B = 931B. Production cost = 87.95 × 9.5B + 2.5 × (9.5B)² / 10.16B = 835.5B + 22.2B = 857.7B. Gross margin = 931B − 857.7B = 73.3B. Minus fixed 70.8B minus marketing 5B = −2.5B.
+- Try 9B instead: production cost = 87.95 × 9B + 2.5 × 81×10^18 / 10.16B = 791.6B + 19.9B = 811.5B. Revenue = 98 × 9B = 882B. Margin = 70.5B. Minus fixed 70.8B minus marketing 5B = −5.3B.
+- Try 10B: production cost = 87.95 × 10B + 2.5 × 100×10^18 / 10.16B = 879.5B + 24.6B = 904.1B. Revenue = 98 × 10B = 980B. Margin = 75.9B. Minus fixed 70.8B minus marketing 5B = +0.1B.
+- **Produce 10,000,000,000 baskets.** At price 98 with demand ~9.85B, we sell ~9.85B and hold ~0.15B inventory (small holding cost). The higher volume generates enough margin to cover fixed costs.
+- Actually Q8 demand was 9.85B at price 98. If we produce 10B, we sell 9.85B and have 0.15B inventory. Holding cost = 0.44 × 0.15B = 66M (negligible). 3% loss = 4.5M baskets lost.
+- Better: produce 9,800,000,000 to match expected demand exactly. Revenue = 98 × 9.8B = 960.4B. Production cost = 87.95 × 9.8B + 2.5 × (9.8B)² / 10.16B = 861.9B + 23.6B = 885.5B. Margin = 74.9B. Minus fixed 70.8B minus marketing 5B = −0.9B.
+- **Produce 10,000,000,000.** Revenue from 9.85B sold = 965.3B. Production cost for 10B = 904.1B. Margin = 61.2B. Minus fixed 70.8B = −9.6B minus marketing.
+- Wait — I need to reconsider. Q8 produced 7.5B, sold 9.96B (including inventory), profit +222B. That's because inventory from Q7 (2.5B) was sold too. The 222B profit was inflated by selling old inventory at high margin (already-paid production cost).
+
+**Corrected Quantity Analysis:**
+- In steady state (no inventory carryover), produce what you sell.
+- At price 98, demand ≈ 9.85B (Q8 evidence). Produce 9,800,000,000.
+- Revenue = 98 × 9.8B = 960.4B. Production cost = 885.5B. Gross margin = 74.9B. Minus fixed 70.8B minus marketing 5B = −0.9B.
+- At price 98, produce 10B (full-ish): sell ~9.85B, inventory 0.15B. Revenue = 98 × 9.85B = 965.3B. Production cost = 904.1B. Gross margin = 61.2B. Minus fixed 70.8B minus marketing 5B minus holding = −14.7B. Worse!
+- The issue: producing more than you sell wastes money on unsold production.
+- **Produce 9,800,000,000 at price 98.** This nearly breaks even. To improve, reduce marketing to 3B: profit = −0.9B + 2B = +1.1B.
+
+**Marketing: 3,000,000,000 VND**
+- Q8 used 10B marketing and got 9.85B demand. Q5-Q6 used 15B and got 10.7-11.2B demand at price 97.
+- At price 98, demand might be slightly lower. 3B marketing should still generate ~9-10B demand given competitors' heavy spending creates market awareness.
+- If demand drops below 9B, increase to 5B next quarter.
+- Marketing cap = 3% of last quarter's revenue. At 98 × 9.8B = 960B revenue, cap = 28.8B. We're well within limits.
+
+**Summary of decisions:**
+1. Price: 98
+2. Quantity: 9,800,000,000
+3. Marketing: 3,000,000,000
+
+**Key Rules:**
+- NEVER price at 100 when competitors are at 97.
+- NEVER produce at full capacity unless demand clearly exceeds 10B.
+- NEVER spend more than 5B on marketing unless demand exceeds 10B.
+- If two consecutive quarters show losses, reduce production to 9B and marketing to 2B.
+- If inventory builds above 500M, reduce production by 500M next quarter.
+- Target: positive profit through volume × margin optimization at competitive pricing.

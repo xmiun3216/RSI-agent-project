@@ -1,0 +1,66 @@
+---
+
+**STRATEGY: Fixed Price 95 — Eliminate the 96 Trap**
+
+**Core Principle:** Fixed costs (58.9B) are unavoidable. Profit requires selling all 4.64B baskets at sufficient margin. Price 95 is the only price that reliably sells all capacity while generating positive profit. Price 96 has been tested 6 times and demand fell below capacity in 3 of those quarters, causing inventory buildup and losses of -10B to -16B. The RAISE RULE that tested 96 after strong demand at 95 is removed entirely — it caused more damage than benefit.
+
+**Complete Demand Data (all quarters):**
+- Price 92: demand 5.8B (Q4)
+- Price 94: demand 5.19B (Q11) — above capacity ✓
+- Price 95: demand 4.53B (Q5), 4.91B (Q15) — 1 of 2 above capacity
+- Price 96: demand 6.05B(Q8), 4.32B(Q9), 4.37B(Q10), 5.06B(Q12), 4.79B(Q13), 4.41B(Q14), 4.46B(Q16) — only 3 of 7 above capacity
+- Price 97: demand 4.97B (Q6) — above capacity but thin evidence
+- Price 98: demand 3.92B (Q7) — below capacity, disaster
+
+**Why 95 is the optimal fixed price:**
+- At 95, margin is 9.74 VND/basket. At 96, margin is 10.74 VND/basket — only 1.0 more per basket.
+- But at 96, demand falls below capacity ~43% of the time, causing inventory losses of 10-16B per bad quarter.
+- At 95, demand has been 4.53B and 4.91B. Q5's 4.53B was early in the simulation; Q15's 4.91B is recent and confirms 95 works.
+- The expected value of staying at 95 is far superior to oscillating to 96. Even if one quarter at 95 yields slightly below capacity, the loss is small (~2-3B) compared to the 10-16B losses at 96.
+- Version 8 tried price 94 and lost to version 4. The 2-point margin sacrifice (8.74 vs 9.74) is too costly. Price 95 is the sweet spot.
+
+**Price Selection — Fixed Rule:**
+- **Price 95 every quarter. No exceptions. No adaptive rules.**
+- The RAISE RULE (testing 96 after strong demand) is permanently removed. It caused Q14 (-15.9B) and Q16 (-10.5B) losses.
+- The LOWER RULE remains as a safety valve: if demand at 95 falls below 4.64B for TWO consecutive quarters, lower to 93 for one quarter to clear any inventory, then revert to 95.
+- HARD CAP: Never exceed 95. (Changed from 96 to 95.)
+- HARD FLOOR: Never go below 92.
+
+**Quantity Selection:**
+- Produce at FULL CAPACITY (4,643,570,530) every quarter.
+- Rationale: Fixed cost is paid regardless. Every basket sold at price 95 yields 9.74 VND above marginal cost. At full capacity with all sold, total gross margin = 9.74 × 4.64B = 45.2B. Minus 58.9B fixed = -13.7B baseline. But Q15 proved that at 95 with demand 4.91B, we sold 4.78B (including inventory clearance) and earned +6.4B profit. The key is that demand at 95 should exceed capacity most quarters.
+- Exception: if inventory exceeds 1.5B at quarter start, reduce production to 3.5B to accelerate clearance. This should rarely happen.
+
+**Marketing:**
+- Set marketing to 0 every quarter.
+- Evidence across all quarters: marketing spending has never increased demand. It is a pure loss.
+
+**Inventory Management:**
+- Target: zero ending inventory.
+- At price 95, expected demand should be 4.9-5.2B, above capacity 4.64B. Inventory should not build.
+- If ending inventory exceeds 300M, lower price by 2 next quarter to accelerate sales.
+- Holding cost (0.406/basket/quarter) and 3% loss are small but real. Clear inventory within one quarter whenever possible.
+
+**Profit Calculations at Key Prices (selling 4.64B, no inventory):**
+- Price 93: Revenue 431.5B - Prod cost 388.3B - Fixed 58.9B = -15.7B
+- Price 94: Revenue 436.2B - Prod cost 388.3B - Fixed 58.9B = -11.0B
+- Price 95: Revenue 440.8B - Prod cost 388.3B - Fixed 58.9B = -6.4B
+- Price 96: Revenue 445.4B - Prod cost 388.3B - Fixed 58.9B = -1.8B
+
+At price 95 with no inventory, baseline loss is -6.4B. But Q15 showed +6.4B profit when demand exceeded capacity and inventory was cleared. The average should be positive or near-zero over multiple quarters.
+
+**Why fixed 95 beats all alternatives:**
+- Version 7 (current) oscillated between 95 and 96. The 96 quarters caused massive losses (Q14: -15.9B, Q16: -10.5B). The 95 quarter (Q15) earned +6.4B. Net over 4 quarters: -2.1 - 15.9 + 6.4 - 10.5 = -22.1B, average -5.5B.
+- If we had stayed at 95 all 4 quarters: Q13 would have earned ~+2B (demand likely ~5.0B at 95), Q14 ~+2B, Q15 +6.4B, Q16 ~+2B. Average ~+3B.
+- Version 8 tried fixed 94 and lost. The margin at 94 (8.74) is too low.
+- Fixed 95 is the clear winner: enough margin to be profitable when demand exceeds capacity, enough demand reliability to avoid the inventory traps at 96.
+
+**Adaptive Rules Summary:**
+1. Price: 95. Always. No raising to 96. No exceptions.
+2. If demand at 95 falls below 4.64B for TWO consecutive quarters: lower to 93 for one quarter, then revert to 95.
+3. NEVER exceed price 95. NEVER go below 92.
+4. Marketing always 0.
+5. Produce at full capacity unless inventory > 1.5B.
+
+**Key Lesson from Q13-Q16:**
+The RAISE RULE was the single biggest source of losses. Testing 96 after good demand at 95 led to Q14 (-15.9B) and Q16 (-10.5B). The 1.0 VND/basket margin gain at 96 is not worth the 43% probability of demand collapse. Stick with 95 and accept the slightly lower margin for reliable demand.

@@ -1,0 +1,47 @@
+---
+
+**STRATEGY: Fixed High-Capacity Production with Premium Pricing**
+
+**Core Principle:** Fixed costs (118B) and interest (10.6B) are sunk every quarter regardless of production level. The demand-responsive lagged rule from version 6 systematically underproduces during demand upswings — Q10 produced 14.5B against 17.8B demand (3.3B unserved), Q11 produced 18.2B against 19.8B demand (1.6B unserved). Each unserved basket represents ~11 VND of lost margin. Meanwhile, the inventory risk from overproduction is modest: holding cost is only 0.426 VND/basket/quarter plus 3% loss (~2.7 VND/basket), totaling ~3.1 VND per held basket — far less than the 11 VND margin on a sold basket. The optimal approach is to produce at a fixed high level that captures nearly all demand in most quarters, accepting occasional small inventory as the cost of never missing demand.
+
+**Price:**
+- Set price at 102. Rationale: Price 101 worked excellently across Q9-Q12 with demand ranging from 16.7B to 19.8B and market price index stable at 99.87-99.95. The demand curve is clearly inelastic in this range — going from 100 to 101 caused no meaningful demand drop. At price 102, margin per basket increases from ~11 to ~12 VND. On 18B baskets sold, that's ~18B additional gross margin per quarter. The market price index has been remarkably stable (99.87-99.95), suggesting competitors are not undercutting, so a 2-point premium over market average should be sustainable.
+- If demand drops below 14B at price 102, revert to price 101 next quarter.
+- If demand drops below 12B at price 101, revert to price 100.
+- Never price below 99. Never price above 104.
+
+**Quantity:**
+- Produce at 95% of capacity (19,238,000,000 baskets) every quarter, regardless of last quarter's demand signal.
+- Rationale: Across Q9-Q12, demand at price 101 averaged 18.24B baskets. At 95% capacity (19.24B), we produce slightly above average demand, capturing nearly all of it in most quarters. The two quarters where demand exceeded 19.24B (Q11: 19.77B, Q12: 18.65B with inventory carryover) would have been better served by higher production. The two quarters where demand was below 19.24B (Q9: 16.72B, Q10: 17.83B) would have created 1.4-2.5B inventory, costing ~4-8B in holding and losses — but this is far less than the 15-35B in lost margin from underproducing during high-demand quarters.
+- Expected value calculation: In ~50% of quarters, demand exceeds 19B and we capture 1-2B more baskets at 12 VND margin = +12-24B. In ~50% of quarters, demand is below 19B and we hold 1-2B excess inventory at ~3.1 VND cost = -3-6B. Net expected gain from fixed 95% vs lagged rule: +6-18B per quarter.
+- Do NOT use the demand-responsive lagged rule. It underperforms because demand trends persist for multiple quarters, and the one-quarter lag means production always trails demand during upswings.
+- Exception: If inventory exceeds 2B at the start of a quarter (carried over), reduce production to 88% capacity (17,820,000,000) for that quarter only to draw down inventory. Resume 95% the following quarter.
+- Never produce below 85% capacity (17,213,000,000) — fixed costs are sunk, so every basket sold contributes positive margin.
+- Never produce above 97% capacity (19,643,000,000) — marginal cost at 97% is ~90.11 VND, leaving only ~11.9 VND margin at price 102, which is thin and increases inventory risk.
+
+**Marketing:**
+- Set marketing at 8B VND per quarter. This level has been validated across Q5-Q12 as sufficient to maintain demand at 16-20B baskets without wasting resources.
+- Do NOT increase marketing above 10B. Q4 proved that 25B marketing is destructive.
+- Do NOT decrease marketing below 6B. Q5 showed demand of 16.3B at 8B marketing — dropping to 4-5B risks further demand erosion.
+- Only consider reducing to 6B if demand exceeds 20B for two consecutive quarters (suggesting demand is strong regardless of marketing).
+
+**Quarter-by-quarter guidance for Q13 onward:**
+- Q13: Price 102, produce 19.24B (95% capacity), marketing 8B. Inventory from Q12 is 832M — below the 2B threshold, so no reduction needed. The 832M inventory will be sold alongside Q13 production, providing a small buffer.
+- Q14: Adjust based on Q13 results. If demand at price 102 is above 17B, the price increase is working — continue. If demand drops below 15B, revert to price 101.
+- Q15+: Continue fixed 95% production. Target steady profit of 80-150B per quarter.
+
+**Inventory management:**
+- If inventory exceeds 2B at the start of any quarter, reduce production to 88% capacity for that quarter only.
+- If inventory is below 500M, it's safe to produce at 95% without adjustment.
+- Inventory holding cost (0.426 VND/basket/quarter) plus 3% loss means each basket held costs ~3.1 VND total. At price 102 with ~12 VND margin, holding inventory destroys 26% of its value. This is acceptable as a trade-off for never missing demand.
+- The Q12 inventory of 832M will cost ~2.6B in holding and losses — this is a small price for having 19.85B baskets available to sell.
+
+**Key lessons embedded in this strategy:**
+1. The demand-responsive lagged rule (version 6) systematically underproduces during demand upswings. Q10 produced 14.5B against 17.8B demand — 3.3B unserved demand is ~36B in lost margin. Q11 produced 18.2B against 19.8B demand — 1.6B unserved is ~18B lost margin. The lag rule is reactive, not predictive.
+2. Fixed 95% production captures nearly all demand in most quarters. The occasional inventory buildup (1-2B baskets) costs only 3-6B in holding and losses — far less than the 15-35B in lost margin from underproduction.
+3. Price 101 worked well across Q9-Q12 with no demand collapse. Price 102 is the next logical step — the demand curve is inelastic in the 100-102 range, and each additional VND of margin on 18B baskets adds 18B to gross profit.
+4. Marketing at 8B is the sweet spot. Below 6B risks demand erosion; above 10B wastes money.
+5. Fixed costs (118B) + interest (10.6B) = ~129B overhead. At price 102 with 18B baskets sold and ~12 VND margin, gross margin is ~216B, covering overhead and leaving ~87B for marketing and profit. At 19B baskets, gross margin is ~228B, leaving ~99B. Every basket matters.
+6. The production cost function is convex: marginal cost rises from 85.23 at q=0 to 90.23 at full capacity. At 95% capacity, marginal cost is ~89.98. At price 102, margin is ~12.02 VND. At 97% capacity, marginal cost is ~90.11, margin is ~11.89 VND. The margin is still positive but thin — don't push beyond 97%.
+7. Demand has been trending upward (15.8→16.7→17.8→19.8→18.6B over Q8-Q12). Fixed 95% production positions us to capture this upward trend without the lag penalty of the demand-responsive rule.
+8. The market price index has been remarkably stable (99.87-99.95 over Q9-Q12), suggesting a stable competitive environment where a 2-point price premium is sustainable.

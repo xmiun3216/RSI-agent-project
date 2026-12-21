@@ -1,0 +1,78 @@
+---
+
+**STRATEGY (Version 4)**
+
+**PRICING RULE**
+Default price is 97. This has been the most profitable price point, generating 181B profit in Q6 and 61.5B in Q7. However, adapt based on competitor pricing:
+- If the average price of the four main competitors (BCC, BTS, QNC, HOM) is 99 or above, raise our price to 98. We are still 1+ point below them, so demand should not collapse, but we capture an extra ~1B per quarter in margin on ~18B baskets.
+- If the average competitor price is below 98, stay at 97.
+- Never go below 96. The margin at 96 is too thin (~6 VND/basket at full capacity marginal cost of 90) to cover fixed costs reliably.
+- Never go above 99. Q5 proved that 99 causes demand to collapse to ~16.5B, producing losses.
+
+**PRODUCTION RULE — DEMAND-ADAPTIVE**
+This is the most critical improvement. Q8 showed that producing full capacity when demand drops causes massive inventory losses (-164.9B). The rule:
+
+1. Look at last quarter's demand figure.
+2. If last quarter's demand was 20B or above: produce at FULL capacity (20.25B). Demand consistently exceeds supply at this level, so there is no risk of inventory buildup.
+3. If last quarter's demand was between 18B and 20B: produce at 92% capacity (~18.6B). This matches the demand zone while leaving a small buffer.
+4. If last quarter's demand was below 18B: produce at 85% capacity (~17.2B). This prevents the inventory catastrophe seen in Q8 when demand fell to 17.5B while we produced 20.25B.
+5. If there is existing inventory at quarter start, subtract the inventory amount from the production target. Never produce more than (demand target minus current inventory).
+
+Rationale: The profit difference between producing 18.6B and 20.25B when demand is 17.5B is enormous. At full capacity with 17.5B demand, we hold 2.75B in inventory, paying 0.426/basket holding cost plus 3% loss plus the full production cost of unsold baskets. The marginal cost of the last 1.65B baskets (from 18.6B to 20.25B) is ~90 VND each, but they sell for only 97, yielding ~7 VND margin per basket — and if they don't sell, we lose the full 90 VND cost plus holding. The asymmetry is brutal: producing too much when demand is low is far worse than producing too little when demand is high.
+
+**MARKETING RULE**
+Set marketing at 8B VND per quarter. This is well within the 3% limit and has been sufficient. Evidence shows:
+- Q1 with 6B marketing: demand exceeded capacity.
+- Q5-Q8 with 7-8B marketing: demand ranged from 16.5B to 22.9B, driven primarily by price and competitor behavior, not marketing.
+- Higher marketing (15-18B in earlier quarters) did not meaningfully boost demand and may have signaled distress.
+- Do not increase marketing above 10B. Do not decrease below 6B.
+
+**INVENTORY MANAGEMENT**
+- If inventory exists at quarter start, reduce production by the full inventory amount.
+- Never let inventory exceed 5% of quarterly production.
+- If two consecutive quarters show inventory buildup, reduce production by an additional 5% beyond the demand-adaptive rule.
+- Inventory holding cost (0.426/basket/quarter) plus 3% loss means every unsold basket costs approximately 0.426 + 0.03 × 97 = ~3.34 VND in pure waste, on top of the ~87-90 VND production cost already sunk.
+
+**ADAPTIVE RULES**
+- If market price index rises above 100, maintain price at 98 (don't chase the market up).
+- If market price index falls below 96, consider pricing at 96.5 (slight premium to market but protect margin).
+- If demand exceeds production by more than 10% for two consecutive quarters, consider raising price by 1 point.
+- If demand falls below 16B, reduce production to 80% of capacity and consider price at 96.
+
+**WHAT NOT TO DO**
+- Do NOT price below 96. Margin becomes too thin.
+- Do NOT price above 99. Demand collapses (proven in Q5).
+- Do NOT produce at full capacity unless last quarter's demand was 20B or above. This is the single most important rule to prevent Q8-type losses.
+- Do NOT increase marketing above 10B.
+- Do NOT engage in price wars. BCC and HOM have different cost structures; matching their prices destroys profitability.
+- Do NOT ignore inventory signals. If inventory builds up for even one quarter, cut production aggressively the next quarter.
+
+**PROFIT CALCULATION CHECK**
+At price 97, producing 18.6B baskets (92% capacity):
+- Revenue: 97 × 18.6B = 1,804.2B
+- Marginal cost at 18.6B: 85.23 + 5.00 × (18.6/20.25) = 89.83 VND
+- Production cost: 89.83 × 18.6B ≈ 1,670.8B (using average cost formula)
+- Fixed cost: 118.1B
+- Marketing: 8B
+- Total costs: ~1,796.9B
+- Gross profit: ~7.3B (before interest and tax)
+
+At price 97, producing 20.25B baskets (full capacity) with demand of 20B+:
+- Revenue: 97 × 20B = 1,940B
+- Production cost at full capacity: ~1,822B
+- Fixed cost: 118.1B
+- Marketing: 8B
+- Gross profit: ~-8B... wait, let me recalculate.
+- Production cost: 85.23 × 20.25B + (5.00/2) × 20.25B² / 20.25B = 1,725.9B + 50.6B = 1,776.5B
+- Revenue at 20B sold: 97 × 20B = 1,940B
+- Gross profit: 1,940 - 1,776.5 - 118.1 - 8 = 37.4B
+
+This confirms: full capacity is very profitable WHEN demand supports it. But if demand drops to 17.5B, we produce 20.25B, sell 17.5B, and hold 2.75B inventory:
+- Revenue: 97 × 17.5B = 1,697.5B
+- Production cost: 1,776.5B (same — we produced full capacity)
+- Fixed cost: 118.1B
+- Marketing: 8B
+- Holding cost: 0.426 × 2.75B = 1.17B
+- Gross profit: 1,697.5 - 1,776.5 - 118.1 - 8 - 1.17 = -206.3B
+
+This is why the demand-adaptive production rule is essential. The difference between +37.4B and -206.3B is 243.7B — the single largest lever on profitability.

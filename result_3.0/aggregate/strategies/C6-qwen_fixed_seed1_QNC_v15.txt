@@ -1,0 +1,81 @@
+---
+
+STRATEGY VERSION 13
+
+**Core Principle: Use a simple 50/50 two-quarter average with a 93% safety margin. The 60/40 weighting in version 11 overweights the most recent quarter, which is unreliable in this volatile market. The 97% margin is too thin — it left almost no buffer against demand drops. A 50/50 average with 93% margin produces lower but safer targets that avoid the catastrophic inventory losses seen in Q17 (-43.7B) and Q20 (-22.9B), both caused by producing 600-700M above actual demand.**
+
+**Pricing Rule:**
+- Set price at 101. This has been proven optimal across all quarters: demand at 101 has ranged from 3.45B to 4.71B, and the margin above marginal cost is sufficient to cover fixed costs and generate strong profit.
+- Never price above 102 — Q4 proved that pricing too far above market kills demand catastrophically.
+- Never price below 99 — margins become too thin to cover the ~28.7B fixed+interest burden.
+- If market price index drops below 96, consider pricing at 99 to maintain demand volume.
+
+**Production Rule — CRITICAL:**
+- Demand is extremely volatile (swung from 3.45B to 4.71B across Q13-Q20). Use a simple 50/50 two-quarter average as the production target.
+- Calculate: base_target = 0.50 × demand_Q-1 + 0.50 × demand_Q-2.
+- Apply momentum filter: if demand_Q-1 < 0.90 × demand_Q-2 (demand dropped >10%), multiply base_target by 0.93 (extra caution on downward momentum).
+- Apply upside filter: if demand_Q-1 > 1.10 × demand_Q-2 (demand rose >10%), multiply base_target by 1.02 (modest upward adjustment, not a full chase).
+- Final target = base_target (after filters) × 0.93 (produce at 93% of adjusted average to leave a meaningful buffer against overproduction).
+- Hard cap: never produce above 4.2B unless the last 2 quarters BOTH had demand above 4.3B.
+- Hard floor: never produce below 2.5B unless clearing inventory above 1B.
+- If inventory at quarter start exceeds 200M, reduce production by the full excess amount (produce at target minus the full excess inventory above 200M).
+- If inventory at quarter start is under 100M, produce at target level.
+
+**Why 50/50 average instead of 60/40:**
+- The 60/40 weighting overweights the most recent quarter. In Q17, the 60/40 average of Q15-Q16 (0.60×4.29 + 0.40×3.45 = 3.95B) was pulled up by Q16's 4.29B spike, leading to 4.3B production when demand was only 3.52B. A 50/50 average would be (4.29+3.45)/2 = 3.87B, which with the 93% margin gives 3.60B — much closer to actual demand.
+- In Q20, the 60/40 average of Q18-Q19 (0.60×4.55 + 0.40×4.71 = 4.62B) led to 4.47B production when demand was only 3.94B. A 50/50 average would be (4.55+4.71)/2 = 4.63B, but with the 93% margin gives 4.31B — still high, but the momentum filter would not trigger since Q19 demand (4.55) was not >10% above Q18 (4.71). However, the 93% margin alone brings it down significantly.
+- The 50/50 average treats both quarters equally, which is appropriate when demand oscillates without a clear trend.
+
+**Why 93% instead of 97%:**
+- The 97% margin in version 11 was designed to leave a small buffer, but in practice it left almost none. Q17: target was ~3.53B (after momentum filter) but we produced 4.3B — the filter was not applied correctly or was overridden. Q20: target was 4.48B but demand was only 3.94B, a 540M overshoot.
+- The 93% margin provides a 7% buffer on a ~4B target, which is ~280M — enough to absorb moderate demand fluctuations without building large inventory.
+- At 93%, a 4.0B base target becomes 3.72B. If demand is 3.5B, we end with ~220M inventory (manageable). If demand is 4.0B, we sell 3.72B and miss 280M (acceptable lost profit vs. the risk of 600M+ inventory).
+- The upside filter (1.02×) partially compensates for the lower margin during demand surges, allowing slightly higher production when demand is clearly rising.
+
+**Why the momentum filter threshold is 0.93 instead of 0.95:**
+- When demand drops >10%, the 0.93 multiplier provides stronger protection than 0.95. In Q17, demand dropped from 4.29B to 3.52B (-18%). The 0.93 filter on a 3.87B base gives 3.60B, which is much closer to the 3.52B actual demand than the 0.95 filter would give (3.68B).
+- The 0.93 filter is more aggressive during downturns, which is appropriate given the catastrophic losses from overproduction in declining markets.
+
+**Marketing Rule:**
+- Set marketing to 0 VND. Zero marketing has been confirmed optimal across all quarters. Marketing spend would consume a large fraction of gross margin with no proven demand benefit.
+
+**Inventory Management:**
+- Target zero inventory at quarter end. Inventory costs 0.446 VND/basket/quarter to hold plus 3% loss per quarter.
+- If inventory exceeds 200M at quarter start, reduce production by the full excess amount above 200M (more aggressive than the 300M threshold in version 11).
+- If inventory is under 100M, produce at target level.
+- Never carry inventory above 200M into a new quarter.
+
+**Quarter-by-quarter adjustment logic:**
+1. At start of each quarter, check: (a) current inventory, (b) last 2 quarters' demand figures.
+2. Compute base_target = 0.50 × demand_Q-1 + 0.50 × demand_Q-2.
+3. Apply momentum filter: if demand_Q-1 < 0.90 × demand_Q-2, multiply by 0.93. If demand_Q-1 > 1.10 × demand_Q-2, multiply by 1.02.
+4. Final target = base_target × 0.93, capped at 4.2B, floored at 2.5B.
+5. If inventory > 200M: reduce target by (inventory amount - 200M).
+6. If inventory < 100M: use target as-is.
+7. Always verify: expected revenue (101 × expected sales) minus production cost minus 17.8B fixed cost. If projected profit is below 5B, reduce production by 200M.
+
+**Key numbers to remember:**
+- Fixed cost: 17.8B VND/quarter
+- Interest: 10.9B VND/quarter
+- Combined fixed burden: ~28.7B VND/quarter
+- Marginal cost at 3.6B production: 89.27 + 5.00 × 3.6/5.246 = ~92.70 VND/basket
+- Profit per basket at price 101: ~8.30 VND
+- At 3.6B baskets sold: gross margin ~29.9B, minus 28.7B fixed = ~1.2B before tax
+- At 4.0B baskets sold: gross margin ~33.2B, minus 28.7B fixed = ~4.5B before tax
+- Actual profits have been much higher (44-86B) due to inventory drawdown benefits and other factors. Trust the actual results: price 101 with ~3.5-4.0B production generates 15-86B profit.
+
+**What went wrong before:**
+- Q4 disaster: price 103 killed demand, overproduced at full capacity, lost 117B.
+- Q5: produced 5.25B at price 100, demand only 4.86B, ended with 1.6B inventory — massive holding costs.
+- Q10 disaster: chased Q9's 5.13B demand spike by producing at full capacity 5.246B, but demand collapsed to 3.99B. Ended with 1B inventory, lost 70.6B.
+- Q15 disaster: produced 4.0B based on 3-quarter average of 3.98B, but demand had already dropped to 3.45B. Ended with 531M inventory, lost 24B.
+- Q17 disaster: produced 4.3B based on 2-quarter weighted average, but demand dropped to 3.52B. Ended with 666M inventory, lost 43.7B.
+- Q20 disaster: produced 4.47B based on 2-quarter weighted average, but demand dropped to 3.94B. Ended with 557M inventory, lost 22.9B.
+
+**What went right:**
+- Price 101 has never failed to generate demand above 3.4B.
+- Zero marketing is optimal.
+- Conservative production (3.5-3.6B) in Q13 and Q16 generated strong profits (44.6B and 69.5B) by avoiding inventory costs.
+- Q18's 86.4B profit came from producing 3.95B when demand surged to 4.71B — the conservative target captured most of the upside without overproduction risk.
+
+**The path forward:** Price at 101, produce at 93% of simple 50/50 two-quarter average demand (with momentum filter), zero marketing. Target 15-86B profit per quarter. Adjust production based on 50/50 average demand with momentum adjustment, never single-quarter figures. Never repeat the mistakes of overproduction or overpricing. The 50/50 average with 93% margin provides a safer buffer than the 60/40 average with 97% margin, preventing the inventory buildup that caused the Q17 and Q20 losses.

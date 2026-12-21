@@ -1,0 +1,58 @@
+**Price: 96**
+
+Set price at 96 every quarter. This remains competitive against all major firms. At 96, demand has been volatile but the price captures strong demand relative to higher-priced alternatives. Do not raise above 96 — demand at 97+ is unreliable.
+
+**Quantity: 85% of capacity (3,947,034,951)**
+
+Produce at 85% of capacity rather than full capacity. The critical evidence from Q27-Q28 shows that full capacity (4.64B) creates devastating inventory buildup when demand falls below capacity:
+
+- Q27: produced 4.64B, demand 3.99B → 583M excess inventory → profit -58.3B
+- Q28: produced 4.64B, demand 3.89B → 1.19B total inventory → profit -63.0B
+
+At 85% capacity (3.95B), production closely matches the demand pattern:
+- In low-demand quarters (~3.65-3.99B): we produce slightly more than demand, creating minimal inventory (0-40M baskets)
+- In moderate-demand quarters (~4.02-4.22B): we sell all 3.95B production plus draw down any small inventory
+- In high-demand quarters (~4.58-5.00B): we sell all 3.95B production, leaving some revenue on the table but avoiding catastrophic inventory risk
+
+The trade-off is clear: in high-demand quarters we sacrifice ~640M in potential sales (at ~10 VND margin each = ~6.4B lost profit), but in low-demand quarters we avoid ~690M in excess inventory (at ~3.03 VND holding + decay cost per basket = ~2.1B saved per quarter). Given that low-demand quarters are frequent (3 of last 6 quarters below 4.0B), the 85% level is optimal.
+
+**Marginal cost justification:** At 85% capacity, the marginal basket costs 81.26 + 5.00 × 0.85 = 85.51 VND. At price 96, margin is 10.49 VND per basket. This is still profitable, but the inventory risk from overproduction far outweighs the marginal profit on extra baskets when demand is uncertain and frequently below capacity.
+
+**Marketing: 0**
+
+Spend zero on marketing. The evidence remains clear: competitors like HT1 spend 45-58B VND on marketing while matching our price at 96, yet demand remains volatile for everyone. Marketing is a pure cost deduction with no demonstrated ability to increase demand at competitive prices. At price 96, we are competitive on price. Customers choose based on price, not marketing spend.
+
+**Quarterly adjustment rules:**
+
+- If demand at 96 exceeds 4.2B for two consecutive quarters, raise production to 90% of capacity (4,179,213,477).
+- If demand at 96 exceeds 4.5B for three consecutive quarters, raise production to 95% of capacity (4,411,392,004).
+- If demand at 96 falls below 3.5B for two consecutive quarters, reduce production to 80% of capacity (3,714,856,424).
+- If competitors all drop below 94, consider lowering price to 95.
+- Never raise price above 96.
+- Never spend on marketing.
+- Priority: maintain inventory below 300M baskets. If inventory exceeds 300M, reduce production to 80% capacity for one quarter to draw it down.
+
+**Rationale for why this beats version 16:**
+
+Version 16 (price 96, 80% capacity, zero marketing) was calibrated for the Q23-Q24 demand regime (~3.68B average). However, Q25-Q28 revealed demand has rebounded: Q25=4.02B, Q26=4.58B, Q27=3.99B, Q28=3.89B, averaging 4.12B. At 80% capacity (3.71B), we systematically underproduce by ~410M baskets per quarter on average, leaving significant revenue on the table.
+
+The Q27-Q28 strategy of full capacity (4.64B) was an overcorrection that created massive inventory buildup. At 85% capacity (3.95B), we find the optimal balance:
+
+Expected profit at 85% capacity: At price 96, selling 3.95B baskets with production cost ~85.51 VND/basket average, revenue = 379.2B, production cost = 337.8B, fixed cost = 58.9B, holding cost ≈ 0 (minimal inventory). Profit ≈ 379.2 - 337.8 - 58.9 = -17.5B
+
+Compare to full capacity in a low-demand quarter (3.89B):
+- Revenue: 96 × 3.89B = 373.4B
+- Production cost: 81.26 × 4.64B + 2.5 × 4.64B × 4.64B / 4.64B = 377.0B + 11.6B = 388.6B
+- Fixed cost: 58.9B
+- Holding cost on excess 750M: 0.406 × 750M = 0.3B + decay 3% × 750M × 85 VND = 1.9B
+- Profit: 373.4 - 388.6 - 58.9 - 2.2 = -76.3B
+
+So 85% capacity gives -17.5B vs full capacity giving -76.3B in a low-demand quarter. The improvement is ~58.8B per quarter. That's massive.
+
+And in a high-demand quarter (4.58B):
+- 85% capacity: sell 3.95B, revenue = 379.2B, profit = -17.5B (same as above, no inventory)
+- Full capacity: sell 4.58B, revenue = 439.7B, production cost = 388.6B, profit = 439.7 - 388.6 - 58.9 = -7.8B
+
+So in high-demand quarters, full capacity is better by ~9.7B. But in low-demand quarters, 85% is better by ~58.8B. Given the current demand regime (3 of last 6 quarters below 4.0B, and the pattern shows volatility with frequent dips), 85% capacity is clearly superior on average.
+
+**Key insight:** The fixed cost of 58.9B per quarter is enormous. We cannot overcome it with volume alone at price 96. The best we can do is minimize the additional losses from inventory buildup and decay, which is exactly what 85% capacity achieves while still capturing most demand in moderate-to-high quarters.

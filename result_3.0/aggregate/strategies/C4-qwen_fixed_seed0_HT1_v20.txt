@@ -1,0 +1,44 @@
+---
+
+STRATEGY:
+
+**Pricing:**
+Set price at 101. Evidence from Q21-Q28 confirms demand at 101 ranges from 13.8B to 19.7B, averaging ~16.8B. The 1-point premium over market adds meaningful revenue per quarter at typical volumes. Never exceed 102. Never go below 100 unless demand at 101 drops below 14B for two consecutive quarters.
+
+**Quantity:**
+Use a demand-tracking production rule with a 16.5B default floor and a 17.5B hard cap:
+
+1. If inventory at end of prior quarter is ZERO: produce min(prior quarter's demand, 17,500,000,000). This captures unmet demand from the prior quarter without exceeding the safe cap.
+2. If inventory at end of prior quarter is GREATER THAN ZERO: produce 16,500,000,000. This allows inventory to draw down while maintaining baseline production.
+3. If inventory exceeds 1,000,000,000 at end of quarter: reduce next quarter's production to 15,500,000,000 regardless of demand.
+4. If demand at current price exceeds 19B with zero inventory for two consecutive quarters: increase cap to 18,000,000,000.
+5. Never produce more than 18,000,000,000 under any circumstances.
+6. Never produce less than 14,000,000,000 under any circumstances (fixed costs of 118B require meaningful volume).
+7. **Demand-decline guard:** If prior quarter's demand dropped by more than 15% compared to the quarter before that (e.g., Q27 demand 17.35B → Q28 demand 13.77B is a 20.6% drop), reduce production to 15,000,000,000 regardless of inventory status. This prevents overproduction when demand is falling rapidly.
+
+**Why 17.5B cap instead of 18B:**
+In Q27, demand was 17.35B and we produced 18B, leaving 0.16B in inventory. In Q28, demand-tracking produced 17.35B but demand collapsed to 13.77B, creating 2.6B in inventory and a -130B loss. The 18B cap allowed production well above what the market could absorb during a demand downturn. Capping at 17.5B reduces the worst-case overproduction by 0.5B per quarter. Combined with the demand-decline guard, this prevents the catastrophic inventory buildup that destroyed Q28 profits.
+
+**Why the demand-decline guard is essential:**
+Demand in this market is highly volatile (13.8B–19.7B range). When demand drops sharply (>15% quarter-over-quarter), the prior quarter's demand is a poor predictor of the current quarter's demand. Producing at prior demand levels during a downturn guarantees overproduction. The guard cuts production to 15B during sharp declines, limiting inventory buildup even if demand continues to fall. This costs at most ~2B in lost sales during recovery quarters but saves 50-100B+ in avoided inventory losses during downturns.
+
+**Why 16.5B default is better than 17.8B:**
+In Q22-Q24, average demand was 16.4B at price 101. Producing 17.8B created 1.4B in excess each quarter, building inventory that cost holding fees and 3% spoilage. At 16.5B production with 16.4B demand, inventory stays near zero, eliminating holding costs (~0.6B/quarter) and spoilage losses (~1.8B/quarter). The 1.3B reduction in production saves ~116B in production cost per quarter, far exceeding any revenue lost from slightly lower sales.
+
+**Why demand-tracking works when inventory is zero:**
+When inventory is zero and prior demand exceeded production (e.g., Q21: demand 19B, produced 17.5B, 1.5B unmet), producing closer to prior demand captures that unmet demand. The 17.5B cap prevents overproduction. This rule only activates when inventory is zero, so it never compounds an existing inventory problem.
+
+**Marketing:**
+Spend ZERO on marketing. This has been tested extensively and consistently destroys profits in this commodity market. Never deviate from zero marketing.
+
+**Quarterly decision rules (apply in order):**
+
+1. Check inventory from prior quarter. If inventory > 1B: produce 15.5B next quarter.
+2. Check demand trend. If prior quarter's demand dropped >15% from the quarter before: produce 15B next quarter (overrides all other rules except inventory > 1B).
+3. If inventory is zero: produce min(prior demand, 17.5B).
+4. If inventory is between 0 and 1B: produce 16.5B.
+5. If prior quarter profit was negative: reduce price to 100 and produce 15.5B.
+6. If demand at current price is below 14B: reduce price by 2 points and produce 15B.
+7. If demand exceeds 19B with zero inventory for two consecutive quarters: raise production cap to 18B.
+
+**Key principle:** Produce to match demand, not to chase it. When inventory is zero, track demand upward (capped at 17.5B). When inventory exists, produce at the conservative 16.5B floor to let inventory clear. When demand is falling sharply, cut production aggressively to 15B. This triple-layer approach captures upside demand while preventing the inventory buildup that destroyed profits in Q22, Q24, and Q28.

@@ -1,0 +1,52 @@
+---
+
+**STRATEGY — Version 4**
+
+**Price: Set price at exactly 100 every quarter.**
+- This has been validated across Q5–Q8: demand at price 100 ranges from 4.46B to 5.24B, generating profits of 27.6B to 81.4B per quarter. Never deviate from 100.
+- Do not test prices above 100 (Q4 proved catastrophic elasticity). Do not lower below 100 (margins are already thin at ~6 VND/basket above marginal cost).
+
+**Quantity: Produce at 97% of capacity (approximately 5.09B baskets).**
+- Q8 revealed that demand reached 5.24B but we only produced 5.0B, leaving 1% of demand unserved. At price 100 with ~6 VND margin per basket, 50M unserved baskets costs ~300M in lost profit — modest but avoidable.
+- At 97% capacity (5.09B), marginal cost is approximately 93.75 VND per basket. The last 7% of capacity (from 90% to 97%) costs 93.75 VND per basket vs. selling price of 100, yielding ~6.25 VND margin per basket on those additional units.
+- The key risk is overproduction if demand drops. However, Q5–Q8 demand averaged 4.84B, and Q7–Q8 showed demand accelerating to 5.0–5.24B. With increased marketing (see below), demand should remain above 5.0B.
+- **Adaptive rule:** If previous quarter demand was below 4.6B, reduce production to 90% capacity next quarter. If demand was above 5.0B, produce at 97% capacity. If demand was between 4.6B and 5.0B, produce at 93% capacity.
+- **Inventory rule:** If carrying inventory from previous quarter, subtract that amount from production target. Never let end-of-quarter inventory exceed 200M baskets.
+
+**Marketing: Set marketing at 80% of the allowed cap.**
+- Q8 marketing was only 3B (far below cap), yet demand reached 5.24B — the highest in the simulation. This suggests demand is driven by market conditions and competitor behavior, not just our marketing.
+- However, Q5–Q7 at 5B marketing produced demand of 4.46B–5.02B. The Q8 spike to 5.24B coincided with competitors reducing prices (market index 99.57, up from 98.60), suggesting market recovery.
+- The critical insight: marketing at 5B has been sufficient to maintain demand, but we're leaving demand on the table. At 80% of cap (~11.6B based on Q8 revenue of ~509B × 3% × 0.8), the additional 6.6B in marketing could push demand higher.
+- **ROI calculation:** At 80% cap marketing (~11.6B), if demand increases by even 200M baskets (from 5.09B produced to 5.29B served), that's 200M × 6.25 VND margin = 1.25B additional profit — not enough to justify 6.6B extra marketing. BUT if marketing prevents demand from dropping when competitors cut prices, it protects the entire revenue base.
+- **Revised approach:** Set marketing at 80% of cap as a defensive measure. The cost (~11.6B) is significant but protects against demand erosion. If profit drops below 20B in any quarter despite 80% marketing, reduce to 50% of cap next quarter.
+- **Alternative interpretation:** Q8's 5.24B demand with only 3B marketing proves marketing may not be the demand driver. In that case, 80% is wasteful. **Compromise: set marketing at 60% of cap (~8.7B)** — enough to signal market presence without the Q2-Q3 waste of 14B+.
+
+**Final marketing decision: 60% of cap.**
+- This balances the evidence: 3B marketing in Q8 still yielded 5.24B demand (marketing isn't the primary driver), but 5B in Q5-Q7 yielded 4.46B-5.02B (some marketing support helps). 60% of cap (~8.7B) provides a buffer without approaching the destructive 14B+ levels.
+- If demand exceeds production by more than 200M, increase marketing to 75% of cap next quarter to suppress demand slightly (reduce overproduction pressure). Wait — that's counterproductive. Instead, just increase production.
+- If demand falls below 4.5B, reduce marketing to 40% of cap — the market is soft and marketing won't fix it.
+
+**Monitoring and adaptive rules:**
+- If market price index drops below 97: competitors are in price war mode. Hold price at 100, reduce marketing to 40% of cap. Do not engage.
+- If market price index rises above 100: market is recovering. Maintain current settings.
+- If profit exceeds 60B: strategy is working well. Maintain current settings.
+- If profit drops below 15B: reduce marketing to 40% of cap AND reduce production to 90% capacity. The market has shifted.
+- Never produce more than 97% of capacity regardless of demand signals. The marginal cost at 97% is already 93.75 VND — pushing to 100% adds baskets at 94.27 VND with only 5.73 VND margin, which is too thin to justify inventory risk.
+
+**Profit projection at new settings:**
+- Produce 5.09B at price 100, sell ~5.09B (assuming demand ≥ 5.09B with 60% marketing).
+- Revenue: ~509B. Production cost: 89.27 × 5.09B + 2.5 × 5.09B² / 5.246B ≈ 454B + 12.3B ≈ 466B. Wait — let me recalculate.
+- Production cost formula: 89.27 × q + (5.00/2) × q × q / K = 89.27 × 5.09B + 2.5 × (5.09B)² / 5.246B = 454.4B + 2.5 × 25.9B²/5.246B = 454.4B + 2.5 × 4.94B = 454.4B + 12.3B = 466.7B.
+- Fixed cost: 17.8B. Marketing: 8.7B. Holding: ~0.
+- Profit before interest: 509B - 466.7B - 17.8B - 8.7B = 15.8B. After interest (10.9B): 4.9B. After tax (20%): ~3.9B equity gain.
+- Compare to Q8: sold 5.09B, profit 30B. The difference is marketing (3B vs 8.7B = 5.7B more spend) and production cost at higher quantity.
+- **Wait — Q8 profit was 30B with only 3B marketing and 5.0B production.** If I increase marketing to 8.7B, I lose 5.7B in profit. That's worse.
+- **CRITICAL REALIZATION:** Q8 proved that 3B marketing is sufficient. Demand was 5.24B with only 3B marketing. The marginal return on marketing is NEGATIVE — every additional VND spent on marketing reduces profit without meaningfully increasing demand.
+- **REVISED MARKETING DECISION: Set marketing at 3B (same as Q8).** This is approximately 20% of cap. If demand drops below 4.5B in two consecutive quarters, increase to 5B. Otherwise, keep at 3B.
+
+**FINAL STRATEGY SUMMARY:**
+- Price: 100 (always)
+- Quantity: 97% of capacity (5.09B), adjusted by demand signals and inventory
+- Marketing: 3B (20% of cap), the level that produced the best demand in Q8
+- Inventory: target zero; reduce production if carrying inventory
+- Adaptive: if demand < 4.5B for two quarters, raise marketing to 5B; if profit < 15B, cut production to 90% capacity

@@ -1,0 +1,55 @@
+**STRATEGY (Version 19):**
+
+**Core setting: Price 103, Quantity 4,000,000,000, Marketing 0.**
+
+**Why 4.0B instead of 4.5B:**
+Q27-Q28 revealed demand has dropped to 4.35-4.42B from the 5.5-5.8B peak in Q25-Q26. Producing 4.5B when demand is 4.4B creates 100M+ excess inventory per quarter. At 0.452 VND/basket holding cost plus 3% quarterly loss, inventory compounds into massive losses (Q27: -112B). At 4.0B production:
+- MC = 90.36 + 5.00 × 4.0/7.306 = 93.10 VND/basket
+- Margin = 103 - 93.10 = 9.90 VND/basket (vs 7.04 at 4.5B)
+- Revenue = 103 × 4.0B = 412B
+- Production cost = 93.10 × 4.0B = 372.4B
+- Gross margin = 39.6B, minus 37.6B fixed = +2.0B operating profit
+- Zero inventory risk since demand (4.35B) exceeds production (4.0B)
+
+**Why not 4.5B:** At 4.5B with demand 4.4B, we produce 100M excess. Over 2 quarters that becomes 200M+ inventory, incurring 90M+ holding costs and 3% loss (6M+ baskets lost). The Q27 disaster (-112B) proved inventory drag is catastrophic. Better to underproduce slightly and capture higher margin per basket than overproduce and bleed from inventory costs.
+
+**Why not 3.5B:** At 3.5B: MC=92.75, margin=10.25, revenue=360.5B, production cost=324.6B, gross=35.9B, minus 37.6B fixed = -1.7B operating. Fixed costs dominate. We need 4.0B+ to break even.
+
+**Adaptive rules for quantity:**
+
+1. **Default: produce 4,000,000,000.** This matches recent demand (4.35-4.42B) with zero inventory risk and maximizes margin.
+
+2. **If demand exceeds 4.5B for two consecutive quarters** (indicating demand recovery), increase production to 4.5B. At 4.5B: MC=93.44, margin=9.56. Still profitable, and captures unmet demand.
+
+3. **If demand drops below 3.8B for two consecutive quarters** (indicating demand weakness), reduce production to 3.5B. At 3.5B: MC=92.75, margin=10.25. Higher margin compensates for lower volume, and we avoid inventory buildup.
+
+4. **Never produce below 3.5B or above 5.0B.** Below 3.5B, fixed costs dominate (-1.7B operating). Above 5.0B, inventory risk becomes severe if demand doesn't materialize.
+
+**Adaptive rules for price:**
+
+1. **Default: price 103.** Proven to generate 4.35-5.8B demand with positive margin. At 103 with 4.0B: margin=9.90, operating profit=+2.0B.
+
+2. **Test price 104 only if profit at 103 exceeds +5B for two consecutive quarters.** At 104 with 4.0B: MC=93.10, margin=10.90. If demand holds at 4.0B+, operating profit = 10.90 × 4.0B - 37.6B = +6.0B, which is better than +2.0B at 103. But if demand drops below 3.5B, revert immediately to 103.
+
+3. **Never exceed price 104.** Q23 proved 105 destroys demand (2.97B vs 4.5B at 103). The cliff is between 103 and 105.
+
+4. **Never go below 100.** At 100 with 4.0B: margin=6.90, operating = 6.90 × 4.0B - 37.6B = -10.0B. Much worse than +2.0B at 103.
+
+**Marketing: 0 VND. Always.**
+
+Marketing has not been tested at price 103 with 4.0B production. Given the firm's need to eliminate inventory and maximize margin, spending on marketing would only worsen losses unless it generates enough additional demand to improve margin significantly. With demand already exceeding production at 4.0B (4.35B demand vs 4.0B production), marketing cannot help — we're already selling everything we produce and leaving 350M demand unmet.
+
+**Quarterly procedure:**
+1. Check last quarter's demand and profit.
+2. If demand > 4.5B and profit > 0: consider increasing production to 4.5B next quarter.
+3. If demand < 3.8B: reduce production to 3.5B next quarter.
+4. If profit > +5B for two consecutive quarters at 103: test price 104 next quarter.
+5. If profit < -5B at 103/4.0B: investigate whether demand has shifted; consider price 101 as fallback.
+6. Default every quarter: price 103, quantity 4.0B, marketing 0.
+
+**Why this improves grade:**
+- Q27-Q28 at 103/4.5-5.8B yielded -112B and -9.7B due to inventory drag from overproduction.
+- At 103/4.0B with demand 4.35-4.42B: zero inventory, margin 9.90/basket, operating profit +2.0B.
+- Grade should improve from -30.5B (average of Q27-Q28) to approximately +2B to +5B per quarter.
+- The adaptive rules provide upside if demand recovers (increase to 4.5B) and downside protection if demand weakens (reduce to 3.5B).
+- Eliminating inventory is the single biggest improvement available — Q27's -112B loss was almost entirely inventory-related.

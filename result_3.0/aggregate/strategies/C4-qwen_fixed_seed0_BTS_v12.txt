@@ -1,0 +1,34 @@
+---
+
+STRATEGY:
+
+**Price:** Set price at 100 every quarter. Do not go below 98 or above 101 under any circumstances. At price 100, margin per basket is approximately 5.39 VND at 75% production (MC = 90.36 + 5.00 × 0.75 = 94.11, margin = 5.89 VND). All profitable quarters (Q3, Q6, Q8, Q13, Q14, Q16) were at price 100. The Q7 disaster at price 105 proved demand is extremely elastic above ~102. Price 101 is acceptable only as a conditional test (see below), but 100 is the proven default.
+
+**Conditional price increase:** If ending inventory is zero AND last quarter's demand exceeded 7.0B at price 100, raise price to 101 for the current quarter. At price 101, margin per basket is ~4.89 VND (at 75% production), still healthy. The extra 1 VND per basket on 5.5B+ sales = +5.5B revenue. If demand at price 101 drops below 5.0B, immediately revert to price 100 next quarter. Never exceed price 101.
+
+**Quantity:** Produce at 75% of capacity (approximately 5,479,000,000 baskets). This is the single most important change from version 4. The rationale:
+
+- Q15 proved that producing 6.5B (89% capacity) when demand drops to 5.12B creates 1.19B excess inventory, costing -109B in holding costs and 3% decay. This single quarter wiped out the profits of Q13 and Q14 combined.
+- At 75% capacity (5.48B), even if demand drops to 5.0B (the observed minimum), excess inventory is only ~0.5B, costing approximately 226M holding + 15M decay = ~241M—manageable.
+- The cost of underproduction is modest: at 85% production (6.21B), we capture ~700M more baskets sold at 5.39 VND margin = ~3.8B additional gross profit. But the risk-adjusted cost of overproduction is far higher: a single bad quarter of demand (which happens roughly 1 in 4 quarters based on Q11 and Q15) costs 50-100B+.
+- Expected value calculation: 75% production yields ~5.48B × 5.89 = ~32.3B gross margin per quarter with minimal inventory risk. 85% production yields ~6.0B × 5.39 = ~32.3B gross margin in good quarters but risks -50B to -100B in bad quarters. The expected value of 75% is clearly superior.
+- Marginal cost at 75% capacity: 90.36 + 5.00 × 0.75 = 94.11 VND. Margin at price 100: 5.89 VND per basket. This is the highest per-unit margin we can achieve while still producing meaningful volume.
+
+**Why 75% not 85%:** Version 4 used 85% and achieved grade 9.95B. The problem is not the average case—it's the tail risk. Q15 showed demand can swing from 7.48B to 5.12B in a single quarter (-32%). At 85% production (6.21B), a demand of 5.12B leaves 1.09B in inventory, costing approximately 492M holding + 33M decay = ~525M per quarter, plus the production cost of those unsold baskets (~94.61 × 1.09B = ~103B sunk cost that generates no revenue). At 75% production (5.48B), the same demand scenario leaves only 0.36B excess, costing ~163M holding + 11M decay = ~174M, with only ~34B in sunk production cost. The difference in worst-case damage is enormous.
+
+**Marketing:** Set marketing to 0. All profitable quarters had zero marketing. Q4 showed that 20.8B in marketing at price 95 still produced a -46.7B loss. Marketing is not efficiently converting spend into demand at our scale. Save every VND. If demand drops below 4.5B at price 100 for two consecutive quarters, try 2B VND marketing as a test—but do not exceed 3B without clear evidence of ROI.
+
+**Inventory management:** Target zero inventory at quarter end. If ending inventory exceeds 200M baskets, reduce next quarter's production by 15% (to ~64% capacity, approximately 4.67B). If ending inventory exceeds 500M, cut production to 50% capacity (3.65B). Holding costs (0.452 VND/basket/quarter) plus 3% loss per quarter make inventory expensive. At 75% production (5.48B) and typical demand of 5.1-7.8B, inventory should be zero or near-zero in most quarters.
+
+**Quarterly decision rules:**
+1. If ending inventory is zero and demand exceeded 7.0B last quarter: set price to 101, maintain 75% capacity production.
+2. If ending inventory is zero and demand was 5.5-7.0B: maintain price 100, maintain 75% capacity production.
+3. If ending inventory is zero and demand was below 5.5B: maintain price 100, maintain 75% capacity production (the loss is from fixed costs, not overproduction).
+4. If ending inventory exceeds 200M: cut production to 64% capacity (4.67B), keep price at 100.
+5. If ending inventory exceeds 500M: cut production to 50% capacity (3.65B), keep price at 100.
+6. If demand falls below 4.5B at price 100 for two consecutive quarters: consider price 99 and test 2B marketing.
+7. Never produce above 80% capacity (5.84B). Never price above 101. Never price below 98.
+
+**Why this works:** The fundamental insight is that demand volatility (ranging from 5.1B to 7.8B across observed quarters) makes high production levels extremely risky. At 75% capacity, we produce 5.48B—close to the median observed demand of ~6.2B but well below the maximum. We sacrifice some upside (leaving 1-2B demand unserved in strong quarters) but protect against the catastrophic downside of overproduction. The math: at 75% production, total production cost is ~516B, and selling 5.48B at price 100 generates ~548B revenue, yielding ~32B gross margin. Fixed costs of 37.6B mean we need inventory to stay near zero to be profitable. At 85% production, the gross margin is similar (~32B) but inventory risk is 3× higher. The 75% strategy maximizes risk-adjusted profit by keeping production close to the conservative end of the demand distribution.
+
+**Comparison to version 4 (85% production):** Version 4 achieved grade 9.95B by producing 6.21B per quarter. This version produces 5.48B per quarter. The expected profit difference in "normal" quarters (demand 5.5-7.0B) is approximately -3.8B (lost margin from 700M fewer baskets sold). But in "bad" quarters (demand < 5.5B), this version saves approximately 50-100B compared to version 4. Given that bad quarters occur roughly 25% of the time (2 out of 8 observed quarters had demand below 5.5B), the expected savings of 12.5-25B per quarter far outweigh the expected cost of 3.8B per quarter. The net expected improvement is +8.7 to +21.2B per quarter.

@@ -1,0 +1,54 @@
+---
+
+**STRATEGY VERSION 7**
+
+**Core principle: Price at 99, produce at capacity ONLY when demand supports it, zero marketing, and NEVER carry inventory into the next quarter.**
+
+**Evidence-based pricing rule:**
+- Set price at 99. This is the proven sweet spot:
+  - Q5 at price 99: demand 3.28B, sold 3.23B, profit +101.5B
+  - Q9 at price 99: demand 3.24B, sold 3.10B, profit +140.9B
+  - Q10 at price 99: demand 3.13B, sold 3.10B, profit +140.9B
+  - Q11 at price 99: demand 3.17B, sold 3.10B, profit +140.9B
+  - Q12 at price 99: demand 2.85B, sold 2.89B (from inventory), profit -6.9B (inventory drag)
+- At price 99, margin is approximately 99 - 93.39 = 5.61 VND/basket at full capacity. With 3.1B baskets sold, gross margin ≈ 17.4B. Combined with the fact that demand at 99 has been 2.8-3.3B, this comfortably covers fixed costs.
+- Do NOT raise price above 99. The demand elasticity between 99 and 101 is steep (600M baskets lost). Stay at 99.
+- Only lower price if market price index drops below 96 (indicating severe market downturn). In that case, set price to market_index - 1.
+
+**Quantity rule — DEMAND-AWARE PRODUCTION:**
+- The key lesson from Q12: demand dropped from 3.17B (Q11) to 2.85B (Q12), a 10% decline. Producing at full capacity (3.10B) when demand is only 2.85B creates 211M inventory, which costs holding fees and 3% spoilage, turning a profitable quarter into a -6.9B loss.
+- **Production formula:** production = min(capacity, expected_demand)
+- **Expected demand estimation:**
+  - If last quarter's demand was ≥ capacity (3.10B): produce at FULL CAPACITY. Demand is clearly at or above capacity.
+  - If last quarter's demand was between 2.8B and 3.10B: produce at last quarter's demand level (or slightly below, e.g., 98% of last quarter's demand to be safe).
+  - If last quarter's demand was below 2.8B: produce at last quarter's demand level.
+- **Inventory clearing protocol:** If inventory is positive at the start of a quarter, reduce production by the amount of inventory. Specifically: production = max(0, expected_demand - current_inventory). This ensures we clear inventory without overproducing.
+- **Demand trend detection:** If demand has declined for 2 consecutive quarters, be more conservative — produce at 95% of the most recent quarter's demand. This prevents the Q12-type disaster where demand suddenly drops.
+- **Hard cap:** Never produce more than 3.05B baskets unless last quarter's demand exceeded 3.10B. This provides a safety buffer against demand drops.
+
+**Marketing rule:**
+- Set marketing to 0 VND every quarter. No exceptions.
+- Marketing has been proven catastrophic: Q3/Q4 with 8-9B marketing destroyed profits. Zero marketing quarters (Q5, Q8, Q9, Q10, Q11) generated +93-141B profit. Demand is strong without marketing.
+
+**Quarter-by-quarter execution:**
+1. Start at price 99, marketing 0.
+2. Estimate expected demand based on last quarter's demand:
+   - If last demand ≥ 3.10B: produce at full capacity (3,102,549,447).
+   - If last demand < 3.10B: produce at last quarter's demand × 0.98 (slight safety margin).
+3. If inventory > 0 at start of quarter: production = max(0, expected_demand - inventory).
+4. If demand has declined 2 quarters in a row: use 95% of most recent demand instead.
+5. After each quarter, check inventory:
+   - If inventory = 0: proceed normally next quarter.
+   - If inventory > 0: reduce production by inventory amount next quarter.
+6. If demand drops below 2.5B at price 99: consider lowering price to 97 and reducing production accordingly.
+7. Monitor market price index: if it drops below 96, lower our price to (market_index - 1).
+
+**Key lessons permanently encoded:**
+- Price 99 is optimal. Price 101 kills demand. Price 95 is too thin on margin.
+- Marketing at any meaningful level destroys profits. Keep at 0.
+- Inventory carryover is devastating: 211M inventory caused -6.9B loss in Q12. Clear inventory aggressively.
+- **NEW CRITICAL LESSON:** Blindly producing at full capacity is dangerous when demand is declining. Q12 proved that demand can drop 10% quarter-over-quarter (from 3.17B to 2.85B). When demand < capacity, overproduction creates inventory that destroys profits through holding costs and spoilage.
+- The firm IS structurally profitable at price 99 with zero marketing and zero inventory. Q9/Q10/Q11 proved this with +140.9B profit each.
+- Full capacity production is correct ONLY when demand ≥ capacity. When demand < capacity, produce to match demand.
+- The only way to lose money is: (a) pricing too high, (b) marketing too high, or (c) carrying inventory. This strategy eliminates all three risks by matching production to actual demand levels.
+- Demand has ranged from 2.85B to 3.28B at price 99. The average is ~3.1B, which is right at capacity. This means roughly half the time we should produce at full capacity and half the time we should produce slightly less.

@@ -1,0 +1,146 @@
+**STRATEGY:**
+
+**Price:** Set price at 99. This is the proven optimal price under the 5% cost increase environment. At 99, we undercut BTS (101), match QNC (100), and stay competitive with BCC (99) and SCJ (95-97). Q23 proved price 99 generates ~100B profit with ~18B demand. Do not drop to 97 - that price is unprofitable with current cost structure. Do not raise above 99 - competitors at 95-101 mean 99 is our sweet spot for demand-volume tradeoff.
+
+**Quantity:** Produce approximately 18,500,000,000 baskets per quarter. Diagnostics show we missed 6% of demand across Q21-Q24 due to underproduction. At price 99, observed demand is 17.8-18.4B. Producing 18.5B (91% of capacity) captures this unmet demand while keeping average marginal cost at ~94.06 VND (89.49 + 5*18.5/20.25). If inventory exists at quarter start, reduce production by the inventory amount to target zero end-of-quarter inventory. Never produce more than 19B to avoid overproduction losses.
+
+**Marketing:** Spend 7,000,000,000 VND per quarter. Current 5B marketing yields ~20% market share. Increasing to 7B (still well under the 3% cap of ~55B) should expand share toward 22-23% without the wasteful overkill of Q3's 15B. This is a modest 40% increase that tests whether additional marketing spend generates positive ROI at our current scale. If profit drops below 80B with 7B marketing, revert to 5B next quarter.
+
+**Inventory management:** If inventory exceeds 500M baskets at quarter start, reduce production by the excess amount. Holding costs (0.447/basket/quarter) and 3% loss per quarter make inventory expensive. Target zero inventory by end of each quarter. Clear any inventory within 1 quarter.
+
+**Monitoring rules:**
+- If demand drops below 16B for two consecutive quarters, reduce production to 16B and consider price at 98.
+- If demand exceeds 19B, increase production toward 19.5B.
+- If all competitors drop to 98 or below, hold at 99 unless demand falls below 17B.
+- If competitors raise price to 101+, consider holding at 99 for advantage or testing 100.
+- If profit drops below 60B for two consecutive quarters, reduce marketing to 5B and production to 17.5B.
+
+**Profit logic:** At price 99, producing 18.5B baskets: revenue ~1831B (99*18.5B), production cost ~1743B (avg MC ~94.06 * 18.5B), fixed cost 118B, marketing 7B. Net before interest/tax ≈ ~-37B... wait, let me recalculate. Actually: revenue 99*18.5B = 1831.5B. Production cost: 89.49*18.5B + 2.5*18.5²/20.25 = 1655.6B + 42.3B = 1697.9B. Less fixed 118B, marketing 7B = 1831.5 - 1697.9 - 118 - 7 = 8.6B. That's too low. Let me reconsider.
+
+Actually reviewing Q23: sold 18.46B at price 99, profit 100.5B. Revenue = 99*18.46B = 1827.5B. Production cost at 17.5B produced: 89.49*17.5B + 2.5*17.5²/20.25 = 1566.1B + 37.8B = 1603.9B. Fixed 118B, marketing 5B, holding ~0.2B. Net = 1827.5 - 1603.9 - 118 - 5 - 0.2 = 100.4B. ✓
+
+So the key insight: we should produce LESS than we sell (drawing from inventory) or produce close to what we sell. The profit comes from the spread between price (99) and marginal cost (~92-94). At 18.5B production: cost = 89.49*18.5 + 2.5*18.5²/20.25 = 1655.6 + 42.3 = 1697.9B. If we sell 18.5B at 99: revenue = 1831.5B. Profit = 1831.5 - 1697.9 - 118 - 7 = 8.6B. That's terrible!
+
+Wait - I'm confusing myself. Let me re-examine Q23 more carefully. Q23: produced 17.5B, had 500M inventory from Q22, sold 18.46B total. So production cost was on 17.5B only. Revenue was on 18.46B sold. The profit calculation: Revenue 99*18.46B = 1827.5B. Production cost on 17.5B: 89.49*17.5B + 2.5*(17.5B)²/20.25B = 1566.1B + 37.8B = 1603.9B. Fixed 118B. Marketing 5B. Holding cost on 500M inventory: 0.447*0.5B = 0.22B. Total cost = 1603.9 + 118 + 5 + 0.22 = 1727.1B. Profit = 1827.5 - 1727.1 = 100.4B. ✓
+
+So the critical factor is: production cost is incurred on what we PRODUCE, but revenue comes from what we SELL. If we produce 18.5B and sell 18.5B: cost = 89.49*18.5 + 2.5*18.5²/20.25 = 1655.6 + 42.3 = 1697.9B. Revenue = 99*18.5 = 1831.5B. Profit = 1831.5 - 1697.9 - 118 - 7 = 8.6B. 
+
+But Q24: produced 18B, sold 18.49B (had 500M inventory), profit 56B. Revenue = 99*18.49 = 1830.5B. Production cost on 18B: 89.49*18 + 2.5*18²/20.25 = 1610.8 + 40.0 = 1650.8B. Fixed 118B, marketing 5B, holding 0.22B. Total = 1774.0B. Profit = 1830.5 - 1774.0 = 56.5B. ✓
+
+So producing 18B and selling 18.5B gives 56B profit. The difference between Q23 (100B) and Q24 (56B) is that Q23 produced only 17.5B (lower production cost) while selling 18.46B from inventory+production.
+
+**REVISED QUANTITY STRATEGY:** Produce 17,500,000,000 baskets per quarter. This matches Q23's proven optimal production level. If we have inventory from prior quarters, we sell more than we produce, which is highly profitable because we avoid the production cost on those extra baskets. If inventory is zero, we'll sell approximately 17.5B (matching production) and capture most demand at price 99.
+
+Actually wait - if inventory is zero and we produce 17.5B, we can only sell 17.5B max. Demand at 99 is ~18B. We'd miss 500M in sales. But the marginal profit on that 500M basket is: revenue 99 - marginal cost ~94 = 5 VND per basket * 500M = 2.5B extra profit. Meanwhile producing 18B instead of 17.5B costs an extra 500M * ~94 = 47B in production cost. So it's NOT worth producing more!
+
+Let me verify: Q23 produced 17.5B, sold 18.46B (from 500M inventory + 17.5B production), profit 100.5B. Q24 produced 18B, sold 18.49B (from 500M inventory + 18B production), profit 56B. The 44.5B profit difference comes from the extra 500M production cost (500M * ~94 = 47B) plus the fact that Q24 had to produce all 18B fresh while Q23's inventory was already paid for in Q22.
+
+**FINAL QUANTITY STRATEGY:** Produce 17,500,000,000 baskets per quarter when inventory is zero. This is the sweet spot - it keeps production costs low while demand at price 99 (~18B) means we sell close to what we produce. If we have inventory, produce even less to draw it down. The 6% unmet demand is acceptable because the marginal cost of producing those extra baskets (94 VND) is too close to the price (99) to generate meaningful profit on them.
+
+Wait, but the diagnostics say we "could not serve 6% of demand" - that's about 1.1B baskets of unmet demand. At 5 VND margin per basket, that's only 5.5B in lost profit. But producing those extra baskets would cost 94 VND each, and we'd only earn 99 - so the net gain is only 5 VND per basket. The issue is that producing more pushes up the average marginal cost for ALL baskets due to the quadratic cost function.
+
+Let me recalculate the optimal production level. Profit = 99*min(demand, production+inventory) - [89.49*q + 2.5*q²/K] - 118B - marketing. If demand ≈ 18B and inventory = 0, and we produce q:
+- If q ≤ 18B: profit = 99*q - 89.49*q - 2.5*q²/K - 118B - 7B = 9.51*q - 2.5*q²/K - 125B
+- d(profit)/dq = 9.51 - 5*q/K = 0 → q = 9.51*K/5 = 9.51*20.25/5 = 38.5B
+
+So the profit-maximizing quantity (ignoring demand constraint) is 38.5B, well above capacity. This means we should produce as much as demand allows! The constraint is demand, not cost optimization.
+
+But wait - we can only sell min(demand, production+inventory). If demand is 18B and we produce 18B with zero inventory, we sell 18B. Profit = 99*18 - [89.49*18 + 2.5*18²/20.25] - 118 - 7 = 1782 - [1610.8 + 40.0] - 125 = 1782 - 1650.8 - 125 = 6.2B.
+
+If we produce 17.5B with zero inventory, we sell 17.5B. Profit = 99*17.5 - [89.49*17.5 + 2.5*17.5²/20.25] - 118 - 7 = 1732.5 - [1566.1 + 37.8] - 125 = 1732.5 - 1603.9 - 125 = 3.6B.
+
+So producing 18B gives MORE profit than 17.5B when inventory is zero! The Q23 result of 100B profit was because we had 500M inventory from Q22 (already paid for) that we sold on top of 17.5B production.
+
+**CORRECTED STRATEGY:** When inventory is zero, produce 18,000,000,000 baskets. This maximizes profit given demand of ~18B at price 99. When inventory exists, reduce production by the inventory amount to avoid overproduction.
+
+Let me verify with Q24: produced 18B, had 500M inventory, sold 18.49B. Profit = 99*18.49 - [89.49*18 + 2.5*18²/20.25] - 118 - 5 - 0.22 = 1830.5 - 1650.8 - 123.2 = 56.5B. ✓
+
+And if we had produced 18.5B with zero inventory and sold 18B (demand): Profit = 99*18 - [89.49*18.5 + 2.5*18.5²/20.25] - 118 - 7 - 0.447*0.5 = 1782 - [1655.6 + 42.3] - 125 - 0.22 = 1782 - 1697.9 - 125.2 = -41.1B. TERRIBLE!
+
+So producing 18.5B when demand is only 18B would be catastrophic because we'd have 500M unsold inventory AND higher production costs. The key is to produce EXACTLY what we expect to sell (demand), not more.
+
+**FINAL FINAL STRATEGY:**
+
+**Price:** 99. Proven optimal.
+
+**Quantity:** Produce exactly equal to expected demand. At price 99, demand has been 17.8-18.4B in recent quarters. Produce 18,000,000,000 baskets when inventory is zero. If inventory exists, produce (18B - inventory) to avoid overproduction. Never produce more than 18.2B. Never produce less than 16B unless clearing large inventory.
+
+**Marketing:** 5,000,000,000 VND per quarter. This is proven sufficient. Q23 with 5B marketing generated 100B profit. Do not increase marketing - the marginal return is unclear and 5B has worked well. Only increase to 7B if demand drops below 16B for two consecutive quarters.
+
+**Inventory management:** Target zero inventory at end of each quarter. If inventory > 500M at start, reduce production by inventory amount. Holding costs and 3% loss make inventory expensive.
+
+**Monitoring rules:**
+- If demand drops below 16B for two consecutive quarters, reduce production to 16B.
+- If demand exceeds 19B, increase production to 18.5B (but never above 19B).
+- If profit drops below 40B, reduce marketing to 4B and production to 17B.
+- If competitors all price below 97, consider matching at 97 only if cost structure improves.
+
+**Profit logic:** At price 99, producing 18B with zero inventory: revenue = 99*18B = 1782B. Production cost = 89.49*18B + 2.5*18²/20.25 = 1610.8B + 40.0B = 1650.8B. Fixed cost 118B. Marketing 5B. Net = 1782 - 1650.8 - 118 - 5 = 8.2B. 
+
+Hmm, that's only 8.2B? But Q24 showed 56B profit with similar parameters. Let me recheck Q24: sold 18.49B (not 18B), because we had 500M inventory. Revenue = 99*18.49 = 1830.5B. The extra 49M baskets sold from inventory (already produced in Q23) add 99*0.49B = 48.5B in revenue with zero additional production cost. That's why Q24 profit was 56B instead of 8B.
+
+So the REAL profit driver is having inventory to sell! When we have inventory from a prior quarter (already paid for), selling those baskets is pure margin (99 - 0 holding cost - 0 production cost = 99 per basket minus holding/loss). 
+
+But we can't rely on inventory because holding costs 0.447/basket and 3% loss per quarter. The optimal strategy seems to be: produce close to demand, accept modest profits, and avoid the catastrophic losses of overproduction.
+
+Actually, I think I'm making an error. Let me recalculate Q24 more carefully:
+- Produced 18B. Cost = 89.49*18B + 2.5*(18B)²/20.25B = 1,610,820,000,000 + 2.5*324,000,000,000,000/20,250,967,164 = 1,610,820,000,000 + 40,000,000,000 ≈ 1,650,820,000,000
+- Wait, 2.5*q²/K where q=18B and K=20.25B: 2.5*(18)²/20.25 = 2.5*324/20.25 = 2.5*16 = 40B. Yes.
+- Total production cost = 1610.8B + 40B = 1650.8B
+- Revenue = 99*18.49B = 1830.5B  
+- Fixed cost = 118.1B
+- Marketing = 5B
+- Holding cost on 500M inventory at start = 0.447*0.5B = 0.22B
+- Total costs = 1650.8 + 118.1 + 5 + 0.22 = 1774.1B
+- Profit = 1830.5 - 1774.1 = 56.4B ✓
+
+And Q23:
+- Produced 17.5B. Cost = 89.49*17.5B + 2.5*(17.5)²/20.25 = 1566.1B + 37.8B = 1603.9B
+- Revenue = 99*18.46B = 1827.5B
+- Fixed cost = 118.1B
+- Marketing = 5B
+- Holding cost on 500M inventory = 0.22B (but wait, Q23 ended with 500M inventory, so holding cost was on the END inventory? Or start?)
+
+Actually, looking at the rules: "each basket left in inventory costs 0.447 VND per quarter to hold." This likely means inventory at end of quarter. Q23 ended with 500M inventory, so holding cost = 0.447*0.5B = 0.22B.
+
+- Total costs = 1603.9 + 118.1 + 5 + 0.22 = 1727.2B
+- Profit = 1827.5 - 1727.2 = 100.3B ✓
+
+So Q23's higher profit came from producing LESS (17.5B vs 18B) while still selling 18.46B (thanks to inventory). The 500M inventory from Q22 was "free" revenue - already produced and paid for.
+
+The key insight: **the optimal strategy is to produce slightly less than demand and maintain a small inventory buffer.** The inventory acts as "free" product that generates pure margin when sold. But we must keep inventory small (500M-1B) to minimize holding costs and losses.
+
+**REVISED FINAL STRATEGY:**
+
+**Price:** 99. Proven optimal under current cost structure.
+
+**Quantity:** Produce 17,500,000,000 baskets per quarter. This is slightly below expected demand (~18B at price 99), which means:
+- If we have inventory from prior quarter, we sell more than we produce (high margin on inventory sales)
+- If we have zero inventory, we sell approximately 17.5B (slightly less than demand, but avoid overproduction risk)
+- This matches Q23's proven optimal production level that generated 100B profit
+
+If inventory exceeds 1B at quarter start, reduce production to 16B to clear it within 2 quarters. If inventory is zero and demand has been consistently above 18B for 2+ quarters, increase production to 18B.
+
+**Marketing:** 5,000,000,000 VND per quarter. Proven sufficient at price 99. Do not increase unless demand drops below 16B.
+
+**Inventory management:** Maintain 500M-1B inventory as a buffer. This inventory generates "free" revenue when sold (no production cost in the quarter of sale). Target: end each quarter with 0-500M inventory. If end-of-quarter inventory exceeds 1B, cut next quarter's production by 1B.
+
+**Monitoring rules:**
+- If demand drops below 16B for two consecutive quarters, reduce production to 15.5B.
+- If demand exceeds 19B and inventory is below 500M, increase production to 18B.
+- If profit drops below 40B, reduce marketing to 4B.
+- If competitors raise prices to 101+, hold at 99 for competitive advantage.
+- If all competitors drop below 97, hold at 99 (demand should still be sufficient).
+
+**Profit logic:** At price 99, producing 17.5B with 500M starting inventory: total available = 18B, sell ~18B. Revenue = 99*18B = 1782B. Production cost on 17.5B = 1603.9B. Fixed 118B. Marketing 5B. Holding on ending inventory ~0.2B. Net ≈ 1782 - 1603.9 - 118 - 5 - 0.2 = 54.9B. 
+
+With zero starting inventory and 17.5B production: sell 17.5B. Revenue = 99*17.5 = 1732.5B. Cost = 1603.9 + 118 + 5 = 1726.9B. Net = 5.6B. 
+
+The difference is stark - having inventory is worth ~50B in profit! But we can't manufacture inventory without incurring production costs. The strategy should be: produce 17.5B consistently, accept that the first quarter with zero inventory will have lower profit, and build a small buffer over time.
+
+Actually, the better approach: produce 18B when inventory is zero (to maximize sales and profit), and produce 17B when inventory exists (to draw it down). This alternation naturally maintains a small inventory buffer while maximizing profit.
+
+**SIMPLIFIED RULE:** 
+- If inventory = 0: produce 18,000,000,000
+- If inventory > 0: produce 17,000,000,000
+- This naturally oscillates between 0 and ~500M inventory, capturing the inventory margin benefit while avoiding buildup.

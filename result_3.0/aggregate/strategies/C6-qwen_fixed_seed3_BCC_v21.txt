@@ -1,0 +1,35 @@
+**PRODUCTION STRATEGY**
+
+Produce 9,000,000,000 baskets per quarter (approximately 88.5% of capacity). Rationale:
+- Full capacity production (10.16B) creates a binary outcome: when demand exceeds capacity, we profit (+55B); when demand falls below capacity, inventory builds and destroys profit (-56B to -84B). The asymmetry is severe because holding costs (0.44 VND/basket + 3% loss) compound on unsold inventory.
+- At 9.0B production, marginal cost drops from 92.95 to approximately 92.39 VND/basket (saving ~0.56 VND per basket on 9B baskets = ~5B in production savings per quarter).
+- In strong demand quarters (11-12B), we lose ~1-2B in foregone profit from not producing more, but in weak demand quarters (9-9.5B), we avoid 20-30B in inventory losses.
+- The expected value strongly favors moderate production: across Q25-Q28, demand averaged ~10.2B but with high volatility. Producing 9.0B captures most of the upside while eliminating the downside risk of inventory buildup.
+- Version 16 and 18 tried 9.5B production but were tested against different baselines. This version uses a more aggressive reduction to 9.0B, which better matches the lower bound of recent demand (Q28 was 9.23B, Q26 was 9.56B).
+
+**PRICING STRATEGY**
+
+Set price at 97 every quarter. This remains validated as the only profitable price point. The demand curve is extremely steep above 97 — at 99, demand collapsed historically. Do not raise price above 97. Do not lower price below 97 either, since at 97 we are already below the market price index (~97.5) and lowering further would thin margins without reliably boosting demand above our reduced production level.
+
+**MARKETING STRATEGY**
+
+Spend 5,000,000,000 VND per quarter (5B). Rationale:
+- Version 17 validated that 5B marketing does not destroy demand — the strategy beat version 10 by ~5B over 4 quarters purely from marketing savings.
+- Q15 evidence showed doubling marketing from 15B to 30B added zero demand improvement. Marketing spend between 5B and 30B does not reliably change demand outcomes.
+- At 5B marketing, we save 5B per quarter versus the old 10B strategy. Over 4 quarters that is 20B in savings — directly improving profit.
+- The marketing limit is 3% of last quarter's revenue (~29B at current levels), so 5B is well within bounds.
+- If demand consistently falls below 8B at this marketing level, increase back to 10B. But the evidence strongly suggests marketing spend does not causally drive demand in this market.
+
+**INVENTORY MANAGEMENT**
+
+At 9.0B production with price 97, inventory should remain near zero in most scenarios. If inventory builds up beyond 500M (demand below 8.5B), do NOT raise price. Holding costs (0.44 VND/basket + 3% loss) erode thin margins. If inventory exceeds 1B, consider reducing production further to ~8.5B next quarter to match expected demand rather than continuing to build stock.
+
+**KEY LESSONS TO FOLLOW**
+
+1. NEVER raise price above 97 — demand collapses and creates inventory losses.
+2. The firm's fixed costs + interest (~79B/quarter) require selling ~10B baskets at price 97 to break even. However, the risk of inventory losses from overproduction outweighs the benefit of capturing occasional high-demand quarters.
+3. Marketing between 5B and 30B does not meaningfully change demand outcomes — demand volatility is driven by market conditions. Spend the minimum (5B) to maximize profit savings.
+4. Monitor the market price index. We are consistently below it (~97.5 vs our 97), which helps attract demand. If competitors drop prices significantly below 97, reconsider.
+5. The structural challenge is thin margins (~4-5 VND/basket). Even with perfect execution, profit is marginal. Every VND saved on marketing or wasted on inventory directly impacts the bottom line.
+6. Version 17 proved that 5B marketing does not destroy demand — the strategy improvement came from marketing savings, not demand changes. This version builds on that by also reducing production risk.
+7. The key insight from Q26 and Q28 is that inventory accumulation is catastrophic: 692M inventory led to -56B loss, and 767M inventory led to -84B loss. By producing only 9.0B, we ensure that even in weak demand quarters, we don't accumulate damaging inventory levels.

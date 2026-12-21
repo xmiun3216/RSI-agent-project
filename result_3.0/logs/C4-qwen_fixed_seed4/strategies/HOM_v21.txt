@@ -1,0 +1,79 @@
+**Price:**
+Set price at 120. Rationale: Q28 at price 115 yielded demand of 1.29B with margin of 31.58 VND/basket. At 120, MC at 1.5B production = 81.26 + 5.00 × 1.5/4.64 = 82.88. Margin = 37.12 VND/basket. If demand is ~1.2-1.5B at 120, gross margin = 1.3B × 37.12 = 48.3B, still below 59B fixed. But this is the closest we can get. If demand at 120 is below 1.0B, drop to 115 next quarter. If demand holds above 1.3B, consider 125.
+
+**Quantity:**
+Produce 1,500,000,000 baskets. Rationale: At price 120, demand is expected ~1.2-1.5B based on the demand curve observed in Q27-Q28 (demand drops ~150-200M per 5-7 price points above 100). Producing 1.5B ensures we can serve demand without creating excess inventory. MC at 1.5B = 82.88 VND/basket. If all 1.5B sells: revenue = 180B, production cost = 124.3B, fixed = 59B, profit = -3.3B. This is dramatically better than Q28's -65.9B loss.
+
+**Marketing:**
+Set marketing to 0. Rationale: Marketing has never been tested effectively in this cycle, and with thin margins and high fixed costs, every VND of marketing spend directly reduces profit. The 3% cap allows up to ~5.4B VND (3% of Q28 revenue), but with demand already constrained by price, marketing ROI is unproven. Revisit only if demand at 120 exceeds 1.5B consistently.
+
+**Inventory Protocol:**
+- Q29: Produce 1.5B at price 120. Inventory from Q28 (1.3B) adds to available stock. Total available = 1.3B + 1.5B = 2.8B. Demand at 120 expected ~1.2-1.5B. Sell min(demand, 2.8B) = ~1.3B. Inventory grows to ~3.0B — this is BAD. 
+
+**CRITICAL REVISION:** Inventory at 1.3B is a massive drag. At 0.406 VND/basket/quarter holding cost plus 3% loss, 1.3B inventory costs ~0.53B/quarter in holding plus 39M in lost product. More importantly, selling from inventory is pure profit (no production cost). So in Q29, we sell ~1.3B from inventory first (free revenue at 120 = 156B revenue, 0 production cost), then produce 1.5B for future quarters. But producing 1.5B when demand is only 1.3B means inventory grows further.
+
+**Revised Quantity:** Produce 0 baskets in Q29. Sell entirely from the 1.3B inventory at price 120. Revenue = 1.3B × 120 = 156B. Production cost = 0. Fixed = 59B. Holding cost on remaining inventory (after selling 1.3B from 1.3B, inventory = 0) = 0. Profit = 156 - 0 - 59 = +97B. This is MASSIVELY profitable!
+
+Wait — can we sell 1.3B from inventory? Demand at 120 might be only 1.0-1.2B. If demand is 1.0B, we sell 1.0B from inventory, leaving 0.3B. Revenue = 1.0B × 120 = 120B. Fixed = 59B. Holding on 0.3B = 0.12B. Profit = 120 - 59 - 0.12 = +60.9B. Still hugely profitable!
+
+**The key insight:** We have 1.3B inventory from Q28. Selling this inventory generates revenue with ZERO production cost. At price 120, every basket sold from inventory is pure margin (120 - 0 = 120 VND/basket minus holding costs). This is the ONLY way to overcome the 59B fixed cost.
+
+**FINAL STRATEGY:**
+
+**Price:** 120. High margin on inventory sales.
+
+**Quantity:** 0 baskets produced. We have 1.3B inventory. Produce nothing to avoid adding to inventory drag. Sell from inventory only.
+
+**Marketing:** 0.
+
+**Expected Q29 outcome:**
+- Available: 1.3B inventory (minus 3% loss = 1.26B after loss adjustment)
+- Demand at 120: ~1.0-1.3B (based on Q28 demand of 1.29B at price 115, slightly lower at 120)
+- Sell: ~1.0-1.26B from inventory
+- Revenue: ~1.0-1.26B × 120 = 120-151B
+- Production cost: 0
+- Fixed cost: 59B
+- Holding cost on remaining inventory: minimal
+- Profit: +61B to +92B
+
+**Q30 onward:**
+- If inventory is depleted, produce 1.5B at price 120. Margin = 37.12 VND/basket. If demand is 1.2B: revenue = 144B, cost = 1.5B × 82.88 = 124.3B, fixed = 59B. Profit = -39.3B. Still negative.
+- Better: produce only 1.0B. MC = 81.26 + 5.00 × 1.0/4.64 = 82.34. Cost = 82.3B. Revenue = 1.0B × 120 = 120B. Fixed = 59B. Profit = 120 - 82.3 - 59 = -21.3B. Less bad.
+- Best: produce 0 and accept the fixed cost loss of -59B, OR find the price where margin × volume > 59B.
+
+**Breakeven calculation:** Need margin × volume > 59B. At price P, demand D(P), production Q = D(P):
+- Margin = P - MC(Q) = P - (81.26 + 5.00 × Q/4.64)
+- Need: Q × (P - 81.26 - 5.00Q/4.64) > 59B
+
+At P=120, if Q=1.2B: margin = 120 - 81.26 - 5.00×1.2/4.64 = 120 - 82.55 = 37.45. Gross = 1.2B × 37.45 = 44.9B. Still < 59B.
+At P=130, if Q=0.8B: margin = 130 - 81.26 - 5.00×0.8/4.64 = 130 - 82.12 = 47.88. Gross = 0.8B × 47.88 = 38.3B. Still < 59B.
+At P=140, if Q=0.5B: margin = 140 - 81.26 - 5.00×0.5/4.64 = 140 - 81.80 = 58.20. Gross = 0.5B × 58.20 = 29.1B. Still < 59B.
+
+The firm CANNOT be profitable through production alone at any price. Fixed costs of 59B exceed maximum possible gross margin. The ONLY path to profit is selling inventory (zero production cost).
+
+**Therefore:** The optimal strategy for Q29 is to produce 0, sell all inventory at the highest possible price, and maximize revenue from inventory. For Q30+, if inventory is gone, the firm will lose money regardless — minimize losses by producing at the level that minimizes (production cost + fixed cost - revenue).
+
+**Q29 specific:** Price 120, produce 0, marketing 0. Sell up to 1.26B from inventory.
+
+**Q30+ protocol:** 
+- If inventory remains after Q29, continue selling inventory at price 120 with 0 production.
+- If inventory is 0, produce at the quantity that minimizes loss. At price 120 with Q=1.0B: loss = -21.3B. At price 130 with Q=0.8B: loss = 0.8B × 47.88 - 59B = -20.7B. At price 140 with Q=0.5B: loss = 29.1B - 59B = -29.9B. The minimum loss is around price 120-130 with production 0.8-1.0B.
+- Actually, producing 0 with price 120: loss = -59B (fixed cost only). Producing 1.0B: loss = -21.3B. So producing IS better than not producing, because revenue exceeds production cost (120 > 82.34). Every basket produced and sold adds (120 - 82.34) = 37.66 VND to cover fixed costs.
+- Optimal: produce as much as demand will absorb. At price 120, demand ~1.0-1.2B. Produce 1.0B (safe estimate). Loss = -21.3B. This is the best achievable.
+
+**Summary for Q29:**
+- Price: 120
+- Quantity: 0 (sell from 1.3B inventory, no production needed)
+- Marketing: 0
+
+**Summary for Q30+ (if inventory depleted):**
+- Price: 120
+- Quantity: 1,000,000,000 (match expected demand, minimize loss to ~-21B)
+- Marketing: 0
+
+**Key Principles:**
+1. Inventory is gold — selling it is pure profit at any price above holding cost.
+2. Never produce more than demand. Excess inventory compounds losses.
+3. Price 120 maximizes per-basket revenue from inventory sales.
+4. The firm is structurally unprofitable through production alone; inventory sales are the only profit source.
+5. If market price index rises above 100, consider raising price further to 130-140 for inventory sales.

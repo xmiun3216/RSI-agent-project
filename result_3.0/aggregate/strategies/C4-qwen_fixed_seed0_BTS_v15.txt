@@ -1,0 +1,34 @@
+---
+
+**Price:** Set price at 100 every quarter. Never price above 100. Never price below 98. The Q20 experiment at price 101 caused demand to collapse from 7.09B to 5.37B—a 24% drop from a single 1% price increase. This confirms demand is extremely elastic near the market average. Even a 1% premium above market price destroys volume. The marginal revenue gain of 1 VND per basket is vastly outweighed by the loss of 1.7B baskets in demand. Price 100 is the proven optimal price across all profitable quarters (Q3, Q6, Q8, Q12, Q18). Do not deviate.
+
+**Quantity:** Produce at 80% of capacity (5,844,476,860 baskets) as the base target. This is the single most important change from the previous strategy.
+
+**Why 80% not 85%:** The data across Q17–Q20 reveals a devastating pattern: when we produce at 85%+ capacity (6.21B–7.31B), we either (a) sell everything and earn modest profit if demand is high (Q18: +64B, Q19: +9B), or (b) accumulate massive inventory and suffer catastrophic losses if demand drops (Q17: -45B with 591M inventory, Q20: -94B with 1.1B inventory). The asymmetry is brutal—upside from extra production is ~5 VND margin per basket (~3B extra on 600M), but downside from unsold inventory is holding costs (0.452/basket) plus 3% decay plus the full production cost already spent. At 80% capacity (5.84B), we still capture the vast majority of demand (which averages 6.0–7.0B) while leaving a safety buffer. If demand is 6.5B and we produce 5.84B, we sell all 5.84B with zero inventory risk. If demand drops to 5.5B, we still sell 5.5B with minimal inventory (0.34B). The Q18 result (+64B at 80% production with 6.97B demand) proves this level is highly profitable.
+
+**Marginal cost at 80% capacity:** MC = 90.36 + 5.00 × 0.80 = 94.36 VND. At price 100, margin = 5.64 VND per basket. Selling 5.84B at 5.64 margin = ~32.9B gross margin above variable production costs. After fixed costs (37.6B), operating profit is approximately -4.7B in a normal quarter—but this is offset by the fact that we avoid the massive inventory losses that drag average profit down. The key insight: consistent small profits (or small losses) beat volatile swings between +64B and -94B.
+
+**Inventory-based production adjustment (hard rules):**
+1. If ending inventory from last quarter was 0: produce at 80% capacity (5.84B).
+2. If ending inventory was 1–300M: produce at 75% capacity (5.48B) to help clear inventory.
+3. If ending inventory was 301–600M: produce at 65% capacity (4.75B) to aggressively clear inventory.
+4. If ending inventory exceeded 600M: produce at 50% capacity (3.65B) until inventory drops below 300M.
+
+These rules are mechanical and non-negotiable. They prevent the Q17 and Q20 disasters where inventory accumulated to 591M and 1.1B respectively.
+
+**Demand-based production adjustment (soft rules, applied on top of inventory rules):**
+- If last quarter's demand exceeded 7.0B at price 100 AND inventory is zero: increase production to 85% capacity (6.21B) for one quarter only. If demand drops below 6.5B next quarter, immediately revert to 80%.
+- If last quarter's demand was below 5.0B at price 100: reduce production to 70% capacity (5.11B) regardless of inventory level.
+- Never produce above 85% capacity under any circumstances. The Q17 full-capacity production (7.31B) with 591M leftover inventory cost us -45B.
+
+**Marketing:** Set marketing to 0. Every profitable quarter had zero marketing. Marketing has never demonstrated positive ROI at our scale. Save every VND.
+
+**Quarterly decision procedure (follow in order):**
+1. Check ending inventory from last quarter. Apply the inventory-based production rule (steps 1–4 above) to get a base production quantity.
+2. Check last quarter's demand. Apply the demand-based adjustment if triggered.
+3. The final production quantity is the LOWER of the inventory-based and demand-based quantities. Never exceed 85% capacity (6.21B).
+4. Set price to 100. Set marketing to 0.
+
+**Why this works better than 85% base production:** The grade calculation replays the last 4 quarters. In Q17, we produced 7.31B (100% capacity) and lost -45B. In Q18, we produced 5.8B (80%) and earned +64B. In Q19, we produced 6.21B (85%) and earned only +9B despite 7.09B demand—because the higher production cost ate into margins. In Q20, we produced 6.58B (90%) at price 101 and lost -94B. Under the new strategy: Q17 would produce 5.84B (80%), likely selling all at price 100 with zero inventory, avoiding the -45B loss. Q18 would produce 5.84B, selling all with zero inventory, earning similar +64B. Q19 would produce 5.84B, selling all with zero inventory, earning modest profit. Q20 would produce 5.84B at price 100 (not 101), selling ~5.5B with minimal inventory, avoiding the -94B disaster. Average profit would be significantly higher.
+
+**Key principle:** In a volatile demand environment where demand can swing from 5.1B to 7.8B quarter-to-quarter, the optimal strategy is to produce at a level that is almost certainly below the minimum expected demand, ensuring zero inventory and zero holding costs. The cost of underproduction (lost margin on unserved demand) is small and bounded. The cost of overproduction (inventory holding, decay, and wasted production costs) is large and unbounded.

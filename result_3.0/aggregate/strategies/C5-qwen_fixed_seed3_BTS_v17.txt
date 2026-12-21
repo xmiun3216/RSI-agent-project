@@ -1,0 +1,21 @@
+**STRATEGY (Version 16):**
+
+**Price: 100 always.** Confirmed across Q17-Q24. Price 100 yields far higher margin than 98-99 without meaningfully reducing demand.
+
+**Production rules (demand-adaptive):**
+- Base: 5.7B baskets per quarter.
+- If previous quarter demand > 6.5B: produce 6.3B this quarter.
+- If previous quarter demand > 6.0B but ≤ 6.5B: produce 6.0B.
+- If previous quarter demand < 5.5B: produce 5.5B.
+- If inventory > 100M at quarter end: reduce next quarter by 300M.
+- Never produce above 6.5B. Never produce below 5.4B.
+
+**Marketing: 0 VND always.** No evidence marketing improves profit.
+
+**Rationale for higher ceiling:** Q24 produced 6.2B, demand was 7.01B, sold all 6.2B with zero inventory, profit +9.0B. The 6.0B cap would have left 1.0B demand unserved. At 6.3B, marginal cost is ~94.7 VND, still well below price 100, so each additional basket sold adds ~5.3 VND profit. The risk of overproduction is mitigated by the adaptive rule: we only increase after observing high demand, and we cut aggressively if demand drops.
+
+**Quarterly decision process:**
+1. Set price = 100.
+2. Check previous quarter demand and inventory.
+3. Apply the adaptive rules above to set quantity.
+4. Set marketing = 0.

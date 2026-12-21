@@ -1,0 +1,43 @@
+---
+
+**STRATEGY — Version 7**
+
+**Price: Set price at exactly 100 every quarter.**
+- Demand is extremely elastic above 100. Q4 at price 102 caused a 30% demand collapse. Never raise price above 100.
+- Do not lower price below 100 either. At price 100, demand is sufficient given our reduced production. The premium over market index (~98.9) has not hurt demand in Q5–Q12.
+
+**Quantity: Produce at 85% of capacity (~4.46B baskets).**
+- Demand has been volatile and declining: Q8=5.24B, Q9=5.07B, Q10=4.53B, Q11=4.92B, Q12=3.96B. The 4-quarter average is 4.62B.
+- Q10 and Q12 proved that overproducing relative to demand creates devastating inventory losses. Q10 produced 5.25B but demand was only 4.53B, creating 628M inventory and a -40.6B loss. Q12 produced 4.9B but demand was only 3.96B, creating 939M inventory and a -63.7B loss.
+- At 85% capacity (4.46B), we are below the 4-quarter demand average of 4.62B, meaning we will likely sell everything produced with minimal or zero inventory.
+- At 4.46B production, marginal cost is approximately 93.5 VND per basket — still well below price 100, giving ~6.5 VND margin per basket.
+- **Adaptive rule:** If demand in the previous quarter exceeded 4.8B, increase production to 90% capacity (~4.72B). If demand fell below 4.2B, reduce to 80% capacity (~4.20B). If demand is between 4.2B and 4.8B, maintain 85% capacity.
+- If there is inventory carried over, reduce production by that amount. Do not produce on top of existing inventory unless projected demand clearly exceeds capacity minus inventory.
+
+**Marketing: Set marketing at 2B VND.**
+- Q8–Q12 data shows no evidence that higher marketing drives more demand. Demand is driven by market conditions, not our marketing spend.
+- Competitors like HT1 spend 30-40B on marketing but our demand doesn't collapse — demand is driven by market conditions.
+- At 2B marketing, we save significantly vs higher spend levels with no demand penalty.
+- If demand drops below 3.5B for two consecutive quarters, increase marketing to 3B as a diagnostic test. Otherwise, keep at 2B.
+
+**Inventory management: Target zero inventory every quarter.**
+- Never let inventory exceed 5% of capacity at quarter end. If projected inventory would exceed this, cut production immediately.
+- If inventory exists from a previous quarter, reduce production by that amount first.
+
+**Monitoring rules:**
+- If the market price index drops below 97, competitors are cutting prices aggressively. Hold price at 100 but reduce production to 80% of capacity (~4.20B) to avoid inventory risk.
+- If demand exceeds production by more than 200M (unmet demand), increase production by 5% next quarter.
+- Never produce more than 90% of capacity under any circumstance. The risk of inventory outweighs the marginal revenue from additional production.
+
+**Profit reality check:**
+- Fixed costs are 17.8B per quarter. Interest is 10.9B per quarter. That is 28.7B in fixed obligations.
+- At 85% capacity (4.46B baskets) sold at price 100 with 2B marketing: revenue ~446B, production cost ~417B (4.46B × ~93.5 avg), fixed cost ~17.8B, marketing ~2B, holding ~0. Total profit before interest and tax: ~9.2B. After interest (10.9B), equity impact is roughly -1.7B per quarter.
+- However, avoiding inventory losses is far more important than maximizing marginal production. Q10 and Q12 showed that overproduction costs 40-64B in losses per quarter.
+- The key insight: every VND of unnecessary production that becomes inventory costs 93+ VND to produce plus 0.446 VND holding plus 3% spoilage. Selling 4.46B with zero inventory is far better than selling 4.9B with 900M inventory.
+
+**Version comparison rationale:**
+- Version 4 produced at 95% capacity. This version produces at 85% capacity.
+- The 10% production reduction (~525M fewer baskets) avoids inventory buildup when demand drops below 4.5B.
+- Q10 and Q12 proved that 95% capacity leads to massive inventory losses when demand drops. The 85% level is conservative enough to sell through in most demand scenarios.
+- Risk: if demand stays above 4.8B consistently, we leave ~300M+ baskets unserved. But the adaptive rule increases production to 90% in that case.
+- The cost of unserved demand (~6.5 VND margin × 300M = ~2B) is far less than the cost of inventory buildup (~93 VND × 500M+ = 46B+ in wasted production costs).

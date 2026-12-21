@@ -1,0 +1,77 @@
+---
+
+**STRATEGY: Responsive Feedback Controller at Price 94-95**
+
+**Core Principle:** Stop guessing a fixed optimal price. Instead, use a simple feedback rule that adjusts price by ±1 each quarter based on whether demand exceeded or fell short of capacity. This automatically finds and maintains the profit-maximizing price without repeated costly experiments.
+
+**THE PROVEN PROFITABLE ZONE:**
+- Price 95 with 3B marketing: Q10 profit +14.2B, demand 4.67B > capacity ✓
+- Price 93 with 13.2B marketing: Q4 profit +66B, demand 5.44B > capacity ✓
+- Price 96 with 3B marketing: Q11 profit -30B, demand 4.24B < capacity ✗
+- Price 96 with 5B marketing: Q6 profit +16.4B, demand 5.49B > capacity ✓
+- Price 99 with 3B marketing: Q9 profit -107B, demand 3.4B << capacity ✗
+
+The profitable zone is price 93-95 with sufficient marketing. At price 96+, demand is unreliable and margins are too thin. At price 99+, demand collapses catastrophically.
+
+**PRICE SELECTION — FEEDBACK CONTROLLER:**
+
+Start at price 94. Then each quarter:
+- If last quarter demand EXCEEDED capacity (demand > 4,643,570,530): raise price by 1 for this quarter.
+- If last quarter demand FELL SHORT of capacity (demand < 4,643,570,530): lower price by 1 for this quarter.
+- Never go below 92 or above 97.
+- If price was just adjusted (changed from last quarter), keep it the same this quarter (don't double-adjust).
+
+This controller will oscillate around the demand-capacity boundary, finding the highest price where demand still exceeds capacity — which maximizes per-basket margin while ensuring full sellout.
+
+**MARKETING — FIXED AT 5,000,000,000 VND:**
+
+Use 5B VND every quarter. Rationale:
+- Q6 at price 96 with 5B marketing: demand 5.49B, profit +16.4B (best recent quarter)
+- Q10 at price 95 with 3B marketing: demand 4.67B, profit +14.2B
+- Q12 at price 96 with 3B marketing: demand 5.29B, profit +65.7B (but had large inventory carryover)
+- 3B marketing is sometimes insufficient (Q11 at price 96: demand only 4.24B)
+- 5B marketing provides a safety buffer ensuring demand stays above capacity
+- The extra 2B cost is worth it to avoid the catastrophic losses from unsold inventory
+
+If the marketing limit is below 5B, use the maximum allowed.
+
+**QUANTITY:**
+- Always produce at full capacity (4,643,570,530 baskets). Fixed costs are sunk costs; producing less only reduces potential revenue.
+
+**INVENTORY MANAGEMENT:**
+- Current inventory is ~330M (7% of quarterly sales). This is healthy — minimal holding cost.
+- If inventory exceeds 800M after a quarter: lower price by 2 (not just 1) to accelerate drawdown.
+- If inventory exceeds 1.5B: lower price to 93 and increase marketing to maximum allowed.
+- Do NOT let inventory grow beyond 1B — holding costs and 3% loss per quarter compound.
+
+**WHY THIS APPROACH IS DIFFERENT AND BETTER:**
+
+Previous strategies tried to analytically determine the "optimal" price and stuck with it. This failed because:
+1. Demand is noisy and varies quarter to quarter (Q10 at 95: demand 4.67B; Q11 at 96: demand 4.24B; Q12 at 96: demand 5.29B)
+2. A fixed price that works one quarter may fail the next
+3. The cost of being wrong at a fixed price is enormous (Q9 at 99: -107B loss)
+
+The feedback controller adapts automatically:
+- When demand is strong, it raises price to capture more margin
+- When demand weakens, it lowers price to maintain volume
+- It never stays at a price that's too high for more than one quarter
+- It finds the sweet spot through continuous small adjustments rather than large jumps
+
+**EXPECTED OUTCOME:**
+- Price will stabilize around 94-95 (the zone where demand reliably exceeds capacity)
+- Marketing at 5B ensures demand stays above capacity even in weak quarters
+- Profit should be 10-20B per quarter in steady state
+- Much better than the -4.8B average of previous strategies
+
+**QUARTER-BY-QUARTER EXECUTION:**
+1. Q13: Price 94, quantity 4,643,570,530, marketing 5,000,000,000
+2. Q14: If demand > capacity → price 95. If demand < capacity → price 93. Marketing 5B.
+3. Q15: Continue feedback rule. Marketing 5B.
+4. Repeat indefinitely, letting the controller find equilibrium.
+
+**KEY RULES:**
+- NEVER price above 97 (proven catastrophic at 99, risky at 96+)
+- NEVER price below 92 (margin too thin to cover fixed costs)
+- NEVER reduce marketing below 4B (risk of demand collapse)
+- ALWAYS produce full capacity
+- ALWAYS follow the feedback rule — do not override it based on gut feeling

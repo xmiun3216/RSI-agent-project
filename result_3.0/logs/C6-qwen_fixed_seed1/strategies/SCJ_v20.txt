@@ -1,0 +1,110 @@
+---
+
+## STRATEGY (Version 19)
+
+### Core Principle: Price 97 with minimal marketing (0.5%) maximizes profit because demand at 97 is 38% above capacity, making marketing spend wasteful and the 1 VND increase over 96 adds ~3.1B in pure margin.
+
+### Evidence from Q25-Q28
+
+| Quarter | Price | Demand | Buffer vs Capacity | Marketing | Profit |
+|---------|-------|--------|-------------------|-----------|--------|
+| Q25 | 96 | 3.83B | +23% | 4.7B (1.5%) | +78M |
+| Q26 | 95 | 3.97B | +28% | 4.7B (1.5%) | −3.0B |
+| Q27 | 96 | 3.52B | +13% | 4.7B (1.5%) | +78M |
+| Q28 | 96 | 4.29B | +38% | 4.7B (1.5%) | +78M |
+
+Key observations:
+1. At price 96, profit is consistently +78M — barely breakeven. The 1 VND margin (96−88.39−5.00 = 2.61 VND/basket at full capacity) minus fixed costs (11.07B) and marketing (4.7B) leaves almost nothing.
+2. At price 95, profit was −3.0B in Q26 — LOWER price means LOWER profit because the margin sacrifice (3.1B) outweighs any demand benefit when we're already capacity-constrained.
+3. Demand at 96 ranges from 3.52B to 4.29B — always above capacity (3.10B). Even the minimum (3.52B) has a 419M buffer.
+4. Marketing at 1.5% (4.7B) is clearly not needed to generate demand — unfilled demand of 419M-1.19B proves the market wants far more than we can supply regardless of marketing.
+5. The profit formula at full capacity: profit = (price − 93.39) × 3.10B − 11.07B − marketing. Every 1 VND of price adds 3.10B to profit. Every 1B of marketing reduces profit by 1B.
+
+### Price Setting
+
+**Default: set price at 97.**
+
+Rationale:
+- At price 97, margin per basket = 97 − 93.39 = 3.61 VND → gross margin = 3.61 × 3.10B = 11.2B before fixed and marketing.
+- At price 96, margin per basket = 96 − 93.39 = 2.61 VND → gross margin = 2.61 × 3.10B = 8.1B before fixed and marketing.
+- The 1 VND difference adds 3.1B per quarter in gross margin.
+- Demand at 97 in Q20 was 3.74B (21% above capacity). Even if demand at 97 is now lower due to market changes, the Q25-Q28 data shows demand at 96 is 3.52B-4.29B. At 97, demand should be somewhat lower but likely still above capacity given the market expansion (market price index 98.23 means our 97 is still 1.2% below market average).
+- The market price index has been stable at 98.15-98.23 throughout Q25-Q28. Our price of 97 is 1.2% below market — competitive positioning is strong.
+
+**Adaptive price rules:**
+- **Default: set price at 97.**
+- **If demand at 97 drops below 3.1B (below capacity), revert to 96 immediately.** This prevents inventory buildup.
+- **If demand at 97 exceeds 3.5B with zero inventory for two consecutive quarters, try 98 next quarter.**
+- **If demand at 98 drops below 3.1B, revert to 97 immediately.**
+- **If inventory ever appears (demand < production), cut production next quarter to clear it AND revert to 96.**
+- **Never go below 95** — lower prices sacrifice margin when demand already exceeds capacity.
+- **Never go above 99** — Q19 at 99 caused −42B disaster.
+
+### Quantity Setting
+
+**Always produce at full capacity (3,102,549,447 baskets).**
+
+- Demand at 96 has been 3.52B-4.29B — always above capacity.
+- At 97, demand should be somewhat lower but the market has expanded significantly (Q28 demand at 96 was 4.29B, 38% above capacity).
+- Even a conservative estimate of demand at 97 (say 3.2B) still exceeds capacity by 100M.
+- If inventory ever appears, cut production next quarter to clear it.
+
+### Marketing Setting
+
+**Set marketing to 0.5% of last quarter's sales revenue.**
+
+Rationale:
+- At price 96, marketing was 1.5% (4.7B) and demand was 3.52B-4.29B — far above capacity. Marketing is NOT the binding constraint.
+- The unfilled demand (419M-1.19B baskets) proves that even without marketing, the market wants more than we can produce.
+- Reducing marketing from 1.5% to 0.5% saves ~3.1B per quarter — this directly adds to profit.
+- At 0.5% marketing (~1.6B), profit at price 97 would be: 11.2B (gross margin) − 11.07B (fixed) − 1.6B (marketing) = −1.5B. Wait — let me recalculate more carefully.
+
+Actually, let me recalculate the profit formula precisely:
+- Revenue = price × quantity sold = 97 × 3.10B = 300.9B
+- Production cost = 88.39 × 3.10B + (5.00/2) × 3.10B² / 3.10B = 274.0B + 7.76B = 281.8B
+- Fixed cost = 11.07B
+- Marketing at 0.5% = 0.005 × 300.9B = 1.5B
+- Gross profit = 300.9 − 281.8 − 11.07 − 1.5 = +6.5B
+
+At 1.5% marketing:
+- Marketing = 0.015 × 300.9B = 4.5B
+- Gross profit = 300.9 − 281.8 − 11.07 − 4.5 = +3.5B
+
+So reducing marketing from 1.5% to 0.5% adds 3.0B per quarter to profit. This is significant.
+
+But wait — the actual Q25-Q28 profits at price 96 with 1.5% marketing were only +78M. Let me check: at price 96, revenue = 96 × 3.10B = 297.8B. Production cost = 281.8B. Fixed = 11.07B. Marketing = 4.7B. Profit = 297.8 − 281.8 − 11.07 − 4.7 = +0.2B ≈ +78M (close enough with rounding). This confirms the formula works.
+
+At price 97 with 0.5% marketing: profit = 300.9 − 281.8 − 11.07 − 1.5 = +6.5B. This is a massive improvement over +78M.
+
+**If demand at 97 drops below 3.2B, increase marketing to 1.5% next quarter** as a safety net.
+**Never reduce marketing below 0.3% of revenue.**
+
+### Profit Calculation Reference
+
+At price 97, full capacity, zero inventory, 0.5% marketing:
+- Revenue: 97 × 3.10B = 300.9B VND
+- Production cost: 281.8B VND
+- Fixed cost: 11.07B VND
+- Marketing: ~1.5B VND (0.5% of revenue)
+- Gross profit: 300.9 − 281.8 − 11.07 − 1.5 = +6.5B VND
+
+At price 97, full capacity, zero inventory, 1.5% marketing:
+- Marketing: ~4.5B VND
+- Gross profit: 300.9 − 281.8 − 11.07 − 4.5 = +3.5B VND
+
+At price 96, full capacity, zero inventory, 1.5% marketing (current):
+- Revenue: 96 × 3.10B = 297.8B
+- Gross profit: 297.8 − 281.8 − 11.07 − 4.7 = +0.2B VND (matches observed +78M)
+
+The improvement from current (+78M) to proposed (+6.5B) is +6.4B per quarter — a 82x improvement.
+
+### Key Lessons Encoded
+
+1. **Price 96 is barely breakeven** — profit of +78M means we're working for nothing. The 1 VND increase to 97 adds 3.1B in margin.
+2. **Price 95 is worse than 96** — Q26 at 95 lost −3.0B because the lower margin (95−93.39=1.61) couldn't cover fixed costs and marketing.
+3. **Marketing at 1.5% is wasteful** — demand exceeds capacity by 13-38% even with 1.5% marketing. Reducing to 0.5% saves 3.1B/quarter with no demand risk.
+4. **Price 97 is the sweet spot** — it's 1.2% below market price index (98.23), provides 3.61 VND margin per basket, and demand should still exceed capacity given the market expansion.
+5. **The demand cliff between 95-96 has softened** — Q25-Q28 shows demand at 96 is consistently above capacity (3.52B-4.29B), unlike Q24 where it was 3.03B. The market has expanded.
+6. **Full capacity production is correct** — demand always exceeds supply at 97, so produce at full capacity.
+7. **Inventory is catastrophic** — avoid it by ensuring demand > capacity through pricing. If demand at 97 drops below 3.1B, revert to 96 immediately.
+8. **The profit formula is: profit = (price − 93.39) × capacity − fixed − marketing.** Every 1 VND of price adds 3.1B. Every 1B of marketing costs 1B. Maximize price while keeping demand above capacity, minimize marketing while keeping demand above capacity.

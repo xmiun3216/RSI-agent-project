@@ -1,0 +1,50 @@
+STRATEGY:
+
+PRICE: Set price at 99. This remains the proven profit-maximizing point. Do not exceed 99.5 under any circumstances. If market price index rises above 101, raise to 100 (maximum). If market price index drops below 98, lower to 98.
+
+QUANTITY — PREVIOUS-QUARTER-DEMAND RULE WITH INVENTORY DRAWDOWN:
+
+The core lesson from Q25-Q28 is that the 95%-of-estimated-demand rule still overproduced in Q27 (produced 9.5B, demand was 8.03B → 728M inventory → -66.5B loss) and underproduced in Q28 (produced 7.7B, demand was 10.49B → 2.08B lost sales). The problem is using an average of two quarters, which lags behind demand shifts. Instead, use this simpler and more responsive rule:
+
+1. Base production = previous quarter's observed demand (not an average, not a percentage — the raw demand number).
+
+2. Inventory adjustment: If inventory at the start of the quarter exceeds 0, subtract the full inventory amount from base production. This ensures we never carry inventory forward. If inventory exceeds 500M, subtract inventory plus an additional 200M to accelerate drawdown.
+
+3. Floor: Never produce below 70% of capacity (7.11B). This ensures we can capture demand rebounds.
+
+4. Cap: Never produce above capacity K.
+
+5. If no previous quarter data is available, use 9.0B as starting estimate.
+
+This approach would have produced:
+- Q26: Q25 demand 9.76B, inventory 199M → 9.76B - 199M = 9.56B (actual demand 9.34B → only 220M excess, manageable)
+- Q27: Q26 demand 9.34B, inventory 0 → 9.34B (actual demand 8.03B → still 1.3B excess, but better than 9.5B)
+- Q28: Q27 demand 8.03B, inventory 728M → 8.03B - 728M - 200M = 7.10B (actual demand 10.49B → still underproduced, but the floor of 7.11B applies)
+
+The key improvement over v13: by using the single most recent quarter's demand rather than a two-quarter average, we react faster to demand drops. By subtracting inventory in full, we prevent the compounding inventory catastrophe that caused -66.5B in Q27.
+
+DEMAND-SHOCK CIRCUIT BREAKER: If the most recent quarter's demand dropped more than 15% from the quarter before that (e.g., from 9.5B to 8.0B), reduce base production by an additional 10% below the previous quarter's demand. This provides extra protection during sharp demand collapses. In Q27, demand dropped 14% from Q26 (9.34B → 8.03B), which is borderline — but the circuit breaker would have triggered if the threshold were 15%, so we rely on the inventory subtraction to handle this case.
+
+INVENTORY MANAGEMENT: Inventory is the single biggest threat to profitability. Q27's -66.5B loss was caused by 728M unsold baskets. The inventory subtraction rule above should prevent this. Additionally:
+- If inventory at start of quarter exceeds 1B, reduce production to the floor (70% of capacity) regardless of demand estimate.
+- Never allow inventory to grow beyond 500M at end of quarter. If projected inventory would exceed 500M, reduce production further.
+
+MARKETING: Set marketing at 5,000,000,000 VND (5B). Evidence across Q9-Q28 shows marketing at 5B has not prevented demand drops when price is at 99. Marketing appears to have minimal marginal impact on demand in this market. Saving 1B per quarter versus 6B adds directly to profit. If demand drops below 8B at price 99 with 5B marketing for two consecutive quarters, increase to 7B as a diagnostic.
+
+PROFIT TARGET AND ADJUSTMENT RULES:
+- Target: positive operating profit above 15B per quarter.
+- If profit is negative at price 99 with 5B marketing and previous-quarter-demand production, lower price to 98 and reduce production to 90% of previous quarter's demand.
+- If market price index rises above 101, raise our price to 100 (maximum).
+- If market price index drops below 98, lower our price to 97.
+- Never let marketing exceed 7B.
+- Never produce below 70% of capacity and never above capacity.
+
+KEY PRINCIPLES:
+1. Price 99 is the proven profit-maximizing point. Do not chase higher prices — the demand cliff between 99 and 100 costs 30B+ in profit.
+2. Inventory is the biggest threat to profitability. Q27's -66.5B loss was driven by 728M unsold baskets. The inventory subtraction rule must be applied every quarter without exception.
+3. Demand is volatile (8.0B to 10.5B range at price 99 in recent quarters). Using the single most recent quarter's demand (not an average) reacts faster to shifts.
+4. Marketing has minimal marginal impact — keep it at 5B and reallocate that savings to profit.
+5. The market price index has been stable at ~99.36-99.43. We should price at 99 (slightly below market index) to maximize demand while maintaining healthy margins.
+6. Breakeven analysis: At 9.5B production, marginal cost ≈ 92.63, margin ≈ 6.37/basket, gross ≈ 60.5B — below 70.8B fixed cost. We need to sell above ~10B to be solidly profitable. At 8.5B production, marginal cost ≈ 92.13, margin ≈ 6.87/basket, gross ≈ 58.4B — still below fixed cost. The firm is structurally marginal at current demand levels. Production must be tightly matched to demand to minimize losses during low-demand periods and maximize profits during high-demand periods.
+7. The asymmetry of risk still favors conservative production: producing 500M too few costs ~3.4B in foregone margin, but producing 500M too many costs ~500M × (92.63 + 0.44 + 3% loss) ≈ 50B+ in losses. Always err on the side of underproduction, but not so far under that we miss demand rebounds (Q28 showed 2.08B lost sales when producing only 7.7B against 10.49B demand).
+8. The 70% capacity floor (7.11B) prevents the extreme underproduction that cost us in Q28. Even if demand drops to 7B, we should produce at least 7.11B to be ready for any rebound.

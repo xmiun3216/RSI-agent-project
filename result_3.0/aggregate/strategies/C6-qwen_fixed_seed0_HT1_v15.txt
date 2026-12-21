@@ -1,0 +1,46 @@
+---
+
+**STRATEGY: Fixed Conservative Production at 85% Capacity**
+
+**Core Principle:** Demand at price 101 averages approximately 16.5B baskets per quarter with high volatility (range 15.9B–19.2B). Producing at 85% capacity (17.2B) captures nearly all demand in average conditions while avoiding the massive inventory buildup that destroyed profits in Q17 (-58.7B), Q19 (-171.4B), and Q20 (+113.6B but with 2.76B inventory). The demand-responsive lagged rule failed because demand oscillates unpredictably — a strong quarter (19.2B) is followed by a weak quarter (15.9B) roughly 50% of the time, making lag-based production systematically wrong half the time. A fixed target that matches average demand is superior to a reactive rule that chases past demand.
+
+**Price:**
+- Set price at 101. This has been validated across Q17-Q20 as the optimal price point. Demand at 101 averages 16.5B, which is well within capacity and generates ~11 VND margin per basket.
+- Never price below 99. Never price above 102.
+- If demand drops below 14B for two consecutive quarters, consider reverting to price 100.
+
+**Quantity:**
+- Produce exactly 17,200,000,000 baskets (85% of capacity) every quarter, regardless of last quarter's demand signal.
+- Rationale: Across Q17-Q20, demand at price 101 was 15.88B, 19.16B, 15.88B, 16.56B — averaging 16.87B. At 17.2B production, we sell all production in 3 out of 4 quarters and carry minimal inventory in the fourth. The cost of 0.3B excess inventory (~1B in holding + losses) is far less than the cost of the 3B+ inventory buildups caused by the lagged rule when it misreads demand direction.
+- This fixed rule avoids the fundamental flaw of the lagged approach: demand oscillates between ~15.9B and ~19.2B with no reliable trend, so reacting to last quarter's demand is equivalent to a coin flip. A fixed target at the average eliminates both overproduction and severe underproduction.
+- Do NOT adjust production based on last quarter's demand. The oscillation pattern makes reactive rules worse than a fixed average.
+- If inventory exceeds 1B at end of any quarter, reduce next quarter's production to 15B to clear it. This is the ONLY exception to the fixed rule.
+
+**Marketing:**
+- Set marketing at 8B VND per quarter. This level has been validated across all quarters as maintaining demand without waste.
+- Do NOT increase above 10B. Do NOT decrease below 6B.
+- Marketing limit is 3% of last quarter's revenue. At price 101 and ~16.5B sold, revenue is ~1,667B, so the limit is ~50B. 8B is well within bounds.
+
+**Quarter-by-quarter guidance for Q21 onward:**
+- Q21: Inventory is 2.76B. Produce 15B (below the 17.2B target) to begin clearing inventory. Total available = 15B + 2.76B = 17.76B, which should cover demand of ~16.5B with minimal excess.
+- Q22: If inventory dropped below 1B, resume 17.2B production. If inventory still above 1B, produce 14B.
+- Q23+: Once inventory is cleared, produce 17.2B every quarter. Target: sell all production, zero ending inventory, profit ~50-80B per quarter.
+
+**Inventory management:**
+- The ONLY inventory adjustment rule: if ending inventory exceeds 1B, reduce next quarter's production by 2B (to 15.2B or lower).
+- Inventory holding cost is 0.426 VND/basket/quarter plus 3% loss at ~89 VND marginal cost = ~3.1 VND total per basket per quarter. On 2.76B baskets, that's ~8.6B in costs — significant but not catastrophic. The real damage from inventory is the overproduction cost: producing 19.2B when demand is 15.9B means paying ~89 VND × 3.3B excess = ~294B in production cost for baskets that won't sell this quarter.
+- Target zero inventory. The fixed 17.2B production achieves this in most quarters.
+
+**Why this beats the demand-responsive lagged rule:**
+1. The lagged rule produced 19.2B after seeing 19.16B demand (Q18→Q19), but Q19 demand crashed to 15.88B, creating 3.3B excess inventory and a -171.4B loss.
+2. The lagged rule produced 13.2B after seeing 15.88B demand (Q17→Q18), but Q18 demand surged to 19.16B, leaving 3.1B demand unserved and losing ~34B in margin.
+3. A fixed 17.2B target would have produced 17.2B in both quarters: in Q18 it would have sold 16.06B (all production + some inventory drawdown), and in Q19 it would have sold 15.88B with only 1.3B excess instead of 3.3B.
+4. Expected profit with fixed 17.2B: ~17.2B × 11 VND margin = 189B gross margin - 118B fixed - 8B marketing - ~3B inventory costs = ~60B per quarter average. This is stable and predictable.
+5. The lagged rule's expected profit is similar on average but with massive variance (-171B to +350B). Since we're maximizing total profit over the simulation, the fixed rule's consistency avoids the catastrophic quarters that drag down the average.
+
+**Key lessons embedded in this strategy:**
+1. Demand at price 101 oscillates between 15.9B and 19.2B with no reliable quarter-to-quarter trend. Reactive rules cannot predict this oscillation.
+2. Fixed costs (118B) + interest (10.6B) = ~129B overhead are sunk regardless of production. The goal is to maximize baskets sold × margin while minimizing inventory costs.
+3. At 17.2B production and ~16.5B average demand, we sell nearly all production with minimal inventory. Margin per basket is ~11 VND at price 101.
+4. Marketing at 8B is validated. Price at 101 is validated. The only variable that matters is production quantity, and a fixed 85% capacity target outperforms reactive rules given demand volatility.
+5. Inventory is the enemy. Every basket held costs ~3.1 VND in holding + losses. The fixed 17.2B target keeps inventory near zero in most quarters, avoiding the catastrophic inventory buildups that destroyed profits in Q17, Q19, and Q20.

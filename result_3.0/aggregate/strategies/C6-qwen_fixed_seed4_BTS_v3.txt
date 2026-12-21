@@ -1,0 +1,74 @@
+---
+
+## STRATEGY: Profit-First Pricing at Market Level
+
+### Core Principle
+Our firm has a structural advantage: demand consistently exceeds our production capacity (7.3B baskets) at prices near or above 100. We do NOT need to undercut the market or spend heavily on marketing to sell our output. We should price AT or slightly ABOVE the market price index, produce at full capacity, and spend minimally on marketing. Every VND of unnecessary marketing is pure profit lost.
+
+### Pricing Rules
+1. **Set price at or slightly above the market price index** from the previous quarter. Specifically: price = market_price_index + 1 (e.g., if market index was 96.23, set price to 97.23).
+2. **Never price below 97** unless the market price index drops below 96. We have demonstrated that demand exceeds capacity even at price 100 (Q1: demand 7.6B vs capacity 6.6B) and at price 95 (Q3: demand 8.8B vs capacity 7.3B). Lowering price destroys margin without increasing sales since we're capacity-constrained.
+3. **Do not chase volume with price cuts.** Our marginal cost at full capacity is 95.36 VND. At price 93, margin is only 2.64 per basket — barely enough to cover the 54B quarterly overhead. At price 100, margin is ~4.64 per basket on 7.3B baskets = ~33.9B gross margin, which nearly covers overhead. At price 102, margin is ~6.64 per basket = ~48.5B gross margin, which comfortably covers overhead.
+
+### Production Rules
+1. **Produce at full capacity (7,305,596,075 baskets) every quarter.** Since demand has exceeded capacity in every observed quarter at prices near 100, there is no risk of unsold inventory.
+2. **Do not produce below capacity** unless demand clearly falls below capacity in the prior quarter (which has never happened at reasonable prices).
+
+### Marketing Rules
+1. **Set marketing to ZERO.** Our data shows:
+   - Q1: 2B marketing, demand 7.6B (exceeded capacity)
+   - Q3: 19.7B marketing, demand 8.8B (exceeded capacity)
+   - Q4: 22.3B marketing, demand 9.2B (exceeded capacity)
+   
+   Demand exceeds capacity regardless of marketing spend. Marketing is pure waste for us — we cannot sell more than we produce. Every billion VND spent on marketing is a billion VND of profit destroyed.
+   
+2. **If demand ever falls below capacity** (i.e., we end a quarter with inventory), THEN increase marketing to 30-50% of the cap to stimulate demand. But this has not been the case so far.
+
+### Inventory Management
+- With full-capacity production and demand exceeding capacity, inventory should remain at zero. If inventory builds up, it means demand has dropped — reduce price by 1-2 points and/or increase marketing moderately.
+
+### Quarterly Decision Algorithm
+Each quarter, execute this logic:
+
+```
+IF inventory == 0 (normal case):
+    price = market_price_index + 1.5
+    quantity = 7305596075 (full capacity)
+    marketing = 0
+
+ELSE IF inventory > 0 (demand dropped):
+    price = market_price_index - 1
+    quantity = 7305596075 (full capacity)
+    marketing = 0.3 * marketing_cap
+```
+
+### Expected Profit Calculation
+At price 100, full capacity 7.3B baskets:
+- Revenue: 100 × 7.3B = 730B
+- Production cost: 90.36 × 7.3B + 2.5 × 7.3B = ~678B (at full capacity, avg cost ~92.86)
+- Fixed cost: 37.6B
+- Marketing: 0
+- Gross profit before overhead: ~52B
+- Fixed + interest: 53.8B
+- Net: roughly breakeven to slightly positive
+
+At price 102:
+- Revenue: 102 × 7.3B = 744.6B
+- Production cost: ~678B
+- Gross margin: ~66.6B
+- After overhead (53.8B): ~12.8B profit before tax/interest adjustments
+
+At price 97:
+- Revenue: 97 × 7.3B = 708.1B
+- Production cost: ~678B
+- Gross margin: ~30.1B
+- After overhead: negative
+
+**Conclusion: We need price ≥ 99 to be profitable. Target 100-102.**
+
+### Key Lessons Embedded
+- Marketing does NOT meaningfully increase demand above capacity. It's wasted money.
+- Price cuts are self-defeating when capacity-constrained. They reduce margin on every basket sold without enabling more sales.
+- The firm's break-even price is approximately 99 at full capacity. Price at 100+ to generate real profit.
+- The market price index has been declining (99.58 → 96.23 over 4 quarters). We should track it but NOT follow it downward blindly. Our cost structure requires price near 100.
+- If market price index drops below 97, we may need to reconsider, but for now the market index is still in the high 90s.

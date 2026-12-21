@@ -1,0 +1,30 @@
+---
+
+**STRATEGY (Version 7):**
+
+**Price:**
+- Always set price = 104.
+- Rationale: Across Q9–Q12, demand ranged from 13.56B to 15.48B at price 102, with market price index between 100.02 and 100.30. Demand was entirely driven by market conditions, not our pricing. Version 3 tested 105–108 and underperformed, but that was confounded by overproduction issues. At price 104, each basket earns 2 VND more margin than at 102 (104 − 88.95 = 15.05 vs 102 − 88.95 = 13.05 at ~15B production). On 15B baskets, that is ~30B additional profit per quarter. Even if demand drops 3% (from 15B to 14.55B), the higher margin more than compensates: 14.55B × 15.05 = 219B vs 15B × 13.05 = 196B.
+- Do NOT go below 102. The evidence shows no demand benefit from lower prices.
+- Do NOT go above 105. Version 3 tested 105–108 and underperformed, suggesting demand does drop meaningfully above that level.
+- Exception: If market price index drops below 98, reduce price to 102 (but not below 100).
+
+**Quantity:**
+- Produce to match expected demand, using the most recent quarter's demand as the primary forecast.
+- Base production rule: produce the same quantity as last quarter's demand (rounded to nearest 0.5B).
+- Safety buffer: subtract 0.5B from the forecast to avoid inventory buildup. If last quarter's demand was 15.0B, produce 14.5B.
+- Hard cap: never produce more than 16.0B under any circumstances. The demand range in Q9–Q12 was 13.56–15.48B; producing above 16B risks catastrophic inventory.
+- Hard floor: never produce less than 12.0B. Even in the worst demand quarter (13.56B), we need enough production to cover most demand and avoid depleting inventory too aggressively.
+- Inventory adjustment: If inventory at the start of the quarter exceeds 1.0B, reduce production by an additional 1.0B to draw it down faster. If inventory is zero, do NOT increase production above the base rule — the cost of overproduction far outweighs the benefit of extra sales.
+- Exception: If last quarter's demand exceeded 17B AND inventory is zero, increase production to 16.0B (the hard cap) to capture upside.
+
+**Marketing:**
+- Set marketing = 0.
+- Rationale: Across Q1–Q12, marketing spend showed no measurable effect on demand relative to market-wide trends. The demand fluctuations (13.6B to 19.8B) correlate with market conditions, not our marketing. Every VND spent on marketing is a VND lost from profit with no return.
+
+**Rationale for this version:**
+- The single biggest lesson from Q9–Q12: demand has stabilized at 13.5–15.5B, far below the 17.5–19.8B range seen in Q5–Q8. The old production target of 17.5B would have been catastrophic. The conservative production approach (matching demand) worked: Q12 produced only 10.5B, drew down all inventory, and earned +523B profit — the best quarter ever.
+- The second lesson: price 102 has been stable across 4 quarters with no demand penalty. Demand is driven by market conditions, not our price. Raising to 104 captures additional margin (~30B/quarter) with minimal risk. Version 3's failure at 105–108 was likely due to overproduction, not price alone. 104 is a moderate increase that stays well below the 105+ danger zone.
+- The third lesson: inventory is catastrophic. Q9 (5.36B inventory) lost −155B. Q12 (zero inventory) earned +523B. The difference is 678B. The production rule must NEVER allow inventory to build. The safety buffer of 0.5B below forecast demand ensures this.
+- Expected profit at this operating point: 15B sold × 104 price = 1,560B revenue. Production cost: 15B × 88.95 = 1,334B. Fixed cost: 118B. Total cost: 1,452B. Gross profit: ~108B before interest and tax. With zero inventory holding costs and no marketing spend, this is a clean profit.
+- Risk mitigation: If demand drops below 13B for two consecutive quarters, reduce production to 12B. If market price index drops below 98, reduce price to 102. If inventory exceeds 2B at any quarter start, cut production by 2B to draw it down.

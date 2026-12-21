@@ -1,0 +1,52 @@
+**STRATEGY: Demand-Maximized Revenue Strategy (Version 10)**
+
+**Core Principle:** Q13 (156.8B profit) and Q16 (136.8B profit) prove that pricing at 93-95 with production near capacity generates superior profits when demand is strong. Q15 (-115.7B) proved that pricing at 96 during demand softening creates catastrophic inventory losses. The optimal approach is to price at 94 as baseline—low enough to consistently generate demand above capacity, but high enough to maintain strong margins—and produce at 98% capacity to capture maximum revenue without excessive inventory risk.
+
+**Price Selection:**
+- Set price at 94 as baseline. At 94, demand has been 21.9B (Q10) and at 95, demand was 21.66B (Q13) and 19.99B (Q14), both exceeding or matching capacity.
+- If demand exceeds capacity by >1.5B, raise to 95 next quarter.
+- If demand exceeds capacity by >2.5B, raise to 96 next quarter.
+- If demand drops below 19.5B, lower to 93.
+- If demand drops below 18B, lower to 92.
+- Never go below 91 or above 96.
+
+**Quantity:**
+- Produce at 98% of capacity (19,845,947,821 baskets) as default. This maximizes revenue when demand exceeds capacity while leaving a small buffer.
+- If last quarter demand exceeded capacity by >1B, produce at 100% capacity (20,250,967,164).
+- If last quarter demand was below 19.5B, produce at 88% capacity (17,820,851,104).
+- If last quarter demand was below 18B, produce at 85% capacity (17,213,322,089).
+- If inventory exists from prior quarter, reduce production by that amount.
+
+**Marketing:**
+- Spend 0 VND. Q13, Q14, Q16 all achieved strong profits with zero marketing. Q7 proved zero marketing works at price 98. Marketing does not reliably boost demand and destroys margins.
+- Only exception: if demand drops below 17B for two consecutive quarters, spend 8B to try stimulating demand.
+
+**Inventory Management:**
+- By producing at 98% capacity, we minimize inventory risk while maximizing revenue.
+- If inventory from prior quarter exists, reduce production by that amount to work down inventory.
+- Never let inventory exceed 800M baskets.
+
+**Profit Optimization Logic:**
+- At price 94, producing 19.85B baskets: revenue ≈ 1,866B, production cost ≈ 1,692B, fixed cost = 118B, marketing = 0 → profit ≈ 56B before interest/tax.
+- At price 95, producing 19.85B baskets: revenue ≈ 1,886B, same costs → profit ≈ 76B.
+- At price 96, producing 19.85B baskets: revenue ≈ 1,906B, same costs → profit ≈ 96B.
+- However, Q15 proved that price 96 during demand softening creates 1.7B+ inventory losses. The key is matching price to demand conditions: use 94-95 when demand is uncertain or softening, and 96 only when demand consistently exceeds capacity by >2B.
+
+**Quarter-by-Quarter Decision Rules:**
+1. Start at price 94, produce 98% capacity, zero marketing.
+2. If demand > capacity by >1.5B: raise price by 1, produce 100% capacity.
+3. If demand > capacity by >2.5B: raise price by 2, produce 100% capacity.
+4. If demand < capacity by <0.5B: hold price, produce 98% capacity.
+5. If demand < capacity by 0.5-1.5B: lower price by 1, produce 95% capacity.
+6. If demand < capacity by 1.5-2.5B: lower price by 1, produce 88% capacity.
+7. If demand < capacity by >2.5B: lower price by 2, produce 85% capacity.
+8. Marketing stays at 0 unless demand <17B for two consecutive quarters.
+
+**Key Lessons:**
+- Q13 (156.8B) and Q16 (136.8B) prove that pricing at 93-95 with production near capacity generates superior profits.
+- Q15 (-115.7B) proved that pricing at 96 during demand softening creates catastrophic inventory losses.
+- Q14 (29B) showed that even at price 95, demand can soften to match capacity exactly, reducing profits.
+- The optimal strategy is: price at 94 as baseline to ensure demand exceeds capacity, produce at 98% capacity to maximize revenue, and adjust aggressively when demand softens below 19.5B.
+- Inventory costs 0.426 VND/basket/quarter + 3% loss = devastating when 1-2B baskets sit unsold.
+- Higher prices (96-97) only work when demand consistently exceeds capacity by >2B, which is rare in current market conditions.
+- The demand curve has shifted left: at price 96, demand dropped from 20.6B (Q5) to 17.73B (Q15), suggesting market-wide softening or increased competition.

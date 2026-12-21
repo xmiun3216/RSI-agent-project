@@ -1,0 +1,38 @@
+STRATEGY:
+
+PRICE: Set price at 97 every quarter. This remains the proven optimal price point. Do not raise price (Q4 at 105 was catastrophic; versions 4-6 at 98-99 all lost money). Do not lower price (version 7 at 95 lost money).
+
+QUANTITY: Use adaptive production based on the most recently observed demand. The rule is simple:
+
+**Production = min(observed_demand_last_quarter, 5,088,642,328)**
+
+Where 5,088,642,328 is 97% of capacity. This means:
+- If last quarter's demand was 5.69B, produce 5,088,642,328 (capped at 97%).
+- If last quarter's demand was 4.82B, produce 4,818,351,598 (demand itself, below the cap).
+- If last quarter's demand was 4.37B, produce 4,370,000,000 (demand itself, well below cap).
+
+This approach works because demand in this market has been structurally higher since Q25, ranging from 5.25B to 5.69B over Q25-Q28, averaging ~5.46B. By producing exactly what was demanded last quarter (capped at 97%), we:
+1. Sell nearly all we produce in most quarters (demand doesn't swing wildly quarter-to-quarter — it tends to stay in a similar range).
+2. Avoid the catastrophic overproduction that caused -67B in Q12 and -21.6B in Q14.
+3. Capture significantly more profit than 95% cap (4.98B) in high-demand quarters. In Q25-Q28, demand exceeded 5.2B every quarter while we only produced 4.98B, leaving 260-710M unserved each quarter. At 97% cap (5.09B), we would have sold 5.09B instead of 4.98B — that's ~110M more baskets at 97 VND price with ~91.75 VND marginal cost = ~570M extra profit per quarter, or ~2.3B over four quarters.
+4. In low-demand quarters (4.37B), we produce only 4.37B instead of 4.98B, avoiding 610M of excess inventory that would cost holding fees and 3% loss.
+
+The 97% cap is critical: it prevents the Q12-type disaster where full capacity (5.25B) led to 790M unsold baskets. At 97% (5.09B), even if demand drops 10% from last quarter's 5.4B to 4.86B, we'd have ~230M excess at worst — manageable holding costs (~103M) rather than the catastrophic losses seen before. The 97% cap is only 156M above the 95% cap, so the incremental risk is minimal while the incremental profit from serving more demand is substantial.
+
+MARKETING: Set marketing to 0 every quarter. Marketing has never improved financial performance. When demand exceeds production, marketing cannot help. When demand falls below production, marketing spending only adds to losses.
+
+QUARTER-BY-QUARTER INSTRUCTIONS:
+1. Price: 97
+2. Quantity: min(last_quarter_demand, 5088642328)
+3. Marketing: 0
+
+For Q29 specifically: Q28 demand was 5,247,240,666. Produce 5,088,642,328 baskets (capped at 97%).
+
+CONTINGENCY RULES:
+- If demand exceeds 5.0B for two consecutive quarters, still cap at 97% (5,088,642,328). Do not go to full capacity — the downside risk of overproduction outweighs the marginal upside.
+- If demand falls below 4.0B, produce at 85% of last quarter's demand to build in extra safety margin.
+- Never produce at full capacity (5,246,023,019) under any circumstances.
+- Never spend on marketing regardless of circumstances.
+
+RATIONALE SUMMARY:
+The 95% cap (4.98B) was set when demand averaged ~5.0B and the cap provided adequate coverage. However, demand has structurally shifted higher since Q25, averaging 5.46B over Q25-Q28 with five consecutive quarters above 5.2B. The 95% cap now consistently leaves 400-800M demand unserved, sacrificing ~1.5-3B in profit per quarter. Raising the cap to 97% (5.09B) captures an additional ~110M baskets per quarter at a marginal cost of ~91.75 VND per basket, yielding ~570M extra profit per quarter. The incremental risk is minimal: 97% is only 156M above 95%, and even in a demand crash scenario, the excess inventory (230M baskets) costs only ~103M in holding fees — far less than the profit gained in normal quarters. The adaptive rule (produce last quarter's demand, capped at 97%) continues to provide the best balance between capturing upside and avoiding catastrophic overproduction.

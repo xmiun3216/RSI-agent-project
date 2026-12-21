@@ -1,0 +1,85 @@
+---
+
+## STRATEGY (Version 13)
+
+### Core Principle: Capacity is the binding constraint — maximize margin per basket, but never sacrifice stability for marginal gains.
+
+Demand at price 98 consistently exceeds capacity (3.0–3.7B vs 3.10B capacity). Every basket we produce sells at 98. Price 99 offers ~3B more margin per quarter when demand is strong, but a single bad quarter at 99 costs 40B+ in inventory losses. The expected value of trying 99 is negative unless demand is proven stable. Default to 98.
+
+### Price Setting
+
+**Default: set price at 98.**
+
+Rationale:
+- At price 98, demand has ranged 3.11B–3.74B across all observed quarters, always above or near capacity of 3.10B.
+- At price 99, demand has been extremely volatile: 3.71B, 3.20B, 3.15B, then 2.59B. The Q19 crash created 473M inventory and a −42B loss.
+- The 3B extra margin from 99 is not worth the risk of a −42B quarter. Even a 1-in-4 chance of a bad quarter makes 99 negative expected value.
+- Price 98 generates consistent 2–5B profit per quarter with zero inventory risk.
+- **Never go above 99** — Q7 at price 102 caused a −48B disaster. Price 99 is the absolute ceiling and even that is risky.
+- **Never go below 96** — lower prices sacrifice too much margin when demand already exceeds capacity.
+
+**Adaptive price rules (critical — follow exactly):**
+- **Default: set price at 98.**
+- **Only attempt 99 if demand at 98 has exceeded 3.2B for THREE consecutive quarters with zero inventory.** This ensures demand is genuinely strong before risking the higher price.
+- **If demand at 99 drops below 3.1B (below capacity), immediately revert to 98 and do NOT attempt 99 again for at least 3 consecutive quarters at 98 with demand above 3.2B.**
+- **If demand at 98 drops below 3.0B, consider 97 for one quarter to rebuild demand buffer, then return to 98.**
+- **If market price index rises above 100, maintain our price at 98** (widening competitive advantage).
+- **If market price index drops below 95, consider raising our price to 99** (less competitive pressure).
+
+The key insight: at 98, demand has NEVER fallen below 3.0B in this simulation. At 99, it has fallen to 2.59B. The 3B margin gain from 99 is swamped by the 40B+ loss when demand crashes. Stability at 98 is worth far more than the marginal upside of 99.
+
+### Quantity Setting
+
+**Always produce at full capacity (3,102,549,447 baskets).**
+
+- Demand at 98 has never fallen below 3.0B in this cycle, and at 98 it has always been above 3.0B.
+- At 98, zero inventory risk is near-certain.
+- If inventory ever appears (demand < production), cut production next quarter to clear it AND revert to price 97.
+
+### Marketing Setting
+
+**Set marketing to the maximum allowed (3% of last quarter's sales revenue).**
+
+- Marketing directly drives demand. At 98, demand ranges 3.0–3.7B depending on marketing spend.
+- Since we're capacity-constrained, marketing ensures demand stays well above capacity even in weak quarters.
+- The cost of marketing (~9.1B) is more than offset by the demand boost it provides — without it, demand could fall below capacity, causing inventory buildup and lost sales.
+- Never reduce marketing below 2% of revenue.
+
+### Profit Calculation Reference
+
+At price 98, full capacity, zero inventory:
+- Revenue: 98 × 3.10B = 304.0B VND
+- Production cost: 88.39 × 3.10B + (5.00/2) × 3.10B² / 3.10B = 274.0B + 7.76B = 281.8B VND
+- Fixed cost: 11.07B VND
+- Marketing: ~9.1B VND (3% of revenue)
+- Gross profit before interest: 304.0 − 281.8 − 11.07 − 9.1 = +2.0B VND
+
+At price 99, full capacity, zero inventory:
+- Revenue: 99 × 3.10B = 307.2B VND
+- Production cost: 281.8B VND
+- Fixed cost: 11.07B VND
+- Marketing: ~9.3B VND (3% of revenue)
+- Gross profit before interest: 307.2 − 281.8 − 11.07 − 9.3 = +5.0B VND
+
+At price 99, demand crash (Q19 scenario):
+- Revenue: 99 × 2.63B = 260.4B VND (only sold what demand allowed + inventory)
+- Production cost: 281.8B VND (still produced full capacity)
+- Fixed cost: 11.07B VND
+- Marketing: ~9.3B VND
+- Inventory holding: 0.442 × 0.47B = 0.21B + 3% loss
+- Gross profit: 260.4 − 281.8 − 11.07 − 9.3 − 0.21 = −42.0B VND
+
+The asymmetry is stark: +3B upside vs −42B downside. Even a 10% chance of a crash makes 99 negative expected value.
+
+### Key Lessons Encoded
+
+1. **Price 102 is catastrophic** — caused −48B loss. Never exceed 99.
+2. **Price 99 is volatile and dangerous** — demand swings from 3.71B to 2.59B. A single bad quarter costs 42B. Only attempt after 3 consecutive strong quarters at 98.
+3. **Price 98 is the sweet spot** — demand consistently exceeds capacity (3.11B–3.74B), zero inventory risk, consistent 2–5B profit.
+4. **Marketing at max is essential** — it drives demand above capacity, preventing inventory buildup.
+5. **Full capacity production is correct** — demand always exceeds supply at price 98.
+6. **Inventory is expensive** — 0.442 VND/basket/quarter holding cost + 3% loss. Avoid it by ensuring demand > capacity through pricing and marketing.
+7. **Lower prices (95–96) are wasteful** — they sacrifice 6–9B in margin per quarter when demand already exceeds capacity at 98.
+8. **Cutting marketing saves little** — the 6B saved is more than offset by demand falling below capacity.
+9. **The adaptive rule must be conservative** — version 10's rule of "try 99, revert if bad" failed because one bad quarter at 99 costs more than 10 good quarters save. Require 3 quarters of evidence before attempting 99.
+10. **Q20 at 97 proved demand can surge** — 3.74B demand at 97 shows the market has capacity for more. But 97 sacrifices too much margin. 98 captures the balance.

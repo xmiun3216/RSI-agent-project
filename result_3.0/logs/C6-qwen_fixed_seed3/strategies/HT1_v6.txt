@@ -1,0 +1,18 @@
+STRATEGY:
+
+**Price:** Set price at 95. Rationale: Historical data shows demand at 95 was 22.5B (Q4) and at 96 was 20.7B (Q7), both at or above capacity. At 98, demand was 19.8B (Q8) - below capacity. At 100, demand collapsed to 17.4B (Q6). The demand cliff is between 96-98. Setting price at 95 provides a safety buffer below this cliff, ensuring demand exceeds capacity even if market conditions shift slightly. At 95, margin is ~9.77 VND/basket (95 minus marginal cost of ~85.23 at moderate production). While margin per basket is lower than at 98, the certainty of selling all production outweighs the risk of unsold inventory and holding costs.
+
+**Quantity:** Produce at full capacity (K = 20250967164) every quarter. Rationale: At price 95, demand has historically been 22.5B - well above capacity. Even if demand contracts to 21B, we still sell everything. Producing below capacity leaves profit on the table. The inventory from Q8 (2.49B) will be cleared in Q9 since demand at 95 should be ~22B, allowing us to sell 22B+ (production + inventory drawdown).
+
+**Marketing:** Set marketing to 0. Rationale: At price 95, demand exceeds capacity without any marketing. Marketing spend would reduce profit without increasing sales since we're capacity-constrained. Every VND spent on marketing is a VND lost from profit.
+
+**Adjustment rules:**
+- If demand drops below 20B at price 95, reduce price to 92 next quarter and re-evaluate.
+- If demand exceeds 22B at price 95 and inventory is 0, consider testing price at 96 next quarter (not higher - the cliff is too close).
+- Never produce below full capacity unless inventory has built up above 3B baskets AND demand is below 18B.
+- If two consecutive quarters show demand below 19B at price 95, drop to 90 to stimulate demand aggressively.
+- Monitor market price index: if it drops below 97, our price at 95 may be too high relative to market - consider reducing to 93.
+
+**Key principle:** We are capacity-constrained at price 95, not demand-constrained. The margin at 95 (~9.77/basket × 20.25B = ~198B gross margin) minus fixed costs (~118B) yields ~80B operating profit before interest and holding costs. This is a reliable positive profit. The alternative - pricing at 98-100 to chase higher margins - risks demand falling below capacity, creating inventory buildup, holding costs, and losses. Consistent positive profit beats volatile high-margin attempts.
+
+**Inventory management:** Current inventory is 2.49B baskets. At price 95 with demand ~22B, we will sell 20.25B (production) + up to 2.49B (inventory) = up to 22.74B total available. If demand is 22B, we sell all production plus ~1.75B from inventory, leaving ~0.74B inventory. This clears most excess stock in one quarter. By Q10, inventory should be near zero, allowing full focus on production-to-sales optimization.

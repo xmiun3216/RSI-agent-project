@@ -1,0 +1,24 @@
+STRATEGY:
+
+PRICE: Set price at 98 every quarter. This price has consistently generated the best demand levels observed. Do not raise above 98 — testing showed demand drops below capacity at 100+, creating costly inventory. Do not lower below 98 — margin per basket shrinks without gaining meaningful extra demand.
+
+QUANTITY: Produce to match expected demand rather than always producing at full capacity. Use this rule:
+- If last quarter's demand was ≥ 20.25B: produce at full capacity (20,250,967,164).
+- If last quarter's demand was between 18B and 20.25B: produce at last quarter's demand level (rounded up slightly by 200M to account for inventory carryover).
+- If last quarter's demand was below 18B: produce at 18B.
+This prevents building inventory when demand is soft, which costs holding fees (0.426 VND/basket/quarter), loses 3% to spoilage, and ties up capital.
+
+MARKETING: Set marketing to 0.5% of last quarter's sales revenue (approximately 10B VND). Rationale: Q10 had zero marketing and achieved demand of 19.86B. Q11 had 1.5% marketing (~29.5B) and achieved only 19.5B demand. Q9 had 1.5% marketing and demand collapsed to 17.68B. The evidence strongly suggests marketing does not increase demand — it may even be counterproductive or purely coincidental. At 0.5%, we spend a small amount (~10B) that is unlikely to hurt demand while saving ~20B per quarter versus the old 1.5% approach. If demand drops below 17B for two consecutive quarters, raise marketing to 1.5% as a test.
+
+INVENTORY MANAGEMENT: Target zero ending inventory. At the start of each quarter, check inventory level:
+- If inventory > 1B: reduce production by the inventory amount (produce demand_estimate minus inventory).
+- If inventory > 2B: produce at 17B regardless of demand estimate.
+- If inventory is below 500M: produce at full demand estimate per the quantity rules above.
+
+QUARTER-BY-QUARTER RULES:
+1. Default: price=98, quantity=last quarter's demand (capped at capacity), marketing=0.5% of last quarter's revenue.
+2. If demand < 17B for two consecutive quarters: raise marketing to 1.5% next quarter.
+3. If demand < 15B for three consecutive quarters: lower price to 96.
+4. If inventory > 2B at end of quarter: reduce production to 17B next quarter.
+5. Never exceed the marketing cap (3% of last quarter's revenue).
+6. If demand exceeds capacity by more than 1B, consider testing price 99 next quarter for extra margin.

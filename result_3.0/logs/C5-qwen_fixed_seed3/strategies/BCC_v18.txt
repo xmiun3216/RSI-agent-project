@@ -1,0 +1,64 @@
+---
+
+STRATEGY:
+
+**PRICE: Set at 100.**
+- Price 100 has been consistently profitable across all regimes. The margin structure (marginal cost 88-93 VND) leaves thin margins at price 100; any price cut destroys profitability. Do NOT lower price below 100.
+
+**QUANTITY: Produce at 95% of the 4-QUARTER ROLLING AVERAGE demand, with a DYNAMIC CAP equal to the 4-quarter rolling average demand. NEVER exceed the rolling average.**
+
+This is the single most important change. The old fixed 9.5B cap failed catastrophically in Q23 when demand crashed from 9.75B to 7.69B — the cap was irrelevant because the real constraint should have been the demand level itself. A rolling average adapts to both high and low demand regimes:
+
+- **High-demand regime** (recent demands averaging 9.0-10.0B): rolling average ~9.5B, produce ~9.0B. Similar to old strategy.
+- **Low-demand regime** (recent demands averaging 7.5-8.5B): rolling average ~8.5B, produce ~8.1B. The old 9.5B cap would have produced 9.5B — a disaster. The rolling average prevents this.
+
+**Step-by-step quantity calculation:**
+1. Compute the average of the last 4 quarters' demand figures. Call this D4.
+2. Target production = D4 × 0.95.
+3. HARD CAP: Never produce more than D4 baskets. Even if 95% of D4 exceeds D4 (impossible, but as a principle), cap at D4.
+4. Subtract any existing inventory from the target. If inventory is large (>1B), subtract the full inventory amount.
+5. Final quantity = max(0, min(target - inventory, D4)).
+
+**Why 4 quarters, not 2:**
+- A 2-quarter average is too reactive. In Q22→Q23, the 2-quarter average of Q21-Q22 demand (9.59, 9.75) = 9.67B, which would have led to producing 9.18B — still far too much when demand crashed to 7.69B.
+- A 4-quarter average includes older quarters from the previous regime, pulling the average down faster when demand drops. It also pulls up more slowly when demand recovers, preventing premature overproduction.
+- The 4-quarter window spans roughly one full demand cycle, making it a natural smoothing period.
+
+**Why 95% buffer:**
+- At price 100, the margin per basket is only ~10-12 VND. The profit from selling an extra 500M baskets is only ~5-6B. But the cost of 500M unsold inventory is ~220M holding + 15M loss + wasted production cost of ~46B. The asymmetry strongly favors underproduction.
+- 95% of the rolling average has worked well in Q21 (demand 9.59B, produced 9.6B, near-perfect) and Q22 (demand 9.75B, produced 9.5B, slight underproduction).
+
+**HARD FLOOR: Never produce less than 7.0B baskets** (unless inventory exceeds 2B, in which case produce 0). Below 7.0B, the firm cannot cover fixed costs + interest (~79B), and the loss from idle capacity exceeds any savings from reduced production.
+
+**MARKETING: Set at 6,000,000,000 VND (6B).**
+- The old 8B marketing level was designed for high-demand regimes. In low-demand regimes, 8B is wasted money that could be preserved as cash flow.
+- Reducing to 6B saves 2B per quarter. Over 4 quarters, that's 8B — enough to offset one bad quarter's holding costs.
+- If the marketing cap (3% of last quarter's sales revenue) allows less than 6B, spend the maximum allowed.
+- If demand has been above 9.0B for 3 consecutive quarters (indicating a sustained high-demand regime), increase marketing to 8B.
+
+**INVENTORY MANAGEMENT:**
+- If inventory is above 0 at the start of a quarter, reduce production by the full inventory amount (sell from stock first).
+- Target zero inventory at quarter end. Holding costs (0.44/basket) and 3% loss per quarter make inventory expensive.
+- If inventory exceeds 1B, produce at most 7.5B to aggressively burn through stock.
+- If inventory exceeds 1.5B, consider producing 0 and selling only from inventory.
+
+**PROFIT TARGET:**
+- At price 100, marketing 6B, and production ~8.5-9.0B: expected profit is 15-25B per quarter in high-demand, 5-15B in low-demand.
+- Fixed costs (70.8B) and interest (8B) mean the firm needs to sell ~8.0B+ baskets at price 100 to break even after all costs.
+- If profit drops below 5B for two consecutive quarters, reduce production to 8.0B and marketing to 4B.
+
+**QUARTER-BY-QUARTER ADJUSTMENT RULES:**
+1. Start each quarter by checking inventory level.
+2. Compute D4 = average of last 4 quarters' demand figures.
+3. Set quantity = min(D4 × 0.95, D4) minus any inventory carryover.
+4. Enforce floor: quantity ≥ 7.0B (unless inventory > 2B).
+5. Set price = 100 (always).
+6. Set marketing = 6B (or max allowed if cap is lower). Increase to 8B only if demand has been above 9.0B for 3+ consecutive quarters.
+7. If last quarter had inventory > 1B, reduce production by an additional 1B as a safety buffer.
+
+**CRITICAL LESSONS FROM Q12, Q23:**
+- Demand is bimodal: it alternates between 9.0-10.0B and 7.5-8.5B phases. These phases can last 4-8 quarters.
+- The transition from high to low demand is sudden (17-21% drops in a single quarter). There is no warning.
+- The only defense is to keep production tied to a smoothed demand measure that adapts downward. A fixed cap (9.5B) does NOT adapt — it stays high even when demand has crashed.
+- A rolling average does adapt: when demand drops from 9.75B to 7.69B, the 4-quarter average drops from ~9.5B to ~9.0B (depending on older quarters), immediately reducing the production target.
+- It is better to leave 500M in unmet demand (losing ~5B potential revenue) than to overproduce by 1.5B (losing 140B+).

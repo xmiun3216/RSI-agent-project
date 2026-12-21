@@ -1,0 +1,74 @@
+---
+
+## STRATEGY (Version 16)
+
+### Pricing — Fixed at 98
+The evidence across ten quarters is conclusive:
+- Price 98 consistently generates demand between 2.5B and 3.6B.
+- Price 99 caused demand collapse in Q13 (2.52B, profit -37.7B).
+- Price 100 caused demand collapse in Q13 as well.
+- The demand cliff between 98 and 99 is real and catastrophic.
+
+**Rule:** Set price at exactly 98 every quarter. No exceptions.
+
+### Production — Conservative Base with Aggressive Upside Trigger
+The biggest profit destroyer across the simulation has been overproduction creating inventory. Q23 produced 3.1B when demand was only 2.75B, creating 284M in inventory and a -18.0B loss. Meanwhile, Q24 produced only 2.5B when demand was 3.46B, leaving 682M in unmet demand but still earning +34.0B because zero inventory costs were avoided.
+
+**Key insight:** The asymmetry is severe. Producing 500M too many costs ~46B in wasted production + holding + 3% loss. Producing 500M too few costs only ~2.5B in lost margin. Therefore, err on the side of underproduction.
+
+**New production rules:**
+- **Base production: 2,600,000,000 baskets.** This is below the minimum observed demand at price 98 (2.52B in Q13, but that was at price 100; at price 98 the minimum is ~2.75B). Producing 2.6B ensures we sell everything produced even in the weakest demand quarters.
+- **If last quarter's demand exceeded 3.2B:** produce 3,000,000,000 (aggressive capture of strong demand).
+- **If last quarter's demand exceeded 3.5B:** produce 3,100,000,000 (near full capacity, since demand clearly exceeds capacity).
+- **If last quarter's demand was below 2.6B:** produce 2,300,000,000 (very conservative, matching weak demand).
+- **If inventory is above 50M at quarter start:** reduce production by 300M below the base rule until inventory drops below 25M.
+- **If inventory is above 200M at quarter start:** produce 2,000,000,000 immediately regardless of other rules.
+- **Never produce above 3,102,549,447 (capacity).**
+
+**Why 2.6B base instead of 2.8B or 3.0B:**
+- At 2.6B production, marginal cost is 88.39 + 5.00 × 2.6/3.1 = 92.59 VND, yielding 5.41 VND margin per basket × 2.6B = 14.1B gross margin before fixed costs.
+- At 3.0B production, marginal cost is 88.39 + 5.00 × 3.0/3.1 = 93.23 VND, yielding 4.77 VND margin per basket × 3.0B = 14.3B gross margin.
+- The margin difference is only 0.2B, but the risk of 3.0B production when demand drops to 2.75B creates 250M+ in unsold inventory costing 23B+ in losses.
+- The 2.6B base guarantees positive profit in every demand scenario observed at price 98.
+
+**Why the 3.2B trigger for 3.0B production:**
+- Q21 demand was 3.64B → producing 3.0B was correct (sold all, 637M unmet).
+- Q22 demand was 3.27B → producing 3.1B was correct (sold all, 167M unmet).
+- Q23 demand was 2.75B → producing 3.1B was catastrophic (-18B).
+- Setting the trigger at 3.2B means we only produce 3.0B when demand has been demonstrably strong (>3.2B), reducing the risk of Q23-style collapses.
+- If demand is 3.0-3.2B, we produce 2.6B and leave some unmet demand, but we avoid the catastrophic downside.
+
+### Marketing — 1.0B Fixed
+Marketing spend has zero demonstrable impact on demand at price 98:
+- Q17: marketing 9.07B → demand 2.95B, profit +1.9B.
+- Q20: marketing 2.5B → demand 3.14B, profit +30.6B.
+- Q21: marketing 1.0B → demand 3.64B, profit +9.5B.
+- Q24: marketing 1.0B → demand 3.46B, profit +34.0B.
+
+Demand is driven entirely by price (98 vs competitors' 99-100), not marketing. Every 1B in marketing is 1B less profit.
+
+**Rule:** Set marketing to 1,000,000,000 VND every quarter. No exceptions.
+
+### Inventory Management — Zero-Tolerance Policy
+Inventory is the single largest threat to profit. Holding costs (0.442 VND/basket/quarter) plus 3% loss per quarter plus the original production cost of unsold baskets compound rapidly.
+
+**Rules:**
+- **Target inventory: 0 at all times.**
+- If inventory > 50M at quarter start → reduce production by 300M below whatever the base rule says.
+- If inventory > 200M at quarter start → produce only 2.0B regardless of demand signals.
+- If inventory = 0 and demand > production → increase production to 3.0B next quarter (if demand > 3.2B) or 2.8B (if demand 3.0-3.2B).
+
+### What to Avoid
+- Do NOT price above 98. The demand cliff at 99 is confirmed.
+- Do NOT produce at full capacity unless last quarter's demand exceeded 3.5B.
+- Do NOT produce 3.0B unless last quarter's demand exceeded 3.2B.
+- Do NOT spend marketing above 1.0B. Evidence shows zero demand impact.
+- Do NOT let inventory exceed 50M. If it does, cut production aggressively.
+
+### Monitoring
+Each quarter, check:
+1. **Did we sell all production?** If yes and demand > production by >200M → consider raising production next quarter.
+2. **Did inventory grow?** If yes → reduce production by 300M next quarter.
+3. **What is demand at price 98?** Track the range. If demand < 2.6B for two consecutive quarters → produce 2.3B and consider if structural shift occurred.
+4. **Is profit positive?** With 2.6B production, 1.0B marketing, and zero inventory, profit should be ~15-20B in normal demand quarters. If profit < 10B → check for inventory buildup or demand collapse.
+5. **Competitor pricing:** If multiple firms drop below 97, our advantage shrinks — but do NOT lower price preemptively. Wait for demand to actually drop below 2.5B before considering 97.

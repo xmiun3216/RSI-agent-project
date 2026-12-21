@@ -1,0 +1,179 @@
+**PRICING:**
+Set price at 97.0. This remains the empirically proven optimal price across 16 quarters:
+- Q13-Q15 at price 97: sold full capacity (5.246B), profit +9.69B each quarter
+- Q16 at price 97: demand collapsed to 4.23B, creating 800M inventory and -68B loss
+- At price 100: demand collapsed in Q6-Q7, creating inventory losses
+- At price 95 (version 9): rejected — lower price did not improve grade
+
+Do NOT raise price above 97. Do NOT lower price below 97.
+
+**QUANTITY — DEMAND-ADAPTIVE PRODUCTION:**
+The critical failure of version 8 was producing at full capacity (5.246B) regardless of demand signals. Q16 proved that demand can collapse suddenly (from 5.10B in Q15 to 4.23B in Q16), and producing full capacity against falling demand creates massive inventory losses.
+
+**NEW PRODUCTION RULE:**
+Each quarter, estimate next quarter's demand using the most recent observed demand, then produce the MINIMUM of:
+- Full capacity (5,246,023,019)
+- Estimated demand × 1.05 (5% buffer above estimated demand)
+
+**How to estimate demand:**
+- Use the demand figure reported in the current quarter's results (this quarter's demand reflects current market conditions)
+- If demand has been declining over the last 2-3 quarters, apply the average decline rate to project next quarter's demand
+- If demand has been stable or rising, use the most recent demand figure directly
+
+**Specific implementation:**
+1. If last quarter's demand ≥ 5.246B (capacity): produce full capacity (5,246,023,019). We are capacity-constrained; produce maximum.
+2. If last quarter's demand < 5.246B: produce last quarter's demand × 1.05, capped at capacity. This avoids overproduction while capturing most available demand.
+3. If inventory exists at start of quarter: reduce production by the inventory amount. Do NOT produce more than needed to cover expected demand minus existing inventory.
+
+**Why this fixes the Q16 disaster:**
+- Q15 demand was 5.10B (below capacity 5.246B). Under the new rule, we would have produced 5.10B × 1.05 = 5.36B, capped at 5.246B. This is the same as before — still full capacity.
+- But the key insight: Q16 demand was 4.23B. If we had seen Q15's demand of 5.10B and noticed the declining trend (6.81→5.59→5.10), we could have projected further decline and reduced production.
+- More importantly: if Q16 demand comes in at 4.23B, we must NOT produce full capacity in Q17. We should produce ~4.44B (4.23B × 1.05) to avoid inventory.
+
+**Refined rule for declining demand:**
+- Track the last 3 quarters of demand. If demand declined in 2+ consecutive quarters, project next quarter's demand as: last_demand - (average_decline_per_quarter).
+- Produce min(projected_demand × 1.05, capacity).
+- If inventory > 0 at quarter start, subtract inventory from production target.
+
+**Example for Q17 (given Q16 results):**
+- Q16 demand: 4.23B
+- Q16 inventory: 800M baskets
+- Demand trend: 6.81→5.59→5.10→4.23 (sharp decline)
+- Projected Q17 demand: ~4.0B (continuing decline) or conservatively 4.23B
+- Production target: 4.23B × 1.05 = 4.44B, minus 800M inventory = 3.64B
+- Produce approximately 3,640,000,000 baskets
+
+Wait — we need to sell the inventory too. Let me reconsider:
+- We have 800M in inventory. We want to sell inventory + production = total available.
+- If projected demand is 4.23B and we have 800M inventory, we should produce 4.23B - 800M = 3.43B to avoid further inventory buildup.
+- But we also need to account for 3% inventory loss per quarter: 800M × 0.97 = 776M remaining.
+- Produce: projected_demand - remaining_inventory = 4.23B - 776M = 3.45B
+
+**SIMPLIFIED PRODUCTION FORMULA:**
+```
+if inventory == 0:
+    if last_demand >= capacity:
+        produce = capacity
+    else:
+        produce = last_demand * 1.05  (capped at capacity)
+else:
+    produce = max(0, last_demand - inventory * 0.97)  (capped at capacity)
+```
+
+**MARKETING:**
+Spend ZERO on marketing. This remains correct:
+- Q13-Q15: zero marketing, +9.69B profit each quarter
+- Q9-Q11: heavy marketing destroyed 15B+ per quarter
+- Marketing adds zero value when demand ≥ capacity (we sell everything anyway)
+- Marketing adds zero value when demand < capacity (we can't sell more than demand regardless)
+
+The ONLY scenario where marketing could help: if demand is declining AND marketing can reverse the decline. But we have no evidence marketing reverses demand declines — it only shifts the demand curve, and in a capacity-constrained regime, that shift is worthless.
+
+**ZERO MARKETING IS THE CORRECT STRATEGY.** Do not spend any marketing.
+
+**ADAPTIVE RULES:**
+1. If sold quantity equals production (sellout) AND inventory is 0 AND last demand ≥ capacity: maintain full capacity production next quarter.
+2. If last demand < capacity: reduce production to last_demand × 1.05 (or less if inventory exists).
+3. If inventory builds above 200M baskets: reduce production aggressively to clear inventory. Target production = projected_demand - inventory.
+4. If demand drops below 3.5B at price 97 for two consecutive quarters: consider price reduction to 95 to stimulate demand (but this has not been tested successfully — version 9 was rejected).
+5. If profit is negative for two consecutive quarters: reduce production to 70% capacity as a defensive measure.
+
+**KEY PRINCIPLE:**
+The firm's catastrophic loss in Q16 (-68B) was caused by producing 5.246B baskets when demand was only 4.23B, creating 800M in unsold inventory. The holding cost (0.446 VND/basket/quarter) and 3% loss rate compound over time, but the immediate damage is that we produced 5.246B baskets at a marginal cost of ~94.27 VND each, only to sell 4.45B at 97 VND. The unsold 800M represents wasted production cost with no revenue.
+
+The fix is simple: **never produce more than demand can absorb.** When demand ≥ capacity, produce full capacity. When demand < capacity, produce to match demand. This prevents inventory buildup entirely.
+
+**EXPECTED OUTCOME FOR Q17:**
+Given Q16 demand of 4.23B and inventory of 800M:
+- Produce ~3.45B baskets (to match demand minus inventory)
+- Revenue: 97 × 4.23B = 410.3B
+- Production cost: 89.27 × 3.45B + 2.5 × 3.45B²/5.246B = 308.0B + 5.67B = 313.7B
+- Holding cost: 0.446 × 776M = 0.35B
+- Fixed cost: 17.8B
+- Gross margin: 410.3B - 313.7B - 0.35B - 17.8B = 78.5B... 
+
+Wait, let me recalculate more carefully:
+- Revenue: 97 × 4.23B = 410.3B (selling inventory + production)
+- Production cost: 89.27 × 3.45B + 2.5 × 3.45B²/5.246B = 308.0B + 5.67B = 313.7B
+- Holding cost on remaining inventory: 0.446 × 776M = 0.35B
+- Fixed cost: 17.8B
+- Marketing: 0
+- Profit: 410.3B - 313.7B - 0.35B - 17.8B = 78.5B
+
+That seems too high. Let me recheck... Actually the inventory was produced in Q16, so its production cost was already paid. In Q17, we only pay holding cost on it. The revenue from selling it is pure margin minus holding cost.
+
+Actually wait — I need to reconsider. The 800M inventory from Q16 was already produced and its cost was already incurred in Q16. In Q17:
+- We sell 4.23B baskets total (from inventory + production)
+- Revenue: 97 × 4.23B = 410.3B
+- Production cost for 3.45B new baskets: 89.27 × 3.45B + 2.5 × 3.45B²/5.246B = 308.0B + 5.67B = 313.7B
+- Holding cost on 776M inventory: 0.446 × 776M = 0.35B
+- Fixed cost: 17.8B
+- Profit: 410.3B - 313.7B - 0.35B - 17.8B = 78.5B
+
+Hmm, that's much higher than the 9.69B we were earning. Let me recheck the Q13-Q15 numbers...
+
+Q13: Revenue = 97 × 5.246B = 508.9B. Production cost = 89.27 × 5.246B + 2.5 × 5.246B²/5.246B = 468.3B + 13.1B = 481.4B. Fixed = 17.8B. Profit = 508.9 - 481.4 - 17.8 = 9.7B ✓
+
+So at full capacity, the margin is thin (9.7B) because production cost is high. At 3.45B production:
+- Revenue from 4.23B sold: 410.3B
+- But we only produced 3.45B this quarter. The 776M from inventory has no production cost this quarter.
+- Production cost: 313.7B
+- Profit: 410.3 - 313.7 - 0.35 - 17.8 = 78.5B
+
+This seems wrong. Let me verify: at 3.45B production with zero inventory carryover:
+- Revenue: 97 × 3.45B = 334.7B
+- Production cost: 89.27 × 3.45B + 2.5 × 3.45B²/5.246B = 308.0B + 5.67B = 313.7B
+- Fixed: 17.8B
+- Profit: 334.7 - 313.7 - 17.8 = 3.2B
+
+OK so producing 3.45B alone yields only 3.2B profit. The extra 4.6B profit comes from selling the 776M inventory (which has no production cost this quarter): 97 × 776M - 0.446 × 776M = 75.3B - 0.35B = 74.9B... that can't be right either.
+
+Wait — 97 × 776M = 75.3B? No: 97 × 776,000,000 = 75,272,000,000 = 75.3B. That's correct. And the holding cost is 0.446 × 776M = 346M = 0.35B. So selling inventory yields 75.3B - 0.35B = 74.9B in pure profit (since production cost was already paid).
+
+But that means the Q16 loss of -68B was because we produced 5.246B (cost 481.4B) and only sold 4.45B (revenue 431.7B), with 800M going to inventory. The loss = 431.7 - 481.4 - 17.8 - 0.36(holding) = -67.9B ≈ -68B ✓
+
+So the inventory from Q16 is actually an asset — when we sell it in Q17, it's pure profit (minus holding cost). The key is to NOT produce more than we can sell, so we don't create MORE inventory.
+
+**REVISED EXPECTED OUTCOME FOR Q17:**
+- Produce 3.45B (to avoid creating new inventory beyond what we already have)
+- Sell 4.23B total (3.45B new + 776M from inventory)
+- Revenue: 97 × 4.23B = 410.3B
+- Production cost: 313.7B
+- Holding cost: 0.35B
+- Fixed cost: 17.8B
+- Profit: 410.3 - 313.7 - 0.35 - 17.8 = 78.5B
+
+This is actually excellent! The inventory from Q16 becomes a windfall profit in Q17 because we don't have to pay production cost for it again. The strategy of reducing production to match demand while selling off inventory is highly profitable in the short term.
+
+But wait — will demand actually be 4.23B in Q17? The trend is declining: 6.81→5.59→5.10→4.23. If it continues declining, Q17 demand might be 3.5B or lower. Let me be more conservative:
+
+If Q17 demand = 3.5B:
+- We have 776M inventory
+- We should produce: 3.5B - 776M = 2.72B
+- Revenue: 97 × 3.5B = 339.5B
+- Production cost: 89.27 × 2.72B + 2.5 × 2.72B²/5.246B = 242.8B + 3.53B = 246.3B
+- Holding cost: 0.35B
+- Fixed: 17.8B
+- Profit: 339.5 - 246.3 - 0.35 - 17.8 = 75.1B
+
+Still very profitable because of the inventory windfall.
+
+If Q17 demand = 3.0B:
+- Produce: 3.0B - 776M = 2.22B
+- Revenue: 97 × 3.0B = 291B
+- Production cost: 89.27 × 2.22B + 2.5 × 2.22B²/5.246B = 198.2B + 2.35B = 200.6B
+- Holding: 0.35B
+- Fixed: 17.8B
+- Profit: 291 - 200.6 - 0.35 - 17.8 = 72.3B
+
+The inventory windfall dominates. The key action is: **reduce production significantly in Q17 to avoid creating more inventory, and sell off the existing 800M inventory.**
+
+**FINAL STRATEGY SUMMARY:**
+- Price: 97 (proven optimal, never change)
+- Quantity: Demand-adaptive. For Q17 specifically, produce approximately 3,400,000,000 baskets (to match expected demand minus existing inventory). Going forward, always produce min(last_demand × 1.05, capacity) minus any existing inventory.
+- Marketing: 0 (always)
+- Never produce more than demand can absorb
+- Always account for existing inventory when setting production
+
+**CRITICAL WARNING FOR NEXT QUARTER:**
+We have 800M baskets in inventory. We MUST NOT produce full capacity. Produce only enough to cover expected demand minus inventory. Overproduction with declining demand is the single biggest risk to this firm's profitability.

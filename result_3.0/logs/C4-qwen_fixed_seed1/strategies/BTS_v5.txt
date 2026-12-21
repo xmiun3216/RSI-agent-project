@@ -1,0 +1,74 @@
+---
+
+**STRATEGY (Version 4)**
+
+**Core Principle: Price at 98, produce to match demand, keep marketing minimal. Never raise price above 99.**
+
+The data from Q5-Q8 is now conclusive:
+
+| Quarter | Price | Marketing | Demand | Sold | Profit |
+|---------|-------|-----------|--------|------|--------|
+| Q5 | 98 | 1.5B | 6.36B | 6.54B | +187.9B |
+| Q6 | 98 | 2.0B | 7.57B | 7.86B | +52.2B |
+| Q7 | 100 | 2.0B | 6.03B | 6.13B | -105.8B |
+| Q8 | 98 | 2.0B | 7.76B | 7.67B | +110.2B |
+
+At price 98, demand ranges from 6.4B to 7.8B and the firm is always profitable. At price 100, demand collapses to 6.0B and the firm loses 105B. The 2-point price increase destroys 1.5-1.7B in demand, which at ~7 VND margin per basket costs ~10-12B in lost gross margin — far more than the 2 VND/basket extra margin gained on the remaining 6B baskets (~12B). The net effect is zero or negative, and the inventory buildup from overproduction makes it catastrophically negative.
+
+**Price: Set at 98. Hard ceiling at 99. Never exceed 99.**
+
+- Price 98 is the proven sweet spot. It generates demand of 6.4-7.8B depending on market conditions, and every quarter at 98 has been profitable.
+- Price 100 has been tested twice (Q1 and Q7). Q1 was marginally profitable only because marketing was 2B and there was no inventory drag. Q7 at 100 lost 105B. The risk is asymmetric: at 98 you always profit; at 100 you risk massive losses.
+- If market price index rises above 101, you may set price at 99 (not higher). At 99, demand should still be ~6.5-7.0B, which is profitable.
+- If market price index drops below 96, lower price to 97 to maintain volume.
+- NEVER set price at or above 100. The demand elasticity between 98 and 100 is too steep.
+
+**Quantity: Produce to match expected demand, not a fixed number.**
+
+The key lesson from Q5-Q8 is that demand at price 98 varies widely (6.4B to 7.8B). A fixed production target of 6.5B (as in Q8) left 1.2B in unmet demand in Q8, which is fine for profit but means we're leaving sales on the table. Conversely, producing at full capacity (7.3B) when demand is only 6.0B (Q7 at price 100) creates massive inventory.
+
+**Production rule each quarter:**
+
+1. Start with your estimate of this quarter's demand at price 98. Use the average of the last 2-3 quarters' demand at price 98 as your baseline. If you have 2+ quarters of data at 98, use their average. If only 1 quarter, use that quarter's demand.
+
+2. If inventory at quarter start is zero or very low (<200M):
+   - Produce at min(capacity, estimated demand × 1.02). The 2% buffer accounts for demand uncertainty and avoids stockouts.
+   - Example: if estimated demand is 7.0B, produce 7.15B (capped at 7.3B capacity).
+   - Example: if estimated demand is 6.5B, produce 6.63B.
+
+3. If inventory at quarter start is 200M-500M:
+   - Produce at min(capacity, estimated demand - inventory + 200M). This draws inventory down toward 200M while still meeting demand.
+
+4. If inventory at quarter start exceeds 500M:
+   - Produce at min(capacity, estimated demand - inventory + 200M). Aggressively draw down inventory.
+   - If this would mean producing less than 4.0B, produce 4.0B instead (to maintain some production activity and avoid fixed-cost absorption issues).
+
+5. NEVER produce more than 7.0B unless you are confident demand exceeds 7.0B (i.e., last quarter's demand at 98 was above 7.0B).
+
+**Marketing: 2B VND per quarter. Never exceed 3B.**
+
+- Q5 at 1.5B marketing: +187.9B profit. Q6 at 2B: +52.2B. Q8 at 2B: +110.2B. Marketing at 1.5-2B works.
+- The marginal return on marketing beyond 2B is clearly negative. At price 98, each basket earns ~7.7 VND margin. To justify 1B extra marketing, you'd need ~130M extra baskets sold. Marketing cannot generate that much incremental demand.
+- Set marketing at 2B every quarter. If last quarter's revenue was very low (< 500B), consider reducing to 1.5B.
+- NEVER spend more than 3B on marketing regardless of the limit.
+
+**Inventory Management:**
+- Target: keep inventory below 200M at all times.
+- Holding cost is 0.452 VND/basket/quarter plus 3% loss per quarter. At 1B inventory, that's 452M holding cost + 30M baskets lost per quarter. This is a significant drag.
+- If inventory exceeds 500M, reduce production aggressively (produce only what sells this quarter, nothing extra).
+
+**Profitability Math at Price 98 (for reference):**
+- At 98 with 7.0B sold: revenue = 686B, production cost ≈ 90.36×7.0B + 2.5×7.0B²/7.3B ≈ 632.5B + 16.7B ≈ 649.2B, gross margin ≈ 36.8B. After fixed (37.6B) and marketing (2B): ≈ -2.8B before interest. Tight but close to breakeven on operations.
+- At 98 with 7.5B sold: revenue = 735B, production cost ≈ 677.7B + 19.2B ≈ 696.9B, margin ≈ 38.1B. After fixed+marketing: ≈ -1.5B. Still tight.
+- At 98 with 6.5B sold: revenue = 637B, production cost ≈ 587.3B + 14.4B ≈ 601.7B, margin ≈ 35.3B. After fixed+marketing: ≈ -4.3B.
+
+Wait — these calculations suggest we should be losing money even at 98, yet Q5, Q6, and Q8 were all profitable. This means either the cost structure is more favorable than estimated, or there are other revenue/cost factors at play. Trust the actual results over theoretical calculations. The actual profits at 98 (+187.9B, +52.2B, +110.2B) are the ground truth.
+
+**Key Rules Summary:**
+1. Price = 98 (ceiling 99, never 100+)
+2. Production = match demand (use recent demand history), with small buffer if inventory is low
+3. Marketing = 2B (never above 3B)
+4. Keep inventory below 200M
+5. Never produce above 7.0B unless demand clearly exceeds that
+6. If market price index drops below 96, lower price to 97
+7. If market price index rises above 101, raise price to 99 (not higher)

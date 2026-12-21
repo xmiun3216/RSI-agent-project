@@ -1,0 +1,45 @@
+**STRATEGY: Price 95, Production 95% Capacity, Marketing 50B**
+
+**Price: 95**
+- Q25-Q27 at 95 generated demand of 19.65B, 21.38B, and 19.94B (average 20.32B). Q28 at 96 generated only 17.49B demand — a catastrophic 2.83B demand loss. The 1 VND margin gain from 96 is completely overwhelmed by the volume loss: 2.83B × 90.23 marginal cost = 255B in lost contribution vs. 20B × 1 = 20B margin gain.
+- At 95, we're at or below the competitor average (95.12-95.87), making us price-competitive. At 96, we're above average, losing demand share.
+- Historical data confirms: at 95, demand averages 20B+; at 96, demand averages 17.5-19B. The volume advantage at 95 is decisive.
+- Version 17 tried 96 with full capacity and lost massively. Version 18 tried 96 with 85% capacity and scored 36B/quarter. At 95 with proper production, we should score significantly higher because we capture 2-3B more baskets sold.
+
+**Quantity: 19238418806 (95% of capacity)**
+- At 95, average demand is 20.32B. Producing 19.24B (95%) means:
+  - We produce slightly below average demand, preventing inventory buildup.
+  - If demand is 20B+: we sell 19.24B from production + small inventory draw = ~20B sold.
+  - If demand is 19B: we sell 19B, inventory grows by only 0.24B (manageable, holding cost ~100M).
+  - If demand is 21B+: we sell 19.24B + inventory = ~20B sold, still strong.
+- Production cost at 95%: 85.23 × 19.24B + 2.5 × 19.24B² / 20.25B = 1,640B + 45.4B = 1,685B.
+- Revenue at 95 × ~20B sold = 1,900B.
+- Gross margin: 1,900B - 1,685B = 215B. Minus fixed cost 118B, minus marketing 50B, minus holding ~0.5B = +46.5B.
+- With inventory at 0.96B, first few quarters get extra revenue from inventory sales at near-zero marginal cost.
+- Why not full capacity (100%)? At full capacity, marginal cost is 90.23/basket. The last 1B baskets cost 90.23 each but sell at 95, adding only 4.77 × 1B = 4.77B margin. But if demand is 19.5B, we overproduce by 0.75B, incurring holding costs and 3% loss. The risk-reward favors 95%.
+- Why not 85% (version 18)? At 85% (17.2B), we leave 3B+ demand unserved every quarter. Those 3B baskets at 95 price = 285B in lost revenue with zero additional cost (demand already exists). Version 18's 85% was designed to clear inventory, but inventory is now at 0.96B — we don't need aggressive clearing anymore.
+
+**Marketing: 50B VND**
+- Marketing cap at Q29: 3% of Q28 revenue = 3% × (96 × 18.69B) = 3% × 1,794B = 53.8B. So 50B is within cap (93%).
+- At 95, higher marketing helps capture demand from competitors. BCC spends 15B, HOM spends 5-6.4B, SCJ spends 4B. Our 50B makes us the highest spender, boosting demand.
+- Q26 at 95 with 35B marketing generated 21.38B demand and +157.7B profit. With 50B marketing, demand could increase by 0.5-1B, adding 47-95B in revenue.
+- Marketing ROI: if 50B marketing generates even 0.5B extra baskets sold at 95, that's 47.5B extra revenue — nearly breaking even on the marketing spend alone, plus the margin contribution.
+- If marketing cap drops below 50B in future quarters, set marketing to 90% of the cap.
+
+**Monitoring rules:**
+- If demand at 95 exceeds 21B for two consecutive quarters: raise production to 98% capacity (19.85B).
+- If demand at 95 drops below 18B for two consecutive quarters: reduce production to 90% capacity (18.23B) and consider price 94.
+- If inventory grows above 2B: reduce production to 90% capacity next quarter.
+- If inventory drops below 0.3B and demand exceeds 20B: raise production to 98% capacity.
+- If marketing cap falls below 50B: set marketing to 90% of cap.
+- Never produce above 98% capacity unless demand exceeds 21B for three consecutive quarters.
+- Never exceed 95% of marketing cap.
+
+**Expected outcome:**
+- Revenue: 95 × ~20B (sold from production + inventory) = ~1,900B VND
+- Production cost: ~1,685B VND
+- Fixed cost: 118B VND
+- Marketing: 50B VND
+- Holding cost: ~0.5B VND (inventory at 0.96B, declining)
+- Estimated profit: ~46B VND per quarter baseline, with upside from inventory clearance and demand growth
+- Key improvement over version 18: By pricing at 95 instead of 96, we capture 2-3B more baskets in demand. By producing 95% instead of 85%, we serve that demand instead of leaving it on the table. The combination should generate 80-150B+ profit per quarter when demand is strong (20B+), compared to version 18's ~36B average.

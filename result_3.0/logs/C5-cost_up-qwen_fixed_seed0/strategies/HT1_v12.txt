@@ -1,0 +1,45 @@
+## STRATEGY (Version 10)
+
+### Pricing Rule
+
+Set price at **97** as default.
+
+Evidence: Q16 at price 97 sold 19.66B baskets with demand 18.88B — strong volume. At price 98, demand ranges 15.7B–19.8B (volatile). Price 97 captures more demand on average because competitors price at 93–98 (avg ~96), making 97 more competitive than 98. The 1-point margin sacrifice (~17B VND) is offset by selling 2–3B more baskets at ~8 VND margin each.
+
+**Adjustment:** If market price index drops below 95, use 96. If above 99, use 98. Never below 95 or above 99.
+
+### Production Rule — 3-Quarter Demand Average, 85% Cap
+
+1. Calculate the average of the last 3 quarters' demand figures.
+2. Produce that average, capped at **85% of capacity** (17.2B baskets).
+3. Subtract any existing inventory from the production target.
+4. If inventory > 1.5B, cut production to 12B to clear stock.
+
+**Why 85% cap?** At 85% capacity, marginal cost = 85.23 + 5.00 × 0.85 = 89.48 VND. At price 97, margin = 7.52 VND/basket — still profitable. The cap prevents the catastrophic overproduction that caused -293B in Q13.
+
+**Why 3-quarter average?** Single-quarter demand swings ±20% (15.7B to 19.8B). A 3-quarter average smooths this, reducing both overproduction and underproduction risk.
+
+### Marketing Rule
+
+Spend **6,000,000,000 VND** per quarter. This is well within the 3% limit and sufficient given competitive pricing at 97.
+
+### Inventory Management
+
+- Always subtract inventory from production target.
+- If ending inventory would exceed 1B, reduce next quarter's production by 2B additional.
+- Holding cost + spoilage = ~3.4 VND/basket/quarter — pure loss.
+
+### Quarterly Decision Protocol
+
+1. **Price:** Default 97. Adjust ±1 based on market index (see Pricing Rule).
+2. **Production:** Average last 3 quarters' demand, cap at 17.2B, subtract inventory.
+3. **Marketing:** 6B.
+4. **Floor:** If production target < 12B, produce 12B minimum.
+
+### What NOT to Do
+
+- Do NOT produce above 17.2B — demand volatility makes this a losing bet.
+- Do NOT price at 98 — it's too high relative to competitors (avg 96), causing demand crashes.
+- Do NOT price below 95 — margin too thin.
+- Do NOT use single-quarter demand for production — it swings too much.
+- Do NOT let inventory exceed 1.5B without cutting production.

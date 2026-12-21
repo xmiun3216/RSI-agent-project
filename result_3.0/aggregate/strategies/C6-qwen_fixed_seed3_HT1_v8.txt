@@ -1,0 +1,25 @@
+**Price:** Set price at 98. Rationale: Q8 at price 98 yielded 19.8B demand and 412B profit — the best quarter in the simulation. Q10 at 98 yielded 17.5B demand and 313B profit. Q11 at 97 yielded 18.1B demand and 84B profit. Q9 and Q12 at 98 yielded ~15.5B demand and large losses (-120B, -244B) — but those losses were caused by overproduction and inventory buildup, not by the price itself. The demand at 98 ranges from 15.5B to 19.8B depending on market conditions, but the margin at 98 (~12.77 VND/basket at moderate production) is superior to 97 (~11.77) or 96 (~10.77). Price 98 remains optimal.
+
+**Quantity:** Produce at the MINIMUM of: (a) capacity K, and (b) estimated demand minus current inventory. This is the critical change. The losses in Q9 and Q12 were caused by producing 17.75B and 19.1B respectively while demand was only 15.5B, creating 4.3B in unsold inventory that cost holding fees and 3% spoilage. The rule:
+
+- Estimate demand based on recent quarters at price 98. Use the average of the last 2 quarters' demand at price 98 as the baseline estimate. If only one quarter at 98 is available, use that.
+- If inventory is 0: produce at min(K, estimated demand). Do NOT produce above estimated demand.
+- If inventory is 1-2B: produce at min(K, estimated demand - inventory). This draws down inventory gradually.
+- If inventory is 2-4B: produce at min(K, estimated demand - inventory). This draws down inventory faster.
+- If inventory exceeds 4B: produce at min(K, estimated demand × 0.85). Aggressively draw down.
+- Never produce more than estimated demand. Overproduction is the single largest source of losses.
+- Floor: never produce below 50% of capacity (10.1B) unless inventory exceeds 8B.
+
+**Rationale for quantity rule:** In Q10, producing 15B against 17.5B demand yielded 313B profit with only 1.47B inventory. In Q12, producing 19.1B against 15.5B demand yielded -244B loss with 4.38B inventory. The difference is entirely explained by production discipline. Producing slightly below demand (leaving some unmet demand) is far better than producing above demand (creating inventory costs). Unmet demand means lost revenue but no holding costs or spoilage. Excess inventory means paying to store product that loses 3% per quarter.
+
+**Marketing:** Set marketing to 0. Rationale: Marketing has not been tested and the 3% cap limits spending. With demand already volatile (15.5B-19.8B at price 98), adding marketing spend introduces uncertainty. Keep at 0 unless demand drops below 14B for two consecutive quarters at price 98, at which point test 1% of revenue cap.
+
+**Adjustment rules:**
+- If demand at 98 drops below 14B (below 70% of capacity), reduce price to 96 next quarter.
+- If demand at 98 exceeds 19B and inventory is 0, consider testing price at 99 next quarter.
+- If inventory builds above 3B at price 98, reduce price to 96 to stimulate demand AND cut production further.
+- Never set price above 99. The demand cliff above 98-100 is too costly.
+- Never set price below 94 unless demand collapses below 13B, which would indicate a severe market shift.
+- Monitor market price index: if it drops below 96, our price at 98 becomes relatively expensive — consider reducing to 96.
+
+**Key principle:** The biggest threat to profit is not pricing — it is overproduction. At price 98, demand fluctuates between 15.5B and 19.8B. Producing above actual demand creates inventory that costs 0.426 VND/basket/quarter to hold plus 3% spoilage, turning profitable quarters into massive losses. The production rule must be conservative: it is better to leave some demand unmet than to create excess inventory. When in doubt, produce less.

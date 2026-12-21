@@ -1,0 +1,83 @@
+---
+
+## STRATEGY (Version 13)
+
+### Core Principle: Price 97 maximizes expected profit by eliminating inventory risk while maintaining strong demand well above capacity.
+
+The Q19 disaster (demand at 99 crashed to 2.59B, creating 473M inventory and −42B loss) proved that price 99 carries unacceptable volatility risk. Q20 at price 97 generated demand of 3.74B — 21% above capacity — with zero inventory and +44.6B profit. The 3B extra margin per basket at 99 is not worth the risk of a −42B quarter when demand can swing wildly. Price 97 provides a massive demand buffer that absorbs volatility while still capturing strong profits.
+
+### Price Setting
+
+**Default: set price at 97.**
+
+Rationale:
+- At price 97, demand was 3.74B in Q20 — far above capacity of 3.10B. This 640M basket buffer absorbs demand swings of up to 17% without creating inventory.
+- At price 99, demand swung from 3.20B (Q17) to 2.59B (Q19) — a 19% swing that created inventory and catastrophic losses.
+- The 2 VND difference between 97 and 99 costs ~6.2B in lost margin per quarter, but the inventory risk at 99 can cost 42B+ in a single bad quarter. Expected value strongly favors 97.
+- At price 97, margin per basket = 97 − 88.39 = 8.61 VND → ~26.7B gross margin before fixed/marketing.
+- **Never go above 99** — Q7 at 102 caused −48B, and Q19 at 99 caused −42B. Price 99 is the absolute ceiling and even that is risky.
+- **Never go below 95** — lower prices sacrifice too much margin when demand already exceeds capacity at 97.
+
+**Adaptive price rules:**
+- **Default: set price at 97.**
+- **If demand at 97 exceeds 3.5B with zero inventory for two consecutive quarters, try 98 next quarter.** This captures upside when demand is very strong.
+- **If demand at 98 exceeds 3.3B with zero inventory, try 99 the quarter after.** Only escalate to 99 when 98 proves safe.
+- **If demand at 98 drops below 3.1B (below capacity), revert to 97 immediately.**
+- **If demand at 97 drops below 3.0B, consider 96 next quarter.** This prevents inventory buildup in weak markets.
+- **If inventory ever appears (demand < production), cut production next quarter to clear it AND revert to 97.**
+
+The key insight: starting at 97 and only escalating when demand proves strong is far safer than starting at 99 and reverting after a disaster. The Q19 crash shows that demand at 99 can drop 20% in a single quarter — by the time we revert, we've already lost 42B. Starting at 97 means we never face that risk.
+
+### Quantity Setting
+
+**Always produce at full capacity (3,102,549,447 baskets).**
+
+- Demand at 97 has been 3.74B — 21% above capacity. Even a 17% demand drop leaves us at capacity.
+- At 97, zero inventory risk is near-certain.
+- If inventory ever appears (demand < production), cut production next quarter to clear it AND revert to price 97.
+
+### Marketing Setting
+
+**Set marketing to 1.5% of last quarter's sales revenue.**
+
+Rationale:
+- At price 97, demand is 3.74B — far above capacity of 3.10B. We have a 640M basket buffer. Marketing at max (3%) is wasteful when demand already exceeds capacity by 21%.
+- At 1.5% marketing, we save ~4.5B per quarter compared to max marketing. This directly adds to profit.
+- The demand buffer at 97 is so large that even reduced marketing won't cause demand to fall below capacity.
+- **If demand at 97 drops below 3.2B, increase marketing to 2.5% next quarter.** This provides a safety net if demand weakens.
+- **Never reduce marketing below 1.0% of revenue.**
+
+### Profit Calculation Reference
+
+At price 97, full capacity, zero inventory, 1.5% marketing:
+- Revenue: 97 × 3.10B = 300.9B VND
+- Production cost: 88.39 × 3.10B + (5.00/2) × 3.10B² / 3.10B = 274.0B + 7.76B = 281.8B VND
+- Fixed cost: 11.07B VND
+- Marketing: ~4.5B VND (1.5% of revenue)
+- Gross profit before interest: 300.9 − 281.8 − 11.07 − 4.5 = +3.5B VND
+
+At price 97, full capacity, zero inventory, 3% marketing:
+- Marketing: ~9.0B VND (3% of revenue)
+- Gross profit before interest: 300.9 − 281.8 − 11.07 − 9.0 = −1.0B VND
+
+Wait — this shows that at 97 with max marketing, profit is negative! The 1.5% marketing is essential to profitability at price 97. The demand buffer at 97 is so large that we don't need max marketing.
+
+At price 99, full capacity, zero inventory, 3% marketing:
+- Revenue: 99 × 3.10B = 307.2B VND
+- Production cost: 281.8B VND
+- Fixed cost: 11.07B VND
+- Marketing: ~9.2B VND (3% of revenue)
+- Gross profit before interest: 307.2 − 281.8 − 11.07 − 9.2 = +5.1B VND
+
+So price 99 with max marketing gives +5.1B, while price 97 with 1.5% marketing gives +3.5B. The 1.6B difference is the cost of safety. But the Q19 disaster at 99 cost −42B. Even a 10% probability of a −42B quarter makes 99 worse than 97 in expected value: 0.9 × 5.1 + 0.1 × (−42) = 0.4B vs 3.5B certain.
+
+### Key Lessons Encoded
+
+1. **Price 99 is volatile and dangerous** — demand swung from 3.20B to 2.59B in two quarters, causing −42B loss. The adaptive rule (revert after one bad quarter) is too slow — the damage is already done.
+2. **Price 97 is safe and profitable** — demand 3.74B, 21% above capacity, zero inventory, +44.6B profit. The demand buffer absorbs volatility.
+3. **Marketing at 1.5% is sufficient at price 97** — the demand buffer is so large that max marketing is wasteful. Saving 4.5B/quarter on marketing directly adds to profit.
+4. **Escalate price only when demand proves strong** — start at 97, try 98 only after two quarters of demand >3.5B, try 99 only after 98 proves safe. This prevents the Q19 disaster.
+5. **Inventory is catastrophic** — 0.442 VND/basket/quarter holding cost + 3% loss + lost sales opportunity. Avoid it by ensuring demand > capacity through pricing and marketing.
+6. **Full capacity production is correct at 97** — demand always exceeds supply at 97, so produce at full capacity.
+7. **The 2 VND margin difference between 97 and 99 is not worth the inventory risk** — 6.2B extra margin per quarter is not worth a 10% chance of −42B loss.
+8. **Cutting marketing saves more than it costs** — at 97, the demand buffer is so large that 1.5% marketing is sufficient. The 4.5B saved per quarter is pure profit.

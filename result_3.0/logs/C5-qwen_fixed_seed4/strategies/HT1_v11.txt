@@ -1,0 +1,17 @@
+STRATEGY:
+
+PRICE: Set price at 97 every quarter. This remains the best-performing price — it generates strong demand while maintaining a reasonable margin. Do not raise to 98+ (demand collapses due to high elasticity) and do not lower to 96 (margin too thin to overcome fixed costs).
+
+QUANTITY: Produce at full capacity (20250967164 baskets) ONLY when the previous quarter's demand was 18B or above. If the previous quarter's demand was below 18B, reduce production to 16B baskets. If the previous quarter's demand was below 15B, reduce production to 14B baskets. Rationale: At full capacity, marginal cost is 90.23 VND/basket. When demand drops sharply (as in Q16 where demand was 13.9B), producing 20.25B creates 6-7B unsold baskets that incur holding costs (0.426 VND/basket/quarter) and 3% loss per quarter, while the marginal revenue from those unsold baskets is zero. By cutting production to match weak demand, we avoid ~3-6B VND in wasted holding costs and inventory losses, while the fixed cost of 118B is paid regardless. The production cost savings (14B fewer baskets × ~87 VND = ~1,218B saved) far exceed any lost sales opportunity since those baskets wouldn't have sold anyway.
+
+MARKETING: Set marketing at 10,000,000,000 VND (10B) per quarter. This is clearly optimal — competitors spend 4-14B and we outperform them. The marginal return on marketing at these levels is positive but modest; 10B captures sufficient demand without wasting capital.
+
+ADAPTIVE RULES:
+- If demand at price 97 with 10B marketing exceeds 20B (capacity), raise price to 98 next quarter.
+- If demand drops below 18B for one quarter, reduce production to 16B next quarter.
+- If demand drops below 15B for one quarter, reduce production to 14B next quarter.
+- If demand recovers to 18B+ after a reduction, return to full capacity production.
+- If profit is positive for 2 consecutive quarters, hold current settings steady.
+- Never exceed 15B marketing unless profit has been positive for 3+ consecutive quarters.
+
+KEY PRINCIPLE: The biggest weakness exposed in Q13-Q16 was producing at full capacity regardless of demand conditions. In Q16, demand collapsed to 13.9B while we produced 20.25B, creating 7.8B in unsold inventory. This caused a -523B loss — the worst quarter ever. The holding costs and 3% inventory loss on 7.8B baskets added ~3-4B in costs, but more critically, the production cost of those unsold baskets (~6B × 87 VND = ~522B) was pure waste. By producing only what we can sell, we convert this waste into savings. The fixed cost of 118B is unavoidable, so the optimal response to weak demand is to cut variable costs (production) rather than trying to force sales through price cuts or marketing increases.

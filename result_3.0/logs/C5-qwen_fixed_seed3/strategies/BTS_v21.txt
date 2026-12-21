@@ -1,0 +1,53 @@
+**STRATEGY (Version 19):**
+
+**Price: 100**
+Price 100 has consistently outperformed lower prices. Q17 at 100 yielded +6.76B; Q25 at 100 yielded +13.07B; Q27 at 100 yielded +93.76B. Competitors at 97-100 do not justify undercutting. The 1.23-point premium over market index is absorbed by demand without volume loss. Set price at 100 every quarter without exception.
+
+**Marketing: 0 VND always.**
+No evidence across 28 quarters that marketing improves profit. HT1 spends 25B/quarter on marketing yet prices at 98 — their strategy differs from ours. We compete on volume and cost discipline, not promotion.
+
+**Quantity: Cycle-based production model**
+
+The demand data from Q13-Q28 reveals a repeating 3-quarter cycle pattern:
+- Q13-Q15: 5.54, 5.51, 6.18 (low, low, HIGH)
+- Q16-Q18: 5.72, 5.72, 6.78 (medium, medium, HIGH)
+- Q19-Q21: 5.59, 7.12, 5.44 (HIGH, HIGH, low)
+- Q22-Q24: 5.25, 6.70, 7.01 (low, HIGH, HIGH)
+- Q25-Q27: 6.83, 5.59, 6.31 (HIGH, low, HIGH)
+- Q28: 5.55 (low)
+
+The pattern: after a quarter with demand above 6.5B, the next quarter demand drops to 5.5-5.6B. This is the single most reliable signal in the data.
+
+**Production rules (apply in order):**
+
+1. **If previous quarter demand exceeded 6.5B:** produce 5.5B this quarter. The cycle guarantees a demand trough follows. Producing above 5.5B after a spike creates catastrophic inventory (Q26: produced 6.8B after Q25 demand of 6.83B, demand crashed to 5.59B, lost 101B).
+
+2. **If previous quarter demand was between 5.5B and 6.5B:** produce 5.7B this quarter. This is the base level that matches average demand in medium quarters.
+
+3. **If previous quarter demand was below 5.5B:** produce 5.5B this quarter. Do not chase recovery — low-demand quarters are followed by either medium or high quarters, but the high quarters can spike unpredictably. Stay conservative.
+
+4. **Inventory override:** If inventory at quarter end exceeds 200M baskets, reduce next quarter production by 500M from whatever rule 1-3 dictates. Never let inventory accumulate beyond 500M.
+
+5. **Hard ceiling: never produce above 6.0B under any circumstance.** The marginal cost at 6.0B is 90.36 + 5.00×6.0/7.31 = 94.46 VND, leaving only 5.54 VND margin at price 100. At 6.5B, margin drops to 4.55 VND. At 7.0B, margin is 3.85 VND. These thin margins cannot absorb demand volatility.
+
+**Why this differs from version 15:**
+Version 15 uses a simple reactive rule: if last demand >6.0B, produce 6.0B. This caused the Q26 disaster — Q25 demand was 6.83B, so the rule triggered 6.0B production, but demand crashed to 5.59B in Q26. The new rule recognizes that demand above 6.5B is a *contrarian signal*: it predicts a trough, not continuation. By producing only 5.5B after spikes, we avoid the inventory trap entirely.
+
+**Why this differs from versions 16-18:**
+Those versions raised production ceilings to 6.3-6.8B to chase high demand. They all lost because demand is mean-reverting, not trending. The 6.0B ceiling is preserved.
+
+**Expected performance at 5.5-5.7B production, price 100, zero marketing:**
+- At 5.5B: revenue 550B, production cost 90.36×5.5 + 2.5×5.5²/7.31 = 497.0 + 10.4 = 507.4B, fixed 37.6B, gross margin 5.0B before interest
+- At 5.7B: revenue 570B, production cost 515.1 + 11.1 = 526.2B, fixed 37.6B, gross margin 6.2B before interest
+- After interest (16.2B): approximately -10 to -11B per quarter in steady state
+- But in high-demand quarters (6.0-6.5B demand), we sell from inventory built or produce 5.7B and capture most demand, generating positive profit
+- The key improvement: we NEVER produce 6.0B+ after a demand spike, avoiding the -101B type losses that destroyed equity in Q26 and Q28
+
+**Quarterly decision checklist:**
+1. Read previous quarter demand.
+2. If demand >6.5B → produce 5.5B.
+3. If demand 5.5-6.5B → produce 5.7B.
+4. If demand <5.5B → produce 5.5B.
+5. If inventory >200M → subtract 500M from step 2-4 result.
+6. Never exceed 6.0B. Never go below 5.0B.
+7. Price: 100. Marketing: 0.

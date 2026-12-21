@@ -1,0 +1,63 @@
+---
+
+STRATEGY:
+
+**Price:**
+Set price at 94 — approximately at the market average (94.62 in Q16). The evidence from Q13-Q16 shows demand is NOT very price-sensitive in the 91-94 range: Q13 at 92 had demand 5.19B, Q16 at 92 had demand 4.82B, while Q15 at 93 had demand 4.25B. The variation is driven by market conditions, not our 1-2 point price changes. At 94, demand should be ~4.0-4.5B. The margin improvement is substantial: at 94 with 4.0B production, MC = 81.26 + 5.00 × 4.0/4.64 = 85.56, giving margin of 8.44 VND/basket vs only 6.44 at price 92. On ~4.5B baskets sold, this adds ~9B VND per quarter.
+
+If market price index drops below 92, lower our price to 2 points below market. If market index exceeds 96, raise our price to 95.
+
+**Quantity:**
+Produce at 4,000,000,000 baskets (86% of capacity). This is the critical balance point:
+- At 4.0B production, MC = 85.56 VND/basket. At price 94, margin = 8.44 VND/basket.
+- Revenue: ~4.5B sold × 94 = 423B
+- Production cost: 4.0B × 85.56 = 342B
+- Fixed cost: 59B
+- Gross profit: 423 - 342 - 59 = +22B before inventory effects
+- Inventory drawdown: ~0.5B × (0.406 holding + 3% loss) ≈ saves ~1B in inventory drag
+
+Why not full capacity (4.64B)? At full capacity, MC = 86.26, margin at 94 = 7.74. Revenue would be similar (~4.5B sold × 94 = 423B) but production cost = 4.64B × 86.26 = 400B, leaving only 423 - 400 - 59 = -36B. The extra 0.64B produced adds 55B in cost but generates almost no additional sales (demand is ~4.5B regardless). This is why Q15 at full capacity lost 41B.
+
+Why not 3.0B? At 3.0B, MC = 84.49, margin at 94 = 9.51. Revenue: ~4.5B × 94 = 423B. Production cost: 3.0B × 84.49 = 253B. Gross: 423 - 253 - 59 = +111B. This is actually better on paper! BUT: inventory drops too fast (from 1.7B to ~0.7B in one quarter), and we lose the ability to serve demand if it spikes. Also, the marginal baskets (3.0B to 4.0B) cost 84.49-85.56 each but sell at 94, adding ~8-9 VND margin per basket × 1.0B = ~8.5B additional profit.
+
+Actually, let me reconsider. The optimal production is where marginal cost equals marginal revenue. Since we sell from inventory + production, and demand is ~4.5B, every basket we produce saves us from selling an inventory basket (which has holding cost + 3% loss already sunk). The effective marginal revenue of producing one more basket = price (94) minus the avoided inventory drag cost (~0.406 + 3% × 94 = ~3.23). So effective MR ≈ 94 - 3.23 = 90.77 for baskets that replace inventory sales.
+
+Set MC = 90.77: 81.26 + 5.00 × q/4.64 = 90.77 → q = 8.84B. This exceeds capacity, meaning we should produce at FULL CAPACITY.
+
+Wait — but Q15 showed full capacity at price 93 lost 41B. Let me recheck: at full capacity 4.64B, production cost = 4.64B × 86.26 = 400B. Revenue at 94 × 4.5B sold = 423B. Fixed = 59B. Net = 423 - 400 - 59 = -36B. Plus inventory effects.
+
+The issue is that at full capacity, we produce 4.64B but only sell ~4.5B. The unsold 0.14B adds to inventory. But the REAL problem is that production cost (400B) is too high relative to revenue (423B) after fixed costs (59B).
+
+At 4.0B production: cost = 4.0B × 85.56 = 342B. Revenue = 4.5B × 94 = 423B. Fixed = 59B. Net = 423 - 342 - 59 = +22B. ✓
+At 3.5B production: cost = 3.5B × 85.02 = 298B. Revenue = 4.5B × 94 = 423B. Fixed = 59B. Net = 423 - 298 - 59 = +66B. ✓
+At 3.0B production: cost = 3.0B × 84.49 = 253B. Revenue = 4.5B × 94 = 423B. Fixed = 59B. Net = 423 - 253 - 59 = +111B. ✓
+
+The lower production is, the higher profit — as long as we can still sell enough from inventory to meet demand. With inventory at 1.7B and demand at 4.5B, we need production ≥ 4.5B - 1.7B = 2.8B to avoid depleting inventory entirely.
+
+**REVISED QUANTITY: Produce at 3,500,000,000 baskets (75% of capacity).**
+- This gives margin of 94 - 85.02 = 8.98 VND/basket on 3.5B produced.
+- Total available: 3.5B produced + 1.7B inventory = 5.2B. Demand ~4.5B, so we sell 4.5B.
+- Inventory ends at ~0.7B — still positive, manageable.
+- Profit: 423 - 298 - 59 = +66B before inventory effects. Much better than full capacity!
+- Inventory drag on 0.7B: ~0.3B holding + 3% loss ≈ minimal.
+
+**Marketing:**
+Set marketing to 0. Demand is already well above production at any reasonable price. Marketing spend is pure cost with no marginal benefit when we're selling more than we produce.
+
+**Inventory Management Protocol:**
+- Q17: Price 94, produce 3.5B. Expected: sell ~4.5B (3.5B produced + 1.0B from inventory). Inventory drops from 1.7B to ~0.7B.
+- Q18: Price 94, produce 4.0B. With inventory at 0.7B, total available = 4.7B. Demand ~4.5B. Sell 4.5B, inventory stays ~0.2B. Profit: 423 - 342 - 59 = +22B.
+- Q19+: Once inventory is near zero, produce at full capacity (4.64B) at price 94-95. Demand should be ~4.5B, so we sell 4.5B and build minimal inventory. At full capacity with price 95: margin = 95 - 86.26 = 8.74. Revenue = 4.5B × 95 = 427.5B. Cost = 400B. Fixed = 59B. Net = -31.5B. Still negative at full capacity!
+
+**CRITICAL INSIGHT: Full capacity is NEVER profitable at prices 92-95 given fixed costs of 59B.** At full capacity, production cost is 400B. To break even, we need revenue ≥ 459B, which requires price × 4.5B ≥ 459B → price ≥ 102. Since market average is ~94.5, we cannot price at 102 without losing demand.
+
+Therefore: **NEVER produce at full capacity.** The optimal production level is where we maximize (price × demand - production_cost - fixed_cost - inventory_drag). Given demand ~4.5B and fixed cost 59B, the optimal production is approximately 3.0-3.5B where margin is highest and we still draw down or maintain inventory.
+
+**Key Principles:**
+1. NEVER produce at full capacity. At 4.64B production, cost is 400B which exceeds revenue at any viable price after fixed costs.
+2. Price at 94 (market average) captures maximum margin while maintaining demand ~4.5B.
+3. Produce at 3.5B (75% capacity) — this maximizes profit by balancing low production cost (298B) against sufficient supply to meet demand when combined with inventory.
+4. Marketing = 0 always. Demand exceeds production; marketing adds cost with no benefit.
+5. If demand drops below 4.0B, cut production to 3.0B. If demand exceeds 5.0B, raise production to 4.0B.
+6. Monitor inventory: if it drops below 0.5B, increase production to 4.0B. If it exceeds 1.5B, cut production to 3.0B.
+7. The firm's sustainable profit level is approximately +60-80B per quarter at price 94, production 3.5B, with inventory stabilizing at 0.5-1.0B.

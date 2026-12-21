@@ -1,0 +1,42 @@
+STRATEGY:
+
+PRICE: Set price at 100 as the default. This is the critical insight from Q17-Q20: with the 5% input cost surcharge, marginal cost at full capacity is 97.35 VND/basket. At 98 (Q19), margin was only 0.65/basket, yielding just 6.6B in margin contribution against 70.8B fixed cost — a guaranteed -38.8B loss. At 100, margin is 2.65/basket, yielding ~26.9B in margin contribution, reducing the net loss to ~44B per quarter. At 102, margin would be 4.65/basket (~47.3B contribution, ~23.5B net loss). At 105, margin is 7.65/basket (~77.8B contribution, potentially profitable). We must test higher prices to find where demand still exceeds capacity.
+
+DEMAND-RESPONSIVE ADJUSTMENT:
+- If demand at 100 exceeds 10.16B (capacity), try 102 next quarter.
+- If demand at 100 is between 9.5B and 10.16B, hold at 100.
+- If demand at 100 drops below 9.5B, reduce price to 98 next quarter.
+- If demand at 102 exceeds 10.16B, try 105 next quarter.
+- If demand at 102 drops below 9.5B, return to 100.
+- If demand at 105 exceeds 10.16B, try 108 next quarter.
+- If demand at 105 drops below 9.5B, return to 102.
+- The goal is to find the highest price where demand still exceeds capacity, maximizing margin × capacity.
+
+FLOOR RULE: Never price below 99. At 99, margin is 1.65/basket (16.8B contribution). At 98, margin is only 0.65/basket (6.6B). Below 97.35, margin is NEGATIVE — we lose money on every basket produced. The Q20 disaster at 99 (demand collapsed to 8.17B) was caused by competitors raising prices to 100+ making our 99 relatively unattractive, NOT by the absolute price level being too high. If demand drops below 9.0B, consider that competitor pricing has shifted and we may need to match their level.
+
+CEILING RULE: Never price above 110. The demand cliff observed at 98 in Q12 (8.43B demand) may have been caused by competitors being at 96-97, not by the absolute price. But we have no data above 100, so cap at 110 as a safety limit.
+
+QUANTITY: Always produce at full capacity (10,164,663,425 baskets) as long as the current price is at or above 99. At prices 99+, even if demand falls to 9.0B, the inventory holding cost (0.462/basket) and 3% loss are small relative to the margin benefit of having product available. EXCEPTION: If demand drops below 8.5B for two consecutive quarters at any price, reduce production to 9.0B to avoid excessive inventory buildup. At prices below 99 (only as emergency fallback), reduce production to 9.5B.
+
+MARKETING: Set marketing to 0 as default. Marketing dollars reduce profit dollar-for-dollar. Only consider marketing if:
+- Demand falls below 9.0B for two consecutive quarters at price 100+, AND
+- Competitors are collectively pricing below 97 (indicating a structural demand shift where we need to compete on volume).
+In that case, spend up to 1% of last quarter's revenue on marketing.
+
+COMPETITOR RESPONSE:
+- If competitors collectively raise prices above 100, hold at 100 — our relative advantage is maintained.
+- If competitors collectively cut prices below 97, hold at 99 — do NOT chase them below 99 because margin would be negative or near-zero.
+- If competitors collectively price at 95-97, hold at 100 — we are differentiated and can maintain premium pricing.
+- If competitors collectively price above 102, consider raising to 102 — the market ceiling has moved up.
+
+KEY PRINCIPLE: The profit-maximizing price with a 5% cost surcharge is NOT in the 93-95 range (where all margin is negative). It is the HIGHEST price where demand still exceeds capacity. We must systematically test upward from 98 to find this point. Each 1 VND above 97.35 adds 10.16B to margin contribution. Going from 98 to 100 adds 20.3B in contribution. Going from 100 to 105 adds 50.8B. The fixed cost of 70.8B means we need margin contribution of at least 70.8B to break even, which requires price ≥ 104.3 (70.8B / 10.16B + 97.35). If demand supports 104+, we can achieve profitability.
+
+ADJUSTMENT RULES SUMMARY:
+- Default price: 100.
+- Floor: 99 (never go below except emergency at 98).
+- If demand at current price > 10.16B: raise price by 2 next quarter.
+- If demand at current price < 9.5B: lower price by 2 next quarter.
+- If demand at current price is 9.5B-10.16B: hold current price.
+- Always produce full capacity unless demand < 8.5B for two consecutive quarters.
+- Never spend on marketing unless demand < 9.0B for two consecutive quarters at price 100+.
+- The Q20 demand collapse at 99 was likely a competitor-driven anomaly; do not overreact to a single quarter of low demand.

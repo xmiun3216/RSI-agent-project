@@ -1,0 +1,64 @@
+**STRATEGY (Version 13)**
+
+**Core principle: Adapt price and production to observed demand trends. At price 100, demand has been declining (16.3B → 13.8B over Q17-Q20). Reduce price to 98 to defend volume, and always set production = expected demand minus available inventory to avoid inventory buildup.**
+
+**Evidence from Q17-Q20:**
+- Q17: demand 16.28B, profit 148.3B (inventory drawdown helped)
+- Q18: demand 16.39B, profit 109.7B (zero inventory, clean quarter)
+- Q19: demand 15.28B, profit 115.3B (demand softening)
+- Q20: demand 13.77B, profit -106.3B (catastrophic: 2.29B inventory buildup)
+- Demand has been declining steadily. At price 100, the market premium (+2.05 above index) may be too high as competitors adjust.
+- Q20 proved that producing 16B when demand is only 13.8B creates massive inventory losses.
+
+**Price: Set at 98.**
+- Demand is declining at price 100. Dropping to 98 should recover volume toward 15-16B range.
+- At price 98, margin = 98 - 85.23 - 5.00×(15/20.25) = 98 - 85.23 - 3.70 = 9.07 VND/basket
+- On 15B baskets: 15B × 9.07 = 136.05B gross margin
+- At price 100 with 14B baskets: 14B × 10.82 = 151.48B — but inventory risk is higher
+- At price 98 with 16B baskets: 16B × 9.19 = 147.04B — better volume capture
+- The key insight: at price 100, demand fell to 13.8B. At price 98, demand should be higher (historically price 99 supported 16-17B demand). Price 98 is only +0.1 above market index (97.76), making us price-competitive.
+- Risk: lower margin per basket. But avoiding inventory losses is worth far more than 1 VND/basket margin difference.
+
+**Quantity: Produce 15,000,000,000 baskets.**
+- At price 98, expected demand is 15-16B (based on historical performance at price 99).
+- Producing 15B with 2.29B inventory means total available = 17.29B, which covers demand even if it recovers to 16B.
+- After Q20, we have 2.29B inventory. This quarter we produce 15B. If demand is 15B, we sell from inventory first (2.29B) + 12.71B new production = 15B sold, leaving 0 inventory.
+- If demand is 16B: sell 2.29B inventory + 13.71B new = 16B sold, 0 inventory remaining.
+- At 15B production: marginal cost = 85.23 + 5.00×(15/20.25) = 88.93 VND
+- Production cost: 85.23×15B + 2.5×15B²/20.25B = 1,278,450,000,000 + 2,777,777,778 ≈ 1,281,228,000,000
+- This is conservative enough to avoid inventory buildup while meeting expected demand.
+
+**Marketing: 20,000,000,000 VND.**
+- Marketing limit = 3% of last quarter's revenue. Q20 revenue = 100 × 14.28B = 1,428B. Limit = 42.8B. 20B is well within.
+- 20B has been proven effective across all quarters. No evidence higher spend helps.
+- Marketing supports demand; reducing it risks further demand decline.
+
+**Expected profit at price 98, produce 15B, marketing 20B:**
+- Revenue: 98 × ~15B = 1,470,000,000,000
+- Production cost: ~1,281,000,000,000
+- Fixed cost: 118,112,335,334
+- Marketing: 20,000,000,000
+- Holding cost: ~0 (inventory drawn down)
+- Gross profit: ~50,888,000,000
+- After interest (10.6B) and tax: ~32,000,000,000
+
+**Decision rules for subsequent quarters:**
+1. If demand exceeds 16B at price 98: raise production to 16B next quarter.
+2. If demand is 14-16B: hold price 98, produce 15B.
+3. If demand drops below 14B at price 98: lower price to 96, reduce production to 13B.
+4. If demand exceeds 17B at price 98: raise price to 100 next quarter (demand is strong enough to support it).
+5. Never produce more than expected demand + 0.5B buffer.
+6. If inventory exceeds 1B at quarter end, reduce next quarter's production by the excess.
+7. Always account for existing inventory when setting production: production = expected demand - current inventory (minimum 0).
+
+**Critical lessons:**
+- Price 103 is catastrophic. Never exceed 101.
+- Overproduction causes massive losses (Q11: -248B, Q20: -106B).
+- Marketing above 20B provides no benefit.
+- Demand is declining at price 100 — must adapt price downward.
+- Always subtract inventory from production target.
+- The production formula must be: production = max(0, expected_demand - current_inventory).
+
+**Production formula (apply every quarter):**
+production = max(0, expected_demand - current_inventory)
+where expected_demand is based on last quarter's observed demand, adjusted for any price change.

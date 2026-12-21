@@ -1,0 +1,29 @@
+STRATEGY:
+
+PRICE: Set price at 98 every quarter. This is the proven optimal price — demand at 98 has ranged from 3.5B to 5.2B, while at 99 demand collapsed to 3.8B. Never price above 99 or below 96.
+
+QUANTITY: Use a demand-responsive production rule based on the average demand from the last 3 quarters at price 98:
+- Calculate avg_demand = average of demand observed in the last 3 quarters at price 98 (exclude quarters where price was not 98).
+- If avg_demand ≥ 4,643,570,530 (capacity): produce at full capacity (4,643,570,530).
+- If avg_demand < capacity: produce at avg_demand × 0.98 (only 2% safety margin below expected demand).
+- Rationale: The 5% margin in version 11 still allowed inventory buildup when demand dropped sharply (Q20: produced 4.12B, demand only 3.47B, creating 602M inventory and -58B loss). A 2% margin produces closer to actual demand, minimizing inventory risk. The cost of producing 2% more than needed is far less than the holding cost + 3% loss on hundreds of millions of unsold baskets. The only downside is potentially missing 2% of sales in high-demand quarters, which is a small revenue sacrifice compared to the massive inventory losses.
+- Demand acceleration check: If the most recent quarter's demand is more than 10% below the 3-quarter average, use the most recent quarter's demand × 0.98 instead of the 3-quarter average × 0.98. This catches sudden demand drops faster and prevents overproduction.
+- Exception: If inventory is above 300M baskets at the start of a quarter, reduce production by the inventory amount (or to avg_demand × 0.98, whichever is lower) to clear the backlog.
+
+MARKETING: Set marketing to 0 VND. Evidence from Q18-Q20 confirms zero marketing has no measurable impact on demand at price 98. Q18 sold 4.15B with 0 marketing, Q19 sold 4.19B with 0 marketing — both consistent with prior quarters that had marketing spend. Every VND of marketing is pure cost with no demand benefit. Do NOT spend any marketing unless demand drops below 3.0B at price 98 for two consecutive quarters, which would suggest a structural demand shift requiring intervention.
+
+INVENTORY MANAGEMENT:
+- If inventory exceeds 300M at quarter start, reduce production to clear it over 1-2 quarters.
+- Do NOT raise price to clear inventory — this causes demand collapse (proven at price 99).
+- Holding cost is 0.406 VND/basket/quarter plus 3% loss. For 600M baskets, that's ~243M + ~1.8B in lost product value per quarter. Production reduction is always cheaper than holding.
+
+MONITORING RULES:
+- Track demand at price 98 every quarter. If demand is below capacity for 2+ consecutive quarters, the production reduction rule activates automatically.
+- If demand exceeds capacity by 10%+ (above 5.1B), consider testing price 99 ONLY if inventory is zero and the previous quarter also had demand above 5.0B.
+- If demand drops below 3.5B at price 98, investigate competitor pricing — if competitors are all at 97 or below, consider matching at 97.
+- Never price above 100. Never price below 96.
+
+PROFIT TARGET: With price 98, demand-responsive production at 2% margin, and marketing at 0:
+- In high-demand quarters (demand > capacity): profit ~+75B (full capacity sold, zero marketing cost).
+- In low-demand quarters (demand < capacity): produce close to actual demand, minimizing inventory. Expected profit should be -5B to +5B instead of -58B.
+- The key improvement over version 11 is the tighter 2% production margin preventing inventory buildup, plus the demand acceleration check for faster response to sudden drops.

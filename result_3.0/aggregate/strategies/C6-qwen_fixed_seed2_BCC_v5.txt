@@ -1,0 +1,33 @@
+STRATEGY:
+
+**Production and Pricing Rule:**
+
+1. **Price setting:** Set price at 98.5 initially. This is above the market average (~97) but justified by our historical cost advantage. If demand exceeds capacity by more than 5%, raise price by 0.5 next quarter. If demand falls below 95% of capacity, lower price by 1.0 next quarter. Target: demand should be approximately 95-100% of capacity.
+
+2. **Quantity rule:** Produce at 95% of capacity (9,656,430,254 baskets) rather than 100%. This avoids inventory buildup if demand softens. If inventory from prior quarter exists, reduce production by the inventory amount (do not produce more than capacity minus existing inventory). Only produce at full capacity if prior quarter ended with zero inventory AND demand exceeded capacity last quarter.
+
+3. **Marketing:** Keep at 0. Demand has consistently exceeded or nearly matched capacity without marketing spend. Marketing funds are better preserved as they cannot be recovered.
+
+**Rationale for changes from prior approach:**
+
+- Q8 at price 97 produced 10.16B baskets but demand was only 9.38B, leaving 524M in inventory. This created holding costs (0.44/basket/quarter) and 3% inventory loss per quarter, plus the unsold baskets generated zero revenue while full production costs were already incurred.
+- At price 97, the margin per basket is thin: price 97 minus marginal cost (~92.95 at full capacity) = ~4.05 VND/basket. But if you produce 10.16B and only sell 9.38B, you pay production cost on 10.16B baskets while only earning revenue on 9.38B.
+- By producing at 95% capacity (~9.66B) and pricing at 98.5, we: (a) capture higher margin per basket (~5.55 VND at 95% capacity where marginal cost is ~92.72), (b) avoid inventory risk, (c) still likely sell all output since demand at 98.5 should be close to or above 9.66B based on the demand curve observed.
+- The demand curve from observations: at price 88, demand ~14.4B; at 94, ~11.8B; at 95.5, ~10.6B; at 97, ~9.4B. Extrapolating, at 98.5, demand should be approximately 8.5-9.0B. This is below 95% capacity, so we may need to adjust.
+
+**Revised production rule based on demand curve:**
+
+Given the steep demand decline near market average, the optimal approach is:
+- Price at 96.0 (slightly below market avg of ~97)
+- Produce at 92% of capacity (~9,351,490,351 baskets)
+- This targets the demand level observed at prices 95.5-97 (9.4-10.6B range) while avoiding overproduction
+- At price 96 and 9.35B production: revenue ~898B, production cost ~848B (9351M × 92.55 avg cost), gross margin ~50B before fixed costs
+
+**Final decision rule each quarter:**
+- If last quarter demand > capacity: price = last price + 1.0, quantity = capacity
+- If last quarter demand was 90-100% of capacity: price = last price, quantity = demand estimate × 0.95
+- If last quarter demand < 90% of capacity: price = last price - 1.5, quantity = demand estimate × 0.90
+- If inventory > 0 at start of quarter: quantity = capacity - inventory (do not overproduce)
+- Marketing: always 0
+
+**Key principle:** Never produce more than you can sell. The Q8 loss of 55B was worsened by producing 10.16B when only 9.38B was demanded. Every unsold basket costs ~92.95 VND to produce, earns 0 revenue, and incurs 0.44 VND holding cost plus 3% loss. Reducing production to match demand is the single biggest improvement available.

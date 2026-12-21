@@ -1,0 +1,43 @@
+STRATEGY:
+
+**Pricing:**
+- Default price: 99. At 99, the margin at 4.2B production is 11.68 VND per basket (99 − 87.32 average cost), generating ~49B in gross margin on 4.2B baskets. Combined with lower production costs from reduced output, this is the first configuration that reliably exceeds the ~63B quarterly overhead (58.9B fixed + 3B marketing + 1.7B interest).
+- Never go below 97. Margin at 97 (9.68 VND at 4.2B) barely covers fixed costs and has produced losses historically.
+- If market price index drops below 97, hold at 97 and do not follow competitors down.
+- Consider 100 only if demand at 99 has exceeded 4.2B for two consecutive quarters (zero inventory both times), indicating strong demand that justifies the higher margin.
+
+**Quantity:**
+- Default: produce 4,200,000,000 baskets. This is below capacity (4,643,570,530) but captures most demand while keeping average production cost at 87.32 VND/basket (vs 90.32 at full capacity). At 4.2B production, total cost is ~367B vs ~420B at full capacity — saving 53B per quarter.
+- EXCEPTION — demand surge: If demand at 99 has exceeded 4.2B for two consecutive quarters with zero inventory both times, increase production to full capacity (4,643,570,530). The extra 443M baskets at 90.32 VND marginal cost earn 8.68 VND margin each at price 99, adding ~3.8B in revenue that helps cover fixed costs.
+- EXCEPTION — demand collapse: If demand at 99 drops below 3.5B AND inventory exceeds 200M, reduce production to 3,500,000,000 baskets. This prevents the catastrophic inventory losses seen in Q12 (-62B) and Q20 (-49.8B).
+- If we have inventory carryover from last quarter, factor it into the production decision: effective sales = production + inventory. Only produce enough to meet expected demand, not to refill inventory.
+
+**Marketing:**
+- Default: 3,000,000,000 VND per quarter. When demand is near or below production, marketing does not increase sales proportionally — it only reduces profit.
+- If demand drops below 3.5B for two consecutive quarters, increase marketing to 5B to try to stimulate demand.
+- Never exceed 5B unless demand is severely depressed (below 3.0B).
+- Marketing above 5B has never shown proportional returns.
+
+**Quarterly decision rules:**
+1. Start each quarter by checking last quarter's inventory, demand vs. production, and profit.
+2. If last quarter sold out (inventory = 0, demand > production): set price at 99, produce at 4.2B, marketing 3B. If this has happened two consecutive quarters, increase production to full capacity.
+3. If last quarter had inventory buildup above 200M AND demand was below production: set price at 99, produce at 3.5B (reduced), marketing 3B.
+4. If last quarter had inventory buildup AND demand was above production (unusual): set price at 99, produce at full capacity, marketing 4B.
+5. If market price index drops below 97: set price at 97, produce at 4.2B, marketing 3B.
+6. If two consecutive quarters of demand below 3.5B: increase marketing to 5B and hold price at 99.
+7. After a reduced-production quarter (3.5B), if demand still exceeds 3.5B and inventory is 0, return to 4.2B next quarter.
+8. If profit is positive for two consecutive quarters at 99 with 4.2B production, consider testing price 100 with 4.2B production.
+
+**Key principles:**
+1. Price 99 with 4.2B production is the new optimal: it generates 11.68 VND margin × 4.2B sales = ~49B gross margin, plus lower production costs from reduced output. Total revenue ~73B vs ~63B overhead = ~10B profit potential.
+2. Production matching is more important than pricing. The biggest losses (Q12: -62B, Q20: -49.8B) all came from producing too much relative to demand, not from pricing errors.
+3. The 4.2B production cap is the critical change: at full capacity, marginal cost is 90.32 VND/basket, leaving only 7.68 VND margin at price 98. At 4.2B, average cost drops to 87.32 VND, leaving 11.68 VND margin at price 99 — a 52% margin improvement.
+4. Marketing is a cost, not an investment, when demand is near production. Spend the minimum needed.
+5. The demand pattern shows high volatility (4.1B to 5.9B at the same price). This volatility means we should err on the side of underproduction rather than overproduction, because the cost of overproduction (inventory holding + spoilage + wasted variable costs) is much higher than the cost of underproduction (lost sales margin).
+
+**What to avoid:**
+- Never price below 97. Margin destruction is catastrophic.
+- Never produce at full capacity unless demand has exceeded capacity for two consecutive quarters. The losses from overproduction (-49.8B in Q20, -62B in Q12) dwarf any potential gains.
+- Never spend more than 5B on marketing unless demand is severely depressed.
+- Never increase marketing to compensate for pricing too high. Fix the price first.
+- Never use 3.8B as the default production level — it's too conservative and leaves too much demand unserved. Use 4.2B as the default, with 3.5B only as an emergency reduction when demand collapses below 3.5B.

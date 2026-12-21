@@ -1,0 +1,70 @@
+---
+
+**STRATEGY — Version 16**
+
+**Price: Set price at exactly 100 every quarter.**
+- Demand is extremely elastic above 100. Q4 at price 102 caused a 30% demand collapse. Never raise price above 100.
+- Do not lower price below 100 either. At price 100, demand already approaches or exceeds capacity in strong quarters. Cutting price would flood demand beyond what we can profitably serve given marginal costs near 89–94 VND.
+- Our price of 100 vs market index of ~99 has not hurt demand in Q5–Q24. The premium is sustainable.
+
+**Quantity: Conservative demand-matched production with a 10% safety haircut and 85% capacity cap.**
+
+The core lesson from Q24: producing 4.81B (matching Q23's demand of 4.81B) when Q24 demand was only 3.92B created 800M inventory and a -58B loss. The single-quarter signal without any safety margin is too aggressive. Demand is volatile and mean-reverting — strong quarters are followed by weak quarters more often than not.
+
+**Production formula:**
+1. Take last quarter's demand as the base signal.
+2. Apply a 10% haircut: candidate = last quarter's demand × 0.90.
+3. If last quarter had significant unmet demand (demand > sold by more than 200M), add 5% to candidate to partially capture the overflow signal.
+4. Subtract any inventory carried into this quarter.
+5. Cap at 85% of capacity (4.46B). Floor at 3.0B unless demand has been below 3.5B for two consecutive quarters.
+6. Produce this amount.
+
+**Why 85% cap instead of 95%:**
+- Q24 proved that 95% cap (4.98B) allows catastrophic overproduction. We produced 4.81B and demand was only 3.92B — a 23% overshoot costing ~58B.
+- At 85% cap (4.46B), even if we produce the maximum, we're closer to the average demand level (~4.2B over Q21-Q24). The worst-case inventory at 85% cap with demand at 3.92B would be ~540M baskets — still significant but far less than the 800M+ that caused Q24's disaster.
+- The 10% haircut on the demand signal provides additional protection. If last quarter's demand was 4.81B, we'd target 4.33B (4.81 × 0.90), which is much safer than producing 4.81B.
+- Version 15 tried a fixed 88% rule and lost to version 10, but that was because it ignored the demand signal entirely. Version 16 uses the demand signal WITH a haircut, which is different — it adapts to market conditions while being conservative.
+
+**Why 10% haircut specifically:**
+- Q23 demand was 4.81B. Q24 demand was 3.92B — a 18.5% drop. A 10% haircut would have targeted 4.33B instead of 4.81B, reducing inventory from 800M to ~330M and potentially turning the -58B loss into a modest positive or small negative.
+- Q21 demand was 4.24B. Q22 demand was 3.92B — a 7.5% drop. A 10% haircut would have targeted 3.82B, nearly perfect.
+- In strong quarters (demand > 4.7B), the 10% haircut still allows production of 4.23B+, which captures most of the profit opportunity.
+- The asymmetry of losses: underproduction costs ~10.7 VND margin per basket, while overproduction costs ~90+ VND per basket in wasted production cost. Being conservative is always better.
+
+**Why not go lower than 85%:**
+- At 80% (4.20B), we'd miss significant demand in strong quarters. Q23 demand was 4.81B — even at 85% cap we'd serve 4.46B, capturing 93% of demand. At 80% we'd serve only 4.20B, capturing 87%.
+- The 85% cap with 10% haircut naturally produces in the 3.8B–4.46B range, which aligns well with the observed demand distribution (3.92B–4.81B over Q21-Q24).
+- Version 15's fixed 88% rule failed because it didn't adapt. Version 16's 85% cap with demand signal + haircut adapts while staying safe.
+
+**Marketing: Set marketing at 1B VND (approximately 7% of the allowed cap).**
+- Q8 with 3B marketing achieved demand of 5.24B. Q9 with 3B marketing achieved demand of 5.07B. Q11 with 2B marketing achieved demand of 4.92B. Q12 with 2B marketing achieved demand of 3.96B. Q13–Q24 with 1B marketing achieved demands ranging from 3.92B to 5.36B.
+- The demand variation (3.92B to 5.36B) is clearly driven by market conditions, not our marketing spend. Competitors like HT1 spend 25B on marketing but our demand doesn't collapse when we spend 1B.
+- At 1B marketing, we save 1B per quarter vs the 2B level. Over 4 quarters that's 4B additional profit.
+- If demand drops below 3.5B for two consecutive quarters, increase marketing to 2B as a diagnostic test. Otherwise, keep at 1B.
+- The marketing cap is 3% of last quarter's revenue. At 4.2B sold × price 100 = 420B revenue, the cap is 12.6B. We're using only 8% of the cap. This is fine — the data shows marketing has negligible marginal impact.
+
+**Inventory management: Target near-zero inventory every quarter.**
+- Never let inventory exceed 10% of capacity at quarter end. If projected inventory would exceed this, cut production immediately.
+- If inventory exists from a previous quarter, reduce production by that amount first.
+- The demand-matched production rule with 10% haircut should naturally keep inventory near zero, but always verify.
+
+**Monitoring rules:**
+- If the market price index drops below 97, competitors are cutting prices aggressively. Hold price at 100 but reduce production to 80% of capacity (4.20B) to avoid inventory risk.
+- If our firm's price is more than 2 points above the market price index, demand will suffer. Keep our price at 100 regardless — the data shows 100 works even when index is 98.87.
+- Never produce more than 85% of capacity under any circumstance. The risk of inventory outweighs the marginal revenue from the last 15% of capacity.
+- If demand exceeds production by more than 500M (significant unmet demand), increase next quarter's production by 5% above the haircut-adjusted level, still capped at 85% capacity.
+
+**Profit reality check:**
+- Fixed costs are 17.8B per quarter. Interest is 10.9B per quarter. That is 28.7B in fixed obligations.
+- At conservative production (~4.2B baskets) sold at price 100 with 1B marketing: revenue ~420B, production cost at 4.2B baskets: 89.27 × 4.2B + 2.5 × 4.2B² / 5.246B = 374.9B + 8.4B = 383.3B. Fixed cost ~17.8B, marketing ~1B, holding ~0. Total profit before interest and tax: ~17.9B. After interest (10.9B), equity impact is roughly +7.0B per quarter.
+- At 4.46B (85% cap) sold at price 100 with 1B marketing: revenue ~446B, production cost: 89.27 × 4.46B + 2.5 × 4.46B² / 5.246B = 398.1B + 9.5B = 407.6B. Fixed ~17.8B, marketing ~1B. Profit ~19.6B. After interest: ~8.7B positive.
+- The key insight: every VND of unnecessary spending directly erodes thin margins. Marketing at 1B instead of 2B saves 1B/quarter. Demand-matched production with 10% haircut avoids the catastrophic inventory losses that cost 58B in Q24.
+- The 85% capacity cap means we can serve up to 4.46B baskets. Q21-Q24 demand averaged 4.22B, well within this range. In strong quarters (demand > 4.46B), we capture most demand but avoid the overproduction trap.
+- The 10% haircut is the critical change. It transforms the production target from "match last quarter exactly" (which failed catastrophically in Q24) to "match last quarter minus 10%" (which would have produced 4.33B in Q24 instead of 4.81B, avoiding the 800M inventory disaster).
+
+**Version comparison rationale:**
+- Version 10 used 95% cap with 2-quarter averaging. This version uses 85% cap with single-quarter signal + 10% haircut.
+- The 10% haircut addresses the root cause of Q24's -58B loss: producing 4.81B when demand was only 3.92B. With the haircut, we'd produce 4.33B, reducing inventory from 800M to ~330M and potentially turning the loss into a small positive or modest negative.
+- Version 15 tried fixed 88% and lost, but that ignored the demand signal entirely. Version 16 uses the demand signal WITH a haircut, which is fundamentally different — it adapts to market conditions while being conservative.
+- The 85% cap (vs 95% in version 10) provides an additional safety layer. Even if the demand signal is wrong, we can't overproduce as badly.
+- Net expected improvement: avoiding catastrophic losses like Q24 (-58B) while still capturing 85-93% of demand in strong quarters. The trade-off is slightly less profit in strong quarters (~2-3B) but much better protection in weak quarters (~20-50B saved).

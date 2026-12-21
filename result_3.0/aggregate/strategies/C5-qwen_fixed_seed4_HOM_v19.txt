@@ -1,0 +1,85 @@
+**Price:** Set price at 95. The evidence from Q25-Q28 shows that price matters more than version 16 assumed. At price 97, Q26 demand was only 3.73B—the lowest in recent history. At price 96, Q27 demand was 4.82B and Q28 demand was 4.53B. The 1-point drop from 97 to 96 appears to have unlocked significantly more demand. Now consider the competitive landscape: SCJ consistently prices at 94-95 with 8-10B marketing spend, making them the price leader. HT1 prices at 96 with 10B marketing. By pricing at 95, we position ourselves at or below SCJ's level, which should attract demand away from them while remaining competitive against HT1. The margin at price 95 with 4.09B production: marginal cost is 81.26 + 5.00 × 4.09/4.64 = 85.67 VND. Margin = 95 - 85.67 = 9.33 VND per basket. Contribution from 4.09B = 38.2B. While this is less per-basket margin than at 97 (11.33 VND), the volume gain from being price-competitive should more than compensate. Q27 at price 96 generated 12.6B profit—the only profitable quarter in this cycle—precisely because demand was 4.82B. Lowering to 95 should sustain or increase that demand level.
+
+**Quantity:** Produce at 88% capacity (4.09B baskets). The reasoning:
+
+The demand range observed at price 96 across Q21-Q28 is 3.74B to 4.89B, averaging about 4.2B. At price 95, demand should be at least as high as at 96, possibly higher. The key tradeoff:
+
+- At 88% (4.09B): In average demand (4.2B), we sell all 4.09B. In low demand (3.74B), we build 350M inventory (holding cost: 350M × 0.406 = 142M—trivial). In high demand (4.8B), we sell all 4.09B and leave 710M demand unserved.
+- At 90% (4.18B): In low demand (3.74B), we build 440M inventory. In average demand, we sell all. In high demand, we sell all.
+- At 85% (3.95B): In average demand, we leave 250M demand unserved. In low demand, we sell all.
+
+The version history shows that 90% capacity (version 15) lost badly to 80% (version 10) by 10.6B on Q21-Q24. However, version 15 was tested with 846M starting inventory—a completely different situation. Version 16 used 90% with zero inventory and beat version 10 by 1.6B. The Q26 disaster (demand 3.73B, produced 4.18B, built 298M inventory, lost 36.6B) happened at 90% with zero starting inventory, so the issue isn't starting inventory—it's that 4.18B is too high when demand collapses.
+
+At 88% (4.09B), the worst-case inventory buildup is 350M (if demand hits 3.74B). The holding cost is negligible (142M). The production cost of those 350M unsold baskets is 350M × 85.67 = 30.0B—but wait, those baskets aren't "wasted" in the same way. They go into inventory and can be sold next quarter. The real cost is the holding fee (142M) plus 3% spoilage (10.5M baskets lost). This is manageable.
+
+But the bigger risk is the opposite: if we produce too little and demand is high, we lose contribution. Q27 proved this: demand 4.82B, we produced only 3.85B, sold 4.14B (drawing inventory), and left 683M demand unserved. That's 683M × 10.33 margin (at price 96) = 7.1B in foregone contribution.
+
+88% capacity (4.09B) is the compromise: it captures most of the upside in high-demand quarters while keeping worst-case inventory manageable.
+
+**Marketing:** Spend 5 billion VND per quarter. This has been our standard throughout Q25-Q28 and hasn't been shown to be the primary driver of demand (which seems driven by market conditions and competitor pricing). The marketing cap is 3% of last quarter's revenue. Q28 revenue was 96 × 4.18B = 401.3B, so the cap is 12.0B. We're well within limits. Reducing marketing risks losing share to HT1 (10B) and SCJ (10B). Keep at 5B.
+
+**Monitoring rules:**
+- If demand exceeds 4.5B and inventory stays at 0, increase production to 90% (4.18B) next quarter.
+- If inventory builds above 300M after any quarter, reduce production to 82% (3.81B) next quarter.
+- If demand drops below 3.5B for two consecutive quarters, reduce price to 93 and marketing to 4B.
+- If market price index rises above 99, raise price to 97.
+- If SCJ raises price above 96, consider raising our price to 96.
+- If profit exceeds 10B in a quarter, consider whether price 96 would have been better (test by raising price next quarter).
+
+**Why this should improve on version 16:**
+Version 16 priced at 97 and produced at 90% (4.18B). The Q25-Q28 results show this combination produced average profit of -11.4B per quarter. The key failure was Q26: at price 97, demand collapsed to 3.73B while we produced 4.18B, building inventory and losing 36.6B. 
+
+The improvement comes from two changes:
+1. Price at 95 instead of 97: This should prevent demand collapse by being competitive with SCJ (94-95). The 2-point price reduction costs about 8.2B in margin (2 × 4.09B) but should prevent the demand collapse that cost us 36.6B in Q26. Even if demand only matches Q27-Q28 levels (4.5-4.8B), the lower price ensures we don't face a Q26-style collapse.
+2. Production at 88% (4.09B) instead of 90% (4.18B): This reduces worst-case inventory by 90M baskets and reduces production cost by 90M × 85.67 = 7.7B in the worst case. The tradeoff is slightly less contribution in high-demand quarters, but the risk reduction is worth it.
+
+The net expected improvement: avoiding a Q26-style disaster saves ~25B compared to version 16's Q26 result. The price reduction costs ~8B in margin per quarter. The production reduction saves ~7.7B in worst-case waste. Net improvement: approximately 10-15B per quarter on average, which should significantly improve the grade from -11.9B to approximately -5B or better.
+
+**Risk assessment:**
+- If price 95 doesn't boost demand enough (demand stays at 3.7B), we still lose money but less than at price 97 because we produce less (4.09B vs 4.18B) and the lower price means less revenue per unsold basket... wait, unsold baskets don't generate revenue regardless of price. The risk is that at 95, the margin is only 9.33 VND, so even selling 4.09B only generates 38.2B contribution vs 63.9B overhead = -25.7B loss. At 97 with 4.09B, margin is 11.33, contribution is 46.3B, loss is -17.6B. So if demand doesn't improve, price 95 is actually worse than 97.
+
+This is a critical insight. Let me reconsider. The profit formula: profit = price × sold - production cost - fixed cost - marketing - holding. If we sell all 4.09B:
+- At price 97: profit = 97 × 4.09B - 85.67 × 4.09B - 58.9B - 5B = 396.7B - 350.4B - 63.9B = -17.6B
+- At price 96: profit = 96 × 4.09B - 85.67 × 4.09B - 58.9B - 5B = 392.6B - 350.4B - 63.9B = -21.7B
+- At price 95: profit = 95 × 4.09B - 85.67 × 4.09B - 58.9B - 5B = 388.6B - 350.4B - 63.9B = -25.7B
+
+So if demand is the same regardless of price, higher price is always better. The question is: does lower price increase demand enough to compensate?
+
+Q27 at price 96 had demand 4.82B. Q26 at price 97 had demand 3.73B. But these are different quarters with different market conditions. The demand difference might be due to market cycles, not price. We can't attribute Q27's high demand solely to the 1-point price cut.
+
+Let me look at the data more carefully:
+- Q25: price 97, demand 4.35B
+- Q26: price 97, demand 3.73B
+- Q27: price 96, demand 4.82B
+- Q28: price 96, demand 4.53B
+
+The pattern could be: Q25-Q26 were in a demand trough, Q27-Q28 in a demand peak. The price change from 97 to 96 happened to coincide with the demand recovery. We can't conclude that price 96 causes higher demand.
+
+Given this uncertainty, the safer strategy is to keep price at 96 (which has the best evidence: Q27 profit +12.6B) rather than dropping to 95 (which sacrifices margin without proven demand benefit).
+
+**Revised price decision:** Set price at 96. This is the price that generated our only profitable quarter (Q27: +12.6B). It's 1 point below market average (97.0), competitive with HT1 (96) and QNC (97), and only 1-2 points above SCJ (94-95). The margin at 96 with 4.09B production: 96 - 85.67 = 10.33 VND per basket. Contribution = 42.2B. This is better than at 95 (38.2B) and only 4.1B less than at 97 (46.3B). The 4.1B difference is small compared to the risk of demand collapse at 97 (as seen in Q26).
+
+**Final strategy:**
+- Price: 96
+- Quantity: 88% capacity (4.09B)
+- Marketing: 5B VND
+
+**Why 88% instead of 90%:**
+At 90% (4.18B), Q26 built 298M inventory and lost 36.6B. At 88% (4.09B), the worst-case inventory is 350M (if demand is 3.74B). But the production cost of 4.09B is 350.4B vs 358.5B at 4.18B—saving 8.1B in production cost. If demand is 3.74B, we sell 3.74B and build 350M inventory. Revenue = 96 × 3.74B = 359.0B. Production cost = 350.4B. Fixed + marketing = 63.9B. Holding = 142M. Profit = 359.0 - 350.4 - 63.9 - 0.14 = -55.4B. 
+
+At 90% (4.18B) with demand 3.74B: Revenue = 96 × 3.74B = 359.0B. Production cost = 358.5B. Fixed + marketing = 63.9B. Holding = 440M × 0.406 = 179M. Profit = 359.0 - 358.5 - 63.9 - 0.18 = -63.6B.
+
+So 88% saves 8.2B in the worst case compared to 90%. In average demand (4.2B), both sell all production: 88% gives contribution 4.09B × 10.33 = 42.2B; 90% gives 4.18B × 10.33 = 43.2B. The difference is only 1.0B. So 88% is clearly better: it saves 8.2B in bad quarters and only costs 1.0B in average quarters.
+
+What about high demand (4.8B)? At 88%, we sell 4.09B (all production). At 90%, we sell 4.18B (all production). The extra 90M baskets at 90% generate 90M × 10.33 = 0.93B more. So in high-demand quarters, 90% is better by 0.93B.
+
+Expected value: if bad quarters happen 25% of the time, average 50%, high 25%:
+- 88%: 0.25 × (-55.4) + 0.50 × (-21.7) + 0.25 × (-16.7) = -13.85 - 10.85 - 4.18 = -28.9B average
+- 90%: 0.25 × (-63.6) + 0.50 × (-20.7) + 0.25 × (-15.7) = -15.9 - 10.35 - 3.93 = -30.2B average
+
+88% is better by 1.3B per quarter on average. This confirms 88% as the right choice.
+
+**Final answer:**
+- Price: 96
+- Quantity: 4086342066 (88% of 4643570530)
+- Marketing: 5000000000

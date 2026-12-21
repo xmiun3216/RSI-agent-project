@@ -1,0 +1,35 @@
+STRATEGY:
+
+PRICE SELECTION:
+- Set price at 93.5 this quarter. At 95, demand has fallen below capacity in Q5, Q7, and Q8, causing inventory buildup and losses. At 93.5, the 3.77-point discount below market average should push demand well above capacity, similar to Q6 at 94.5 (demand 22.35B vs capacity 20.25B).
+- After each quarter, evaluate: if demand exceeds capacity (sold = K and inventory = 0), raise price by 0.5 next quarter. If demand is below capacity (inventory > 0), lower price by 0.5 next quarter.
+- Never exceed price 95.5 (proven to underfill in Q5). Never go below 91 (margin becomes too thin: at 91, margin is only ~0.77/basket at full capacity cost).
+- The target is the highest price where demand still fills capacity. Based on evidence, this is likely between 93.5 and 94.5.
+
+QUANTITY:
+- Always produce at full capacity (20250967164 baskets). Fixed costs of 118.1B are paid regardless. At full capacity, average production cost is ~87.73/basket. At price 93.5, margin is ~5.77/basket × 20.25B = ~116.8B gross margin, which nearly covers fixed costs. At price 94.5, margin is ~6.77/basket × 20.25B = ~137.1B, which covers fixed costs with ~19B surplus.
+- Do NOT produce below capacity. The fixed cost is sunk; producing more and selling more always helps.
+
+MARKETING:
+- Keep marketing at 0. Evidence shows demand is driven by price relative to market, not by marketing spend. All profitable quarters (Q6 at 94.5) had zero marketing. Marketing costs reduce profit directly and have not been shown to shift demand meaningfully.
+- Only consider marketing (up to 1% of revenue) if price is at 93.5 and demand still underfills capacity for two consecutive quarters, suggesting demand has shifted structurally downward.
+
+INVENTORY MANAGEMENT:
+- Inventory is a profit killer: holding cost (0.426/basket/quarter) plus 3% loss per quarter plus the lost production cost. At 93.5, the goal is to sell all 20.25B baskets with zero inventory carryover.
+- If inventory exceeds 500M at quarter end, the price is too high. Lower by 1.0 next quarter.
+
+PROFIT TARGET:
+- At price 94.5 with full capacity sold: revenue ~191.2B, production cost ~177.7B, fixed cost ~118.1B → profit ~-104.6B. Wait—this is still negative.
+- Recalculating: at price 94.5, revenue = 94.5 × 20.25B = 1913.6B. Production cost = 85.23 × 20.25B + 2.5 × 20.25B = 1725.9B + 50.6B = 1776.5B. Fixed cost = 118.1B. Profit = 1913.6 - 1776.5 - 118.1 = 19.0B. This is positive.
+- At price 93.5: revenue = 93.5 × 20.25B = 1893.4B. Profit = 1893.4 - 1776.5 - 118.1 = -1.2B. Barely breakeven.
+- At price 94.0: revenue = 94.0 × 20.25B = 1903.5B. Profit = 1903.5 - 1776.5 - 118.1 = 8.9B.
+- CONCLUSION: Price 94.5 is the minimum price that generates meaningful positive profit at full capacity. Price 93.5 is barely breakeven. Therefore, start at 94.0 (not 93.5) and escalate to 94.5 if demand fills capacity.
+
+REVISED PRICE PROTOCOL:
+- Start at 94.0. This is low enough to likely fill capacity (Q6 at 94.5 had demand 22.35B) while maintaining ~8.9B profit.
+- If demand fills capacity at 94.0, raise to 94.5 next quarter.
+- If demand fills capacity at 94.5, raise to 95.0 next quarter.
+- If demand underfills at any price, drop by 0.5 and stay there until demand fills capacity again.
+- The profit-maximizing price is the highest price where demand ≥ capacity. Historical evidence suggests this is 94.5-95.0 in strong quarters and 93.5-94.0 in weak quarters.
+
+KEY PRINCIPLE: Volume fills the factory and spreads fixed costs. A slightly lower price that guarantees full sales is far more profitable than a higher price that leaves inventory. The fixed cost of 118.1B per quarter demands maximum throughput.

@@ -1,0 +1,53 @@
+---
+
+**STRATEGY: Margin-First, Volume-Capped at 87%**
+
+**Core Principle:** Our cost structure means we need high margins per basket, not maximum volume. At 87% capacity, average production cost is ~90.7 VND/basket. Every VND of price above that is profit. Demand has ranged 2.42–2.77B across 8 quarters (average ~2.58B). At 87% capacity (2.70B), we produce near the upper end of demand, capturing most unmet demand while limiting inventory risk. The key insight from Q9-Q12: we left 3% of demand unserved (≈120M baskets/quarter) because we underproduced. Each unsold basket costs ~90.7 to produce + 0.442 holding + 3% spoilage = ~91.5 total loss. Each sold basket at price 100.5 earns ~9.8 margin. The expected value of producing 2.70B is strongly positive.
+
+**Price Selection:**
+- Set price at 100.5 every quarter. This is a fixed premium of +2.5 to +2.8 above market index (which has been 97.7–98.7).
+- Evidence: At price 99.0, our premium was +1.32 above market (Q11) and demand was 2.77B — the highest observed. At price 99.5, premium was +0.76 (Q9) and demand was 2.54B. The premium has NEVER caused demand loss in any quarter.
+- At price 100.5, margin per basket is ~9.8 VND (vs ~6.4 at price 99). On 2.6B baskets sold, this adds ~8.8B to quarterly profit.
+- NEVER go below 100. The marginal cost at 87% capacity is ~90.7. At price 99, margin is only 8.3. At price 100.5, margin is 9.8 — a 1.5 VND improvement per basket = ~3.9B extra per quarter.
+- If market price index rises above 99.5, set price to market_index + 1.5 (maintain consistent premium).
+- If market price index drops below 96, set price to 99 (floor to maintain minimum margin).
+
+**Quantity Selection:**
+- Produce at EXACTLY 87% of capacity (0.87 × K = ~2,699,218,019 baskets) every quarter.
+- Rationale: Across Q9-Q12, demand averaged 2.58B with a range of 2.42–2.77B. At 87% capacity (2.70B), we are positioned to capture the upper half of demand while limiting downside. In Q11, demand was 2.77B and we sold all 2.64B produced (85% capacity) — we left 130M demand unserved. At 87% capacity, we would have sold 2.70B, capturing 60M more revenue.
+- The marginal cost at 87% capacity is ~90.7 VND/basket. At price 100.5, each additional basket sold earns 9.8 margin. Even if 100M baskets go unsold (cost: 90.7 + 0.442 + 3% spoilage ≈ 91.5 each), the 1.6B extra revenue from selling 60M more baskets than at 85% capacity more than offsets the risk.
+- Expected calculation: If demand is 2.6B (median), we sell 2.6B at 100.5 = 261.3B revenue. Production cost at 2.70B ≈ 244.9B. Fixed 11.1B + marketing 0.5B + holding (100M × 0.442 = 0.04B) = 11.6B. Profit ≈ 261.3 - 244.9 - 11.6 = 4.8B operating. Wait — let me recalculate properly.
+- Actually: Revenue = 100.5 × min(demand, production) = 100.5 × 2.6B = 261.3B. Production cost = 88.39 × 2.70B + 2.5 × (2.70B)² / 3.10B = 238.7B + 5.86B = 244.5B. Fixed = 11.1B. Marketing = 0.5B. Holding = 0.1B × 0.442 = negligible. Total cost ≈ 256.1B. Operating profit ≈ 5.2B. Hmm, that seems low.
+- Let me recalculate for Q12 conditions: Revenue = 100.5 × 2.64B = 265.3B. Production cost at 2.64B = 88.39 × 2.64B + 2.5 × (2.64B)² / 3.10B = 233.3B + 5.61B = 238.9B. Fixed = 11.1B. Marketing = 0.5B. Total cost = 250.5B. Operating profit = 14.8B. At price 99 (actual Q12): Revenue = 99 × 2.64B = 261.4B. Same costs = 250.5B. Operating profit = 10.9B. So raising price from 99 to 100.5 adds ~3.9B. ✓
+- If inventory from previous quarter exceeds 50M baskets, reduce production to 82% capacity to work down inventory.
+- If inventory exceeds 100M, reduce to 78% capacity.
+
+**Marketing Selection:**
+- Set marketing at 500,000,000 VND (500M) per quarter. Always.
+- Marketing at 500M has worked perfectly across all quarters — demand has been driven by market conditions, not our marketing spend. There is zero evidence that more marketing increases demand.
+- NEVER spend more than 750M on marketing. The 500M level maintains brand presence without eroding margins.
+
+**Quarterly Decision Algorithm:**
+1. Read market price index from last quarter's report.
+2. Set price = clamp(market_price_index + 2.5, 100, 102). If market index < 96, set price = 99.
+3. Set quantity = 0.87 × K (exactly 2,699,218,019 baskets).
+4. If previous quarter ended with inventory > 50M baskets, reduce quantity to 0.82 × K.
+5. If previous quarter ended with inventory > 100M baskets, reduce quantity to 0.78 × K.
+6. Set marketing = 500,000,000.
+7. Before finalizing, estimate profit: (price × min(demand_estimate, quantity + inventory)) - (production_cost) - 11.1B fixed - 0.5B marketing - holding_cost. If estimated profit is below 5B, reduce quantity to 0.83 × K.
+
+**Key Lessons Embedded:**
+- Q9 at price 99.5, 75% capacity, 500M marketing: profit 25.1B, zero inventory. Demand 2.54B exceeded production 2.33B by 210M — massive unmet demand.
+- Q10 at price 99.5, 85% capacity, 500M marketing: profit -6.2B. Demand dropped to 2.42B, leaving 184M inventory. This was a demand shock, not a production error — 85% capacity is still reasonable.
+- Q11 at price 99.0, 77% capacity, 500M marketing: profit 26.9B. Demand surged to 2.77B. We sold 2.58B (production + inventory clearance) but demand was 2.77B — 190M unserved.
+- Q12 at price 99.0, 85% capacity, 500M marketing: profit 10.8B. Demand 2.72B, we sold all 2.64B produced — 80M unserved.
+- Average unmet demand across Q9-Q12: ~120M baskets/quarter. At 87% capacity (2.70B), we capture most of this.
+- Price premium of +1.0 to +1.3 above market has NEVER reduced demand. We can safely price at +2.5 above market.
+- The demand range is 2.42–2.77B. At 87% capacity (2.70B), worst case is 280M unsold (Q10 scenario). Cost of 280M unsold: 280M × 91.5 = 25.6B loss. But in 3 of 4 quarters, demand ≥ 2.54B, so we sell most of 2.70B. Expected profit is higher than at 85% capacity.
+
+**Risk Management:**
+- If two consecutive quarters show negative profit, cut production to 80% capacity and raise price to 101.
+- If equity drops below 650B, switch to defensive mode: 80% capacity, price 101, marketing 200M.
+- Always maintain enough cash buffer to cover fixed costs + interest (~21.4B/quarter) for at least 2 quarters.
+- If inventory exceeds 100M at end of any quarter, reduce next quarter's production to 78% capacity.
+- If demand drops below 2.3B for two consecutive quarters, reduce to 75% capacity permanently until demand recovers above 2.5B.

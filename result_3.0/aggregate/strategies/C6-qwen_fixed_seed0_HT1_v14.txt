@@ -1,0 +1,47 @@
+---
+
+**STRATEGY: Demand-Capped Production with Inventory Priority**
+
+**Core Principle:** At price 101, observed demand averages 16.87B baskets per quarter (range 15.88B–19.16B), well below capacity (20.25B). The biggest profit destroyer is overproduction creating inventory: each excess basket costs ~3.5 VND in holding and losses plus ~89 VND in sunk production cost, while the margin on that basket is only ~11 VND. The strategy must cap production near expected demand and aggressively clear inventory. A single quarter of overproduction (Q19: 19.2B produced vs 15.88B demand) costs 100B+ in losses.
+
+**Price:**
+- Set price at 101. This has been validated across Q17-Q20 as generating sufficient demand (15.88B–19.16B) while providing ~11 VND margin per basket.
+- If demand drops below 14B at price 101, revert to price 100 next quarter.
+- Never price below 98. Never price above 103.
+
+**Quantity:**
+- Use a demand-responsive rule with one-quarter lag, with LOWER targets than before:
+  - If last quarter's demand exceeded production by more than 500M baskets: produce at 92% of capacity (≈18.63B).
+  - If last quarter's demand was within 500M of production: produce at 88% of capacity (≈17.82B).
+  - If last quarter's demand was below production by more than 1B baskets: produce at 82% of capacity (≈16.61B).
+  - If last quarter's demand was below production by more than 3B baskets: produce at 78% of capacity (≈15.80B).
+- Rationale for lower targets: Q17-Q20 demand at price 101 averaged 16.87B. The old 95% target (19.2B) exceeded average demand by 2.3B, creating inventory every quarter. The new 88% target (17.82B) is only 1B above average demand, leaving room for upside but limiting downside. The 92% cap (18.63B) is reserved for strong demand signals only.
+- Never produce below 75% capacity (15.19B) — fixed costs are sunk regardless, so underproduction just wastes margin.
+- Never produce above 92% capacity — at 92%, marginal cost is ~87.83 VND, margin is ~13.17 VND at price 101. Above this, marginal cost rises faster than the benefit of capturing uncertain demand.
+
+**Marketing:**
+- Set marketing at 8B VND per quarter (0.5% of revenue). This level has been validated across Q17-Q20 as sufficient to maintain demand.
+- Do NOT increase marketing above 10B. Q4 proved that 25B marketing is destructive.
+- Do NOT decrease marketing below 6B. Lower marketing risks demand erosion.
+
+**Inventory management (CRITICAL — this is the #1 profit driver):**
+- If inventory exceeds 1B at end of any quarter, reduce production by 2B next quarter regardless of demand signal.
+- If inventory exceeds 2B at end of any quarter, reduce production by 3B next quarter.
+- If inventory is below 500M, produce at the demand-responsive target without adjustment.
+- Inventory holding cost (0.426 VND/basket/quarter) plus 3% loss means each basket held costs ~0.426 + 0.03 × 89 ≈ 3.1 VND total. At price 101 with ~11 VND margin, holding inventory destroys 28% of its value. Minimize inventory aggressively.
+- The goal is ZERO ending inventory every quarter. If you cannot achieve zero, you are overproducing.
+
+**Quarter-by-quarter guidance for Q21 onward:**
+- Q21: Inventory is 2.76B at end of Q20. Q20 demand was 16.56B (within 500M of production at 16.6B). Per the rule: produce at 88% capacity (17.82B) BUT subtract 2B for inventory >1B → produce 15.82B. This uses 15.82B production + 2.76B inventory = 18.58B available, which should cover most demand while drawing down inventory.
+- Q22: If inventory drops below 1B, produce at 88% capacity (17.82B). If inventory still above 1B, produce at 82% capacity (16.61B) minus 1B adjustment.
+- Q23+: Once inventory is cleared, target 88% capacity production as the new baseline. Adjust ±4% based on demand signals.
+
+**Key lessons embedded in this strategy:**
+1. Q17-Q20 demand at price 101 averaged 16.87B — far below the old 95% target of 19.2B. The old strategy systematically overproduced by 2-3B baskets per quarter.
+2. Q19 proved that producing 19.2B against demand of 15.88B creates 3.3B excess inventory, costing 100B+ in losses. This single quarter wiped out Q18's 349B profit.
+3. Q18 proved that when inventory is zero and production matches demand, profit can reach 349B. The key is matching production to demand, not maximizing production.
+4. The demand range at price 101 is 15.88B–19.16B. The midpoint is ~17.5B. Targeting 88% capacity (17.82B) is close to this midpoint, capturing most demand without systematic overproduction.
+5. Marketing at 8B is the sweet spot. Below 6B risks demand erosion; above 10B wastes money.
+6. Fixed costs (118B) + interest (10.6B) = ~129B overhead. At price 101 with 17B baskets sold and ~11 VND margin, gross margin is ~187B, covering overhead and leaving ~50B for marketing and profit. At 18B baskets, gross margin is ~198B, leaving ~60B. Every basket sold matters, but every basket overproduced costs more than it earns.
+7. The production cost function is convex: marginal cost rises from 85.23 at q=0 to 90.23 at full capacity. At 88% capacity, marginal cost is ~89.63. At price 101, margin is ~11.37 VND. At 92% capacity, marginal cost is ~89.83, margin is ~11.17 VND. The margin is positive but thin — don't push production higher than demand justifies.
+8. Version 7 (raising production) lost 92B/quarter. Version 8 (price 103) lost 149B/quarter. Version 9 (fixed 95%) lost 56B/quarter. Version 10 (inventory subtraction) lost 13B/quarter. Version 11 (95% cap) lost 1.7B/quarter. Version 12 (fixed 93% at price 100) lost 71B/quarter. The winning approach is demand-responsive with LOWER production targets that match actual observed demand.

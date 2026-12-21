@@ -1,0 +1,64 @@
+**Price: Set at 100.00 every quarter.**
+Price 100 is competitive. Market price index hovers at 98.5, meaning competitors price lower, yet we still serve the vast majority of demand at 100. Lowering price destroys margin without meaningful volume gain. Raising above 100 risks unsold inventory. Hold at 100.
+
+**Marketing: Set at 0 VND every quarter.**
+Marketing has consistently destroyed profit. Zero marketing preserves 12–14B VND per quarter. Demand is driven by market conditions and competitor actions, not our spend.
+
+**Quantity: Use a 70/30 weighted demand estimate and produce to match it, capped at 90% capacity (4,179,213,477 baskets).**
+
+The core problem with version 15 was the 85% capacity cap (3.95B), which became a binding constraint as demand trended upward. Evidence:
+- Q23: demand 4.14B, produced 3.85B → 297M unmet demand, lost ~4.3B in potential profit
+- Q24: demand 4.43B, produced 4.14B → 284M unmet demand, lost ~4.1B in potential profit
+- Combined Q23+Q24: ~580M baskets of unmet demand = ~8.4B in lost profit
+
+The 70/30 weighted average formula:
+- demand_estimate = 0.70 × most_recent_demand + 0.30 × previous_demand
+
+This weights the most recent quarter heavily to track demand shifts faster. Testing on recent data:
+- Before Q23: 0.70 × 3.86B + 0.30 × 2.76B = 3.53B (underestimates recovery; overridden by using most recent demand when recovery is strong)
+- Before Q24: 0.70 × 4.14B + 0.30 × 3.86B = 4.06B (close to actual 4.43B but capped at 3.95B under old rule)
+
+**Why 90% capacity (4.18B) as the ceiling instead of 85%:**
+At 90% capacity, marginal cost is ~86.17 VND/basket, still well below price 100 (margin ~13.83 VND). Demand has exceeded 3.9B in 3 of the last 4 quarters. The 85% cap (3.95B) was binding in Q23 and Q24, causing systematic underproduction. At 90%, we can capture more of demand while still maintaining a 10% safety buffer against the catastrophic overproduction that occurred at 100% capacity.
+
+**Profitability analysis at 4.18B production, price 100, zero marketing:**
+- Revenue: 418B VND
+- Production cost: 81.26 × 4.18B + (5.00/2) × (4.18B)² / 4.64B ≈ 339.7B + 9.4B = 349.1B VND
+- Fixed cost: 58.9B VND
+- Total cost: ~408.0B VND
+- Operating profit: ~10.0B VND (significantly better than 5-7B at 3.85B)
+
+At 4.14B production (Q24 actual):
+- Revenue: 414B, production cost ~345B, fixed 58.9B → profit ~10.1B
+- This matches Q24's actual profit of 9.4B (after interest and tax)
+
+**Production procedure (MANDATORY):**
+1. Check inventory at start of quarter.
+2. Calculate demand_estimate = 0.70 × most_recent_demand + 0.30 × previous_demand. If only one quarter of data, use that figure.
+3. Set production = max(0, demand_estimate - inventory_at_start).
+4. Cap production at 4,179,213,477 (90% capacity).
+5. Set price = 100.
+6. Set marketing = 0.
+
+**Inventory clearance rule (unchanged — full clearance required):**
+If inventory exists at the start of a quarter, production must be reduced to ensure inventory reaches zero by end of quarter. Production = max(0, demand_estimate - inventory). If this yields a negative number, produce 0.
+
+**Risk management:**
+- The 90% cap prevents the catastrophic overproduction losses seen at 100% capacity (Q5, Q7).
+- The 70/30 weighting reduces lag in demand estimation, preventing both underproduction and overproduction.
+- If demand drops below 3.3B for two consecutive quarters, reduce the 70% weight to 60% to be more conservative.
+- If demand exceeds 4.2B for two consecutive quarters, consider raising the cap to 92% capacity.
+
+**Monitoring rules:**
+- If demand exceeds 4.0B for two consecutive quarters, increase production toward 4.18B (90% cap).
+- If demand drops below 3.3B, investigate competitor pricing. Consider price 99 only if demand stays below 3.3B for three consecutive quarters.
+- If inventory exceeds 100M at quarter start, produce at demand estimate minus full inventory to clear it completely.
+- Never produce at full capacity. Never produce above 90% capacity. Never produce above demand estimate.
+
+**Summary of quarterly decision procedure:**
+1. Check inventory at start of quarter.
+2. Estimate demand = 0.70 × most_recent_demand + 0.30 × previous_demand.
+3. Set production = max(0, demand_estimate - inventory at start).
+4. Cap production at 4,179,213,477 (90% capacity).
+5. Set price = 100.
+6. Set marketing = 0.

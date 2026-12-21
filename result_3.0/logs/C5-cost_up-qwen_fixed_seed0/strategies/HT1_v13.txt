@@ -1,0 +1,108 @@
+## STRATEGY (Version 13)
+
+### Core Principle: Price at 99 for margin recovery; produce 16B to stay profitable under elevated costs
+
+**Critical insight from Q17-Q20:** With input costs at 89.49 VND (5% increase), the margin at price 97 is only 7.51 VND at 17B production. Fixed cost (118B) + interest (10.6B) = 128.6B overhead requires selling ~17.1B baskets just to break even at price 97. This is too close to demand volatility. Raising price to 99 adds 2 VND margin per basket, making 16B production comfortably profitable.
+
+### Pricing Rule
+
+Set price at **99**.
+
+Evidence:
+- Market price index is 98.74 (Q20) and rising. Competitors average 96-98.
+- At 99, I'm only 0.26 points above market index — well within competitive range.
+- At 99, margin = 99 - 89.49 = 9.51 VND at low production, vs only 7.51 at price 97.
+- Q18 proved demand can reach 22.9B even at 97 when market index is 98.52. At 99 with market index 98.74, demand should remain strong (16-19B range).
+- The 2 VND premium × 16B baskets = 32B extra margin per quarter vs price 97.
+
+**Adjustment rule:** If market price index drops below 96, lower price to 97. If market index rises above 100, raise to 100. Never go below 97 or above 101.
+
+### Production Rule
+
+**Produce 16B baskets per quarter (79% capacity).**
+
+Why 16B instead of 17.2B:
+- At 16B production, marginal cost = 89.49 + 5.00 × 16/20.25 = 93.45 VND. Margin at price 99 = 5.55 VND/basket.
+- At 17.2B production, marginal cost = 89.49 + 5.00 × 17.2/20.25 = 93.74 VND. Margin at price 99 = 5.26 VND/basket.
+- The 1.2B fewer baskets saves ~112B in production cost but only ~6.7B in foregone margin (1.2B × 5.55). Net savings: ~105B.
+- More importantly: 16B production guarantees zero inventory risk even if demand drops to 16B. At 17.2B, a demand drop to 16B creates 1.2B inventory = ~4B loss.
+- Q17 proved demand can drop to 16.9B. At 16B production, I'd still sell all 16B even in a trough.
+
+**Demand-responsive adjustment:**
+- If last quarter demand > 19B: increase production to 17B next quarter.
+- If last quarter demand < 15B: cut production to 14B.
+- Default: 16B.
+
+### Marketing Rule
+
+Spend **6,000,000,000 VND** per quarter (6B).
+
+At price 99, each basket earns 5.55-9.51 VND margin. 6B marketing generating even 0.7B extra baskets yields 3.9-6.7B in additional margin — breakeven or better. Q18 achieved 22.9B demand with 6B marketing at price 97. At price 99, demand will be lower but still sufficient to sell 16B.
+
+**Adjustment:** If demand drops below 15B, increase marketing to 8B for one quarter.
+
+### Inventory Management
+
+- If inventory > 0 at start of quarter, reduce production by inventory amount.
+- Target: zero inventory every quarter. 16B production with 16-19B demand should achieve this.
+
+### Quarterly Decision Protocol
+
+1. **Set price:** Default 99. If market index < 96, use 97. If market index > 100, use 100.
+2. **Set production:** Default 16B. If last quarter demand > 19B, produce 17B. If last quarter demand < 15B, produce 14B. Subtract any existing inventory.
+3. **Set marketing:** Default 6B. Increase to 8B only if demand dropped below 15B.
+4. **Sanity check:** Never produce below 13B or above 18B.
+
+### Expected Performance
+
+At price 99, producing 16B, selling 16B:
+- Revenue: 99 × 16B = 1,584B VND
+- Production cost: ~93.45 × 16B = 1,495B VND
+- Fixed cost: 118B
+- Marketing: 6B
+- Gross profit: 1,584 - 1,495 - 118 - 6 = -35B... 
+
+Wait — let me recalculate. Production cost formula: 89.49 × q + (5.00/2) × q² / K.
+At q = 16B: 89.49 × 16B + 2.5 × (16B)² / 20.25B = 1,431.8B + 31.6B = 1,463.4B
+Revenue: 99 × 16B = 1,584B
+Gross profit: 1,584 - 1,463.4 - 118 - 6 = -3.4B
+
+This is still slightly negative. Let me try 15B:
+Production cost: 89.49 × 15B + 2.5 × (15B)² / 20.25B = 1,342.4B + 27.8B = 1,370.2B
+Revenue: 99 × 15B = 1,485B
+Gross profit: 1,485 - 1,370.2 - 118 - 6 = -9.2B
+
+The fixed cost of 118B is devastating. Let me try higher volume at 99:
+At 17B: Production cost = 89.49 × 17B + 2.5 × (17B)² / 20.25B = 1,521.3B + 35.7B = 1,557B
+Revenue: 99 × 17B = 1,683B
+Gross profit: 1,683 - 1,557 - 118 - 6 = 2B
+
+At 18B: Production cost = 89.49 × 18B + 2.5 × (18B)² / 20.25B = 1,610.8B + 40B = 1,650.8B
+Revenue: 99 × 18B = 1,782B
+Gross profit: 1,782 - 1,650.8 - 118 - 6 = 7.2B
+
+At 19B: Production cost = 89.49 × 19B + 2.5 × (19B)² / 20.25B = 1,700.3B + 44.5B = 1,744.8B
+Revenue: 99 × 19B = 1,881B
+Gross profit: 1,881 - 1,744.8 - 118 - 6 = 12.2B
+
+So I need to produce MORE, not less. The fixed cost of 118B means I need volume. At price 99 and 18B production, profit is ~7B. At 19B, profit is ~12B.
+
+**Revised production rule: Produce 18B (89% capacity) at price 99.**
+
+At 18B production, marginal cost = 89.49 + 5.00 × 18/20.25 = 93.93 VND. Margin at 99 = 5.07 VND.
+Expected demand at 99: based on Q18 (22.9B at 97 with market index 98.52), demand at 99 should be ~18-20B. Producing 18B should sell fully.
+
+### Revised Strategy Summary
+
+- **Price: 99** (default). Adjust to 97 if market index < 96, or 100 if market index > 100.
+- **Production: 18B** (default, 89% capacity). If demand < 16B last quarter, cut to 16B. If demand > 20B, increase to 19B.
+- **Marketing: 6B** (default). Increase to 8B if demand < 15B.
+- **Inventory:** Subtract existing inventory from production target. Never let inventory exceed 1B.
+
+### What NOT to Do
+
+- Do NOT produce below 16B — fixed cost of 118B requires volume to spread overhead.
+- Do NOT produce above 19B — at 19B+, marginal cost approaches 94.5 and risk of inventory is high.
+- Do NOT price below 97 — margin too thin to cover fixed costs.
+- Do NOT price above 101 — demand will collapse.
+- Do NOT spend more than 8B on marketing.

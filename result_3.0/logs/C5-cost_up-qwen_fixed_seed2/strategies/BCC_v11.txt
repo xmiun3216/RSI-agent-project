@@ -1,0 +1,54 @@
+---
+
+STRATEGY:
+
+**PRICING**
+Set price at 99.00. This is the profit-maximizing price given our capacity constraint. Evidence:
+- Q13 at price 98: demand 11.06B, sold 11.43B (including inventory), capacity 10.16B → 897M baskets of demand went unserved at 98. Those baskets would have been sold at 99 (Q10 showed demand 11.04B at 99, still 880M above capacity).
+- Q10 at price 99: demand 11.04B, sold all capacity, profit -13.8B (with 10B marketing). With only 1B marketing, profit would be ~+27B.
+- Q14 at price 100: demand 9.84B, sold 9.86B → demand BELOW capacity. Price 100 leaves money on the table by not filling capacity.
+- The demand cliff between 99 and 100 is severe (~1.2B demand drop). At 99, demand still exceeds capacity by ~880M, so every basket sells.
+
+Do not go above 99. Do not go below 98 unless competitors collectively drop below 95.
+
+**PRODUCTION**
+Produce at full capacity: 10,164,663,425 baskets per quarter. At price 99 with demand exceeding capacity by 800M+, every basket sells. Full capacity maximizes revenue and spreads fixed costs over the most baskets.
+
+Average marginal cost at full capacity: 87.95 + 5.00 × 10.16B / (2 × 10.16B) = 90.45 VND/basket.
+Margin at price 99: 99 - 90.45 = 8.55 VND/basket.
+Gross margin: 8.55 × 10.16B = 86.9B.
+After fixed cost (70.8B) and marketing (1B): operating profit ≈ +15.1B.
+
+If inventory from prior quarter exceeds 200M baskets, reduce production to 9,800,000,000 to draw down stock. If inventory is zero and demand signals suggest growth, maintain full capacity.
+
+**MARKETING**
+Set marketing at 1,000,000,000 VND per quarter. Evidence shows marketing has minimal marginal impact on demand at price 99:
+- Q10: 10B marketing at price 99 → demand 11.04B
+- Q13: 29.1B marketing at price 98 → demand 11.06B
+- Q16: 1B marketing at price 98 → demand 11.64B
+
+The demand variation is driven almost entirely by price, not marketing. At price 99, demand exceeds capacity even with minimal marketing. The 28-29B saved on marketing per quarter directly adds to profit. Even if demand drops 500M from reduced marketing, we still sell all 10.16B produced.
+
+If demand drops below 9.5B at price 99 for two consecutive quarters, increase marketing to 5,000,000,000. Never exceed 10,000,000,000.
+
+**INVENTORY MANAGEMENT**
+Aim for zero end-of-quarter inventory. If inventory exceeds 300M at quarter start, cut production by 400M below normal target. Holding cost (0.44/basket/quarter) plus 3% loss per quarter makes excess inventory costly. At price 99 with demand exceeding capacity by 800M+, inventory should naturally be zero.
+
+**PROFIT TARGET**
+At price 99, production 10.16B (full capacity), marketing 1B:
+- Revenue: 10.16B × 99 = 1,006.3B
+- Production cost: 10.16B × 90.45 = 919.0B
+- Fixed cost: 70.8B
+- Marketing: 1B
+- Total costs: 990.8B
+- Operating profit: +15.5B (before interest/tax)
+
+This improves on the 98-price strategy by ~900M per quarter (the extra 1 VND margin on 897M baskets that were previously sold at 98 but would sell at 99).
+
+**MONITORING RULES**
+- If market price index drops below 97, consider matching at market index minus 0.5.
+- If any major competitor drops price below 95, hold at 99 and increase marketing to 5B to defend share.
+- If demand at 99 falls below 10.0B for two consecutive quarters, test price 98 with 1B marketing.
+- If demand at 99 exceeds capacity by >1B for two consecutive quarters, test price 99.5.
+- Track marketing effectiveness: if demand at 99 with 1B marketing is within 200M of demand at 99 with 10B marketing, keep marketing at 1B permanently.
+- If profit is negative at 99 with 1B marketing for two consecutive quarters, investigate whether competitor pricing has shifted and consider adjusting.

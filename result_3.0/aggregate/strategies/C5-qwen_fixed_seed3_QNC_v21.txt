@@ -1,0 +1,63 @@
+---
+
+**STRATEGY — Version 19**
+
+**Price: Set at exactly 100 every quarter.**
+- Demand collapses above 100. At 100, demand approaches or exceeds capacity in most quarters. Never deviate.
+
+**Quantity: Produce the 3-quarter rolling average of demand, capped at 95% capacity (4.98B), floored at 3.5B.**
+
+Production formula:
+1. Compute rolling average = (demand_Q-2 + demand_Q-1 + demand_Q) / 3.
+2. Target = rolling average × 0.95 (5% safety haircut).
+3. Subtract any inventory carried into this quarter.
+4. Cap at 4.98B (95% of capacity). Floor at 3.5B.
+5. Produce this amount.
+
+**Why 3-quarter rolling average instead of single-quarter signal:**
+- Single-quarter signals caused catastrophic overproduction twice: Q24 (used Q23 demand 4.81B, actual demand fell to 3.92B, -58B loss) and Q28 (used Q27 demand 4.96B, actual demand fell to 4.67B, -26B loss with 503M inventory).
+- The rolling average smooths these spikes. Example: if demands are Q25=5.15B, Q26=4.89B, Q27=4.96B, the rolling average is 5.00B. With 5% haircut, target = 4.75B. This is well below the 4.98B cap and provides a 230M buffer against demand dropping to 4.67B.
+- In contrast, single-quarter signal would target 4.96B × 0.95 = 4.71B — similar in this case, but the rolling average is more stable when one quarter has an anomalous spike or dip.
+- The rolling average prevents both overproduction (by not overreacting to a single strong quarter) and underproduction (by not overreacting to a single weak quarter).
+
+**Why 95% cap (4.98B) instead of 85% cap (4.46B):**
+- Q25–Q27 demand averaged 5.00B. The 85% cap (4.46B) left 265M–644M unserved per quarter, costing 2.8B–6.9B in foregone profit each quarter.
+- At 4.98B production, marginal cost is 94.03 VND vs 100 price = 5.97 VND margin per basket. Even if demand drops to 4.5B, we'd hold only 480M inventory (manageable cost ~214M holding + 3% loss ≈ 228M total).
+- The rolling average signal prevents the Q24/Q28-style overproduction that the 95% cap enabled under single-quarter signals.
+- With rolling average at 5.00B and 5% haircut, target = 4.75B — well below 4.98B cap, providing natural safety margin.
+
+**Why 5% haircut on the rolling average:**
+- The rolling average already smooths volatility, so a smaller haircut suffices.
+- 5% of 4.75B = 238M buffer. If demand drops 10% from average (e.g., from 5.0B to 4.5B), we'd hold only 250M inventory — manageable.
+- If demand drops 20% (e.g., from 5.0B to 4.0B), we'd hold 750M inventory — painful but not catastrophic (~335M holding + 3% loss).
+- The 5% haircut balances capturing upside profit against downside risk.
+
+**Marketing: Set at 1B VND every quarter.**
+- Data shows marketing has negligible marginal impact at this level. 1B saves 1B/quarter vs higher levels.
+- If demand drops below 3.5B for two consecutive quarters, increase to 2B as diagnostic test.
+
+**Inventory management: Target near-zero inventory.**
+- Never let inventory exceed 10% of capacity (525M baskets) at quarter end.
+- If projected inventory would exceed this, cut production immediately.
+- Subtract inventory from production target before applying cap.
+
+**Monitoring rules:**
+- If market price index drops below 97, reduce production cap to 90% capacity (4.72B).
+- If demand exceeds production by more than 500M for two consecutive quarters, increase next quarter's target by 3% (still capped at 4.98B).
+- If demand drops below 4.0B, immediately cut production to 3.8B next quarter regardless of rolling average.
+- Never produce more than 4.98B under any circumstance.
+
+**Profit reality check:**
+- At 4.75B production (typical rolling average target), cost = 89.27 × 4.75B + 2.5 × 4.75B² / 5.246B = 424.0B + 10.7B = 434.7B.
+- Revenue at 4.75B sold × 100 = 475B. Fixed cost 17.8B, marketing 1B. Profit ~21.5B before interest.
+- After interest (10.9B), equity impact ~+10.6B per quarter.
+- At 4.98B production (cap), cost = 89.27 × 4.98B + 2.5 × 4.98B² / 5.246B = 444.6B + 11.8B = 456.4B. Revenue 498B. Profit ~23.8B before interest.
+- The rolling average signal with 5% haircut typically targets 4.75B–4.85B, capturing most demand while preventing overproduction.
+
+**Version comparison rationale:**
+- Version 18 used 85% cap (4.46B) with single-quarter signal. This version uses 95% cap (4.98B) with 3-quarter rolling average.
+- Version 18's 85% cap left 265M–644M unserved per quarter in Q25–Q27, costing 2.8B–6.9B foregone profit each quarter.
+- Version 18's single-quarter signal caused Q28 overproduction (-26B loss) when demand dropped from 4.96B to 4.67B.
+- The 3-quarter rolling average smooths demand volatility, preventing both overproduction and underproduction.
+- The 95% cap captures more upside when demand is strong, while the rolling average signal provides safety against demand drops.
+- Net expected improvement: capturing 3B–7B additional profit per quarter from reduced underproduction while preventing catastrophic losses through smoothed demand signal.

@@ -1,0 +1,46 @@
+STRATEGY:
+
+PRICE: Set price at 98. This remains the optimal price under the 5% cost surcharge. At full capacity, marginal cost is 97.35 VND/basket. At 98, margin is 0.65 VND/basket (positive but thin). At 99, the demand cliff is confirmed across four data points (Q20: 8.17B, Q21: 8.60B, Q26: 7.70B, and Q27's collapse after Q26's 99 test). Never price above 98. Never price below 97.35.
+
+NEVER PRICE BELOW 97.35: The 5% cost surcharge makes this a hard floor. Every VND below 97.35 destroys value on every basket produced.
+
+NEVER PRICE ABOVE 98: The demand cliff at 99 is confirmed by multiple catastrophic results. At 99, demand drops to 7.7-8.6B, creating massive inventory buildup and holding costs that far outweigh any margin improvement.
+
+QUANTITY: Produce 9,000,000,000 baskets (88.6% of capacity). This is a critical change from the previous full-capacity strategy. Rationale: Q25-Q28 demand at 98 averaged 8.48B (range: 7.11B to 9.57B), well below the 10.16B capacity. Producing at full capacity while demand averages 8.48B creates 1.68B baskets of excess inventory per quarter, incurring:
+- Holding costs: 1.68B × 0.440 = 739M VND per quarter
+- Inventory loss: 3% of accumulated inventory (4.45B at end of Q28) = 133M baskets lost per quarter
+- Compounding effect: inventory grows each quarter, increasing both costs
+
+At 9.0B production, MC is 92.35 VND/basket (87.95 + 5.00 × 9.0/10.16), yielding 5.65 VND margin per basket at price 98. This is 8.7× better than the 0.65 margin at full capacity. Even if demand is only 7.5B, we sell 7.5B at 5.65 margin = 42.4B margin contribution, far better than full capacity's 6.6B.
+
+ADJUSTMENT RULES FOR QUANTITY:
+- Default: produce 9.0B baskets
+- If demand at 98 exceeds 9.5B for two consecutive quarters, increase production to 9.5B
+- If demand at 98 exceeds 10.16B (capacity), increase to full capacity
+- If demand at 98 drops below 7.0B for two consecutive quarters, reduce production to 8.0B
+- Never produce below 7.0B unless demand is catastrophically low (<6.0B)
+
+MARKETING: Set marketing to 0 by default. At 98, demand has been volatile but averaging 8.48B. Marketing dollars reduce profit dollar-for-dollar when demand is uncertain. However, implement a conditional rule:
+
+ADJUSTMENT RULES FOR MARKETING:
+- Default: marketing = 0
+- If demand at 98 drops below 8.5B for two consecutive quarters, set marketing to 2% of last quarter's sales revenue
+- The 2% marketing budget (approximately 17-19B VND based on recent revenue) may stimulate demand enough to justify the cost
+- If demand recovers above 9.0B after marketing, continue at 2% for one more quarter, then reduce to 1%
+- If demand remains below 8.5B after two quarters of 2% marketing, the problem is structural, not price/marketing related — revert to 0 marketing and accept lower demand
+
+KEY PRINCIPLE: Under deteriorating demand conditions (Q25-Q28 average 8.48B vs earlier average 10.68B), the profit-maximizing strategy shifts from "fill capacity at thin margin" to "produce less at higher margin." The 5% cost surcharge creates a convex cost function where marginal cost rises steeply with production volume. At 9.0B production, MC is 92.35, yielding 5.65 margin/basket. At full capacity, MC is 97.35, yielding only 0.65 margin/basket. The 8.7× margin improvement at 9.0B production far outweighs the revenue loss from not producing the extra 1.16B baskets.
+
+STRUCTURAL REALITY: Even with optimized production at 9.0B and 5.65 margin/basket, if demand is 8.5B, margin contribution is 48.0B vs 70.8B fixed cost — we still lose ~22.8B per quarter. This is dramatically better than the -64B loss at full capacity with 0.65 margin. The structural problem (5% surcharge + high fixed costs) cannot be solved by pricing or production alone, but we can minimize losses by avoiding inventory buildup and operating at higher margin per basket.
+
+ADJUSTMENT RULES SUMMARY:
+- Default price: 98
+- Hard floor: 97.35 (marginal cost at full capacity)
+- Hard ceiling: 98 (demand cliff at 99 confirmed)
+- Default production: 9.0B baskets (88.6% capacity)
+- Increase production only if demand exceeds 9.5B for two consecutive quarters
+- Reduce production if demand drops below 7.0B for two consecutive quarters
+- Default marketing: 0
+- Conditional marketing: 2% of revenue if demand <8.5B for two consecutive quarters
+- Never produce at full capacity unless demand consistently exceeds 10.0B
+- Monitor inventory levels: if inventory exceeds 2.0B baskets, reduce production by 1.0B next quarter

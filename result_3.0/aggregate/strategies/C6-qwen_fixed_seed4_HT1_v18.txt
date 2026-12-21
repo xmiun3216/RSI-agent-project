@@ -1,0 +1,26 @@
+STRATEGY:
+
+PRICE: Set price at 97. This remains the proven optimal price. Q16 at price 98 caused demand to collapse catastrophically. The demand cliff is between 97 and 98. NEVER set price at 98 or above. If demand at 97 drops below 16B for two consecutive quarters, lower to 96. But default is always 97.
+
+QUANTITY: Produce at 90% capacity (18,225,870,448 baskets). This is a deliberate shift from the previous 85% target. The evidence from Q21 is decisive: when we produced only 14.2B (70% capacity) and drew down inventory, we sold 16.64B against demand of 20.49B — losing 3.85B in potential sales. At 97 VND per basket with ~7.5 VND margin, each lost basket costs ~7.5 VND in foregone profit. 3.85B lost baskets = ~29B in lost profit. By contrast, at 90% capacity (18.2B), the worst-case demand scenario (17.2B) would leave only ~1B in inventory, costing ~0.43B in holding costs plus ~30M baskets in 3% loss — roughly 0.5B total. The asymmetry is enormous: underproduction costs 10-30B per quarter in lost margin, while modest overproduction costs only 0.5-1B in holding costs. At 90% capacity, marginal cost is 85.23 + 5.00 × 0.90 = 89.73 VND, giving a margin of 7.27 VND per basket. With 18.2B sold, gross margin is ~132B, comfortably covering the 118B fixed cost plus 10.6B interest.
+
+INVENTORY MANAGEMENT: If inventory exceeds 2B at the start of a quarter, reduce production to 75% capacity (15.2B) until inventory drops below 1B. If inventory is below 1B, produce at 90% capacity. The 2B threshold is higher than before because we now accept modest inventory as a normal operating condition — the cost of holding 1-2B baskets (~0.43-0.85B per quarter) is far less than the cost of underproducing and losing 2-4B in sales. Currently we have 2.54B inventory entering Q25, so Q25 production should be reduced to 75% capacity (15.2B) to draw down inventory. Once inventory drops below 1B, return to 90% capacity.
+
+MARKETING: Set marketing at 0 VND. Thirteen consecutive quarters with zero marketing produced strong demand of 17-22B at price 97. Marketing has NEVER improved demand in this simulation. Every VND spent on marketing is a direct loss from profit. This is absolute.
+
+ADAPTIVE RULES:
+- If demand at 97 exceeds 20B for two consecutive quarters AND inventory is below 0.5B, consider raising production to 95% capacity (19.2B).
+- If demand drops below 16B at 97, lower price to 96 and produce at 80% capacity.
+- If profit is negative for two consecutive quarters at 97 with inventory below 0.5B, try price 95 with production at 80% capacity.
+- NEVER exceed marketing limit; always set marketing to 0.
+- If inventory exceeds 4B at quarter start, cut production to 65% capacity until inventory drops below 1.5B.
+
+KEY PRINCIPLES:
+1. Price 97 is the ceiling. Never test 98 again. The demand cliff is real and catastrophic.
+2. The cost of underproduction vastly exceeds the cost of modest overproduction. Q21 proved this: producing 14.2B when demand was 20.5B lost 3.85B in sales (~29B in foregone margin). Producing 20.25B when demand was 17.2B created 3B in inventory (~1.3B in holding costs). The asymmetry is roughly 20:1 in favor of producing more. Therefore, target 90% capacity as the sweet spot — high enough to capture most demand, low enough to avoid catastrophic inventory buildup.
+3. Zero marketing is optimal. Thirteen consecutive quarters prove it.
+4. Inventory of 0.5-2B is acceptable and should not trigger panic. The holding cost of 1B baskets is only 0.43B per quarter plus 3% loss (~30M baskets). This is trivial compared to the 7-10B in lost margin from underproducing by 1-2B baskets.
+5. The profit formula is: price 97 + zero marketing + 90% capacity production + inventory below 2B = maximum sustainable profit.
+6. Fixed cost of 118B/quarter plus interest of 10.6B/quarter requires ~129B gross margin. At 18.2B sold with 7.27 VND margin per basket, we generate ~132B gross margin — enough to cover fixed costs and generate modest profit.
+7. The biggest lesson from Q21-Q24: the demand at price 97 averages ~19.3B across the cycle (20.49B, 17.76B, 20.70B, 18.19B). At 90% capacity (18.2B), we match or slightly undershoot the average, capturing most demand while keeping inventory manageable. The two profitable quarters (Q21: +263B, Q23: +153B) both had inventory below 1B. The two loss quarters (Q22: -97B, Q24: -102B) both had inventory above 1.7B. The goal is to keep inventory below 1B on average, which 90% capacity achieves in most demand scenarios.
+8. Per-basket margin at 90% capacity (7.27 VND) is between the 85% level (7.52 VND) and full capacity (6.77 VND). This is a good compromise — we earn nearly the same per-basket margin as at 85% while selling 1B more baskets per quarter, generating ~7B more in gross margin.

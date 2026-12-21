@@ -1,0 +1,41 @@
+STRATEGY:
+
+**Price Selection:**
+- Set price at 97 initially. This is close to the market average price index (which has ranged 96.5-99) and well above marginal cost at moderate production levels.
+- If demand exceeds capacity by more than 10%, raise price by 2-3 points next quarter.
+- If demand falls below 80% of capacity, lower price by 2-3 points next quarter.
+- Never price more than 5 points above the market price index. Historical data shows demand collapses when price significantly exceeds market average (at 105, demand was only 3.7B vs 8.7B at 93-95).
+- Target price range: 95-102. The sweet spot appears to be where demand is approximately equal to capacity (around 7.3B baskets).
+
+**Quantity Selection:**
+- NEVER produce at full capacity unless demand has been confirmed to exceed capacity in the current or immediately prior quarter.
+- Production rule: Set quantity equal to the most recent quarter's demand estimate, adjusted by a safety factor of 0.95 (produce 95% of expected demand) to avoid inventory buildup.
+- If inventory is above zero at the start of a quarter, reduce production to zero or near-zero until inventory is drawn down.
+- If inventory exceeds 1B baskets, produce nothing and sell from inventory only.
+- The marginal cost at full capacity (95.36) plus fixed cost allocation makes overproduction extremely costly. Unsold inventory incurs 0.452 VND/basket holding cost plus 3% loss per quarter.
+
+**Marketing:**
+- Start with zero marketing. Only introduce marketing if demand falls below 70% of capacity for two consecutive quarters despite pricing at or below market average.
+- If marketing is used, start at 1% of the marketing limit and observe demand response.
+- Marketing is a last resort, not a first tool.
+
+**Inventory Management (Critical):**
+- Inventory is the primary source of losses. At end of Q4, inventory was 7.4B baskets (over 100% of capacity), generating enormous holding costs.
+- If inventory exists at quarter start, prioritize selling it before producing new baskets.
+- Calculate: holding cost for 7B baskets = ~3.2B VND/quarter plus 3% loss (~210M baskets lost). This is devastating.
+- Rule: If projected demand (based on price elasticity observed) is less than capacity, produce only the projected demand amount.
+
+**Profitability Threshold:**
+- Fixed cost + interest = ~53.8B VND/quarter must be covered regardless of production.
+- At price 97 and selling 7.3B baskets: revenue = 708B, production cost ≈ 677B (at ~92.7 avg marginal cost for 7.3B), leaving ~31B gross margin before fixed costs. This barely covers fixed+interest.
+- At price 98 and selling 7.3B: revenue = 716B, margin improves to ~39B before fixed costs.
+- At price 100 and selling 7.3B: revenue = 730B, margin improves to ~53B before fixed costs - this would be profitable.
+- The key insight: we need BOTH high price AND high volume. But raising price too much kills demand. The optimal is likely 97-100 where demand still approaches capacity.
+
+**Quarter-by-quarter adaptation:**
+- Q1: Price 97, produce 7.0B (slightly below capacity to test demand safely), marketing 0.
+- Q2: If demand > 7.0B, raise price to 99 and produce 7.2B. If demand < 6.0B, lower price to 95 and produce 6.0B.
+- Q3-Q4: Continue adjusting based on observed demand. Always match production to demand.
+- If at any point inventory builds above 2B, immediately cut production to zero next quarter and lower price to draw down inventory.
+
+**Key Principle:** A small loss from slightly under-producing (lost sales opportunity) is far less damaging than a massive loss from over-producing (inventory holding costs + 3% spoilage). Err on the side of caution with production volumes.

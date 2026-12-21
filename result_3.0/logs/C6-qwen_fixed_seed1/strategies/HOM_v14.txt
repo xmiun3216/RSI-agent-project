@@ -1,0 +1,56 @@
+---
+
+**STRATEGY (Version 13):**
+
+**PRICING RULE — LOCKED AT 98:**
+Price is set at 98.00 every quarter without exception. This price has been empirically validated: at 98, demand has consistently exceeded or matched production when production was properly sized. At 97, demand was lower. At 99, demand collapsed causing massive losses. The demand cliff is between 98 and 99. There is no scenario where experimenting with price improves profit. Do NOT raise to 99. Do NOT lower to 97. Price 98 is optimal.
+
+**MARKETING RULE — ZERO ALWAYS:**
+Spend exactly 0 VND on marketing. Marketing has never been shown to increase demand sufficiently to justify its cost. At price 98, demand is what it is — marketing does not reliably shift it enough to overcome its expense.
+
+**QUANTITY RULE — PRODUCE TO MAXIMIZE SALES WITH MINIMAL RISK:**
+
+The critical insight from Q17-Q20: we consistently left 6% of demand unserved (260-440M baskets per quarter). Each unsold basket represents 12-17 VND of lost marginal profit. Over Q17-Q20, this cost us approximately 30-40B in foregone profit. Meanwhile, the risk of small inventory (100-250M baskets) costs only 0.4-1.5B per quarter in holding costs and decay. The asymmetry strongly favors producing MORE, not less.
+
+NEW PRODUCTION FORMULA:
+1. Look at the most recent quarter's demand figure.
+2. Calculate expected demand as the average of the last 2 quarters' demand figures.
+3. Add a 300M buffer to expected demand.
+4. Subtract current inventory from that total.
+5. Produce: min(capacity K, expected_demand + 300M - current_inventory).
+6. Never produce more than capacity K.
+
+In simpler terms:
+- If inventory is 0 and recent demand averaged 4.2B, produce min(K, 4.5B) — capture the upside.
+- If inventory is 200M and recent demand averaged 4.2B, produce min(K, 4.3B) — still aim to sell everything.
+- If inventory is 500M+, produce min(K, expected_demand + 100M - inventory) — reduce buffer to clear excess.
+
+**WHY 300M BUFFER (not 100M or 200M):**
+- Q17: demand 4.49B, produced 3.70B → 787M unmet. Even 300M buffer wouldn't have captured all of it, but would have added ~300M × 12 = 3.6B profit.
+- Q19: demand 4.58B, produced 3.90B → 680M unmet. Same logic.
+- Q20: demand 4.32B, produced 4.50B → 123M inventory. The 300M buffer would have produced ~4.62B, adding ~180M more inventory. Extra holding cost: ~0.1B. Extra revenue if demand was 4.5B+: ~2.2B. Net positive.
+- The expected value of the buffer is strongly positive because demand volatility means we're more likely to UNDER-produce than over-produce by 300M.
+
+**INVENTORY CLEARING EXCEPTION:**
+When inventory exceeds 500M baskets, reduce the buffer to 100M:
+- Production = min(K, expected_demand + 100M - current_inventory)
+- This prevents inventory from growing beyond 500M while still capturing most demand.
+- At 500M+ inventory, holding cost is 0.2B/quarter and decay is 15M baskets — manageable but worth minimizing.
+
+**DEMAND MONITORING PROTOCOL:**
+Each quarter, record the demand figure. Use the last 2 quarters' demand to forecast. The demand pattern shows high volatility (alternating 3.8B-4.6B range) with no reliable single-quarter predictor. The 2-quarter average smooths this volatility better than any single-quarter forecast.
+
+**PROFIT MATHEMATICS:**
+At price 98 with production near 4.2-4.5B:
+- Revenue: 98 × 4.2B = 412B to 98 × 4.5B = 441B
+- Production cost at 4.2B: 81.26 × 4.2B + 2.5 × 4.2B² / 4.64B ≈ 341B + 9.5B = 350.5B
+- Production cost at 4.5B: 81.26 × 4.5B + 2.5 × 4.5B² / 4.64B ≈ 365.7B + 10.9B = 376.6B
+- Fixed cost: 58.9B
+- Profit at 4.2B demand (all sold): 412 - 350.5 - 58.9 = +2.6B
+- Profit at 4.5B demand (all sold): 441 - 376.6 - 58.9 = +5.5B
+- Each additional basket sold at margin ~12-17 VND adds directly to profit.
+- Each basket of excess inventory costs ~0.406 holding + 3% decay ≈ 2.9 VND total per quarter.
+- Risk/reward ratio: 12-17 VND upside per basket vs 2.9 VND downside per basket = 4-6x ratio in favor of producing more.
+
+**SIMPLICITY PRINCIPLE:**
+The optimal strategy is: price 98, zero marketing, produce to expected demand plus 300M buffer (capped at capacity). The buffer captures the systematic underproduction that has been leaving significant profit on the table.

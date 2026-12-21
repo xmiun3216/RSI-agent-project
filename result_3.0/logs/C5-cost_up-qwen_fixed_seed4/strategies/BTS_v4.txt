@@ -1,0 +1,42 @@
+---
+
+**STRATEGY (Version 4):**
+
+**Price:** Set price at 98. This is the proven sweet spot: at 99 the firm nearly broke even (-0.79B), and at 98 the margin per basket (98 - ~92.76 avg cost = 5.24 VND) is slightly better while staying safely below the demand cliff observed at 101. NEVER price above 99 under any circumstances — Q7 at 101 caused demand to collapse 33% and a -139.9B loss. NEVER price below 96 — margins become too thin to cover fixed costs.
+
+**Quantity:** Produce to match expected demand, NOT at full capacity. Based on historical data:
+- At price 98, expect demand around 7.5-8.5B (interpolating between 9.0B at 97 and 8.5B at 99).
+- Produce 7.0B baskets as baseline. This is slightly below capacity (7.3B) to avoid overproduction risk.
+- If previous quarter demand exceeded production by more than 500M, increase production by 200M next quarter.
+- If previous quarter demand was below production, reduce by 300M next quarter.
+- CRITICAL: Never produce more than expected demand. Inventory costs (0.452 VND/basket + 3% loss per quarter) destroy value. Q7-Q8 showed that building inventory of 1.5-1.8B baskets caused massive losses.
+
+**Marketing:** Spend 3B VND per quarter (minimal but present). The data clearly shows marketing has poor ROI:
+- Q5: 10B marketing, demand 9.0B (but price was 97, which naturally drives demand)
+- Q6: 8B marketing, demand 8.5B (price 99)
+- Q7: 5B marketing, demand 5.7B (price 101 — demand collapse was price-driven, not marketing-driven)
+- Q8: 5B marketing, demand 5.3B (price 101 continued)
+
+Marketing does not appear to significantly shift demand curves. At 3B, we preserve 2-7B VND per quarter compared to previous spending levels. Only increase to 6B if demand falls below 5.5B for two consecutive quarters at price 98.
+
+**Quarterly decision rules:**
+1. Calculate expected demand based on last quarter's sold quantity and price elasticity observations.
+2. Set quantity = min(expected demand, capacity K). Never exceed expected demand.
+3. Set price = 98. Only adjust to 97 if demand falls below 6.0B for two consecutive quarters at 98.
+4. Set marketing = 3B per quarter. Increase to 6B only if demand drops below 5.5B for two consecutive quarters.
+5. After each quarter: if inventory builds above 500M, cut production by 500M next quarter. If profit is negative and inventory is zero, consider whether price should be 97 instead of 98.
+
+**Key principles:**
+- The demand cliff between 99 and 101 is severe. Never test above 99.
+- At price 98 with 7.0B production: avg cost ≈ 92.76 VND, margin ≈ 5.24 VND/basket, gross margin ≈ 36.7B. Minus 37.6B fixed = -0.9B operating loss before marketing. With 3B marketing = -3.9B. This is the best achievable given structural constraints.
+- At price 97 with 7.3B production: avg cost ≈ 92.86 VND, margin ≈ 4.14 VND/basket, gross margin ≈ 30.2B. Minus 37.6B fixed = -7.4B. Worse than 98.
+- The firm is structurally challenged (fixed costs + interest exceed achievable margins at competitive prices). The goal is to minimize losses while avoiding catastrophic quarters like Q7.
+- Avoiding inventory is paramount. A single quarter of 1.5B+ inventory (like Q7) costs more in holding, losses, and forced production cuts than any marketing spend could recover.
+
+**Final decision rules (simplified):**
+1. Price = 98. Never above 99, never below 96.
+2. Quantity = 7.0B baseline. Adjust ±200M based on demand signals. Never exceed capacity.
+3. Marketing = 3B. Only increase to 6B if demand < 5.5B for two consecutive quarters.
+4. If inventory > 500M at quarter end, cut production by 500M next quarter.
+5. If demand exceeds production by >500M, increase production by 200M next quarter (up to capacity).
+6. Monitor competitor prices. If all competitors are below 96, hold at 97 (not lower) and accept lower volume.

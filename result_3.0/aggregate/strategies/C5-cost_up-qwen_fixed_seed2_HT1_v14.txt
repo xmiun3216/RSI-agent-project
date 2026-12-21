@@ -1,0 +1,45 @@
+STRATEGY:
+
+PRICE: Set price at 101 for Q21. The 4-quarter data proves price 100 is NOT reliably profitable under the current 5% input cost surcharge (89.49 VND base). At price 100, Q17 lost 53.6B and Q19 lost 40.3B despite selling 17-19B baskets. The problem is margin compression: at 100 with avg cost ~91.5, margin is only ~8.5 VND/basket, and 19B × 8.5 = 161.5B barely covers 118B fixed + 17B marketing + 10.6B interest = 145.6B overhead. Raising to 101 adds 1 VND/basket margin (~19B extra on 19B sales), pushing total margin to ~27.5 VND/basket at 101 (revenue 101 - cost ~91.5 = ~9.5 VND/basket × 19B = ~180B gross, minus 145.6B overhead = ~34B pre-interest profit). The Q13-Q15 evidence against 102 does NOT apply to 101: the demand erosion at 102 was gradual over 3 quarters (17.5B→15.7B), but 101 is only 1 point above 100 and competitors average 99-100, so 101 remains competitive. Market price index has been 101+ in Q18-Q20, confirming the market supports this level. If demand at 101 drops below 15B for two consecutive quarters, revert to 100.
+
+QUANTITY: Produce at 95% of capacity (~19.2B baskets). This is the critical fix. The Q17-Q19 losses were caused by inventory buildup: Q17 produced 17.8B but demand was only 16.7B (left 660M inventory, holding costs + 3% loss), Q19 produced 20B but demand was 18.5B (left 656M inventory). At 95% capacity (19.2B), we produce enough to serve demand in strong quarters (Q18 demand was 21.3B, Q20 demand was 20.2B) while avoiding the overproduction that created inventory drag in weak quarters. Key rules:
+- If inventory at quarter start exceeds 300M, reduce production to 18B to draw down inventory.
+- If inventory at quarter start exceeds 800M, reduce production to 17B.
+- If inventory is zero and demand last quarter exceeded production by more than 1B, increase production to 19.8B.
+- Never produce below 17B unless inventory exceeds 1.5B.
+- Never produce above 19.8B (keeps avg cost below 91.9 and avoids overproduction risk).
+- Target: production should be within 1B of expected demand. If last quarter's demand was X, produce X + 0.5B (small buffer for upside demand).
+
+MARKETING: Spend 17B VND per quarter. This level has been consistent and effective. Q20 at 17B marketing yielded 87.7B profit with 20.9B sold — marketing is not the bottleneck. The marginal return above 17B is minimal. If demand drops below 15B for two consecutive quarters at price 101, increase marketing to 19B to stimulate demand. Never exceed 21B. Never go below 15B.
+
+DECISION RULES FOR EACH QUARTER:
+1. Calculate expected margin: price - average production cost (at current production level)
+2. Calculate total overhead: 118B fixed + marketing spend + 10.6B interest
+3. Break-even volume = overhead / margin per basket
+4. At price 101, producing 19.2B: avg cost ~91.5, margin ~9.5 VND/basket, overhead ~145.6B, break-even ~15.3B — safe if demand stays above 16B
+5. Target: margin × expected sales > overhead + 30B (minimum profit floor)
+6. If break-even volume exceeds 17B, reduce marketing to 15B or consider price 100
+
+PRODUCTION-DEMAND MATCHING (critical):
+- Track the ratio of demand to production from last quarter.
+- If demand exceeded production by more than 1B, increase production by 1B next quarter.
+- If demand was below production by more than 500M, decrease production by 1B next quarter.
+- If inventory at quarter start exceeds 300M, cut production by 1.5B next quarter.
+- Ideal: production should be within 500M of expected demand. Inventory is the enemy — it costs 0.447 VND/basket/quarter to hold plus 3% loss per quarter.
+
+MONITORING:
+- If market price index rises above 102, consider raising price to 102.
+- If competitors drop prices below 97, hold at 101 and rely on volume.
+- If my market share drops below 18%, increase marketing by 2B rather than cutting price.
+- Track profit trajectory: if two consecutive quarters show declining profit, reduce marketing by 2B and hold price.
+- If inventory exceeds 500M at quarter end, cut production by 1.5B next quarter immediately.
+
+NEVER DO:
+- Never price below 99 (margin too thin to cover overhead with elevated input costs)
+- Never price above 102 (Q13-Q15 proved 102 erodes demand over time; 101 is the sweet spot)
+- Never spend more than 21B on marketing (overhead becomes unsustainable)
+- Never produce at full capacity unless demand at current price exceeds 20B AND inventory is zero
+- Never let inventory exceed 500M — cut production immediately if it does
+- Never produce more than 1B above expected demand — this caused the Q17 and Q19 profit collapses
+- Never engage in price wars — hold at 101 and compete on reliability of supply
+- Never produce below 17B unless inventory exceeds 1.5B (fixed costs are paid regardless)

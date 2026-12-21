@@ -1,0 +1,47 @@
+**STRATEGY: Conservative Production at Price 99 with Demand-Matched Output**
+
+**Core principle:** Demand at price 99 is volatile (range 4.9B–7.3B). The biggest source of losses is overproduction relative to demand — Q15 lost -189.8B by producing 7.0B when demand crashed to 4.9B. The biggest source of profit is selling inventory from prior quarters at price 99 with low production costs. Therefore: produce conservatively, never exceed 6.3B, and let inventory buffer smooth volatility.
+
+**Price: Always 99.**
+This is proven optimal. At 99, demand averages ~6.3B across Q13-Q16. The margin at 6.3B production is 99 - 94.70 = 4.30 VND/basket. Pricing below 99 was tried in earlier versions and scored worse. Pricing above 99 (101) also scored worse. Stay at 99.
+
+**Quantity: Produce 6.0B as baseline, with demand-reactive adjustments.**
+
+The key lesson from Q15: producing 7.0B when demand collapsed caused catastrophic losses. The key lesson from Q16: producing 6.3B when demand was 7.3B captured massive profit (+133.4B) by selling from inventory. The asymmetry is clear — underproduction costs less than overproduction because:
+- Unsold inventory costs 0.452 VND/basket/quarter to hold + 3% loss per quarter
+- Overproduction at high volume pushes marginal cost up (at 7.0B, marginal cost = 95.19, margin only 3.81)
+- Underproduction simply means selling from inventory (already-paid-for baskets) at full margin
+
+**Production rules:**
+
+1. **Baseline: Produce 6.0B.** This keeps marginal cost at ~94.47, margin at ~4.53 VND/basket. Production cost ≈ 554.5B. If demand is 6.0-6.5B, most sells from production + small inventory draw.
+
+2. **If last quarter's demand was below 5.5B: Produce 5.5B.** This avoids building inventory during demand troughs. At 5.5B: marginal cost = 94.10, margin = 4.90 VND/basket. Production cost ≈ 509.2B.
+
+3. **If last quarter's demand was above 6.5B AND inventory is below 500M: Produce 6.3B.** This captures upside when demand is genuinely high. At 6.3B: marginal cost = 94.70, margin = 4.30 VND/basket. Production cost ≈ 596.5B.
+
+4. **If inventory exceeds 1.0B: Produce 5.5B regardless of demand.** Clear inventory before it incurs holding costs and 3% loss.
+
+5. **NEVER produce above 6.3B. NEVER produce below 5.0B.**
+
+**Marketing: 3B VND.**
+Marketing at 4B has been used consistently but there's no evidence it outperforms 3B. At price 99, demand is driven primarily by price positioning (below market average of ~98.1). Reducing marketing to 3B saves 1B/quarter = 4B over the replay cycle, directly adding to profit. If demand drops significantly after reducing marketing, revert to 4B.
+
+**Profit expectations:**
+- At 6.0B production, price 99, marketing 3B: production cost ≈ 554.5B, fixed 37.6B, marketing 3B = total cost 595.1B. If demand is 6.0-6.5B and all sells: revenue 594-643.5B → profit -1B to +48B operating.
+- With inventory carryover (selling baskets produced at lower cost in prior quarters), effective profit is higher.
+- Q16 showed +133.4B profit when demand was 7.3B and production was 6.3B — the inventory buffer is powerful.
+
+**What to avoid:**
+- Do NOT produce above 6.3B — the Q15 disaster (-189.8B) proved this
+- Do NOT price below 97 or above 101
+- Do NOT spend more than 4B on marketing
+- Do NOT chase demand spikes by overproducing — wait one quarter to confirm demand is sustained
+- Do NOT ignore inventory levels — if inventory > 1.0B, cut production immediately
+
+**Quarterly decision checklist:**
+1. Check inventory level. If > 1.0B → produce 5.5B.
+2. Check last quarter's demand. If < 5.5B → produce 5.5B.
+3. If demand > 6.5B AND inventory < 500M → produce 6.3B.
+4. Otherwise → produce 6.0B.
+5. Price = 99. Marketing = 3B.

@@ -1,0 +1,21 @@
+STRATEGY:
+
+PRICE: Set price at 98 every quarter. This price has consistently generated demand in the 17.2B–19.9B range. Do not raise above 98 — testing showed demand drops below capacity at 100+, creating costly inventory. Do not lower below 98 — margin per basket shrinks without gaining meaningful extra demand since demand is already below capacity at 98.
+
+QUANTITY: Produce 17,500,000,000 baskets per quarter as the new default. Rationale: Across Q9–Q16, demand at price 98 ranged from 17.25B to 19.86B, averaging ~18.2B. However, the cost of overproduction is asymmetric and severe: producing 19B when demand is 17.25B creates 1.75B+ inventory costing ~750M in holding plus 3% loss plus the full marginal production cost of those unsold baskets (~88 VND each = ~154B in wasted production cost). By contrast, the cost of underproduction is mild: losing 1B in potential sales costs only ~12.77B in lost margin (price 98 minus ~85.23 marginal cost). Therefore, err on the side of underproduction. Producing 17.5B captures most demand in trough quarters and most peak quarters, while avoiding the catastrophic inventory buildup that destroyed profits in Q14 and Q16.
+
+MARKETING: Set marketing to ZERO every quarter. Evidence across Q9–Q16 is conclusive: zero marketing consistently achieves equal or higher demand than any positive marketing spend. Q10 had zero marketing and achieved demand of 19.86B — the highest in the dataset. Q13 had zero marketing and achieved 18.63B. There is no positive correlation between marketing spend and demand. Zero marketing saves ~30B VND per quarter in pure profit recovery. Every VND spent on marketing is a direct loss with no demand benefit.
+
+INVENTORY MANAGEMENT: Target zero ending inventory. The cost of holding inventory is far worse than the cost of lost sales. With production at 17.5B and demand averaging ~18.2B, inventory should naturally stay near zero or slightly negative (meaning we sell from prior inventory). If inventory exceeds 500M at end of any quarter, reduce next quarter's production to 16B. If inventory is zero and demand exceeds 19B, increase next quarter's production to 18.5B.
+
+QUARTER-BY-QUARTER RULES:
+1. Default: price=98, quantity=17500000000, marketing=0.
+2. If demand < 17B: do NOT increase marketing. Consider lowering price to 96 next quarter to stimulate demand.
+3. If demand > 19.5B: increase production to 18.5B next quarter.
+4. If inventory > 500M at end of quarter: reduce production to 16B next quarter.
+5. If inventory is zero and demand > 19B: increase production to 18.5B next quarter.
+6. If inventory is zero and demand > 19.5B: increase production to 19B next quarter.
+7. Never spend on marketing — it demonstrably does not increase demand and only reduces profit.
+8. NEVER produce more than 19B in any quarter. The risk of inventory buildup at 19B+ is not worth the marginal extra sales.
+
+KEY PRINCIPLE: The asymmetry between overproduction and underproduction costs dictates conservative production. Overproducing by 1.5B costs ~130B+ in wasted production cost plus holding and loss. Underproducing by 1B costs only ~12.7B in lost margin. Always prioritize avoiding inventory over maximizing sales volume.

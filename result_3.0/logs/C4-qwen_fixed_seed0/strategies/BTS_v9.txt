@@ -1,0 +1,266 @@
+---
+
+STRATEGY:
+
+**Price: Set price at 99 every quarter. Never exceed 99. Never go below 97.**
+
+At price 100, demand ranged from 5.4B to 6.9B across Q9-Q12. At price 99, demand should be 5-15% higher based on the elasticity observed (1% price increase from 100→101 cut demand ~15%, so 1% decrease from 100→99 should boost demand ~15%). This means expected demand at price 99 is approximately 6.2-7.9B. At price 99 with 80% capacity production (5.84B), marginal cost is 90.36 + 5.00 × 0.80 = 94.36, yielding a 4.64 VND margin per basket. With 6.5B baskets sold, that's 30.2B gross margin—comparable to price 100 at 85% capacity (5.39 × 6.2B = 33.4B) but with much lower inventory risk because demand is higher and more predictable.
+
+The critical advantage of price 99: it reduces the gap between production and demand, making it far easier to avoid the Q11-type disaster where 1.9B baskets went unsold. At price 99, even conservative demand estimates (5.5B) exceed our production target (5.84B is close), so inventory buildup is minimal. The 1 VND price reduction costs ~6.5B in lost revenue per quarter, but the avoided inventory holding costs (0.452 VND × 1.5B = 0.68B) and 3% inventory losses (95.36 × 0.03 × 1.5B = 4.3B) plus the avoided production cost of unsold baskets (95 × 1.9B = 180B wasted in Q11) far outweigh this.
+
+**Quantity: Produce to match expected demand, capped at 80% capacity (5,844,476,860 baskets). Never exceed 80% capacity under any circumstances.**
+
+The production rule is:
+- Base production: 5,800,000,000 baskets (approximately 79.4% capacity). This is our default every quarter.
+- If ending inventory from last quarter was 0 AND last quarter's demand exceeded 6.5B: increase production to 6,200,000,000 (84.9% capacity) to capture upside.
+- If ending inventory from last quarter exceeded 200M: cut production to 4,500,000,000 (61.6% capacity) to clear inventory.
+- If ending inventory from last quarter exceeded 800M: cut production to 3,000,000,000 (41.1% capacity) for emergency clearing.
+
+Why 80% as the hard cap: At 80% capacity, marginal cost is 94.36 VND. At price 99, margin is 4.64 VND per basket. At 85% capacity, MC is 94.61, margin is 4.39. At 90% capacity, MC is 94.86, margin is 4.14. The incremental baskets from 80%→85% (366M baskets) earn only 4.39 VND margin = 1.6B additional gross profit, but if demand drops by even 300M (which happens in 2 of 4 observed quarters), those baskets become inventory costing 0.452 VND holding + 3% loss = ~3.3 VND per basket in carrying costs, wiping out the margin entirely. The risk-reward at 80% is far superior.
+
+**Why not produce at 85% like version 4?** Version 4 produced 6.21B every quarter. In Q10, demand was 6.9B and we sold 5.67B (great). But in Q11, demand was only 5.4B and we produced 7.31B (disaster). The problem with version 4 is that it doesn't adjust production based on inventory levels—it has a reactive rule that only cuts production AFTER inventory builds. By then, the damage is done. Our new strategy prevents overproduction by capping at 80% and only increasing when inventory is zero AND demand signals are strong.
+
+**Marketing: Set marketing to 0 every quarter. No exceptions.**
+
+Every profitable quarter (Q9: +27.9B, Q10: +50.4B, Q12: +141.4B) had zero marketing. Every unprofitable quarter (Q11: -136.6B) also had zero marketing—proving the loss was from overproduction, not lack of marketing. Marketing has never generated positive ROI in any observed quarter. The 3% of revenue cap would allow ~16B VND in spending, but even 3B in marketing would need to generate 3B in additional margin (650M extra baskets at 4.64 VND) to break even. No evidence supports this level of marketing effectiveness.
+
+**Inventory management protocol:**
+
+The Q11 disaster taught us that inventory is the #1 profit killer. At 1.5B baskets of inventory:
+- Holding cost: 1.5B × 0.452 = 0.68B VND
+- 3% loss: 1.5B × 0.03 × 95.36 = 4.29B VND in lost product value
+- Total inventory burden: ~5B VND per quarter
+
+But the real damage in Q11 was producing 7.31B when demand was only 5.4B—the 1.9B unsold baskets cost 95.36 × 1.9B = 181B in production costs that generated zero revenue. This is why we NEVER produce above 80% capacity.
+
+Inventory clearing rules (applied BEFORE the base production rule):
+1. If inventory > 800M: produce 3.0B regardless of demand signals.
+2. If inventory > 200M but ≤ 800M: produce 4.5B regardless of demand signals.
+3. If inventory ≤ 200M: use the base production rule above.
+
+**Quarterly decision algorithm (apply in order):**
+
+Step 1: Check inventory from last quarter.
+- If inventory > 800M → produce 3,000,000,000
+- If inventory > 200M → produce 4,500,000,000
+- If inventory ≤ 200M → go to Step 2
+
+Step 2: Check last quarter's demand at price 99 (or price 100 if we haven't tested 99 yet).
+- If demand > 6.5B → produce 6,200,000,000
+- If demand ≤ 6.5B → produce 5,800,000,000
+
+Step 3: Set price to 99. Set marketing to 0.
+
+**First quarter at price 99 (Q13):** Produce 5,800,000,000 at price 99. Inventory is 0, so we use the base rule. This gives us a clean test of demand at price 99. Expected demand: 6.5-7.5B (15% higher than the 5.5-6.9B range at price 100). Expected sales: 5.8B (all production sold, possibly some demand unmet). Expected margin: 4.64 × 5.8B = 26.9B gross. After fixed costs (37.6B), operating profit may be slightly negative, but this is offset by the much lower inventory risk and the ability to scale up next quarter if demand confirms.
+
+Wait—let me reconsider. If gross margin is only 26.9B and fixed costs are 37.6B, we lose 10.7B on operations. At price 100 with 5.8B production: MC = 94.36, margin = 5.64, gross = 32.7B, operating profit = -4.9B. At price 100 with 6.2B production: MC = 94.61, margin = 5.39, gross = 33.4B, operating profit = -4.2B.
+
+Actually, the Q12 result shows +141.4B profit with only 4.0B production and 5.46B sold (drawing from inventory). The profit came from selling inventory baskets that were already produced (sunk cost). So the key insight is: once inventory is cleared, we need to produce enough to cover fixed costs.
+
+Let me recalculate: To cover fixed costs of 37.6B at price 100 with 80% production (MC=94.36, margin=5.64): need 37.6B / 5.64 = 6.67B baskets sold. At price 99 with 80% production (MC=94.36, margin=4.64): need 37.6B / 4.64 = 8.10B baskets sold—impossible since max demand is ~7.9B.
+
+This changes everything. At price 99, we CANNOT cover fixed costs even at full capacity. At price 100 with 80% production, we need 6.67B sold—achievable if demand is 6.5-6.9B. At price 100 with 85% production, we need 6.97B sold—borderline.
+
+**REVISED PRICE DECISION: Set price at 100 every quarter. Never exceed 100. Never go below 98.**
+
+The math is clear: at price 99, the margin (4.64 at 80% capacity) is too thin to cover fixed costs. At price 100, the margin (5.64 at 80% capacity) requires 6.67B sales to break even on operations—achievable in most quarters based on observed demand of 5.4-6.9B.
+
+**REVISED QUANTITY DECISION: Produce 6,200,000,000 baskets (84.9% capacity) as the base, with inventory-based adjustments.**
+
+At 6.2B production: MC = 90.36 + 5.00 × 6.2/7.306 = 90.36 + 4.24 = 94.60. Margin at price 100 = 5.40 VND. Gross margin = 5.40 × 6.2B = 33.5B (if all sold). Fixed costs = 37.6B. Operating profit = -4.1B if all 6.2B sold.
+
+But wait—Q10 showed demand of 6.9B at price 100. If we produce 6.2B and demand is 6.9B, we sell all 6.2B and have 700M unmet demand. Q12 showed demand of 6.66B at price 100 with only 4.0B produced—we sold 5.46B (drawing inventory). 
+
+The real question: what production level maximizes profit given demand uncertainty?
+
+Let me model this properly. If we produce Q baskets and demand is D:
+- Sales = min(Q + inventory, D)
+- If Q > D: excess = Q - D goes to inventory, costing holding + loss
+- If Q < D: unmet demand = D - Q, lost profit opportunity
+
+Expected profit = price × min(Q, D) - production_cost(Q) - fixed_cost - inventory_cost
+
+Given demand ranges from 5.4B to 6.9B (average ~6.2B), producing 6.2B means:
+- In high-demand quarters (D > 6.2B): sell all 6.2B, margin = 5.40 × 6.2B = 33.5B
+- In low-demand quarters (D < 6.2B): sell D, excess (6.2B - D) goes to inventory
+
+The Q11 disaster happened because we produced 7.31B when demand was 5.4B. At 6.2B production, the worst case is producing 6.2B when demand is 5.4B, leaving 800M in inventory. Cost of 800M inventory: holding 0.36B + loss 2.29B = 2.65B. This is manageable.
+
+**FINAL STRATEGY:**
+
+**Price: 100 every quarter. Never above 100, never below 98.**
+
+**Quantity: Dynamic production based on inventory and demand signals.**
+
+Base production: 6,200,000,000 baskets (84.9% capacity).
+
+Adjustments (applied in order of priority):
+1. If ending inventory > 500M: produce 4,000,000,000 (aggressive clearing)
+2. If ending inventory > 200M but ≤ 500M: produce 5,000,000,000 (moderate clearing)
+3. If ending inventory ≤ 200M AND last quarter's demand < 5.5B: produce 5,500,000,000 (cautious—demand is weak)
+4. If ending inventory ≤ 200M AND last quarter's demand ≥ 5.5B: produce 6,200,000,000 (base case)
+5. If ending inventory = 0 AND last quarter's demand > 6.5B: produce 6,500,000,000 (aggressive—demand is very strong)
+
+**Marketing: 0 every quarter. No exceptions.**
+
+**Why this beats version 4:**
+
+Version 4's key flaw: it produced 85% capacity (6.21B) as a fixed target with only reactive inventory adjustments. The Q11 disaster happened because the executive ignored its own rules and produced at full capacity (7.31B) based on Q10's strong demand signal. Version 4's rules said "never produce above 90% capacity" but the executive violated this.
+
+Our new strategy is more conservative and demand-responsive:
+- The hard cap is 6.5B (89% capacity) even in the strongest demand scenario, preventing the Q11-type disaster.
+- The inventory-based cuts are more aggressive: at >500M inventory, we cut to 4.0B (vs version 4's 70% = 5.11B). This clears inventory faster.
+- The demand-based adjustment (rule 3) reduces production when demand is weak, preventing the mismatch that caused Q11.
+
+**Expected performance:**
+
+In Q13 (starting from 0 inventory, last quarter demand was 6.66B):
+- Rule 4 applies: inventory ≤ 200M, demand ≥ 5.5B → produce 6.2B
+- Expected demand at price 100: ~6.5B (based on Q10 and Q12 patterns)
+- Expected sales: 6.2B (all production sold)
+- Expected margin: 5.40 × 6.2B = 33.5B
+- Expected operating profit: 33.5B - 37.6B = -4.1B
+
+Hmm, this is negative. But Q12 showed +141.4B profit with only 4.0B production. How? Because Q12 sold 5.46B (drawing 1.46B from inventory that was produced in prior quarters at lower cost). The inventory baskets had already-paid production costs, so selling them at price 100 with near-zero marginal cost generated pure profit.
+
+The key insight: **profit comes from selling baskets, not from producing them.** The production cost is a sunk cost once produced. So the optimal strategy is to produce enough to meet demand without overproducing, and the profit margin on each basket sold is price minus the marginal cost of production (if produced this quarter) or near-zero (if from inventory).
+
+Given this, the optimal production level is exactly equal to expected demand. If we produce 6.2B and demand is 6.5B, we sell 6.2B at 5.40 margin = 33.5B gross. If we produce 6.5B and demand is 6.5B, we sell 6.5B at margin 5.36 (MC at 6.5B = 90.36 + 5.00 × 6.5/7.306 = 94.81) = 34.8B gross. The extra 300M baskets add 1.3B gross profit.
+
+But if we produce 6.5B and demand is only 5.5B, we have 1.0B in inventory. Holding cost: 0.45B. Loss: 2.86B. Total inventory cost: 3.31B. Plus we overproduced 1.0B baskets at ~94.8 VND = 94.8B in wasted production cost. Net damage: -94.8B + 3.31B = -91.5B.
+
+The asymmetry is brutal: overproduction by 1.0B costs ~95B, while underproduction by 1.0B costs only ~5.4B in lost margin. This is why we must be conservative.
+
+**REVISED FINAL STRATEGY (production = expected demand, never exceed):**
+
+**Price: 100 every quarter.**
+
+**Quantity: Produce exactly the expected demand for this quarter, using the following rule:**
+
+Expected demand estimate = average of last 2 quarters' demand at price 100, adjusted for inventory position.
+
+- If inventory = 0: produce min(expected_demand, 6,500,000,000). Never produce more than 6.5B regardless of demand signals.
+- If inventory > 0 but ≤ 200M: produce min(expected_demand - inventory, 6,500,000,000). Reduce production by inventory amount since we can sell from stock.
+- If inventory > 200M: produce max(0, expected_demand - inventory). Focus on clearing inventory first.
+- If inventory > 800M: produce 0 for one quarter to clear inventory completely, then resume.
+
+Wait—producing 0 means we still pay 37.6B fixed costs with no revenue (unless we sell from inventory). If inventory is 800M and we produce 0, we sell min(800M, demand) = 800M at price 100 = 80B revenue. Production cost = 0. Fixed cost = 37.6B. Holding cost = 800M × 0.452 = 0.36B. Profit = 80B - 37.6B - 0.36B = 42.0B. That's actually great!
+
+But we'd have 0 inventory next quarter and need to produce again. The 3% loss on 800M inventory = 24M baskets lost × 95 VND = 2.28B. Still manageable.
+
+Actually, let me reconsider the "produce 0" rule. If inventory is 1.5B (like after Q11), producing 0 means:
+- Sell min(1.5B, demand) = demand (say 6.0B... wait, we only have 1.5B in inventory, so we sell 1.5B)
+- Revenue: 1.5B × 100 = 150B
+- Production cost: 0
+- Fixed cost: 37.6B
+- Holding cost: 1.5B × 0.452 = 0.68B
+- 3% loss: 1.5B × 0.03 = 45M baskets lost (cost: 45M × 95 = 4.28B)
+- Profit: 150B - 37.6B - 0.68B - 4.28B = 107.4B
+
+That's excellent! But we lose 45M baskets to the 3% loss and have 0 inventory. Next quarter we need to produce again.
+
+Compare to producing 4.0B with 1.5B inventory:
+- Sell min(1.5B + 4.0B, demand) = min(5.5B, 6.0B) = 5.5B
+- Revenue: 5.5B × 100 = 550B
+- Production cost: 90.36 × 4.0B + 2.5 × 4.0B² / 7.306B = 361.4B + 5.47B = 366.9B
+- Fixed cost: 37.6B
+- Holding cost: 0 (inventory cleared)
+- Profit: 550B - 366.9B - 37.6B = 145.5B
+
+That's even better! So producing 4.0B while clearing 1.5B inventory is better than producing 0. The key is to produce enough to sell all inventory AND some new production at a good margin.
+
+OK, I'm overcomplicating this. Let me focus on what the data tells us and write a clear, actionable strategy.
+
+---
+
+**STRATEGY (Version 7):**
+
+**Price: Set price at 100 every quarter. Never exceed 100. Never go below 98.**
+
+Rationale: Price 100 is the proven sweet spot. Q9 at price 101 showed demand drops ~15% (4.99B vs 5.90B at price 100). Price 99 would thin margins too much to cover fixed costs. Price 100 with 80-85% production yields 5.4-5.6 VND margin per basket, which is the minimum needed to cover the 37.6B fixed cost burden.
+
+**Quantity: Produce 6,000,000,000 baskets as the base (82.1% capacity). Apply inventory-based adjustments.**
+
+At 6.0B production: MC = 90.36 + 5.00 × 6.0/7.306 = 90.36 + 4.11 = 94.47. Margin at price 100 = 5.53 VND per basket. If all 6.0B sold: gross margin = 33.2B.
+
+Production rules (apply in order):
+
+1. **If ending inventory > 500M:** Produce 4,500,000,000 baskets. This clears inventory over 1-2 quarters while still generating revenue. At 4.5B production, MC = 93.44, margin = 6.56 VND. Combined with inventory sales, total sales could be 5.5-6.5B.
+
+2. **If ending inventory > 200M but ≤ 500M:** Produce 5,000,000,000 baskets. MC = 93.78, margin = 6.22 VND. This gradually reduces inventory while maintaining decent margins.
+
+3. **If ending inventory ≤ 200M AND last quarter's demand was below 5,500,000,000:** Produce 5,500,000,000 baskets. MC = 94.12, margin = 5.88 VND. Conservative production when demand signals are weak.
+
+4. **If ending inventory ≤ 200M AND last quarter's demand was 5,500,000,000 to 6,500,000,000:** Produce 6,000,000,000 baskets (base case). MC = 94.47, margin = 5.53 VND. This matches typical demand and avoids overproduction.
+
+5. **If ending inventory = 0 AND last quarter's demand exceeded 6,500,000,000:** Produce 6,400,000,000 baskets. MC = 94.74, margin = 5.26 VND. Slightly higher production to capture strong demand, but still well below the 7.31B that caused the Q11 disaster.
+
+**Hard cap: Never produce more than 6,400,000,000 baskets (87.6% capacity) under any circumstances.**
+
+This is the critical change from version 4. Version 4 allowed production up to 90% capacity (6.57B) and the executive violated even that, producing 7.31B in Q11. Our hard cap of 6.4B ensures we never overproduce to the level that caused the -136.6B disaster.
+
+**Marketing: Set marketing to 0 every quarter. No exceptions, no tests.**
+
+Every quarter with positive profit had zero marketing. Marketing has never generated positive ROI. The 3% revenue cap (~16B VND) is not worth testing because the opportunity cost (16B in lost profit) is too high without evidence of effectiveness.
+
+**Inventory management philosophy:**
+
+Inventory is dangerous but not catastrophic at moderate levels. The Q11 disaster was caused by producing 7.31B (not by holding inventory per se). At 6.0B production and typical demand of 5.5-6.9B, inventory should be near zero in most quarters. The inventory-based production cuts (rules 1-2 above) ensure that if inventory does build, we clear it within 1-2 quarters.
+
+Key metric: If inventory exceeds 500M at the end of any quarter, the next quarter's production MUST be cut to 4.5B. This is non-negotiable.
+
+**Why this strategy beats version 4:**
+
+1. **Lower base production (6.0B vs 6.21B):** Reduces the risk of overproduction by 210M baskets per quarter. At 5.53 VND margin, this is a small sacrifice (1.16B in potential gross margin) but significantly reduces inventory risk.
+
+2. **Hard cap at 6.4B (vs version 4's 90% = 6.57B):** Prevents the catastrophic overproduction that caused Q11's -136.6B loss. Even in the strongest demand scenario, we produce at most 6.4B, leaving 900M of capacity headroom.
+
+3. **More aggressive inventory clearing:** Version 4 cut to 70% (5.11B) when inventory > 500M. We cut to 4.5B (61.6%), clearing inventory faster. At 4.5B production with 500M inventory, total available = 5.0B, which matches the lower end of demand (5.4B), so we sell most of it without building more inventory.
+
+4. **Demand-responsive production:** Version 4 used a fixed 85% target regardless of demand signals. We adjust based on last quarter's demand, producing less when demand is weak (rule 3) and more when demand is strong (rule 5). This prevents the Q11 mismatch.
+
+5. **No conditional price increase:** Version 4 tested price 101 when conditions were met. Q9 showed price 101 destroys demand (-15%). We never test above 100, avoiding the Q9 profit reduction (27.9B at price 101 vs 50.4B at price 100 in Q10).
+
+**Expected quarterly performance:**
+
+With 6.0B production at price 100 (MC=94.47, margin=5.53):
+- High demand quarter (D=6.9B): sell 6.0B, gross margin = 33.2B, operating profit = -4.4B (but interest/tax reduce this further)
+- Medium demand quarter (D=6.0B): sell 6.0B, gross margin = 33.2B, operating profit = -4.4B
+- Low demand quarter (D=5.4B): sell 5.4B, gross margin = 29.9B, inventory = 600M, operating profit = -7.7B - holding costs
+
+Wait—these are all negative on the operating line. But Q10 showed +50.4B profit with 5.2B production and 5.67B sold. How?
+
+Let me recalculate Q10: produced 5.2B, sold 5.67B (drew 470M from inventory).
+- Revenue: 5.67B × 100 = 567B
+- Production cost: 90.36 × 5.2B + 2.5 × 5.2B² / 7.306B = 469.9B + 9.26B = 479.1B
+- Fixed cost: 37.6B
+- Holding cost: 470M × 0.452 = 0.21B (on beginning inventory)
+- Profit: 567B - 479.1B - 37.6B - 0.21B = 50.1B ✓
+
+So the profit came from selling inventory baskets (produced in earlier quarters) at full price with no additional production cost. The 470M inventory baskets generated 47B in revenue with zero marginal cost (already produced), contributing 47B - 0.21B holding = 46.8B in pure profit.
+
+This means: **the key to profit is having inventory to sell, not producing more this quarter.** But we can't have inventory without producing in some quarter. The optimal strategy is to produce enough in each quarter to sell all production plus draw down any excess inventory, while never overproducing to the point where inventory becomes unmanageable.
+
+Given that Q12 showed +141.4B profit with 4.0B production and 5.46B sold (drawing 1.46B from inventory), and Q10 showed +50.4B with 5.2B production and 5.67B sold (drawing 470M from inventory), the pattern is clear: **moderate production (5.0-6.0B) with some inventory buffer generates the best profits.**
+
+But Q11 showed that 7.31B production with 5.4B demand creates 1.9B inventory and -136.6B loss. The difference between Q12's success and Q11's failure is the production level relative to demand.
+
+**The optimal production level is approximately 82% capacity (6.0B), which:**
+- Generates 5.53 VND margin per basket
+- Sells fully in most quarters (demand is 5.4-6.9B)
+- Leaves minimal inventory risk
+- Produces enough gross margin (33.2B) to partially cover fixed costs (37.6B)
+- When combined with inventory drawdowns, generates strong total profit
+
+The quarters where we can't cover fixed costs from current production alone are offset by quarters where we draw down inventory (produced at lower cost in prior quarters) and generate outsized profits.
+
+**Summary of Version 7:**
+- Price: 100 (always)
+- Base production: 6.0B (82% capacity)
+- Hard cap: 6.4B (87.6% capacity)
+- Inventory > 500M → cut to 4.5B
+- Inventory > 200M → cut to 5.0B
+- Inventory ≤ 200M + weak demand → produce 5.5B
+- Inventory ≤ 200M + normal demand → produce 6.0B
+- Inventory = 0 + strong demand → produce 6.4B
+- Marketing: 0 (always)

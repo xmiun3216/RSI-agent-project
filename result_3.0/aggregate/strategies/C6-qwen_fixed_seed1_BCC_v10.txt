@@ -1,0 +1,34 @@
+---
+
+**STRATEGY**
+
+**Price:** Set price at 99. This is the single most important change. The version history is unambiguous: every attempt to lower price below 98 (versions 4, 5, 6, 7, 8, 9 at prices 95, 94, 93) lost to version 1 by 1B–31B per quarter. The Q13-Q16 data confirms why: at price 95, the contribution margin over marginal cost is only ~2.4 VND per basket. Even selling 10B baskets yields ~24B gross margin, far short of the 70.8B fixed cost. At price 99, the margin is ~6.4 VND per basket. On ~9B expected demand, that's ~57B gross margin — dramatically better. At price 98 (version 1's default), margin is ~5.4 VND × ~9.5B = ~51B. The extra 1 VND per basket at 99 adds ~9B in gross margin if demand holds near 9B.
+
+Price adjustment rules:
+- If demand exceeds 10B at price 99, raise to 100.
+- If demand drops below 8.0B at price 99 for two consecutive quarters, lower to 97.
+- If demand drops below 7.0B at price 99 for two consecutive quarters, lower to 95.
+- Never go below 95 unless demand is catastrophically low (<6B) for three consecutive quarters.
+
+**Quantity:** Produce 9,200,000,000 baskets per quarter (approximately 90.5% of capacity). This is a deliberate reduction from version 1's 9.5B. Rationale:
+
+1. At price 99, expected demand is ~8.5-9.5B (based on the observed pattern that demand at 97 was 8.7B in Q13, and demand at 99 should be somewhat lower). Producing 9.2B closely matches expected demand, minimizing inventory buildup.
+2. Q15 and Q16 showed that producing near capacity (10.16B and 9.8B) at price 95 led to losses despite selling ~10B baskets — the problem was thin margins, not volume. But at price 99, we need fewer baskets to generate meaningful gross margin, so we can afford to produce less.
+3. Lower production reduces marginal cost per basket (MC at 9.2B ≈ 92.5 VND vs 92.95 at full capacity), improving per-basket margin.
+4. Avoids the inventory holding cost (0.44 VND/basket/quarter) and 3% inventory loss that eroded profits in Q15-Q16.
+
+Inventory management rules:
+- If end-of-quarter inventory exceeds 800M, reduce next quarter's production to 8.8B.
+- If end-of-quarter inventory exceeds 1.5B, reduce next quarter's production to 8.5B.
+- If end-of-quarter inventory is below 200M and demand exceeded production by more than 500M, increase next quarter's production to 9.5B.
+- Never let inventory exceed 2B baskets.
+
+**Marketing:** Maintain zero marketing spend. Demand has consistently ranged from 8.0B to 10.9B across all observed quarters — always sufficient to sell most of our production. Marketing costs would directly reduce profit without evidence of demand stimulation being needed. Revisit only if demand drops below 7B for two consecutive quarters at price 99.
+
+**Monitoring and adaptive rules:**
+- Track the ratio of demand to production each quarter. If demand consistently exceeds production by more than 1B for two consecutive quarters, raise price by 1 point (to capture more margin on strong demand).
+- If profit is negative for two consecutive quarters at price 99 with demand above 8B, the issue is structural (fixed costs exceed achievable margin). In that case, lower price to 97 and produce at 9.0B to test whether slightly higher volume compensates.
+- If the market price index drops below 96, consider reducing our price by 1-2 points to stay competitive.
+- If equity drops below 1,200B, reduce production to 8.5B and price to 97 to prioritize cash preservation.
+
+**Key principle:** The data overwhelmingly shows that higher price with moderate volume beats lower price with high volume. At price 95, even perfect execution (selling 10B baskets) yields only ~24B gross margin against 70.8B fixed costs — a structural deficit. At price 99, selling 9B baskets yields ~57B gross margin, which is much closer to covering fixed costs. The strategy should maximize per-basket margin, not chase volume.

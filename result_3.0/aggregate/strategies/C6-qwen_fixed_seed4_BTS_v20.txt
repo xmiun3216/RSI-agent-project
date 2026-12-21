@@ -1,0 +1,58 @@
+---
+
+**STRATEGY (Version 19)**
+
+**Price:**
+Set price at 99 as the default. The evidence from Q25-Q28 is clear: at 96, demand is 8.6B; at 97, demand is 7.3-9.7B; at 98, demand is 6.9B. All of these exceed our production at 95% capacity (6.94B). Since we are capacity-constrained at all these prices, we should maximize margin per basket. At 99, margin per basket at 95% capacity = 99 - 92.73 = 6.27 VND, versus 5.27 at 98 and 4.27 at 97. That 1-point increase adds ~43B in revenue per quarter at 95% capacity.
+
+- Default price: 99.
+- If ending inventory = 0 AND last quarter demand exceeded production: raise price by 1 (max 100).
+- If ending inventory > 0: cut price by 2 (min 97).
+- If ending inventory > 1.5B: cut price by 3 (min 97).
+- Absolute ceiling: 100. Absolute floor: 97.
+
+Rationale: At 99 with 95% capacity: revenue = 99 × 6.94B = 687B. Production cost = 92.73 × 6.94B = 643B. Gross margin = 44B. Overhead (fixed 37.6B + marketing 5B) = 42.6B. Net operating profit ≈ 1.4B. After interest (16.2B), this is still negative, but much better than -7.2B at 98/90%. At 100 with 95% capacity: gross margin = 51B, net operating = 8.4B. The key insight: we MUST price at 99-100 to overcome the structural overhead burden. At 97-98, the firm cannot be profitable regardless of production level.
+
+**Quantity:**
+Produce at 95% capacity (6,940,316,271 baskets) as the default. Reasoning:
+- At 95% capacity, average production cost = 90.36 + 5.00 × 0.475 = 92.73 VND per basket.
+- At 90% capacity, average cost = 92.61 VND per basket (only 0.12 cheaper per basket).
+- At full capacity, average cost = 95.36 VND per basket (2.63 more expensive).
+- The difference between 90% and 95% is only 365M baskets. At price 99, those 365M baskets generate 36.1B in revenue at 92.73 cost = 2.6B additional margin. This is meaningful.
+- Q28 proved demand at 98 is 6.93B. At 99, demand will likely be 6.0-6.9B (interpolating). At 95% capacity (6.94B), we sell most or all production. Even if demand is 6.5B, we only have 440M inventory — manageable.
+- Exception: If ending inventory = 0 AND last quarter demand > 7.5B: produce full capacity (7,305,596,075). The extra 365M baskets at 99 generate 36.1B revenue at ~95.36 cost = ~1.3B margin, which helps offset overhead.
+- Exception: If inventory > 1.5B: produce 85% capacity (6,209,756,664) to stop feeding inventory.
+- Exception: If inventory > 2.5B: produce 80% capacity (5,844,476,860).
+
+**Marketing:**
+Spend 5,000,000,000 VND per quarter. At 99, demand needs to stay above 6.9B for 95% capacity to clear. Marketing at 5B has consistently supported demand at 7B+ at prices 96-98. At 99, demand may be slightly lower, but 5B should still be sufficient. If demand drops below 5.5B for two consecutive quarters at price ≤ 99, increase to 7B. Never exceed 8B.
+
+**Quarterly Decision Rules (in priority order):**
+
+1. **Inventory emergency rule:** If ending inventory > 1.5B, cut price by 3 immediately (floor 97). If ending inventory > 0 but ≤ 1.5B, cut price by 2 (floor 97). Holding cost at 1.5B inventory = 0.68B/quarter + 45M baskets lost to spoilage.
+
+2. **Price adjustment rule:** If inventory = 0 AND demand > production: raise price by 1 (max 100). If inventory > 0: do NOT raise price. If inventory = 0 AND demand ≤ production: maintain current price.
+
+3. **Production rule:** Default 95% capacity (6,940,316,271). If inventory = 0 AND last quarter demand > 7.5B: produce full capacity (7,305,596,075). If inventory > 1.5B: produce 85% capacity (6,209,756,664). If inventory > 2.5B: produce 80% capacity (5,844,476,860).
+
+4. **Marketing rule:** Default 5B. If demand < 5.5B for two consecutive quarters at price ≤ 99, increase to 7B. Never exceed 8B.
+
+5. **Never produce below 80% capacity** unless inventory exceeds 5B AND demand has been below 4.5B for two consecutive quarters.
+
+**Key Principles:**
+- The fundamental problem: fixed costs (37.6B) + interest (16.2B) + marketing (5B) = 58.8B overhead per quarter. To be profitable, we need gross margin > 58.8B.
+- At 97 full capacity: gross margin = 14B → loss of -44.8B (confirmed Q26-Q27).
+- At 98 with 90% capacity: gross margin = 35.5B → loss of -23.3B (confirmed Q28).
+- At 99 with 95% capacity: gross margin = 44B → loss of -14.8B. Better but still negative.
+- At 100 with 95% capacity: gross margin = 51B → loss of -7.8B. Still negative.
+- At 100 with full capacity: gross margin = 34B → loss of -24.8B. Worse due to higher unit cost.
+- The ONLY way to profitability is price 100 with production between 90-95% capacity, AND demand staying above production. At 100/90%: gross margin = 48.5B → loss of -10.3B. At 100/95%: gross margin = 51B → loss of -7.8B.
+- Wait — Q25 at 96/80% produced +251B profit. How? Because it sold 8.69B baskets (including inventory clearance). The key was selling MORE than production. When demand far exceeds capacity, we should produce FULL capacity and price as high as possible.
+- Revised insight: If demand at 99 is still >7B (likely based on Q26-Q27 data showing 7.3-9.7B at 97), then full capacity at 99 gives: revenue = 99 × 7.31B = 723B, cost = 95.36 × 7.31B = 697B, gross margin = 26B, overhead = 42.6B → loss of -16.6B. Still negative.
+- The REAL solution: we need demand to be capacity-constrained at a HIGH price. If demand at 100 is 7B+ (as Q18-Q20 suggested), then 100/full capacity gives: revenue = 731B, cost = 697B, gross margin = 34B, overhead = 42.6B → loss of -8.6B.
+- CRITICAL REALIZATION: The firm may be structurally unprofitable at any price/quantity combination given the overhead burden. The best we can do is minimize losses OR find the price where demand is just barely below capacity (so we sell everything with no inventory) at the highest possible price.
+- Q25's +251B profit was an anomaly caused by clearing 2.93B inventory at a high volume. With zero inventory, the firm struggles.
+- Strategy: Start at 99/95%. If demand > production and inventory = 0, raise to 100. If demand < production at 99, drop to 98. The goal is to find the price where demand ≈ production (no inventory, no wasted capacity) at the highest possible margin.
+- Interest (16.2B) and tax (20% of positive profit after interest) are unavoidable. They are manageable when the firm is profitable.
+- The target is to minimize losses or achieve small profits through optimal pricing at 99-100 with 95% capacity production.
+- Do NOT produce at full capacity unless demand has been consistently above 7.5B for the last quarter AND inventory is zero. The marginal cost at full capacity (95.36/basket) erodes margin significantly.

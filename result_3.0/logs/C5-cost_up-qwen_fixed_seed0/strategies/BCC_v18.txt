@@ -1,0 +1,32 @@
+STRATEGY:
+
+PRICE: Set price at 99 as the default. The 5% cost surcharge makes marginal cost 97.35 VND/basket at full capacity. At 98, margin is only 0.65/basket × 10.16B = 6.6B — this cannot cover the 70.8B fixed cost regardless of demand. At 99, margin is 1.65/basket × 10.16B = 16.8B, nearly tripling the margin contribution. Even though Q20 showed demand of 8.17B at 99, the profit calculation strongly favors 99 over 98:
+
+- At 98 with demand 9.74B (Q23): profit ≈ -49B
+- At 99 with demand 8.17B (Q20): profit ≈ -74B
+- At 98 with demand 12.46B (Q22): profit ≈ +182B
+- At 99 with demand 10.0B: profit ≈ -54B (better than -74B at 8.17B demand)
+
+The key insight: when demand is high enough to sell full capacity, 98 wins. But when demand is low, 99's higher margin per basket limits the damage. Since demand at 98 is volatile (ranging from 9.74B to 12.46B), and we cannot reliably count on the 12.46B scenario, the higher margin at 99 provides better expected profit across the demand distribution.
+
+DEMAND-RESPONSIVE ADJUSTMENT:
+- If demand at 99 exceeds 10.16B (fills capacity), hold at 99 — do NOT raise to 100 (confirmed cliff).
+- If demand at 99 is between 9.0B and 10.16B, hold at 99. The higher margin compensates for partial capacity utilization.
+- If demand at 99 drops below 9.0B, cut price to 98 next quarter. At 98, demand has been 9.74B-12.46B, which at least partially fills capacity with thin margin.
+- If demand at 98 drops below 9.0B for two consecutive quarters, cut price to 97 and reduce production to 9.5B.
+
+QUANTITY: Always produce at full capacity (10,164,663,425 baskets). The only exception: if demand at 99 drops below 8.5B for two consecutive quarters, reduce production to 9.0B to avoid excessive inventory holding costs and 3% loss.
+
+MARKETING: Set marketing to 0. At 99, we are already priced below the market average (99.4) and below major competitors (99-100). Marketing dollars reduce profit dollar-for-dollar. Only consider marketing if demand falls below 8.0B for two consecutive quarters at 99, which would indicate a severe structural demand shift requiring intervention.
+
+KEY PRINCIPLE: With the 5% cost surcharge, the profit-maximizing strategy is NOT to maximize volume at thin margins — it is to maximize margin per basket while keeping demand above a level that at least partially utilizes capacity. At 98, margin is 0.65/basket — even selling 12.46B baskets only generates 8.1B in margin, still far below the 70.8B fixed cost. At 99, margin is 1.65/basket — selling 10.16B generates 16.8B, and selling 8.17B generates 13.5B. The structural loss is unavoidable, but 99 minimizes it compared to 98 in most demand scenarios.
+
+ADJUSTMENT RULES:
+- If demand at 99 exceeds 10.16B, hold at 99. Never try 100 (confirmed: demand collapses to 8.60B at 100).
+- If demand at 99 drops below 9.0B, cut to 98 next quarter.
+- If demand at 98 drops below 9.0B for two consecutive quarters, cut to 97 and reduce production to 9.5B.
+- If competitors collectively raise prices above 100, hold at 99 — our price advantage is strong.
+- If competitors collectively cut prices below 97, hold at 99 — do not chase them down as margins would become deeply negative.
+- Never spend on marketing unless demand falls below 8.0B for two consecutive quarters at the current price.
+- Never price above 99 — the demand cliff above 99 is confirmed (Q20: 8.17B at 99, Q21: 8.60B at 100).
+- Never price below 97 — at 97, margin is negative (-0.35/basket) with the 5% surcharge, making every basket sold a loss.

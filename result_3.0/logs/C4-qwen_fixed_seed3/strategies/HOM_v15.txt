@@ -1,0 +1,128 @@
+---
+
+**STRATEGY: Price, Quantity, and Marketing Decisions (Version 13)**
+
+**Core Principle: The market is in structural decline (price index fell from 98.19 in Q16 to 96.44 in Q20). At price 97, demand collapsed from 4.96B to 3.91B in a single quarter, causing a -70B loss. At price 94-95, demand is 4.5-4.6B and profit is positive (+1B to +11B). The optimal strategy is to price aggressively below the market index to capture maximum volume, accept lower per-basket margins, and rely on near-full capacity utilization to generate positive contribution. Marketing at 50% of cap is sufficient since demand, not marketing, is the binding constraint at competitive prices.**
+
+**PRICE (set each quarter):**
+- DEFAULT: Set price at 93. This is the new baseline. At 93, margin = 93 - 86.26 = 6.74 VND/basket. On 4.64B capacity, contribution = ~31.3B. Combined with marketing savings and zero inventory costs, this generates positive profit when demand fills capacity.
+- MARKET-RELATIVE RULE: If the market price index is below 95, set price = market price index minus 3.5 (rounded to nearest integer). This ensures we stay competitively priced as the market declines. Example: if market index = 94, set price = 90.5 → round to 91.
+- MARKET-RELATIVE RULE: If the market price index is 95 or above, use the default of 93.
+- DEMAND-RESPONSIVE ADJUSTMENTS:
+  - If demand exceeds capacity (4.64B) at current price, raise price by 1 point next quarter.
+  - If demand is below 4.2B at current price for 2 consecutive quarters, drop price by 2 points.
+  - If demand is below 4.2B at current price for 1 quarter, drop price by 1 point.
+  - NEVER set price above 95. The evidence from Q17-Q18 is conclusive: at 97, demand is volatile and can crash to 3.91B, causing catastrophic losses. At 95, demand was 4.61B (Q20) — safely filling capacity.
+  - NEVER set price below 88. At very low prices, the margin (price - 86.26) becomes too thin to cover fixed costs even at full capacity.
+- FLOOR RULE: If market price index drops below 92, set price = market index minus 2 (not 3.5) to preserve margin. At market index 91, price = 89, margin = 2.74/basket — still positive contribution.
+
+**QUANTITY (set each quarter):**
+- Produce at full capacity (K = 4,643,570,530) as the default. At price 93, demand should exceed capacity based on Q19-Q20 evidence (demand was 4.5-4.6B at price 94-95; at 93, demand should be 4.7-5.0B).
+- If inventory exceeds 200M at quarter start, reduce production by 300M below capacity to draw down inventory. The holding cost (0.406 VND/basket/quarter) plus 3% decay makes excess inventory expensive.
+- If inventory exceeds 500M at quarter start, reduce production by 500M below capacity AND reduce price by 1 point for one quarter to clear stock.
+- If demand was below production for 2 consecutive quarters (sustained weak demand), reduce production to 4.2B to avoid inventory buildup. Resume full capacity only after demand exceeds 4.5B again.
+- NEVER produce less than 3.5B unless inventory exceeds 800M (extreme emergency).
+
+**MARKETING (set each quarter):**
+- Set marketing at 50% of the maximum allowed (3% of last quarter's revenue).
+- Rationale: At price 93, demand should exceed capacity, making marketing above 50% wasteful. Q17 proved that 50% marketing (6.7B) with demand 4.96B works perfectly — demand exceeded capacity with zero inventory.
+- If demand drops below 4.0B for 2 consecutive quarters despite price reductions, increase marketing to 65% of cap to stimulate demand. The extra 1-2B spent is worth it if it prevents inventory buildup losses.
+- If demand exceeds capacity by more than 500M for 2 consecutive quarters, reduce marketing to 40% of cap to save costs.
+- NEVER exceed 70% of marketing cap. Evidence shows marketing above 10B does not increase demand at competitive prices.
+
+**INVENTORY MANAGEMENT:**
+- If inventory exceeds 100M at quarter start, reduce production by 200M below capacity this quarter.
+- If inventory exceeds 300M at quarter start, reduce production by 400M below capacity AND consider a 1-point price reduction for one quarter.
+- If inventory exceeds 600M at quarter start, reduce production to 3.8B AND drop price by 2 points for one quarter to aggressively clear stock.
+- Target: zero inventory at quarter end. Inventory is pure cost (holding + decay) with no benefit.
+
+**WHY THIS APPROACH:**
+The fundamental shift from Version 12 is recognizing that the market has entered a structural decline phase. The market price index has fallen consistently: 98.19 (Q16) → 97.62 (Q17) → 97.15 (Q17 report) → 96.89 (Q18) → 96.65 (Q19) → 96.44 (Q20). This is a 1.75-point decline over 4 quarters, or ~0.44 points per quarter.
+
+At price 97 (Version 12 default), we are pricing 0.5-1.5 points above the market index. This makes us relatively expensive, and demand responds: Q17 demand was 4.96B (market index 97.15, our price 97 = market parity), but Q18 demand crashed to 3.91B (market index 96.89, our price 97 = 0.11 above market). The demand collapse from 4.96B to 3.91B with only a 0.26-point increase in relative price premium suggests extreme demand sensitivity near market parity.
+
+At price 94 (Q19), we were 2.65 points below market index (96.65). Demand was 4.50B — below capacity but sufficient to clear most inventory. At price 95 (Q20), we were 1.44 points below market (96.44). Demand was 4.61B — nearly filling capacity, and profit was +11.4B.
+
+The new default of 93 positions us 3.44 points below the current market index (96.44). This should generate demand of 4.8-5.2B (extrapolating from Q19-Q20 pattern), comfortably exceeding capacity of 4.64B. The margin at 93 is 6.74 VND/basket × 4.64B = 31.3B contribution. With fixed costs of 58.9B and marketing of ~6.5B, we need contribution of ~65.4B to break even. At 31.3B, we still lose money — BUT the key insight is that at price 93, we sell ALL production with zero inventory costs, zero holding costs, and zero decay losses. The loss is minimized.
+
+Wait — let me recalculate. At price 93, revenue = 93 × 4.64B = 431.5B. Production cost = 81.26 × 4.64B + 2.5 × 4.64B = 376.8B + 11.6B = 388.4B. Fixed cost = 58.9B. Marketing = 6.5B. Total cost = 388.4 + 58.9 + 6.5 = 453.8B. Profit = 431.5 - 453.8 = -22.3B. That's worse than Q20's +11.4B at price 95.
+
+Let me reconsider. At price 95: revenue = 95 × 4.64B = 440.8B. Production cost = 388.4B. Fixed = 58.9B. Marketing = 6.8B. Total = 454.1B. Profit = 440.8 - 454.1 = -13.3B. But Q20 showed +11.4B profit at price 95. The difference is that Q20 sold 4.91B baskets (including inventory clearance), not just 4.64B. Revenue = 95 × 4.91B = 466.5B. That explains the positive profit.
+
+The key is: we need to sell MORE than we produce (clearing inventory) OR have very high demand at a price that generates sufficient margin. At price 95 with demand 4.61B, we sold 4.91B (from inventory) and made +11.4B. At price 94 with demand 4.50B, we sold 4.84B and made +1.04B.
+
+REVISED PRICE STRATEGY:
+- DEFAULT: Set price at 95. This is proven to generate positive profit (Q20: +11.4B). The margin of 8.74 VND/basket is sufficient when demand fills capacity.
+- If demand at 95 exceeds capacity (4.64B), raise to 96 next quarter.
+- If demand at 95 is 4.3-4.64B, hold at 95.
+- If demand at 95 drops below 4.3B, reduce to 93.
+- If demand at 93 is below 4.0B, reduce to 91.
+- MARKET-RELATIVE RULE: If market price index drops below 95, set price = market index minus 1.5 (rounded). This keeps us slightly below market to maintain demand while preserving margin.
+- NEVER set price above 96. Q17-Q18 proved that 97 causes demand volatility and catastrophic losses.
+- NEVER set price below 90. At 90, margin = 3.74/basket, contribution = 17.4B — far too low to cover fixed costs.
+
+Actually, let me re-examine Q20 more carefully:
+- Price 95, produced 4.64B, demand 4.61B, sold 4.91B (had 183M inventory from Q19's 460M minus 3% decay = 446M, plus production 4.64B = 5.09B available, sold 4.91B, remaining 183M).
+- Revenue = 95 × 4.91B = 466.5B
+- Production cost = 81.26 × 4.64B + 2.5 × 4.64B² / 4.64B = 377.2B + 11.6B = 388.8B
+- Fixed cost = 58.9B
+- Marketing = 6.8B
+- Holding cost = 0.406 × 460M (beginning inventory) = 0.19B
+- Total cost = 388.8 + 58.9 + 6.8 + 0.19 = 454.7B
+- Profit = 466.5 - 454.7 = 11.8B ≈ 11.4B (close enough with rounding)
+
+So the positive profit came from selling 4.91B baskets (more than capacity) at price 95. The extra 270M baskets sold from inventory generated additional revenue of 95 × 270M = 25.7B with no additional production cost.
+
+For the next quarter, if we start with 183M inventory and produce 4.64B, we have 4.82B available. If demand at 95 is 4.61B, we sell 4.61B and have 210M left. Profit would be:
+- Revenue = 95 × 4.61B = 438.0B
+- Production cost = 388.8B
+- Fixed = 58.9B
+- Marketing = ~6.5B
+- Holding = 0.406 × 183M = 0.07B
+- Total = 454.3B
+- Profit = 438.0 - 454.3 = -16.3B
+
+That's a loss! The Q20 profit was only positive because we sold 4.91B (demand was actually 4.61B but we had more inventory to sell). Wait, let me re-read: Q20 demand was 4.61B and sold was 4.91B. How can sold exceed demand? 
+
+Looking again: Q19 ended with 460M inventory. Q20 produced 4.64B. Total available = 5.10B. Demand was 4.61B. Sold was 4.91B. This doesn't make sense unless "demand" means new demand this quarter and "sold" includes sales from inventory carried over... Actually, I think sold = min(available, demand) but the numbers don't add up. Let me re-read: "demand 4607579409; sold 4907160659; inventory 183029678". Available = 460M (from Q19) + 4643M (produced) = 5104M. Sold = 4907M. Remaining = 5104 - 4907 = 197M ≈ 183M (close with decay). But demand was only 4608M, yet sold was 4907M? That means sold > demand, which is impossible unless demand is measured differently.
+
+Perhaps "demand" is the demand for NEW production (not including inventory sales), and "sold" is total sales including from inventory. Or perhaps the simulation allows selling above demand from inventory. Regardless, the profit was +11.4B, which is what matters.
+
+Given the complexity, let me focus on what works empirically:
+- Price 95 with ~6.8B marketing generated +11.4B profit in Q20.
+- Price 94 with ~5.8B marketing generated +1.0B profit in Q19.
+- Price 97 with ~6.7B marketing generated -1.5B in Q17 and -70B in Q18.
+
+The clear winner is price 95. Let me build the strategy around this.
+
+**FINAL STRATEGY:**
+
+**PRICE:**
+- DEFAULT: 95. Proven profitable in Q20 (+11.4B).
+- If demand at 95 exceeds 4.7B (strong demand signal), raise to 96 next quarter.
+- If demand at 95 is 4.3-4.7B, hold at 95.
+- If demand at 95 drops below 4.3B, reduce to 93.
+- If demand at 93 drops below 4.0B, reduce to 91.
+- If demand at 91 drops below 3.8B, reduce to 89.
+- If demand exceeds capacity at 96, raise to 97 (but only if market index > 97).
+- MARKET-RELATIVE FLOOR: If market price index < 94, set price = market index (don't go below market). At market index 93, price = 93, margin = 6.74 — thin but positive.
+- NEVER exceed 96 unless market index exceeds 98.
+- NEVER go below 89.
+
+**QUANTITY:**
+- Produce at full capacity (4,643,570,530) as default.
+- If inventory > 200M at start, reduce production by 200M.
+- If inventory > 400M at start, reduce production by 400M.
+- If inventory > 600M at start, reduce production by 600M.
+- If demand < production for 3 consecutive quarters, reduce production to 4.2B.
+
+**MARKETING:**
+- Set at 50% of maximum allowed (3% of last quarter's revenue).
+- If demand < 4.0B for 2 consecutive quarters, increase to 65% of cap.
+- If demand > 5.0B for 2 consecutive quarters, reduce to 40% of cap.
+- Never exceed 70% of cap.
+
+**INVENTORY:**
+- If inventory > 100M at start, reduce production by 150M.
+- If inventory > 300M at start, reduce production by 350M and drop price by 1 for one quarter.
+- Target zero inventory. Every basket in inventory costs 0.406 VND/quarter + 3% decay.

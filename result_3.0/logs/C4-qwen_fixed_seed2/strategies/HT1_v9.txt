@@ -1,0 +1,31 @@
+---
+
+**STRATEGY (Version 7):**
+
+**Price:**
+- Set price = 104.
+- Rationale: Across Q9–Q12, demand ranged from 13.56B to 15.48B with price held at 102 and market index at 100.02–100.30. Demand is driven by market conditions, not our price. At price 104, each basket earns 2 VND more margin than at 102. On ~15B baskets sold, that is ~30B additional profit per quarter. Even if demand drops 3% (from 15B to 14.55B), the higher margin more than compensates: 14.55B × 13.77 = 200B vs 15B × 11.77 = 177B.
+- Do NOT go below 102. The evidence shows no demand benefit from lower prices.
+- Do NOT go above 108. Version 3 tested 105–108 and underperformed, suggesting demand drops meaningfully above that level.
+- Exception: If market price index drops below 98, reduce price to 102 (but not below).
+
+**Quantity:**
+- Produce = last quarter's demand × 0.95, rounded to nearest 100M baskets.
+- For Q13: last quarter's demand was 14,933,418,342. Target = 14,933,418,342 × 0.95 = 14,186,747,425 → produce 14,200,000,000 baskets.
+- Rationale: This formula automatically adapts to whatever demand regime exists. In the Q9-Q12 period (demand ~15B), it produces ~14.25B, which is slightly below demand, ensuring inventory draws down to zero. If demand recovers to 17B+, it automatically produces 16.15B+. If demand drops to 13B, it produces 12.35B.
+- The 0.95 multiplier provides a 5% safety buffer below demand to prevent inventory buildup. This is critical because inventory costs 0.426 VND/basket/quarter plus 3% loss per quarter, and excess production costs 85-90 VND/basket.
+- Hard cap: Never produce more than 16,000,000,000 baskets regardless of formula. This prevents catastrophic overproduction if demand data is stale or anomalous.
+- Hard floor: Never produce less than 10,000,000,000 baskets (unless inventory exceeds 3B, in which case produce 0 to draw down).
+- Inventory override: If starting inventory exceeds 2B baskets, reduce production by 2B from the formula target (or to 0 if the result would be negative). This accelerates inventory drawdown.
+- Inventory override: If starting inventory is 0 AND last quarter's demand exceeded production by more than 1B, increase production by 500M above the formula target to capture upside.
+
+**Marketing:**
+- Set marketing = 0.
+- Rationale: Across all 12 quarters, marketing spending showed no measurable effect on demand relative to market-wide trends. Demand fluctuations correlate with market conditions, not our marketing. Every VND spent on marketing is a VND lost from profit with no return.
+
+**Rationale for this version:**
+- The single biggest improvement over Version 6: adaptive production. Version 6 used a fixed 17.5B target that was catastrophically wrong for the Q9-Q12 demand regime (~15B). This caused massive inventory buildup (5.36B in Q9) and a -154.5B loss. The demand-responsive formula (last demand × 0.95) automatically adjusts to any demand level without manual intervention.
+- The second improvement: price 104 instead of 102. Q9-Q12 proved demand is inelastic to price in this range. The extra 2 VND/basket margin on ~15B baskets adds ~30B/quarter in profit with no evidence of demand loss.
+- Expected profit at this operating point: 15B sold × 104 price = 1,560B revenue. Production cost: 14.2B × 88.75 = 1,260B. Fixed cost: 118B. Holding cost: ~0 (zero inventory). Total cost: ~1,378B. Gross profit: ~182B before interest and tax.
+- Risk mitigation: If demand drops below 13B for two consecutive quarters, the formula automatically reduces production to ~12.35B. If market price index drops below 98, price reduces to 102. The hard cap of 16B prevents any single-quarter disaster.
+- Key lesson from Q12: producing 10.5B with 4.84B inventory yielded 523B profit (the best quarter ever) because inventory was drawn to zero and all demand was served. The formula should replicate this outcome by keeping production slightly below demand when inventory exists.

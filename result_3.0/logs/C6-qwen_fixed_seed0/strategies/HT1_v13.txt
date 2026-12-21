@@ -1,0 +1,53 @@
+---
+
+**STRATEGY: Demand-Responsive Production with Aggressive Inventory Control**
+
+**Core Principle:** The single biggest profit destroyer in this simulation is inventory accumulation. Q17 (-58.7B), Q19 (-171.4B) both resulted from producing 2-3B baskets above demand, creating inventory that costs holding fees plus 3% loss per quarter. The fix is simple: never let inventory grow. When inventory exists, produce well below demand to clear it. When inventory is zero, produce close to demand. The cost of leaving 1B baskets of demand unserved (~11B lost margin) is far less than the cost of creating 1B baskets of excess inventory (~3.5 VND/basket holding + 3% loss ≈ 3.5B per quarter, plus the overproduction cost of ~89 VND/basket that won't convert to revenue until next quarter).
+
+**Price:**
+- Set price at 101. This has been validated across Q17-Q20. Demand at 101 averages ~16.9B baskets, which is well within capacity. The 1 VND premium over price 100 adds ~17B in margin per quarter on typical sales volumes.
+- If demand drops below 14B at price 101, revert to price 100 next quarter.
+- Never price below 98. Never price above 102.
+
+**Quantity — Two-Phase Rule:**
+
+The key insight from Q17-Q20: demand at price 101 has ranged from 15.88B to 19.16B, averaging ~16.9B. Capacity is 20.25B. The demand-responsive lag rule from version 6 produced 17.8B-19.2B in most quarters, which is 1-3B above average demand. This creates inventory every quarter. The solution is to cap production at 93% capacity (18.83B) and subtract inventory from the target.
+
+**Phase 1: Zero or minimal inventory (<500M baskets)**
+- Produce at 93% of capacity (≈18.83B baskets).
+- Rationale: At 93% capacity, marginal cost is ~89.89 VND. At price 101, margin is ~11.11 VND/basket. On 16-17B baskets sold, gross margin is ~178-189B, covering fixed costs (118B) + interest (10.6B) + marketing (8B) = 136.6B overhead, leaving 42-52B profit. This is the sweet spot: high enough to capture most demand, low enough to avoid inventory buildup when demand dips.
+- If last quarter's demand exceeded 18B (strong demand signal), produce at 94% capacity (≈19.04B) to capture more demand.
+- If last quarter's demand was below 15B (weak demand signal), produce at 88% capacity (≈17.82B) to avoid overproduction.
+
+**Phase 2: Inventory exceeds 500M baskets**
+- Produce at 80% of capacity (≈16.2B baskets) OR last quarter's demand minus current inventory, whichever is lower. Never exceed 85% capacity (17.21B) when inventory is above 500M.
+- Rationale: With 2-3B inventory carryover, total available is 18-21B. Demand averages 16.9B. Producing 16.2B + 2.5B inventory = 18.7B available, which covers demand with minimal excess. This clears inventory in 1-2 quarters.
+- Do NOT produce above 85% capacity when inventory exceeds 1B. This is the rule that was violated in Q19 (produced 19.2B with 2.98B inventory), causing the -171.4B disaster.
+
+**Hard override:** If inventory exceeds 2B at the start of any quarter, produce at 75% capacity (≈15.19B) regardless of demand signals. This is emergency drawdown mode. Accept the lost margin from unserved demand — it's cheaper than holding 2B+ baskets.
+
+**Marketing:**
+- Set marketing at 8B VND per quarter. This level has been validated across Q17-Q20 as sufficient to maintain demand without wasting resources.
+- Do NOT increase marketing above 10B. Q4 proved that 25B marketing is destructive.
+- Do NOT decrease marketing below 6B. Dropping to 4-5B risks further demand erosion.
+- Only consider reducing to 6B if demand exceeds 19B for two consecutive quarters (suggesting demand is strong regardless of marketing).
+
+**Quarter-by-quarter guidance for Q21 onward:**
+- Q21: Inventory is 2.76B (from Q20). This is above 2B, so enter emergency drawdown mode: produce at 75% capacity ≈ 15.19B. Total available = 15.19B + 2.76B = 17.95B. Demand at price 101 averages 16.9B, so this should sell most of inventory. Marketing 8B.
+- Q22: If inventory dropped below 1B, resume Phase 1 at 93% capacity (18.83B). If inventory still above 1B, stay in Phase 2 at 80% capacity (16.2B).
+- Q23+: Continue two-phase rule. Target steady profit of 40-60B per quarter with zero inventory.
+
+**Inventory management — the critical rule:**
+- Inventory holding cost is 0.426 VND/basket/quarter plus 3% loss at ~89 VND marginal cost = ~2.67 VND loss per basket. Total cost per basket held = ~3.1 VND.
+- At price 101 with ~11 VND margin, holding inventory destroys 28% of its value.
+- NEVER produce enough to create inventory unless you are confident demand will exceed production next quarter.
+- The demand lag rule is dangerous: Q18 demand was 19.16B (strong), so Q19 produced 19.2B. But Q19 demand crashed to 15.88B, creating 3.3B excess. The fix: cap production at 93% capacity even when demand signals are strong. The 1-2B baskets of unserved demand cost ~11-22B in lost margin, but the 3B excess inventory costs ~9B in holding/loss plus ~267B in overproduction cost that won't convert to revenue. Net loss from overproduction: ~100-170B per quarter (as seen in Q17, Q19).
+
+**Key lessons embedded in this strategy:**
+1. Q17-Q20 proved that producing above 93% capacity with inventory carryover creates catastrophic losses. Q19 produced 19.2B with 2.98B inventory, resulting in -171.4B profit.
+2. The demand lag rule (produce based on last quarter's demand) fails because demand is volatile: Q18 demand 19.16B → Q19 demand 15.88B (-3.28B). Producing to match Q18's demand created massive excess in Q19.
+3. Price 101 works well. Demand averages 16.9B at price 101, which is 83% of capacity. The 1 VND premium adds ~17B in margin per quarter.
+4. Marketing at 8B is the sweet spot. Below 6B risks demand erosion; above 10B wastes money.
+5. Fixed costs (118B) + interest (10.6B) = ~129B overhead. At price 101 with 17B baskets sold and ~11 VND margin, gross margin is ~187B, covering overhead and leaving ~50B for marketing and profit. At 18.8B baskets (93% capacity), gross margin is ~209B, leaving ~72B. Every basket matters, but only if you can sell it.
+6. The production cost function is convex: marginal cost rises from 85.23 at q=0 to 90.23 at full capacity. At 93% capacity, marginal cost is ~89.89. At price 101, margin is ~11.11 VND. This is healthy. At 98% capacity, marginal cost is ~90.11, margin is ~10.89 VND — still positive but the inventory risk outweighs the marginal gain.
+7. **The asymmetry rule:** Leaving 1B baskets of demand unserved costs ~11B in lost margin. Creating 1B baskets of excess inventory costs ~3.1B in holding/loss PLUS ~89B in overproduction cost that sits idle. The asymmetry is 10:1 in favor of underproduction. Always err on the side of producing less, not more.

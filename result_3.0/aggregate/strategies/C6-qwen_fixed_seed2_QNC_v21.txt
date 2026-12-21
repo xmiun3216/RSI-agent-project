@@ -1,0 +1,105 @@
+---
+
+## STRATEGY VERSION 19: Capture Unmet Demand with Production Buffer
+
+### Core Principle
+The current strategy systematically underproduces. Q28 revealed demand of 3.15B while we produced only 2.3B — missing 850M baskets of demand worth ~14.9B in lost gross margin. The demand-decline guard was too conservative, capping production at 95% of recent demand even when demand was stable or rising. The fix is a production buffer that targets 105% of the average of the last two quarters' demand, ensuring we capture most available demand while maintaining zero-inventory discipline.
+
+### Evidence of Underproduction Problem
+- Q25: demand 2.26B, sold 2.33B (inventory drawdown), profit 35.3B — good
+- Q26: demand 2.40B, sold 2.34B, profit 31.5B — slight underproduction
+- Q27: demand 2.22B, sold 2.30B, profit 22.6B — matched demand, solid
+- Q28: demand 3.15B, sold 2.30B, profit 22.6B — MASSIVE underproduction, left 850M baskets of demand unserved
+
+The diagnostics confirm: "You could not serve 9% of the demand for your baskets because you had none left." At price 109 with margin ~17.5 VND/basket, every 100M unserved baskets costs ~1.75B in lost profit. Over Q25-Q28, systematic underproduction cost an estimated 15-20B in cumulative lost profit.
+
+### Why Underproduction Happened
+The demand-decline guard (cap at 95% of latest demand when demand drops >10%) was designed to prevent Q24's overproduction disaster. But it overcorrected:
+1. It used the LOWER of the last two quarters' demand as the estimate (conservative bias)
+2. It applied a further 5% reduction when demand declined for two consecutive quarters
+3. It never accounted for demand spikes (Q28's 3.15B was 42% above Q27's 2.22B)
+
+The result: we produced 2.2-2.3B when demand averaged 2.5B across Q25-Q28, systematically leaving money on the table.
+
+### Pricing Rule
+- **Default price: 109.**
+- Do NOT lower to 107 — the margin loss is not recovered by extra volume (confirmed by version 13 and 15 rejections).
+- Do NOT raise to 111 — demand drops too steeply.
+- **Exception:** If market price index rises above 100, consider 111. If market price index drops below 94, consider 107.
+
+### Production Rule — Production Buffer Targeting 105% of Demand
+
+**Step 1: Estimate demand for this quarter.**
+- Calculate the average of the last two quarters' observed demand at price 109.
+- If the last quarter's demand was more than 20% above the prior quarter (a spike), use the average of all three quarters instead of just two, to smooth the spike.
+- If demand has been declining for three consecutive quarters, use the latest quarter's demand (not the average) as the estimate.
+
+**Step 2: Apply the production buffer.**
+- Target production = 105% of estimated demand.
+- This buffer ensures we capture most demand even if it rises slightly, while the zero-inventory rule (Step 4) prevents overproduction.
+- The 5% buffer is modest enough that even if demand drops 5% from estimate, we still sell all production.
+
+**Step 3: Check capacity constraint.**
+- If 105% of estimated demand exceeds capacity K, produce at capacity K.
+- Capacity K = 5.25B, which is well above any observed demand (max 3.15B), so this rarely binds.
+
+**Step 4: Subtract inventory.**
+- If previous quarter ended with ANY inventory, reduce production by that inventory amount.
+- Never produce more than (target production - inventory).
+
+**Step 5: Set quantity.**
+- quantity = min(105% of estimated demand, estimated demand minus inventory)
+- Round down to nearest 50M.
+- Never exceed 3.5B at price 109 (observed maximum demand was 3.15B in Q28; 3.5B provides headroom for growth).
+
+### Why 105% Buffer Works
+- At 105% of 2.5B average demand = 2.625B production. If demand is 2.5B, we sell 2.5B and hold 125M inventory (cost: 56M holding + 4M loss = 60M). This is acceptable.
+- If demand is 2.7B (slight rise), we sell 2.625B and miss only 75M demand (lost margin: 1.3B). Much better than missing 200M+ as in current strategy.
+- If demand is 3.15B (spike like Q28), we sell 2.625B and miss 525M demand. Still better than current strategy's 850M miss.
+- The buffer is asymmetric: the cost of 125M excess inventory (60M) is far smaller than the cost of 200M missed demand (3.5B).
+
+### Marketing Rule
+- **Spend 2.0% of last quarter's revenue.**
+- At price 109 with ~2.5B sales, revenue ≈ 272B, so marketing ≈ 5.4B.
+- Higher marketing supports the higher production volume by boosting demand slightly.
+- Marketing at 2% costs ~2.7B more per quarter than 1%, but if it captures even 100M extra baskets (1.75B margin), it breaks even.
+- If demand drops more than 20% quarter-over-quarter without a price change, increase to 2.5% as a diagnostic test.
+
+### Inventory Management — MINIMAL INVENTORY TOLERANCE
+- **Target zero inventory, but accept up to 150M if it prevents larger demand misses.**
+- Holding cost: 0.446 VND/basket + 3% loss per quarter. On 125M inventory, that's 56M holding + 4M baskets lost = ~60M in costs.
+- This is acceptable if it prevents missing 200M+ of demand (worth 3.5B+ in lost margin).
+- If inventory exceeds 200M, reduce next quarter's production by 150% of that inventory amount (overcorrect to clear it fast).
+
+### Quarterly Decision Algorithm
+1. Read market price index and last quarter's demand/sold/inventory figures.
+2. Set price: Default 109. Adjust only if market price index is extreme (>100 or <94).
+3. Estimate demand: Average of last two quarters' demand at 109. If last quarter spiked >20% above prior, use three-quarter average. If demand declined three consecutive quarters, use latest quarter only.
+4. Calculate target production = 105% of estimated demand.
+5. Set quantity = min(target production, estimated demand minus inventory). Round down to nearest 50M. Cap at 3.5B.
+6. Set marketing = 2.0% of last quarter's revenue (price × baskets sold).
+
+### Break-Even and Profit Targets
+- Fixed costs: 17.76B per quarter.
+- At price 109, production 2.6B, MC ≈ 91.74: margin = (109 - 91.74) × 2.6B = 44.9B.
+- Operating profit = 44.9B - 17.76B - 5.4B marketing = 21.7B.
+- If demand is 2.8B and we sell 2.6B: profit = 21.7B (same, since we sell all production).
+- If demand is 2.4B and we sell 2.4B (hold 200M inventory): profit = 41.8B - 17.76B - 5.4B - 89M = 18.5B.
+- Target: 20-30B operating profit per quarter at steady state.
+
+### Key Lessons Being Applied
+1. **Price 109 is optimal** — confirmed by Q21 (83.5B) and Q23 (29.3B). The margin-volume tradeoff favors 109 over 107 or 111.
+2. **Underproduction is the new profit killer** — Q28's 3.15B demand vs 2.3B production shows we're leaving 14.9B on the table. The 105% buffer fixes this.
+3. **The demand-decline guard was too conservative** — it prevented Q24's overproduction but caused systematic underproduction in Q25-Q28. The new buffer balances both risks.
+4. **Marketing at 2% supports higher volume** — the extra 2.7B in marketing costs is offset if it captures even 100M extra baskets.
+5. **Demand at 109 is volatile (2.19-3.15B) but averages ~2.5B** — the buffer handles volatility by targeting slightly above average demand.
+
+### Risk Mitigation
+- If demand at 109 drops below 2.0B for two consecutive quarters, lower to 107.
+- If market price index rises above 100, consider raising to 111.
+- If market price index drops below 94, consider lowering to 107.
+- If total market sales drop more than 10% (competitor collapse), lower price to 107 to capture share.
+- Always check inventory at start of quarter and adjust production downward accordingly.
+- If inventory exceeds 200M, overcorrect by reducing production by 150% of inventory amount.
+- The 105% buffer is the primary defense against underproduction — never ignore it.
+- If the buffer causes inventory buildup for two consecutive quarters, reduce to 102% buffer.

@@ -1,0 +1,40 @@
+STRATEGY:
+
+PRICE: Set price at 97 every quarter. This remains the proven optimal price point. Do not raise price (Q4 at 105 was catastrophic; versions 4-6 at 98-99 all lost money). Do not lower price (version 7 at 95 lost money).
+
+QUANTITY: Use adaptive production based on the most recently observed demand. The rule is simple:
+
+**Production = min(observed_demand_last_quarter, 4,983,721,868)**
+
+Where 4,983,721,868 is 95% of capacity. This means:
+- If last quarter's demand was 5.86B, produce 4,983,721,868 (capped at 95%).
+- If last quarter's demand was 4.82B, produce 4,818,351,598 (demand itself, below the cap).
+- If last quarter's demand was 4.37B, produce 4,370,000,000 (demand itself, well below cap).
+
+This approach works because demand in this market has ranged from 4.37B to 5.86B over Q12-Q15, averaging ~5.0B. By producing exactly what was demanded last quarter (capped at 95%), we:
+1. Sell nearly all we produce in most quarters (demand doesn't swing wildly quarter-to-quarter — it tends to stay in a similar range).
+2. Avoid the catastrophic overproduction that caused -67B in Q12 and -21.6B in Q14.
+3. Capture significantly more profit than 90% capacity (4.72B) in high-demand quarters. In Q15, demand was 5.86B but we only produced 4.72B, leaving 482M unserved. At 95% cap (4.98B), we would have sold 4.98B instead of 4.72B — that's 260M more baskets at ~97 VND price with ~93 VND marginal cost = ~1.0B extra profit.
+4. In low-demand quarters (4.37B), we produce only 4.37B instead of 4.72B, avoiding 350M of excess inventory that would cost holding fees and 3% loss.
+
+The 95% cap is critical: it prevents the Q12-type disaster where full capacity (5.25B) led to 790M unsold baskets. At 95% (4.98B), even if demand drops 10% from last quarter, we'd have ~500M excess at worst — manageable holding costs (~223M) rather than the catastrophic losses seen before.
+
+MARKETING: Set marketing to 0 every quarter. Marketing has never improved financial performance. When demand exceeds production, marketing cannot help. When demand falls below production, marketing spending only adds to losses.
+
+QUARTER-BY-QUARTER INSTRUCTIONS:
+1. Price: 97
+2. Quantity: min(last_quarter_demand, 4983721868)
+3. Marketing: 0
+
+For Q17 specifically: Q16 demand was 4,851,767,789. Produce 4,851,767,789 baskets.
+
+CONTINGENCY RULES:
+- If demand exceeds 5.0B for two consecutive quarters, still cap at 95% (4,983,721,868). Do not go to full capacity — the downside risk of overproduction outweighs the marginal upside.
+- If demand falls below 4.0B, produce at 85% of last quarter's demand to build in extra safety margin.
+- Never produce at full capacity (5,246,023,019) under any circumstances.
+- Never spend on marketing regardless of circumstances.
+
+RATIONALE SUMMARY:
+The old 90% fixed strategy (4.72B) was too conservative. It left 2% of demand unserved on average and sacrificed ~1-5B in profit per quarter during boom periods. The adaptive approach captures more profit by producing closer to actual demand while still avoiding the catastrophic overproduction that destroyed Q12 (-67B) and Q14 (-21.6B). 
+
+Key insight: demand has been volatile but stays within a 4.3B-5.9B range. Producing at last quarter's demand level (capped at 95%) means we're almost always within 10% of optimal production. The 95% cap provides a hard ceiling that prevents the worst-case scenario. The expected improvement over fixed 90% is approximately 1-3B per quarter in additional profit from selling more in moderate-to-high demand quarters, while the risk of inventory losses is actually lower than the old strategy in low-demand quarters (since we produce less when demand is low).

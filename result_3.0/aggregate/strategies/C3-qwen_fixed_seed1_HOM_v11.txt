@@ -1,0 +1,20 @@
+STRATEGY:
+
+PRICE: Set price at 97. This remains the optimal price point. Do not raise above 97 (Q8 at 105 proved catastrophic). Do not drop below 97 unless two consecutive quarters show demand below 3.0B at price 97.
+
+QUANTITY: Produce at 75% of capacity (approximately 3.48B baskets). Rationale: Demand has fallen from 4.78B (Q12) to 3.81B (Q16) — a 20% decline over 5 quarters. Producing at 90% capacity (4.18B) in Q13-15 built massive inventory (406M, then 662M) while demand shrank, causing catastrophic losses (-45B in Q14, -35B in Q15). Even Q16's reduced production of 3.8B still exceeded demand, leaving 547M inventory. At 75% capacity (3.48B), production is well below current demand (~3.8B), allowing inventory drawdown without rebuilding. The marginal cost at 75% capacity is 81.26 + 5.00 × 3.48/4.64 ≈ 85.01 VND/basket, well below the 97 price, so every basket sold is profitable. If inventory exceeds 300M at quarter-end, reduce production to 70% capacity next quarter. If inventory is zero and demand exceeds production by more than 400M, increase production to 80% capacity next quarter.
+
+MARKETING: Spend 20% of the allowed cap. Rationale: Marketing spending of 5.7-7.0B per quarter (roughly 50% of cap) has not prevented demand decline. Competitors collectively spend 80-100B per quarter on marketing — my 6B is a rounding error that cannot shift market dynamics. The 6B spent per quarter is pure cost with no measurable demand benefit. Reducing to 20% of cap saves ~3-4B per quarter. If demand drops below 3.0B for two consecutive quarters, consider increasing to 40% of cap as a last resort, but only after confirming that lower production (not marketing) is the primary lever.
+
+INVENTORY MANAGEMENT: Target inventory between 0 and 300M baskets. If inventory exceeds 300M at quarter-end, reduce production by 5% next quarter. If inventory is zero and demand exceeds production by more than 400M, increase production by 5% next quarter. Never let inventory exceed 600M baskets. The 3% quarterly loss on inventory plus 0.406 VND/basket holding cost makes inventory buildup extremely expensive — Q14's 406M inventory cost ~165M in holding plus ~12M in lost baskets, on top of the production cost of those unsold baskets.
+
+PROFIT TARGET: With 3.48B produced and ~3.8B demand, I will sell from inventory to reach ~3.8B sales. Revenue at 97 × 3.8B = 369B. Production cost at 3.48B: 81.26 × 3.48B + 2.5 × 3.48B² / 4.64B ≈ 283B + 6.5B = 289B. Fixed cost: 58.9B. Marketing: ~2.3B. Holding cost on ~547M inventory: ~0.2B. Total costs ≈ 350B. Gross profit ≈ 19B before interest and tax. This is modest but positive, and inventory will be drawn down toward zero over 2-3 quarters, after which production and sales align and profit improves.
+
+ADAPTIVE RULES:
+- If two consecutive quarters show demand below 3.0B at price 97, drop price to 95.
+- If demand exceeds 4.0B at price 97 and inventory is below 100M, raise production to 80% capacity next quarter.
+- If competitors all drop below 95, consider matching at 95 to protect volume.
+- Never produce above 85% capacity unless demand has exceeded 85% capacity for 3+ consecutive quarters AND inventory is below 100M.
+- Never spend more than 40% of marketing cap unless demand is clearly being suppressed by competitor marketing escalation.
+- If profit is negative for two consecutive quarters despite demand above 3.5B, reduce production to 70% capacity.
+- If inventory reaches zero and demand exceeds 3.8B, gradually increase production by 5% per quarter until production matches demand, never exceeding 85% capacity.

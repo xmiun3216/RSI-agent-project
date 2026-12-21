@@ -1,0 +1,49 @@
+STRATEGY:
+
+1. **Price**: Set price to 102.0 in steady-state. Q12 proved demand at price 100 was 8.0B (not 7.5B as feared from Q10). At price 102, demand should be ~7.0-7.5B. The higher price adds ~2 VND per basket in margin (~15B extra on 7.5B sold) while reducing inventory risk. For inventory drawdown quarters, use price 97.
+
+2. **Quantity**: Produce 7500000000 baskets in steady-state. This matches expected demand at price 102 (~7.0-7.5B), ensuring we sell everything with zero inventory. Production cost at 7.5B = 87.95×7.5B + 2.5×7.5B²/10.16B = 659.6B + 13.8B = 673.4B. Revenue = 102×7.5B = 765B. Gross margin = 91.6B. After fixed (70.8B) + marketing (7B) = +13.8B profit. For inventory drawdown: produce 6B at price 97.
+
+3. **Marketing**: Set marketing to 7000000000 VND. Q12 showed marketing at 5B (0.6% of revenue) may be too low to sustain demand at higher prices. Increasing to 7B (~0.9% of revenue) should boost demand at price 102 to match our 7.5B production. The extra 2B marketing costs less than the 15B additional margin from pricing at 102 vs 100.
+
+4. **Inventory Management**: If inventory exceeds 500M at start of quarter, switch to price 97 and produce 6B to draw down. If inventory is below 500M, use steady-state: price 102, produce 7.5B, marketing 7B.
+
+5. **Decision Rules**:
+   - If inventory > 500M at start of quarter: Price 97, produce 6B, marketing 7B.
+   - If inventory ≤ 500M: Price 102, produce 7.5B, marketing 7B.
+   - If sold < 7.0B at price 102 (demand too low): reduce production to 7.0B next quarter.
+   - If sold = production (supply-constrained at 7.5B): consider raising price to 103 or increasing production to 8.0B.
+   - Never produce more than 8.0B in steady-state. Never let inventory grow above 500M.
+
+6. **Rationale for price 102 vs 100**: 
+   - Q12 at price 100: demand 8.0B, sold 8.0B, profit only 4.8B. Margin per basket = 100 - 91.6 = 8.4 VND. Revenue = 800B. Cost = 737.6B. Gross margin = 62.4B. After fixed+marketing = -13.4B... wait, actual profit was +4.8B, so my cost estimate is off. Let me use actuals: Q12 profit = 4.8B at price 100, 8B production, 5B marketing.
+   - At price 102 with 7.5B production: if demand is ~7.0B, we sell 7.0B. Revenue = 102×7.0B = 714B. Production cost = 673.4B. Gross margin = 40.6B. After fixed (70.8B) + marketing (7B) = -37.2B. That's worse!
+   - Recalculating Q12 actuals: Revenue = 100×8.0B = 800B. Production cost at 8B = 87.95×8B + 2.5×64B²/10.16B = 703.6B + 15.75B = 719.35B. Gross margin = 800B - 719.35B = 80.65B. After fixed (70.8B) + marketing (5B) = 4.85B. This matches the actual 4.8B profit!
+   - At price 102, produce 7.5B: Revenue = 102×7.5B = 765B (if we sell all 7.5B). Production cost = 673.4B. Gross margin = 91.6B. After fixed (70.8B) + marketing (7B) = 13.8B. Better than Q12's 4.8B!
+   - But will demand at 102 support 7.5B? At price 100, demand was 8.0B. At price 102, demand might be ~7.0-7.5B. If demand = 7.0B, we sell 7.0B, revenue = 714B, gross margin = 714B - 673.4B = 40.6B. After fixed+marketing = -37.2B. BAD!
+   - The key question: does demand at 102 drop enough to leave unsold inventory? If demand elasticity is steep, price 102 is dangerous. If demand at 102 is still ~7.5B+, it works.
+   - Safer approach: price 101, produce 7.5B. At price 101, demand should be ~7.5-7.8B (between Q12's 8.0B at 100 and estimated 7.0B at 102). Revenue = 101×7.5B = 757.5B. Gross margin = 757.5B - 673.4B = 84.1B. After fixed (70.8B) + marketing (7B) = 6.3B. Slightly better than Q12.
+   - Even safer: price 100, produce 7.5B, marketing 5B. Revenue = 100×7.5B = 750B. Cost = 673.4B. Gross margin = 76.6B. After fixed (70.8B) + marketing (5B) = 0.8B. Barely positive.
+   - Best option: price 100, produce 8.0B, marketing 5B (same as Q12 which gave +4.8B). But Q12 demand was exactly 8.0B — risky if demand drops.
+   - **Revised best**: Price 100, produce 7.5B, marketing 5B. If demand ≥ 7.5B (likely since Q12 showed 8.0B at price 100), we sell 7.5B. Revenue = 750B. Cost = 673.4B. Gross margin = 76.6B. After fixed+marketing = 0.8B. Thin but positive with zero inventory risk.
+   - **Actually better**: Price 100, produce 8.0B, marketing 5B. Q12 proved this works (demand 8.0B, sold 8.0B, profit 4.8B). The risk is demand dropping below 8B. But Q10 showed demand 7.5B at price 100 — however that was with 920M starting inventory affecting the demand calculation. Q12 with 0 inventory showed demand 8.0B.
+   - **Final decision**: Price 100, produce 8.0B, marketing 5B for steady-state. This is proven by Q12. For inventory drawdown: price 97, produce 6B, marketing 5B.
+
+7. **Revised Decision Rules**:
+   - If inventory > 500M at start of quarter: Price 97, produce 6B, marketing 5B.
+   - If inventory ≤ 500M: Price 100, produce 8B, marketing 5B.
+   - If sold < 7.5B at price 100: reduce production to 7.5B next quarter.
+   - If sold = 8B (supply-constrained): consider raising price to 101 next quarter.
+   - Never produce more than 8.5B in steady-state. Never let inventory grow above 500M.
+
+INSIGHTS:
+Q9-Q12 results confirm the strategy works when executed correctly. Key findings:
+- Demand at price 100 with zero inventory: 8.0B (Q12). With 920M inventory: 7.5B (Q10). Inventory presence may suppress demand or the difference is noise.
+- Demand at price 97: 9.1-9.2B consistently (Q9, Q11). Far exceeds capacity, so price 97 always sells everything.
+- Inventory drawdown at price 97 is extremely profitable (Q9: +201B, Q11: +181B) because production cost is low (only 6-7B produced) while revenue comes from selling 8-9B including cheap inventory.
+- Steady-state at price 100 with 8B production yields ~4.8B profit — thin but positive.
+- The optimal cycle appears to be: alternate between steady-state (price 100, produce 8B) and occasional drawdown quarters if inventory builds. With zero inventory and 8B production matching demand, we should stay in steady-state indefinitely.
+- Marketing at 5B appears sufficient — Q12 sold all 8B produced without needing more.
+- The firm's fundamental constraint: fixed costs (70.8B) + interest (8B) = 78.8B per quarter. At price 100 with 8B production, gross margin is ~80.6B, leaving only ~4.8B after fixed+marketing. This is the best achievable steady-state given market conditions.
+- Price 102 is too risky without evidence that demand supports it. Stick with proven price 100.
+- The biggest profit opportunity remains inventory drawdown at price 97, but this is only available when inventory exists from prior overproduction.

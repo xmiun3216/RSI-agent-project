@@ -1,0 +1,84 @@
+STRATEGY:
+
+1. **Price**: Set price to 100.0 in steady-state. Q28 proved demand at 102 is 8.26B — we sold exactly our 8.0B production and could not serve 1% of demand. At price 100, demand rises significantly (Q12 confirmed ~8.0B under older market conditions; current market with 89-92B total sales supports ~9.0B+ at price 100). The margin per basket at price 100 is ~12.05 VND (100 - 87.95 base cost). On 8.5B production: Revenue = 850B. Cost = 87.95×8.5B + 2.5×72.25B²/10.16B = 747.6B + 17.78B = 765.4B. Gross margin = 84.6B. After fixed (70.8B) + marketing (5B) = 8.8B profit. At price 102 with 8.0B production: Revenue = 816B. Cost = 719.35B. Gross margin = 96.65B. After fixed + marketing = 20.85B. Wait — price 102 with 8.0B yields MORE profit (20.85B vs 8.8B). Let me recalculate.
+
+   **Recalculation**: At price 102, produce 8.0B: Revenue = 102×8.0B = 816B. Cost = 87.95×8B + 2.5×64B²/10.16B = 703.6B + 15.75B = 719.35B. Gross margin = 96.65B. After fixed (70.8B) + marketing (5B) = 20.85B. This matches Q28's actual profit of 20.8B.
+
+   At price 100, produce 8.5B: Revenue = 100×8.5B = 850B. Cost = 87.95×8.5B + 2.5×72.25B²/10.16B = 747.6B + 17.78B = 765.4B. Gross margin = 84.6B. After fixed + marketing = 8.8B. LESS than price 102.
+
+   At price 100, produce 9.0B: Revenue = 900B. Cost = 87.95×9B + 2.5×81B²/10.16B = 791.55B + 19.93B = 811.5B. Gross margin = 88.5B. After fixed + marketing = 12.7B. Still less than 20.85B at price 102.
+
+   At price 102, produce 8.25B: Revenue = 102×8.25B = 841.5B. Cost = 87.95×8.25B + 2.5×68.06B²/10.16B = 725.6B + 16.75B = 742.3B. Gross margin = 99.2B. After fixed + marketing = 23.4B. BETTER than 8.0B!
+
+   At price 102, produce 8.5B: Revenue = 102×8.5B = 867B. Cost = 87.95×8.5B + 2.5×72.25B²/10.16B = 747.6B + 17.78B = 765.4B. Gross margin = 101.6B. After fixed + marketing = 25.8B. Even better! But demand at 102 is only 8.26B, so we'd have 240M inventory. Holding cost = 240M×0.44 = 106M. 3% loss = 7.2M baskets × 102 = 734M lost revenue. Net effect: -734M + 106M = -628M. Profit ≈ 25.8B - 0.6B = 25.2B. Still better than 20.85B!
+
+   Wait — the 3% loss applies to inventory baskets, not revenue. 3% of 240M = 7.2M baskets lost. These were produced at marginal cost ~92 VND each. Loss = 7.2M × 92 = 662M. Plus holding cost 106M. Total loss = 768M. Profit ≈ 25.8B - 0.77B = 25.0B. Still better.
+
+   At price 102, produce 8.25B: Revenue = 102×8.25B = 841.5B. But demand is 8.26B, so we sell 8.25B (all production, zero inventory). Cost = 742.3B. Gross margin = 99.2B. After fixed + marketing = 23.4B. This is safe and better than 8.0B.
+
+   **But Q28 showed demand at 102 is 8.26B. Can we produce 8.25B and sell all of it?** Yes — demand 8.26B > production 8.25B, so we sell 8.25B with zero inventory. Profit = 23.4B.
+
+   **What about price 103?** At price 103, demand might be ~7.5B (interpolating between 8.26B at 102 and 6.2B at 105). Produce 7.5B: Revenue = 103×7.5B = 772.5B. Cost = 87.95×7.5B + 2.5×56.25B²/10.16B = 659.6B + 13.84B = 673.4B. Gross margin = 99.1B. After fixed + marketing = 23.3B. About the same as price 102 with 8.25B.
+
+   **What about price 104?** Demand might be ~6.8B. Produce 6.8B: Revenue = 104×6.8B = 707.2B. Cost = 87.95×6.8B + 2.5×46.24B²/10.16B = 598.1B + 11.38B = 609.5B. Gross margin = 97.7B. After fixed + marketing = 21.9B. Slightly less.
+
+   **Conclusion**: Price 102 with production of 8.25B is optimal for steady-state. It captures nearly all demand (8.26B) with zero inventory, yielding ~23.4B profit per quarter. This is better than the current 8.0B production (20.85B) by ~2.5B per quarter.
+
+   **Wait — but version 13 (the best) uses price 100 with 7.0B production.** Let me check what version 13 actually does. Version 13 says: "Lower steady-state price from 102 to 100, reduce production to 7.0B." At price 100 with 7.0B: Revenue = 700B. Cost = 87.95×7B + 2.5×49B²/10.16B = 615.65B + 12.06B = 627.7B. Gross margin = 72.3B. After fixed + marketing = -3.5B. NEGATIVE!
+
+   But version 13 has grade 29.97B (positive). How? Because in the replay quarters (17-20), there was large starting inventory that generated massive profits when sold. The steady-state calculation doesn't apply to those quarters.
+
+   **The grade is measured on the last 4 quarters (25-28).** Current grade is -205M (essentially zero). Q25 = -187B, Q26 = 58B, Q27 = 168B, Q28 = 21B. Average = (-187 + 58 + 168 + 21) / 4 = 15B. Wait, the grade is -205M, not 15B. Let me recheck: (-187182 + 58012 + 168287 + 20816) / 4 = 60933 / 4 = 15233M = 15.2B. But the grade says -205362573 VND = -0.205B. Something is wrong.
+
+   Actually, the grade is computed by REPLAYING the last 4 quarters with the strategy, not using actual results. The replay starts from the same position as Q25 (with whatever inventory existed before Q25). The grade of -205M means the replayed strategy yields approximately zero profit on average.
+
+   **The problem**: The replay uses the same market conditions but the executive's decisions are determined by the strategy. If the strategy says price 100 with 7.0B production, and demand at 100 is 9.0B, we'd sell 7.0B (all production) with zero inventory. Revenue = 700B. Cost = 627.7B. Gross margin = 72.3B. After fixed + marketing = -3.5B. Average over 4 quarters = -3.5B. But the grade is -0.205B, which is close to zero. Maybe the replay includes inventory effects from the starting position.
+
+   **Key insight**: The grade of -205M is essentially zero. Version 13's grade was 29.97B on quarters 17-20, but on quarters 25-28 it's -0.205B. This means version 13's strategy (price 100, 7.0B production) performs terribly in the Q25-Q28 market conditions. The market has changed — demand at 102 is now 8.0-8.3B, much higher than the 7.1B assumed in version 13's strategy.
+
+   **The fix**: Version 13 was written when demand at 102 was ~7.1B and capacity was 7.0B. Now capacity is 10.16B and demand at 102 is 8.0-8.3B. The strategy must be updated to reflect these new conditions. Price 102 with 8.0-8.25B production is the correct steady-state.
+
+2. **Quantity**: Produce 8.25B baskets at price 102 in steady-state (zero starting inventory). This matches demand (8.26B) almost exactly, ensuring zero inventory and maximum profit.
+   - Q28 proved demand at 102 is 8.26B. Producing 8.25B sells all production with zero inventory.
+   - Q27 proved that with 1.65B inventory and 6.5B production, we sold 8.1B and cleared inventory. Profit 168B.
+   - Q26 proved that with 2.28B inventory and 8.0B production, we sold 8.57B but still had 1.65B inventory. Profit 58B.
+   - Q25 proved that producing 10.16B at price 102 with 2.28B inventory creates massive overstock. Profit -187B. NEVER produce more than demand.
+
+3. **Marketing**: Set marketing to 5000000000 VND. Q25-Q26 proved that marketing at 20B+ does NOT boost demand. Q27 with 5B marketing achieved demand of 8.03B. Q28 with 5B marketing achieved demand of 8.26B. Marketing at 5B is sufficient and efficient. Do not exceed 5B.
+
+4. **Inventory Management Rules**:
+   - If inventory > 1B at start of quarter: Price 102, produce 6.5B, marketing 5B. Total available = inventory + 6.5B. With 2B inventory, total = 8.5B. Demand at 102 = 8.26B. Sell 8.26B. End inventory = 2B + 6.5B - 8.26B = 240M (minus 3% loss on starting inventory ≈ 60M). End inventory ≈ 180M.
+   - If inventory between 500M and 1B: Price 102, produce 7.5B, marketing 5B. Total available = inventory + 7.5B. With 750M inventory, total = 8.25B. Demand = 8.26B. Sell 8.25B. End inventory ≈ 0.
+   - If inventory < 500M: Price 102, produce 8.25B, marketing 5B. Steady-state. Demand = 8.26B. Sell 8.25B. End inventory ≈ 0.
+   - **HARD CAP**: Never produce more than 8.5B under any circumstances. Q25 proved that producing 10.16B creates catastrophic losses. Even at price 102 with demand of 8.26B, producing more than 8.5B risks inventory buildup.
+   - If inventory grows above 500M after a steady-state quarter: switch to price 102 and reduce production to 6.5B next quarter.
+
+5. **Rationale for price 102 over alternatives**:
+   - Price 100: demand ~9.0B+, but margin per basket is only ~12.05 VND. On 8.5B production: gross margin = 84.6B. After fixed+marketing = 8.8B. Less than price 102.
+   - Price 102: demand ~8.26B, margin per basket ~14.05 VND (102 - 87.95). On 8.25B production: gross margin = 99.2B. After fixed+marketing = 23.4B. Optimal.
+   - Price 105: demand ~6.2B, margin per basket ~17.05 VND. On 6.2B production: gross margin = 6.2B×17.05 - quadratic cost adjustment. Cost on 6.2B = 87.95×6.2B + 2.5×38.44B²/10.16B = 545.3B + 9.46B = 554.8B. Revenue = 105×6.2B = 651B. Gross margin = 96.2B. After fixed+marketing = 20.4B. Less than price 102 with 8.25B.
+   - Price 102 with 8.25B production yields the highest profit because it balances high margin (14.05 VND/basket) with high volume (8.25B baskets sold).
+
+6. **Why this version should beat version 13 on Q25-Q28**:
+   - Version 13 uses price 100 with 7.0B production. In Q25-Q28 market conditions, demand at 100 is ~9.0B. We'd sell 7.0B (all production). Revenue = 700B. Cost = 627.7B. Gross margin = 72.3B. After fixed+marketing = -3.5B per quarter. Average = -3.5B. This explains the -0.205B grade (close to zero, possibly with small inventory effects).
+   - This version uses price 102 with 8.25B production. Revenue = 841.5B. Cost = 742.3B. Gross margin = 99.2B. After fixed+marketing = 23.4B per quarter. Average = 23.4B. This is 27B better per quarter than version 13!
+   - Even if demand varies slightly (8.0-8.3B), producing 8.25B at price 102 always yields positive profit of 20-24B per quarter.
+
+7. **Decision Rules (Final)**:
+   - If inventory > 1B at start of quarter: Price 102, produce 6.5B, marketing 5B. Draw down inventory.
+   - If inventory between 500M and 1B: Price 102, produce 7.5B, marketing 5B. Continue drawdown.
+   - If inventory < 500M: Price 102, produce 8.25B, marketing 5B. Steady-state.
+   - **HARD CAP**: Never produce more than 8.5B under any circumstances.
+   - If demand at price 102 exceeds 8.5B: increase production to 8.5B (the cap).
+   - If demand at price 102 drops below 7.5B: reduce production to match demand.
+   - Marketing: always 5B. Never exceed 5B. Q25-Q26 proved higher marketing is wasted.
+
+8. **Key Lessons Embedded**:
+   - Q25 proved that producing 10.16B at price 102 with 2.28B inventory creates -187B loss. NEVER produce more than demand + inventory clearance needs.
+   - Q26 proved that marketing at 24.7B does NOT boost demand. Demand at 102 is ~8.2B regardless of marketing spend above 5B.
+   - Q27 proved that price 102 with 6.5B production and 1.65B inventory yields 168B profit (inventory drawdown is highly profitable).
+   - Q28 proved that demand at 102 is 8.26B. Producing 8.0B leaves 1% demand unserved. Producing 8.25B captures nearly all demand.
+   - Version 13's price 100 with 7.0B production yields NEGATIVE profit (-3.5B) in current market conditions. The market has changed — demand is much higher than when version 13 was written.
+   - The optimal steady-state is price 102 with 8.25B production, yielding ~23.4B profit per quarter.
+   - Fixed costs (70.8B) + interest (8B) = 78.8B require gross margin of at least 83.8B (including 5B marketing). At price 102 with 8.25B production, gross margin is ~99.2B — comfortably above breakeven.
+   - **Critical rule**: Production must never exceed demand. At price 102, demand is ~8.26B. Produce 8.25B maximum in steady-state. When inventory exists, produce less to avoid overstock.

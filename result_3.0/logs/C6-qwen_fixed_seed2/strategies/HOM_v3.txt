@@ -1,0 +1,71 @@
+---
+
+## STRATEGY VERSION 1
+
+### Core Principle: Minimize losses by matching production to demand and pricing competitively
+
+The firm has massive fixed costs (58.9B VND/quarter) that cannot be avoided. The goal is to minimize the total loss per quarter by:
+1. Selling as many baskets as possible at a price that doesn't kill demand
+2. Not producing more than we can sell (avoid inventory holding costs and 3% loss)
+3. Using marketing to boost demand when it helps
+
+### Pricing Rule
+
+- Set price at 97-98 (slightly below market average of ~98-99). This is close enough to market price that demand should remain strong, but avoids the catastrophic demand collapse seen at 102+.
+- Do NOT price above 100. The data shows demand drops sharply above 100 (from 6B at 92 to 3.37B at 102).
+- If market price index drops below 95, set our price 1-2 points below market index.
+- If market price index rises above 100, set our price at 98-99 (still below market to maintain demand).
+
+### Production Rule
+
+- Produce the MINIMUM of: (a) capacity K, and (b) estimated demand for this quarter.
+- Estimate demand based on recent quarters at similar prices. At price 95-98, demand has been 5-6B (exceeds capacity). At price 100+, demand drops below capacity.
+- If we have leftover inventory from prior quarters, reduce production by that amount (we can sell from inventory first).
+- NEVER produce at full capacity if there is any inventory carryover. Excess inventory costs 0.406 VND/basket/quarter plus 3% loss per quarter.
+
+### Marketing Rule
+
+- Start with marketing at 0 for the first 2 quarters to establish baseline demand.
+- If demand at price 97-98 is below capacity, increase marketing to 1-2% of last quarter's revenue limit to boost demand.
+- Marketing is most useful when demand is the binding constraint (i.e., we're not selling all we produce).
+- If demand consistently exceeds capacity at price 97-98, keep marketing at 0 (waste of money when capacity-constrained).
+
+### Inventory Management
+
+- If inventory exceeds 500M baskets at start of quarter, reduce production by the inventory amount.
+- If inventory exceeds 1B baskets, consider reducing price by 2-3 points to accelerate sales and clear inventory.
+- Holding inventory is expensive: 0.406 VND/basket/quarter + 3% loss. At 1B inventory, that's ~406M VND holding cost plus 30M baskets lost per quarter.
+
+### Quarterly Decision Process
+
+1. Check inventory from last quarter.
+2. Estimate demand at price 97-98 based on historical pattern.
+3. Set quantity = min(K, estimated_demand) - inventory_available_to_sell.
+4. Set price = 97-98 (or adjust based on market price index).
+5. Set marketing = 0 if demand > quantity; otherwise set to 1% of revenue limit.
+
+### Key Lessons Embedded
+
+- At price 95, demand was 6.3B (far exceeds capacity 4.64B). At price 102, demand was 3.37B (below capacity). The sweet spot is likely 95-98 where demand still exceeds capacity.
+- Since demand exceeds capacity at competitive prices, we should price at the HIGHEST price where demand still exceeds capacity. This maximizes margin per basket while selling all output.
+- Target price: 98-99. If demand at 99 still exceeds capacity, try 100 next quarter. If demand drops below capacity, retreat to 97.
+- The profit-maximizing price given capacity constraint is the highest price where demand ≥ capacity. Based on data, this appears to be around 98-100.
+
+### Revised Pricing Approach (refined)
+
+Actually, let me reconsider. At price 95, demand was 6.3B. At price 102, demand was 3.37B. The demand curve is steep. Let's try price 99:
+- If demand at 99 is still ~5B+ (exceeds capacity), we sell all 4.64B at price 99.
+- Revenue: 4.64B × 99 = 459B VND
+- Production cost at full capacity: 81.26 × 4.64B + 2.5 × 4.64B = ~389B VND
+- Gross margin: ~70B VND
+- After fixed costs (58.9B): ~11B profit before interest/tax
+
+This would be MUCH better than the -6.7B loss at price 95 or the -92B loss at price 102.
+
+**Primary target price: 99**
+- If demand at 99 exceeds capacity → try 100 next quarter
+- If demand at 99 is below capacity → drop to 97
+
+### Production at price 99:
+- Produce at full capacity (4.64B) since demand should exceed capacity at this price.
+- Marketing: 0 (not needed if capacity-constrained).

@@ -1,0 +1,24 @@
+STRATEGY:
+
+PRICE: Set price at 98. This is the empirically proven optimal price. At price 98, demand has consistently exceeded or matched full capacity (3.10B) across Q13-Q15, generating profits of 59-62B per quarter. At price 99, demand dropped to 2.61B — well below capacity — creating massive inventory buildup and a -34B loss. The demand curve is steep between 98 and 99: the extra 1 VND per basket in margin (5.61 vs 4.61) is completely offset by losing ~500M baskets in demand. Price 98 is the sweet spot where demand fills capacity with a small surplus.
+
+QUANTITY: Produce at 100% of capacity (3,102,549,447 baskets). At price 98 with 5B marketing, demand has been 3.11B-3.25B over the last three quarters — always at or above capacity. Producing at full capacity ensures we capture all available demand. The marginal cost at full capacity is 93.39 VND, giving a margin of 4.61 VND per basket. With 3.10B baskets sold, gross margin is ~14.3B, which after fixed costs (11.1B) and marketing (5B) yields ~60B profit before interest and taxes.
+
+MARKETING: Spend 5,000,000,000 VND per quarter. This level has consistently sustained demand above 3.1B at price 98. There is no evidence that reducing marketing below 5B would maintain sufficient demand, and no evidence that increasing above 5B would meaningfully boost demand beyond capacity. The 5B level is approximately 1.7% of sales revenue, well within the 3% cap.
+
+INVENTORY MANAGEMENT: At price 98 with full capacity production, inventory should remain near zero since demand exceeds capacity. If inventory builds above 100M baskets, reduce production to 95% capacity next quarter. If inventory reaches zero and demand exceeds 3.15B, consider testing price 98.5 next quarter.
+
+ADAPTIVE RULES:
+- If demand drops below 3.0B at price 98: reduce marketing to 4B next quarter (test whether marketing is driving demand or if it's structural).
+- If demand drops below 2.8B at price 98 with 5B marketing: reduce price to 97 next quarter.
+- If demand exceeds 3.2B at price 98: do NOT raise price to 99 — the Q16 experiment proved demand collapses at 99. Instead, consider increasing marketing to 6B to build a buffer.
+- If competitors drop prices below 95: hold at 98. Our margin at 98 (4.61/basket) is strong enough to absorb competitive pressure, and demand has proven resilient at this price.
+- If profit is negative for one quarter: immediately revert to the last known profitable configuration (price 98, full capacity, 5B marketing).
+- Never produce below 95% capacity unless inventory is being actively drawn down.
+
+NEVER DO:
+- Never set price at 99 or above. The demand elasticity between 98 and 99 is catastrophic — losing 500M+ baskets destroys far more profit than the margin gain.
+- Never reduce marketing below 4B. Demand at price 98 depends on marketing support to stay above 3.0B.
+- Never produce above capacity.
+
+MONITORING: Each quarter verify: (1) Did we sell all or nearly all produced output? (2) Is inventory near zero? (3) Is profit in the 55-65B range? If any metric deviates significantly, apply the adaptive rules above.

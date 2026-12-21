@@ -1,0 +1,46 @@
+---
+
+**STRATEGY: Lean Operations with Price Discovery**
+
+**PRICE: Set at 98**
+
+Rationale: At price 97, demand consistently exceeded capacity (5.2-5.5B vs 4.64B capacity), meaning we left significant revenue on the table. At price 100, demand fell to 4.35B (below capacity) and profit was barely positive at 2.96B. Price 98 is the midpoint — it should yield demand between 4.35B and 5.2B, likely close to or slightly above capacity. The margin per basket at price 98 is approximately 98 - 83.76 (average production cost at ~95% capacity) = ~14.24 VND per basket. With ~4.4B baskets sold, total margin is ~62.7B, which after fixed costs of 58.9B leaves ~3.8B before marketing. With marketing near zero, this should yield positive profit.
+
+If demand at 98 still exceeds capacity by more than 200M baskets, raise price to 99 next quarter. If demand falls below 4.0B, lower to 96.
+
+**QUANTITY: Produce at 95% of capacity (multiply K by 0.95)**
+
+Rationale: Producing at full capacity (100%) means marginal cost is 86.26 VND per basket. At 95% capacity, marginal cost drops to ~83.51 VND. The savings on the last 5% of production (~232M baskets × ~2.75 VND savings = ~640M VND) outweighs the small amount of potentially unmet demand. More importantly, this avoids the inventory disaster seen in Q8 where 872M unsold baskets cost 0.406 VND each to hold plus 3% loss per quarter.
+
+If demand exceeds production by more than 300M, increase to 97% capacity next quarter. If demand is below production, reduce to 92% capacity.
+
+**MARKETING: Set to 0 (zero)**
+
+Rationale: This is the most critical change. Over Q5-Q8, marketing averaged ~13.5B per quarter. Total marketing over 4 quarters was ~54B. Yet profit went from -10.7B to -66.2B. The key question: is marketing actually generating demand, or is it pure cost?
+
+Evidence that marketing may NOT be driving demand:
+- At price 97 (Q5-Q6), demand was 5.2-5.5B regardless of marketing levels (13.2B and 13.5B)
+- At price 100 (Q7), demand dropped to 4.35B despite marketing at 13.5B
+- At price 105 (Q8), demand crashed to 3.67B despite marketing at 13.9B
+- The demand pattern tracks price changes, not marketing changes
+
+If demand appears to be driven primarily by price (which the data strongly suggests), then marketing is simply burning 13.5B per quarter for no benefit. Setting marketing to 0 saves 13.5B per quarter immediately.
+
+If profit improves significantly with zero marketing, keep it at zero permanently. If demand drops noticeably (more than 10% below what price alone would predict), gradually reintroduce marketing at 1% of revenue cap and monitor.
+
+**ADDITIONAL RULES:**
+
+1. Never let inventory exceed 5% of quarterly production. If inventory builds, cut production next quarter.
+2. Always check: if price × quantity_sold < production_cost + fixed_cost, the firm is losing money. In that case, either raise price or cut production.
+3. The breakeven price at 95% capacity (4.41B baskets) is approximately: (58.9B + 4.41B × 83.51) / 4.41B = 58.9B/4.41B + 83.51 = 13.36 + 83.51 = 96.87. So any price above 97 should be profitable at 95% capacity with zero marketing.
+4. Target: positive profit every quarter. If any quarter shows negative profit, immediately cut production to 85% capacity and raise price by 2 points.
+
+**EXPECTED OUTCOME:**
+- Revenue: ~98 × 4.4B = ~431B
+- Production cost: ~4.4B × 83.51 = ~367B  
+- Fixed cost: 58.9B
+- Marketing: 0
+- Expected profit: 431B - 367B - 58.9B = ~5B per quarter (positive!)
+- Compare to current strategy: -11B to -66B per quarter
+
+The savings from eliminating marketing (13.5B/quarter) alone should flip the firm from negative to positive profit, even if demand is somewhat lower without marketing spend.

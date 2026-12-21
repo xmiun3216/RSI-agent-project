@@ -1,0 +1,78 @@
+---
+
+## STRATEGY
+
+### Core Principle
+Your firm has massive fixed costs (~37.6B VND/quarter) and interest (~16.2B VND/quarter) totaling ~53.8B VND in unavoidable quarterly charges. Every decision must focus on maximizing revenue per basket while minimizing total production cost. Overproduction is the single biggest destroyer of profit because it adds marginal cost above 90.36 VND/basket, incurs 0.452 VND/basket holding costs, and loses 3% of inventory each quarter. **The most dangerous mistake is producing more than demand can absorb — a single quarter of 1.24B excess inventory cost 125B VND in losses.**
+
+### Pricing Rule
+**Set price at 98 every quarter.**
+
+Rationale: At price 98, demand has ranged from 4.7B to 7.0B across observed quarters. The demand curve is highly elastic between 97 and 100, and 98 is the sweet spot where demand is strong while maintaining a positive margin above marginal cost. Do not chase competitors' price cuts — pricing at 95 means selling below marginal cost at full capacity (95.36), which destroys value on every basket.
+
+If market price index drops below 95 (meaning competitors are in a price war), hold at 98 and accept slightly lower demand rather than cutting price below marginal cost.
+
+### Production Rule — Rolling Average with Safety Buffer
+
+**The fundamental flaw of the old rule was using last quarter's demand as the production target. Demand is extremely volatile (4.7B–7.0B range), and last quarter's demand is almost always an outlier. When last quarter was a spike (like Q14's 6.93B), producing to match it guarantees overproduction when demand reverts. When last quarter was a trough (like Q15's 4.70B), producing to match it guarantees underproduction and lost sales.**
+
+**Step 1: Calculate the 4-quarter rolling average demand.**
+Average the demand figures from the last 4 quarters (or fewer if not enough history). This smooths out the volatility and gives a far more reliable estimate of expected demand.
+
+Example: If the last 4 quarters had demands of 6.03B, 6.93B, 4.70B, 6.72B, the rolling average is (6.03 + 6.93 + 4.70 + 6.72) / 4 = 6.10B.
+
+**Step 2: Apply a 10% safety buffer.**
+Target demand = rolling average × 0.90. This buffer ensures you never produce above what the average demand can absorb, even if this quarter's demand is slightly below average.
+
+**Step 3: Subtract inventory drawdown.**
+Production = Target demand − (current inventory × 0.90). The 0.90 factor on inventory accounts for the 3% loss and holding cost by treating inventory as slightly less valuable. If this calculation gives a negative number, produce 0.
+
+**Step 4: Apply absolute ceiling.**
+Never produce more than 85% of K under any circumstances. This is a hard ceiling. Even if the rolling average appears high, producing above 85% of K has historically led to inventory buildup and massive losses.
+
+**Step 5: Apply floor.**
+If the calculated production is below 70% of K, produce at 70% of K to maintain some market presence and avoid idle capacity costs.
+
+### Why This Fixes the Q15 Catastrophe
+Under the old rule: Q14 demand was 6.93B (a spike), so Q15 production was set at 87% K (6.36B). But Q15 demand crashed to 4.70B, creating 1.24B in excess inventory and a -124.9B loss.
+
+Under the new rule: The rolling average of the 4 quarters before Q15 (approximately Q11–Q14: 5.32B, 6.55B, 6.03B, 6.93B) would be ~6.21B. With the 10% buffer: 6.21B × 0.90 = 5.59B. Subtracting inventory (zero at Q15 start): production = 5.59B (76.5% K). This is well below the 87% K that caused the catastrophe, and would have resulted in far less excess inventory even when demand crashed to 4.70B.
+
+### Inventory Management — Critical Priority
+Inventory is the single largest threat to profitability. Each basket held costs 0.452 VND/quarter plus 3% loss. At 1B baskets, that's ~452M VND in holding costs plus ~30M baskets lost per quarter.
+
+- **If inventory > 500M baskets:** Production must be reduced by an additional 10% of K below the Step 3 calculation.
+- **If inventory > 1B baskets:** Production must be reduced to 60% of K maximum, regardless of demand estimates.
+- **If inventory > 1.5B baskets:** Produce at 50% of K maximum. Accept that you will not serve all demand this quarter.
+- **Never let inventory grow.** If at the end of any quarter inventory has increased from the start, you have overproduced. Cut production by 15% of K next quarter.
+
+### Marketing Rule
+**Spend 0 VND on marketing in all quarters.**
+
+Rationale: Marketing has never proven effective in this market. The demand increase from marketing was marginal relative to cost. Marketing at 20.7B VND (Q4) was devastating to profit. Zero marketing is the correct default.
+
+Exception: Only if demand drops below 65% of K for two consecutive quarters at price 98, spend up to 3B VND as a one-quarter test. If it doesn't boost demand above 75% of K, cut marketing back to 0 immediately.
+
+### Quarterly Decision Checklist
+1. Read current inventory level from last quarter's report.
+2. Read demand figures from the last 4 quarters and compute the rolling average.
+3. Calculate: target = rolling average × 0.90.
+4. Calculate: production = target − (current_inventory × 0.90).
+5. Cap production at 85% of K (absolute maximum).
+6. Floor production at 70% of K.
+7. If inventory > 500M, subtract additional 10% of K from production.
+8. If inventory > 1B, cap production at 60% of K.
+9. Set price at 98.
+10. Set marketing at 0.
+11. Never produce more than you expect to sell. When in doubt, produce less.
+
+### Key Lessons from Q13–Q16
+- Demand is extremely volatile: 6.03B → 6.93B → 4.70B → 6.72B. The range is 4.7B–7.0B, a swing of 2.3B baskets.
+- Q14 demand of 6.93B was a spike; Q15 crashed to 4.70B (64.4% K). Using Q14's demand to set Q15's production caused a -124.9B loss.
+- Q16 demand of 6.72B was a rebound; using Q15's low demand would have caused massive underproduction.
+- The rolling average smooths these swings. Over 4 quarters, demand averages ~6.1B (83.5% K), which is a far more reliable production target than any single quarter's demand.
+- Zero inventory quarters (Q14, Q16) produced profits of +93B and +112B respectively. High inventory quarters (Q13, Q15) produced losses. The goal is to stay at or near zero inventory every quarter.
+- At 76% K production, marginal cost is ~94.14 VND, giving a margin of ~3.86 VND/basket at price 98. This is healthy and sustainable.
+
+### Why This Beats Version 8
+Version 8 used last quarter's demand as the primary production input. This failed catastrophically in Q15 because Q14's demand was a spike (6.93B) that did not repeat. The rolling average approach is inherently more robust to demand volatility because it averages across multiple quarters, reducing the impact of any single quarter's outlier. The 10% safety buffer provides additional protection against the common pattern of demand reverting to the mean after a spike or trough. This should prevent the type of catastrophic overproduction that cost 125B VND in Q15 while still capturing most of the available demand in normal quarters.

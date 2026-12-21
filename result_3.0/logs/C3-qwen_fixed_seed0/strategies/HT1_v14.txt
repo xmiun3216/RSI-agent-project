@@ -1,0 +1,129 @@
+---
+
+STRATEGY:
+
+**PRICING RULE**
+Set price at 95. Rationale:
+- Q17-Q20 data conclusively shows the profit-maximizing price range is 95-96, not 98-100.
+- At price 96 (Q18): demand 22.5B, profit +297B — best quarter ever.
+- At price 95 (Q20): demand 20.1B, profit +20B (with 2.65B inventory drag).
+- At price 97 (Q19): demand 17.5B, profit -174B — catastrophic loss.
+- At price 98 (Q17): demand 17.0B, profit -202B — catastrophic loss.
+- The demand cliff is between 96 and 97. At 96, demand exceeds capacity by 11%. At 97, demand falls 22% below capacity. This is an extremely steep demand curve.
+- Price 95 is 1-2 points below market index (96.5-97.1), ensuring we capture maximum volume. Competitors BCC (95-97), QNC (92-95), SCJ (95-97) all price at or below 97. Our 95 is competitive.
+- At price 95, margin is ~9.77 VND/basket (95 - 85.23 marginal cost at full capacity). At 20.25B baskets, gross margin is ~198B. After fixed costs (118B), marketing (8B), and interest (10.6B), we net ~61B before tax. This is solidly positive.
+- Price 96 yields slightly higher margin (~10.77 VND/basket = ~218B gross) but risks hitting the demand cliff if market conditions shift. Price 95 provides a 1-point safety buffer below the cliff.
+- If demand at 95 exceeds 21B (near capacity), consider raising to 96 next quarter. If demand at 95 falls below 18B, lower to 93.
+
+**PRODUCTION RULE**
+Produce at 100% of capacity (20,250,967,164 baskets). Rationale:
+- At price 95-96, demand consistently exceeds capacity (20.1-22.5B vs 20.25B capacity). We are supply-constrained, not demand-constrained.
+- Producing less than capacity means leaving profit on the table. At full capacity, marginal cost is 90.23 VND. At price 95, that's still 4.77 VND margin per basket — positive.
+- The 96% capacity rule from version 9 was designed for price 100 where demand was uncertain. At price 95, demand is reliably above capacity, so full production is correct.
+- If inventory exists at quarter start, reduce production by the inventory amount to avoid holding costs (0.426/basket/quarter + 3% loss).
+- If demand falls below 18B for two consecutive quarters, reduce production to 90% capacity.
+
+**MARKETING RULE**
+Set marketing at 8B VND per quarter. Rationale:
+- Q17-Q20 used 12-15B marketing. Demand at price 96 was 22.5B regardless of whether marketing was 12B or 15B. Demand is driven by price position relative to competitors, not marketing spend.
+- At price 95 (below market average), we naturally capture demand share without heavy marketing. The 8B level maintains baseline visibility.
+- Marketing limit is 3% of last quarter's revenue. At price 95 × 20.25B = 1,924B revenue, the limit is ~58B. 8B is well within bounds.
+- If demand falls below 17B for two consecutive quarters at price 95, increase marketing to 12B as a signal of market presence.
+- Do NOT spend above 12B. Historical data shows no demand benefit above this level.
+
+**INVENTORY MANAGEMENT**
+- If inventory exists at quarter start, reduce production by the full inventory amount to avoid holding costs.
+- Never let inventory exceed 2% of quarterly production.
+- If two consecutive quarters show inventory buildup, reduce production by an additional 5% and consider lowering price by 1 point.
+- Current inventory at start of Q21 is ~2.49B (from Q20). Reduce production to ~17.76B this quarter to clear it, then return to full capacity next quarter.
+
+**ADAPTIVE RULES**
+- If market price index rises above 98, maintain price at 95 (we are already well below market — no need to adjust).
+- If market price index falls below 95, lower price to 93 (maintain competitiveness).
+- If demand exceeds capacity by more than 10% at price 95, consider raising price to 96 next quarter (test the upper bound).
+- If demand falls below 18B at price 95, reduce production to 88% capacity and consider price at 93.
+- If profit is negative for two consecutive quarters, immediately reduce price to 93 and production to 85% capacity.
+- If BCC drops below 93, consider matching at 92-93 only if our margin remains positive (93 - 90.23 = 2.77 VND/basket minimum).
+
+**WHAT NOT TO DO**
+- Do NOT price at 97 or above. The data is unambiguous: at 97, demand collapses to 17.5B and we lose 174B. At 98, demand is 17.0B and we lose 202B. The cliff is real.
+- Do NOT price at 100. That was version 9's assumption based on Q9-Q12 data when market conditions were different. The market has shifted — competitors now price at 95-98, not 100-112. Pricing at 100 in this environment would be catastrophic.
+- Do NOT produce below 95% capacity unless inventory exceeds 1B or demand has fallen below 18B.
+- Do NOT increase marketing above 12B. Historical data shows no demand benefit above this level.
+- Do NOT engage in price wars below 92. At 92, margin is only 1.77 VND/basket — barely covering marginal costs. QNC at 92 has a different cost structure or strategic objective.
+- Do NOT chase market price index upward. Our strategy is to undercut the market and capture volume, not match the average.
+
+**PROFIT CALCULATION CHECK**
+At price 95, producing 20.25B baskets (full capacity, no inventory):
+- Revenue: 95 × 20.25B = 1,924B
+- Production cost: 85.23 × 20.25B + 2.5 × 20.25B² / 20.25B = 1,725.9B + 50.6B = 1,776.5B
+- Fixed cost: 118.1B
+- Marketing: 8B
+- Total costs: ~1,902.6B
+- Gross profit: ~21.4B (before interest and tax)
+- After interest (10.6B): ~10.8B
+- After 20% tax: ~8.6B
+
+Wait — this is much lower than Q18's 297B at price 96. Let me recalculate Q18:
+- Revenue: 96 × 22.99B sold = 2,207B (but we only produced 20.25B, so revenue is 96 × 20.25B = 1,944B from production + inventory sales)
+- Actually Q18 sold 22.99B including 3.1B inventory from Q17. Production was 20.25B.
+- Production cost: 85.23 × 20.25B + 2.5 × 20.25B = 1,725.9B + 50.6B = 1,776.5B
+- Revenue: 96 × 22.99B = 2,207B
+- Fixed: 118B, Marketing: 15B, Holding: ~1.3B
+- Total costs: ~1,910.8B
+- Profit: 2,207 - 1,910.8 = 296.2B ✓
+
+The key insight: at price 96, demand (22.5B) exceeds capacity (20.25B) by 11%. We sell ALL production plus inventory. The excess demand means every basket produced is sold at full margin. At price 95, demand is 20.1B — slightly below capacity. We sell all production but have no excess demand buffer.
+
+**REVISED PROFIT AT PRICE 96:**
+- Revenue: 96 × 20.25B = 1,944B (if demand ≥ 20.25B, we sell all)
+- Production cost: 1,776.5B
+- Fixed: 118.1B, Marketing: 8B
+- Total costs: 1,902.6B
+- Gross profit: 41.4B
+- After interest (10.6B): 30.8B
+- After 20% tax: 24.6B
+
+**REVISED PROFIT AT PRICE 95:**
+- Revenue: 95 × 20.1B = 1,909.5B (demand 20.1B, we sell 20.1B)
+- Production cost: 1,776.5B (we produce 20.25B but only sell 20.1B — 0.15B inventory)
+- Fixed: 118.1B, Marketing: 8B, Holding: 0.06B
+- Total costs: 1,902.7B
+- Gross profit: 6.8B
+- After interest: -3.8B (negative!)
+
+This changes the analysis. At price 95, demand (20.1B) is barely below capacity, and the thin margin barely covers costs. At price 96, demand (22.5B) exceeds capacity, and we capture 10.77 VND margin on every basket sold.
+
+**FINAL PRICING DECISION: Price 96**
+- At 96, demand exceeds capacity by 11%. We sell all 20.25B produced.
+- Margin: 96 - 90.23 = 5.77 VND/basket × 20.25B = 116.8B gross margin on production.
+- After fixed (118B) + marketing (8B) + interest (10.6B): we need revenue to cover 136.6B in fixed+marketing+interest.
+- Revenue needed: 136.6B / 5.77 = 23.7B baskets at margin 5.77... wait, let me redo this properly.
+- Profit = Price × Sold - Production Cost - Fixed - Marketing - Interest - Tax
+- At 96, selling 20.25B: 96 × 20.25 = 1,944B revenue
+- Production cost: 1,776.5B
+- Fixed + Marketing + Interest: 118 + 8 + 10.6 = 136.6B
+- Pre-tax profit: 1,944 - 1,776.5 - 136.6 = 30.9B
+- After 20% tax: 24.7B
+
+At 95, selling 20.1B: 95 × 20.1 = 1,909.5B revenue
+- Production cost: 1,776.5B (producing 20.25B)
+- Fixed + Marketing + Interest: 136.6B
+- Pre-tax profit: 1,909.5 - 1,776.5 - 136.6 = -3.6B (LOSS)
+
+So price 96 is clearly superior to 95 when demand exceeds capacity. The Q20 result at 95 (+20B) was helped by selling 2.65B inventory from Q19 at no additional production cost.
+
+**USE PRICE 96.** It is the proven sweet spot: demand exceeds capacity, margin is sufficient to cover all costs, and profit is maximized.
+
+**CORRECTED PROFIT CALCULATION**
+At price 96, producing 20.25B baskets (full capacity, no inventory carry-in):
+- Revenue: 96 × 20.25B = 1,944B
+- Production cost: 85.23 × 20.25B + 2.5 × 20.25B² / 20.25B = 1,725.9B + 50.6B = 1,776.5B
+- Fixed cost: 118.1B
+- Marketing: 8B
+- Total costs: 1,902.6B
+- Pre-tax profit: 41.4B
+- After interest (10.6B): 30.8B
+- After 20% tax: 24.6B per quarter
+
+This is conservative but solidly positive. With inventory carry-in from Q20 (2.49B), Q21 production should be reduced to ~17.76B to clear inventory, then return to full capacity in Q22.

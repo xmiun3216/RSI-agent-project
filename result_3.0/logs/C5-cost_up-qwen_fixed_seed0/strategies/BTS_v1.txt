@@ -1,0 +1,17 @@
+STRATEGY:
+
+**Price:** Set price at 97.5 initially. This sits between the two observed demand sweet spots: at 98 demand was 7.67B (exceeding capacity), at 97 demand was 6.95B. A price of 97.5 should generate demand close to capacity (~7.3B) without overproduction. Adjust by ±0.5 based on results: if inventory grows, lower price; if demand exceeds capacity by more than 200M, raise price.
+
+**Quantity:** Produce at 95% of capacity (approximately 6.94B baskets) rather than 100%. This avoids the inventory accumulation problem that cost 0.452 VND/basket in holding costs plus 3% loss per quarter. With demand at 97.5 expected near 7.2-7.3B, producing 6.94B means we sell nearly everything produced with minimal leftover inventory. If prior quarter inventory exists, add it to sales but do NOT increase production beyond 95% capacity.
+
+**Marketing:** Set marketing to 0 for the first two quarters. Only increase marketing if demand falls below 6.5B at price 97.5 (indicating competitors are stealing share). If marketing is needed, start at 5B VND and monitor demand response. Do not exceed 10B VND without clear evidence of positive ROI.
+
+**Inventory management:** If inventory exceeds 500M at quarter start, reduce production to 85% capacity to draw down inventory. Do not cut price below 95 to clear inventory — the margin loss (selling below marginal cost of 95.36) destroys value faster than holding costs.
+
+**Monitoring rules:**
+- If profit improves for 2 consecutive quarters, hold strategy steady.
+- If demand at 97.5 is below 6.5B, lower price to 96.5 next quarter.
+- If demand at 97.5 exceeds 7.5B, raise price to 98 next quarter.
+- Track competitor pricing: if market average drops below 96, consider matching at 96 rather than fighting for volume at thin margins.
+
+**Key principle:** The goal is to produce slightly less than demand at a price that maximizes per-unit margin while keeping inventory near zero. Marginal cost at 95% capacity is approximately 95.12 VND, so pricing at 97.5 yields ~2.38 VND margin per basket × 6.94B sold = ~16.5B gross margin, minus 37.6B fixed costs = approximately -21B quarterly loss. This is better than the -25.8B loss at price 95 with full capacity production and heavy marketing. The path to profitability requires either finding a higher price point where demand still fills capacity, or reducing production costs over time.

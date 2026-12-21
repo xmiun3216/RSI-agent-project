@@ -1,0 +1,15 @@
+STRATEGY:
+
+PRICE: Set price at 97.5. This level has demonstrated demand exceeding capacity (5.56B in Q3 vs 5.25B capacity), allowing full utilization. Do not go below 97 — at price 96 (Q4), demand was only 4.93B, below capacity, and margins were too thin to cover costs. Do not go above 99 — at price 99 (Q2), demand dropped to 4.80B, well below capacity.
+
+QUANTITY: Produce at full capacity (5246023019 baskets). At price 97.5, demand consistently exceeds capacity, so there is no risk of excess inventory. Producing below capacity when demand exceeds supply wastes potential revenue.
+
+MARKETING: Spend only 1.5% of last quarter's sales revenue (half the maximum allowed). The data shows marketing at 3% cap did not meaningfully boost demand beyond what price alone achieves — Q3 at price 97.5 had demand of 5.56B even with 14.3B marketing, and Q4 at price 96 had demand of only 4.93B despite 15.25B marketing. Marketing appears to have diminishing returns; reducing it saves ~7B VND per quarter in costs without significantly reducing demand. Monitor demand closely: if demand drops below 5.0B for two consecutive quarters, increase marketing back toward 2.5% of revenue. If demand stays above 5.3B, maintain 1.5%.
+
+INVENTORY MANAGEMENT: If for any reason demand falls below capacity (e.g., due to competitor actions or seasonal shifts), reduce production to match expected demand rather than producing at full capacity. Excess inventory costs 0.446 VND/basket/quarter plus 3% loss, and ties up capital.
+
+MONITORING RULES:
+- Track market price index each quarter. If it rises above 98, consider raising price to 98.5.
+- If demand falls below 4.8B at price 97.5, reduce price to 96.5 and increase marketing to 2.5%.
+- Never produce more than demand — this was the critical error in Q2 that caused a -38B loss.
+- Always calculate: expected revenue (price × min(demand, capacity)) minus production cost (89.27 × q + 2.5 × q²/K) minus fixed cost (17.76B) minus marketing. If this is negative, reduce production or marketing.

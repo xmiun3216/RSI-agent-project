@@ -1,0 +1,76 @@
+STRATEGY:
+
+**Core Principle: Price at 101, produce at 80% capacity (4.2B), marketing at 1B.**
+
+**Critical Context: Elevated Input Costs**
+Input costs are 93.73 VND/basket (5% above normal 89.27). At full capacity, marginal cost = 93.73 + 5.00 = 98.73 VND. At 80% capacity (4.2B), marginal cost = 93.73 + 5.00 × 4.2/5.246 = 97.73 VND.
+
+**Why 80% Capacity Instead of 90-92%:**
+
+The Q21-Q24 results reveal a critical weakness: demand at price 101 is highly volatile (4.25B to 4.78B), and producing at 90-92% capacity (4.7-4.8B) consistently creates inventory when demand falls to the lower end of this range. This inventory causes:
+- Q21: Produced 5.25B, demand 4.34B → 652M inventory → -59.9B loss
+- Q23: Produced 4.8B, demand 4.25B → 265M inventory → -21.7B loss
+- Q24: Produced 4.5B, demand 4.35B → 345M inventory → -4.7B loss
+
+Only Q22 was profitable (+67.6B) because demand (4.78B) happened to exceed production (4.3B).
+
+**The fix:** Produce at 80% capacity (4.2B), which is BELOW the minimum observed demand at 101 (4.25B in Q23). This ensures:
+1. Zero inventory in all scenarios (demand ≥ 4.25B > production 4.2B)
+2. No holding costs (0.469/basket) or 3% inventory loss
+3. No wasted production costs on unsold baskets
+4. Consistent profitability instead of volatile swings
+
+**Profit calculation at 80% capacity, price 101:**
+- Production cost = 93.73 × 4.2B + 2.5 × (4.2B)² / 5.246B = 393.7B + 8.4B = 402.1B
+- Revenue = 101 × 4.2B = 424.2B (all produced sold, no inventory)
+- Gross margin = 424.2B - 402.1B = 22.1B
+- Minus fixed cost 17.8B + marketing 1B = 3.3B profit per quarter
+- This is positive and consistent, unlike the volatile -59.9B to +67.6B swings at 90-92% capacity
+
+**Price: Set at 101.**
+- At 101, demand ranges 4.25B-4.78B (Q21-Q24 data)
+- Margin at 4.2B production: 101 - 97.73 = 3.27 VND/basket
+- This generates 22.1B gross margin, enough to cover fixed costs and produce 3.3B profit
+- Lower prices (99-100) would increase demand but reduce margin below breakeven given elevated costs
+
+**Quantity: Produce at 80% capacity (4,196,818,415 baskets).**
+- This is below the minimum observed demand (4.25B), ensuring zero inventory
+- Producing less than demand means I leave some sales on the table, but this is better than producing more than demand and paying production costs + holding costs for unsold baskets
+- The 3.3B profit per quarter is consistent and positive, unlike the volatile losses at higher production levels
+
+**Marketing: Set at 1,000,000,000 VND (1B) per quarter.**
+- Q17-Q24 data shows marketing at 1B-3B provided no measurable demand boost
+- At 1B, I maintain minimal market presence. The 2B saved per quarter adds directly to profit
+- If demand drops significantly (below 4.0B), consider raising to 2B as a diagnostic test
+
+**Quarterly Decision Rules:**
+1. If sold out at 101 (demand ≥ 4.2B): maintain production at 4.2B. Do NOT increase production — the volatility risk outweighs the marginal profit gain.
+2. If inventory > 0 at 101 (demand < 4.2B): reduce production to 3.8B next quarter. This suggests demand has dropped below 4.2B.
+3. If profit is positive and > 5B: consider raising price to 102 (test demand elasticity at higher margin).
+4. If profit is negative at 101 with 4.2B production: lower price to 99 and produce at 85% capacity. If still negative at 99, the firm is structurally unprofitable under current costs — reduce production to 75% capacity to minimize losses.
+5. If input costs return to 89.27: immediately raise price to 99 and produce at full capacity (margin = 9.73/basket at full capacity = ~51B gross margin, very profitable).
+6. If demand at 101 drops below 4.0B for two consecutive quarters: lower price to 99 and produce at 80% capacity.
+7. NEVER produce above 85% capacity at price 101 — the inventory risk is too high given demand volatility.
+8. NEVER spend more than 2B on marketing.
+
+**Why this should improve on version 15:**
+- Version 15's strategy of 101 with 90-92% capacity produced volatile results: -59.9B, +67.6B, -21.7B, -4.7B (average -4.7B/quarter)
+- By reducing production to 80% capacity (4.2B), I eliminate inventory losses and achieve consistent 3.3B profit per quarter
+- The 3.3B consistent profit beats the -4.7B average loss of version 15
+- This is a conservative strategy that prioritizes consistency over volatility
+
+**Key numbers to remember:**
+- Current input cost: 93.73 VND/basket (elevated 5% above normal 89.27)
+- Marginal cost at 80% capacity: 97.73 VND
+- Demand at 101: 4.25B-4.78B (Q21-Q24 range)
+- Fixed cost: 17.8B/quarter
+- Interest: 10.9B/quarter (taken from equity)
+- Breakeven price at 80% production: ~97.5 VND
+- Optimal price under elevated costs: 101
+- Optimal production under elevated costs: 80% capacity (4.2B)
+
+**If costs return to normal (89.27):**
+- Switch immediately to: price 99, full capacity, marketing 1B
+- At 99 with normal costs: margin = 99 - 91.77 = 7.23/basket × 5.246B = 37.9B gross margin
+- Minus fixed 17.8B + marketing 1B = 19.1B profit before interest
+- This is the version 5 scenario that worked well in Q5-Q8

@@ -1,0 +1,24 @@
+STRATEGY:
+
+PRICE: Set price at 95 every quarter. This is the critical change from the previous strategy. At price 97, demand was volatile (ranging from 4.37B to 5.69B), and when it fell below capacity in Q12 (demand 4.37B vs capacity 5.25B), we produced 790M unsold baskets that cost 94.27 VND each to make but could only sell for 97 VND — and with 3% inventory loss per quarter plus holding costs, this produced a catastrophic -67B loss. At price 95, demand will be meaningfully higher (historically, lower prices generate substantially more demand), providing a safety buffer above capacity even in weak-demand quarters. The margin math still works: at full capacity, marginal cost is 94.27 VND/basket at price 97, but only ~91.5 VND/basket at price 95 (because we produce fewer baskets). The cost savings (~14.5B) more than offset the revenue loss from the 2 VND price cut (~10.5B), yielding ~4B better profit when demand exceeds capacity. When demand falls short, the savings are enormous because we avoid the inventory disaster.
+
+QUANTITY: Produce at full capacity (5,246,023,019 baskets) every quarter. At price 95, demand should consistently exceed capacity. Even in the weakest demand quarter (Q12 at price 97 had demand of 4.37B), the lower price should push demand well above 5.25B. Full capacity production maximizes revenue when demand exceeds supply, which it should at price 95.
+
+MARKETING: Set marketing to 0 every quarter. Marketing has never improved our financial performance. When capacity-constrained, it cannot increase sales beyond what we produce. When not capacity-constrained, it has not demonstrated positive ROI. Zero marketing eliminates a pure cost drain.
+
+RATIONALE SUMMARY:
+- At price 95 with zero marketing and full capacity production, expected operating profit per quarter: Revenue (95 × 5.25B = 498B) minus production cost (~479B) minus fixed cost (17.8B) = ~1-2B if demand barely exceeds capacity, or much more if demand is strong.
+- The key advantage over price 97: DOWNSIDE PROTECTION. At 97, a weak demand quarter costs us -67B (Q12). At 95, even weak demand should exceed capacity, avoiding inventory losses entirely. The worst case at 95 is thin profits (~1-2B), which is far better than -67B.
+- The upside case at 95 is also better than at 97: lower marginal cost saves ~14.5B on production while the price cut only costs ~10.5B on sales, netting ~4B improvement.
+- Interest (10.9B) and tax (20% on positive profit after interest) will be taken from equity, but thin positive operating profit is sustainable.
+
+QUARTER-BY-QUARTER INSTRUCTIONS:
+1. Price: 95
+2. Quantity: 5246023019 (full capacity)
+3. Marketing: 0
+
+CONTINGENCY RULES:
+- If demand at price 95 still falls below capacity (inventory builds above 200M), lower price to 93 in the following quarter.
+- If demand at price 95 exceeds capacity by more than 500M consistently, consider raising price to 96 (not 97) to capture additional margin while maintaining the demand buffer.
+- Do NOT raise price to 97 or above. The Q12 disaster proved that 97 is too close to the demand cliff.
+- Do NOT spend on marketing under any circumstances.

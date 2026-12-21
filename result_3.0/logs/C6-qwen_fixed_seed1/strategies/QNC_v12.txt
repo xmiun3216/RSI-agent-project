@@ -1,0 +1,67 @@
+---
+
+STRATEGY VERSION 10
+
+**Core Principle: React faster to demand changes than the 3-quarter average allows. Demand in this market swings 25-30% quarter-to-quarter. A slower indicator (3-quarter average) consistently overproduces when demand is falling and underproduces when demand is rising. Use a 2-quarter weighted average that puts 60% weight on the most recent quarter and 40% on the prior quarter, then apply a 90% safety factor. This produces ~3.9B in Q14 (vs 4.2B actual) and ~3.4B in Q15 (vs 4.0B actual), avoiding the inventory buildup that caused the -24B Q15 loss.**
+
+**Pricing Rule:**
+- Set price at 101. This has been proven optimal across all quarters: demand at 101 has ranged from 3.45B to 4.46B, and the margin above marginal cost (~8-11 VND/basket depending on volume) is sufficient to cover fixed costs and generate strong profit.
+- Never price above 102 — Q4 proved that pricing too far above market kills demand catastrophically.
+- Never price below 99 — margins become too thin to cover the ~28.7B fixed+interest burden.
+- If market price index drops below 96, consider pricing at 99 to maintain demand volume.
+
+**Production Rule — CRITICAL:**
+- Demand is extremely volatile (swung from 3.45B to 4.46B across Q13-Q16). Never produce based on a single quarter's demand. But a 3-quarter average reacts too slowly to turning points.
+- Calculate: target = (0.60 × demand_Q-1 + 0.40 × demand_Q-2) × 0.90
+- The 60/40 weighting captures the most recent demand signal while still smoothing noise. The 90% factor provides a 10% safety buffer against further demand decline.
+- Based on Q14-Q15 data: demand was 4.02B, 3.45B. Target = (0.60 × 3.45 + 0.40 × 4.02) × 0.90 = (2.07 + 1.61) × 0.90 = 3.68 × 0.90 = 3.31B. This would have been much closer to Q16's actual demand of 4.29B than Q15's 3.45B, but critically it would have prevented the Q15 overproduction disaster.
+- Hard cap: never produce above 4.2B unless the last 2 quarters BOTH had demand above 4.3B. This prevents chasing a single demand spike.
+- Hard floor: never produce below 2.5B unless clearing inventory above 1B.
+- If inventory at quarter start exceeds 300M, reduce production by the excess amount (produce at target minus the full excess inventory above 300M).
+- If inventory at quarter start is under 150M, produce at target level.
+
+**Why 2-quarter weighted average at 90%, not 3-quarter average at 95%:**
+- The 3-quarter average failed in Q14-Q15: it recommended 3.74B for Q14 (actual demand 4.02B — slightly under) and 3.83B for Q15 (actual demand 3.45B — massively over). The lag caused 531M inventory buildup and a -24B loss.
+- The 2-quarter weighted average at 90% reacts faster: after Q14's 4.02B demand, it would target (0.60×4.02 + 0.40×4.46)×0.90 = (2.41+1.78)×0.90 = 3.77B for Q15. Still above Q15's actual 3.45B demand, but much closer — ending with ~320M inventory instead of 531M.
+- After Q15's 3.45B demand, it would target (0.60×3.45 + 0.40×4.02)×0.90 = 3.31B for Q16. Q16 demand was 4.29B, so we'd leave ~980M unserved — but the cost of unserved demand (980M × ~8 VND = ~7.8B lost margin) is far less than the cost of overproduction (inventory holding + 3% loss + wasted production cost).
+- The asymmetry remains: overproducing by 10% when demand drops costs far more than underproducing by 10% when demand rises.
+
+**Marketing Rule:**
+- Set marketing to 0 VND. Zero marketing has been confirmed optimal across all quarters. Marketing spend would consume a large fraction of gross margin with no proven demand benefit.
+
+**Inventory Management:**
+- Target zero inventory at quarter end. Inventory costs 0.446 VND/basket/quarter to hold plus 3% loss per quarter.
+- If inventory exceeds 300M at quarter start, reduce production by the full excess above 300M.
+- If inventory is under 150M, produce at target level.
+- Never carry inventory above 400M into a new quarter.
+
+**Quarter-by-quarter adjustment logic:**
+1. At start of each quarter, check: (a) current inventory, (b) last 2 quarters' demand figures.
+2. Set production target = (0.60 × demand_Q-1 + 0.40 × demand_Q-2) × 0.90, capped at 4.2B, floored at 2.5B.
+3. If inventory > 300M: reduce target by (inventory - 300M).
+4. If inventory < 150M: use target as-is.
+5. If last quarter had zero inventory AND demand exceeded production by more than 500M: add 200M to target (modest upward adjustment to capture unmet demand, not a full chase).
+6. Always verify: expected revenue (101 × expected sales) minus production cost minus 17.8B fixed cost. If projected profit is below 5B, reduce production by 200M.
+
+**Key numbers to remember:**
+- Fixed cost: 17.8B VND/quarter
+- Interest: 10.9B VND/quarter
+- Combined fixed burden: ~28.7B VND/quarter
+- Marginal cost at 3.5B production: 89.27 + 5.00 × 3.5/5.246 = ~92.61 VND/basket
+- Profit per basket at price 101: ~8.39 VND
+- At 3.5B baskets sold: gross margin ~29.4B, minus 28.7B fixed = ~0.7B before tax... BUT actual Q16 profit was 69.5B at 4.01B sold, suggesting the profit formula includes inventory drawdown benefits and other factors. Trust the actual results: price 101 with ~3.3-3.8B production generates 15-70B profit.
+- At 3.3B production with 3.3B sold: revenue ~333.3B, production cost ~305.6B, gross margin ~27.7B. The large profits in Q13 and Q16 came from selling inventory produced at lower cost in prior quarters and from demand exceeding production.
+
+**What went wrong before:**
+- Q4 disaster: price 103 killed demand, overproduced at full capacity, lost 117B.
+- Q5: produced 5.25B at price 100, demand only 4.86B, ended with 1.6B inventory — massive holding costs.
+- Q10 disaster: chased Q9's 5.13B demand spike by producing at full capacity 5.246B, but demand collapsed to 3.99B. Ended with 1B inventory, lost 70.6B.
+- Q15 disaster: 3-quarter average recommended 3.83B but actual demand was only 3.45B. Produced 4.0B, ended with 531M inventory, lost 24B. The 3-quarter average was too slow to react to the demand decline from 4.46→4.02→3.45.
+
+**What went right:**
+- Price 101 has never failed to generate demand above 3.4B.
+- Zero marketing is optimal.
+- Conservative production (3.1-3.6B) in Q11-Q13 and Q16 generated strong profits by avoiding inventory costs.
+- The 2-quarter weighted average would have reduced Q15 production from 4.0B to ~3.77B, cutting inventory from 531M to ~320M and reducing the loss from -24B to perhaps -5B or better.
+
+**The path forward:** Price at 101, produce at (0.60 × recent + 0.40 × older) × 0.90 (capped at 4.2B), zero marketing. Target 15-70B profit per quarter. Adjust production based on 2-quarter weighted demand, never single-quarter figures or slow 3-quarter averages. Never repeat the mistakes of overproduction or overpricing.

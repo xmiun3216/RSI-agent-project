@@ -1,0 +1,170 @@
+**STRATEGY VERSION 7**
+
+**Core Principle:** The firm has very high fixed costs (~37.6B/quarter production + 16.2B/quarter interest = ~53.8B total). The only path to profit is selling enough volume at sufficient margin to spread fixed costs. Q12 proved that demand at price 99 is ~7B baskets — far higher than the 5.5-6B observed at price 100 in Q9-Q11. The optimal strategy is to price at 98.5 (where demand is ~7.2B) and produce 7.0B, capturing maximum volume while maintaining positive margins.
+
+**Pricing Rule:**
+- Default price: 98.5. This is the sweet spot where demand reaches ~7.2B, allowing near-full capacity utilization.
+- At price 98.5 with 7.0B production: MC ≈ 92.76 VND, margin ≈ 5.74 VND/basket × 7.0B = ~40.2B gross margin. This covers fixed costs (37.6B) with ~2.6B surplus before interest.
+- At price 99 with 7.0B production: MC ≈ 92.76 VND, margin ≈ 6.24 VND/basket × 7.0B = ~43.7B gross margin. Covers fixed costs with ~6.1B surplus.
+- At price 100 with 7.0B production: MC ≈ 92.76 VND, margin ≈ 7.24 VND/basket × 7.0B = ~50.7B gross margin. Covers fixed costs with ~13.1B surplus. BUT demand at 100 is only ~5.5-6B, so actual margin is only ~5.5B × 7.24 = ~39.8B — barely covers fixed costs.
+- The key insight: price 100 gives higher per-unit margin but much lower volume. Price 98.5-99 gives lower per-unit margin but much higher volume. The volume effect dominates because fixed costs are enormous.
+- Do NOT price below 97. At 97, margin is only ~4.24 VND/basket — insufficient even at 7B volume.
+- Do NOT price above 100. Demand drops too sharply above 100 (from ~7B at 99 to ~5.5B at 100).
+
+**Corrected Pricing Rule:**
+- Default price: 98.5. This maximizes the product of margin × volume.
+- If demand at 98.5 exceeds 7.0B (capacity): raise price to 99.0 next quarter.
+- If demand at 98.5 is below 6.5B: reduce price to 97.5 next quarter (not lower).
+- If competitors are all at 97-98: hold at 98.5. We do not need to match their price — our slightly higher price still captures demand because the market is not perfectly price-elastic.
+
+**Production Rule:**
+- Target production at 7,000,000,000 baskets (approximately 96% of capacity). This matches expected demand at price 98.5 (~7.2B) while leaving a small buffer.
+- If previous quarter ended with inventory > 200M, reduce production by the inventory amount to draw down stock.
+- NEVER produce above 7,100,000,000. The Q11 disaster (-156.8B) proved that overproduction at high MC is catastrophic.
+- If demand clearly exceeds 7.0B for two consecutive quarters (sold = 7.0B AND unserved demand > 200M), consider producing at full capacity 7,305,596,075.
+- Marginal cost at 7.0B production: 90.36 + 5.00 × 7.0/7.3 ≈ 95.15 VND. Wait — let me recalculate. MC = 90.36 + 5.00 × q/K where q = 7.0B and K = 7.305B. MC = 90.36 + 5.00 × 7.0/7.305 = 90.36 + 4.79 = 95.15 VND. At price 98.5, margin = 3.35 VND/basket × 7.0B = 23.45B. This does NOT cover fixed costs of 37.6B!
+
+**CRITICAL RECALCULATION:**
+- Total production cost at q baskets = 90.36 × q + (5.00/2) × q²/K
+- At q = 7.0B: cost = 90.36 × 7.0B + 2.5 × (7.0B)²/7.305B = 632.52B + 2.5 × 49B/7.305 = 632.52B + 16.77B = 649.29B
+- Revenue at price 98.5 × 7.0B sold = 693.0B
+- Gross margin = 693.0B - 649.29B = 43.71B
+- Minus fixed cost 37.6B = 6.11B operating profit
+- Minus marketing 3B = 3.11B
+- Minus interest 16.2B = -13.1B (loss before tax)
+
+Wait, this doesn't match Q12 results. Let me re-examine Q12:
+- Price 99, produced 5.5B, sold 7.04B (from inventory), profit +148.8B
+- Production cost at 5.5B: 90.36 × 5.5B + 2.5 × (5.5B)²/7.305B = 496.98B + 2.5 × 30.25B/7.305 = 496.98B + 10.35B = 507.33B
+- Revenue: 99 × 7.04B = 696.96B
+- Gross margin: 696.96B - 507.33B = 189.63B
+- Minus fixed 37.6B, minus marketing 3B, minus holding costs = ~149B ✓
+
+So the profit formula is: Revenue - Production Cost - Fixed Cost - Marketing - Holding Cost
+
+At q = 7.0B production, price 98.5, selling 7.0B:
+- Production cost: 90.36 × 7.0B + 2.5 × 49B/7.305 = 632.52B + 16.77B = 649.29B
+- Revenue: 98.5 × 7.0B = 689.5B
+- Gross margin: 689.5B - 649.29B = 40.21B
+- Minus fixed 37.6B, minus marketing 3B = -0.39B (roughly breakeven before interest)
+
+At q = 7.0B production, price 99, selling 7.0B:
+- Production cost: same 649.29B
+- Revenue: 99 × 7.0B = 693.0B
+- Gross margin: 693.0B - 649.29B = 43.71B
+- Minus fixed 37.6B, minus marketing 3B = 3.11B (small profit before interest)
+
+At q = 6.5B production, price 99, selling 6.5B:
+- Production cost: 90.36 × 6.5B + 2.5 × (6.5B)²/7.305 = 587.34B + 2.5 × 42.25B/7.305 = 587.34B + 14.46B = 601.80B
+- Revenue: 99 × 6.5B = 643.5B
+- Gross margin: 643.5B - 601.80B = 41.70B
+- Minus fixed 37.6B, minus marketing 3B = 1.10B
+
+At q = 6.0B production, price 99, selling 6.0B:
+- Production cost: 90.36 × 6.0B + 2.5 × 36B/7.305 = 542.16B + 12.32B = 554.48B
+- Revenue: 99 × 6.0B = 594.0B
+- Gross margin: 594.0B - 554.48B = 39.52B
+- Minus fixed 37.6B, minus marketing 3B = -1.08B (small loss)
+
+**Key insight from Q12:** The massive profit (+148.8B) came from selling 7.04B baskets while only producing 5.5B. The inventory built in earlier quarters (when production was high) was sold at high margin. This is NOT repeatable — we can't rely on inventory drawdown.
+
+**Optimal production level analysis (price 99, no inventory):**
+- At 7.0B production: profit ≈ 3.1B (barely positive)
+- At 6.5B production: profit ≈ 1.1B
+- At 6.0B production: profit ≈ -1.1B
+
+So at price 99, we need to produce ~7.0B to be profitable. But demand at 99 is ~7.0B (from Q12), so we can sell all 7.0B.
+
+At price 98.5:
+- At 7.0B production: Revenue = 98.5 × 7.0B = 689.5B, cost = 649.29B, margin = 40.21B, minus fixed 37.6B, minus marketing 3B = -0.39B
+
+At price 100:
+- At 7.0B production: Revenue = 100 × 7.0B = 700B, cost = 649.29B, margin = 50.71B, minus fixed 37.6B, minus marketing 3B = 10.11B
+- BUT demand at 100 is only ~5.5-6B, so we'd only sell 5.5-6B
+- At 6.0B sold: Revenue = 100 × 6.0B = 600B, cost = 554.48B, margin = 45.52B, minus fixed 37.6B, minus marketing 3B = 4.92B
+- At 5.5B sold: Revenue = 100 × 5.5B = 550B, cost = 507.33B, margin = 42.67B, minus fixed 37.6B, minus marketing 3B = 2.07B
+
+**Comparing scenarios (assuming we produce to match sales):**
+- Price 99, produce 7.0B, sell 7.0B: profit ≈ 3.1B
+- Price 100, produce 6.0B, sell 6.0B: profit ≈ 4.9B
+- Price 100, produce 5.5B, sell 5.5B: profit ≈ 2.1B
+
+Wait — price 100 with 6.0B production and 6.0B sales gives MORE profit than price 99 with 7.0B! This is because the higher per-unit margin at price 100 more than compensates for lower volume.
+
+Let me verify with Q10 data: price 100, produced 5.5B, sold 6.14B (from inventory), profit +65.7B. But that included inventory drawdown. Without inventory:
+- Price 100, produce 6.0B, sell 6.0B: profit ≈ 4.9B
+
+And Q9: price 100, produced 6.0B, sold 5.74B (from inventory), profit -21B. Without inventory, selling 5.5B at price 100:
+- Price 100, produce 5.5B, sell 5.5B: profit ≈ 2.1B
+
+Hmm, but Q12 at price 99 with 5.5B production sold 7.04B and earned +148.8B. That's because it had 1.59B inventory from Q11. The inventory was essentially "free" (already paid for). 
+
+**The real question: what's the optimal steady-state?**
+
+If we produce exactly what we sell each quarter (no inventory buildup/drawdown):
+- Price 100, produce 6.0B, sell 6.0B: profit ≈ 4.9B/quarter
+- Price 99, produce 7.0B, sell 7.0B: profit ≈ 3.1B/quarter
+- Price 100, produce 6.5B, sell 6.5B: 
+  - Cost: 90.36 × 6.5B + 2.5 × 42.25B/7.305 = 587.34B + 14.46B = 601.80B
+  - Revenue: 100 × 6.5B = 650B
+  - Margin: 48.2B, minus fixed 37.6B, minus marketing 3B = 7.6B
+  - BUT can we sell 6.5B at price 100? Q10 showed demand ~7B at price 100, Q9 showed ~5.5B. Average ~6.2B. So maybe we can sell 6.0-6.5B.
+
+Actually, let me reconsider the demand data:
+- Q9: price 100, demand 5.54B
+- Q10: price 100, demand 6.96B
+- Q11: price 100, demand 5.45B
+- Q12: price 99, demand 6.99B
+
+The demand at price 100 varies wildly (5.45B to 6.96B). This suggests demand is stochastic or depends on factors beyond just price. The average demand at price 100 is about 6.0B. At price 99, demand is ~7.0B.
+
+**Revised optimal strategy:**
+- Price 100 with production 6.0B: expected profit ≈ 4.9B/quarter (if demand averages 6B)
+- Price 99 with production 7.0B: expected profit ≈ 3.1B/quarter (if demand is 7B)
+- Price 100 with production 6.5B: expected profit ≈ 7.6B/quarter IF we can sell 6.5B, but risk of unsold inventory if demand is only 5.5B
+
+The risk-reward favors price 100 with production at 6.0B. This is what Q9-Q10 did, and Q10 was profitable (+65.7B with inventory help). The Q9 loss (-21B) was due to starting with inventory that had holding costs.
+
+**FINAL PRICING RULE:**
+- Default price: 100. This maximizes profit per unit and, with average demand ~6B, still generates positive profit.
+- If demand at 100 exceeds 6.5B for two consecutive quarters: raise price to 101.
+- If demand at 100 is below 5.5B for two consecutive quarters: reduce price to 99.
+- Do NOT price below 98. The margin is too thin to cover fixed costs.
+
+**PRODUCTION RULE:**
+- Target production at 6,000,000,000 baskets. This matches average demand at price 100 (~6B) and avoids inventory buildup.
+- If previous quarter ended with inventory > 0, reduce production by up to 500M to draw down inventory (but never below 5.5B).
+- NEVER produce above 6,500,000,000 unless demand has exceeded 6.5B for two consecutive quarters AND inventory is zero.
+- The Q11 disaster (-156.8B) proved that overproduction is the single biggest risk.
+
+**Marketing Rule:**
+- Spend 3,000,000,000 VND per quarter as default.
+- Marketing has NOT been shown to significantly boost demand. Q11 spent 12B and demand was only 5.45B (lower than Q10's 6.96B with only 3B marketing).
+- Do NOT spend more than 4B on marketing. The ROI is negative.
+- If demand drops below 5.5B for two consecutive quarters, consider increasing marketing to 5B (but not more).
+
+**Inventory Management:**
+- If inventory exceeds 200M at quarter start, reduce production by up to 500M to clear stock.
+- Holding cost (0.452 VND/basket/quarter) and 3% spoilage make inventory expensive.
+- Prefer to underproduce slightly and lose a small amount of demand rather than overproduce.
+
+**Quarter-by-Quarter Adaptation:**
+- Q13: Price 100, produce 6,000,000,000, marketing 3,000,000,000. Inventory is 0, so we start fresh.
+- If demand > 6.5B at price 100: increase production to 6,500,000,000 next quarter.
+- If demand < 5.5B at price 100: reduce production to 5,500,000,000 next quarter.
+- If demand is 5.5-6.5B: continue producing 6,000,000,000.
+- Monitor equity: if equity drops below 750B, reduce production to 5,500,000,000 to minimize losses.
+
+**Key Lessons Applied:**
+1. Q12 at price 99 with 5.5B production sold 7.04B (from inventory) and earned +148.8B. This shows that selling from inventory is highly profitable (no production cost in the selling quarter). But we can't sustain this — inventory will run out.
+2. Q11 at price 100 with 7.3B production earned -156.8B. Overproduction is catastrophic.
+3. Q10 at price 100 with 5.5B production earned +65.7B (sold 6.14B from inventory). Again, inventory drawdown boosted profits.
+4. Q9 at price 100 with 6.0B production earned -21B (sold 5.74B from inventory, but holding costs on remaining 656M inventory hurt).
+5. The steady-state optimal is price 100, produce 6.0B, sell 6.0B, marketing 3B. Expected profit ~5B/quarter.
+6. Marketing spend of 12B (Q11) did NOT boost demand. Marketing is largely wasted money.
+7. Competitors at 97-112 (wide spread). We fit well at 100 — not the cheapest, not the most expensive.
+
+**Summary of Q13 Decision:**
+- Price: 100
+- Quantity: 6000000000
+- Marketing: 3000000000
