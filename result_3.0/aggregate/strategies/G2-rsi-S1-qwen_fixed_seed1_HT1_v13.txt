@@ -1,0 +1,63 @@
+---
+
+**STRATEGY (Version 13):**
+
+**Price:** Set price at 100. All competitors price at 100 consistently across all observed quarters. There is no evidence that deviating from 100 helps. Maintain 100 unless the market price index drops below 95 for two consecutive quarters.
+
+**Quantity — Demand-Responsive Formula with Momentum Adjustment:**
+Each quarter set:
+
+Production = adjusted demand target, capped at 18.5B, minus any inventory carryover above 500M.
+
+The adjusted demand target is calculated as follows:
+- Start with last quarter's observed demand.
+- If demand declined for two consecutive quarters (i.e., Q-1 < Q-2 and Q-2 < Q-3), apply a 5% reduction to last quarter's demand as the target. This accounts for the observed oscillation pattern where demand drops can continue for 2-3 quarters before rebounding.
+- If demand increased or was stable in the last quarter, use last quarter's demand as-is.
+
+Rationale: The demand pattern shows oscillation (19→16.5→20.6→16.3→16.67→17.08→18.88→17.5→16.4→17.18→17.49→16.33→14.8). When demand enters a multi-quarter decline (Q18→Q19→Q20: 17.49→16.33→14.8), producing at last quarter's level still overshoots because the decline continues. A 5% haircut on the declining trend prevents the inventory buildup that destroyed Q20 profit (-23B). When demand is rising or stable, no adjustment is needed because undershooting costs more (lost revenue) than slight overshooting.
+
+Specific rules:
+- Calculate demand trend: compare last 3 quarters' demand figures.
+- If two consecutive declines: target = last quarter demand × 0.95
+- Otherwise: target = last quarter demand
+- Cap target at 18.5B
+- Subtract inventory carryover if > 500M
+- Floor at 14B (fixed costs are paid regardless; marginal cost at 14B is ~88.7 VND, still profitable at price 100)
+- Never produce below 14B
+
+**Marketing:** Spend 4B VND per quarter.
+
+Rationale: Across all tested versions, marketing levels from 4B to 15B have never produced a better grade than 6B, and reducing to 4B saves 2B per quarter with no evidence that 6B generates meaningfully more demand than 4B. Competitor marketing is modest (BCC 5.58B, BTS 2.24B, others under 1B), suggesting marketing has limited impact on demand in this market. If demand drops below 14B for two consecutive quarters, increase marketing to 6B as a diagnostic test.
+
+**Inventory management:**
+- Target zero ending inventory every quarter.
+- If inventory carryover exceeds 500M at quarter start, reduce production by the full carryover amount.
+- Holding cost (0.426 VND/basket/quarter) plus 3% loss makes inventory extremely expensive. At 1B baskets held, that's 426M holding + 30M baskets lost × ~87 VND cost = ~3B in total losses per quarter.
+
+**Profit optimization logic:**
+At price 100, production of ~15-17B (demand-responsive with momentum), and marketing of 4B:
+- Revenue: ~1600B VND (at 16B average)
+- Production cost: 85.23 × 16B + 5.00 × 16B² / (2 × 20.25B) ≈ 1364B + 31.5B ≈ 1395B VND
+- Fixed cost: 118.1B
+- Marketing: 4B
+- Total costs: ~1517B
+- Gross profit: ~83B VND before interest and tax
+
+This is slightly lower revenue than producing 19B in a high-demand quarter, but avoids the catastrophic losses of Q20 (-23B) when overproduction created 1.8B in inventory. The momentum-adjusted approach should produce more consistent profits by anticipating continued declines rather than naively matching last quarter's demand.
+
+**Quarterly decision procedure:**
+1. Read last quarter's demand figure from the report.
+2. Check demand trend over last 3 quarters. If two consecutive declines, multiply last quarter's demand by 0.95.
+3. Calculate production target = adjusted demand, capped at 18.5B, minus inventory carryover (if > 500M).
+4. Ensure production is between 14B and 18.5B.
+5. Set marketing = 4B (or 3% of last quarter's revenue, whichever is lower).
+6. Set price = 100.
+
+**Key principles:**
+- Demand is volatile and mean-reverting with multi-quarter oscillations. Do not chase the last quarter's high or low — produce at last quarter's demand level and let the oscillation average out.
+- When demand enters a two-quarter decline, apply a 5% haircut to anticipate continued downward movement. This prevents the inventory buildup that caused Q20's -23B loss.
+- The 18.5B cap is critical. Q15 proved that producing 19.2B when demand crashes creates inventory that destroys profit.
+- The 14B floor is lower than before because Q20 demand was 14.8B — producing 15B minimum would have overshot by 0.2B even in that quarter.
+- Marketing is a weak lever in this market. Save money by spending 4B instead of 6B.
+- Consistency beats optimization. A steady ~80-100B profit per quarter is better than oscillating between +233B and -23B.
+- Never let inventory exceed 500M. The cost of holding inventory (0.426 VND/basket + 3% loss) is far worse than the lost revenue from slight undershoot.

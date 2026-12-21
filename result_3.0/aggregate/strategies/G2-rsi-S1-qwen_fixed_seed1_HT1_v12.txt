@@ -1,0 +1,52 @@
+---
+
+**STRATEGY (Version 10):**
+
+**Price:** Set price at 100. All competitors price at 100 consistently across all observed quarters. There is no evidence that deviating from 100 helps. Maintain 100 unless the market price index drops below 95 for two consecutive quarters.
+
+**Quantity — Demand-Responsive Formula:**
+Do NOT use a fixed production target. Instead, each quarter set:
+
+Production = last quarter's observed demand, capped at 18.5B, minus any inventory carryover above 500M.
+
+Rationale: Demand oscillates between 16B and 19B with no sustained trend. By producing exactly what was demanded last quarter, we adapt to the oscillation rather than betting on a direction. The 18.5B cap prevents overproduction during demand spikes (Q14's 18.88B was followed by Q15's 17.5B crash). If inventory carryover exists, subtract it to avoid accumulation.
+
+Specific rules:
+- If last quarter demand was 16-17B: produce that level (e.g., demand 16.5B → produce 16.5B)
+- If last quarter demand was 17-18.5B: produce that level
+- If last quarter demand was above 18.5B: produce 18.5B (cap)
+- If ending inventory exceeds 500M: subtract inventory from production target
+- Never produce below 15B (fixed costs are paid regardless; marginal cost at 15B is ~87 VND, still profitable at price 100)
+
+**Marketing:** Spend 4B VND per quarter.
+
+Rationale: Across all tested versions, marketing levels from 4B to 15B have never produced a better grade than 6B, and reducing to 4B in versions 7-9 failed only because those versions also changed production drastically. The 4B level saves 2B per quarter (8B over 4 quarters) with no evidence that 6B generates meaningfully more demand than 4B. Competitor marketing is modest (BCC 5.58B, BTS 2.24B, others under 1B), suggesting marketing has limited impact on demand in this market. If demand drops below 15B for two consecutive quarters, increase marketing to 6B as a diagnostic test.
+
+**Inventory management:**
+- Target zero ending inventory every quarter.
+- If inventory carryover exceeds 500M at quarter start, reduce production by the full carryover amount.
+- Holding cost (0.426 VND/basket/quarter) plus 3% loss makes inventory extremely expensive. At 1B baskets held, that's 426M holding + 30M baskets lost × ~87 VND cost = ~3B in total losses per quarter.
+
+**Profit optimization logic:**
+At price 100, production of ~17B (demand-responsive), and marketing of 4B:
+- Revenue: ~1700B VND
+- Production cost: 85.23 × 17B + 2.5 × 17B² / 20.25B ≈ 1449B + 35.7B ≈ 1485B VND
+- Fixed cost: 118.1B
+- Marketing: 4B
+- Total costs: ~1607B
+- Gross profit: ~93B VND before interest and tax
+
+This is slightly lower than producing 19B in a high-demand quarter, but avoids the catastrophic losses of Q15 (-11.6B) when overproduction created inventory. The demand-responsive approach should produce more consistent profits by tracking actual demand rather than betting on a fixed level.
+
+**Quarterly decision procedure:**
+1. Read last quarter's demand figure from the report.
+2. Calculate production target = min(last quarter demand, 18.5B) - inventory carryover (if > 500M).
+3. Ensure production is between 15B and 18.5B.
+4. Set marketing = 4B (or 3% of last quarter's revenue, whichever is lower).
+5. Set price = 100.
+
+**Key principles:**
+- Demand is volatile and mean-reverting. Do not chase the last quarter's high or low — produce at last quarter's demand level and let the oscillation average out.
+- The 18.5B cap is critical. Q15 proved that producing 19.2B when demand crashes to 17.5B creates 1.25B in inventory that destroys profit.
+- Marketing is a weak lever in this market. Save money by spending 4B instead of 6B.
+- Consistency beats optimization. A steady ~90-100B profit per quarter is better than oscillating between +107B and -11.6B.

@@ -1,0 +1,79 @@
+**STRATEGY VERSION 10: "Adaptive Volume Capture with Margin Discipline"**
+
+---
+
+**Core Principle:** Cement demand is driven by construction activity, which is relatively inelastic in the short run. We capture maximum market share by pricing competitively and producing near full capacity, but we remain disciplined about margins. Profit comes from scale AND unit economics working together. We accept thinner per-unit margins than a pure premium strategy, but we will not sacrifice margin recklessly — if data shows we can hold volume at a higher price, we raise price. The key improvement over prior versions: we treat the first 3–4 quarters as a structured learning phase, making deliberate price/quantity experiments rather than committing to a fixed price band, and we respond faster to demand signals.
+
+---
+
+**PRICING RULE**
+
+- Quarter 1: Set price at 97. This is slightly below the 2025 market average, designed to maximize sell-through and establish market presence. Do not go below 95 in quarter 1.
+- Quarter 2: If sell-through exceeded 85% at price 97, raise price to 102. If sell-through was 70–85%, hold at 97. If sell-through was below 70%, hold at 97 but reduce quantity (see Quantity Rule) — do NOT cut price further in quarter 2; we need more data before concluding demand is weak.
+- Quarter 3 onward: Follow the sell-through feedback loop:
+  - Sell-through above 90%: raise price by 3 points (e.g., 102 → 105). We are likely underpriced.
+  - Sell-through 75–90%: hold price steady. This is our working zone.
+  - Sell-through 60–75%: hold price for one more quarter. If it persists, reduce by 2 points.
+  - Sell-through below 60%: reduce price by 3 points and reduce quantity by 15% simultaneously.
+- Floor: Never price below 92. If we are forced below 95, it signals a demand problem that pricing alone cannot fix — address it through quantity reduction and marketing instead.
+- Ceiling: Never price above 112. If sell-through is above 90% at 110+, we may push to 115 for one quarter as a test, but revert if sell-through drops below 70%.
+- Inventory emergency: If unsold inventory exceeds 40% of capacity for 2+ consecutive quarters, drop price to 92–94 for one quarter to clear stock, then restore.
+
+**QUANTITY RULE**
+
+- Quarter 1: Produce at 85% of capacity K. This is aggressive enough to test demand at scale while leaving room to adjust.
+- Quarter 2: If sell-through exceeded 90%, push to 95% of capacity. If sell-through was 75–90%, hold at 85%. If sell-through was below 75%, reduce to 75% of capacity.
+- Quarter 3 onward:
+  - Sell-through above 95%: increase quantity by 5–10% of capacity (approaching full capacity).
+  - Sell-through 80–95%: hold quantity steady.
+  - Sell-through 60–80%: reduce quantity by 10% of capacity.
+  - Sell-through below 60% for two consecutive quarters: reduce quantity to 65% of capacity and reassess pricing.
+- Inventory management: If inventory exceeds 25% of capacity, reduce next quarter's production by 15% to absorb surplus. Do not panic — one quarter of surplus is manageable. Only cut production to 50% of capacity if inventory exceeds 40% and has been carried for 2+ quarters.
+- Target: zero carryover inventory. This strategy depends on selling what we produce.
+
+**MARKETING RULE**
+
+- Quarter 1: Spend 0 on marketing (no prior revenue to base it on).
+- Quarter 2 onward: Spend 2.0% of last quarter's sales revenue on marketing as the baseline. This is meaningful but not at the maximum, preserving flexibility.
+- Escalation: If marketing spend is above 2.0% and sales volume increased by more than 8% over the prior quarter at similar price and quantity, increase marketing to 2.8% next quarter.
+- De-escalation: If marketing has been above 2.0% for 3 consecutive quarters with no measurable volume lift (less than 3% increase attributable to marketing), reduce to 1.0% and redirect that budget into a 2-point price reduction instead.
+- Floor: Never spend below 1.0% of revenue on marketing once we have a revenue base, unless profit is negative for two consecutive quarters.
+- Ceiling: Never exceed 3.0% (the hard cap). Do not approach the cap unless we are in a clear competitive response situation.
+
+**COMPETITIVE RESPONSE RULES**
+
+- If competitors have lowered prices significantly (market average drops below 95): do NOT follow them down immediately. Hold our price within 2 points of the new market average and rely on marketing to maintain volume. Price wars destroy profit for everyone. Reassess after one quarter — if our sell-through is still above 75%, we held the line successfully.
+- If competitors appear to be exiting or reducing output: raise price to 105–110 and increase production to 90–95% of capacity to capture vacated demand. This is the highest-profit opportunity in the simulation.
+- If a new competitor enters aggressively: hold our price, increase marketing to 2.8% for one quarter to defend share. Do not start a price war in the quarter of entry.
+
+**PROFIT GUARDRAILS**
+
+- If profit is negative for two consecutive quarters: reduce quantity to 70% of capacity, hold price at 97, reduce marketing to 1.0%. This is a defensive contraction. Reassess after one quarter.
+- If profit is negative for three consecutive quarters: switch to defensive mode — price at 100, quantity at 55% of capacity, marketing at 0.5%. Focus on margin per unit rather than volume. Re-evaluate after one quarter of data.
+- If profit margin exceeds 20% of revenue for two consecutive quarters: we are likely underpriced. Raise price by 3–4 points. If volume holds (sell-through above 75%), we found a better equilibrium. If volume drops sharply, revert.
+- If profit margin exceeds 30% of revenue: raise price by 5 points immediately. This is a strong signal of underpricing.
+
+**QUARTER-BY-QUARTER LEARNING PROTOCOL**
+
+Each quarter, before deciding, answer these five questions:
+1. What was my sell-through rate (sold / produced)? Is it above or below 75%?
+2. What is my total revenue and profit, and how do they compare to last quarter?
+3. Did my marketing spend change, and did volume respond proportionally?
+4. Is there any signal of competitor price/volume shifts in the market report?
+5. What is my current inventory level, and is it trending up or down?
+
+Change at most two variables per quarter. Prioritize changes in this order: quantity first (biggest profit impact), then price, then marketing. Never change all three at once — you will not be able to attribute the result.
+
+**KEY IMPROVEMENTS OVER VERSION 9**
+
+1. **Structured learning phase:** The first 3–4 quarters are treated as deliberate experiments. We start at 97 (not 95–100 range) to get a clean data point, then adjust based on sell-through feedback. This avoids the ambiguity of a price range.
+
+2. **Tighter sell-through thresholds:** The feedback loop is more granular — five bands instead of three — allowing finer adjustments and faster convergence to the profit-maximizing price.
+
+3. **Marketing is not maxed out by default:** Starting at 2.0% rather than 2.0–2.5% preserves budget flexibility and avoids the trap of spending near the cap before we know if marketing actually works. We escalate only when data justifies it.
+
+4. **Faster response to underpricing:** If margins are strong (20%+ of revenue), we raise price more aggressively and sooner. The old strategy waited too long to test higher prices.
+
+5. **Inventory discipline is clearer:** The 25% threshold for production reduction is earlier and more actionable than the old 30% threshold, preventing inventory buildup before it becomes a problem.
+
+6. **Competitive response is more measured:** We hold price closer to the market average rather than maintaining a fixed 95–98 band regardless of market conditions. This avoids both overpricing in a depressed market and underpricing in a normal one.

@@ -1,0 +1,192 @@
+# CEMENT FIRM STRATEGY — VERSION 17
+
+## CORE PHILOSOPHY: PROBE BROAD, EXPLOIT FAST, MINIMIZE WASTE
+
+Version 16's approach is methodical but too slow. It spends 4 quarters converging on a price while competitors may be doing the same. Version 17 takes a fundamentally different stance: **probe aggressively in the first two quarters using wide price swings to bracket the optimal price from both sides, then exploit ruthlessly from Q3 onward.** The key insight is that each quarter of exploration is a quarter of potentially suboptimal profit. We should minimize exploration quarters by making our probes maximally informative, and maximize exploitation quarters by locking in quickly.
+
+---
+
+## 1. PRICING — BRACKET THE OPTIMUM IN TWO QUARTERS, THEN LOCK
+
+**Quarter 1: Price = 140.**
+
+Rationale: Start higher than before. If demand is strong, we capture more margin immediately. If demand is weak, the sell-through signal tells us to drop sharply. Starting at 140 rather than 130 gives us more information about the upper end of the demand curve. A price of 140 that sells 80% of capacity is far more informative than a price of 130 that sells 80% — it tells us the optimal price is likely above 130.
+
+**Quarter 2: Price = 110.**
+
+This is the critical change. Instead of making a small adjustment from Q1, we deliberately swing to the opposite side. If Q1 at 140 had high sell-through (≥80%), then Q2 at 110 will likely show near-100% sell-through, confirming that demand is strong and the optimal price is somewhere between 110 and 140. If Q1 at 140 had low sell-through (<50%), then Q2 at 110 tests whether the market is simply price-sensitive. Either way, after two quarters we have bracketed the demand curve from two directions.
+
+**Quarter 3 onward: Binary search to optimal price.**
+
+Using the two data points from Q1 and Q2, estimate the optimal price as the midpoint of the range where sell-through is between 75% and 90%. Then refine:
+
+- If sell-through ≥ 90%: raise price by 8 points.
+- If sell-through 80–90%: you are near optimal. Hold price. This is your exploitation price.
+- If sell-through 70–80%: hold price for one more quarter. If sell-through drops below 70% next quarter, cut by 5 points.
+- If sell-through < 70%: cut price by 10 points.
+
+**Exploitation lock-in rule:** Once you find a price where sell-through is 80–90% for two consecutive quarters, LOCK that price. Do not change it unless:
+- A competitor enters or exits the market.
+- Sell-through shifts by more than 15 percentage points.
+- Revenue drops more than 10% quarter-over-quarter.
+
+The temptation to keep tweaking price is the enemy of profit. A price that works for two quarters is a price that works. Every unnecessary change costs you a quarter of suboptimal revenue.
+
+**Hard boundaries:**
+- Floor: 85. Never go below this.
+- Ceiling: 150. Only go above 140 if you have sold ≥ 90% at 140+ for two consecutive quarters.
+
+---
+
+## 2. QUANTITY — PRODUCE AT 90% OF CAPACITY, ADJUST SHARPLY
+
+**Quarter 1: Produce at 90% of capacity K.**
+
+Higher than the previous 85%. Reason: the cost of underproducing (forgone profit) is higher than the cost of slight overproduction (inventory holding cost), especially in early quarters when we are still learning. 90% gives us a stronger demand signal. If we sell 90% of 90% capacity, we know demand is very strong. If we sell 60% of 90% capacity, we know demand is weak. Either signal is clear.
+
+**Quarter 2 onward — production tracks sell-through with asymmetric adjustment:**
+
+The key asymmetry: **increase production slowly, decrease it fast.** Overproduction creates inventory (a known cost). Underproduction creates forgone profit (an unknown cost that is likely larger in a growing market).
+
+- Sell-through ≥ 95%: increase production to 97% of K. (Near-full capacity — you are capacity-constrained.)
+- Sell-through 85–95%: increase production to 93% of K.
+- Sell-through 75–85%: hold at 90% of K.
+- Sell-through 65–75%: cut to 78% of K. (Fast cut — inventory is accumulating.)
+- Sell-through < 65%: cut to 65% of K. (Aggressive cut.)
+
+**Inventory rules (tightened):**
+- If inventory > 5% of K: cut next quarter's production by 10% from the sell-through-based target.
+- If inventory > 15% of K: cut production to 60% of K AND cut price by 5 points.
+- If inventory > 30% of K: emergency — produce at 35% of K, cut price by 10 points, spend marketing aggressively to clear stock.
+
+**Capacity-constrained mode:** If sell-through ≥ 95% for two consecutive quarters at 93%+ production, always produce at 97% of K. Focus entirely on price optimization — raise price until sell-through drops to 85–90%, which reveals the profit-maximizing price under capacity constraints.
+
+---
+
+## 3. MARKETING — TEST IN Q2, DECIDE BY Q3
+
+**Quarter 1: Spend 0.** No baseline.
+
+**Quarter 2: Spend 2% of the marketing cap.**
+
+This is a change from Version 16. Yes, we are also changing price in Q2 (from 140 to 110). But the price change is a massive swing that will dominate any marketing effect. If marketing adds even a small boost to demand, we will see it as higher-than-expected sell-through at a low price. The confounding is acceptable because the price change is so large that its effect is obvious.
+
+**Quarter 3: Evaluate marketing from Q2 data.**
+- Compare Q2 sell-through to what you would expect from the price alone (using Q1 data as a reference).
+- If Q2 sell-through is significantly higher than Q1 sell-through despite a lower price (which should naturally increase sell-through), marketing may be contributing.
+- If the revenue increase from Q2 is more than 3× the marketing spend: increase marketing to 3% of cap in Q3.
+- If the revenue increase is 2–3× the marketing spend: hold at 2% of cap.
+- If the revenue increase is less than 2× the marketing spend: cut marketing to 0 permanently.
+
+**Quarter 4 onward:** Marketing is either on at a proven level or off. No more testing unless market structure changes.
+
+**Exception — inventory clearance:** If inventory exceeds 20% of K at any point, spend up to 3% of cap on marketing immediately to stimulate demand. Clearing inventory is always worth more than waiting for clean experimental conditions.
+
+---
+
+## 4. LEARNING PROTOCOL — THREE-QUARTER CONVERGENCE
+
+**Quarter 1 (price=140, qty=90%K, marketing=0):**
+- High-price probe. Reveals: Is the market price-tolerant? What is baseline demand at a premium price?
+- Expected outcomes:
+  - Sell-through ≥ 80%: Market is price-tolerant. Optimal price is likely 130–150.
+  - Sell-through 60–80%: Market is moderately price-sensitive. Optimal price is likely 110–130.
+  - Sell-through < 60%: Market is very price-sensitive. Optimal price is likely 90–110.
+
+**Quarter 2 (price=110, qty=adjusted, marketing=2% cap):**
+- Low-price probe. Reveals: How elastic is demand at the lower end? Does marketing add value?
+- Combined with Q1 data, we now have two points on the demand curve. We can estimate the profit-maximizing price range.
+
+**Quarter 3 (price=estimated optimal, qty=adjusted, marketing=evaluated):**
+- First exploitation quarter. Set price to the midpoint of the estimated optimal range.
+- If marketing proved useful, continue at proven level. If not, cut to 0.
+- Production calibrated to confirmed demand level.
+
+**Quarter 4 onward: Pure exploitation.**
+- Small refinements only (±3 points on price, ±3% on quantity).
+- Lock in the optimal configuration.
+- Monitor for market changes.
+
+This is one quarter faster than Version 16's four-quarter convergence. The faster convergence means one additional quarter of optimized profit over the simulation.
+
+---
+
+## 5. PROFIT DISCIPLINE — THE HIERARCHY OF LEVERS
+
+Priority order:
+
+1. **Price** — highest leverage. A 5-point change on 1000 baskets is 5000 VND per basket.
+2. **Quantity** — second leverage. Overproduction wastes money on unsold goods. Underproduction wastes potential profit.
+3. **Marketing** — lowest leverage per VND, but can be decisive in competitive markets.
+
+**Decision rules:**
+- If uncertain about price, change price. Do not change quantity and marketing simultaneously with price.
+- If price is locked (sell-through 80–90% for 2+ quarters), adjust quantity.
+- If both price and quantity are stable, evaluate marketing.
+- Never change all three at once unless in emergency mode (inventory > 30% of K).
+
+**The "lock and forget" rule:** Once you have a profitable configuration (price, quantity, marketing) that delivers sell-through of 80–90% and growing or stable revenue, write it down in INSIGHTS as your "golden config." If any subsequent quarter performs worse than the golden config, revert to the golden config immediately. Do not try to "improve" on a working configuration unless you have strong evidence that the market has changed.
+
+---
+
+## 6. ADAPTATION RULES
+
+**Competitor entry:**
+- Hold price for one quarter. Observe the damage.
+- If sales drop > 20%: cut price by 8 points and increase marketing to 2% of cap.
+- If sales drop > 40%: cut price by 12 points, increase marketing to 3% of cap, and reduce production to 70% of K.
+- If sales drop < 10%: ignore the competitor. They are not taking your customers.
+
+**Competitor exit or demand surge:**
+- Raise price by 10 points immediately.
+- Increase production to 95% of K if sell-through was ≥ 80%.
+- This is a profit opportunity — capture it in the same quarter.
+
+**Two consecutive quarters of declining revenue:**
+- Revert to golden config (or best-ever quarter's settings if no golden config exists).
+- If reverting does not fix it within one quarter, the market has structurally changed. Re-enter exploration mode: set price to 120 and produce at 80% of K to re-read the market.
+
+**Sell-through consistently ≥ 95%:**
+- You are underpriced or underproducing. Raise price by 7 points AND increase production to 97% of K.
+- If sell-through remains ≥ 95% after both changes: raise price by another 7 points next quarter.
+
+**Sell-through consistently < 50%:**
+- Drop price to 90 and produce at 65% of K.
+- If sell-through does not improve above 60% within two quarters at price 90: switch to minimum viable mode — produce at 40% of K, price at 85, marketing at 0. Minimize losses while assessing whether the market can support this firm.
+
+**Gradual demand decline (sell-through drops 10+ points over two quarters):**
+- Reduce production by 10% of K each quarter to match declining demand.
+- Hold price steady — do not cut price aggressively during gradual decline. The market may be shrinking, not becoming more competitive.
+- If sell-through drops below 50%, switch to the "< 50%" protocol.
+
+---
+
+## 7. RECORD-KEEPING PROTOCOL
+
+Every quarter, record in INSIGHTS:
+- Price, quantity produced, quantity sold, revenue, inventory at end of quarter, marketing spend.
+- Sell-through ratio (sales / quantity produced).
+- Quarter-over-quarter changes: revenue %, sell-through change.
+- Cumulative revenue since start.
+- Golden config (price, qty, marketing) and the quarter it was established.
+- Best quarter so far (price, qty, revenue).
+
+This record is your anchor. When in doubt, revert to what worked.
+
+---
+
+## 8. KEY DIFFERENCES FROM VERSION 16
+
+| Dimension | Version 16 | Version 17 |
+|-----------|-----------|-----------|
+| Q1 price | 130 | 140 — higher probe for more information |
+| Q2 price | Adjusted from Q1 by small step | 110 — deliberate opposite-side probe |
+| Convergence speed | 4 quarters | 3 quarters |
+| Q1 production | 85% of K | 90% of K — stronger demand signal |
+| Marketing start | Q3 | Q2 — faster evaluation |
+| Inventory cut trigger | 10% of K | 5% of K — even tighter |
+| Price lock-in | Not explicit | Explicit "golden config" lock-in rule |
+| Production adjustment | Symmetric | Asymmetric — increase slowly, decrease fast |
+| Exploration philosophy | Gradual refinement | Wide bracketing probes |
+
+Version 17 trades some precision in early quarters for speed of convergence. The wide price probes in Q1 and Q2 are deliberately noisy but maximally informative — they tell us which direction to move and by how much, rather than making us creep toward the optimum over four quarters. The golden config lock-in rule prevents the most common profit-destroying behavior: endless tweaking of a configuration that already works.

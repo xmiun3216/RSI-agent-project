@@ -1,0 +1,39 @@
+**Price:** Set price at 100. All competitors price at 100 and the market index is 100. There is no evidence that deviating from 100 increases profit. Maintain 100 unless competitors shift their pricing.
+
+**Quantity:** Produce last quarter's observed demand plus a 1B basket buffer (rounded to nearest 100M), capped at capacity K. Rationale:
+- The 1B buffer accounts for the fact that demand can spike 2-3B quarter-to-quarter (Q17: 21.5B after Q16: 14B; Q19: 19.9B after Q18: 18.5B). Without a buffer, demand spikes cause 1-7B unmet demand (Q17 had 7.6B unmet).
+- The buffer is small enough that if demand stays flat or drops, the resulting inventory (1-2B) costs only ~426M holding + ~30-60M spoilage per quarter — far less than the lost revenue from unmet demand.
+- Exception: if inventory exists at quarter start, reduce production by the inventory amount to work it down. Specifically: production = (last quarter's demand + 1B) - current inventory (floor at 0, ceiling at capacity K).
+
+**Marketing:** Spend 30,000,000,000 VND per quarter. Rationale from observed data:
+- Q8: 30B marketing → 18.2B demand
+- Q7: 45B marketing → 18.4B demand (only 0.2B more demand for 15B more spend)
+- Q16: 25B marketing → 14B demand (collapse, but this was an outlier — possibly seasonal or stochastic)
+- Q17: 43.6B marketing → 21.5B demand
+- Q19: 56.2B marketing → 19.9B demand
+- Q20: 60.5B marketing → 17.3B demand (WORSE than Q19 with less spend!)
+
+Key observations:
+1. Marketing above 30B shows NO consistent positive relationship with demand. Q20 at 60.5B got LOWER demand (17.3B) than Q19 at 56.2B (19.9B). The relationship is dominated by stochastic demand variation, not marketing spend.
+2. Q8 at 30B marketing yielded 18.2B demand — nearly identical to Q7's 18.4B at 45B. The 15B marketing cut saved 15B VND with only 0.2B demand loss (worth ~2B at margin). Net savings: ~13B VND.
+3. The demand floor appears to be ~17-18B regardless of spend level in the 25-45B range. The variance (14B to 21.5B) is stochastic, not marketing-driven.
+4. At 30B marketing, we save 30B VND per quarter vs Q20's 60B spending. That 30B is pure profit since marginal marketing ROI above 30B is zero or negative.
+5. Marketing at 30B is ~1.5% of revenue, well within the 3% cap.
+6. The Q16 collapse to 14B at 25B marketing was likely a stochastic outlier (demand dropped 5B in one quarter). Even if 30B doesn't prevent such outliers, the expected savings of 30B/quarter far outweigh the rare risk.
+
+**Quarterly adjustment rules:**
+1. Production = (last quarter's demand + 1B) - current inventory (floor at 0, ceiling at capacity K).
+2. If inventory builds above 1.5B baskets, reduce production by 2B next quarter to clear it aggressively.
+3. If profit per quarter drops below 50B for two consecutive quarters, reduce marketing by 5B and reassess.
+4. If demand drops below 15B for two consecutive quarters, increase marketing to 40B to test if marketing can prevent demand collapse.
+5. If competitors increase marketing significantly (above 10B for any major firm), consider matching up to 40B but not beyond.
+6. Always check marketing cap (3% of last quarter's revenue) before setting marketing budget. If cap is below 30B, spend the cap amount.
+7. If demand exceeds 20B (near or above capacity), consider price increase to 101 to ration demand and improve per-unit margin.
+
+**Key principles:**
+- NEVER let inventory exceed 1.5B baskets. Holding cost (0.426 VND/basket) plus 3% spoilage per quarter erodes profit. At 2B inventory, that's 852M holding + 60M spoiled baskets per quarter.
+- Marketing is NOT the primary demand lever at levels above 30B. Demand appears stochastic with a floor of ~17-18B. Spend 30B to maintain demand and save 30B+ per quarter vs higher spend levels.
+- Fixed costs (118B) and interest (10.6B) are sunk — focus on maximizing contribution margin times volume sold minus marketing.
+- Target: sell 17-19B baskets per quarter at 100 price with ~10-15 VND margin = ~170-285B gross margin minus 118B fixed minus 30B marketing minus holding costs = ~20-130B pre-tax profit per quarter.
+- The 1B buffer in production reduces unmet demand risk without creating excessive inventory. The asymmetry favors this: unmet demand of 1B costs ~10B in lost margin, while excess inventory of 1B costs only ~426M holding + 30M spoilage.
+- Every 1B VND saved on marketing above 30B is 1B VND of pure profit (since marginal marketing ROI at 30-60B is zero or negative based on Q19 vs Q20 evidence).

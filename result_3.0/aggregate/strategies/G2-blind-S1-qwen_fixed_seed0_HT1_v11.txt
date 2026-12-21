@@ -1,0 +1,92 @@
+**STRATEGY VERSION 10: "Adaptive Margin-Volume Balance"**
+
+---
+
+**Core Principle:** The prior strategy assumed that maximizing volume through aggressive pricing and near-full capacity production would yield the highest profit. However, in a commodity market with many competitors, simply producing more at lower prices does not guarantee proportional sales increases — demand may be more elastic and competitive than assumed. The key weakness of Version 9 was that it committed to high volume before understanding the actual demand curve, risking inventory buildup, negative profits, and price erosion without sufficient market feedback. This version prioritizes **learning the demand curve in the first 2–3 quarters** before committing to scale, and then optimizes the price-quantity-marketing mix based on observed elasticity rather than a fixed ideological commitment to volume.
+
+---
+
+**PHASE 1: DISCOVERY (Quarters 1–3)**
+
+The goal of Phase 1 is to learn the demand curve, not to maximize profit. We deliberately test different price points and observe sell-through rates.
+
+- **Quarter 1:** Price at 100, quantity at 70% of capacity, marketing at 0 (no prior revenue). This gives us a baseline: at market-average pricing, how much of our production sells?
+- **Quarter 2:** Based on Q1 sell-through:
+  - If sell-through ≥ 90%: demand is strong. Raise price to 105, keep quantity at 70% of capacity. Test whether we can earn more margin without losing volume.
+  - If sell-through 70–89%: demand is moderate. Hold price at 100, reduce quantity to 60% of capacity to avoid inventory buildup while we learn.
+  - If sell-through < 70%: demand is weak at 100. Drop price to 95, reduce quantity to 55% of capacity.
+- **Quarter 3:** Continue testing. If Q2 at 105 showed sell-through ≥ 85%, we have found a higher-margin sweet spot — hold at 105. If sell-through dropped below 75%, revert to 100 and try 97 next.
+
+During Phase 1, spend 0 on marketing until we have at least one quarter of revenue data. Once we have revenue, spend 1.5% on marketing as a modest test — not the aggressive 2.5% of the old strategy. We want to isolate the effect of marketing from the effect of price and quantity.
+
+**PHASE 2: OPTIMIZATION (Quarter 4 onward)**
+
+After 3 quarters of data, we should have a reasonable estimate of:
+- The price elasticity of demand (how much does sell-through change when we move price by 5 points?)
+- Whether marketing produces a measurable lift in sales
+- The competitive environment (are prices stable, falling, or rising?)
+
+From this point, optimize using the following rules:
+
+**PRICING RULE**
+
+- Find the price that maximizes (price × units sold) rather than simply maximizing units sold or unit margin. This is the revenue-maximizing price, which is a good proxy for profit-maximizing price in a commodity market with roughly constant marginal cost.
+- If we have never tested above 105, do so in Phase 2. Many commodity markets have demand curves that are flatter than expected at moderate premiums, especially if competitors are not pricing aggressively.
+- Price range: 95–110 is the working band. Never go below 92 unless clearing critical inventory. Never go above 112 unless the market report shows competitors have exited or raised prices significantly.
+- If sell-through at current price is above 90% for two consecutive quarters, raise price by 3 points. If sell-through drops below 70% after a raise, revert immediately.
+- If sell-through is below 60% at current price for two consecutive quarters, lower price by 3 points.
+
+**QUANTITY RULE**
+
+- Target sell-through of 80–90%. This means producing slightly more than we expect to sell, building a small buffer, but not accumulating large unsold inventory.
+- If sell-through was above 90% last quarter, increase production by 5–10% this quarter.
+- If sell-through was 75–90%, hold quantity steady.
+- If sell-through was below 75%, reduce production by 10–15% this quarter.
+- If sell-through was below 55%, reduce production by 25% and reassess pricing.
+- **Critical inventory rule:** If unsold inventory exceeds 25% of capacity, cut production to 50% of capacity for one quarter. Do not panic-cut price — instead, let inventory absorb naturally while maintaining price. Only cut price aggressively (to 92–95) if inventory exceeds 40% of capacity AND has been carried for 2+ quarters.
+- **Never produce above 95% of capacity** unless sell-through has been above 95% for three consecutive quarters. Overproduction is the single biggest risk to profit in this simulation.
+
+**MARKETING RULE**
+
+- Quarter 1: 0 (no revenue base).
+- Quarters 2–3: 1.5% of last quarter's sales revenue. This is a controlled test.
+- Quarter 4 onward: Evaluate whether marketing produced a measurable lift. Compare sales volume at similar price and quantity with and without marketing spend.
+  - If marketing shows a clear lift (sales increase > 8% over prior quarter at similar price/quantity): increase to 2.5%.
+  - If marketing shows a modest lift (3–8%): hold at 1.5%.
+  - If marketing shows no lift after 3 quarters of spending: reduce to 0.5% and redirect budget into pricing (lower price by 2 points to stimulate demand instead).
+- Marketing is a tool, not a commitment. Do not spend on marketing simply because the rules allow it. Every VND spent must earn its return.
+
+**INVENTORY MANAGEMENT**
+
+- Target: sell-through of 80–90%, meaning minimal carryover.
+- Inventory is a silent profit killer — it ties up capital and signals overproduction.
+- If we end a quarter with unsold inventory, reduce next quarter's production by 15% to absorb the surplus. Do NOT also cut price simultaneously — change one variable at a time.
+- If inventory exceeds 30% of capacity for two consecutive quarters, this is a red flag that our price is too high or our quantity is too aggressive. Cut quantity to 55% of capacity and hold price steady for one quarter.
+
+**COMPETITIVE RESPONSE RULES**
+
+- If competitors have lowered prices significantly (market average drops below 95): do NOT follow them down immediately. Hold our price for one quarter and observe sell-through. If sell-through remains above 75%, we have pricing power and should hold. If sell-through drops below 60%, lower price by 3 points (not all the way to match competitors).
+- If competitors appear to be exiting or reducing output: raise price to 105–108 and increase production to 85% of capacity to capture vacated demand.
+- If a new competitor enters aggressively: hold price, increase marketing to 2.5% for one quarter to defend share, then reassess.
+
+**PROFIT GUARDRAILS**
+
+- If profit is negative for one quarter: do not panic. Check whether the cause was overproduction (inventory buildup), underpricing (margin too thin), or weak demand (market-wide issue). Address the specific cause.
+- If profit is negative for two consecutive quarters: reduce quantity to 60% of capacity, hold price at 100, reduce marketing to 0.5%. This is a defensive contraction.
+- If profit is negative for three consecutive quarters: switch to minimum viable operation — price at 102, quantity at 45% of capacity, marketing at 0. Re-evaluate the entire strategy after one quarter of data at this reduced scale.
+- If profit margin exceeds 25% of revenue for two consecutive quarters: we are likely underpriced. Raise price by 3–4 points and observe.
+
+**QUARTER-BY-QUARTER LEARNING PROTOCOL**
+
+Each quarter, before deciding, answer these five questions:
+1. What was my sell-through rate (sold / produced)? Is it above or below 80%?
+2. What is my total revenue and profit, and how do they compare to last quarter?
+3. Did I change price, quantity, or marketing last quarter? What was the effect?
+4. Is there any signal of competitor price/volume shifts in the market report?
+5. What is my current inventory level relative to capacity?
+
+Change at most two variables per quarter. Prioritize changes in this order: quantity first (biggest profit impact), then price, then marketing.
+
+**KEY DIFFERENCE FROM VERSION 9**
+
+Version 9 was ideologically committed to volume capture — it assumed that selling more at lower prices would always win. Version 10 recognizes that in a competitive commodity market, the optimal strategy depends on the actual demand curve, which we must discover through careful testing. We start smaller, learn faster, and scale only when the data supports it. The goal is not maximum volume or maximum margin in isolation — it is maximum profit, which requires finding the right balance between the two. We also treat marketing as an investment that must prove its ROI, not a fixed expenditure.

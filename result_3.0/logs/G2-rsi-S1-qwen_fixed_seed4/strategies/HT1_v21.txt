@@ -1,0 +1,62 @@
+STRATEGY:
+
+**Price:** Set price at 100. All competitors price at 100 and the market index is 100. There is no evidence that deviating from 100 increases profit. Maintain 100 unless competitors shift their pricing.
+
+**Quantity:** Produce 17,500,000,000 baskets per quarter (17.5B) as the base level. Rationale:
+
+The demand data from Q25-Q28 shows demand has dropped significantly from the Q21-Q24 average of 19.75B:
+- Q25: demand 16.68B, sold 17.33B (inventory drawdown)
+- Q26: demand 18.70B, sold 18.05B (inventory drawdown)
+- Q27: demand 17.05B, sold 17.33B (inventory drawdown)
+- Q28: demand 18.83B, sold 18.62B (inventory drawdown)
+
+Average demand Q25-Q28: 17.82B. This is 2B lower than the Q21-Q24 average that justified 19B production. The demand regime has shifted downward.
+
+At 19B production with 17.8B average demand:
+- Q27 proved catastrophic: produced 19B, demand only 17.05B, left 1.67B inventory → -59.8B loss
+- Even in Q28 with 18.83B demand, 19B production would leave 0.17B+ inventory
+- The 19B strategy only works if demand consistently exceeds 19B, which it no longer does
+
+At 17.5B production with 17.8B average demand:
+1. Marginal cost at 17.5B: 85.23 + 5.00 × 17.5/20.25 = 89.55 VND, giving margin of 10.45 VND per basket
+2. In average quarters (17.8B demand): sell 17.5B produced + 0.3B from inventory = 17.8B sold. Minimal inventory buildup.
+3. In low-demand quarters (16.7B like Q25): sell 16.7B, build 0.8B inventory. Holding cost ~0.34B + spoilage ~24M = manageable.
+4. In high-demand quarters (18.8B like Q28): sell 17.5B + inventory drawdown. Capture most demand.
+5. Q25 at 17.5B production yielded 74.7B profit — positive and stable.
+6. Q26 at 16.5B production yielded 237B profit — but that included inventory drawdown from Q25's surplus.
+
+Why 17.5B and not 17B or 16B:
+- 17B was version 14's level. It left 0.8B unmet demand in Q26 (demand 18.7B, sold 18.05B with inventory drawdown). At 17.5B, we capture that extra 0.5B.
+- 16B was tried in versions 16 and 17 and both were rejected — they scored 2.6B worse than version 14. Too conservative.
+- 17.5B is the sweet spot: matches the new demand average (17.8B) while providing a small buffer for upside quarters.
+- At 17.5B, MC = 89.55, margin = 10.45/basket — better per-unit economics than at 19B (margin 10.07).
+
+**Inventory management:** If inventory at quarter start exceeds 1B baskets, reduce production to 15B to clear it aggressively. If inventory is 0 and last quarter's demand exceeded 19B, increase production to 19B to capture upside. Otherwise maintain 17.5B.
+
+**Marketing:** Spend 10,000,000,000 VND per quarter. Rationale:
+
+The evidence across Q17-Q28 conclusively shows marketing does NOT drive demand:
+- Q17: 43.6B marketing → 21.5B demand
+- Q19: 56.2B marketing → 19.9B demand
+- Q20: 60.5B marketing → 17.3B demand (HIGHEST marketing, LOWEST demand)
+- Q21-Q28: 10-20B marketing → demand 16.7-21.1B (no correlation)
+
+Marketing is a waste of money. 10B is a token amount that cannot hurt. Never increase.
+
+**Quarterly adjustment rules:**
+1. Base production: 17.5B baskets.
+2. If inventory > 1B at quarter start: produce 15B (clear inventory over 2 quarters).
+3. If inventory = 0 AND last quarter demand > 19B: produce 19B (capture upside).
+4. If inventory = 0 AND last quarter demand < 16B: produce 15B (don't overproduce into a downturn).
+5. Marketing: always 10B. Never increase unless there is direct evidence marketing affects demand.
+6. If demand exceeds 19B for two consecutive quarters with zero inventory, increase production to 18.5B.
+7. Never let marketing exceed 15B under any circumstances.
+
+**Key principles:**
+- Marketing is a waste of money. The data proves demand is stochastic and uncorrelated with marketing spend. 10B is a token amount.
+- Production at 17.5B matches the current demand regime (17.8B average in Q25-Q28) while avoiding the inventory buildup that caused -59.8B loss at 19B in Q27.
+- The demand regime has shifted: Q21-Q24 averaged 19.75B, but Q25-Q28 average only 17.82B. We must adapt production downward.
+- At 17.5B production and 17.5B sold: 1,750B revenue - 1,567B production - 118B fixed - 10B marketing = 55B operating profit. This is stable and repeatable.
+- Better to earn 55-75B every quarter than oscillate between +237B and -60B.
+- Inventory holding cost (0.426 VND/basket/quarter + 3% spoilage) at 17.5B production with 0.5B excess inventory is ~0.2B total — negligible.
+- The 19B strategy failed because it assumed demand would stay above 19B. It didn't. 17.5B is the new baseline.

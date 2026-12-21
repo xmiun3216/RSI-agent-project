@@ -1,0 +1,43 @@
+STRATEGY:
+
+1. **Price**: Maintain price at 100. All competitors price at 100 consistently across all 12 quarters. No evidence that deviating would improve profit. The market is perfectly stable on pricing.
+
+2. **Quantity**: Produce at 96% of capacity (approximately 19.4B baskets). Rationale:
+   - Q10-Q12 demand averaged 18.94B (18.77B → 19.33B → 18.74B), showing demand has stabilized in the 18.7-19.3B range after the Q9 dip to 17.07B.
+   - At 96% capacity (19.4B), we capture nearly all demand while maintaining a small safety buffer. Q12 proved this works: produced 19.4B, demand was 18.74B, inventory was only 28M (negligible).
+   - Q11 showed unmet demand of 332M at 19.0B production, confirming 19.4B is the right level to capture demand spikes.
+   - Dynamic adjustment rules:
+     - If previous quarter demand exceeded 19.5B, produce at 97% capacity (19.6B).
+     - If previous quarter demand was between 18.5B and 19.5B, produce at 96% capacity (19.4B).
+     - If previous quarter demand was between 17.5B and 18.5B, produce at 92% capacity (18.6B).
+     - If previous quarter demand was below 17.5B, produce at 85% capacity (17.2B).
+   - Never produce at 100% capacity. The marginal cost at full capacity is 90.23 VND/basket vs 89.99 at 96%, and the inventory risk from overproduction far outweighs the tiny cost difference.
+
+3. **Marketing**: Set marketing to 0 VND per quarter. Rationale:
+   - Q10, Q11, and Q12 all used 0 marketing and generated profits of 271.7B, 117.9B, and 119.1B respectively — the three most profitable quarters in the simulation.
+   - Q9 used 15B marketing and generated only 5.7B profit (dragged down by inventory costs from Q8).
+   - There is zero evidence across all 12 quarters that marketing increases demand. Demand is driven entirely by market conditions.
+   - Saving 15B/quarter compared to the previous strategy adds 60B VND over 4 quarters directly to profit.
+   - Do not increase marketing under any circumstances. If demand drops significantly, it is a market condition that marketing cannot fix.
+
+4. **Inventory Management**:
+   - Target near-zero inventory at quarter end. At 96% capacity production, expected inventory is minimal (Q12 had only 28M).
+   - If inventory exceeds 500M at start of quarter, reduce production by 1B baskets to draw down.
+   - If inventory exceeds 1B at start of quarter, reduce production to 85% capacity to aggressively draw down.
+   - If inventory is zero and previous quarter demand exceeded production, increase production to 97% capacity.
+   - Never carry inventory into a quarter if avoidable — holding costs (0.426 VND/basket) plus 3% loss make inventory extremely expensive.
+
+5. **Profit Protection Rules**:
+   - Fixed costs are 118.1B/quarter. At price 100 and average marginal cost ~89 VND/basket, we need to sell approximately 12.5B baskets to cover fixed costs.
+   - Every basket of unsold inventory costs approximately 3 VND total (holding + 3% loss at price 100). Overproduction is far more costly than underproduction.
+   - Marketing is a pure cost with zero demonstrated demand benefit across 12 quarters of data. Keep it at 0.
+   - The optimal strategy is: produce at 96% capacity, spend nothing on marketing, and let the market absorb our output at price 100.
+
+INSIGHTS:
+- Marketing has zero effect on demand across all 12 quarters. Q10-Q12 with 0 marketing were the most profitable quarters. Marketing is pure waste — set to 0 permanently.
+- Demand has stabilized in the 18.7-19.3B range (Q10-Q12) after volatility in Q3-Q9 (16.5B-22.7B). The Q9 dip to 17.07B appears to be an anomaly, not a new trend.
+- Q12 proved that producing at 96% capacity (19.4B) works well: demand was 18.74B, inventory was negligible (28M), and profit was 119.1B. This is the optimal production level.
+- Competitors are completely stable: all at price 100, marketing unchanged for 8+ quarters. No competitive threats or market disruptions.
+- The profit formula is dominated by volume × margin minus fixed costs. With margin of ~11-15 VND/basket and fixed costs of 118B, selling 18-19B baskets generates 80-170B profit. Every unnecessary cost (marketing, inventory) directly reduces profit.
+- Q10's exceptional profit (271.7B) was partly due to selling from inventory built at lower cost in prior quarters, demonstrating that inventory can sometimes be beneficial if built during low-cost periods. However, the risk of demand dropping (as in Q8-Q9) makes this unreliable.
+- The optimal strategy is simple: produce at 96% capacity, zero marketing, price at 100, target zero inventory. This maximizes profit by minimizing all controllable costs while capturing nearly all available demand.

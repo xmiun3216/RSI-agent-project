@@ -1,0 +1,50 @@
+STRATEGY:
+
+1. **Price**: Maintain price at 100. All competitors price at 100 consistently across 16+ quarters. No evidence that deviating improves profit.
+
+2. **Quantity**: Use a demand-matching production rule instead of fixed-percentage capacity. This is the critical change.
+
+   **Core rule**: Produce the minimum of:
+   - (Three-quarter demand average) × 0.97
+   - 95% of capacity (19,238,000,000 baskets)
+
+   **Inventory adjustment**: After computing the base quantity above, apply these adjustments:
+   - If inventory at start of quarter exceeds 500M baskets, subtract 1.5B from production (to draw down inventory over 1-2 quarters).
+   - If inventory at start of quarter exceeds 1.5B baskets, subtract 2.5B from production.
+   - If inventory is zero or near-zero AND last quarter demand exceeded last quarter production, add 300M to production.
+   - Never let production exceed 95% capacity under any circumstance.
+
+   **Floor**: Never produce below 14B baskets (70% capacity). Below this level, fixed costs of 118B/quarter cannot be covered even at maximum margin.
+
+   **Rationale for demand-matching over fixed-percentage**:
+   - Q13: Produced 19.6B, demand was 19.93B → near-perfect match, profit 126.6B.
+   - Q14: Produced 20.05B, demand dropped to 18.48B → 1.57B excess, profit crashed to 17.3B.
+   - Q15: Produced 19.5B, demand dropped further to 17.27B → 2.58B cumulative inventory, profit -28.6B.
+   - Q16: Produced 16.8B, demand was 17.49B → good match, profit recovered to 254.4B.
+   - The pattern is clear: when production matches demand, profit is 120-250B. When production exceeds demand by even 1B, profit collapses due to holding costs, 3% inventory loss, and wasted production cost.
+   - Using a 3-quarter demand average smooths volatility. For example, if Q14-Q16 demands were 18.48B, 17.27B, 17.49B, the average is 17.75B, and 97% of that is 17.2B — much safer than producing 19.6B.
+   - The 95% capacity cap (19.24B) ensures we never overproduce even if the demand average is inflated by a prior high-demand quarter.
+
+   **Why 95% cap instead of 97%**: At 95% capacity, marginal cost is ~89.98 VND/basket, margin ~10.02 VND/basket. The 5% buffer (960M baskets) provides protection against demand spikes. The cost of 960M unsold baskets at 3% loss + holding is ~30M VND in losses plus ~410M in holding costs — manageable but avoidable.
+
+3. **Marketing**: Set marketing to 0 VND per quarter. Across all 16 quarters, there is zero positive correlation between marketing spend and demand. Q10-Q16 with 0 marketing produced the best profits. Marketing is a pure cost with no demand benefit.
+
+4. **Inventory Management Protocol**:
+   - Inventory is the single biggest threat to profitability. Q15's -28.6B loss was entirely caused by 2.58B excess inventory.
+   - At start of every quarter, check inventory level FIRST before deciding production.
+   - If inventory > 1B: production must be at least 1.5B below the demand-matching target.
+   - If inventory > 2B: production must be at least 2.5B below the demand-matching target.
+   - Target zero inventory at quarter end. Any inventory is a liability.
+   - Holding cost is 0.426 VND/basket/quarter plus 3% loss per quarter. At 1B inventory, that is 426M holding + 30M baskets lost (worth ~3B at price 100) = ~3.4B total cost per quarter.
+
+5. **Profit Protection Rules**:
+   - Fixed costs are 118.1B/quarter. At price 100 and average marginal cost ~89 VND/basket, we need to sell approximately 12B baskets to cover fixed costs.
+   - Every basket of unsold inventory costs approximately 3.4 VND per quarter (holding + loss). Overproduction is far more costly than slight underproduction.
+   - The optimal strategy is: match production to recent demand, spend 0 on marketing, maintain price at 100, and aggressively clear any inventory.
+   - Underproduction of 500M baskets costs ~5B in lost revenue. Overproduction of 500M baskets costs ~1.7B in direct costs plus inventory drag. But overproduction of 2B+ baskets costs 7B+ and destroys quarterly profit. The asymmetry means we should err on the side of slightly underproducing rather than overproducing.
+
+6. **Demand Trend Monitoring**:
+   - Track demand each quarter and update the 3-quarter rolling average.
+   - If demand has declined for 2 consecutive quarters, be especially cautious — produce at the lower end of the demand range.
+   - If demand has increased for 2 consecutive quarters, allow production to rise toward the 95% cap.
+   - Demand range observed Q9-Q16: 17.07B to 19.93B. The 3-quarter average will typically fall in the 17.5-19.0B range, suggesting production of 17.0-18.4B at 97% of the average.

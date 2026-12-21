@@ -1,0 +1,35 @@
+STRATEGY:
+
+1. **Price**: Maintain price at 100. All competitors price at 100 consistently. No evidence of price competition or that deviating would improve profit.
+
+2. **Quantity**: Produce at 90% of capacity (approximately 18.2B baskets). This is the key improvement over previous strategy. Rationale:
+   - Q5 demand was 20.5B but Q8 demand was only 18.7B — demand is volatile and can drop sharply.
+   - Q8 produced at 100% capacity (20.25B) and lost money because demand fell to 18.7B, creating 1.1B inventory with holding costs and 3% loss.
+   - At 90% capacity (18.2B), production is below the minimum observed demand (18.7B in Q8), ensuring we never overproduce and create costly inventory.
+   - If demand exceeds production, we sell from inventory first (if any remains), then produce the next quarter at up to 95% capacity.
+   - Dynamic adjustment: If previous quarter demand exceeded 20B, produce at 95% capacity next quarter. If previous quarter demand was below 18B, produce at 85% capacity.
+
+3. **Marketing**: Set marketing at 15B VND per quarter (approximately 30% of the allowed cap). Rationale:
+   - Q5-Q7 all used 25B marketing and demand ranged from 19-23B. Q2 used 56.7B marketing and demand was 21B. Q3 used 64.2B and demand was only 16.5B.
+   - There is NO positive correlation between marketing spend and demand in our data. Higher marketing does not increase demand.
+   - Reducing marketing from 25B to 15B saves 10B VND per quarter = 40B VND over 4 quarters, directly adding to profit with no expected demand loss.
+   - If demand drops significantly below 17B for two consecutive quarters, increase marketing back to 25B as a diagnostic test.
+
+4. **Inventory Management**: 
+   - Target zero inventory at quarter end. Production should not exceed expected demand.
+   - If inventory exceeds 1B at start of quarter, reduce production to 80% capacity to draw down.
+   - If inventory is zero and previous demand exceeded capacity, increase production to 95% capacity.
+   - Never produce at 100% capacity unless demand exceeded capacity in the immediately preceding quarter AND inventory is zero.
+
+5. **Profit Protection Rules**:
+   - Fixed costs are 118B/quarter. At price 100 and marginal cost ~87 VND/basket, we need to sell approximately 12B baskets to cover fixed costs.
+   - Every basket of unsold inventory costs 0.426 VND holding + 3% loss (approximately 3 VND per basket at price 100). Overproduction is far more costly than underproduction.
+   - Marketing is a pure cost with no demonstrated demand benefit. Keep it minimal.
+
+INSIGHTS:
+- Marketing has zero demonstrable effect on demand. Q5-Q7 used 25B marketing with demand of 19-23B; Q2 used 56.7B with demand of 21B; Q3 used 64.2B with demand of 16.5B. Demand is driven by market conditions, not our marketing spend. Reducing marketing is pure profit improvement.
+- Q8's loss (-3.7B) was caused by producing at 100% capacity when demand dropped to 18.7B. The resulting 1.1B inventory created holding costs and 3% loss. This confirms that production must stay below minimum expected demand.
+- Demand pattern: Q3 16.5B → Q4 16.9B → Q5 20.5B → Q6 19.1B → Q7 22.7B → Q8 18.7B. Average is ~19B with high volatility. Producing at 90% capacity (18.2B) is safely below the minimum observed demand.
+- Competitors are completely stable: all at price 100, marketing unchanged for 4+ quarters. No competitive threats.
+- The profit formula is dominated by volume × margin minus fixed costs. With margin of ~13-15 VND/basket and fixed costs of 118B, selling 18-19B baskets generates 150-200B profit. Every 1B of unnecessary marketing or inventory loss directly reduces profit.
+- The optimal strategy is: produce slightly below demand, spend minimum on marketing, and let the market absorb our output at price 100.

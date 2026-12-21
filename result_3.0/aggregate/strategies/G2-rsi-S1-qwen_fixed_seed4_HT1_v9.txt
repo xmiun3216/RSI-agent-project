@@ -1,0 +1,30 @@
+**Price:** Set at 100. All competitors price at 100. No evidence deviation helps.
+
+**Quantity:** Produce 16,500,000,000 baskets every quarter. Rationale:
+- Demand history: Q9=15.2B, Q10=19.6B, Q11=17.2B, Q12=18.0B. Average ~17.5B, but high variance (±2B).
+- The demand-matching rule (produce last quarter's demand) failed catastrophically in Q11: produced 19.6B after Q10's 19.6B demand, but Q11 demand dropped to 17.2B, creating 2B inventory and -101.7B profit.
+- A fixed 16.5B production is below the demand floor (~17B) in most scenarios, guaranteeing zero inventory. Even if demand is 15.2B (worst case), excess is only ~0B since we sell from production. If demand is 18-19B, we lose some sales but avoid the devastating inventory holding costs (0.426 VND/basket + 3% spoilage).
+- At 16.5B production: cost = 16.5B × 85.23 + 2.5 × 16.5B² / 20.25B ≈ 1,406B + 3.4B = 1,409B. Revenue at 16.5B sold × 100 = 1,650B. Gross margin ~241B minus 118B fixed minus 20B marketing = ~103B profit.
+- This is lower upside than perfect demand-matching but eliminates the -100B downside from inventory overshoot. Expected value is higher due to variance reduction.
+
+**Marketing:** Spend 20,000,000,000 VND per quarter. Rationale:
+- Q9 at 25B marketing: demand 15.2B (worst quarter ever)
+- Q10 at 25B marketing: demand 19.6B (best quarter)
+- Q11 at 25B marketing: demand 17.2B
+- Q12 at 25B marketing: demand 18.0B
+- The variance is clearly stochastic, not marketing-driven. 25B vs 30B vs 45B shows no consistent demand relationship.
+- Cutting from 25B to 20B saves 5B VND per quarter = 5B pure profit if demand is unaffected.
+- 20B is ~1.1% of revenue, well within 3% cap.
+- If demand drops below 15B for two consecutive quarters at 20B marketing, increase to 30B.
+
+**Quarterly adjustment rules:**
+1. If inventory exists at quarter start, reduce production by inventory amount (floor at 0).
+2. If profit drops below 50B for two consecutive quarters, reduce marketing to 15B.
+3. If demand exceeds 19B for two consecutive quarters, increase production to 17.5B.
+4. Never let inventory exceed 500M baskets.
+
+**Key principles:**
+- Inventory is the #1 profit killer. 2B inventory costs ~850M holding + 60M spoilage per quarter, plus signals overproduction.
+- Fixed 16.5B production trades upside for certainty. Better to consistently earn ~100B than oscillate between +290B and -100B.
+- Marketing below 20B risks demand collapse. Above 25B is wasteful. 20B is the minimum effective level.
+- Fixed costs (118B) and interest (10.6B) are sunk. Focus on contribution margin × volume minus marketing.

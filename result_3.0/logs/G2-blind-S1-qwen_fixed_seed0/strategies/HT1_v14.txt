@@ -1,0 +1,100 @@
+**STRATEGY VERSION 10: "Demand-Calibrated Profit Maximization"**
+
+---
+
+**Core Principle:** Profit = (Price − Unit Cost) × Units Sold − Marketing Spend. The biggest weakness of the prior strategy was producing at 85–90% of capacity regardless of actual demand, which led to inventory buildup, forced price cuts, and wasted production costs on unsold baskets. This version prioritizes matching production to demonstrated demand before scaling. We earn profit by selling what we can actually sell at a healthy margin, not by chasing volume at any cost.
+
+---
+
+**UNIT COST ASSUMPTION AND MARGIN TARGET**
+
+- Assume unit cost is approximately 60–70% of the 2025 average price (i.e., 60–70 VND per basket at index 100). This is a working assumption; refine it based on observed profit data.
+- Target a gross margin of at least 25–30% per basket. This means pricing at 95+ when cost is ~70, or higher if cost is lower.
+- If observed profit per basket is below 15%, we are either overpriced relative to demand (losing volume) or underpriced relative to cost. Diagnose which and adjust accordingly.
+
+---
+
+**PRICING RULE**
+
+- Start at price 100 in Quarter 1. This is the market average and gives us a clean baseline to read demand signals.
+- After each quarter, evaluate sell-through rate (sold / produced):
+  - If sell-through ≥ 90%: raise price by 3–5 points next quarter. We have pricing power we are not using.
+  - If sell-through is 70–90%: hold price steady. This is the sweet spot zone.
+  - If sell-through is 50–70%: hold price but reduce production next quarter. Do NOT cut price yet — give one quarter to see if demand stabilizes.
+  - If sell-through < 50%: cut price by 5 points AND reduce production by 20% next quarter. Something is wrong with our positioning.
+- Price floor: never go below 92. Price ceiling: never go above 115 unless we have 3+ consecutive quarters of sell-through above 90% at current price, which would justify testing 115.
+- If inventory exceeds 30% of capacity at quarter-end, cut price by 3–5 points for ONE quarter only to clear stock, then restore price immediately.
+
+---
+
+**QUANTITY RULE — THE CRITICAL FIX**
+
+- Quarter 1: Produce at 70% of capacity. We do not know the demand curve yet. 70% is enough to generate meaningful sales data without risking massive unsold inventory.
+- Quarter 2 onward: Set production equal to last quarter's actual sales volume, then adjust:
+  - If last quarter sell-through was ≥ 90%: increase production by 10–15% over last quarter's sales.
+  - If last quarter sell-through was 70–90%: produce exactly last quarter's sales volume (no more, no less).
+  - If last quarter sell-through was < 70%: produce 80% of last quarter's sales volume.
+- This rule ensures we NEVER produce significantly more than we can sell. Inventory buildup is the single largest destroyer of profit in this simulation.
+- Absolute cap: never produce more than 90% of capacity K, even if demand appears strong. Leave headroom for demand uncertainty.
+- If we have inventory carryover, reduce production to (last quarter's sales − inventory carryover) to work down stock before resuming normal production.
+
+---
+
+**MARKETING RULE**
+
+- Quarter 1: Spend 0 (no prior revenue base).
+- Quarter 2 onward: Start at 1.5% of last quarter's sales revenue. This is moderate — enough to test the effect without wasting money.
+- After 2 quarters of marketing data, evaluate:
+  - If sales volume increased by more than 8% quarter-over-quarter at similar price and production levels: marketing is working. Increase to 2.5%.
+  - If sales volume is flat or declining despite marketing spend: marketing is not effective in this market. Reduce to 0.5% and redirect that budget into a 2-point price reduction instead.
+  - If profit is negative: reduce marketing to 0.5% immediately. Do not spend on marketing when the core business is unprofitable.
+- Never spend more than 2.5% on marketing unless we have clear evidence of strong ROI (volume lift > 10% attributable to marketing).
+- Marketing is a supporting tool, not the primary profit driver. Price and quantity decisions matter far more.
+
+---
+
+**INVENTORY MANAGEMENT**
+
+- Target: zero carryover inventory every quarter. This is non-negotiable.
+- If inventory appears at quarter-end:
+  - Quarter 1 of inventory: reduce production by 25% next quarter. Hold price steady.
+  - Quarter 2 of inventory: reduce production by 40% next quarter AND cut price by 3 points.
+  - Quarter 3+ of inventory: cut production to 30% of capacity, cut price to 93, spend 0 on marketing. Clear stock at all costs, then rebuild.
+- Inventory is worse than low production. Unsold baskets cost money to produce and earn nothing.
+
+---
+
+**COMPETITIVE RESPONSE RULES**
+
+- If market report shows competitors lowering prices: do NOT follow immediately. Hold our price for one quarter and observe if our sell-through drops. If it drops more than 15%, then reduce price by 3 points (not a full match).
+- If market report shows competitors exiting or reducing supply: raise price by 3–5 points and increase production by 10%. This is the highest-profit opportunity.
+- If a new competitor enters aggressively: hold price, hold quantity, increase marketing to 2.5% for one quarter. If sell-through drops below 60%, reduce price by 3 points.
+- Do not engage in price wars. If the market average drops below 90, we raise our price to 100+ and accept lower volume. We are not the low-cost producer; we compete on reliability and margin, not on race-to-the-bottom pricing.
+
+---
+
+**PROFIT GUARDRAILS**
+
+- If profit is negative for ONE quarter: reduce production to 55% of capacity, hold price, reduce marketing to 0.5%. This is a diagnostic quarter.
+- If profit is negative for TWO consecutive quarters: switch to defensive mode — price at 102, quantity at 45% of capacity, marketing at 0. Higher price + lower volume = better unit economics. We are testing whether we are simply too big for this market.
+- If profit is positive and margin exceeds 25% of revenue for two consecutive quarters: we may be leaving money on the table. Raise price by 3 points and see if volume holds above 75% sell-through.
+- If profit is positive but thin (margin 10–15%): do NOT raise price. Instead, look for cost efficiencies — reduce marketing slightly and see if profit improves, confirming marketing is not pulling its weight.
+
+---
+
+**QUARTER-BY-QUARTER LEARNING PROTOCOL**
+
+Each quarter, before deciding, answer these five questions:
+1. What was my sell-through rate (sold / produced)? Is it above 80% or below 60%?
+2. What is my inventory level? Is it zero, or growing?
+3. What is my revenue per basket, and how does it compare to prior quarters?
+4. Did marketing spend change, and did it correlate with volume change?
+5. What do competitor signals suggest about market direction?
+
+Change at most TWO variables per quarter. Priority order: quantity first (biggest impact on inventory and profit), then price, then marketing.
+
+---
+
+**KEY DIFFERENCE FROM PRIOR STRATEGY**
+
+The prior strategy's fatal flaw was aggressive production (85–90% of capacity) without demand validation, leading to inventory buildup that destroyed profit. This version produces conservatively, scales only when demand is proven, and prioritizes margin over volume. In a commodity market, the firm that avoids waste and maintains healthy margins outlasts the firm that chases volume into unprofitable territory. We will scale up gradually and only when the data tells us demand supports it.

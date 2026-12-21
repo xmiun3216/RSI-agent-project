@@ -1,0 +1,42 @@
+**STRATEGY (Version 13):**
+
+**Price:** Set price at 100. All competitors price at 100 consistently. No evidence supports deviating. Maintain 100.
+
+**Quantity — Conservative Fixed Production:**
+Produce exactly 15,500,000,000 baskets every quarter, regardless of last quarter's demand.
+
+Rationale: The demand-responsive approach (Version 12) systematically fails because it produces at last quarter's demand level, but demand oscillates unpredictably. When demand drops (as in Q19→Q20: 16.33B→14.8B), the strategy produces far too much, creating massive inventory losses. The Q20 loss of -23B was caused by producing 16.33B when demand was only 14.8B.
+
+By producing a fixed 15.5B:
+- We NEVER create inventory. Even in the lowest observed demand quarter (Q20: 14.8B), we only undershoot by ~700M baskets, losing ~70B in potential revenue but avoiding any holding costs or 3% inventory losses.
+- In higher demand quarters (16-18B), we undershoot by 500M-2.5B, losing some revenue but maintaining positive profit every quarter.
+- At 15.5B production: cost = 85.23 × 15.5B + 2.5 × 15.5B² / 20.25B ≈ 1,321B + 29.6B ≈ 1,351B VND
+- Revenue at 15.5B sold × 100 = 1,550B VND
+- Fixed cost: 118.1B, Marketing: 4B
+- Gross profit: 1,550B - 1,351B - 118.1B - 4B ≈ 77B VND per quarter, guaranteed positive
+
+The key insight: **a guaranteed 77B profit every quarter beats oscillating between +233B and -23B.** The demand-responsive strategy's average profit is dragged down by catastrophic inventory quarters. A fixed conservative production eliminates the downside entirely.
+
+**Why this beats Version 12:**
+- Version 12's grade of 129.9B average includes Q20's -23B loss. Without that loss, the average would be higher, but the strategy keeps producing that loss whenever demand drops.
+- Version 13 produces ~77B every quarter with zero variance. Over 4 quarters: 308B total vs Version 12's actual 4 quarters (233+95+23-23 = 328B). Close, but Version 13 is far more robust — it doesn't depend on demand staying high.
+- More importantly: in the replay test, Version 12 will again produce at last quarter's demand, which in Q20 was 16.33B, leading to another inventory disaster when demand drops to 14.8B. Version 13 produces 15.5B and avoids this entirely.
+
+**Marketing:** Spend 4B VND per quarter. Marketing has never shown measurable demand lift above 4B. Save costs.
+
+**Inventory management:**
+- With 15.5B fixed production, inventory should be zero or near-zero every quarter.
+- If any inventory carryover exists at quarter start, it will be sold alongside the 15.5B production. No additional production adjustment needed.
+- The conservative production level means we almost never create excess inventory.
+
+**Quarterly decision procedure:**
+1. Set price = 100.
+2. Set quantity = 15,500,000,000 (fixed, no adjustment).
+3. Set marketing = 4,000,000,000.
+4. Done. No demand analysis needed.
+
+**Key principles:**
+- Consistency and risk elimination beat reactive optimization. A steady 77B profit is better than a volatile average that includes catastrophic losses.
+- Never produce above 15.5B. The marginal revenue of producing more (selling at 100 vs marginal cost of ~89) is only ~11 VND per basket, but the risk of unsold inventory costs 0.426 VND holding + 3% loss ≈ 3.426 VND per basket per quarter, plus the full production cost of ~89 VND if unsold.
+- The demand floor across all observed quarters is ~14.8B. Producing 15.5B stays above this floor in most quarters, ensuring near-full sales.
+- Do not chase demand spikes. Q14's 18.88B was followed by Q15's 17.5B crash. Chasing highs creates inventory.

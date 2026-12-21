@@ -1,0 +1,48 @@
+STRATEGY:
+
+1. **Price**: Maintain price at 100. All competitors price at 100 consistently across 24+ quarters. No evidence that deviating improves profit.
+
+2. **Quantity**: Use a demand-matching production rule with a 2-quarter weighted average and momentum adjustment.
+
+   **Core rule**: Compute the base quantity as:
+   - Base = (0.70 × last quarter demand + 0.30 × two-quarters-ago demand) × momentum multiplier
+   - Momentum multiplier: 1.05 if last quarter demand exceeded the quarter before it (demand rising), 0.95 if last quarter demand was below the quarter before it (demand falling), 1.00 if demand was flat or unavailable.
+   - Production = min(Base, 95% of capacity = 19,238,418,806)
+
+   **Inventory adjustment**: After computing the base quantity above, apply these adjustments:
+   - If inventory at start of quarter exceeds 500M baskets, subtract 1.5B from production.
+   - If inventory at start of quarter exceeds 1.5B baskets, subtract 2.5B from production.
+   - If inventory is zero or near-zero AND last quarter demand exceeded last quarter production by more than 500M, add 300M to production.
+   - Never let production exceed 95% capacity under any circumstance.
+
+   **Floor**: Never produce below 14B baskets (70% capacity). Below this level, fixed costs of 118B/quarter cannot be covered even at maximum margin.
+
+   **Rationale for 2-quarter weighted average over 3-quarter**:
+   - The 3-quarter average includes stale data that lags behind demand shifts. In Q24, the 3-quarter average (Q21-Q23: 16.95, 18.22, 19.15) gave 18.11B, but actual demand was 17.61B — a 500M overestimate that created 456M inventory.
+   - A 2-quarter average weighted 70% toward the most recent quarter adapts faster. For Q25, using Q23 (19.15B) and Q24 (17.61B): 0.70×17.61 + 0.30×19.15 = 18.07B. With falling momentum (×0.95): 17.17B — much closer to the actual Q24 demand level.
+   - The momentum multiplier adds directional awareness: when demand is clearly rising, produce slightly more; when clearly falling, produce slightly less. This captures the asymmetry that underproduction costs ~10 VND/basket in lost margin while overproduction costs ~3.4 VND/basket in holding + loss, but the absolute impact of large overproduction (1B+ excess) is far worse than moderate underproduction.
+
+   **Why 95% cap**: At 95% capacity, marginal cost is ~89.98 VND/basket, margin ~10.02 VND/basket. The 5% buffer provides protection against demand spikes.
+
+3. **Marketing**: Set marketing to 0 VND per quarter. Across all 24 quarters, there is zero positive correlation between marketing spend and demand. Marketing is a pure cost with no demand benefit.
+
+4. **Inventory Management Protocol**:
+   - Inventory is the single biggest threat to profitability. Q15's -28.6B loss was entirely caused by 2.58B excess inventory.
+   - At start of every quarter, check inventory level FIRST before deciding production.
+   - If inventory > 500M: production must be at least 1.5B below the demand-matching target.
+   - If inventory > 1.5B: production must be at least 2.5B below the demand-matching target.
+   - Target zero inventory at quarter end. Any inventory is a liability.
+   - Holding cost is 0.426 VND/basket/quarter plus 3% loss per quarter. At 1B inventory, that is 426M holding + 30M baskets lost (worth ~3B at price 100) = ~3.4B total cost per quarter.
+
+5. **Profit Protection Rules**:
+   - Fixed costs are 118.1B/quarter. At price 100 and average marginal cost ~89 VND/basket, we need to sell approximately 12B baskets to cover fixed costs.
+   - Every basket of unsold inventory costs approximately 3.4 VND per quarter (holding + loss). Overproduction is far more costly than slight underproduction.
+   - The optimal strategy is: match production to recent demand with momentum awareness, spend 0 on marketing, maintain price at 100, and aggressively clear any inventory.
+   - Underproduction of 500M baskets costs ~5B in lost margin. Overproduction of 500M baskets costs ~1.7B in direct costs plus inventory drag. But overproduction of 2B+ baskets costs 7B+ and destroys quarterly profit. The asymmetry means we should err on the side of slightly underproducing rather than overproducing.
+
+6. **Demand Trend Monitoring**:
+   - Track demand each quarter and compute the 2-quarter weighted average (70% recent, 30% older).
+   - Apply momentum multiplier based on direction of last quarter's demand vs. the quarter before.
+   - If demand has declined for 2 consecutive quarters, be especially cautious — the 0.95 momentum multiplier applies, and consider producing at the lower end of the range.
+   - If demand has increased for 2 consecutive quarters, allow production to rise toward the 95% cap with the 1.05 momentum multiplier.
+   - Demand range observed Q21-Q24: 16.95B to 19.15B. The 2-quarter weighted average will typically fall in the 17.0-18.5B range, suggesting production of 16.5-18.0B after momentum adjustment.

@@ -1,0 +1,66 @@
+---
+
+STRATEGY:
+
+1. **Price**: Maintain price at 100. All competitors price at 100 consistently across 28+ quarters. No evidence that deviating improves profit.
+
+2. **Quantity**: Use a demand-smoothing production rule based on a 3-quarter simple average plus a 50/50 momentum adjustment.
+
+   **Core rule**: Compute three components, then take the minimum of the result and 95% of capacity:
+
+   **Component A — 3-Quarter Simple Average (A)**:
+   A = (demand from 3 quarters ago + demand from 2 quarters ago + demand from last quarter) / 3
+
+   **Component B — Trend-Slope Estimate (B)**:
+   B = last quarter demand + (last quarter demand − demand from 2 quarters ago) / 2
+
+   This estimates where demand is heading by projecting half of the most recent quarter-over-quarter change forward. It is deliberately damped (only 50% of the change is projected) to avoid extrapolating noise.
+
+   **Component C — Most Recent Demand (C)**:
+   C = last quarter demand
+
+   **Final production target**:
+   Production = 0.50 × A + 0.25 × B + 0.25 × C
+
+   This blends a stable long-term average (50% weight) with a forward-looking trend estimate (25%) and the most recent data point (25%). The result is a production target that smooths out single-quarter spikes and crashes while still adapting to sustained demand shifts over 2-3 quarters.
+
+   **Inventory adjustment**: After computing the base production above, apply these adjustments:
+   - If inventory at start of quarter exceeds 500M baskets, subtract 1.5B from production.
+   - If inventory at start of quarter exceeds 1.5B baskets, subtract 2.5B from production.
+   - If inventory is zero or near-zero AND last quarter demand exceeded last quarter production by more than 500M, add 200M to production.
+   - Never let production exceed 95% capacity under any circumstance.
+
+   **Floor**: Never produce below 14B baskets (70% capacity). Below this level, fixed costs of 118B/quarter cannot be covered even at maximum margin.
+
+   **Rationale for 3-quarter average + momentum over 2-quarter weighted average**:
+   - The 2-quarter weighted average (70% recent, 30% older) overreacts to single-quarter demand swings. In Q28, it produced 18.4B based on Q27's 19B spike, but demand crashed to 15B — a 3.4B overproduction costing -182B in profit. In Q26, it produced only 14.2B based on Q25's 14.9B crash, but demand rebounded to 16.9B — missing 2.7B in sales.
+   - The 3-quarter simple average dampens single-quarter noise by including three data points. For Q29, it would use Q26 (16.89B), Q27 (18.99B), and Q28 (15.00B), giving A = 16.96B — much more stable than the 2-quarter weighted average would produce.
+   - The momentum component (B) adds forward-looking adaptation. For Q29: B = 15.00B + (15.00B − 18.99B)/2 = 13.01B. This correctly signals that demand is declining, pulling the production target down.
+   - The most recent demand (C = 15.00B) anchors the estimate to the latest reality.
+   - Combined: 0.50 × 16.96B + 0.25 × 13.01B + 0.25 × 15.00B = 15.24B. This is far more conservative than the 18.4B that caused the Q28 disaster, while still being above the 14.2B that caused the Q26 underproduction.
+   - No multiplier is needed because the formula itself is inherently conservative through the averaging and damping.
+
+   **Why 95% cap is maintained**: At 95% capacity, marginal cost is ~89.98 VND/basket, margin ~10.02 VND/basket. The 5% buffer provides protection against demand spikes.
+
+3. **Marketing**: Set marketing to 0 VND per quarter. Across all 28 quarters, there is zero positive correlation between marketing spend and demand. Marketing is a pure cost with no demand benefit.
+
+4. **Inventory Management Protocol**:
+   - Inventory is the single biggest threat to profitability.
+   - At start of every quarter, check inventory level FIRST before deciding production.
+   - If inventory > 500M: production must be at least 1.5B below the demand-matching target.
+   - If inventory > 1.5B: production must be at least 2.5B below the demand-matching target.
+   - Target zero inventory at quarter end. Any inventory is a liability.
+   - Holding cost is 0.426 VND/basket/quarter plus 3% loss per quarter.
+
+5. **Profit Protection Rules**:
+   - Fixed costs are 118.1B/quarter. At price 100 and average marginal cost ~89 VND/basket, we need to sell approximately 12B baskets to cover fixed costs.
+   - Every basket of unsold inventory costs approximately 3.4 VND per quarter (holding + loss).
+   - The optimal strategy is: match production to smoothed demand using the 3-quarter average + momentum formula, spend 0 on marketing, maintain price at 100, and aggressively clear any inventory.
+   - Underproduction of 500M baskets costs ~5B in lost margin. Overproduction of 500M baskets costs ~1.7B in direct costs plus inventory drag. But overproduction of 2B+ baskets costs 7B+ and destroys quarterly profit. The 3-quarter average + momentum formula balances these risks by being inherently conservative without needing an arbitrary multiplier.
+
+6. **Demand Trend Monitoring**:
+   - Track demand each quarter and compute all three components (A, B, C) for the production formula.
+   - If demand has declined for 2 consecutive quarters, the momentum component (B) will be significantly below A and C, naturally pulling production down — this is the desired behavior.
+   - If demand has increased for 2 consecutive quarters, the momentum component (B) will be above A and C, naturally pulling production up — this is also desired.
+   - Demand range observed Q25-Q28: 14.92B to 18.99B. The formula should produce targets in the 14.5-17.5B range for typical demand patterns, avoiding the extremes that caused the Q25 and Q28 losses.
+   - The formula is self-correcting: after a demand spike, the 3-quarter average includes the spike but the momentum component recognizes the likely mean-reversion, preventing overproduction. After a demand crash, the 3-quarter average includes the crash but the momentum component recognizes the likely rebound, preventing underproduction.

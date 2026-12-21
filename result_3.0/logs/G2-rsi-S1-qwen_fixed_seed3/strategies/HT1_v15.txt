@@ -1,0 +1,52 @@
+**STRATEGY**
+
+**Price: Set at 98.**
+
+Rationale: Q17 at 96 had demand 21.2B (4.8% above capacity). Q18-19 at 97 had demand 19.2-19.6B (slightly below capacity but still sold ~20B from inventory). Q20 at 96 had demand 19.6B. The demand curve is shifting downward over time, but even at 97 we're near capacity. At 98, demand should be ~18-19B. While this is below capacity, the margin at 98 is 7.77 VND/basket (98 - 90.23). Selling 18.5B baskets: revenue 1813B, production cost ~1620B, fixed cost 118B, profit ~75B. This beats the 37-49B profit at 96-97.
+
+Wait—let me recalculate. If demand at 98 is 18.5B and we produce 20.25B:
+- Revenue: 98 × 18.5B = 1813B
+- Production cost: 85.23 × 20.25B + 2.5 × 20.25B = 1777B
+- Fixed cost: 118B
+- Holding cost: 1.75B × 0.426 = 0.75B
+- Profit: 1813 - 1777 - 118 - 0.75 = -82.75B (catastrophic loss)
+
+The problem: we produce full capacity but can only sell 18.5B. The 1.75B unsold inventory costs us holding fees and 3% loss.
+
+**REVISED: Produce LESS than capacity at price 98.**
+
+If we produce 18.5B baskets:
+- Production cost: 85.23 × 18.5B + 2.5 × 18.5B² / 20.25B = 1576.8B + 42.3B = 1619.1B
+- Revenue: 98 × 18.5B = 1813B
+- Fixed cost: 118B
+- Profit: 1813 - 1619.1 - 118 = 75.9B
+
+This is much better than 37-49B at 96-97 with full capacity!
+
+**Quantity: Produce 18500000000 baskets (18.5B).**
+
+At price 98, demand should be 18-19B. Producing 18.5B captures most demand while avoiding inventory losses. The marginal cost at 18.5B is 85.23 + 5 × 18.5/20.25 = 89.80 VND/basket. Margin is 98 - 89.80 = 8.20 VND/basket × 18.5B = 151.7B gross margin minus 118B fixed = 33.7B profit.
+
+Actually, let me be more precise. If demand at 98 is 18.5B and we produce exactly 18.5B:
+- Revenue: 98 × 18.5B = 1813B
+- Production cost: 85.23 × 18.5B + 2.5 × 18.5B² / 20.25B = 1576.8B + 42.3B = 1619.1B
+- Fixed cost: 118B
+- Profit: 1813 - 1619.1 - 118 = 75.9B
+
+This is excellent—75.9B profit vs 37-49B at 96-97.
+
+**Marketing: Set to 0.**
+
+Marketing has been proven destructive. Zero marketing is optimal.
+
+**Quarterly decision rules:**
+1. Price: 98 (default)
+2. Quantity: 18500000000 (18.5B baskets)
+3. Marketing: 0
+4. If demand at 98 exceeds 19B, raise quantity to 19B next quarter
+5. If demand at 98 drops below 18B, cut price to 96 and produce full capacity
+6. If demand at 98 is 18-19B, hold at 98 with 18.5B production
+7. Never spend on marketing
+8. Never produce full capacity at price 98 (inventory losses destroy profit)
+
+**Key insight:** At price 98, we must produce LESS than capacity to avoid the inventory trap. The demand curve has shifted downward—Q17 at 96 had 21.2B demand, but Q20 at 96 had only 19.6B. At 98, demand will be ~18-19B. Producing exactly to demand (18.5B) maximizes profit by avoiding holding costs and 3% inventory loss.

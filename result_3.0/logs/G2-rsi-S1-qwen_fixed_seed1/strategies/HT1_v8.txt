@@ -1,0 +1,35 @@
+STRATEGY:
+
+**Price:** Set price at 100. All competitors price at 100 consistently. Do not deviate unless demand drops below 14B for two consecutive quarters.
+
+**Quantity:** Produce approximately 16.0B baskets per quarter. Demand has averaged only 17.5B over the last four quarters (16.5B, 20.6B, 16.3B, 16.7B), with a median of ~16.6B. The Q10 spike to 20.6B was an anomaly that immediately reverted. Producing 19B caused massive inventory buildup in Q9 (2.13B) and Q11 (3.35B), destroying profits. Q12 proved that even 16B production was slightly too much (sold 16.25B from 16B produced + 0.25B inventory drawdown). At 16B production, the marginal cost is ~89.2 VND/basket, leaving ~10.8 VND margin per basket sold. The key insight: it is far cheaper to lose 1-2B in potential sales (worth ~10-20B in lost margin) than to overproduce by 3B+ (which costs 270B+ in inventory holding, 3% loss, and wasted production costs).
+
+**Marketing:** Spend approximately 6B VND per quarter. This level has been consistent and effective across all quarters. Marketing does not appear to be the driver of demand volatility — demand swings from 16.3B to 20.6B regardless of marketing levels. Do not exceed 8B under any circumstances.
+
+**Inventory management:** If ending inventory exceeds 500M baskets at quarter start, reduce production by the full inventory amount. Target zero ending inventory every quarter. The cost of holding inventory (0.426 VND/basket/quarter + 3% loss + wasted production cost at ~89 VND/basket) makes any excess inventory extremely destructive to profit.
+
+**Profit optimization logic:** At price 100, production of 16B baskets, and marketing of 6B:
+- Revenue: ~1600B VND (if all produced is sold)
+- Production cost: 85.23 × 16B + 2.5 × 16B × 16B / 20.25B = 1363.7B + 31.6B = 1395.3B VND
+- Fixed cost: 118.1B
+- Marketing: 6B
+- Total costs: ~1519.4B
+- Gross profit: ~80.6B VND before interest and tax
+
+This is positive and sustainable. Compare to Q9 (produced 19B, profit -102B) and Q11 (produced 20.25B, profit -212B) where overproduction destroyed value. Even Q12 (produced 13B) yielded 372B profit because it sold from minimal inventory with low production costs.
+
+**Quarterly decision rules:**
+1. Price = 100 (always, unless demand collapses below 14B for two consecutive quarters)
+2. Quantity = 16.0B, minus any inventory carryover above 500M
+3. Marketing = 6B VND (or 3% of last quarter's revenue, whichever is lower)
+4. If demand exceeds 17.5B for THREE consecutive quarters (not just one), increase production to 17.0B
+5. If demand drops below 15B for two consecutive quarters, reduce production to 14B
+6. NEVER produce above 17B unless demand has exceeded 17B for three consecutive quarters
+7. NEVER produce at full capacity — the risk of demand reverting is too high
+
+**Why lower production is better than higher production:**
+- At 16B production, marginal cost is ~89.2 VND. Margin per basket = 10.8 VND.
+- If demand is 17B and I produce 16B, I lose ~1B × 10.8 = 10.8B in potential margin.
+- If demand is 16B and I produce 19B, I waste 3B × 89.2 = 267.6B in production costs, plus 3% loss (90M baskets × 100 = 9B), plus holding costs. Net loss: ~276B.
+- The asymmetry is enormous: underproduction costs ~11B, overproduction costs ~276B. Always err on the side of underproduction.
+- Q12 proved this: producing only 13B yielded the highest profit (372B) because it avoided all inventory costs.

@@ -1,0 +1,31 @@
+STRATEGY:
+
+PRICE: Set price at 100.00 every quarter. All competitors maintain price 100 and the market price index is stable near 99.99-100.00. There is no price war risk. Do not lower price — the margin loss is not compensated by volume gains given our capacity constraint and the risk of inventory buildup.
+
+QUANTITY: Use a demand-tracking production rule that targets 105% of last quarter's observed demand, capped at 95% of capacity (19,238,000,000 baskets). Each quarter, set production to the MINIMUM of:
+  (a) 105% of last quarter's observed demand, and
+  (b) 95% of capacity (19,238,000,000 baskets).
+
+The rationale for 105% instead of 100%: Across Q25-Q28, the 100% rule underproduced catastrophically in high-demand quarters. Q26 had demand of 21.59B but we produced only 14.8B (using last quarter's sales of 16.4B), leaving 5.5B baskets unserved. Q27 had demand of 18.71B but we produced only 16.09B, leaving 2.62B unserved. Each unserved basket forgoes ~12 VND of margin, meaning Q26 lost ~66B and Q27 lost ~31B in potential profit. Meanwhile, the 5% buffer adds only ~0.9B baskets of production in a typical 18B demand quarter, creating at most ~0.4B in holding costs (0.426 VND/basket) plus 3% loss — a total risk of ~0.8B versus the 31-66B upside. The cost asymmetry is 75:1 in favor of overproduction.
+
+The 105% rule dominates the 100% rule because: (1) it captures significantly more margin during demand spikes (the most common failure mode), (2) the inventory risk from the 5% buffer is minimal given the 95% capacity cap prevents extreme overproduction, (3) demand is volatile (range 14.9B-21.6B over Q25-Q28) and mean-reverting, so a small buffer above last quarter's demand is more robust than exact tracking that systematically underproduces in 3 out of 4 quarters.
+
+Worked examples:
+- If last quarter demand was 14.9B → produce 15.6B (105% of 14.9B, well below cap)
+- If last quarter demand was 18.7B → produce 19.2B (capped at 95% capacity)
+- If last quarter demand was 21.6B → produce 19.2B (capped at 95% capacity, captures maximum upside)
+- If last quarter demand was 16.0B → produce 16.8B (105% of 16.0B, tracks moderate demand)
+
+If starting inventory exceeds 500M baskets, subtract that inventory amount from the production target (since those baskets are already available to sell). If starting inventory exceeds 2B, cap production at 80% capacity (16.2B) to aggressively draw down inventory.
+
+MARKETING: Spend 5,000,000,000 VND per quarter. The evidence is conclusive: Q1 at 5B marketing yielded 18.5B demand. Q13-Q16 at 8B marketing yielded 16.68B, 17.74B, 21.17B, and 19.52B demand respectively — the variation is driven entirely by market conditions, not marketing spend. Q8 at 12B marketing yielded only 16.3B demand, proving that extra marketing cannot reliably boost demand. Saving 3B per quarter on marketing (from 8B to 5B) adds directly to profit with zero demand impact. Never spend more than 8B on marketing regardless of the cap.
+
+ADJUSTMENT RULES:
+- If inventory builds above 1B at end of any quarter, cut production to 85% capacity for the next quarter regardless of the demand-tracking formula.
+- If inventory is zero and demand exceeded production by more than 2B, the 105% rule should already address this — but if demand exceeds 20B, consider producing at full 95% capacity cap.
+- If competitors collectively cut prices below 98, consider matching at 98 with 5B marketing.
+- If competitors maintain price 100, stay at 100 with 5B marketing.
+- Never produce below 75% capacity unless inventory exceeds 3B.
+- Never spend more than 8B on marketing.
+
+KEY PRINCIPLE: The biggest threat to profit is systematic underproduction during demand spikes, which forgoes 31-66B per quarter in margin. The 100% rule failed in 3 out of 4 quarters (Q25-Q28) by underproducing by 1.75B-5.5B baskets. The 105% rule with a 95% capacity cap captures more margin during high-demand quarters while keeping inventory risk minimal — the 5% buffer adds only ~0.4B in holding costs versus the 31-66B upside from serving demand that the 100% rule would miss. With fixed cost of 118B and interest of 10.6B unavoidable, every additional basket sold at ~12 VND margin is pure profit, and the 105% demand-tracking rule captures far more of these margins than the 100% rule ever did.

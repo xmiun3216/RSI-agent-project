@@ -1,0 +1,74 @@
+---
+
+STRATEGY (Version 16):
+
+1. **Price**: Maintain price at 100. All competitors price at 100 consistently across 24+ quarters. No evidence that deviating improves profit.
+
+2. **Quantity**: Use a 2-quarter weighted demand average as the production target. This replaces the 3-quarter average that caused both chronic underproduction (Q22-Q23: 1.4B unmet demand, ~15B lost revenue) and occasional overproduction (Q24: 456M excess inventory).
+
+   **Core formula**:
+   - Compute weighted demand estimate: D_est = 0.70 × last_quarter_demand + 0.30 × two_quarters_ago_demand
+   - Base production = D_est (100% of the estimate, no discount)
+   - Cap at 95% of capacity (19,238,418,806 baskets)
+
+   **Why 70/30 weighting instead of 3-quarter average**:
+   - Q22: 3-quarter average was 16.91B, but actual demand was 18.22B → 1.3B unmet demand, ~13B lost revenue.
+   - Q23: 3-quarter average was 17.66B, but actual demand was 19.15B → 1.49B unmet demand, ~15B lost revenue.
+   - Q24: 3-quarter average was 18.11B, but actual demand was 17.61B → 456M excess inventory.
+   - With 70/30 weighting: Q22 estimate = 0.70×16.95 + 0.30×17.81 = 17.21B (closer to 18.22B than 16.91B was). Q23 estimate = 0.70×18.22 + 0.30×16.95 = 17.87B (closer to 19.15B). Q24 estimate = 0.70×19.15 + 0.30×18.22 = 18.87B (closer to 17.61B than 18.11B was, though still high — but the inventory adjustment below handles this).
+   - The 70/30 weighting adapts faster to demand shifts while still smoothing single-quarter noise.
+
+   **Why 100% instead of 97%**:
+   - The 97% multiplier was designed to prevent overproduction, but it systematically caused underproduction. In Q22-Q23, even the 3-quarter average × 97% was far below actual demand.
+   - At 100%, the 70/30 weighting already provides a conservative estimate when demand is declining (the older quarter pulls the estimate down). When demand is rising, 100% captures more of the upside.
+   - The inventory adjustment rules below provide the safety net against overproduction, making the 97% discount unnecessary.
+
+   **Inventory adjustment**: After computing D_est, apply these adjustments:
+   - If inventory at start of quarter exceeds 200M baskets, subtract 1.0B from production.
+   - If inventory at start of quarter exceeds 500M baskets, subtract 2.0B from production.
+   - If inventory at start of quarter exceeds 1.0B baskets, subtract 3.0B from production.
+   - If inventory is zero or near-zero AND last quarter demand exceeded last quarter production by more than 500M, add 300M to production.
+   - Never let production exceed 95% capacity (19,238,418,806 baskets) under any circumstance.
+
+   **Floor**: Never produce below 14B baskets (69% capacity). Below this level, fixed costs of 118.1B/quarter cannot be covered even at maximum margin.
+
+   **Rationale for demand-matching with faster adaptation**:
+   - Q13: Produced 19.6B, demand 19.93B → near-perfect match, profit 126.6B.
+   - Q16: Produced 16.8B, demand 17.49B → good match, profit 254.4B.
+   - Q20: Produced 17.21B, demand 17.81B → good match, profit 251.9B.
+   - Q22: Produced 16.6B, demand 18.22B → too conservative, profit 114.6B (lost ~13B to unmet demand).
+   - Q23: Produced 17.66B, demand 19.15B → too conservative, profit 104.2B (lost ~15B to unmet demand).
+   - Q24: Produced 18.4B, demand 17.61B → slightly overproduced, profit 66.0B (456M inventory).
+   - The pattern: when production closely matches demand, profit is 100-250B. The 3-quarter average was too slow to adapt, causing both underproduction losses and overproduction losses. The 2-quarter weighted average should reduce both types of error.
+
+3. **Marketing**: Set marketing to 0 VND per quarter. Across all 24 quarters, there is zero positive correlation between marketing spend and demand. Q10-Q24 with 0 marketing produced the best profits. Marketing is a pure cost with no demand benefit.
+
+4. **Inventory Management Protocol**:
+   - Inventory is the single biggest threat to profitability. Q15's -28.6B loss was entirely caused by 2.58B excess inventory.
+   - At start of every quarter, check inventory level FIRST before deciding production.
+   - If inventory > 200M: production must be at least 1.0B below D_est.
+   - If inventory > 500M: production must be at least 2.0B below D_est.
+   - If inventory > 1B: production must be at least 3.0B below D_est.
+   - Target zero inventory at quarter end. Any inventory is a liability.
+   - Holding cost is 0.426 VND/basket/quarter plus 3% loss per quarter. At 500M inventory, that is 213M holding + 15M baskets lost (worth ~1.5B at price 100) = ~1.7B total cost per quarter.
+
+5. **Profit Protection Rules**:
+   - Fixed costs are 118.1B/quarter. At price 100 and average marginal cost ~89 VND/basket, we need to sell approximately 12B baskets to cover fixed costs.
+   - Every basket of unsold inventory costs approximately 3.4 VND per quarter (holding + loss). Overproduction is far more costly than slight underproduction.
+   - The optimal strategy is: match production to recent demand using the 2-quarter weighted average, spend 0 on marketing, maintain price at 100, and aggressively clear any inventory.
+   - Underproduction of 500M baskets costs ~5B in lost revenue. Overproduction of 500M baskets costs ~1.7B in direct costs plus inventory drag. But overproduction of 2B+ baskets costs 7B+ and destroys quarterly profit. The asymmetry means we should err on the side of slightly underproducing rather than overproducing — but the 70/30 weighting and 100% multiplier should reduce the frequency and magnitude of both errors.
+
+6. **Demand Trend Monitoring**:
+   - Track demand each quarter and compute the 2-quarter weighted estimate (70% recent + 30% prior).
+   - If demand has declined for 2 consecutive quarters, be especially cautious — the 70/30 weighting already accounts for this by pulling the estimate toward the lower recent quarter.
+   - If demand has increased for 2 consecutive quarters, the 70/30 weighting naturally rises toward the higher recent quarter, capturing the uptrend.
+   - Demand range observed Q21-Q24: 16.95B to 19.15B. The 2-quarter weighted estimate will typically fall in the 17.0-18.5B range, suggesting production of 17.0-18.5B.
+   - The 95% capacity cap (19.24B) ensures we never overproduce even if demand spikes unexpectedly.
+
+7. **Worked Example for Q25**:
+   - Last quarter (Q24) demand: 17.61B. Two quarters ago (Q23) demand: 19.15B.
+   - D_est = 0.70 × 17.61 + 0.30 × 19.15 = 12.33 + 5.75 = 18.07B.
+   - Inventory at start of Q25: 456M (from Q24). Since inventory > 200M, subtract 1.0B.
+   - Production target = 18.07B - 1.0B = 17.07B.
+   - This is within the 14B floor and well below the 19.24B cap.
+   - If demand in Q25 is ~17.5B, we sell 17.07B + 456M = 17.53B available, nearly matching demand with near-zero ending inventory.

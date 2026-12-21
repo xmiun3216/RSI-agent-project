@@ -1,0 +1,62 @@
+STRATEGY:
+
+1. **Price**: Maintain price at 100. All competitors price at 100 consistently across 20+ quarters. No evidence that deviating improves profit.
+
+2. **Quantity**: Use a demand-matching production rule with recency weighting and momentum awareness.
+
+   **Core rule**: Compute a weighted demand estimate:
+   - Weighted demand = 0.6 × (last quarter's demand) + 0.4 × (second-to-last quarter's demand)
+   - Base production = Weighted demand × 0.97
+   - Cap at 95% of capacity (19,238,418,806 baskets)
+
+   **Why 2-quarter weighted instead of 3-quarter average**:
+   - The 3-quarter average includes stale data. In Q19, the 3-quarter average of Q16-Q18 (17.49, 16.37, 18.82) = 17.56B, but actual Q19 demand was only 15.98B. The spike in Q18 inflated the average and led to overproduction of 18.24B, creating 1.76B inventory and a -66.6B loss.
+   - A 2-quarter weighted average using Q17 (16.37B) and Q18 (18.82B) = 0.6×18.82 + 0.4×16.37 = 17.86B, ×0.97 = 17.32B. Still too high for Q19's actual 15.98B, but much better than 18.24B.
+   - The 60/40 weighting toward the most recent quarter adapts faster to trend changes while still smoothing single-quarter noise.
+
+   **Demand momentum rule** (critical addition):
+   - If last quarter's demand declined compared to the quarter before it, cap production at last quarter's demand (not the weighted average). This prevents the pattern where a demand spike inflates the average and causes overproduction when demand drops again.
+   - Example: If Q18 demand = 18.82B and Q19 demand = 15.98B (declined), then Q20 production is capped at 15.98B × 0.97 = 15.50B, regardless of what the weighted average says.
+   - If last quarter's demand increased or stayed flat, use the weighted average × 0.97 as normal.
+
+   **Inventory adjustment**:
+   - If inventory at start of quarter exceeds 500M baskets, subtract 1.5B from production.
+   - If inventory at start of quarter exceeds 1.5B baskets, subtract 2.5B from production.
+   - If inventory is zero or near-zero AND last quarter demand exceeded last quarter production, add 300M to production.
+   - Never let production exceed 95% capacity under any circumstance.
+
+   **Floor**: Never produce below 14B baskets (69% capacity). Below this level, fixed costs of 118B/quarter cannot be covered even at maximum margin.
+
+   **Rationale for demand-matching over fixed-percentage**:
+   - Q13: Produced 19.6B, demand 19.93B → near-perfect match, profit 126.6B.
+   - Q14: Produced 20.05B, demand 18.48B → 1.57B excess, profit crashed to 17.3B.
+   - Q15: Produced 19.5B, demand 17.27B → 2.58B cumulative inventory, profit -28.6B.
+   - Q16: Produced 16.8B, demand 17.49B → good match, profit 254.4B.
+   - Q17: Produced 17B, demand 16.37B → slight overproduction, profit 97.9B.
+   - Q18: Produced 17B, demand 18.82B → underproduction, profit 181.3B.
+   - Q19: Produced 18.24B, demand 15.98B → massive overproduction, profit -66.6B.
+   - Q20: Produced 15.5B, demand 17.81B → underproduction, profit 251.9B.
+   - The pattern is clear: when production matches demand, profit is 120-250B. When production exceeds demand by even 1B, profit collapses. The asymmetry means we should err on the side of slightly underproducing.
+
+3. **Marketing**: Set marketing to 0 VND per quarter. Across all 20 quarters, there is zero positive correlation between marketing spend and demand. Marketing is a pure cost with no demand benefit.
+
+4. **Inventory Management Protocol**:
+   - Inventory is the single biggest threat to profitability. Q19's -66.6B loss was caused by 1.76B excess inventory.
+   - At start of every quarter, check inventory level FIRST before deciding production.
+   - If inventory > 500M: production must be at least 1.5B below the demand-matching target.
+   - If inventory > 1.5B: production must be at least 2.5B below the demand-matching target.
+   - Target zero inventory at quarter end. Any inventory is a liability.
+   - Holding cost is 0.426 VND/basket/quarter plus 3% loss per quarter. At 1B inventory, that is 426M holding + 30M baskets lost (worth ~3B at price 100) = ~3.4B total cost per quarter.
+
+5. **Profit Protection Rules**:
+   - Fixed costs are 118.1B/quarter. At price 100 and average marginal cost ~89 VND/basket, we need to sell approximately 12B baskets to cover fixed costs.
+   - Every basket of unsold inventory costs approximately 3.4 VND per quarter (holding + loss). Overproduction is far more costly than slight underproduction.
+   - The optimal strategy is: match production to recent demand with recency weighting, spend 0 on marketing, maintain price at 100, and aggressively clear any inventory.
+   - Underproduction of 500M baskets costs ~5B in lost revenue. Overproduction of 500M baskets costs ~1.7B in direct costs plus inventory drag. But overproduction of 2B+ baskets costs 7B+ and destroys quarterly profit. The asymmetry means we should err on the side of slightly underproducing rather than overproducing.
+
+6. **Demand Trend Monitoring and Momentum**:
+   - Track demand each quarter and compute the 2-quarter weighted average (60% recent, 40% older).
+   - **Declining demand rule**: If the most recent quarter's demand is lower than the prior quarter's demand, use the most recent quarter's demand × 0.97 as the production target (ignore the weighted average). This prevents demand spikes from inflating the average and causing overproduction when demand drops.
+   - **Rising or stable demand rule**: If the most recent quarter's demand is equal to or higher than the prior quarter's, use the weighted average × 0.97 as the production target.
+   - Demand range observed Q14-Q20: 15.98B to 18.82B. The weighted average will typically fall in the 16.5-18.0B range, suggesting production of 16.0-17.5B at 97% of the estimate.
+   - The momentum rule specifically addresses the Q19 failure: Q18 demand spiked to 18.82B, inflating the 3-quarter average. With the momentum rule, Q19 would have seen declining demand (16.37→18.82 is rising, so weighted average would be used: 0.6×18.82 + 0.4×16.37 = 17.86B × 0.97 = 17.32B). This is still higher than actual Q19 demand of 15.98B, but the 97% factor and the inventory adjustment would help. The key improvement is that after Q19's low demand of 15.98B, Q20 would use 15.98B × 0.97 = 15.50B (since demand declined from 18.82 to 15.98), which matches what we actually did in Q20 and produced the best profit of 251.9B.

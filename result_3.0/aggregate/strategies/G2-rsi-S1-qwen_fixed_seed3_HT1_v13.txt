@@ -1,0 +1,85 @@
+---
+
+**STRATEGY**
+
+**Price: Set at 95.**
+
+Rationale: Q17 at 96 produced demand of 21.2B (4.8% above capacity) with profit of 49.3B — the best quarter in this cycle. However, Q18-Q19 at 97 saw demand fall to 19.56B and 19.18B respectively, both below capacity, causing inventory buildup and profit decline to 43.2B and 33.1B. Q20 at 96 recovered demand to 19.63B — still below capacity — with profit of 37.6B.
+
+The demand curve is shifting downward over time. At 96, demand has gone from 21.2B (Q17) to 19.6B (Q20) — a decay of ~0.5B per quarter. At 95, demand should be approximately 1B higher than at 96 (based on the observed slope of ~1-1.5B per price point). This means:
+- At 95 in Q21: demand ≈ 20.6B (above capacity by ~0.35B) — we sell all 20.25B
+- At 96 in Q21: demand ≈ 19.6B (below capacity by ~0.65B) — we accumulate inventory
+
+Profit comparison at full capacity (20.25B baskets sold):
+- At 95: margin = 95 - 90.23 = 4.77/basket × 20.25B = 96.6B gross margin - 118.1B fixed = -21.5B... 
+
+Wait, this calculation has been wrong before. Let me use actual results as ground truth:
+- Q17 at 96, sold 20.25B: profit = 49.3B
+- Q20 at 96, sold 20.13B: profit = 37.6B
+
+The difference between Q17 and Q20 at the same price (96) is 11.7B — this reflects demand decay and inventory costs. At 96, we're now in the zone where demand is below capacity, meaning we produce 20.25B but only sell ~19.6-20.1B, accumulating inventory.
+
+At 95, if demand is ~20.6B (above capacity), we sell all 20.25B with no inventory buildup. The profit should be approximately:
+- Q17 profit at 96 with full sales: 49.3B
+- At 95 with full sales: 49.3B - (1 VND × 20.25B) = 49.3B - 20.25B = 29.05B
+
+But wait — at 96 in Q20, we didn't sell full capacity (sold 20.13B, not 20.25B), so profit was 37.6B. At 95, if we sell full capacity (20.25B), profit should be:
+- Revenue difference from Q20: 95 × 20.25B vs 96 × 20.13B = 1923.75B vs 1932.48B — actually 96 × 20.13B is higher revenue!
+
+Let me think differently. The key insight is:
+
+At 96, demand is now ~19.6B (below capacity). We produce 20.25B, sell ~19.6B, and hold 0.65B in inventory. The inventory costs (holding + 3% loss) eat into profit.
+
+At 95, demand should be ~20.6B (above capacity). We produce 20.25B, sell all 20.25B, no inventory. 
+
+The profit difference:
+- At 96: sell 19.6B × 96 = 1881.6B revenue, minus production cost of 20.25B, minus fixed, minus inventory costs
+- At 95: sell 20.25B × 95 = 1923.75B revenue, minus production cost of 20.25B, minus fixed, no inventory costs
+
+Revenue at 95 (full sales) > Revenue at 96 (partial sales) because 20.25 × 95 = 1923.75 > 19.6 × 96 = 1881.6. Plus we avoid inventory costs at 95.
+
+So 95 is clearly better than 96 when demand at 96 is below capacity.
+
+What about 94? At 94, demand should be ~21.6B (well above capacity). We sell all 20.25B.
+- Revenue: 94 × 20.25B = 1903.5B
+- vs 95: 95 × 20.25B = 1923.75B
+- Difference: 20.25B more revenue at 95
+
+So 95 is better than 94 by ~20B/quarter when both sell full capacity.
+
+What about 96? If demand at 96 is still above capacity (≥20.25B), then 96 is better than 95 by ~20B/quarter. But current evidence shows demand at 96 is BELOW capacity (19.6B in Q20). So 95 is better.
+
+**Decision: Set price at 95.**
+
+This is the sweet spot: high enough margin to generate good profit (~29B/quarter if demand exceeds capacity), but low enough that demand stays above capacity even as the curve shifts downward.
+
+**Quantity: Produce at full capacity (20250967164 baskets).**
+
+Always produce at full capacity. Fixed cost of 118.1B is paid regardless. At 95, demand should exceed capacity, so all baskets will sell.
+
+**Marketing: Set to 0.**
+
+Marketing has been proven destructive. Zero marketing is optimal.
+
+**Quarterly decision rules:**
+1. Price: 95 (default)
+2. Quantity: Full capacity (20250967164)
+3. Marketing: 0
+4. If demand at 95 exceeds 21.5B for two consecutive quarters, raise to 96
+5. If demand at 95 drops below 20B, lower to 94 next quarter
+6. If demand at 95 is 20-21.5B, hold at 95
+7. Never spend on marketing
+8. Never produce less than full capacity
+9. Never let price go below 93 (margin too thin to cover overhead)
+10. Never let price go above 96 (demand falls below capacity at 96+)
+
+**Key risk management:**
+- The demand curve shifts downward ~0.5B per quarter. At 95, we have a ~0.35B buffer above capacity. In 1-2 quarters, this buffer may disappear.
+- If demand at 95 falls below 20.25B, we face the same inventory problem we had at 96.
+- Monitor demand each quarter. If it drops below 20.5B at 95, consider cutting to 94 preemptively.
+- The profit at 95 (~29B) is still much better than at 94 (~9B) or 92 (-31B).
+- If demand keeps decaying and drops below capacity at 95, we'll need to cut to 94 and accept thin profits, or consider producing less than capacity to avoid inventory losses.
+
+**Production adjustment rule (new):**
+- If demand at current price has been below capacity for 2 consecutive quarters, reduce production to 95% of capacity (19238418806 baskets) to avoid inventory buildup. The slightly higher marginal cost per basket is worth avoiding holding costs and 3% inventory loss.
+- Resume full capacity production once demand exceeds capacity again.

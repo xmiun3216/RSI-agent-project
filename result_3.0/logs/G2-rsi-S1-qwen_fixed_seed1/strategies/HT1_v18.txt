@@ -1,0 +1,55 @@
+---
+
+**STRATEGY (Version 16):**
+
+**Price:** Set price at 100. All competitors price at 100 consistently across all observed quarters. There is no evidence that deviating from 100 helps. Maintain 100 unless the market price index drops below 95 for two consecutive quarters.
+
+**Quantity — Fixed 17B Every Quarter:**
+Produce exactly 17,000,000,000 baskets every quarter, regardless of last quarter's demand.
+
+Rationale: The demand-responsive formula (Version 13) systematically oscillates between undershooting (losing 100-274B in unmet demand revenue) and overshooting (creating 1.6-1.8B in inventory that destroys profit). The pattern is:
+- Q21: produced 14.1B, demand 18.59B → undershot by 4.5B, lost ~450B revenue, profit 237B
+- Q22: produced 18.0B, demand 16.08B → overshot by 1.9B, created 1.6B inventory, profit -57.9B
+- Q23: produced 16.5B, demand 17.52B → undershot by 1.0B, lost ~100B revenue, profit 244B
+- Q24: produced 17.5B, demand 18.14B → undershot by 0.6B, lost ~60B revenue, profit 98.5B
+
+The reactive formula cannot predict which direction demand will move next quarter. Every time it produces at last quarter's demand, it is wrong by 1-4B in one direction or the other. The result is alternating quarters of lost revenue (undershooting) and catastrophic inventory losses (overshooting).
+
+A fixed 17B production eliminates this oscillation:
+- When demand is 14-16B: slight overshoot of 0-1B, manageable inventory cost (~426M holding + 30M lost baskets × 87 VND ≈ 3B total loss per quarter at 1B excess)
+- When demand is 17-18B: near-perfect match, zero inventory, full revenue capture
+- When demand is 18-19B: slight undershoot of 1-2B, lost revenue but no inventory penalty
+
+Expected profit calculation at 17B production:
+- Revenue: 17B × 100 = 1,700B VND
+- Production cost: 85.23 × 17B + (5.00/2) × 17B² / 20.25B ≈ 1,449B + 35.7B ≈ 1,485B VND
+- Fixed cost: 118.1B
+- Marketing: 4B
+- Total costs: ~1,607B
+- Gross profit: ~93B VND before interest and tax
+
+This is lower peak profit than Q23's 244B (which benefited from undershooting a demand spike), but it eliminates the -57.9B and -23B quarters that drag down the average. The fixed approach produces consistent 80-100B profit every quarter instead of oscillating between +240B and -58B.
+
+**Inventory management:**
+- If ending inventory from last quarter exceeds 500M, reduce this quarter's production by the full carryover amount (produce 17B minus carryover).
+- If ending inventory is 500M or less, produce the full 17B.
+- Never let inventory exceed 1B. If projected inventory would exceed 1B, reduce production to last quarter's demand level.
+
+**Marketing:** Spend 4B VND per quarter.
+
+Rationale: Across all tested versions, marketing levels from 4B to 15B have never produced a better grade than 6B, and reducing to 4B saves 2B per quarter with no evidence that 6B generates meaningfully more demand than 4B. Competitor marketing is modest (BCC 5.58B, BTS 2.24B, others under 1B), suggesting marketing has limited impact on demand in this market.
+
+**Quarterly decision procedure:**
+1. Check inventory carryover from last quarter.
+2. If carryover > 500M: produce 17B minus carryover (floor at 14B).
+3. If carryover ≤ 500M: produce 17B.
+4. Set marketing = 4B (or 3% of last quarter's revenue, whichever is lower).
+5. Set price = 100.
+
+**Key principles:**
+- Demand oscillates unpredictably between 14B and 19B with no reliable pattern to exploit. The reactive formula tries to chase demand but always arrives late, creating either lost revenue or costly inventory.
+- A fixed 17B production is the mean of the observed demand range (14-19B, average ~17B). It accepts small losses from occasional undershoot or overshoot in exchange for eliminating the catastrophic quarters that destroy the average.
+- The 17B target is 84% of capacity (20.25B), leaving room for inventory clearance if needed.
+- Consistency beats optimization. A steady ~90-100B profit per quarter is better than oscillating between +240B and -58B.
+- Never let inventory exceed 1B. The cost of holding inventory (0.426 VND/basket + 3% loss) is far worse than the lost revenue from slight undershoot.
+- Marketing is a weak lever in this market. Save money by spending 4B instead of 6B.

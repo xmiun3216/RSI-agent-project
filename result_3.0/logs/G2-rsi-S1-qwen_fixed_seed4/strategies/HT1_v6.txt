@@ -1,0 +1,48 @@
+STRATEGY:
+
+**Price:** Set price at 100. All competitors price at 100 and the market index is 100. There is no evidence that deviating from 100 increases profit. Maintain 100 unless competitors shift their pricing.
+
+**Quantity:** Produce exactly last quarter's observed demand (rounded to nearest 100M). Rationale:
+- Q5: produced 20.25B, demand was 17.85B → 2.4B excess → 1.77B inventory → massive holding costs and 3% spoilage
+- Q6: produced 19.8B, demand was 21.2B → 1.4B unmet demand → lost revenue opportunity
+- Q7: produced 20.25B, demand was 18.4B → 1.85B excess → 1.6B inventory
+- Q8: produced 18.5B, demand was 18.2B → 0.3B excess → 1.4B inventory (carried from Q7)
+
+The pattern is clear: demand oscillates between 17.8B and 21.2B with high variance. Producing at a fixed % of capacity (97% or 100%) systematically creates either excess inventory or unmet demand. Instead, use last quarter's demand as the best predictor of this quarter's demand. This adapts dynamically:
+- If Q8 demand was 18.2B, produce 18.2B in Q9
+- If Q9 demand turns out to be 20B, produce 20B in Q10
+- This naturally avoids inventory buildup while capturing demand growth
+
+Exception: if inventory exists at quarter start, reduce production by the inventory amount to work it down. Specifically: production = last quarter's demand - current inventory (floor at 0). This clears inventory in one quarter rather than letting it accumulate.
+
+**Marketing:** Spend 25,000,000,000 VND per quarter. Rationale from observed data:
+- Q4: 56.3B marketing → 20.9B demand
+- Q5: 58.5B marketing → 17.85B demand (WORSE than Q4 with less spend!)
+- Q6: 45B marketing → 21.2B demand
+- Q7: 45B marketing → 18.4B demand
+- Q8: 30B marketing → 18.2B demand
+
+Key observations:
+1. Marketing above 45B is clearly wasteful (Q5 disaster: -106B profit)
+2. Q8 at 30B marketing yielded 18.2B demand — nearly identical to Q7's 18.4B at 45B marketing. The 15B marketing cut saved 15B VND with only 0.2B demand loss (worth ~2B at margin). Net savings: ~13B VND.
+3. The relationship between marketing and demand appears to have a floor around 17-18B regardless of spend level in the 30-45B range. The variance is stochastic, not marketing-driven.
+4. At 25B marketing, if demand holds at 17-18B (likely given Q8 evidence), we save 5B more vs Q8's 30B with minimal demand impact.
+5. Marketing at 25B is ~1.4% of revenue, well within the 3% cap, leaving room to increase if needed.
+
+**Quarterly adjustment rules:**
+1. Production = last quarter's demand - current inventory (floor at 0, ceiling at capacity K).
+2. If demand exceeds production by more than 1B baskets AND inventory is 0, increase production by 500M next quarter.
+3. If inventory builds above 500M baskets, reduce production by 1B next quarter to clear it.
+4. If profit per quarter drops below 50B for two consecutive quarters, reduce marketing by 3B and reassess.
+5. If demand drops below 16B for two consecutive quarters, increase marketing to 35B.
+6. If competitors increase marketing significantly (above 10B for any major firm), consider matching up to 35B but not beyond.
+7. Always check marketing cap (3% of last quarter's revenue) before setting marketing budget.
+8. If demand exceeds 20B (near or above capacity), consider price increase to 101 to ration demand and improve per-unit margin.
+
+**Key principles:**
+- NEVER let inventory exceed 500M baskets. Holding cost (0.426 VND/basket) plus 3% spoilage per quarter erodes profit significantly. At 1.6B inventory, that's 684M holding + 48M spoiled baskets per quarter.
+- Marketing is NOT the primary demand lever at levels above 25B. Demand appears stochastic with a floor of ~17-18B. Spend the minimum needed to maintain demand above 17B.
+- Fixed costs (118B) and interest (10.6B) are sunk — focus on maximizing contribution margin times volume sold minus marketing.
+- Target: sell 17-19B baskets per quarter at 100 price with ~12-15 VND margin = ~200-285B gross margin minus 118B fixed minus 25B marketing minus holding costs = ~60-140B pre-tax profit per quarter.
+- The demand-matching production rule is superior to fixed-capacity rules because demand variance (±2B) is larger than the benefit of producing at exactly 97% capacity.
+- Every 1B VND saved on marketing is 1B VND of pure profit (since marginal marketing ROI at 25-30B is near zero or negative).

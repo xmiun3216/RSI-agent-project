@@ -1,0 +1,31 @@
+STRATEGY:
+
+1. **Price**: Maintain 100. All competitors price at 100 consistently. No evidence deviation helps.
+
+2. **Quantity**: Demand-matching with recency-weighted 2-quarter average and hard ceiling.
+
+   **Base demand estimate**: 0.6 × last quarter demand + 0.4 × second-to-last quarter demand. This weights the most recent quarter more heavily to react faster to demand shifts.
+
+   **Production rule**: Produce the minimum of:
+   - Base demand estimate × 0.97
+   - 17,500,000,000 (hard ceiling when inventory is zero)
+   - 95% of capacity (19,238,418,806)
+
+   **Hard ceiling rationale**: Demand in Q17-Q20 was 16.37B, 18.82B, 15.98B, 17.81B. The 18.82B spike was an outlier. Capping at 17.5B prevents the catastrophic overproduction that caused Q19's -66.6B loss. When demand genuinely sustains above 17.5B for two consecutive quarters, the 2-quarter average will rise and the 0.97 multiplier will push production toward the ceiling — but only after confirmation.
+
+   **Inventory adjustment**:
+   - If inventory > 500M: subtract 1.5B from production target.
+   - If inventory > 1.5B: subtract 2.5B from production target.
+   - If inventory is zero AND last quarter demand exceeded last quarter production by >500M: add 300M.
+
+   **Floor**: Never produce below 14B (70% capacity) to cover fixed costs.
+
+   **Why 2-quarter weighted average instead of 3-quarter**: The 3-quarter average includes stale data. Q19 used Q16-Q18 average (17.49+16.37+18.82)/3 = 17.56B, producing 18.2B. But Q19 demand was only 15.98B. A 2-quarter weighted average using Q17-Q18 would be 0.6×18.82 + 0.4×16.37 = 17.82B × 0.97 = 17.29B — still too high, but the 17.5B hard ceiling caps it. The combination of recency weighting and the ceiling prevents both overproduction and underproduction.
+
+3. **Marketing**: 0 VND. Zero positive correlation with demand across 20 quarters. Pure cost.
+
+4. **Inventory Management**: Inventory is the biggest profit destroyer. Target zero ending inventory every quarter. Any inventory above 500M triggers aggressive production cuts. Holding cost is 0.426 VND/basket plus 3% loss per quarter.
+
+5. **Profit Protection**: Fixed costs 118.1B/quarter require ~12B baskets sold at ~10 VND margin to break even. Underproduction of 500M costs ~5B lost revenue. Overproduction of 500M costs ~1.7B plus inventory drag. Overproduction of 1.5B+ costs 7B+ and can cause losses. Err on the side of underproduction.
+
+6. **Demand Trend Monitoring**: Track demand each quarter. If demand has declined for 2 consecutive quarters, produce at the lower end. If demand has increased for 2 consecutive quarters, allow production toward the 17.5B ceiling. The 17.5B ceiling can be raised to 18.5B only if the 2-quarter weighted average exceeds 18.5B (meaning two consecutive quarters above 18.5B demand).

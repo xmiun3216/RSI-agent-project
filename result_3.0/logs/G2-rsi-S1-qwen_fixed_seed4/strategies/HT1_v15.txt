@@ -1,0 +1,40 @@
+STRATEGY:
+
+**Price:** Set price at 100. All competitors price at 100 and the market index is 100. There is no evidence that deviating from 100 increases profit. Maintain 100 unless competitors shift their pricing.
+
+**Quantity:** Produce exactly 17,500,000,000 baskets per quarter. Rationale:
+- Demand across Q16-Q20 ranged from 14B to 21.5B with high volatility (standard deviation ~3B).
+- Demand-matching produced catastrophic inventory when demand dropped (Q18: -62.5B, Q20: -136.9B).
+- Fixed 17.5B production eliminates inventory risk entirely while capturing the median demand level.
+- At 17.5B production, marginal cost is ~89.56 VND, leaving ~10.44 VND margin per basket.
+- Expected profit: 17.5B × 10.44 = 182.7B gross margin - 118B fixed - 35B marketing = ~29.7B operating profit per quarter.
+- This is lower than peak quarters (Q17: 438B, Q19: 204.8B) but eliminates the catastrophic losses (-62.5B, -136.9B) that drag down the average.
+- Version 12 tried 17B fixed and scored 10.8B worse than version 6, but that was with 25B marketing. At 35B marketing, demand should stabilize closer to 17-18B, making 17.5B production a better match.
+
+**Marketing:** Spend 35,000,000,000 VND per quarter. Rationale:
+- Q16 at 25B marketing → 14B demand (disaster).
+- Q17 at 43.6B marketing → 21.5B demand (excellent).
+- Q18 at 41.5B marketing → 18.5B demand (decent).
+- Q19 at 56.2B marketing → 19.88B demand (strong).
+- Q20 at 60.5B marketing → 17.26B demand (weak despite high spend).
+- Pattern suggests marketing has diminishing returns above 40B. Q20 at 60.5B got only 17.26B demand—worse than Q18 at 41.5B.
+- 35B marketing is ~2% of revenue, well within the 3% cap, and should sustain demand at 17-18B based on Q16-Q18 evidence.
+- At 35B marketing with 17.5B production, we avoid the marketing waste of Q20 (60.5B for only 17.26B demand) while maintaining sufficient demand to match production.
+
+**Quarterly adjustment rules:**
+1. Production is fixed at 17.5B every quarter. Do not adjust based on last quarter's demand.
+2. If demand drops below 15B for two consecutive quarters, reduce marketing to 30B and reassess.
+3. If demand exceeds 19B for two consecutive quarters, increase marketing to 40B and consider price increase to 101.
+4. If profit per quarter drops below 20B for two consecutive quarters, reduce marketing by 5B.
+5. If competitors increase marketing significantly (above 10B for any major firm), consider matching up to 40B but not beyond.
+6. Always check marketing cap (3% of last quarter's revenue) before setting marketing budget.
+7. If inventory exists at quarter start (should be zero), reduce production by the inventory amount next quarter.
+
+**Key principles:**
+- NEVER produce more than 17.5B baskets per quarter. Inventory carrying cost (0.426 VND/basket) plus 3% spoilage per quarter erodes profit significantly. At 2B inventory, that's 852M holding + 60M spoiled baskets per quarter.
+- Marketing at 35B is the sweet spot: high enough to sustain demand at 17-18B, low enough to avoid the waste seen at 56-60B in Q19-Q20.
+- Fixed costs (118B) and interest (10.6B) are sunk — focus on maximizing contribution margin times volume sold minus marketing.
+- Target: sell 17-18B baskets per quarter at 100 price with ~10.44 VND margin = ~177-188B gross margin minus 118B fixed minus 35B marketing = ~24-35B pre-tax profit per quarter.
+- Fixed production is superior to demand-matching because demand variance (±3B) is larger than the benefit of producing at exactly last quarter's demand. The catastrophic losses from inventory buildup (-62.5B, -136.9B) outweigh the peak profits from capturing high demand (438B, 204.8B).
+- Every 1B VND saved on marketing above 35B is 1B VND of pure profit (since marginal marketing ROI at 35-60B is near zero or negative based on Q20 evidence).
+- The strategy accepts lower peak profits in exchange for eliminating catastrophic losses, improving the average profit per quarter.

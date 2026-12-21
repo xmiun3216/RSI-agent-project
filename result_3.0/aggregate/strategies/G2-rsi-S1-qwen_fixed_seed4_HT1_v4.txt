@@ -1,0 +1,32 @@
+STRATEGY:
+
+**Price:** Set price at 100. All competitors price at 100 and the market index is 100. There is no evidence that deviating from 100 increases profit — demand appears driven primarily by marketing, not price differentiation. Maintain 100 unless competitors shift their pricing.
+
+**Quantity:** Produce at 99% of capacity (approximately 20,048,457,492 baskets). Rationale: Across Q5-Q8, demand exceeded production in 3 of 4 quarters (Q5: +1.4B, Q6: +1.6B, Q8: +0.1B). Only Q7 had demand below production. At 99% capacity, marginal cost is ~89.73 VND, still well below price of 100, yielding ~10.27 VND margin per basket. The risk of excess inventory is mitigated by the fact that demand has consistently been near or above capacity. Do NOT produce at 100% capacity — the marginal cost at full capacity (90.23) plus inventory risk makes 99% the optimal utilization target.
+
+**Marketing:** Spend approximately 35,000,000,000 VND per quarter. Rationale from observed data across all quarters:
+- Q4: 56.3B marketing → 20.9B demand (excellent)
+- Q5: 58.5B marketing → 17.85B demand (disaster, -106B profit)
+- Q6: 45B marketing → 21.2B demand (excellent, 252B profit)
+- Q7: 45B marketing → 18.4B demand (poor, -76B profit)
+- Q8: 30B marketing → 18.2B demand (good, 97B profit)
+
+The data shows extreme variability in demand at the same marketing levels (45B yielded both 21.2B and 18.4B demand). This suggests demand is stochastic and marketing has diminishing/negative returns above ~40B. Version 2's success in Q1-Q4 used 35B marketing and achieved the best grade (83.9B avg profit). At 35B spend, estimated demand is ~18-20B, which aligns well with 99% capacity production. This level keeps marketing at ~1.8% of revenue (within the 3% cap) while avoiding the diminishing returns observed at 45B+.
+
+The marginal profit calculation: at 35B marketing, each additional 1B VND of marketing generates ~0.3-0.5B additional demand at ~10 VND margin = 3-5B revenue, yielding modest returns. Above 40B, returns are highly variable and often negative.
+
+**Quarterly adjustment rules:**
+1. If demand exceeds production by more than 500M baskets, increase production by 1% next quarter (up to 99.5% capacity max).
+2. If inventory builds above 500M baskets, reduce production to match prior quarter's sales.
+3. If profit per quarter drops below 50B for two consecutive quarters, reduce marketing by 5B and reassess.
+4. If competitors increase marketing significantly (above 60B), consider matching up to 40B but not beyond.
+5. Always check marketing cap (3% of last quarter's revenue) before setting marketing budget.
+6. If demand drops below 16B at 35B marketing, increase marketing to 40B next quarter.
+
+**Key principles:**
+- Never let inventory exceed 500M baskets (holding cost + 3% spoilage erodes profit).
+- Marketing is the primary demand lever; price is fixed at market level.
+- Fixed costs (118B) and interest (10.6B) are sunk — focus on maximizing contribution margin (price minus marginal cost) times volume sold.
+- Target: sell 19-20B baskets per quarter at 100 price with ~10 VND margin = ~195B gross margin minus 118B fixed minus 35B marketing minus 10.6B interest = ~31B pre-tax profit per quarter.
+- Marketing ROI is highly variable quarter-to-quarter; do not overreact to a single quarter's results. Use 2-quarter averages to assess whether marketing level is appropriate.
+- The 35B marketing level is the proven sweet spot from version 2's superior performance in Q1-Q4. Do not increase above 40B without strong evidence of positive marginal returns.

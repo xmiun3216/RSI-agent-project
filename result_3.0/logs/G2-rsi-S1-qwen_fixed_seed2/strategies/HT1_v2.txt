@@ -1,0 +1,31 @@
+STRATEGY:
+
+PRODUCTION:
+- Do NOT produce at full capacity. Instead, estimate expected demand for the quarter and produce only that amount (or slightly less to avoid inventory buildup).
+- Use the following heuristic: if previous quarter's demand was below capacity, produce at that demand level. If demand was above capacity, produce at capacity.
+- Specifically, target production = min(capacity, estimated_demand). Estimated demand can be approximated as the average of the last 2-3 quarters' demand figures, adjusted downward if marketing is reduced.
+- Never let inventory grow beyond 10% of quarterly production. If inventory is already high, reduce production below demand to draw it down.
+
+MARKETING:
+- Do NOT spend the maximum allowed (3% of revenue). Instead, spend approximately 1.0-1.5% of last quarter's revenue on marketing.
+- Rationale: Q2 showed that 56.7B marketing (about 2.7% of revenue) yielded 21B demand and positive profit. Q3 showed 64.2B marketing yielded only 16.5B demand and massive losses. The marginal return on marketing is clearly diminishing and unpredictable. A moderate spend of ~15-25B VND should be sufficient to maintain demand without destroying margins.
+- If demand drops significantly after reducing marketing, gradually increase back up, but never exceed 2% of revenue.
+
+PRICING:
+- Keep price at 100 (matching market). There is no evidence that deviating from market price helps, and all competitors are at 100.
+- Only consider a small price reduction (98-99) if demand is very weak and inventory is building.
+
+INVENTORY MANAGEMENT:
+- Holding cost is 0.426 VND per basket per quarter plus 3% loss. With billions of baskets in inventory, this adds up quickly.
+- If inventory exceeds 2B baskets at the start of a quarter, reduce production by at least 2B baskets below demand to draw down inventory.
+- Target: end each quarter with inventory below 1B baskets.
+
+PROFITABILITY CHECK:
+- Each quarter, estimate: Revenue = price × expected_sales. Costs = production_cost + fixed_cost (118B) + marketing + holding_cost.
+- If projected profit is negative, reduce marketing further and/or reduce production to minimize losses.
+- The key insight: with fixed costs of 118B and marginal cost of ~85-90 VND per basket, we need to sell roughly 12-14B baskets at price 100 just to break even on variable costs + fixed costs (before marketing). Marketing must be kept low enough that the margin per basket (price - marginal cost) minus marketing-per-basket exceeds zero.
+
+DECISION RULES SUMMARY:
+1. Price: 100 (or 98-99 only if demand is very weak)
+2. Quantity: min(capacity, estimated_demand) - adjust down if inventory is high
+3. Marketing: 1.0-1.5% of last quarter's revenue (approximately 15-25B VND range), never exceed 2%

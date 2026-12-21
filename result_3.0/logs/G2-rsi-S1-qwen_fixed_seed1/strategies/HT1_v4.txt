@@ -1,0 +1,39 @@
+---
+
+**STRATEGY:**
+
+**Price:** Set price at 100. All competitors price at 100 consistently across all observed quarters. There is no evidence that deviating helps. Maintain 100 unless demand drops below 16B for two consecutive quarters despite moderate marketing.
+
+**Quantity:** Produce approximately 18.5B baskets per quarter. Rationale: Q8 demand was 18.97B but we only produced 16.5B, leaving significant unmet demand and sacrificing margin. Q7 demand was 18.0B. The average of recent demand (Q6–Q8) is ~18.5B. Producing 18.5B captures most demand while avoiding the inventory buildup that destroyed Q6 profit. 
+
+- If inventory carries over from a prior quarter, reduce production by the inventory amount (but never below 15B).
+- If demand exceeds 20B for two consecutive quarters, increase production to full capacity (20.25B).
+- If demand drops below 17B for two consecutive quarters, reduce production to 17B.
+
+**Marketing:** Spend approximately 10B VND per quarter. Rationale: Q5 showed that 15B marketing coincided with 23.1B demand (though this may have been demand-driven, not marketing-driven). Q7–Q8 at 6B marketing saw demand of 18.0B–19.0B. The marginal cost of 10B marketing is small relative to profit (~100B+), and if it provides even a small demand boost, it pays for itself. However, do NOT exceed 15B — Q3 proved that very high marketing (57.7B) is wasteful, and Q6 showed 15B didn't prevent demand decline. Stay in the 8–12B range.
+
+- Marketing cap: 3% of last quarter's revenue (which at ~1850B revenue is ~55B, so 10B is well within limits).
+- If demand drops below 17B for two consecutive quarters, reduce marketing to 6B.
+
+**Inventory management:** If ending inventory exceeds 500M baskets at quarter start, reduce production by that amount. Holding costs (0.426 VND/basket/quarter) plus 3% loss make excess inventory expensive. Target zero ending inventory by matching production closely to expected demand.
+
+**Profit optimization logic:** At price 100, production of 18.5B baskets, and marketing of 10B:
+- Revenue: ~1850B VND (if all sold)
+- Production cost: 85.23 × 18.5B + 2.5 × 18.5B × 18.5B / 20.25B = 1576.8B + 42.2B = 1619B VND
+- Fixed cost: 118.1B
+- Marketing: 10B
+- Total costs: ~1747B
+- Gross profit: ~103B VND before interest and tax
+
+This is healthy and sustainable. The key improvements over version 1:
+1. Higher production (18.5B vs 19B target but actually executing at 16.5B in Q8) — Q8 proved we can sell 18.4B even producing only 16.5B, so 18.5B production should sell nearly all of it.
+2. Higher marketing (10B vs 6B) — the extra 4B is cheap insurance against demand volatility and may capture additional demand.
+
+**Quarterly decision rules:**
+1. Price = 100 (always, unless demand collapses below 16B for two quarters)
+2. Quantity = min(18.5B, K) minus any inventory carryover above 500M
+3. Marketing = 10B VND (or 3% of last quarter's revenue, whichever is lower)
+4. If demand exceeds 20B for two consecutive quarters, increase production to full capacity (20.25B)
+5. If demand drops below 17B for two consecutive quarters, reduce production to 17B and marketing to 6B
+6. Never produce below 15B unless demand has been below 16B for multiple quarters
+7. Never let ending inventory exceed 1B baskets — if projected inventory would exceed 1B, cut production immediately

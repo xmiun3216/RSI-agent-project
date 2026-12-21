@@ -1,0 +1,103 @@
+**CEMENT FIRM STRATEGY — VERSION 10**
+
+---
+
+**CORE PHILOSOPHY: MARGIN-FIRST, DATA-DRIVEN, WITH SHARPER SIGNAL EXTRACTION**
+
+Version 9's margin-first philosophy remains sound. This version refines execution with three improvements: (1) faster and more precise price discovery using revenue-per-basket as the primary metric alongside total revenue, (2) tighter inventory-to-capacity ratio management with explicit thresholds, and (3) a more structured marketing test that accounts for the lag between spend and revenue impact. The overall approach is unchanged: maximize profit per basket sold, treat volume as a consequence of pricing, and never let inventory accumulate.
+
+---
+
+**1. PRICING — REVENUE-MAXIMIZING BISECTION WITH REVENUE-PER-BASKET TRACKING**
+
+- **Quarter 1:** Set price = 110. This tests premium tolerance above market average without being extreme.
+- **Quarter 2 onward — systematic bisection with dual metrics:**
+  - Track TWO metrics each quarter: **total revenue** (price × units sold) and **revenue per basket** (total revenue ÷ units sold, which equals price — so what you really need is **units sold** as the demand signal).
+  - The real optimization target is: **profit ≈ (price × units sold) − (unit cost × quantity produced)**. Since unit cost is unknown but constant, the profit-maximizing price is where the marginal revenue from a price increase equals the marginal revenue lost from fewer units sold.
+  - **Practical rule:** If raising price by 10 points causes units sold to drop by less than 10%, raise price again. If units sold drop by more than 10%, you've gone too far — reverse and halve the step.
+  - If Q1 sold ≥80% of production at price 110, raise price to 120 next quarter.
+  - If Q1 sold <60% of production at price 110, lower price to 100.
+  - If Q1 sold 60–80%, hold price at 110 and note this as your rough equilibrium zone.
+- **Step size discipline:** Start with ±10 point moves. Once you identify a rough optimal zone (revenue peaks), narrow to ±5, then ±2.5. Never make two consecutive moves in the same direction without checking revenue impact.
+- **Hard floor at 90, soft ceiling at 135.** Only exceed 135 if you have sold ≥90% of capacity at 135 for two consecutive quarters. Only go below 90 if you have massive unsold inventory (>30% of capacity) for two consecutive quarters and no other option.
+- **Critical rule: Judge price changes by REVENUE, not by sales volume.** A price increase that reduces volume by 10% but increases revenue by 5% is a good move. A price cut that increases volume by 15% but decreases revenue by 3% is a bad move.
+- **NEW — Elasticity estimate:** After Q3, compute a rough price elasticity: (percentage change in units sold) ÷ (percentage change in price) between two quarters where you changed price. If elasticity is between -0.5 and -1.0, you are in the inelastic zone and can sustain higher prices. If elasticity is steeper than -1.5, you are in the elastic zone and should stay closer to your current price or lower it slightly.
+
+---
+
+**2. QUANTITY — CONSERVATIVE PRODUCTION WITH TIGHTER INVENTORY DISCIPLINE**
+
+- **Quarter 1:** Produce at 70% of capacity K. This is deliberately conservative. We would rather underproduce and raise price than overproduce and cut price.
+- **Quarter 2 onward — production follows confirmed demand:**
+  - If last quarter's sales ≥ 90% of last quarter's production: increase production to 85% of K.
+  - If last quarter's sales were 70–90% of production: hold production at current level.
+  - If last quarter's sales were <70% of production: cut production to 60% of K.
+- **Inventory management is paramount — with explicit thresholds:**
+  - **Inventory ratio = unsold inventory ÷ capacity K.**
+  - If inventory ratio > 15%: cut production by 15% next quarter (not 25% — avoid overcorrection that leads to underproduction).
+  - If inventory ratio > 25%: cut production to 50% of K and reduce price by 3–5 points to clear stock.
+  - If inventory ratio > 40%: cut production to 35% of K, reduce price by 5–8 points, and spend up to 1% of marketing cap to accelerate sales. Accept a loss quarter to reset.
+  - **Never let inventory grow for three consecutive quarters.** If it does, you are overproducing relative to demand — cut aggressively using the >25% rules above.
+- **NEW — Production ceiling rule:** Never produce more than 1.3× your trailing 4-quarter average sales volume, regardless of what capacity allows. This prevents the common trap of ramping production on optimism after a single strong quarter.
+- **Do NOT chase full capacity.** Target 70–85% of K as your sweet spot and only exceed that with strong evidence (sell-through ≥90% for two consecutive quarters).
+
+---
+
+**3. MARKETING — STRUCTURED TWO-PHASE TEST WITH LAG AWARENESS**
+
+- **Quarters 1–2:** Spend 0 on marketing. You have no baseline data. Marketing without a baseline is wasted money.
+- **Quarter 3 — Phase 1 (micro-test):** If you have positive revenue, spend exactly 1% of the allowed marketing cap. Record the spend amount precisely.
+- **Quarter 4 — Phase 1 evaluation:** Compare revenue to Q2 (same conditions, no marketing). 
+  - If revenue increased by more than 3× the marketing spend: marketing is working. Proceed to Phase 2.
+  - If revenue increased by 2–3× the spend: marginal. Repeat Phase 1 at 2% of cap in Q5 for a cleaner test.
+  - If revenue increased by less than 2× the spend: cut marketing to 0 permanently.
+- **Quarter 5+ — Phase 2 (if justified):** Increase to 3% of cap. Monitor for two quarters. If the 3× threshold holds, maintain. If it drops below 2.5×, reduce back to 1% or 0.
+- **NEW — Marketing lag awareness:** Marketing may take 1–2 quarters to show full effect. If Q3 marketing spend shows no revenue lift in Q3 but Q4 revenue also rises (compared to Q2 baseline), attribute the Q4 lift to Q3 marketing. Do not prematurely kill marketing that has a delayed payoff.
+- **Never use marketing to compensate for bad pricing.** If sales are weak, fix price first. Marketing amplifies demand that already exists; it does not create demand for overpriced products.
+
+---
+
+**4. LEARNING PROTOCOL — FAST SIGNAL EXTRACTION WITH PRECISE RECORDING**
+
+- **Quarter 1 (price=110, qty=70%K, marketing=0):** Establish baseline. Record: price, quantity produced, units sold, revenue, inventory remaining, marketing spend (should be 0).
+- **Quarter 2:** Make ONE change from Q1 — change price by ±10 points based on Q1 sell-through. Keep quantity at 70%K. Keep marketing at 0. This isolates the price effect. Record all metrics.
+- **Quarter 3:** Based on Q2 results, adjust price toward the revenue-maximizing direction. If Q2 showed price elasticity (revenue dropped significantly with price increase), you are near the optimal price — stop raising. If revenue held or grew, continue raising. Begin micro-marketing test (1% of cap). Record all metrics.
+- **Quarter 4:** Now adjust quantity based on what you learned about demand at your chosen price. If sell-through is strong, increase production. If weak, decrease. Evaluate marketing Phase 1. Record all metrics.
+- **After Q4:** You should know your approximate profit-maximizing price within ±5 points, your sustainable production level, and whether marketing adds value. From here, make small refinements each quarter.
+- **NEW — Quarterly data log format:** Every quarter, write in INSIGHTS: `Q[n]: price=[X], produced=[Y], sold=[Z], revenue=[R], inventory=[I], marketing=[M], profit=[P if visible]`. This creates a clean time series for future analysis.
+
+---
+
+**5. PROFIT DISCIPLINE — THE HIERARCHY OF LEVERS**
+
+Rank your decision-making priority:
+1. **Price** (highest leverage — affects margin on every unit)
+2. **Quantity** (second — affects cost base and inventory risk)
+3. **Marketing** (lowest leverage — often wasted spend)
+
+- When uncertain, adjust price before quantity, and quantity before marketing.
+- **Profit = (Price × Sales) − (Production Cost × Quantity Produced) − Marketing Spend.** You cannot see costs directly, but you can infer: if revenue is high and you are still profitable, your cost structure is manageable. If revenue is high but profits are low, your production costs may be eating margin — reduce quantity.
+- **Never enter a price war.** If competitors are undercutting, do not follow them down. Cement is differentiated by logistics and relationships, not just price. Hold your price and accept lower volume rather than destroying your margin.
+- **Accept that some unsold capacity is better than unsold inventory.** Producing 70% and selling 70% is more profitable than producing 100% and selling 75%.
+
+---
+
+**6. ADAPTATION RULES**
+
+- **If the market report shows new competitors entering:** Hold price steady. Do not cut price. Monitor volume for 2 quarters before reacting. If volume drops >20%, consider a 5-point price reduction.
+- **If the market report shows competitors exiting or demand surging:** Raise price by 5–8 points. This is the time to capture extra margin.
+- **If your revenue drops two consecutive quarters:** Something is wrong. Revert to your best-performing quarter's settings and make smaller adjustments from there.
+- **If you discover your optimal price is above 125:** Good. Cement demand may be highly inelastic. Continue probing upward in ±5 increments until revenue starts declining.
+- **If you discover your optimal price is below 95:** The market is very competitive. Focus on production efficiency and minimal marketing. Consider whether this firm is profitable at all at this price level.
+- **NEW — If profit is consistently negative despite high revenue:** Your production costs are too high relative to price. Cut quantity aggressively (to 50% of K or below) until you identify the break-even production level. It is better to produce less and be profitable than produce more and bleed money.
+
+---
+
+**7. KEY REMINDERS**
+
+- Revenue per basket sold is your primary metric. Optimize for it.
+- Inventory is a liability, not an asset. Every unsold basket costs you production money with zero return.
+- One variable at a time. Confounded changes teach you nothing.
+- Write exact numbers in INSIGHTS every quarter using the data log format. Future-you needs precise data, not vague impressions.
+- The goal is not to "sell more." The goal is to "earn more per quarter." These are different things.
+- **NEW — Patience over reactivity.** Do not change strategy based on a single quarter's anomaly. Require two consecutive quarters of evidence before making a major strategic shift. One bad quarter is noise; two bad quarters is a signal.

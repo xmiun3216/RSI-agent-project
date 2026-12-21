@@ -1,0 +1,55 @@
+**Price:** Set price at 100. All competitors price at 100 and the market index is 100. There is no evidence that deviating from 100 increases profit. Maintain 100 unless competitors shift their pricing.
+
+**Quantity:** Use a buffered demand-matching rule with inventory clearing:
+
+Base production = last quarter's observed demand + 1,500,000,000 (1.5B buffer).
+
+Rationale for the buffer:
+- Q10: produced 17.5B, demand was 19.6B → 2.1B unmet demand → lost revenue opportunity
+- Q11: produced 19.6B, demand was 17.2B → 2.4B excess → 2B inventory → -101.7B profit
+- Q12: produced 15.25B, demand was 18.0B → 2.8B unmet demand → lost revenue opportunity
+
+The demand-matching rule without buffer systematically fails because demand oscillates ±2B quarter-over-quarter. When you produce exactly last quarter's demand and demand drops, you get massive inventory. When demand rises, you miss revenue. A 1.5B buffer means:
+- If demand drops 2B from last quarter, you still have ~0.5B surplus (manageable, not catastrophic)
+- If demand rises 2B from last quarter, you still have ~0.5B unmet (small lost revenue, not 2B+)
+- The buffer converts ±2B demand swings into ±0.5B inventory swings, which cost ~213M holding + ~16M spoilage per quarter — trivial compared to the 100B+ losses from 2B inventory.
+
+Inventory clearing override: If inventory > 0 at quarter start, reduce production by 1.5 × current inventory (not just 1×). This accounts for the 3% spoilage loss and ensures inventory reaches zero in one quarter. Specifically:
+- Production = (last quarter's demand + 1.5B buffer) - (1.5 × current inventory)
+- Floor at 0, ceiling at capacity K.
+
+Example: If last quarter's demand was 18B and inventory is 1B:
+- Production = (18B + 1.5B) - (1.5 × 1B) = 19.5B - 1.5B = 18B
+- This produces 18B, sells ~18B from inventory + production, clears inventory.
+
+Example: If last quarter's demand was 19.6B and inventory is 0:
+- Production = (19.6B + 1.5B) - 0 = 21.1B, capped at K = 20.25B
+- Produces 20.25B, sells ~19.6B, builds 0.65B inventory (manageable).
+
+**Marketing:** Spend 25,000,000,000 VND per quarter. Evidence:
+- Q9: 25B marketing → 15.2B demand (stochastic low)
+- Q10: 25B marketing → 19.6B demand (excellent)
+- Q11: 25B marketing → 17.2B demand (normal)
+- Q12: 25B marketing → 18.0B demand (normal)
+
+Average demand at 25B marketing across Q9-Q12: 17.5B. This is consistent with the 17-18B floor observed at higher marketing levels. The Q9 collapse was stochastic, not marketing-driven (Q10 proved 25B can deliver 19.6B). Marketing at 25B is ~1.4% of revenue, well within the 3% cap.
+
+Exception: If demand drops below 16B for two consecutive quarters at 25B marketing, increase to 35B. If demand stays below 15B at 35B marketing, cut to 20B and accept lower volume (marginal marketing ROI is near zero below 15B demand).
+
+**Quarterly adjustment rules:**
+1. Production = (last quarter's demand + 1.5B) - (1.5 × current inventory), floor at 0, ceiling at capacity K.
+2. If inventory builds above 500M baskets after a quarter, the 1.5× clearing rule automatically handles it next quarter.
+3. If profit per quarter drops below 50B for two consecutive quarters AND inventory is 0, reduce marketing by 3B and reassess.
+4. If demand drops below 16B for two consecutive quarters, increase marketing to 35B.
+5. If competitors increase marketing significantly (above 10B for any major firm), consider matching up to 35B but not beyond.
+6. Always check marketing cap (3% of last quarter's revenue) before setting marketing budget.
+7. If demand exceeds 20B (near or above capacity), consider price increase to 101 to ration demand and improve per-unit margin.
+
+**Key principles:**
+- NEVER let inventory exceed 500M baskets. The 1.5× clearing rule ensures this. Holding cost (0.426 VND/basket) plus 3% spoilage per quarter erodes profit. At 2B inventory, that's 852M holding + 60M spoiled baskets per quarter — but the real damage is the production overshoot that created it.
+- The 1.5B buffer is the critical improvement over version 6. Version 6 produced exactly last quarter's demand, which failed catastrophically when demand dropped (Q11: -101.7B). The buffer absorbs demand drops without creating massive inventory.
+- Marketing is NOT the primary demand lever at levels above 25B. Demand appears stochastic with a floor of ~17-18B. Spend the minimum needed to maintain demand above 17B.
+- Fixed costs (118B) and interest (10.6B) are sunk — focus on maximizing contribution margin times volume sold minus marketing.
+- Target: sell 17-19B baskets per quarter at 100 price with ~12-15 VND margin = ~200-285B gross margin minus 118B fixed minus 25B marketing minus minimal holding costs = ~60-140B pre-tax profit per quarter.
+- Every 1B VND saved on marketing is 1B VND of pure profit (since marginal marketing ROI at 25B is near zero).
+- The cost of a 0.5B inventory overshoot (~213M holding + ~15M spoilage = ~228M) is trivial compared to the cost of a 2B inventory overshoot (~852M holding + ~60M spoilage + the production overshoot cost of ~170B at 85 VND/basket marginal cost). The buffer prevents the catastrophic scenario.

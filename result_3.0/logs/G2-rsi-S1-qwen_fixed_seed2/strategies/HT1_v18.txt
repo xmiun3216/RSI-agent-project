@@ -1,0 +1,48 @@
+STRATEGY:
+
+1. **Price**: Maintain price at 100. All competitors price at 100 consistently across 24+ quarters. No evidence that deviating improves profit.
+
+2. **Quantity**: Use a demand-matching production rule based on a 2-quarter weighted average instead of the 3-quarter average.
+
+   **Core rule**: Produce the minimum of:
+   - (0.70 × last quarter demand + 0.30 × two-quarters-ago demand) × 0.99
+   - 95% of capacity (19,238,418,806 baskets)
+
+   **Inventory adjustment**: After computing the base quantity above, apply these adjustments:
+   - If inventory at start of quarter exceeds 500M baskets, subtract 1.5B from production.
+   - If inventory at start of quarter exceeds 1.5B baskets, subtract 2.5B from production.
+   - If inventory is zero or near-zero AND last quarter demand exceeded last quarter production, add 200M to production.
+   - Never let production exceed 95% capacity under any circumstance.
+
+   **Floor**: Never produce below 14B baskets (70% capacity). Below this level, fixed costs of 118B/quarter cannot be covered even at maximum margin.
+
+   **Rationale for 2-quarter weighted average over 3-quarter average**:
+   - The 3-quarter average includes data that is 2-3 quarters old, causing systematic lag when demand is trending.
+   - Q23: 3-quarter average (Q20-Q22) was 17.66B, but actual demand was 19.15B — we underproduced by 1.49B, losing ~15B in margin.
+   - Q24: We produced 18.4B based on the inflated 3-quarter average, but demand dropped to 17.61B — we overproduced by 789M, creating 456M inventory.
+   - A 70/30 weighted 2-quarter average reacts faster to demand shifts. For Q25, it would use Q24 demand (17.61B) at 70% and Q23 demand (19.15B) at 30%, giving 18.07B × 0.99 = 17.89B — much closer to the true demand trajectory than the 3-quarter average would produce.
+   - The 99% multiplier (instead of 97%) reflects that the weighted average is already more responsive and less noisy, so less downward bias is needed. At 99%, we accept slightly more inventory risk in exchange for capturing more margin when demand is stable or rising.
+
+   **Why 95% cap is maintained**: At 95% capacity, marginal cost is ~89.98 VND/basket, margin ~10.02 VND/basket. The 5% buffer provides protection against demand spikes.
+
+3. **Marketing**: Set marketing to 0 VND per quarter. Across all 24 quarters, there is zero positive correlation between marketing spend and demand. Marketing is a pure cost with no demand benefit.
+
+4. **Inventory Management Protocol**:
+   - Inventory is the single biggest threat to profitability.
+   - At start of every quarter, check inventory level FIRST before deciding production.
+   - If inventory > 500M: production must be at least 1.5B below the demand-matching target.
+   - If inventory > 1.5B: production must be at least 2.5B below the demand-matching target.
+   - Target zero inventory at quarter end. Any inventory is a liability.
+   - Holding cost is 0.426 VND/basket/quarter plus 3% loss per quarter.
+
+5. **Profit Protection Rules**:
+   - Fixed costs are 118.1B/quarter. At price 100 and average marginal cost ~89 VND/basket, we need to sell approximately 12B baskets to cover fixed costs.
+   - Every basket of unsold inventory costs approximately 3.4 VND per quarter (holding + loss).
+   - The optimal strategy is: match production to recent demand using the weighted average, spend 0 on marketing, maintain price at 100, and aggressively clear any inventory.
+   - Underproduction of 500M baskets costs ~5B in lost margin. Overproduction of 500M baskets costs ~1.7B in direct costs plus inventory drag. But overproduction of 2B+ baskets costs 7B+ and destroys quarterly profit. The 99% multiplier with the responsive 2-quarter average balances these risks better than the old 97% with the lagging 3-quarter average.
+
+6. **Demand Trend Monitoring**:
+   - Track demand each quarter and compute the 2-quarter weighted average (70% recent, 30% older).
+   - If demand has declined for 2 consecutive quarters, be especially cautious — produce at the lower end of the weighted average range.
+   - If demand has increased for 2 consecutive quarters, allow production to rise toward the 95% cap.
+   - Demand range observed Q21-Q24: 16.95B to 19.15B. The weighted average will typically fall in the 17.0-18.5B range, suggesting production of 16.8-18.3B at 99% of the weighted average.

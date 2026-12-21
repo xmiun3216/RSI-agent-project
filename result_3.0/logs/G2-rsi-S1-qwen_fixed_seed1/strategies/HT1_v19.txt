@@ -1,0 +1,75 @@
+---
+
+**STRATEGY (Version 19):**
+
+**Price:** Set price at 100. All competitors price at 100 consistently across all observed quarters. There is no evidence that deviating from 100 helps. Maintain 100 unless the market price index drops below 95 for two consecutive quarters.
+
+**Quantity — Demand-Responsive Formula with Post-Spike Haircut and Graduated Momentum Adjustment:**
+Each quarter set:
+
+Production = adjusted demand target, capped at 18.0B, minus any inventory carryover above 500M.
+
+The adjusted demand target is calculated as follows:
+- Start with last quarter's observed demand.
+- **Post-spike haircut:** If last quarter's demand exceeded the quarter-before-last's demand by more than 15%, apply a 5% reduction to last quarter's demand. Rationale: Q26 demand spiked to 19.27B (from 17.50B, a 10% jump), and Q28 demand crashed to 15.52B (a 14% drop from Q27). Post-spike quarters are followed by demand declines in this market's oscillation pattern. A 5% haircut on the spike level provides a buffer.
+- **Graduated momentum adjustment:** Check the demand trend over the last 3 quarters (Q-2, Q-1, Q-0). If demand declined in both Q-1 and Q-0 (i.e., Q-1 < Q-2 AND Q-0 < Q-1), apply a graduated haircut based on the magnitude of the two-quarter decline:
+  - If the total two-quarter decline (Q-2 minus Q-0) divided by Q-2 is less than 10%: apply a 3% reduction to last quarter's demand.
+  - If the total two-quarter decline is 10% or more: apply a 7% reduction to last quarter's demand.
+- If neither the post-spike haircut nor the graduated momentum adjustment applies, use last quarter's demand as-is.
+- **Apply adjustments in order:** First apply the post-spike haircut if triggered, then check for graduated momentum on the resulting figure.
+
+Specific rules:
+- Calculate demand trend: compare last 3 quarters' demand figures.
+- Check for post-spike: if Q-0 demand > Q-1 demand × 1.15, apply 5% haircut to Q-0 demand.
+- Then check for two consecutive declines (Q-1 < Q-2 AND Q-0 < Q-1): compute decline percentage = (Q-2 demand − Q-0 demand) / Q-2 demand.
+  - If decline percentage < 10%: multiply by 0.97
+  - If decline percentage ≥ 10%: multiply by 0.93
+- Otherwise: use last quarter's demand as-is (after any post-spike haircut).
+- Cap target at 18.0B
+- Subtract inventory carryover if > 500M
+- Floor at 15B (fixed costs are paid regardless; marginal cost at 15B is ~88.9 VND, still profitable at price 100)
+- Never produce below 15B
+
+**Marketing:** Spend 4B VND per quarter.
+
+Rationale: Across all tested versions, marketing levels from 4B to 15B have never produced a better grade than 6B, and reducing to 4B saves 2B per quarter with no evidence that 6B generates meaningfully more demand than 4B. Competitor marketing is modest (BCC 5.58B, BTS 2.24B, others under 1B), suggesting marketing has limited impact on demand in this market. If demand drops below 14B for two consecutive quarters, increase marketing to 6B as a diagnostic test.
+
+**Inventory management:**
+- Target zero ending inventory every quarter.
+- If inventory carryover exceeds 500M at quarter start, reduce production by the full carryover amount.
+- Holding cost (0.426 VND/basket/quarter) plus 3% loss makes inventory extremely expensive. At 1B baskets held, that's 426M holding + 30M baskets lost × ~87 VND cost = ~3B in total losses per quarter.
+
+**Profit optimization logic:**
+At price 100, production of ~15-18B (demand-responsive with post-spike and graduated haircuts), and marketing of 4B:
+- Revenue: ~1700B VND (at 17B average)
+- Production cost: 85.23 × 17B + 5.00 × 17B² / (2 × 20.25B) ≈ 1449B + 35.5B ≈ 1484B VND
+- Fixed cost: 118.1B
+- Marketing: 4B
+- Total costs: ~1606B
+- Gross profit: ~94B VND before interest and tax
+
+The 18.0B cap is the critical change from version 16. Q28 proved that producing 18.5B when demand is about to crash creates devastating inventory losses. The observed demand range is 14.8B–19.27B, but the sustainable average is ~17.5B. Capping at 18.0B means:
+- In normal quarters (demand 17-18B): we produce close to demand, minimal inventory risk.
+- In spike quarters (demand >18B): we undershoot slightly, losing some revenue but avoiding the risk that the spike is followed by a crash.
+- The post-spike haircut further reduces overshooting after anomalous demand spikes.
+
+**Quarterly decision procedure:**
+1. Read last quarter's demand figure from the report.
+2. Check for post-spike: if Q-0 demand > Q-1 demand × 1.15, multiply Q-0 demand by 0.95.
+3. Check demand trend over last 3 quarters. If two consecutive declines, compute the total decline percentage from Q-2 to Q-0.
+4. If decline < 10%: multiply by 0.97. If decline ≥ 10%: multiply by 0.93. If no two consecutive declines: use the (possibly post-spike-adjusted) last quarter's demand.
+5. Calculate production target = adjusted demand, capped at 18.0B, minus inventory carryover (if > 500M).
+6. Ensure production is between 15B and 18.0B.
+7. Set marketing = 4B (or 3% of last quarter's revenue, whichever is lower).
+8. Set price = 100.
+
+**Key principles:**
+- Demand is volatile and mean-reverting with multi-quarter oscillations. Do not chase the last quarter's high or low — produce at last quarter's demand level and let the oscillation average out.
+- The 18.0B cap replaces the 18.5B cap because Q28 demonstrated that producing at 18.5B when demand subsequently crashes to 15.5B creates 2.5B in inventory, costing ~145B in losses. The marginal revenue from producing 18.0B vs 18.5B is only ~50B, but the marginal risk of overshooting is far greater.
+- The post-spike haircut (5% after any 15%+ single-quarter demand jump) addresses the pattern that demand spikes are followed by declines. This is distinct from the graduated momentum haircut (which only triggers after two consecutive declines) and prevents overshooting in the quarter immediately after a spike.
+- When demand enters a two-quarter decline, apply a graduated haircut (3% for mild declines under 10%, 7% for severe declines of 10%+) to anticipate continued downward movement.
+- The 15B floor is maintained because demand has never dropped below 14.8B in 28 quarters of observation. The floor still provides a safety margin below the lowest observed demand while capturing more revenue during upswings.
+- Marketing is a weak lever in this market. Save money by spending 4B instead of 6B.
+- Consistency beats optimization. A steady ~90-100B profit per quarter is better than oscillating between +127B and -145B.
+- Never let inventory exceed 500M. The cost of holding inventory (0.426 VND/basket + 3% loss) is far worse than the lost revenue from slight undershoot.
+- The combination of post-spike haircut + graduated momentum + 18.0B cap provides three layers of protection against overshooting while still capturing most of the upside during normal demand periods.

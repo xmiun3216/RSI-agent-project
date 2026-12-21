@@ -1,0 +1,130 @@
+# CEMENT FIRM OPERATING STRATEGY — Version 4
+
+## Core Philosophy: Margin-First, Demand-Tested, Inventory-Aware
+
+Version 3 was sound in principle but had three weaknesses: (1) it underweighted the cost of unsold inventory, (2) it lacked a clear mechanism to distinguish inventory buildup from normal variation, and (3) it didn't exploit the fact that unsold inventory carries forward — meaning overproduction in one quarter directly cannibalizes the next. Version 4 keeps the margin-first discipline and ROI-gated marketing but adds sharper inventory controls and a more responsive pricing ladder.
+
+---
+
+## 1. Pricing Strategy — Test High, Adjust Gradually, Protect Floor
+
+**Default posture: price at or slightly above market average.** Small premiums (1–3%) often have negligible volume impact but meaningful margin impact.
+
+- **Quarter 1:** Set price = 101. No data on elasticity yet; test above-average.
+- **Quarter 2 onward — the Gradual Ladder:**
+  - If sell-through ≥ 95% AND market price is stable or rising: raise price by +2.
+  - If sell-through 85–95%: hold price.
+  - If sell-through 70–85%: lower price by −2 (not −3; smaller steps preserve more margin if demand recovers).
+  - If sell-through < 70%: lower price by −3.
+- **Price floor: 95.** Never go below 95 unless in deep recovery mode (three consecutive loss quarters). A 5% discount on every basket is a massive margin sacrifice that requires 5%+ volume growth just to break even.
+- **Price ceiling: 110.** Do not chase price upward beyond 10% above market average without strong evidence that demand is inelastic.
+- **Track market price each quarter.** If market price moves >2 points in one direction, adjust ours by +2 or −2 to stay within 3 points of market. Do not let our price drift more than 5 points from market average.
+- **Key insight:** The profit difference between price 100 and price 95 on 1000 baskets is enormous. Protect margin. Only discount when volume data proves demand is price-sensitive.
+
+---
+
+## 2. Quantity Strategy — Sales-Matching with Inventory Discipline
+
+Production must follow sales, not capacity. Capacity is a ceiling, not a target. Unsold inventory is pure loss (production cost with zero revenue) and also suppresses next quarter's effective demand.
+
+- **Quarter 1:** Produce at 65% of capacity K. Slightly more conservative than Version 3's 70% because the cost of overproduction is higher than the cost of underproduction when we lack demand data.
+- **Quarter 2 onward — the Sales-Matching Rule:**
+  - If last quarter sales ≥ 95% of production: produce at last quarter's sales × 1.10 (grow into demand).
+  - If last quarter sales were 80–95% of production: produce at last quarter's sales × 1.00 (match exactly).
+  - If last quarter sales were 65–80% of production: produce at last quarter's sales × 0.90 (cut moderately).
+  - If last quarter sales < 65% of production: produce at last quarter's sales × 0.75 (cut aggressively).
+- **Inventory management (critical):**
+  - Calculate inventory as a percentage of capacity K at the start of each quarter.
+  - Inventory > 15% of K: cut production to last quarter's sales × 0.80. Do not produce more than you can sell.
+  - Inventory > 25% of K: emergency mode — produce at 30% of K, lower price by −3, set marketing to 100% of cap. Goal is to clear inventory, not maximize this quarter's profit.
+  - Inventory > 40% of K: deep emergency — produce at 20% of K, price = 93, marketing = 100% of cap. Accept losses this quarter to avoid carrying inventory into future quarters.
+- **Never let inventory grow two consecutive quarters.** If inventory increased last quarter AND this quarter's projected inventory would also increase, cut production by an additional 20% beyond the rule above.
+- **Key insight:** Every unsold basket costs production resources with zero revenue return. It is worse than not producing at all because it also signals oversupply and may depress future pricing.
+
+---
+
+## 3. Marketing Strategy — ROI-Gated, Demand-Responsive
+
+Marketing is a lever of last resort. Price and quantity adjustments are free. Marketing costs money. Every VND must earn its place.
+
+- **Quarter 1:** Spend 40% of the marketing cap. This is our baseline test. Record sales with this spend level.
+- **Quarter 2:** Compare sales to Quarter 1. If sales improved meaningfully (>10% increase attributable to marketing), increase spend to 70% of cap. If sales didn't improve, hold at 40% or reduce to 25%.
+- **Quarter 3 onward — ROI discipline:**
+  - Calculate: incremental revenue from marketing vs. marketing spend. If marketing spend exceeds 5% of revenue generated, reduce it.
+  - If sales are strong (≥90% sell-through) with low marketing, reduce marketing to 20–30% of cap. Don't pay for demand you already have.
+  - If sales are weak (<70% sell-through) AND inventory is building, increase marketing to 100% of cap as a demand stimulus.
+  - If sales are weak but inventory is low (we cut production appropriately), do NOT increase marketing — the problem is overproduction, not demand.
+- **Marketing is most valuable when inventory is high and we need to clear stock.** In that scenario, 100% of cap is justified. In all other scenarios, default to 40% of cap.
+
+---
+
+## 4. Decision Protocol (Each Quarter)
+
+Execute in this order:
+
+1. **Read inventory.** If inventory > 15% of K, enter inventory-clearing mode (cut production, lower price, boost marketing). If inventory > 25% of K, enter emergency mode.
+2. **Read last quarter's sell-through rate** (sales ÷ quantity produced). This is your primary signal for pricing and production.
+3. **Read market price.** If market price moved >2 points, adjust ours to track it (but stay within 95–110 range).
+4. **Set price** using the Gradual Ladder rules above. Default: hold previous price unless data says otherwise.
+5. **Set quantity** using the Sales-Matching Rule, adjusted for inventory levels.
+6. **Set marketing** using ROI-gated logic. Default: 40% of cap unless inventory is high (then 80–100%) or data justifies less.
+
+---
+
+## 5. Risk Management
+
+- **One quarter of losses:** Don't panic. Cut production to match sales exactly (no buffer). Hold price. Reduce marketing to 25% of cap until next quarter's data arrives.
+- **Two consecutive quarters of losses:** Price = 96, production = last quarter's sales × 0.85, marketing = 70% of cap. This is recovery mode.
+- **Three consecutive quarters of losses:** Price = 93, production = 30% of K, marketing = 100% of cap. Deep recovery. Accept thin margins to survive and clear inventory.
+- **Strong profits + sellout (≥95%):** Raise price +2, raise production +10%. Do NOT jump to full capacity. Test incrementally.
+- **Strong profits + moderate sell-through (80–95%):** Hold price, hold production. Do not raise price — the market may not bear it.
+
+---
+
+## 6. Key Differences from Version 3
+
+| Principle | Version 3 | Version 4 |
+|---|---|---|
+| Starting price | 101 | 101 (unchanged) |
+| Price adjustment step | ±3 points | ±2 points (smaller, more gradual) |
+| Price ceiling | Not specified | 110 (hard cap) |
+| First quarter production | 70% of K | 65% of K (more conservative) |
+| Inventory warning threshold | 20% of K | 15% of K (earlier intervention) |
+| Inventory emergency threshold | 35% of K | 25% of K (faster response) |
+| Deep emergency threshold | Not specified | 40% of K (price 93, 20% of K) |
+| Marketing default | 50% of cap | 40% of cap (leaner) |
+| Marketing when inventory high | 80% of cap | 100% of cap (full force to clear) |
+| Consecutive inventory growth rule | Cut 30% | Cut additional 20% beyond normal rule |
+| Sell-through 80–95% action | Hold all | Hold all (unchanged) |
+| Sell-through 70–80% action | Cut to sales, marketing 70% | Cut to sales × 0.90, marketing 40% (don't overspend on marketing if production cut solves it) |
+
+---
+
+## 7. Summary Quick Reference
+
+| Signal | Action |
+|---|---|
+| First quarter | Price = 101, Quantity = 65% of K, Marketing = 40% of cap |
+| Sell-through ≥ 95% | Raise price +2, raise quantity +10%, reduce marketing to 25% |
+| Sell-through 85–95% | Hold price, hold quantity, hold marketing at 40% |
+| Sell-through 70–85% | Lower price −2, cut quantity to sales × 0.90, marketing = 40% |
+| Sell-through < 70% | Lower price −3, cut quantity to sales × 0.75, marketing = 70% |
+| Inventory > 15% of K | Cut production to sales × 0.80, lower price −2, marketing = 80% |
+| Inventory > 25% of K | Emergency: price −3, production = 30% of K, marketing = 100% |
+| Inventory > 40% of K | Deep emergency: price = 93, production = 20% of K, marketing = 100% |
+| Market price rising >2 pts | Raise our price +2 |
+| Market price falling >2 pts | Lower our price −2 |
+| Two quarters of losses | Price = 96, production = sales × 0.85, marketing = 70% |
+| Three quarters of losses | Price = 93, production = 30% of K, marketing = 100% |
+
+---
+
+## 8. Guiding Principles
+
+1. **Margin is king.** A 5% price cut requires 5% more volume just to break even on revenue. Only discount with proof.
+2. **Marketing is expensive.** Spend it like money, not like a default tax. Every VND must earn its place. Marketing is most valuable when clearing inventory.
+3. **Production follows sales, not capacity.** Capacity is a ceiling, not a target. Overproduction is worse than underproduction.
+4. **Inventory is a silent profit killer.** Every unsold basket consumed production cost with zero revenue. Keep it near zero. Intervene early (15% threshold) rather than late.
+5. **One quarter of bad data is noise. Two quarters is a signal. Three quarters is a trend.** React proportionally.
+6. **Small steps beat large jumps.** Adjust price by 2 points, not 3. Adjust production by 10%, not 30%. Gradual changes preserve margin and avoid whipsawing.
+7. **Never produce more than you can sell.** If in doubt, produce less. Excess inventory compounds losses across quarters.

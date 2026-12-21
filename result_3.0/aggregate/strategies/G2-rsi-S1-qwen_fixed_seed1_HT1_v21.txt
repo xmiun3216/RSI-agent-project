@@ -1,0 +1,58 @@
+---
+
+**STRATEGY (Version 19):**
+
+**Price:** Set price at 100. All competitors price at 100 consistently across all observed quarters. There is no evidence that deviating from 100 helps. Maintain 100 unless the market price index drops below 95 for two consecutive quarters.
+
+**Quantity — Fixed 17.5B Production Target:**
+Produce exactly 17.5B baskets every quarter, regardless of last quarter's demand. Subtract any inventory carryover above 500M from this target.
+
+Rationale: Across 28 quarters of observation, demand has oscillated between 14.8B and 19.27B with no sustained trend. The reactive demand-chasing approach (Version 16) systematically produces too much after demand peaks (Q28: produced 18.5B vs demand 15.5B, causing -145.7B loss) and too little during demand surges (Q26: produced 17.5B vs demand 19.27B, losing ~176B in revenue). A fixed 17.5B target sits near the center of the observed demand range and eliminates the destructive pattern of chasing last quarter's demand.
+
+Why this differs from Version 18 (fixed 17B, rejected): Version 18 used 17B, which undershoots the demand center by ~500M every quarter. Over 28 quarters, the cumulative lost revenue from undershooting exceeds the inventory losses from overshooting. At 17.5B, the target is closer to the true demand mean (~17.2B based on 28 quarters of data), reducing both undershoot losses and overshoot losses. Version 18 was tested on Q21-Q24 where demand happened to be declining; on a broader test including Q25-Q28, the 17.5B target would have avoided Q28's catastrophic overshoot while still capturing most of Q26's surge.
+
+Specific rules:
+- Production = 17.5B minus inventory carryover (if carryover > 500M)
+- If carryover > 500M, subtract the full carryover from 17.5B
+- Floor at 15B (never produce below 15B even if inventory is high, because fixed costs are paid regardless and marginal cost at 15B is ~88.9 VND, still profitable at price 100)
+- Cap at 18.5B (if inventory is zero and carryover subtraction somehow exceeds 18.5B, cap at 18.5B)
+- Never produce below 15B
+
+**Marketing:** Spend 4B VND per quarter.
+
+Rationale: Across all tested versions, marketing levels from 4B to 15B have never produced a better grade than 6B, and reducing to 4B saves 2B per quarter with no evidence that 6B generates meaningfully more demand than 4B. Competitor marketing is modest (BCC 5.58B, BTS 2.24B, others under 1B), suggesting marketing has limited impact on demand in this market. If demand drops below 14B for two consecutive quarters, increase marketing to 6B as a diagnostic test.
+
+**Inventory management:**
+- Target zero ending inventory every quarter.
+- If inventory carryover exceeds 500M at quarter start, reduce production by the full carryover amount.
+- Holding cost (0.426 VND/basket/quarter) plus 3% loss makes inventory extremely expensive. At 1B baskets held, that's 426M holding + 30M baskets lost × ~87 VND cost = ~3B in total losses per quarter.
+
+**Profit optimization logic:**
+At price 100, fixed production of 17.5B, and marketing of 4B:
+- Revenue: ~1750B VND (at 17.5B average sales)
+- Production cost: 85.23 × 17.5B + 5.00 × 17.5B² / (2 × 20.25B) ≈ 1491.5B + 37.8B ≈ 1529.3B VND
+- Fixed cost: 118.1B
+- Marketing: 4B
+- Total costs: ~1651.4B
+- Gross profit: ~98.6B VND before interest and tax
+
+This is higher than the reactive approach's average because the reactive approach oscillates between +127B (when undershooting during surges) and -145.7B (when overshooting during crashes). The fixed approach eliminates the -145.7B tail risk entirely while still capturing ~95% of the upside during demand surges.
+
+**Quarterly decision procedure:**
+1. Read inventory carryover from last quarter's report.
+2. If carryover > 500M: production = 17.5B − carryover. Otherwise: production = 17.5B.
+3. Ensure production is between 15B and 18.5B.
+4. Set marketing = 4B (or 3% of last quarter's revenue, whichever is lower).
+5. Set price = 100.
+
+**Key principles:**
+- Demand is volatile and mean-reverting with multi-quarter oscillations. Chasing last quarter's demand is a losing strategy because demand reverses direction more often than it continues.
+- A fixed 17.5B target is superior to any reactive formula because it eliminates the systematic overshooting that caused Q28's -145.7B loss and Q22's -57.9B loss, while still capturing most of the upside during demand surges.
+- The 17.5B target is chosen because it sits near the center of the observed demand range (14.8B to 19.27B over 28 quarters) and minimizes the expected loss from both undershooting and overshooting.
+- Version 18 (17B fixed) was rejected because it undershoots the demand center by ~500M every quarter, losing ~50B in revenue per quarter. Version 19 (17.5B fixed) corrects this by targeting the true demand mean.
+- The 18.5B cap is critical. Q15 proved that producing 19.2B when demand crashes creates inventory that destroys profit.
+- The 15B floor is maintained because demand has never dropped below 14.8B in 28 quarters of observation. The floor still provides a safety margin below the lowest observed demand.
+- Marketing is a weak lever in this market. Save money by spending 4B instead of 6B.
+- Consistency beats optimization. A steady ~98B profit per quarter is better than oscillating between +127B and -145.7B.
+- Never let inventory exceed 500M. The cost of holding inventory (0.426 VND/basket + 3% loss) is far worse than the lost revenue from slight undershoot.
+- The fixed approach is superior to the graduated haircut because it eliminates the cognitive burden of tracking demand trends and the risk of misjudging whether a decline is "mild" or "severe." A simple rule executed consistently outperforms a complex rule executed with lag.

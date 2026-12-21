@@ -1,0 +1,68 @@
+---
+
+**STRATEGY (Version 16):**
+
+**Price:** Set price at 100. All competitors price at 100 consistently across all observed quarters. There is no evidence that deviating from 100 helps. Maintain 100 unless the market price index drops below 95 for two consecutive quarters.
+
+**Quantity — Demand-Responsive Formula with Graduated Momentum Adjustment:**
+Each quarter set:
+
+Production = adjusted demand target, capped at 18.5B, minus any inventory carryover above 500M.
+
+The adjusted demand target is calculated as follows:
+- Start with last quarter's observed demand.
+- Check the demand trend over the last 3 quarters (Q-2, Q-1, Q-0). If demand declined in both Q-1 and Q-0 (i.e., Q-1 < Q-2 AND Q-0 < Q-1), apply a graduated haircut based on the magnitude of the two-quarter decline:
+  - If the total two-quarter decline (Q-2 minus Q-0) divided by Q-2 is less than 10%: apply a 3% reduction to last quarter's demand.
+  - If the total two-quarter decline is 10% or more: apply a 7% reduction to last quarter's demand.
+  - Rationale: Small declines (under 10%) often signal a pause in an oscillation rather than a crash, so a modest 3% haircut suffices. Large declines (10%+) indicate a genuine downturn that tends to continue for another quarter, so a stronger 7% haircut prevents the inventory buildup that destroys profit.
+- If demand increased or was stable in the last quarter, use last quarter's demand as-is. No adjustment needed because undershooting during rebounds costs more (lost revenue) than slight overshooting.
+
+Specific rules:
+- Calculate demand trend: compare last 3 quarters' demand figures.
+- If two consecutive declines: compute decline percentage = (Q-2 demand − Q-0 demand) / Q-2 demand.
+  - If decline percentage < 10%: target = last quarter demand × 0.97
+  - If decline percentage ≥ 10%: target = last quarter demand × 0.93
+- Otherwise: target = last quarter demand
+- Cap target at 18.5B
+- Subtract inventory carryover if > 500M
+- Floor at 15B (fixed costs are paid regardless; marginal cost at 15B is ~88.9 VND, still profitable at price 100. The 15B floor is raised from 14B because observed demand has not dropped below 14.8B in any quarter, and undershooting during rebounds has cost 100-274B in lost revenue)
+- Never produce below 15B
+
+**Marketing:** Spend 4B VND per quarter.
+
+Rationale: Across all tested versions, marketing levels from 4B to 15B have never produced a better grade than 6B, and reducing to 4B saves 2B per quarter with no evidence that 6B generates meaningfully more demand than 4B. Competitor marketing is modest (BCC 5.58B, BTS 2.24B, others under 1B), suggesting marketing has limited impact on demand in this market. If demand drops below 14B for two consecutive quarters, increase marketing to 6B as a diagnostic test.
+
+**Inventory management:**
+- Target zero ending inventory every quarter.
+- If inventory carryover exceeds 500M at quarter start, reduce production by the full carryover amount.
+- Holding cost (0.426 VND/basket/quarter) plus 3% loss makes inventory extremely expensive. At 1B baskets held, that's 426M holding + 30M baskets lost × ~87 VND cost = ~3B in total losses per quarter.
+
+**Profit optimization logic:**
+At price 100, production of ~15-18B (demand-responsive with graduated momentum), and marketing of 4B:
+- Revenue: ~1700B VND (at 17B average)
+- Production cost: 85.23 × 17B + 5.00 × 17B² / (2 × 20.25B) ≈ 1449B + 35.5B ≈ 1484B VND
+- Fixed cost: 118.1B
+- Marketing: 4B
+- Total costs: ~1606B
+- Gross profit: ~94B VND before interest and tax
+
+This is higher than the 14B floor approach because the 15B floor captures more revenue during rebounds while the graduated haircut prevents the catastrophic overshooting that caused Q22's -57.9B loss. The graduated approach is more nuanced than the previous binary 5% rule: it distinguishes between mild oscillation pauses (3% haircut) and genuine demand crashes (7% haircut).
+
+**Quarterly decision procedure:**
+1. Read last quarter's demand figure from the report.
+2. Check demand trend over last 3 quarters. If two consecutive declines, compute the total decline percentage from Q-2 to Q-0.
+3. If decline < 10%: multiply last quarter's demand by 0.97. If decline ≥ 10%: multiply by 0.93. If no two consecutive declines: use last quarter's demand as-is.
+4. Calculate production target = adjusted demand, capped at 18.5B, minus inventory carryover (if > 500M).
+5. Ensure production is between 15B and 18.5B.
+6. Set marketing = 4B (or 3% of last quarter's revenue, whichever is lower).
+7. Set price = 100.
+
+**Key principles:**
+- Demand is volatile and mean-reverting with multi-quarter oscillations. Do not chase the last quarter's high or low — produce at last quarter's demand level and let the oscillation average out.
+- When demand enters a two-quarter decline, apply a graduated haircut (3% for mild declines under 10%, 7% for severe declines of 10%+) to anticipate continued downward movement. This prevents the inventory buildup that caused Q22's -57.9B loss while avoiding the excessive conservatism of a flat 5% rule.
+- The 18.5B cap is critical. Q15 proved that producing 19.2B when demand crashes creates inventory that destroys profit.
+- The 15B floor is raised from 14B because demand has never dropped below 14.8B in 24 quarters of observation. The 14B floor caused systematic undershooting during rebounds (Q21: produced 14.1B vs demand 18.59B, losing ~274B in potential revenue). At 15B, the floor still provides a safety margin below the lowest observed demand while capturing more revenue during upswings.
+- Marketing is a weak lever in this market. Save money by spending 4B instead of 6B.
+- Consistency beats optimization. A steady ~90-100B profit per quarter is better than oscillating between +244B and -58B.
+- Never let inventory exceed 500M. The cost of holding inventory (0.426 VND/basket + 3% loss) is far worse than the lost revenue from slight undershoot.
+- The graduated haircut is superior to the binary 5% rule because it adapts to the severity of the decline: mild oscillations get a light touch (3%), while genuine crashes get a firm response (7%). This should reduce both the Q22-type overshooting losses and the Q21-type undershooting losses.

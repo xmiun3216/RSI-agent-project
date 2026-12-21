@@ -1,0 +1,27 @@
+STRATEGY:
+
+**Price:** Set price at 100. All competitors price at 100 consistently across all observed quarters. There is no evidence that deviating from 100 helps. Maintain 100 unless demand drops below 16B for two consecutive quarters despite moderate marketing.
+
+**Quantity:** Produce approximately 19.5B baskets per quarter. The observed demand pattern (Q5: 23.1B, Q6: 18.6B, Q7: 18.0B, Q8: 19.0B) averages ~19.7B. Producing 19.5B captures most demand while limiting inventory risk. The marginal cost at 19.5B is ~89.96 VND/basket versus price of 100, yielding ~10 VND margin per basket — clearly profitable. If inventory carries over from a prior quarter, reduce production by the inventory amount to avoid overproduction.
+
+**Marketing:** Spend approximately 10B VND per quarter. Q5 demonstrated that 15B marketing generated 23.1B demand. Q7-Q8 showed 6B still generated 18-19B demand. The 10B level should provide a middle ground — enough to push demand toward the higher end of the range without wasting money. Do not exceed 15B under any circumstances (Q3 proved high spend is wasteful). Do not go below 6B.
+
+**Inventory management:** If ending inventory exceeds 500M baskets at quarter start, reduce production by that amount. Holding costs (0.426 VND/basket/quarter) plus 3% loss make excess inventory expensive. Target zero ending inventory each quarter.
+
+**Profit optimization logic:** At price 100, production of 19.5B baskets, and marketing of 10B:
+- Revenue: ~1950B VND (if all sold)
+- Production cost: 85.23 × 19.5B + 2.5 × 19.5B × 19.5B / 20.25B = 1662B + 46.7B = 1709B VND
+- Fixed cost: 118.1B
+- Marketing: 10B
+- Total costs: ~1837B
+- Gross profit: ~113B VND before interest and tax
+
+This is comparable to the 19B strategy but captures more revenue when demand is high. The key insight from Q8 is that producing 16.5B while demand was 19.0B left significant revenue on the table. The profit jump to 278B in Q8 came from zero inventory costs and efficient production — but we can do even better by producing closer to demand.
+
+**Quarterly decision rules:**
+1. Price = 100 (always, unless demand collapses below 16B for two consecutive quarters)
+2. Quantity = min(19.5B, K) minus any inventory carryover above 500M
+3. Marketing = 10B VND (or 3% of last quarter's revenue, whichever is lower)
+4. If demand exceeds 20B for two consecutive quarters, increase production to 20.0B
+5. If demand drops below 17B for two consecutive quarters, reduce production to 17.5B and reduce marketing to 7B
+6. If ending inventory would exceed 1B, cut production to match expected demand exactly

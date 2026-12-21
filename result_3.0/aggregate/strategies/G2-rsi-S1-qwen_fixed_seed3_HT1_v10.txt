@@ -1,0 +1,37 @@
+---
+
+**STRATEGY**
+
+**Price: Set price at 95.**
+
+Rationale: Across Q13-Q15 at price 94, demand averaged 21.8B (Q13=22.1B, Q14=20.07B, Q15=22.1B), which is 7.6% above our 20.25B capacity. We are capacity-constrained at 94, meaning every basket we produce sells. Since we cannot sell more than capacity anyway, we should maximize margin per basket by pricing as high as demand still exceeds capacity.
+
+At price 95:
+- Margin = 95 - 90.23 = 4.77 VND/basket × 20.25B = ~96.6B gross margin per quarter
+- At price 94: margin = 3.77 × 20.25B = ~76.3B gross margin per quarter
+- The 1-point increase adds ~20B per quarter in gross margin
+
+Demand at 95 should be approximately 20-21B (interpolating between the 94 and 96 observations), which still exceeds capacity in most quarters. The Q16 experiment at 92 proved that going too low destroys profit (-31.7B loss) because margin collapses below the overhead threshold.
+
+**Quantity: Produce at full capacity (20250967164 baskets).**
+
+Demand has exceeded capacity at every price we've tested from 92-98 in most quarters. Producing less than capacity wastes our fixed cost absorption. Even in the worst quarter (Q14 at 94, demand 20.07B), we sold all 20.25B from inventory + production with zero leftover.
+
+**Marketing: Set to 0.**
+
+Marketing has been proven destructive. Q2 showed spending 55.2B VND reduced demand and destroyed profit. Zero marketing is optimal. Competitors spending billions on marketing gain no lasting advantage.
+
+**Quarterly decision rules:**
+1. Price: 95 as default. If demand at 95 drops below 19.5B for two consecutive quarters, lower to 93. If demand at 95 stays above 22B for two consecutive quarters, consider raising to 96.
+2. Quantity: Always full capacity (20250967164).
+3. Marketing: Always 0.
+4. Never go below 93 — at 92, the margin (1.77/basket) cannot cover overhead and produces losses.
+5. Never exceed 97 — at 97, demand was only 21.1B (4% buffer), which is too thin given demand volatility.
+6. Monitor demand volatility: demand at any fixed price fluctuates ±10% quarter to quarter. Judge trends over 2+ quarters, not single quarters.
+
+**Key lessons embedded in this strategy:**
+- We are capacity-constrained at prices 93-96, so higher price = more profit per quarter.
+- The demand cliff shifts downward over time (market evolution), so we cannot stay at 97+ indefinitely.
+- Price 95 is the sweet spot: high enough margin to generate solid profit (~96B gross), low enough to maintain demand above capacity in most quarters.
+- Q16's disaster at 92 (-31.7B) proves that margin must stay above ~3.5 VND/basket to be profitable after overhead.
+- The optimal price range is 94-96; we target 95 as the center of that range.

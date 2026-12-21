@@ -1,0 +1,63 @@
+**STRATEGY**
+
+**Price: Set at 93.**
+
+Rationale: Q24 at 93 produced demand of 23.46B (16% above capacity) with full sales of 20.25B and profit of -11.5B — a massive improvement from -31.7B at 92 in Q23. The 1-point price increase from 92 to 93 added ~20B in revenue (1 × 20.25B baskets) while demand remained well above capacity, proving 93 is the sweet spot.
+
+At 93, margin is 2.77/basket × 20.25B = 56.1B gross margin. While this doesn't fully cover the 118.1B fixed cost, it's 20B better than at 92 (36B gross margin) and avoids the catastrophic inventory buildup that occurred at 95 (demand only 18.65B in Q21).
+
+The demand curve has shifted dramatically downward over Q21-Q24. At 95, demand collapsed to 18.65B (Q21). At 92, demand was 27.17B (Q22) but dropped to 20.19B (Q23) — showing extreme volatility and decay. At 93, demand was 23.46B (Q24) — still 16% above capacity with room for further decay.
+
+**Why 93 over 92:**
+- Revenue at 93: 93 × 20.25B = 1883.25B
+- Revenue at 92: 92 × 20.25B = 1863.00B
+- Difference: +20.25B per quarter at 93
+
+**Why 93 over 94:**
+- At 94, demand should be ~21.5B (based on observed slope of ~1.5B per price point from Q23-Q24 data)
+- Still above capacity, but with less buffer (6% vs 16%)
+- If demand decays 0.5B/quarter, at 94 we'll hit capacity in 2-3 quarters
+- At 93, we have 3.2B buffer — can absorb 6 quarters of decay before hitting capacity
+
+**Decision: Set price at 93.**
+
+This captures the extra 20B/quarter revenue vs 92 while maintaining a healthy demand buffer above capacity.
+
+**Quantity: Produce at full capacity (20250967164 baskets).**
+
+Always produce at full capacity. Fixed cost of 118.1B is paid regardless. At 93, demand exceeds capacity by 16%, so all baskets will sell with no inventory buildup.
+
+**Marketing: Set to 0.**
+
+Marketing has been proven destructive. Zero marketing is optimal.
+
+**Quarterly decision rules:**
+1. Price: 93 (default)
+2. Quantity: Full capacity (20250967164)
+3. Marketing: 0
+4. If demand at 93 exceeds 24B for two consecutive quarters, raise to 94
+5. If demand at 93 drops below 21B, lower to 92 next quarter
+6. If demand at 93 is 21-24B, hold at 93
+7. Never spend on marketing
+8. Never produce less than full capacity
+9. Never let price go below 91 (margin too thin to cover overhead)
+10. Never let price go above 94 (demand falls below capacity at 95+)
+
+**Key risk management:**
+- The demand curve has been volatile and is shifting downward. At 93, we have a 3.2B buffer above capacity (16%).
+- If demand decays 0.5B/quarter, we have ~6 quarters before hitting capacity at 93.
+- Monitor demand each quarter. If it drops below 21.5B at 93, consider cutting to 92 preemptively.
+- The profit at 93 (-11.5B) is much better than at 92 (-31.7B) or 95 (-105.5B).
+- If demand keeps decaying and drops below capacity at 93, we'll need to cut to 92 and accept thin profits.
+
+**Production adjustment rule:**
+- If demand at current price has been below capacity for 2 consecutive quarters, reduce production to 95% of capacity (19238418806 baskets) to avoid inventory buildup. The slightly higher marginal cost per basket is worth avoiding holding costs and 3% inventory loss.
+- Resume full capacity production once demand exceeds capacity again.
+
+**Demand forecasting:**
+- Q21 at 95: 18.65B (7.9% below capacity)
+- Q22 at 92: 27.17B (34% above capacity)
+- Q23 at 92: 20.19B (0.3% above capacity)
+- Q24 at 93: 23.46B (16% above capacity)
+
+The demand curve is highly volatile. At 92-93, demand ranges from 20.19B to 27.17B — a 7B swing. This suggests external factors (competitor pricing, market conditions) are driving demand fluctuations. At 93, we're positioned to capture full sales even in the lower-demand scenarios.

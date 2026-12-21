@@ -1,0 +1,191 @@
+# CEMENT FIRM STRATEGY — VERSION 13
+
+## CORE PHILOSOPHY: DEMAND-ANCHORED PROFIT MAXIMIZATION
+
+Version 12 opens aggressively at price 130 and adjusts based on sell-through thresholds. This has two weaknesses: (1) sell-through conflates demand with production choices — if you produce 85% of capacity and sell 85%, sell-through is 100% but you have no idea whether demand was 85% or 200%; (2) the strategy treats price, quantity, and marketing as sequential levers to be tested one at a time, which wastes quarters. Version 13 replaces threshold-based reactive adjustments with a **demand estimation model** and **profit-per-unit reasoning** that lets us converge faster and earn more in every quarter.
+
+---
+
+## 1. ESTIMATE DEMAND, NOT JUST SELL-THROUGH
+
+The single most important number is not sell-through — it is **actual units sold** (demand at the current price). Sell-through is misleading because it depends on how much you chose to produce.
+
+**Every quarter, compute:**
+- `demand = units sold` (from the report)
+- `revenue = price × units sold`
+- `implied_demand_at_price = demand` (this is your demand curve point)
+
+**Track a simple demand curve.** After each quarter, you have one data point: (price, quantity_sold). After two quarters, you have two points and can estimate slope. Use these points to predict what will happen at other prices.
+
+**Demand curve estimation method:**
+- After Q1 and Q2, you have two (price, demand) pairs. Compute the arc elasticity: `E = [(Q2-Q1)/((Q2+Q1)/2)] / [(P2-P1)/((P2+P1)/2)]`.
+- If |E| > 1.5: demand is elastic — lowering price increases revenue.
+- If |E| < 0.7: demand is inelastic — raising price increases revenue.
+- If 0.7 ≤ |E| ≤ 1.5: demand is unit-elastic-ish — you are near revenue-optimal price.
+
+**Use elasticity to set price, not arbitrary thresholds.** If demand is inelastic, raise price. If elastic, lower price. This is more principled than "if sell-through ≥ 85%, raise price."
+
+---
+
+## 2. PRICING — START MODERATE, USE ELASTICITY TO CONVERGE
+
+**Quarter 1: Price = 110.**
+
+Rationale: Starting at 130 risks a catastrophic demand collapse that tells you nothing useful about the demand curve shape (you only learn "demand is low at 130" but not whether 105 would have been much better). Starting at 110 — slightly above the 2025 average — gives a cleaner signal. If you sell well at 110, you know demand is strong and can push up. If you sell poorly, you know the market is competitive and can drop. Either way, you get a useful data point near the center of the plausible range.
+
+**Quarter 2 onward — elasticity-driven pricing:**
+
+Using the demand curve estimate from Section 1:
+
+- If |E| < 0.7 (inelastic): raise price by 8 points. The revenue gain from higher margin outweighs the small volume loss.
+- If |E| > 1.5 (elastic): lower price by 8 points. The volume gain outweighs the margin loss.
+- If 0.7 ≤ |E| ≤ 1.5: hold price. You are near the revenue-maximizing point.
+
+**After Q3, switch to profit-based pricing:**
+- Revenue maximization is not the same as profit maximization. If you have any sense of your cost structure (from the report), aim for the price where marginal revenue ≈ marginal cost.
+- If you cannot estimate costs, use this heuristic: the profit-maximizing price is typically 10–20% above the revenue-maximizing price when demand is inelastic, and at or slightly below it when demand is elastic.
+
+**Price bounds (revised):**
+- Hard floor: 80. Below this, you are in a commodity race with negligible margins.
+- Soft ceiling: 140. Only exceed 140 if you have sold ≥ 90% of actual demand (not capacity) at 140+ for two consecutive quarters.
+- If you hit 140 and demand is still strong (sold ≥ 90% of what you produced AND inventory is not growing), push to 145, then 150.
+
+**Critical rule: Never change price by more than 12 points in a single quarter.** Large jumps create noisy data points that corrupt your demand curve estimate. If you think the price should move 20 points, do it in two steps over two quarters.
+
+---
+
+## 3. QUANTITY — PRODUCE TO MATCH ESTIMATED DEMAND, NOT A FIXED PERCENTAGE OF CAPACITY
+
+Version 12 produces at 85% of capacity regardless of demand. This is wasteful in two directions: if demand is 120% of capacity, you underproduce; if demand is 50% of capacity, you overproduce and bleed money on unsold inventory.
+
+**Quarter 1: Produce at 75% of capacity K.**
+
+Rationale: We are starting at price 110 (moderate), so we expect reasonable demand. 75% of capacity is enough to generate a strong demand signal while limiting inventory risk. If demand turns out to be much higher, we learn that and ramp up in Q2. If demand is lower, we have limited overproduction.
+
+**Quarter 2 onward — demand-matched production:**
+
+- Set `target_production = min(K, estimated_demand × 1.05)` where `estimated_demand` is your best estimate of what you can sell this quarter at the current price.
+- The 5% buffer accounts for demand uncertainty and prevents stockouts.
+- If you have inventory carried over, reduce production by the inventory amount: `actual_production = max(0, target_production - inventory)`.
+
+**How to estimate demand for the current quarter:**
+- Use the demand curve from Section 1. If price is unchanged from last quarter, last quarter's sales are your best estimate.
+- If price changed, use the elasticity estimate to predict new demand: `predicted_demand = last_demand × (1 + E × price_change_percent)`.
+- If you only have one data point (Q1), assume demand is roughly equal to last quarter's sales (conservative).
+
+**Inventory rules (simplified):**
+- If inventory > 10% of K: reduce production by inventory amount next quarter. Do not cut price unless inventory > 25% of K.
+- If inventory > 25% of K: cut price by 5 points AND reduce production to 50% of K to clear stock.
+- If inventory > 40% of K: emergency — produce at 30% of K, cut price by 10 points, spend marketing to accelerate sales.
+
+**Key principle: Production cost is real. Unsold inventory is pure loss. It is always better to underproduce by 5% and sell everything than to overproduce by 20% and carry inventory.**
+
+---
+
+## 4. MARKETING — FRONT-LOAD THE TEST, USE IT AS A DEMAND SHIFTER
+
+Version 12 waits until Q2 to test marketing and spends only 2% of the cap. This is too slow and too timid to generate a useful signal.
+
+**Quarter 1: Spend 0.** No baseline.
+
+**Quarter 2: Spend 50% of the marketing cap.** This is a large, deliberate test. The goal is not to be cautious — it is to generate a signal strong enough to be actionable. A small spend (2% of cap) may produce no measurable effect, leaving you with no information. A large spend (50% of cap) will either clearly boost demand or clearly not.
+
+**Quarter 3: Evaluate marketing ROI decisively.**
+- Compare Q3 demand (units sold) to Q2 demand, controlling for price changes.
+- If demand increased by more than 15% beyond what price changes alone explain: marketing is highly effective. Maintain at 30–50% of cap.
+- If demand increased by 5–15%: marketing is moderately effective. Maintain at 20–30% of cap.
+- If demand increased by less than 5%: marketing is ineffective. Cut to 0 permanently.
+
+**Marketing as a demand-shifting tool:**
+- When marketing is effective, it shifts the demand curve outward. This means you can sustain a higher price AND sell more volume. After confirming marketing works, consider raising price by 3–5 points in the same quarter you increase marketing — the demand shift from marketing may offset the price increase.
+- When marketing is ineffective, do not waste any VND on it. Reallocate that budget to nothing — it is better to keep the money than to burn it.
+
+**Marketing cap awareness:** The marketing cap is 3% of last quarter's revenue. If revenue is high, the cap is high, and even 50% of cap is a large absolute spend. Always calculate the actual VND amount before committing.
+
+---
+
+## 5. PROFIT ESTIMATION AND TRACKING
+
+Since we cannot see costs directly, we must infer profitability from observable signals.
+
+**Revenue tracking (mandatory every quarter):**
+- Revenue = price × units sold
+- Revenue change from last quarter
+- Revenue per unit sold (= price, trivially, but track total revenue trend)
+
+**Cost inference heuristics:**
+- If the simulation report shows any cost or profit data, use it directly.
+- If not, assume production cost is roughly 40–60% of the 2025 average price per basket (i.e., 40–60 VND per basket at price index 100). This means at price 110, gross margin is roughly 50–70 VND per basket.
+- Marketing spend is a pure cost with no COGS attached.
+
+**Profit signal:**
+- If revenue is growing AND inventory is stable or shrinking: you are likely profitable.
+- If revenue is flat AND inventory is growing: you are likely losing money on unsold production.
+- If revenue is growing BUT only because you are cutting price: margin is shrinking. Check if volume growth compensates.
+
+---
+
+## 6. ADAPTATION TO MARKET SHOCKS
+
+**New competitor enters:**
+- Hold price for one quarter. Observe demand drop.
+- If demand drops < 10%: competitor is irrelevant. Do nothing.
+- If demand drops 10–25%: lower price by 5 points. The market is more competitive than before.
+- If demand drops > 25%: lower price by 10 points AND increase marketing to 30% of cap. You need to defend market share.
+
+**Competitor exits:**
+- Raise price by 8 points immediately.
+- Increase production to match newly available demand (estimate: your last quarter's sales + 10–20% for recaptured demand from the exiting firm).
+
+**Demand surge (sales jump > 20% without any action from you):**
+- Raise price by 5 points.
+- Increase production to 90% of K if sell-through was already high.
+
+**Demand collapse (sales drop > 30% without obvious cause):**
+- Do not panic-cut price. Wait one quarter to confirm the signal.
+- If the drop persists: lower price by 10 points and reduce production to 50% of K.
+
+---
+
+## 7. QUARTER-BY-QUARTER EXECUTION PLAN
+
+**Q1: Establish baseline.**
+- Price: 110
+- Quantity: 75% of K
+- Marketing: 0
+- Goal: Get one clean demand data point. Record everything.
+
+**Q2: First adjustment + marketing test.**
+- Price: Adjust based on Q1 demand signal. If sold ≥ 80% of production: raise to 118. If sold 50–80%: hold at 110. If sold < 50%: drop to 100.
+- Quantity: Set to min(K, Q1_demand × 1.05). If Q1 demand was very high (> K), produce at K.
+- Marketing: 50% of cap.
+- Goal: Second demand data point + marketing signal.
+
+**Q3: Convergence quarter.**
+- Price: Use two-point elasticity to set price optimally.
+- Quantity: Demand-matched production.
+- Marketing: Evaluate Q2 marketing ROI. Scale up or cut.
+- Goal: Near-optimal price within ±5 points. Marketing verdict.
+
+**Q4 onward: Exploitation and refinement.**
+- Make small price adjustments (±3–5 points) based on demand curve updates.
+- Production tightly matched to demand.
+- Marketing at proven effective level (or 0 if ineffective).
+- Focus on margin optimization: if demand is inelastic at current price, push price up slowly.
+
+---
+
+## 8. KEY DIFFERENCES FROM VERSION 12
+
+| Dimension | Version 12 | Version 13 |
+|-----------|-----------|-----------|
+| Starting price | 130 (aggressive) | 110 (moderate, cleaner signal) |
+| Starting production | 85% of K | 75% of K (less inventory risk) |
+| Pricing logic | Sell-through thresholds | Demand elasticity estimation |
+| Production logic | Fixed % of capacity | Demand-matched production |
+| Marketing test | Q2, 2% of cap (timid) | Q2, 50% of cap (decisive) |
+| Convergence method | Reactive threshold rules | Proactive demand curve modeling |
+| Information quality | Sell-through (confounded by production choice) | Actual demand (units sold at each price) |
+| Risk profile | Medium-high (overproduction risk) | Medium-low (demand-matched production) |
+
+Version 13 accepts a slightly slower start (price 110 instead of 130) in exchange for cleaner information and better production matching. The elasticity-based pricing approach is more principled than threshold rules and should converge to the profit-maximizing price faster because it uses the shape of the demand curve, not just the level of sales.

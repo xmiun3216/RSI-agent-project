@@ -1,0 +1,70 @@
+---
+
+**STRATEGY (Version 16):**
+
+**Price:** Set price at 100. All competitors price at 100 consistently across all observed quarters. There is no evidence that deviating from 100 helps. Maintain 100 unless the market price index drops below 95 for two consecutive quarters.
+
+**Quantity — Demand-Responsive Formula with Rebound Haircut and Momentum Adjustment:**
+Each quarter set:
+
+Production = adjusted demand target, capped at 18.5B, minus any inventory carryover above 500M.
+
+The adjusted demand target is calculated as follows:
+- Start with last quarter's observed demand.
+- **Rebound haircut:** If last quarter's demand increased by more than 10% compared to the quarter before it (i.e., demand_Q > demand_Q-1 × 1.10), apply a 10% reduction to last quarter's demand as the target. Rationale: Q21 demand rebounded 25.6% (14.8→18.59), then Q22 dropped 13.5% (18.59→16.08), causing a -57.9B loss from 1.61B inventory. Large rebounds are followed by sharp declines. A 10% haircut on the rebound level anticipates this mean-reversion.
+- **Momentum adjustment:** If demand declined for two consecutive quarters (i.e., Q-1 < Q-2 and Q-2 < Q-3), apply a 5% reduction to last quarter's demand as the target. This accounts for the observed oscillation pattern where demand drops can continue for 2-3 quarters before rebounding.
+- If neither condition applies (demand increased or was stable, and the increase was ≤10%), use last quarter's demand as-is.
+- If both conditions somehow apply simultaneously (unlikely given their definitions), apply the rebound haircut (10%) as it is more aggressive.
+
+Rationale: The demand pattern shows oscillation with a critical asymmetry: large rebounds (>10%) are systematically followed by sharp declines, while gradual changes tend to continue or stabilize. The current strategy (v13) has no defense against post-rebound declines — it produced 18B in Q22 chasing Q21's 18.59B rebound, then suffered -57.9B when demand crashed to 16.08B. The rebound haircut directly addresses this weakness.
+
+Specific rules:
+- Calculate demand trend: compare last 3 quarters' demand figures.
+- Check rebound condition: if last quarter demand > quarter-before-last demand × 1.10, target = last quarter demand × 0.90
+- Check momentum condition: if two consecutive declines, target = last quarter demand × 0.95
+- Otherwise: target = last quarter demand
+- Cap target at 18.5B
+- Subtract inventory carryover if > 500M
+- Floor at 14B (fixed costs are paid regardless; marginal cost at 14B is ~88.7 VND, still profitable at price 100)
+- Never produce below 14B
+
+**Marketing:** Spend 4B VND per quarter.
+
+Rationale: Across all tested versions, marketing levels from 4B to 15B have never produced a better grade than 6B, and reducing to 4B saves 2B per quarter with no evidence that 6B generates meaningfully more demand than 4B. Competitor marketing is modest (BCC 5.58B, BTS 2.24B, others under 1B), suggesting marketing has limited impact on demand in this market. If demand drops below 14B for two consecutive quarters, increase marketing to 6B as a diagnostic test.
+
+**Inventory management:**
+- Target zero ending inventory every quarter.
+- If inventory carryover exceeds 500M at quarter start, reduce production by the full carryover amount.
+- Holding cost (0.426 VND/basket/quarter) plus 3% loss makes inventory extremely expensive. At 1B baskets held, that's 426M holding + 30M baskets lost × ~87 VND cost = ~3B in total losses per quarter.
+
+**Profit optimization logic:**
+At price 100, production of ~15-17B (demand-responsive with rebound haircut and momentum), and marketing of 4B:
+- Revenue: ~1600B VND (at 16B average)
+- Production cost: 85.23 × 16B + 5.00 × 16B² / (2 × 20.25B) ≈ 1364B + 31.5B ≈ 1395B VND
+- Fixed cost: 118.1B
+- Marketing: 4B
+- Total costs: ~1517B
+- Gross profit: ~83B VND before interest and tax
+
+This is slightly lower revenue than producing 19B in a high-demand quarter, but avoids the catastrophic losses of Q22 (-57.9B) when post-rebound overproduction created 1.61B in inventory. The rebound-adjusted approach should produce more consistent profits by anticipating post-rebound declines rather than naively matching the rebound level.
+
+**Quarterly decision procedure:**
+1. Read last quarter's demand figure from the report.
+2. Check if last quarter's demand exceeded the prior quarter's demand by more than 10%. If yes, multiply last quarter's demand by 0.90 (rebound haircut).
+3. Check demand trend over last 3 quarters. If two consecutive declines, multiply last quarter's demand by 0.95 (momentum adjustment).
+4. If neither condition applies, use last quarter's demand as-is.
+5. Calculate production target = adjusted demand, capped at 18.5B, minus inventory carryover (if > 500M).
+6. Ensure production is between 14B and 18.5B.
+7. Set marketing = 4B (or 3% of last quarter's revenue, whichever is lower).
+8. Set price = 100.
+
+**Key principles:**
+- Demand is volatile and mean-reverting with multi-quarter oscillations. Do not chase the last quarter's high or low — produce at last quarter's demand level and let the oscillation average out.
+- **Large rebounds (>10%) are followed by sharp declines.** Apply a 10% haircut after any rebound to prevent the inventory buildup that caused Q22's -57.9B loss. This is the single most important improvement over v13.
+- When demand enters a two-quarter decline, apply a 5% haircut to anticipate continued downward movement. This prevents the inventory buildup that caused Q20's -23B loss.
+- The 18.5B cap is critical. Q15 proved that producing 19.2B when demand crashes creates inventory that destroys profit.
+- The 14B floor is lower than before because Q20 demand was 14.8B — producing 15B minimum would have overshot by 0.2B even in that quarter.
+- Marketing is a weak lever in this market. Save money by spending 4B instead of 6B.
+- Consistency beats optimization. A steady ~80-100B profit per quarter is better than oscillating between +233B and -57B.
+- Never let inventory exceed 500M. The cost of holding inventory (0.426 VND/basket + 3% loss) is far worse than the lost revenue from slight undershoot.
+- **Undershooting by 1B costs ~100B in lost revenue but produces much better profit than overshooting which creates expensive inventory.** When uncertain, err on the side of underproduction.

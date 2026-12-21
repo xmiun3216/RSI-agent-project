@@ -1,0 +1,96 @@
+**STRATEGY VERSION 15: "Aggressive Margin Extraction with Dynamic Pricing"**
+
+---
+
+**CORE PHILOSOPHY**
+
+The prior strategy was too conservative. By capping production at 70–90% of capacity and pricing cautiously, we left significant profit on the table. In a commodity market with fixed capacity, the optimal strategy is to produce as close to capacity as demand allows and to push price aggressively upward until we find the true demand ceiling. We are not a small firm trying to survive — we are a firm trying to maximize profit. That means: produce near capacity, price high, and only back off when data forces us to.
+
+---
+
+**PRICING RULE — PUSH TO THE CEILING**
+
+- Start at price 110 (not 100). The market average is 100, but we have no evidence that we must sell at the average. Cement is a commodity with inelastic demand in construction — buyers need it and will pay above average if supply is tight. Start high and discover the ceiling.
+- After each quarter, evaluate sell-through rate (sold / produced):
+  - If sell-through ≥ 85%: raise price by 5 points. We have room to go higher.
+  - If sell-through is 70–85%: hold price. We are near optimal.
+  - If sell-through is 55–70%: reduce price by 4 points. We are above the demand ceiling.
+  - If sell-through < 55%: reduce price by 7 points. We are significantly overpriced.
+- Price floor: 95. Price ceiling: 135. We test aggressively upward.
+- If we have inventory carryover exceeding 20% of capacity: cut price by 5 points for one quarter to clear, then resume aggressive pricing.
+- Do NOT anchor to 100. The market average is not our target. Our target is the highest price at which we can sell ≥75% of production.
+
+---
+
+**QUANTITY RULE — PRODUCE NEAR CAPACITY**
+
+- Quarter 1: Produce at 85% of capacity. We need demand data, but 85% gives us a strong signal. If demand is strong, we scale to 95%+ immediately. If demand is weak, we learn quickly and adjust down.
+- Quarter 2 onward:
+  - If last quarter sell-through was ≥ 85%: produce at 95% of capacity. We are leaving volume on the table if we don't.
+  - If last quarter sell-through was 70–85%: produce at 90% of capacity.
+  - If last quarter sell-through was 55–70%: produce at 80% of capacity.
+  - If last quarter sell-through was < 55%: produce at 65% of capacity.
+- Absolute cap: 95% of capacity K. We want to be as close to full utilization as demand allows.
+- If we have inventory carryover: produce (target quantity − inventory carryover) to work down stock.
+- Key insight: In this simulation, unsold inventory costs us production cost but earns zero revenue. However, the cost of NOT producing enough (lost profit from unmet demand) is often higher than the cost of a small amount of unsold inventory. Err on the side of producing more, not less.
+
+---
+
+**MARKETING RULE — SPEND AGGRESSIVELY IF IT WORKS**
+
+- Quarter 1: Spend 0 (no prior revenue base).
+- Quarter 2 onward: Start at 2.5% of last quarter's sales revenue. This is a meaningful spend that will give us clear data on whether marketing moves volume.
+- After 2 quarters of marketing data:
+  - If sales volume increased by more than 10% quarter-over-quarter at similar price: marketing is highly effective. Increase to 3% (maximum).
+  - If sales volume increased by 5–10%: marketing is moderately effective. Hold at 2.5%.
+  - If sales volume is flat or declining: reduce to 1% and test again next quarter.
+  - If profit is negative for 2+ consecutive quarters: reduce marketing to 0.
+- Marketing can be the difference between 70% sell-through and 90% sell-through. If it works, spend the maximum. If it doesn't, spend almost nothing.
+
+---
+
+**INVENTORY MANAGEMENT — AGGRESSIVE CLEARANCE**
+
+- Target: sell-through ≥ 85% every quarter. Inventory should be minimal.
+- If inventory appears at quarter-end:
+  - First occurrence: reduce production by 15% next quarter. Hold price.
+  - Second consecutive occurrence: reduce production by 30% next quarter AND cut price by 4 points.
+  - Third consecutive occurrence: cut production to 50% of capacity, cut price to 96, spend 0 on marketing. Clear stock aggressively.
+- Inventory is a signal that we are either overpriced or overproducing. Diagnose which by looking at sell-through rate and competitor pricing.
+
+---
+
+**COMPETITIVE RESPONSE — AGGRESSIVE BUT NOT SUICIDAL**
+
+- If competitors lower prices: hold our price for one quarter. If sell-through drops more than 20%, reduce price by 4 points (not a full match). We compete on margin, not volume.
+- If competitors exit or reduce supply: raise price by 5–7 points and increase production to 95% of capacity. This is our highest-profit scenario — capture the demand left behind.
+- If new competitor enters: hold price, hold quantity, increase marketing to 3% for one quarter. If sell-through drops below 60%, reduce price by 4 points.
+- Never start a price war. If market average drops below 92, we hold at 100+ and accept lower volume. Our margin per basket is more valuable than market share.
+
+---
+
+**PROFIT GUARDRAILS**
+
+- If profit is negative for ONE quarter: reduce production to 70% of capacity, reduce price by 3 points, reduce marketing to 1%. This is a diagnostic quarter.
+- If profit is negative for TWO consecutive quarters: switch to defensive mode — price at 105, quantity at 60% of capacity, marketing at 0. Higher price + lower volume = better unit economics. We are testing whether our cost structure is viable at lower volumes.
+- If profit is positive and margin exceeds 30% of revenue: raise price by 4 points. We are underpriced.
+- If profit is positive but margin is below 15%: reduce marketing to 0 and see if profit improves. If it does, marketing is not pulling its weight. If profit worsens, marketing is essential — restore it.
+
+---
+
+**QUARTER-BY-QUARTER LEARNING PROTOCOL**
+
+Each quarter, before deciding, answer these five questions:
+1. What was my sell-through rate (sold / produced)? Is it above 80% or below 60%?
+2. What is my inventory level? Is it zero, or growing?
+3. What is my revenue per basket, and how does it compare to prior quarters?
+4. Did marketing spend change, and did it correlate with volume change?
+5. What do competitor signals suggest about market direction?
+
+Change at most TWO variables per quarter. Priority order: quantity first (biggest impact on inventory and profit), then price, then marketing.
+
+---
+
+**KEY DIFFERENCE FROM PRIOR STRATEGY**
+
+The prior strategy was designed to avoid losses by being overly cautious. This version is designed to maximize profit by being aggressive. We start at a higher price (110 vs 100), produce more (85% vs 70% of capacity), and spend more on marketing (2.5% vs 1.5%). The logic is simple: in a commodity market with fixed capacity, the firm that produces the most and sells at the highest sustainable price wins. Being cautious is not the same as being profitable. We will adjust downward if the data tells us to, but we start aggressive and pull back — not the other way around.

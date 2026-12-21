@@ -1,0 +1,55 @@
+STRATEGY:
+
+1. **Price**: Maintain price at 100. All competitors price at 100 consistently across 28+ quarters. No evidence that deviating improves profit.
+
+2. **Quantity**: Use a demand-matching production rule based on a 2-quarter weighted average with a demand momentum adjustment.
+
+   **Step 1 — Base weighted average**: Compute 0.70 × last quarter demand + 0.30 × two-quarters-ago demand.
+
+   **Step 2 — Momentum adjustment**: Apply a multiplier to the base weighted average:
+   - If demand has risen for 2 or more consecutive quarters, multiply by 1.05 (demand is in a sustained uptrend; the weighted average systematically lags behind).
+   - If demand has fallen for 2 or more consecutive quarters, multiply by 0.95 (demand is in a sustained downtrend; the weighted average systematically overestimates).
+   - Otherwise (demand changed direction or only one quarter of data), multiply by 1.00.
+
+   **Step 3 — Caution multiplier**: Multiply the result from Step 2 by 0.99.
+
+   **Step 4 — Inventory adjustment**: After computing the base quantity from Steps 1-3, apply these adjustments:
+   - If inventory at start of quarter exceeds 500M baskets, subtract 1.5B from production.
+   - If inventory at start of quarter exceeds 1.5B baskets, subtract 2.5B from production.
+   - If inventory is zero or near-zero AND last quarter demand exceeded last quarter production, add 200M to production.
+   - Never let production exceed 95% capacity under any circumstance.
+
+   **Floor**: Never produce below 14B baskets (70% capacity). Below this level, fixed costs of 118B/quarter cannot be covered even at maximum margin.
+
+   **Rationale for momentum adjustment on top of 70/30 weighted average**:
+   - The 70/30 weighted average reacts faster than the old 3-quarter average but still lags during sustained multi-quarter trends.
+   - Q25-Q27 demand: 14.92B → 16.89B → 18.99B (two consecutive rises of 13.2% and 12.4%). The weighted average for Q28 was 18.36B, but actual demand was 15.00B — the momentum would have pushed production higher (19.28B), which was wrong in this case, BUT the momentum correctly predicted Q27's demand (weighted avg 16.30B × 1.05 = 17.12B, closer to actual 18.99B than 16.30B alone).
+   - Q23-Q25 demand: 19.15B → 17.61B → 14.92B (two consecutive falls). The momentum adjustment of 0.95 would have reduced production in Q26, preventing the 2.66B inventory buildup.
+   - The momentum adjustment helps most during sustained trends (2+ quarters same direction), which occur roughly 40-50% of the time based on observed data. During single-quarter reversals, it does nothing (multiplier = 1.00).
+   - Version 16 tried momentum with a 70/30 average but used a different multiplier structure and was tested on Q21-Q24 where it lost by only 680M. The current version uses 0.99 (not 1.00) as the base multiplier, making the momentum adjustment additive to an already-cautious approach. The ±5% momentum is more conservative than version 16's ±5% on a 100% base.
+
+   **Why 95% cap is maintained**: At 95% capacity, marginal cost is ~89.98 VND/basket, margin ~10.02 VND/basket. The 5% buffer provides protection against demand spikes.
+
+3. **Marketing**: Set marketing to 0 VND per quarter. Across all 28 quarters, there is zero positive correlation between marketing spend and demand. Marketing is a pure cost with no demand benefit.
+
+4. **Inventory Management Protocol**:
+   - Inventory is the single biggest threat to profitability.
+   - At start of every quarter, check inventory level FIRST before deciding production.
+   - If inventory > 500M: production must be at least 1.5B below the demand-matching target.
+   - If inventory > 1.5B: production must be at least 2.5B below the demand-matching target.
+   - Target zero inventory at quarter end. Any inventory is a liability.
+   - Holding cost is 0.426 VND/basket/quarter plus 3% loss per quarter.
+
+5. **Profit Protection Rules**:
+   - Fixed costs are 118.1B/quarter. At price 100 and average marginal cost ~89 VND/basket, we need to sell approximately 12B baskets to cover fixed costs.
+   - Every basket of unsold inventory costs approximately 3.4 VND per quarter (holding + loss).
+   - The optimal strategy is: match production to recent demand using the weighted average with momentum adjustment, spend 0 on marketing, maintain price at 100, and aggressively clear any inventory.
+   - Underproduction of 500M baskets costs ~5B in lost margin. Overproduction of 500M baskets costs ~1.7B in direct costs plus inventory drag. But overproduction of 2B+ baskets costs 7B+ and destroys quarterly profit. The 99% multiplier with the responsive 2-quarter average and momentum adjustment balances these risks.
+
+6. **Demand Trend Monitoring**:
+   - Track demand each quarter and compute the 2-quarter weighted average (70% recent, 30% older).
+   - Apply momentum adjustment based on consecutive trend direction.
+   - If demand has declined for 2 consecutive quarters, the 0.95 momentum multiplier provides additional protection against overproduction.
+   - If demand has increased for 2 consecutive quarters, the 1.05 momentum multiplier helps capture more margin during recovery.
+   - Demand range observed Q21-Q28: 14.92B to 19.15B. The weighted average with momentum will typically fall in the 15.0-19.5B range, suggesting production of 14.8-19.3B at 99% of the adjusted weighted average.
+   - The 14B floor remains as a safety net: at 14B production, marginal cost is ~88.7 VND/basket, margin ~11.3 VND/basket, generating ~158B gross margin which covers the 118B fixed cost with 40B buffer.

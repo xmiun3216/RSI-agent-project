@@ -1,0 +1,42 @@
+**Price:** Set price at 100. All competitors price at 100 and the market index is 100. There is no evidence that deviating from 100 increases profit. Maintain 100 unless competitors shift their pricing.
+
+**Quantity:** Produce 85% of last quarter's observed demand, minus any current inventory, capped at capacity K. Rationale:
+
+The demand-matching rule (produce = last quarter's demand) worked well in Q13-Q15 when demand was stable or rising (18.05B→18.48B→20.97B→19.44B). But Q16 exposed its fatal flaw: demand crashed from 19.44B to 13.97B (-28%), producing 18.9B while only selling 14.5B, creating 4.9B inventory and a -347B loss.
+
+The 15% downward bias addresses this asymmetric risk:
+- If demand stays stable at 18B: produce 15.3B, sell 15.3B, lose ~2.7B in potential sales (~40B revenue at 15 VND margin). Acceptable cost.
+- If demand rises to 20B: produce 15.3B, sell 15.3B, lose ~4.7B in potential sales. Acceptable cost.
+- If demand drops to 14B: produce 15.3B, sell 14B, build 1.3B inventory. Manageable holding cost (~555M) vs Q16's 4.9B disaster.
+- If demand drops to 12B: produce 15.3B, sell 12B, build 3.3B inventory. Still better than Q16's 4.9B.
+
+The bias is asymmetric because the downside risk (demand crash → massive inventory → catastrophic losses) is far worse than the upside cost (demand surge → missed sales → lost margin). A 15% bias means:
+- Q17 production = 0.85 × 13.97B - 4.91B inventory = 11.87B - 4.91B = 6.96B (floor at 0, so 6.96B)
+- This clears inventory while producing enough to meet likely demand recovery.
+
+**Inventory clearing rule:** If inventory exists at quarter start, reduce production by the full inventory amount (not 1.5× as in version 7, which was too aggressive). Production = max(0, 0.85 × last quarter's demand - current inventory). This clears inventory in one quarter without over-correcting.
+
+**Marketing:** Spend 25,000,000,000 VND per quarter. Rationale unchanged from version 6:
+- Q8 at 30B marketing yielded 18.2B demand — nearly identical to Q7's 18.4B at 45B marketing.
+- Q13-Q16 at 25B marketing yielded 18.48B, 20.97B, 19.44B, 13.97B demand — the variance is stochastic, not marketing-driven.
+- Marketing at 25B is ~1.4% of revenue, well within the 3% cap, leaving room to increase if needed.
+- Every 1B VND saved on marketing is 1B VND of pure profit (since marginal marketing ROI at 25-30B is near zero or negative).
+
+**Quarterly adjustment rules:**
+1. Production = max(0, 0.85 × last quarter's demand - current inventory), capped at capacity K.
+2. If demand exceeds production by more than 2B baskets AND inventory is 0, increase production by 1B next quarter (not 500M — be more responsive to sustained demand growth).
+3. If inventory builds above 1B baskets, reduce production by 2B next quarter to clear it faster.
+4. If profit per quarter drops below 50B for two consecutive quarters, reduce marketing by 3B and reassess.
+5. If demand drops below 14B for two consecutive quarters, increase marketing to 30B and reduce production to 75% of demand.
+6. If competitors increase marketing significantly (above 10B for any major firm), consider matching up to 35B but not beyond.
+7. Always check marketing cap (3% of last quarter's revenue) before setting marketing budget.
+8. If demand exceeds 20B (near or above capacity), consider price increase to 101 to ration demand and improve per-unit margin.
+
+**Key principles:**
+- NEVER let inventory exceed 1B baskets. Holding cost (0.426 VND/basket) plus 3% spoilage per quarter erodes profit significantly. At 4.9B inventory (Q16), that's 2.09B holding + 147M spoiled baskets per quarter, plus the production cost of unsold baskets.
+- The 15% downward bias is the critical change: it sacrifices ~40-60B in potential revenue per quarter (when demand is stable/rising) to prevent catastrophic losses when demand crashes. Q16's -347B loss shows that the cost of overproduction is far worse than the cost of underproduction.
+- Marketing is NOT the primary demand lever at levels above 25B. Demand appears stochastic with a floor of ~14-18B. Spend the minimum needed to maintain demand above 14B.
+- Fixed costs (118B) and interest (10.6B) are sunk — focus on maximizing contribution margin times volume sold minus marketing.
+- Target: sell 15-17B baskets per quarter at 100 price with ~12-15 VND margin = ~180-255B gross margin minus 118B fixed minus 25B marketing minus holding costs = ~40-110B pre-tax profit per quarter.
+- The 85% production rule is superior to 100% demand-matching because demand variance (±3-5B) is larger than the benefit of capturing every last sale. The asymmetry of risk (inventory buildup → catastrophic losses vs. missed sales → lost margin) demands a conservative bias.
+- Every 1B VND saved on marketing is 1B VND of pure profit (since marginal marketing ROI at 25-30B is near zero or negative).

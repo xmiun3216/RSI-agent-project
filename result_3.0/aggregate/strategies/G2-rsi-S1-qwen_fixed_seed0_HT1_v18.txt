@@ -1,0 +1,31 @@
+STRATEGY:
+
+PRICE: Set price at 100.00 every quarter. All competitors maintain price 100 and the market price index is stable near 99.95-99.99. There is no price war risk. Do not lower price — the margin loss is not compensated by volume gains given our capacity constraint and the risk of inventory buildup.
+
+QUANTITY: Use a demand-tracking production rule that targets 100% of last quarter's observed demand, capped at 90% of capacity (18,225,000,000 baskets). Each quarter, set production to the MINIMUM of:
+  (a) 100% of last quarter's observed demand, and
+  (b) 90% of capacity (18,225,000,000 baskets).
+
+The rationale for 100% instead of 95%: Across Q21-Q24, the 95% rule underproduced by 0.6B to 3.6B baskets every single quarter. Each unsold basket costs ~87 VND in production cost plus holding and loss, but each lost sale only forgoes ~12 VND of margin. However, producing at 100% of last quarter's demand creates ZERO inventory risk because demand mean-reverts — it does not systematically increase quarter over quarter. The four-quarter demand sequence (20.7B, 18.7B, 18.6B, 17.8B) shows a declining trend, meaning 100% of last quarter's demand will always be at or above next quarter's demand in a mean-reverting or declining market. Even in the worst case where demand stays flat, producing exactly last quarter's demand means we sell exactly what we produce with zero inventory.
+
+Worked examples:
+- If last quarter demand was 17.8B → produce 17.8B (well below 18.2B cap, matches demand exactly)
+- If last quarter demand was 20.7B → produce 18.2B (capped at 90% capacity, captures maximum upside)
+- If last quarter demand was 18.6B → produce 18.2B (capped at 90% capacity)
+- If last quarter demand was 16.5B → produce 16.5B (tracks low demand, avoids inventory)
+
+The 100% rule dominates the 95% rule because: (1) it eliminates systematic underproduction that costs 7-43B per quarter in forgone margin, (2) it creates zero inventory risk since demand mean-reverts and does not systematically increase, (3) the cost asymmetry argument that justified 95% is actually reversed — the cost of underproduction (12 VND/basket × billions of baskets) is real and recurring, while the inventory risk from 100% tracking is near-zero given mean-reverting demand.
+
+If starting inventory exceeds 500M baskets, subtract that inventory amount from the production target (since those baskets are already available to sell). If starting inventory exceeds 2B, cap production at 75% capacity (15.2B) to aggressively draw down inventory.
+
+MARKETING: Spend 5,000,000,000 VND per quarter. The evidence is conclusive: Q1 at 5B marketing yielded 18.5B demand. Q13-Q16 at 8B marketing yielded 16.68B, 17.74B, 21.17B, and 19.52B demand respectively — the variation is driven entirely by market conditions, not marketing spend. Q8 at 12B marketing yielded only 16.3B demand, proving that extra marketing cannot reliably boost demand. Saving 3B per quarter on marketing (from 8B to 5B) adds directly to profit with zero demand impact. Never spend more than 8B on marketing regardless of the cap.
+
+ADJUSTMENT RULES:
+- If inventory builds above 1B at end of any quarter, cut production to 80% capacity for the next quarter regardless of the demand-tracking formula.
+- If inventory is zero and demand exceeded production by more than 2B, use 100% of last quarter's demand (capped at 90% capacity) — this is already the default rule.
+- If competitors collectively cut prices below 98, consider matching at 98 with 5B marketing.
+- If competitors maintain price 100, stay at 100 with 5B marketing.
+- Never produce below 70% capacity unless inventory exceeds 3B.
+- Never spend more than 8B on marketing.
+
+KEY PRINCIPLE: The biggest threat to profit is NOT inventory buildup from overproduction — that risk is now managed by the 90% capacity cap and the inventory adjustment rules. The bigger threat is systematic underproduction from the overly conservative 95% rule, which forgoes 7-43B per quarter in margin. By tracking demand at 100%, we capture nearly all available margin while maintaining zero inventory risk through the capacity cap and mean-reverting demand dynamics. With fixed cost of 118B and interest of 10.6B unavoidable, every additional basket sold at ~12 VND margin is pure profit, and the 100% demand-tracking rule captures far more of these margins than the 95% rule ever did.

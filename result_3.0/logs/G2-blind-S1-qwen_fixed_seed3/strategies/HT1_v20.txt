@@ -1,0 +1,221 @@
+# CEMENT FIRM STRATEGY — VERSION 17
+
+## DIAGNOSIS OF VERSION 16'S FAILURE
+
+Version 16's core weakness is **excessive exploration cost and slow convergence**. The 4-quarter learning protocol burns 3–4 quarters of suboptimal pricing before reaching exploitation. In a simulation with limited quarters, this is catastrophic. The strategy also overreacts to single-quarter noise, treats marketing as a sequential test when it should be evaluated in context, and fails to exploit the most important structural insight: **when sell-through is high, the binding constraint is capacity, not demand — and price should be pushed aggressively upward until sell-through drops meaningfully.**
+
+Version 17 fixes this by: (1) starting at a higher price to capture margin immediately, (2) converging in 2 quarters instead of 4, (3) treating high sell-through as a signal to raise price more aggressively, (4) simplifying marketing to a clear rule, and (5) adding a profit-per-unit awareness layer.
+
+---
+
+## 1. PRICING — START HIGH, CONVERGE IN TWO QUARTERS, THEN EXPLOIT
+
+**Quarter 1: Price = 135.**
+
+Rationale: Cement is a commodity with inelastic demand in many markets. Starting at 135 rather than 130 captures more margin from the first quarter. If demand is strong, we lose nothing. If demand is weak, we get a clear signal to drop quickly. The 5-point higher start is worth more in expected profit than the marginal risk of slightly lower initial sell-through.
+
+**Quarter 2 onward — fast convergence with asymmetric response:**
+
+The key asymmetry: **raising price when sell-through is high is almost always correct** because you are leaving money on the table. **Lowering price when sell-through is low is necessary but should be done in measured steps** because cutting price too aggressively destroys margin permanently.
+
+- Sell-through ≥ 90%: raise price by 12 points. (Strong signal of underpricing. Take a big step — you can always come back.)
+- Sell-through 80–90%: raise price by 6 points. (Moderate signal. Small step up.)
+- Sell-through 70–80%: hold price. (Near optimal. Observe one more quarter.)
+- Sell-through 55–70%: drop price by 6 points. (Mild overpricing signal.)
+- Sell-through < 55%: drop price by 12 points. (Clear overpricing. Correct decisively.)
+
+**Step-size escalation:**
+- If two consecutive price increases both maintain sell-through ≥ 85%, increase step size to 18 points. You are in a high-demand regime.
+- If two consecutive price decreases both fail to push sell-through above 65%, the market is deeply price-sensitive. Drop to 90 and focus on volume optimization.
+
+**Floor and ceiling:**
+- Hard floor: 80. Below this, margin per unit is negligible and you are competing purely on price.
+- Soft ceiling: 145. Only exceed 140 if sell-through ≥ 90% at 140+ for two consecutive quarters.
+- If at ceiling and sell-through ≥ 95%: push to 150. This is monopoly territory — exploit fully.
+
+**Revenue AND profit tracking:**
+- After each price change, evaluate: did revenue increase? Did sell-through remain acceptable (≥ 70%)?
+- If revenue increased AND sell-through ≥ 75%: the move was clearly correct. Continue.
+- If revenue increased but sell-through dropped below 65%: you may be gaining volume at the cost of margin. Check if the revenue gain is large enough (> 10%) to justify the margin erosion. If not, reverse.
+- If revenue decreased by less than 5%: hold price one more quarter (could be noise).
+- If revenue decreased by more than 5%: reverse immediately.
+
+**NEW — The "price is free" principle:** In commodity markets, the difference between price 120 and price 130 on 1000 baskets is 10,000 VND per quarter. Over 10 quarters, that's 100,000 VND. The cost of testing a higher price for one quarter (if sell-through drops from 90% to 75%) is roughly 15% of revenue for one quarter. But the gain from finding the true optimal price is permanent. **Always err on the side of testing higher prices rather than lower prices.** The expected value of a price increase test is higher than the expected value of a price decrease test because:
+- If you're underpriced, raising price captures permanent margin gains.
+- If you're overpriced, you can always lower price next quarter.
+- But if you start too low, you may never recover the margin you could have captured.
+
+---
+
+## 2. QUANTITY — PRODUCE AT 90% OF CAPACITY, SCALE UP FAST WHEN DEMAND IS CONFIRMED
+
+**Quarter 1: Produce at 90% of capacity K.**
+
+Change from 85% to 90%: The cost of underproducing when demand is strong is higher than the cost of slight overproduction. At 90%, you generate more revenue signal and are closer to true demand. The 10% buffer is sufficient to avoid massive inventory buildup.
+
+**Quarter 2 onward — production follows sell-through with capacity awareness:**
+
+- Sell-through ≥ 95%: increase production to 100% of K. You are capacity-constrained, not demand-constrained. Produce everything you can.
+- Sell-through 85–95%: increase production to 95% of K.
+- Sell-through 75–85%: hold at 90% of K.
+- Sell-through 60–75%: reduce to 80% of K.
+- Sell-through < 60%: reduce to 65% of K.
+
+**Capacity-constrained mode:** If sell-through ≥ 95% for two consecutive quarters (even after producing at 95–100% of K), you are permanently capacity-constrained. In this mode:
+- Always produce at 100% of K.
+- Focus entirely on price optimization — raise price until sell-through drops to 80–85%.
+- Marketing becomes less important (you sell everything regardless) but can still help if it allows you to sustain higher prices.
+
+**Inventory override rules:**
+- If inventory exceeds 5% of K at quarter end: cut next quarter's production by 10% (tighter than before — 5% trigger instead of 10%).
+- If inventory exceeds 15% of K: cut production to 60% of K AND reduce price by 5 points.
+- If inventory exceeds 30% of K: emergency mode — produce at 30% of K, cut price by 10 points, spend up to 2% of marketing cap.
+
+**Key insight:** The cost of holding inventory is the full production cost per basket with zero revenue recovery. The cost of underproducing is the forgone profit per basket (price minus production cost). Since we don't know production cost, we use sell-through as proxy: if we sell ≥ 90% of what we produce, the marginal basket is likely profitable and we should produce more.
+
+---
+
+## 3. MARKETING — SIMPLE RULE, EARLY START, CONTEXT-AWARE
+
+**Quarter 1: Spend 0.** No baseline. Cannot measure effectiveness.
+
+**Quarter 2: Spend 1.5% of the allowed marketing cap.**
+
+Change from Version 16: Start marketing in Q2, not Q3. Rationale: Waiting until Q3 wastes a quarter of potential demand generation. Even if price changes confound the signal slightly, the absolute gain from any marketing effect in Q2 outweighs the cost of waiting. We can always refine the measurement later.
+
+**Quarter 3: Evaluate marketing from Q2.**
+- Compare Q3 revenue to Q2 revenue, adjusting for price/quantity changes.
+- If revenue increased by more than 2× the marketing spend: marketing is working. Increase to 3% of cap (maximum).
+- If revenue increased by 1.5–2× the marketing spend: hold at 1.5% of cap.
+- If revenue increased by less than 1.5× the marketing spend: cut to 0.
+
+**Quarter 4 onward:**
+- If marketing was proven effective: maintain at 3% of cap.
+- If marketing was cut: do not re-test unless market structure changes dramatically.
+- Exception: If inventory exceeds 15% of K, marketing becomes a clearance tool. Spend up to 3% of cap immediately regardless of normal rules.
+
+**Marketing + pricing interaction:** Never increase marketing while simultaneously raising price by more than 6 points. Test one lever at a time for clean signals. Small price adjustments (±3 points) can coexist with marketing changes.
+
+---
+
+## 4. LEARNING PROTOCOL — TWO-QUARTER CONVERGENCE, THEN EXPLOIT
+
+**Quarter 1 (price=135, qty=90%K, marketing=0):**
+- Establish baseline: revenue, sales volume, sell-through rate, inventory.
+- This tells us: Is the market price-tolerant? Is demand strong? What is our rough revenue level?
+- Expected outcome: If sell-through ≥ 80%, we are in a strong market. If < 60%, we need to drop price significantly.
+
+**Quarter 2 (adjust price based on Q1 sell-through, qty adjusted, marketing=1.5% cap):**
+- First price adjustment based on real data.
+- Marketing test begins — even with price change, we get a directional signal.
+- By end of Q2, we know: approximate price range, rough demand level, initial marketing signal.
+
+**Quarter 3 (refine price, adjust qty, evaluate marketing):**
+- Second price adjustment — now we have two data points on price sensitivity.
+- Production calibrated to confirmed demand.
+- Marketing ROI calculated from Q2→Q3 comparison.
+- By end of Q3, we should know our profit-maximizing price within ±5 points and have marketing decision made.
+
+**Quarter 4 (exploit):**
+- Small price refinement (±3–5 points) only if sell-through is outside 75–90% range.
+- Production at near-optimal level.
+- Marketing at proven level (3% or 0).
+- By end of Q4, we should be in full exploitation mode.
+
+**Quarter 5 onward: Full exploitation.**
+- Make only small refinements (±3 points on price, ±5% on quantity).
+- Focus on maintaining optimal configuration.
+- Only make larger changes if market conditions shift (competitor entry/exit, demand shocks).
+- **Do not re-explore.** Once you've found a good configuration, stay there. The cost of exploration (suboptimal revenue for 1–2 quarters) outweighs the marginal gain of finding a slightly better price.
+
+---
+
+## 5. PROFIT DISCIPLINE — THE HIERARCHY OF LEVERS
+
+Priority order when making decisions:
+
+1. **Price** — affects margin on every unit sold. This is the highest-leverage decision. A 5-point price increase on 1000 baskets is worth 5000 VND per basket in extra revenue.
+2. **Quantity** — affects cost base and revenue volume. Overproducing means paying costs on unsold goods. Underproducing means forgoing profit.
+3. **Marketing** — lowest leverage per VND spent, but can unlock demand or sustain higher prices.
+
+**Decision rules under uncertainty:**
+- If you can only change one thing this quarter, change price.
+- If price is clearly optimal (stable sell-through 75–90% for 2+ quarters), adjust quantity.
+- If both price and quantity are stable, evaluate marketing.
+- Never change all three simultaneously unless entering emergency mode.
+
+**The "one quarter of stability" rule:** After any significant change (price move > 10 points, quantity change > 15% of K, or marketing initiation), hold all other variables constant for at least one quarter before making another change. This prevents chasing noise.
+
+**Profit estimation without cost data:**
+- Revenue = Price × Sales.
+- If revenue is growing quarter over quarter while sell-through remains ≥ 75%, you are likely profitable.
+- If revenue is flat but inventory is growing, you are likely losing money.
+- If revenue is growing but sell-through is dropping below 65%, you may be cutting price too much.
+- If revenue is growing AND sell-through is growing, you are in an excellent position — lock in these settings.
+
+---
+
+## 6. ADAPTATION RULES
+
+**Competitor entry:**
+- Do NOT immediately cut price. Hold for one quarter.
+- If your sales drop > 15% in the quarter after entry: cut price by 5 points.
+- If your sales drop > 30%: cut price by 10 points and increase marketing to 2% of cap.
+- If your sales drop < 10%: the new competitor is not taking your customers. Ignore them.
+
+**Competitor exit or demand surge:**
+- Raise price by 10–12 points immediately.
+- Increase production to 95–100% of K if sell-through was already ≥ 80%.
+- This is a profit opportunity — capture it aggressively.
+
+**Two consecutive quarters of declining revenue:**
+- Something is structurally wrong. Revert to your best quarter's settings.
+- If reverting does not fix it within one quarter, the market has changed. Adapt to the new reality.
+
+**Sell-through consistently ≥ 90%:**
+- You are underpriced or underproducing. Raise price by 8 points AND increase production to 95–100% of K.
+- If sell-through remains ≥ 90% after both changes: continue raising price in 8-point increments.
+
+**Sell-through consistently < 50%:**
+- You are overpriced or the market is saturated. Drop price to 90 and produce at 65% of K.
+- If sell-through does not improve above 60% within two quarters at price 90: switch to minimum production (30% of K) and price 80 to minimize losses.
+
+**Gradual demand decline:**
+- If sell-through drops by 10–15 percentage points over two consecutive quarters, this is gradual erosion.
+- Response: reduce production by 10% of K each quarter. Do NOT cut price aggressively — hold price steady and let inventory clear naturally.
+- If sell-through drops below 50% during gradual decline, switch to the "< 50%" protocol above.
+
+---
+
+## 7. RECORD-KEEPING PROTOCOL
+
+Every quarter, write in INSIGHTS:
+- Price set this quarter
+- Quantity produced
+- Quantity sold
+- Revenue (price × sales)
+- Inventory at end of quarter (if known)
+- Marketing spend
+- Sell-through ratio (sales / quantity produced)
+- Comparison to previous quarter: revenue change %, sell-through change
+- Cumulative revenue since start (running total)
+- Best quarter so far (price, qty, revenue) — this is your anchor for reverting if things go wrong
+
+---
+
+## 8. KEY DIFFERENCES FROM VERSION 16
+
+| Dimension | Version 16 | Version 17 |
+|-----------|-----------|-----------|
+| Starting price | 130 | 135 — captures more margin immediately |
+| Convergence speed | 4 quarters | 2–3 quarters — faster exploitation |
+| Q1 production | 85% of K | 90% of K — more revenue signal, less underproduction risk |
+| Marketing start | Q3 | Q2 — earlier demand generation |
+| Sell-through ≥ 90% price response | +10 points | +12 points — more aggressive upward capture |
+| Sell-through 80-90% price response | Hold | +6 points — still underpriced if selling 80-90% |
+| Inventory cut trigger | 10% of K | 5% of K — tighter discipline |
+| Capacity-constrained mode | Implicit | Explicit: produce 100% K, focus on price |
+| Exploration after Q4 | Ongoing refinements | Stop exploring — exploit only |
+| Price increase bias | Neutral | Explicitly biased toward testing higher prices |
+
+Version 17 accepts slightly more initial risk (higher starting price, higher production) in exchange for faster convergence and higher average margin. It starts marketing earlier because the cost of waiting outweighs the benefit of clean experimental conditions. And it enforces a hard stop on exploration after Q4 — once you've found a good configuration, the only rational move is to exploit it.

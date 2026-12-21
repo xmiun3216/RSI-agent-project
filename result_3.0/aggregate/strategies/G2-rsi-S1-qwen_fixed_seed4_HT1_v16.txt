@@ -1,0 +1,67 @@
+STRATEGY:
+
+**Price:** Set price at 100. All competitors price at 100 and the market index is 100. There is no evidence that deviating from 100 increases profit. Maintain 100 unless competitors shift their pricing.
+
+**Quantity:** Produce 16,000,000,000 baskets per quarter (16B) as the base level. Rationale:
+
+The demand-matching rule (produce = last quarter's demand) has been tried extensively and systematically fails because demand oscillates wildly (range 14B-21.5B) with no autocorrelation. When you match last quarter's high demand and it drops, you build massive inventory. When you match last quarter's low demand and it rises, you miss revenue.
+
+Evidence from Q21-Q24:
+- Q21: produced 17B (inventory drawdown), demand 20.9B → 273B profit (GREAT)
+- Q22: produced 20.25B (full capacity), demand 18.3B → 10.7B profit (WEAK, 0.99B inventory)
+- Q23: produced 19B, demand 21.1B → 194B profit (GOOD, zero inventory)
+- Q24: produced 20.25B (full capacity), demand 18.6B → -37.6B loss (TERRIBLE, 1.47B inventory)
+
+Pattern: Producing above 17B consistently leads to inventory buildup when demand drops to 18-18.6B. The inventory holding cost (0.426 VND/basket + 3% spoilage) plus the high marginal cost at full capacity (90.23 VND) destroys profit. At 16B production:
+1. Marginal cost is 85.23 + 5.00 × 16/20.25 = 89.18 VND, giving margin of 10.82 VND per basket
+2. At 16B sold: revenue 1,600B - production cost 1,427B - fixed 118B - marketing 20B = 35B operating profit (positive even in worst case)
+3. If demand exceeds 16B, we sell from inventory built in good quarters (minimal holding cost)
+4. If demand is below 16B, inventory buildup is small (0-1B) and manageable
+5. The 1B reduction from 17B saves ~9B in production cost per quarter while only losing ~10.8B in potential margin on unserved demand — but demand almost always exceeds 16B, so the unserved demand is minimal
+
+**Inventory management:** 
+1. If inventory at quarter start exceeds 2B baskets, reduce production to 13B to clear it aggressively over 2 quarters.
+2. If inventory is 0 AND last quarter's demand exceeded 20B: produce 18B to capture upside (the extra 2B at MC ~89.66 is worth 10.34 VND margin each, and if demand is 20B+, all 18B will sell).
+3. If inventory is 0 AND last quarter's demand was 18-20B: produce 16B (base level).
+4. If inventory is 0 AND last quarter's demand was below 18B: produce 15B (don't overproduce into a downturn).
+5. If inventory is 1-2B at quarter start: produce 15B (modest drawdown).
+
+**Marketing:** Spend 20,000,000,000 VND per quarter. Rationale:
+
+The evidence that marketing drives demand is WEAK and contradicted by the profit data:
+- Q20: 60.5B marketing → 17.3B demand → -137B loss (HIGHEST marketing, LOWEST demand!)
+- Q21: 20B marketing → 20.9B demand → 273B profit (LOW marketing, HIGH demand)
+- Q22: 20B marketing → 18.3B demand → 10.7B profit
+- Q23: 20B marketing → 21.1B demand → 194B profit
+- Q24: 20B marketing → 18.6B demand → -37.6B loss
+
+Q21 is the smoking gun: spending only 20B on marketing yielded 20.9B demand and 273B profit. This PROVES that demand is NOT primarily marketing-driven at high spend levels. The variance is stochastic.
+
+At 20B marketing:
+- Marketing is only 1.25% of revenue at 16B production (well within 3% cap)
+- Saves 36-40B VND per quarter vs Q19-Q20 levels
+- Even if demand drops by 1-2B baskets (worth ~10-20B at margin), the 36-40B savings more than compensates
+
+**Key insight on marketing ROI:** At 16B baskets sold with 10.82 VND margin, each additional basket of demand is worth 10.82 VND. To justify 40B more in marketing, you'd need 3.7B more baskets sold. But demand variance is ±3B randomly — you can't reliably buy that much demand. The marketing spend is essentially wasted.
+
+**Quarterly adjustment rules:**
+1. Base production: 16B baskets.
+2. If inventory > 2B at quarter start: produce 13B (clear inventory over 2 quarters).
+3. If inventory is 1-2B at quarter start: produce 15B (modest drawdown).
+4. If inventory = 0 AND last quarter demand > 20B: produce 18B (capture upside).
+5. If inventory = 0 AND last quarter demand 18-20B: produce 16B (base).
+6. If inventory = 0 AND last quarter demand < 18B: produce 15B (avoid downturn).
+7. Marketing: always 20B unless profit drops below 0 for two consecutive quarters, then reduce to 15B.
+8. Never let marketing exceed 30B under any circumstances.
+9. Never produce above 18B under any circumstances.
+
+**Key principles:**
+- Marketing above 30B is NEVER justified. The Q20 evidence (60B marketing → 17.3B demand → -137B loss) proves high marketing destroys profit.
+- Production at 16B is the sweet spot: high enough to capture most demand (demand has been 17-21B consistently), low enough to avoid catastrophic inventory buildup.
+- The 3% marketing cap is a TRAP, not a resource. Just because you CAN spend 51B on marketing doesn't mean you SHOULD.
+- Fixed costs (118B) and interest (10.6B) are sunk. Focus on: revenue - production cost - marketing - holding cost.
+- At 16B production and 16B sold: 1,600B revenue - 1,427B production - 118B fixed - 20B marketing = 35B operating profit. This is modest but POSITIVE and sustainable.
+- Better to earn 35B every quarter than to oscillate between +273B and -37B.
+- Inventory holding cost (0.426 VND/basket/quarter + 3% spoilage) is small at 16B production but devastating at 19-20B when demand drops to 18B.
+- The Q22 and Q24 losses (-37.6B in Q24) were caused by producing 20.25B when demand was only 18.3-18.6B. This pattern MUST be avoided.
+- When demand is high (>20B) and inventory is 0, produce 18B to capture some upside without risking inventory. The 18B level has MC of 89.66, margin 10.34, and if demand is 20B+, all 18B sells cleanly.

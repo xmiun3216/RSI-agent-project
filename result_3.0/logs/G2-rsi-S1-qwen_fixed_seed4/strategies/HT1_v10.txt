@@ -1,0 +1,59 @@
+STRATEGY:
+
+**Price:** Set price at 100. All competitors price at 100 and the market index is 100. There is no evidence that deviating from 100 increases profit. Maintain 100 unless competitors shift their pricing.
+
+**Quantity:** Use a 2-quarter moving average of observed demand with a 17B floor, adjusted for inventory. Rationale:
+
+The demand-matching rule (produce exactly last quarter's demand) worked well in Q13-Q14 but failed catastrophically in Q16: demand crashed to 14B, the rule prescribed producing only 13.4B (13.97B demand minus 557M inventory), and the resulting 347B loss came from paying 118B fixed costs while generating only ~14.5B in sales revenue. The root cause was not inventory — it was producing far too little to cover fixed costs.
+
+Key insight: At 17B production, marginal cost is ~89.4 VND, margin is ~10.6 VND, gross margin is ~180B, and after 118B fixed + 25B marketing, profit is ~37B — still positive. At 13.4B production, gross margin is only ~110B, which cannot cover 118B fixed + 25B marketing = 143B, guaranteeing a loss. The 17B floor ensures we never produce below the break-even volume.
+
+Production formula:
+1. Compute target = average of last 2 quarters' observed demand (or just last quarter's demand if only one quarter of history is available).
+2. Apply floor: target = max(target, 17,000,000,000).
+3. Apply ceiling: target = min(target, capacity K).
+4. Adjust for inventory: production = max(target - current_inventory, 17,000,000,000), capped at K.
+
+Why 17B specifically:
+- Demand has never fallen below 17B in any observed quarter (range: 17.2B to 21.0B across Q5-Q15).
+- Q16's 14B demand was an extreme outlier — the total market also contracted (86B vs 89-91B in prior quarters), suggesting a temporary shock.
+- At 17B production, we remain profitable even if demand is as low as 14B (we sell 14B, hold 3B inventory at modest holding cost, and still generate enough revenue to cover fixed costs).
+- The 2-quarter average smooths out single-quarter spikes and dips, reducing the risk of chasing a transient demand level.
+
+Expected behavior:
+- Normal quarters (demand 18-20B): produce 17.5-19B, sell most of it, minimal inventory.
+- High-demand quarters (demand 20B+): produce 18-19B (capped by capacity at 20.25B), may have some unmet demand but avoid overproduction.
+- Low-demand quarters (demand 14-17B): produce 17B (floor), sell what demand exists, hold modest inventory (1-3B) but still generate positive profit.
+- Recovery quarters (demand rebounds after a dip): produce 17-18B, capture most of the rebound.
+
+**Marketing:** Spend 25,000,000,000 VND per quarter. Rationale from observed data:
+- Q4: 56.3B marketing → 20.9B demand
+- Q5: 58.5B marketing → 17.85B demand (WORSE than Q4 with less spend!)
+- Q6: 45B marketing → 21.2B demand
+- Q7: 45B marketing → 18.4B demand
+- Q8: 30B marketing → 18.2B demand
+- Q13-Q16: 25B marketing → 18.5B, 21.0B, 19.4B, 14.0B demand
+
+Key observations:
+1. Marketing above 45B is clearly wasteful (Q5 disaster: -106B profit).
+2. Q8 at 30B marketing yielded 18.2B demand — nearly identical to Q7's 18.4B at 45B marketing.
+3. Q13-Q16 at 25B marketing yielded demand ranging from 14B to 21B — the variance is stochastic, not marketing-driven.
+4. The relationship between marketing and demand has a floor around 17-18B regardless of spend level in the 25-45B range.
+5. At 25B marketing (~1.4% of revenue), we are well within the 3% cap with room to increase if needed.
+
+**Quarterly adjustment rules:**
+1. Production = max(average of last 2 quarters' demand - current inventory, 17B), capped at capacity K.
+2. If inventory exceeds 2B baskets at quarter start, reduce production by 1B below the formula result (but never below 17B floor).
+3. If profit per quarter drops below 30B for two consecutive quarters AND demand is below 16B for both quarters, reduce marketing by 3B and reassess.
+4. If demand exceeds 20B for two consecutive quarters, consider price increase to 101 to ration demand and improve per-unit margin.
+5. Always check marketing cap (3% of last quarter's revenue) before setting marketing budget.
+6. If competitors increase marketing significantly (above 10B for any major firm), consider matching up to 35B but not beyond.
+
+**Key principles:**
+- NEVER produce below 17B baskets per quarter. At 17B, marginal cost is ~89.4 VND, margin is ~10.6 VND, and gross margin (~180B) covers fixed costs (118B) plus marketing (25B) with ~37B remaining. Below 17B, the firm cannot cover its fixed costs and guaranteed losses result.
+- The 2-quarter moving average smooths demand volatility better than single-quarter matching, which caused overreaction in both directions (Q15 overproduced chasing Q14's 21B spike; Q16 underproduced chasing Q15's 19.4B before demand crashed to 14B).
+- Marketing is NOT the primary demand lever at levels above 25B. Demand appears stochastic with a floor of ~17-18B. Spend the minimum needed to maintain demand above 17B.
+- Fixed costs (118B) and interest (10.6B) are sunk — focus on maximizing contribution margin times volume sold minus marketing.
+- Target: sell 17-19B baskets per quarter at 100 price with ~10-15 VND margin = ~170-285B gross margin minus 118B fixed minus 25B marketing minus holding costs = ~30-140B pre-tax profit per quarter.
+- Every 1B VND saved on marketing is 1B VND of pure profit (since marginal marketing ROI at 25-30B is near zero or negative).
+- Inventory holding cost (0.426 VND/basket/quarter) plus 3% spoilage is manageable at 1-2B baskets (~426-852M holding + 30-60M spoilage) but becomes severe above 3B. The 17B floor may occasionally create 1-3B inventory in low-demand quarters, but this is far preferable to the 347B loss from producing only 13.4B.

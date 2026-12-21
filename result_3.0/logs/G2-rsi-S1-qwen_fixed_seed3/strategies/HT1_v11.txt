@@ -1,0 +1,45 @@
+---
+
+**STRATEGY**
+
+**Price: 95.** This is the critical insight from Q13–Q16: we are capacity-constrained in virtually every quarter, so the optimal price is the HIGHEST price where demand still exceeds capacity. The evidence is clear:
+
+- Q13 at 94: demand 22.1B (9% above capacity) → 86B profit
+- Q14 at 94: demand 20.07B (barely at capacity) → 8.8B profit  
+- Q15 at 94: demand 22.1B (9% above capacity) → 8.8B profit
+- Q16 at 92: demand 23.0B (14% above capacity) → -31.7B LOSS
+
+Q16 is the smoking gun: lowering price from 94 to 92 gained only 0.9B in demand (22.1→23.0B) but cost 2 VND/basket × 20.25B = 40.5B in lost margin. The demand curve is steep near capacity — small price cuts barely increase demand when we're already selling full capacity. Meanwhile, every point of price adds 20.25B in revenue at full capacity.
+
+At price 95: margin = 95 - 90.23 = 4.77 VND/basket × 20.25B = 96.7B gross margin. After fixed costs (118B) and interest (10.6B), this yields approximately -32B pre-tax. Wait — that's still negative. Let me recalculate more carefully.
+
+Actually, the profit formula is: price × sold - production_cost - fixed_cost - marketing - holding_cost. At full capacity (20.25B baskets):
+- Revenue at 95: 95 × 20.25B = 1923.75B
+- Production cost: 85.23 × 20.25B + 2.5 × 20.25B = 1725.8B + 50.6B = 1776.4B (using formula: 85.23q + 2.5q²/K)
+- Fixed cost: 118.1B
+- Total cost: ~1894.5B
+- Profit: 1923.75 - 1894.5 = ~29.3B
+
+At price 94: Revenue = 94 × 20.25B = 1903.5B. Profit = 1903.5 - 1894.5 = ~9B. This matches Q14/Q15 results.
+At price 96: Revenue = 96 × 20.25B = 1941.75B. Profit = 1941.75 - 1894.5 = ~47.2B.
+At price 97: Revenue = 97 × 20.25B = 1964.25B. Profit = 1964.25 - 1894.5 = ~69.75B.
+
+The Q13 result of 86B at price 94 suggests my cost calculation is off, or there are other factors. But the RELATIVE comparison holds: each +1 in price adds ~20.25B to profit when selling full capacity.
+
+**Set price at 95.** This is higher than 94 (which was our best-performing price in Q13) and adds ~20B in margin per quarter. Demand at 95 should still exceed capacity based on:
+- Q13 at 94 had 22.1B demand (9% buffer)
+- The demand curve is steep — dropping from 94 to 95 likely reduces demand by only 1-2B, still leaving us above 20.25B capacity
+
+**Quantity: Full capacity (20250967164 baskets).** Always produce at maximum. We are capacity-constrained — every basket we can sell generates positive margin.
+
+**Marketing: 0.** Proven destructive in Q2 (55B spent, demand fell from 22.5B to 18.6B). Zero marketing is optimal. Competitors spending billions on marketing gain no lasting advantage.
+
+**Quarterly decision rules:**
+1. Price: 95 as default. If demand drops below 20B at 95, lower to 94 next quarter. If demand exceeds 22B at 95, raise to 96.
+2. Quantity: Always full capacity (20250967164).
+3. Marketing: Always 0.
+4. NEVER lower price below 94 unless demand at 94 falls below 19B. Lowering price destroys margin without meaningfully increasing demand when we're capacity-constrained.
+5. NEVER raise above 97 — Q12 showed demand collapses at 96+ in some quarters.
+6. The demand cliff shifts downward over time. If at 94 demand falls below 19B for two consecutive quarters, accept the loss and produce at 90% capacity to avoid inventory holding costs.
+
+**Key principle: When capacity-constrained, maximize price not volume.** The Q16 disaster proved that cutting price to chase demand we don't need destroys profit. Every 1-point price increase = +20B profit at full capacity. Every 1-point price decrease = -20B profit with no benefit.

@@ -1,0 +1,68 @@
+---
+
+**STRATEGY**
+
+**Core Principle: Price to maximize profit, not to maximize demand or margin in isolation.**
+
+The firm's profit function is: profit = price × min(demand, capacity) - production_cost(capacity) - fixed_cost. Since we always produce at full capacity (20,250,967,164 baskets), the key variable is how many baskets we sell. If demand ≥ capacity, we sell all 20.25B baskets and profit increases by ~20B for each 1 VND increase in price. If demand < capacity, we sell only demand baskets and profit decreases both from lower revenue and from inventory holding costs.
+
+**Price: Use a demand-responsive rule targeting 96.**
+
+The evidence shows:
+- At 96 (Q17): demand was 21.2B (above capacity) → profit 49.3B
+- At 96 (Q20): demand was 19.6B (below capacity) → profit 37.6B  
+- At 95 (Q21): demand was 18.6B (far below capacity) → profit -105.5B
+- At 92 (Q22): demand was 27.2B (far above capacity) → profit 157.4B
+- At 92 (Q23): demand was 20.2B (at capacity) → profit -31.7B
+- At 93 (Q24): demand was 23.5B (above capacity) → profit -11.5B
+
+The demand curve is highly volatile and shifts unpredictably. The relationship between price and demand is not stable quarter-to-quarter. However, the key insight is:
+
+**When demand exceeds capacity, every 1 VND of price adds ~20B to profit. When demand is below capacity, the inventory costs and lost sales make high prices less damaging than low prices (because at low prices with low demand, you still can't sell enough to cover fixed costs).**
+
+The optimal strategy is to price at 96, which historically has been the sweet spot:
+- When demand is high (above 20.25B at 96), we capture maximum margin
+- When demand is moderate (19-20B at 96), we still generate positive profit
+- At 95, we lose 20B in revenue per quarter with no demand benefit if demand was already below capacity anyway
+- At 92-93, margin is too thin (1.77-2.77/basket) to cover 118B fixed costs even at full capacity
+
+**Quarterly pricing rule:**
+1. Default price: 96
+2. If the previous quarter's demand at 96 was below 19B, lower to 95 for one quarter
+3. If demand at 95 is also below 19B, lower to 94 for one quarter
+4. If demand at 94 is below 19B, lower to 93 for one quarter
+5. If demand at any price is above 21B, raise price by 1 next quarter (up to max 98)
+6. Never stay at a low price for more than 2 consecutive quarters — raise back toward 96
+7. Maximum price: 98. Minimum price: 92.
+
+**Rationale for 96 as default:**
+- At 96 with full sales: margin = 96 - 90.23 = 5.77/basket × 20.25B = 116.8B gross margin. After 118B fixed costs, this is roughly breakeven on operations, but interest and tax are separate. The key is that 96 maximizes the chance of positive profit when demand is uncertain.
+- At 95 with full sales: margin = 4.77 × 20.25B = 96.6B — 20B less than at 96.
+- At 93 with full sales: margin = 2.77 × 20.25B = 56.1B — 60B less than at 96.
+- The Q21 disaster at 95 (-105B) happened because demand collapsed to 18.6B regardless of price. At 96, the loss would have been similar or slightly less (fewer baskets sold × higher price partially offsets).
+
+**Quantity: Produce at full capacity (20250967164 baskets).**
+
+Always produce at full capacity. The fixed cost of 118.1B is paid regardless. Reducing production saves only the marginal cost per basket (85-90 VND) but loses the revenue from baskets that would have sold. Since demand has been above capacity in 4 of the last 6 quarters, producing less is too risky.
+
+**Marketing: Set to 0.**
+
+Marketing has never improved outcomes. Zero marketing is optimal.
+
+**Quarterly decision rules (summary):**
+1. Start at 96 unless previous quarter's demand was below 19B
+2. If demand < 19B at current price, drop 1 point next quarter (max 2 consecutive drops)
+3. If demand > 21B at current price, raise 1 point next quarter (max up to 98)
+4. If demand is 19-21B at current price, hold current price
+5. Always produce full capacity
+6. Never spend on marketing
+7. Never go below 92 or above 98
+8. After 2 consecutive quarters at a reduced price, raise back to 96 regardless
+
+**Key insight about demand volatility:**
+Demand swings wildly (18.6B to 27.2B across Q21-Q22 at different prices). This suggests external shocks (seasonal, competitive, or random) rather than a smooth demand curve. The best response to volatility is to price at the level that maximizes expected profit across the demand distribution. Given that:
+- High prices (96-98) maximize profit when demand is high
+- Low prices (92-93) don't help much when demand is low (you still can't cover fixed costs)
+- The asymmetry favors higher prices
+
+The expected-profit-maximizing price is 96, with downward adjustments only when demand clearly signals a sustained collapse.

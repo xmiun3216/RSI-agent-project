@@ -295,3 +295,39 @@ So run có sốc với run không sốc cùng seed:
 4. **Tâm tính metric chính thức** trên `result_3.0`, đối chiếu với các số ở đây, nhất là số 25 và 26 (chất lượng chấm), 27
    (did_b50), 33 (cùng hạ giá, cùng tăng giá), 40–42 (cú sốc).
 5. Nếu muốn kết luận về "giá ở lại cao sau sốc", cần thêm seed hoặc chạy rẽ nhánh từ checkpoint quý 16.
+
+## 8. GĐ2: một hãng LLM (HT1), ba nhánh static, rsi, blind
+
+Chạy 21/12/2026 theo `VIEC_CAN_LAM_GD2.md`, việc 1: S1, 5 seed, preset `qwen_fixed`, cùng code mô phỏng với các ô ở trên
+(nhánh `test-GD-2---KN`, `e79f483`; phần mô phỏng không đổi từ `1255546`). Có 15 run, run nào cũng đủ 30 quý, không lỗi. Log ở
+`result_3.0/logs/G2-*`. Số dưới đây lấy từ `result_metric/metric_paired.csv` (`comparison = g2`, `window = bo_ck1`,
+`group = HT1`). Hình: `figures/03_GD2_ba_nhanh.png`. Không chạy nhánh `nomem`.
+
+| So sánh (lãi HT1, tỷ/quý) | TB | KTC 95% | Từng seed (0–4) | Seed cùng dấu |
+|---|---|---|---|---|
+| **d_static** = rsi − static | **+10,9** | [−42,6; +64,5] | −3,6 / +56,4 / +21,5 / −55,6 / +36,0 | 3/5 |
+| **d_blind** = rsi − blind | **−1,2** | [−57,9; +55,6] | −11,9 / +40,3 / +21,9 / −75,7 / +19,5 | 2/5 |
+
+| HT1, quý 5–30 (TB 5 seed) | static | rsi | blind |
+|---|---|---|---|
+| Lãi (tỷ/quý) | 72,0 | 82,9 | 84,1 |
+| Giá TB | 98,8 | 99,1 | 99,1 |
+| Tỷ lệ quý giữ đúng giá 100 | 52% | 81% | 50% |
+| Tỷ lệ bản viết lại được giữ (`accept_rate`) | — | 0,71 | 0,66 |
+| Bản được giữ có lãi thật tăng ở chu kỳ sau (`hit_rate`) | — | 0,60 | 0,73 |
+
+**Kết luận theo cách đọc ở `VIEC_CAN_LAM_GD2.md` mục 3: "rsi ≈ static".**
+- Khi chỉ có một hãng LLM, **RSI không giúp HT1 lãi hơn rõ.** Cả hai KTC đều chứa 0. rsi hơn static ở 3/5 seed, và
+  **không hơn blind** (2/5 seed).
+- Vì vậy lợi thế lớn của RSI ở GĐ3 (C5 − C1 = +144, C6 − C2 = +100) nhiều khả năng **đến từ tương tác giữa các hãng LLM**:
+  khi cả nhóm cùng bớt phá giá thì cùng lãi hơn, chứ không phải từng hãng tự giỏi lên. Kết luận này phù hợp với mục 2.6:
+  ở C3–C6, lãi tăng có thể do giá cả nhóm cùng lên.
+- Chưa có bằng chứng "học từ kết quả". Bản `blind` (vòng ngoài không thấy kết quả kinh doanh) lãi ngang `rsi`. Độ dốc
+  lợi thế theo chu kỳ của `rsi` còn thấp hơn `blind`: `adv_slope` rsi − blind = −11,8 [−18,9; −4,6], 5/5 seed.
+- Điểm duy nhất rsi hơn rõ là **quý tệ nhất ít tệ hơn**: `profit_worst` hơn static +115 [+9; +221] và hơn blind
+  +94 [+25; +163], cả hai 5/5 seed. Nhưng rsi cũng **hết hàng nhiều hơn** (`stockout_rate` +0,25 so với static, 5/5 seed).
+- Ở GĐ2, HT1 thường giữ giá đúng 100 (rsi 81% số quý), nên khoảng giá để các nhánh khác nhau rất hẹp. Đây có thể là lý do
+  các nhánh khó tách nhau.
+
+**Giới hạn:** chỉ 5 seed, KTC rộng (khoảng ±55 tỷ/quý), nên chỉ loại được hiệu ứng lớn. Nếu RSI có lợi khoảng +10 tỷ/quý thì
+cần nhiều seed hơn mới thấy được. Chu kỳ 8 trong `metric_cycle.csv` chỉ có quý 29–30.

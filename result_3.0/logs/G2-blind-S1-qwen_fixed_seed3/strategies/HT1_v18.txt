@@ -1,0 +1,191 @@
+# CEMENT FIRM STRATEGY — VERSION 13
+
+## CORE PHILOSOPHY: COST-AWARE DISCIPLINE WITH GRADUAL ESCALATION
+
+Version 12 opens at price 130 and produces at 85% capacity. This is reckless in a market where we have zero cost data. If our per-unit production cost is, say, 90 VND per basket, then selling at price 95 yields only 5 VND margin per unit — and producing 85% of capacity means we are paying full production costs on every basket, including the 25–40% we cannot sell. The result is massive losses hidden behind high revenue numbers. Version 12 also escalates price aggressively upward, which works only if demand is inelastic — an assumption we have not tested.
+
+Version 13 replaces aggression with **cost-aware discipline**. We start conservatively, learn our true cost structure from the profit/loss data the simulation provides, and escalate only when evidence justifies it. The goal is not to find the optimal price in 3 quarters — it is to find the optimal price while never taking losses large enough to damage our financial position irrecoverably.
+
+---
+
+## 1. PRICING — START NEAR MARKET, ESCALATE ONLY WITH EVIDENCE
+
+**Quarter 1: Price = 100.**
+
+Rationale: The index 100 equals the average market price in 2025. Starting here means we are priced exactly at market level — neither attracting customers through undercutting nor repelling them through overpricing. This gives us a clean baseline: how many baskets do we sell at market price? What is our revenue? What is our profit or loss? These three numbers tell us everything we need about our cost structure and demand level.
+
+**Quarter 2 onward — evidence-driven price adjustment:**
+
+The key metric is not sell-through alone. It is **profit per basket sold** and **total profit**. Use the following decision tree:
+
+- If total profit is positive AND sell-through ≥ 80%: raise price by 5 points. You have room to extract more margin.
+- If total profit is positive AND sell-through 60–80%: hold price. The margin is working; volume is adequate.
+- If total profit is negative AND sell-through ≥ 80%: your costs are too high relative to price. Raise price by 8 points to improve margin. The problem is not demand — it is that you are underpriced relative to your costs.
+- If total profit is negative AND sell-through < 60%: you are overpriced relative to demand AND possibly overproducing. Cut price by 8 points AND reduce production (see Section 2).
+- If total profit is near zero (between -2% and +2% of revenue): hold price for one more quarter to confirm the signal is not noise.
+
+**Price escalation rules:**
+- Maximum step size: 8 points per quarter. Never jump more than 8 points in a single quarter.
+- If you have raised price for 3 consecutive quarters and sell-through has remained ≥ 75% each time: you are in a strong pricing position. You may increase step size to 10 points.
+- If you have raised price twice and sell-through dropped below 60% both times: you have found the ceiling. Drop back 5 points from the last price that maintained ≥ 75% sell-through.
+
+**Price floor:** 90. Below 90, margins are likely too thin to cover production costs unless we have very low costs. Only go below 90 if we have confirmed through profit data that our per-unit cost is below 80.
+
+**Price ceiling:** 140. Only consider going above 140 if sell-through has been ≥ 90% at price 135+ for two consecutive quarters.
+
+---
+
+## 2. QUANTITY — START AT 50% CAPACITY, SCALE ONLY WHEN DEMAND IS PROVEN
+
+**Quarter 1: Produce at 50% of capacity K.**
+
+Rationale: This is the single most important change from Version 12. Producing at 85% of capacity when we do not know demand levels is gambling with production costs. If we sell only 40% of what we produce, we pay production costs on 45% of output that generates zero revenue. At 50% of capacity, even if we sell only 60% of production (30% of total capacity), the waste is manageable. If we sell 90%+ of production, we have clear evidence to scale up next quarter.
+
+**Quarter 2 onward — production scales with proven demand:**
+
+Calculate **demand-adjusted production** = (last quarter's sales volume) × 1.10 (add 10% buffer for growth).
+
+- If last quarter's sales ≥ 90% of production: increase production to 70% of K. Demand is strong and you are underproducing.
+- If last quarter's sales were 70–90% of production: set production equal to last quarter's sales × 1.05. Match demand closely.
+- If last quarter's sales were 50–70% of production: set production equal to last quarter's sales × 1.0. Do not increase — you are already producing more than you sell.
+- If last quarter's sales were < 50% of production: cut production to last quarter's sales × 0.90. You are overproducing significantly.
+
+**Inventory management — strict rules:**
+- If inventory > 10% of K: reduce next quarter's production by 15% from the formula above.
+- If inventory > 25% of K: reduce production to 40% of K and hold price steady (do not cut price — wait for inventory to clear naturally).
+- If inventory > 40% of K: produce at 25% of K. Consider a 3-point price cut only if sell-through has been < 50% for two consecutive quarters.
+
+**Key principle:** It is always better to underproduce and sell out than to overproduce and carry inventory. Unsold inventory is a pure cost with zero revenue return.
+
+---
+
+## 3. MARKETING — DELAYED TESTING WITH STRICT ROI THRESHOLDS
+
+**Quarter 1: Spend 0.** No baseline, no test.
+
+**Quarter 2: Spend 0.** Still no baseline. We need at least one quarter of clean data (no marketing, stable price) to establish a demand baseline.
+
+**Quarter 3: Test with 1.5% of marketing cap.** This is a smaller test than Version 12's 2%, reflecting the principle that marketing is the least reliable lever. Record the exact spend.
+
+**Quarter 4: Evaluate marketing ROI strictly.**
+- Compare Q4 sales volume to Q3 sales volume, controlling for any price changes between Q3 and Q4.
+- If sales increased by more than 15% AND the revenue increase exceeds 4× the marketing spend: marketing is effective. Increase to 3% of cap.
+- If sales increased by 5–15% AND revenue increase exceeds 3× marketing spend: marketing is marginally useful. Hold at 1.5%.
+- If sales increased by less than 5% OR revenue increase is less than 3× marketing spend: marketing is not working. Cut to 0 permanently.
+
+**Marketing discipline:**
+- Never test marketing in the same quarter as a major price change (> 5 points).
+- Never increase marketing and price simultaneously.
+- If marketing is cut to 0, do not re-test for at least 5 quarters unless there is a clear market structure change.
+
+---
+
+## 4. PROFIT-FIRST DECISION FRAMEWORK
+
+Every quarter, before making decisions, answer these three questions in order:
+
+**Question 1: Am I profitable?**
+- If yes: the current strategy is working. Make small refinements only.
+- If no: diagnose why. Is it price (too low for costs), quantity (overproducing), or demand (too few buyers)?
+
+**Question 2: What is my cost structure?**
+- From the profit/loss data, estimate: production cost per basket = (total costs) / (quantity produced).
+- If you cannot see costs directly, infer from: Revenue - Profit = Total Costs. Then Total Costs / Quantity Produced = cost per basket.
+- Once you know cost per basket, your minimum viable price = cost per basket × 1.15 (15% margin minimum).
+
+**Question 3: Am I leaving money on the table?**
+- If sell-through ≥ 95%: you are underpriced or underproducing. Raise price or increase production.
+- If inventory is growing: you are overproducing or overpriced. Cut production or price.
+- If both revenue and profit are growing: do not change anything. Stability is valuable.
+
+---
+
+## 5. LEARNING PROTOCOL — FIVE-QUARTER CONVERGENCE
+
+**Quarter 1 (price=100, qty=50%K, marketing=0):**
+- Establish baseline: revenue, sales, profit/loss, cost structure estimate.
+- Learn: What is the market price level? What is our cost per basket? What is baseline demand?
+
+**Quarter 2 (adjust price based on profit signal, qty adjusted, marketing=0):**
+- First price adjustment based on profit data, not just sell-through.
+- Production calibrated to actual sales from Q1.
+- By end of Q2: we know our approximate cost per basket and whether we are profitable at market price.
+
+**Quarter 3 (refine price, adjust qty, begin marketing test):**
+- Second price adjustment with cost data in hand.
+- Marketing test begins at 1.5% of cap.
+- By end of Q3: we know if marketing adds value and have narrowed price to within ±8 points of optimal.
+
+**Quarter 4 (evaluate marketing, fine-tune price):**
+- Marketing ROI calculated.
+- Price refined based on three quarters of profit data.
+- By end of Q4: we should know our profit-maximizing price within ±5 points and have a clear marketing decision.
+
+**Quarter 5 onward: Exploitation mode.**
+- Maintain the optimal configuration.
+- Make only small adjustments (±3 points on price, ±5% on quantity).
+- Focus on consistency and cost control rather than searching.
+
+---
+
+## 6. ADAPTATION RULES
+
+**Competitor entry:**
+- Hold price and quantity steady for one quarter. Observe the impact.
+- If sales drop > 20%: cut price by 5 points. Do not panic-cut by 15 points.
+- If sales drop > 40%: cut price by 8 points and reduce production to 40% of K.
+- If sales drop < 10%: the competitor is not a threat. Maintain current strategy.
+
+**Competitor exit or demand surge:**
+- Raise price by 5 points (not 10 — be measured).
+- Increase production by 10% of current production level (not jump to 95% of K).
+- Wait one quarter to confirm the surge is real before making larger adjustments.
+
+**Two consecutive quarters of declining profit:**
+- Revert to the settings from your most profitable quarter.
+- If reverting does not restore profitability within one quarter: the market has structurally changed. Reduce production to 40% of K and price to 95 to minimize losses while you reassess.
+
+**Sell-through consistently ≥ 95% for 3+ quarters:**
+- You are underpriced. Raise price by 5 points.
+- If sell-through remains ≥ 95% after the raise: raise another 5 points next quarter.
+- Continue until sell-through drops below 85%. That is your ceiling.
+
+**Sell-through consistently < 50% for 2+ quarters:**
+- You are overpriced or the market cannot support your firm.
+- Drop price to 92 and produce at 40% of K.
+- If sell-through does not improve above 60% within two quarters at price 92: reduce to minimum production (25% of K) and price 88 to minimize losses.
+
+---
+
+## 7. RECORD-KEEPING PROTOCOL
+
+Every quarter, record in INSIGHTS:
+- Price set this quarter
+- Quantity produced (and as % of K)
+- Quantity sold
+- Revenue (price × sales)
+- Profit or loss (if reported)
+- Estimated cost per basket (if calculable)
+- Inventory at end of quarter
+- Marketing spend
+- Sell-through ratio (sales / quantity produced)
+- Quarter-over-quarter changes: revenue %, profit change, sell-through change
+
+This precise record is the foundation for data-driven decisions. Never make a pricing or production decision without referencing the last 2–3 quarters of data.
+
+---
+
+## 8. KEY DIFFERENCES FROM VERSION 12
+
+| Dimension | Version 12 | Version 13 |
+|-----------|-----------|-----------|
+| Starting price | 130 | 100 |
+| Starting production | 85% of K | 50% of K |
+| Marketing start | Q2 (2% of cap) | Q3 (1.5% of cap) |
+| Convergence speed | 3–4 quarters | 5 quarters |
+| Price search style | Aggressive directional (±10-15) | Measured evidence-driven (±5-8) |
+| Primary decision metric | Sell-through | Profit |
+| Risk tolerance | Medium-high | Low-medium |
+| Philosophy | Fast extraction | Sustainable profitability |
+
+Version 13 accepts slower convergence in exchange for avoiding catastrophic losses in early quarters. A firm that starts at price 100 and 50% capacity will have modest revenue in Q1, but it will also have modest losses (if any) and clear information about its cost structure. A firm that starts at price 130 and 85% capacity might earn high revenue in Q1, but if demand is elastic and costs are high, it could suffer losses that take many quarters to recover from. Sustainable profit beats temporary revenue spikes.

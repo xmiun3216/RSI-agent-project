@@ -1,0 +1,106 @@
+---
+
+**STRATEGY**
+
+**Price: Set at 95 by default. Adjust based on observed demand.**
+
+Rationale: The evidence from Q17-Q20 is clear:
+- Q17 at 96: demand 21.2B (5% above capacity), profit 49.3B — excellent
+- Q18 at 97: demand 19.6B (3% below capacity), profit 43.2B — inventory buildup
+- Q19 at 97: demand 19.2B (5% below capacity), profit 33.1B — worse inventory
+- Q20 at 96: demand 19.6B (3% below capacity), profit 37.6B — still below capacity
+
+The demand curve has shifted downward over time. At 96, demand was 21.2B in Q17 but only 19.6B in Q20 — a 7.5% decay in just 3 quarters. At 97, demand is consistently below capacity. The sweet spot is 95:
+
+Profit calculations at full capacity (20.25B baskets):
+- At 95: margin = 95 - 90.23 = 4.77/basket × 20.25B = 96.6B gross margin - 118.1B fixed = -21.5B... 
+
+Wait — let me recalculate using actual Q17 results as calibration:
+- Q17 at 96: sold 20.25B, profit 49.3B
+- Revenue: 96 × 20.25B = 1944B
+- Production cost: 85.23 × 20.25B + 2.5 × 20.25B = 1725.7B + 50.6B = 1776.3B
+- Fixed cost: 118.1B
+- Gross profit: 1944 - 1776.3 - 118.1 = 49.6B ✓ (matches 49.3B closely)
+
+So the formula is: profit = price × 20.25B - 1776.3B - 118.1B = price × 20.25B - 1894.4B
+
+- At 95: 95 × 20.25B - 1894.4B = 1923.75B - 1894.4B = 29.35B
+- At 96: 96 × 20.25B - 1894.4B = 1944B - 1894.4B = 49.6B
+- At 97: 97 × 20.25B - 1894.4B = 1964.25B - 1894.4B = 69.85B (if demand ≥ capacity)
+
+The difference between 95 and 96 is 20.25B per quarter in profit. The difference between 95 and 94 is also ~20B. So each price point is worth ~20B/quarter.
+
+The critical question: will demand at 95 exceed capacity (20.25B)?
+
+Evidence:
+- Q17 at 96: demand 21.2B
+- Q20 at 96: demand 19.6B (demand has decayed ~1.6B in 3 quarters)
+- Demand decay rate: ~0.5B per quarter at the same price
+
+If demand continues decaying at 0.5B/quarter, by Q21 at 96 we'd expect ~19.1B. At 95, we'd expect ~19.1B + 1.5B (price elasticity ~1.5B per point) = ~20.6B. That's barely above capacity.
+
+At 94, demand would be ~20.6B + 1.5B = ~22.1B — safely above capacity.
+
+But at 94, profit is only 94 × 20.25B - 1894.4B = 1903.5B - 1894.4B = 9.1B. That's terrible.
+
+At 95, if demand is 20.6B (above capacity), profit = 29.35B. If demand is 20.0B (below capacity), we sell 20.0B:
+- Revenue: 95 × 20.0B = 1900B
+- Production cost: still 1776.3B (we produced full capacity)
+- Inventory: 0.25B × 0.426 = 0.1B holding cost
+- Profit: 1900 - 1776.3 - 118.1 - 0.1 = 5.5B — barely positive
+
+At 95, if demand is 19.5B:
+- Revenue: 95 × 19.5B = 1852.5B
+- Profit: 1852.5 - 1776.3 - 118.1 - 0.32 = -42.2B — catastrophic
+
+So the risk at 95 is real if demand decays further. But at 96, the risk is even worse (Q20 already showed 19.6B at 96).
+
+**The key insight: we need to track demand decay and respond quickly.**
+
+The demand curve is shifting downward at ~0.5B per quarter. We must price low enough to maintain demand above capacity, but high enough to generate meaningful profit.
+
+**Pricing rule:**
+- Default: 95
+- If last quarter's demand at 95 was ≥ 20.5B: hold at 95
+- If last quarter's demand at 95 was 20.0-20.5B: hold at 95 (marginal but acceptable)
+- If last quarter's demand at 95 was < 20.0B: drop to 94
+- If last quarter's demand at 94 was ≥ 21.5B: raise to 95
+- If last quarter's demand at 94 was < 20.5B: drop to 93 (emergency)
+- Never go above 96 (proven to cause demand shortfalls in current market)
+- Never go below 93 (margin too thin: 93 × 20.25B - 1894.4B = -11.9B loss)
+
+**Why 95 is better than 96 now:**
+- At 96, Q20 demand was 19.6B — below capacity. We accumulated 734M inventory.
+- At 95, we gain ~1.5B more demand buffer, making it likely demand stays above capacity.
+- The 20B/quarter profit difference (96 vs 95) is worth less than the risk of inventory losses and demand shortfalls.
+- Q17 at 96 was the last time demand exceeded capacity at that price. The market has shifted.
+
+**Quantity: Produce at full capacity (20250967164 baskets).**
+
+Always produce at full capacity. The fixed cost of 118.1B is paid regardless. Even if we sell slightly less than capacity, the marginal cost of the last basket (90.23) is well below any price we'd charge (93+), so producing full capacity is always correct when price > 90.23.
+
+The only scenario where producing less helps is if demand is catastrophically low (below 18B), which hasn't happened at prices ≥ 93.
+
+**Marketing: Set to 0.**
+
+Marketing has been proven destructive. Zero marketing is optimal. Competitors spending billions get no lasting advantage.
+
+**Quarterly decision procedure:**
+1. Check last quarter's demand (the "demand" figure in the report, not "sold")
+2. If price was 95 and demand ≥ 20.25B: keep price at 95
+3. If price was 95 and demand < 20.25B but ≥ 19.5B: keep price at 95 (one quarter of shortfall is acceptable; the decay may reverse)
+4. If price was 95 and demand < 19.5B: drop to 94
+5. If price was 94 and demand ≥ 21.0B: raise to 95
+6. If price was 94 and demand < 20.0B: drop to 93
+7. If price was 96 and demand < 20.25B: drop to 95
+8. Never exceed 96. Never go below 93.
+9. Always produce full capacity.
+10. Never spend on marketing.
+
+**Key risk management:**
+- The demand cliff shifts downward over time (~0.5B/quarter at same price).
+- At 95, we expect demand around 20-21B in Q21, which should be at or above capacity.
+- If demand drops below 20B at 95 for two consecutive quarters, the market has shifted enough that we need 94.
+- At 94, profit is thin (~9B) but positive. At 93, profit is negative (-12B). So 94 is the floor for sustainable operation.
+- Monitor the market price index: if it rises above 99, competitors may be raising prices, giving us more room. If it drops below 97, demand may be weakening further.
+- The profit at 95 (~29B) is 3x better than at 94 (~9B), so we should stay at 95 as long as demand supports it.

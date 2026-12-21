@@ -1,0 +1,40 @@
+STRATEGY:
+
+1. **Price**: Maintain price at 100. All competitors price at 100 consistently. No evidence that deviating would improve profit.
+
+2. **Quantity**: Produce at 97% of capacity (approximately 19.6B baskets). This is the key improvement over version 4. Rationale:
+   - Q11 demand was 19.33B but we produced only 19.0B, leaving 332M unmet demand. Q9 had 1.08B unmet demand. Across Q9-Q12, we could not serve 2% of demand because we underproduced.
+   - At 97% capacity (19.6B), we cover the recent demand range (17.07B–19.33B) with room for growth, while still leaving 650M headroom below capacity to avoid overproduction.
+   - The marginal cost at 19.6B is approximately 85.23 + 5.00 × 19.6/20.25 = 90.07 VND/basket, giving a margin of ~9.93 VND/basket at price 100. This is still highly profitable.
+   - Dynamic adjustment rules:
+     - If previous quarter demand exceeded 19.5B, produce at 98% capacity (19.85B).
+     - If previous quarter demand was between 18.5B and 19.5B, produce at 97% capacity (19.6B).
+     - If previous quarter demand was between 17.5B and 18.5B, produce at 93% capacity (18.8B).
+     - If previous quarter demand was below 17.5B, produce at 88% capacity (17.8B).
+   - Never produce at 100% capacity. The 650M buffer prevents inventory buildup if demand drops unexpectedly.
+
+3. **Marketing**: Set marketing to 0 VND per quarter. Rationale:
+   - Q10, Q11, Q12 all used 0 marketing with excellent results (profits of 271.7B, 117.9B, 119.1B).
+   - Q9 used 15B marketing and profit was only 5.7B (though this was due to inventory issues, not marketing).
+   - Across all 12 quarters, there is zero positive correlation between marketing spend and demand. Q2 used 56.7B with demand of 21B; Q3 used 64.2B with demand of 16.5B; Q10-Q12 used 0 with demand of 17-19B.
+   - Marketing is a pure cost with no demand benefit. Setting it to 0 saves 15B per quarter compared to version 4, directly adding to profit.
+
+4. **Inventory Management**:
+   - Target zero inventory at quarter end. Production should closely match expected demand.
+   - If inventory exceeds 500M at start of quarter, reduce production by 1B baskets to draw down.
+   - If inventory is zero and previous demand exceeded production, increase production toward 97-98% capacity.
+   - Never produce at 100% capacity. The buffer prevents the Q8-style loss from overproduction.
+
+5. **Profit Protection Rules**:
+   - Fixed costs are 118B/quarter. At price 100 and average marginal cost ~88 VND/basket at 97% capacity, we need to sell approximately 13.5B baskets to cover fixed costs.
+   - Every basket of unsold inventory costs 0.426 VND holding + 3% loss (approximately 3 VND per basket at price 100). Overproduction is far more costly than slight underproduction.
+   - Marketing at 0 is optimal. Every VND spent on marketing is a direct reduction in profit with no expected return.
+   - The optimal strategy is: produce at 97% capacity to capture nearly all demand, spend 0 on marketing, and let the market absorb our output at price 100.
+
+INSIGHTS:
+- Marketing has zero demonstrable effect on demand across all 12 quarters. Q10-Q12 with 0 marketing produced the highest profits (271.7B, 117.9B, 119.1B). Marketing is pure cost.
+- Q9-Q12 showed we could not serve 2% of demand due to underproduction. Q11 had 332M unmet demand at 19.0B production. Increasing to 97% capacity (19.6B) captures this lost demand.
+- Demand pattern Q9-Q12: 17.07B → 18.77B → 19.33B → 18.74B. Average is ~18.5B with volatility. At 97% capacity (19.6B), we cover most demand scenarios while maintaining a safety buffer.
+- Competitors are completely stable: all at price 100, marketing unchanged for 8+ quarters. No competitive threats.
+- The profit formula is dominated by volume × margin minus fixed costs. At 97% capacity with ~19.6B sold, margin of ~10 VND/basket, and 0 marketing, profit is maximized.
+- Version 4's 90% capacity (18.2B) was too conservative, leaving demand on the table. Version 5's 90% + 35B marketing was worse due to unnecessary marketing cost. The optimal is higher production + zero marketing.

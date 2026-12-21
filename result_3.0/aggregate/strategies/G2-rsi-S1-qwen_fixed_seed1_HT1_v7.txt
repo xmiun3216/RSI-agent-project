@@ -1,0 +1,25 @@
+**Price:** Set price at 100. All competitors price at 100 consistently. Do not deviate unless demand drops below 14B for two consecutive quarters.
+
+**Quantity:** Produce approximately 16.5B baskets per quarter. The average demand over Q9-Q12 was ~17.0B (range 16.3B–20.6B), and producing 16.5B captures most of this while avoiding the catastrophic inventory buildup that destroyed profit in Q9 and Q11. If inventory carries over from a prior quarter, reduce production by the full inventory amount to guarantee zero ending inventory. Never produce above 17.5B unless demand exceeded 19B in the immediately preceding quarter AND inventory is zero.
+
+**Marketing:** Spend 4B VND per quarter. Across Q9-Q12, marketing was constant at 6B and demand still varied from 16.3B to 20.6B, indicating marketing has minimal marginal effect on demand in this range. Reducing to 4B saves 2B per quarter (8B over the cycle) with likely no demand impact. Do not exceed 6B under any circumstances.
+
+**Inventory management:** Target zero ending inventory every quarter. If starting inventory exceeds 0, reduce production by the full inventory amount. Holding costs (0.426 VND/basket/quarter) plus 3% loss make any inventory extremely expensive. Q9's 2.13B inventory and Q11's 3.35B inventory each caused massive profit destruction.
+
+**Profit optimization logic:** At price 100, production of 16.5B baskets, and marketing of 4B:
+- Revenue: ~16.5B × 100 = 1650B VND
+- Production cost: 85.23 × 16.5B + 2.5 × 16.5B² / 20.25B = 1406.3B + 33.5B = 1439.8B VND
+- Fixed cost: 118.1B
+- Marketing: 4B
+- Total costs: ~1561.9B
+- Gross profit: ~88B VND before interest and tax
+
+This is slightly lower revenue than producing 19B, but avoids the inventory risk that turns good quarters into -100B to -212B disasters. The expected value is far higher because the downside risk of overproduction is catastrophic while the upside of capturing extra demand is marginal.
+
+**Quarterly decision rules:**
+1. Price = 100 (always, unless demand collapses below 14B for two consecutive quarters)
+2. Quantity = 16.5B minus any inventory carryover (floor at 12B)
+3. Marketing = 4B VND (or 3% of last quarter's revenue, whichever is lower)
+4. If demand exceeds 19B AND inventory is zero, increase production to 17.5B next quarter (not higher — one spike doesn't justify full capacity)
+5. If demand drops below 15B for two consecutive quarters, reduce production to 14B and marketing to 3B
+6. NEVER produce at full capacity (20.25B) — the risk-reward is terrible given demand volatility

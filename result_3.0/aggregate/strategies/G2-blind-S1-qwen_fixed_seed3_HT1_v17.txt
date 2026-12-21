@@ -1,0 +1,197 @@
+# CEMENT FIRM STRATEGY — VERSION 13
+
+## CORE PHILOSOPHY: DATA-DRIVEN PROFIT MAXIMIZATION WITH INVENTORY DISCIPLINE
+
+Version 12's biggest weakness is **ignoring accumulated data and inventory position**. It keeps applying generic sell-through thresholds without referencing what it has actually learned about this specific market. It also fails to account for inventory carryover when setting production, leading to either overproduction (wasted cost on unsold goods) or underproduction (forgone revenue). Version 13 fixes both problems by anchoring every decision to **realized profit data** and **total inventory position**, not just single-quarter sell-through ratios.
+
+---
+
+## 1. PRICING — ANCHOR TO OBSERVED DEMAND, NOT ARBITRARY THRESHOLDS
+
+**Quarter 1: Price = 120.**
+
+Rationale: Starting at 130 is too aggressive for a market with many competitors. 120 is high enough to test price tolerance but low enough to generate meaningful sales volume for learning. If we sell ≥ 80% at 120, we know the market supports premium pricing. If we sell < 50%, we know we need to drop fast.
+
+**Quarter 2 onward — profit-anchored pricing:**
+
+The key metric is **revenue per unit of capacity** (total revenue ÷ capacity K), not just sell-through. A price that sells 60% of capacity at a high margin may outperform a price that sells 95% at a thin margin.
+
+- Calculate revenue per basket sold each quarter. Track this over time.
+- If sell-through ≥ 85% AND revenue increased from last quarter: raise price by 5 points.
+- If sell-through ≥ 85% BUT revenue decreased: hold price (volume is high but margin may be compressing).
+- If sell-through 60–85% AND revenue increased: hold price, this may be near-optimal.
+- If sell-through 60–85% AND revenue decreased: drop price by 5 points.
+- If sell-through < 60%: drop price by 10 points.
+- If sell-through < 40%: drop price by 15 points.
+
+**Critical addition — revenue comparison rule:**
+After every price change, compare total revenue (price × units sold) to the previous quarter. This is the single most important signal:
+- Revenue up → the change was correct, continue or refine in same direction.
+- Revenue down by < 5% → ambiguous, repeat same settings one more quarter before deciding.
+- Revenue down by > 5% → reverse the change immediately.
+
+**Floor and ceiling:**
+- Hard floor: 85. Below this, margins are negligible.
+- Soft ceiling: 140. Only exceed 140 if sell-through ≥ 90% at 140 for two consecutive quarters.
+- If sell-through ≥ 95% at ceiling: push to 145, then 150 if still ≥ 95%.
+
+**Do NOT change price more than once every 2 quarters unless revenue drops > 10%.** Rapid price changes create noise that prevents learning. Each price level needs at least 2 quarters of data to distinguish signal from noise.
+
+---
+
+## 2. QUANTITY — INVENTORY-AWARE PRODUCTION PLANNING
+
+**The critical flaw in Version 12:** It sets production based only on current-quarter sell-through, ignoring inventory carried from previous quarters. If you produced 1000 and sold 700, you have 300 in inventory. Next quarter, if you produce 850 again and sell 700, your inventory grows to 400 — a growing dead-weight loss.
+
+**Quarter 1: Produce at 80% of capacity K.**
+
+Slightly more conservative than Version 12's 85%. The cost of overproduction (paying for unsold goods) is worse than the cost of slight underproduction (forgone revenue on a few baskets), because inventory accumulates and compounds.
+
+**Quarter 2 onward — inventory-adjusted production formula:**
+
+```
+Target production = Expected demand + Inventory drawdown allowance - Current inventory surplus
+```
+
+Practical rules:
+- **Expected demand** = last quarter's actual sales (not production). This is the best predictor.
+- **If inventory = 0:** Produce at 85% of K. You have no carryover to worry about.
+- **If inventory > 0 and < 10% of K:** Produce at 80% of K. Small inventory, manageable.
+- **If inventory ≥ 10% and < 25% of K:** Produce at 70% of K. Draw down inventory gradually.
+- **If inventory ≥ 25% and < 40% of K:** Produce at 55% of K. Aggressive drawdown.
+- **If inventory ≥ 40% of K:** Produce at 40% of K. Emergency inventory reduction.
+
+**Sell-through adjustment on top of inventory rules:**
+- If sell-through ≥ 95%: add 10% to the inventory-adjusted number (demand exceeds supply).
+- If sell-through < 50%: subtract 15% from the inventory-adjusted number (demand is weak).
+
+**The golden rule: Never let inventory grow for two consecutive quarters.** If inventory grew last quarter, this quarter's production MUST be lower than last quarter's production, regardless of sell-through signals. Inventory growth is a leading indicator of future losses.
+
+---
+
+## 3. MARKETING — DELAYED TEST, MEASURED AGAINST BASELINE
+
+**Quarter 1: Spend 0.** No baseline exists.
+
+**Quarter 2: Spend 0.** Establish a clean Q2 baseline without marketing distortion.
+
+**Quarter 3: Spend 3% of the marketing cap (maximum allowed).**
+
+Rationale: Version 12 tests marketing at only 2% of cap in Q2, which is too early (no clean baseline) and too small (may not generate a measurable signal). By Q3, we have two quarters of clean data to compare against. Spending the full 3% gives us a strong signal — either marketing clearly works or it clearly doesn't.
+
+**Quarter 4: Evaluate marketing ROI.**
+- Compare Q4 revenue to Q3 revenue, controlling for price and quantity changes.
+- If revenue increased by more than 2× the marketing spend: marketing works. Continue at 3% of cap.
+- If revenue increased by 1–2× the marketing spend: marginal. Reduce to 1.5% of cap and re-test next quarter.
+- If revenue did not increase: marketing does not work. Cut to 0 permanently.
+
+**Marketing + pricing interaction:**
+- Never test marketing in the same quarter you change price. One variable at a time.
+- If price changed last quarter, wait one more quarter before testing marketing.
+
+---
+
+## 4. LEARNING PROTOCOL — FIVE-QUARTER CONVERGENCE WITH EXPLICIT TRACKING
+
+**Quarter 1 (price=120, qty=80%K, marketing=0):**
+- Establish baseline revenue, sales volume, sell-through, inventory.
+- Record: Is demand strong? What is our revenue level?
+
+**Quarter 2 (adjust price based on Q1, adjust qty, marketing=0):**
+- First price adjustment. Clean baseline for marketing comparison next quarter.
+- Record: How sensitive is demand to price changes?
+
+**Quarter 3 (refine price, adjust qty, marketing=3% cap):**
+- Second price adjustment. Marketing test begins with full budget.
+- Record: Marketing signal, refined price sensitivity.
+
+**Quarter 4 (evaluate marketing, fine-tune price, adjust qty):**
+- Marketing ROI calculated. Price refined with 3 quarters of data.
+- Record: Is marketing worth continuing? What is our best-known price?
+
+**Quarter 5 onward: Exploitation mode.**
+- Lock in best price, best quantity, best marketing level.
+- Make only small refinements (±3 points on price, ±5% on quantity).
+- Focus on consistency and inventory management.
+
+---
+
+## 5. PROFIT DISCIPLINE — TRACK REAL PROFIT, NOT JUST REVENUE
+
+**The critical gap in Version 12:** It tracks revenue but never estimates profit. Revenue growing while inventory grows means profit is shrinking (you're paying production costs on unsold goods).
+
+**Every quarter, estimate profit as:**
+```
+Estimated profit ≈ (Price × Units sold) - (Production cost × Units produced)
+```
+
+Since we don't know exact production cost, use this proxy:
+- If revenue > revenue from the quarter with lowest production: you are likely profitable.
+- If inventory is growing AND revenue is flat: you are likely losing money.
+- If revenue is growing AND inventory is stable: you are likely profitable and improving.
+
+**The profit hierarchy:**
+1. **Inventory management** — preventing waste on unsold goods is the fastest way to improve profit. Every basket of excess inventory is pure loss.
+2. **Price** — affects margin on every unit sold.
+3. **Quantity** — affects cost base and inventory risk.
+4. **Marketing** — lowest leverage, test only after the above three are stable.
+
+---
+
+## 6. ADAPTATION RULES
+
+**Competitor entry:**
+- Hold price for one quarter. Do not panic.
+- If sales drop > 20%: cut price by 7 points.
+- If sales drop > 35%: cut price by 12 points and consider marketing.
+- If sales drop < 10%: ignore the competitor.
+
+**Competitor exit or demand surge:**
+- Raise price by 7 points immediately.
+- Increase production to 90% of K if inventory is low.
+- Do NOT increase production to 95%+ if inventory is already above 10% of K.
+
+**Two consecutive quarters of declining revenue:**
+- Revert to the settings from your best revenue quarter.
+- If reverting doesn't fix it in one quarter, the market has structurally changed. Adapt.
+
+**Sell-through consistently ≥ 95% for 2+ quarters:**
+- Raise price by 5 points.
+- Increase production by 10% (but respect inventory rules).
+
+**Sell-through consistently < 50% for 2+ quarters:**
+- Drop price to 95.
+- Reduce production to 60% of K.
+- If still < 50% after two more quarters at price 95: reduce to 40% of K and price 85 to minimize losses.
+
+---
+
+## 7. RECORD-KEEPING PROTOCOL
+
+Every quarter, record in INSIGHTS:
+- Price set, quantity produced, quantity sold, revenue, inventory at quarter end, marketing spend.
+- Sell-through ratio (sales / production).
+- Inventory change from last quarter (grew or shrank, by how much).
+- Revenue comparison to previous quarter (% change).
+- Estimated profit direction (improving, stable, or declining).
+- Cumulative inventory as % of K.
+
+This record is the foundation for all future decisions. Without it, you are guessing.
+
+---
+
+## 8. KEY DIFFERENCES FROM VERSION 12
+
+| Dimension | Version 12 | Version 13 |
+|-----------|-----------|-----------|
+| Starting price | 130 | 120 |
+| Starting production | 85% of K | 80% of K |
+| Inventory awareness | Ignored in production planning | Central to production planning |
+| Marketing test timing | Q2 at 2% of cap | Q3 at 3% of cap |
+| Pricing philosophy | Sell-through thresholds only | Revenue comparison + sell-through |
+| Price change frequency | Can change every quarter | Minimum 2 quarters between changes (unless revenue drops >10%) |
+| Profit tracking | Revenue only | Revenue + inventory-adjusted profit estimate |
+| Convergence speed | 3–4 quarters | 4–5 quarters (slower but more reliable) |
+| Inventory growth rule | Reactive (only if >15% of K) | Proactive (never allow 2 consecutive quarters of growth) |
+
+Version 13 accepts a slightly slower convergence in exchange for **much better inventory management and more reliable learning**. The biggest profit leak in cement manufacturing is overproduction leading to unsold inventory. Version 13 plugs that leak first, then optimizes price and marketing on a clean foundation.

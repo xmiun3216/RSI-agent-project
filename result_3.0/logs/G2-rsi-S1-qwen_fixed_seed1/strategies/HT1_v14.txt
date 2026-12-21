@@ -1,0 +1,70 @@
+---
+
+**STRATEGY (Version 13):**
+
+**Price:** Set price at 100. All competitors price at 100 consistently across all observed quarters. There is no evidence that deviating from 100 helps. Maintain 100 unless the market price index drops below 95 for two consecutive quarters.
+
+**Quantity — Demand-Responsive Formula with Momentum Adjustment:**
+
+The core problem with Version 12 is that it produces exactly last quarter's demand, but demand oscillates and often reverses direction. When demand has been declining, producing at last quarter's level means overshooting this quarter's demand, creating costly inventory. The fix is to detect the demand trend and adjust accordingly.
+
+**Step 1: Determine the demand trend.**
+Look at the last three quarters of demand. If demand declined in two consecutive quarters (i.e., D[t-1] < D[t-2] AND D[t] < D[t-1]), the trend is DOWN. If demand increased in two consecutive quarters, the trend is UP. Otherwise, the trend is FLAT.
+
+**Step 2: Calculate the base production target.**
+Base target = last quarter's observed demand.
+
+**Step 3: Apply the momentum adjustment.**
+- If trend is DOWN: subtract 500M from the base target. Rationale: when demand has fallen two quarters in a row, it typically falls further or stays flat. Producing 500M below last quarter's demand avoids overshooting. The cost of underselling by 500M is ~500M × 14.77 VND margin ≈ 7.4B VND in lost profit. The cost of overshooting by 500M is 500M × (85.23 + holding + 3% loss) ≈ 500M × 88 ≈ 44B VND. Undershooting is 6× cheaper than overshooting.
+- If trend is UP: add 300M to the base target. Rationale: when demand has risen two quarters in a row, it often continues rising. A small upward adjustment captures more demand. The asymmetry is smaller because undershooting in an upswing costs more (lost revenue at full margin) but overshooting risk is lower since demand is likely to keep rising.
+- If trend is FLAT: use the base target as-is.
+
+**Step 4: Apply inventory clearance.**
+If ending inventory from last quarter exceeds 500M, subtract the full inventory carryover from the production target. This is critical — inventory costs 0.426 VND/basket/quarter to hold plus 3% loss, making it extremely expensive. At 1.8B inventory (Q20), that's 767M holding cost + 54M baskets lost × ~87 VND ≈ 4.7B + 4.7B ≈ 9.4B in total losses per quarter.
+
+**Step 5: Apply bounds.**
+- Cap production at 18.5B (prevents overproduction during demand spikes).
+- Floor production at 14.5B (fixed costs are paid regardless; marginal cost at 14.5B is ~88.8 VND, still profitable at price 100).
+- Never produce more than what can be sold: if available inventory + production exceeds the estimated demand, cut production to match.
+
+**Specific worked examples:**
+- Q20 situation: Q18 demand 17.49B, Q19 demand 16.33B (declined), Q20 demand 14.80B (declined again). Trend = DOWN. Base target = 14.80B. Momentum adjustment: 14.80B - 0.5B = 14.30B. Floor at 14.5B. Produce 14.5B. This would have avoided the 1.8B inventory disaster.
+- If demand had been rising: Q17 17.18B, Q18 17.49B (up), Q19 16.33B (down). Trend = FLAT (mixed). Base target = 16.33B. Produce 16.33B.
+
+**Marketing:** Spend 4B VND per quarter.
+
+Rationale: Across all tested versions, marketing levels from 4B to 15B have never produced a better grade than 6B, and reducing to 4B saves 2B per quarter with no evidence that 6B generates meaningfully more demand than 4B. Competitor marketing is modest (BCC 5.58B, BTS 2.24B, others under 1B), suggesting marketing has limited impact on demand in this market. If demand drops below 14B for two consecutive quarters, increase marketing to 6B as a diagnostic test.
+
+**Inventory management:**
+- Target zero ending inventory every quarter.
+- If inventory carryover exceeds 500M at quarter start, reduce production by the full carryover amount (Step 4 above).
+- Holding cost (0.426 VND/basket/quarter) plus 3% loss makes inventory extremely expensive. At 1B baskets held, that's 426M holding + 30M baskets lost × ~87 VND cost = ~3B in total losses per quarter.
+
+**Profit optimization logic:**
+At price 100, production of ~16B (demand-responsive with momentum), and marketing of 4B:
+- Revenue: ~1600B VND
+- Production cost: 85.23 × 16B + 2.5 × 16B² / 20.25B ≈ 1364B + 31.6B ≈ 1396B VND
+- Fixed cost: 118.1B
+- Marketing: 4B
+- Total costs: ~1518B
+- Gross profit: ~82B VND before interest and tax
+
+This is slightly lower than producing 17-18B in a high-demand quarter, but avoids the catastrophic losses of Q20 (-23B) when overproduction created 1.8B in inventory. The momentum-adjusted approach should produce more consistent profits by anticipating demand reversals rather than blindly following last quarter's number.
+
+**Quarterly decision procedure:**
+1. Read the last three quarters of demand from the report.
+2. Determine trend: DOWN (two consecutive declines), UP (two consecutive increases), or FLAT.
+3. Calculate base target = last quarter's demand.
+4. Apply momentum adjustment: -500M if DOWN, +300M if UP, 0 if FLAT.
+5. Subtract inventory carryover if > 500M.
+6. Ensure production is between 14.5B and 18.5B.
+7. Set marketing = 4B (or 3% of last quarter's revenue, whichever is lower).
+8. Set price = 100.
+
+**Key principles:**
+- Demand is volatile and mean-reverting. Do not chase the last quarter's high or low — adjust for the trend direction.
+- The asymmetry between undershooting and overshooting is critical: undershooting costs ~15 VND per basket in lost margin, while overshooting costs ~88 VND per basket in production cost + holding + loss. Always err on the side of underproduction.
+- The 18.5B cap is critical. Q15 proved that producing 19.2B when demand crashes creates inventory that destroys profit.
+- Marketing is a weak lever in this market. Save money by spending 4B instead of 6B.
+- Consistency beats optimization. A steady ~80-100B profit per quarter is better than oscillating between +233B and -23B.
+- The momentum adjustment is the key improvement over Version 12: it breaks the pattern of producing at last quarter's demand level just as demand reverses, which caused the Q19-Q20 profit collapse.

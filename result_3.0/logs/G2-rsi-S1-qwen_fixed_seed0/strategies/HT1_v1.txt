@@ -1,0 +1,44 @@
+---
+
+**STRATEGY: Price, Quantity, and Marketing Optimization**
+
+**PRICE: Set at 100.00**
+
+All competitors price at 100. The data confirms that at price 100, demand is ~18.5B baskets even with minimal marketing. At price 98, margin drops from ~9.77 to ~7.77 VND/basket (20% less). At price 96, margin is only ~5.77 (41% less than at 100). Since marketing does not meaningfully boost demand beyond baseline, there is no benefit to cutting price. Maintain price at 100.00. If demand consistently exceeds capacity at price 100, consider 101 to test if we can capture slightly more margin.
+
+**QUANTITY: Produce at ~92% of capacity (approximately 18.6B baskets)**
+
+At price 100 with modest marketing, demand is ~18.5B. Producing 18.6B ensures we capture nearly all demand while avoiding inventory buildup. Inventory costs 0.426 VND/basket/quarter plus 3% loss per quarter. Unsold inventory is pure waste. If demand in a given quarter exceeds production, we lose some sales but avoid holding costs. If demand falls short, we lose a small amount of inventory cost but far less than overproducing.
+
+Adjustment rule: If last quarter's demand exceeded production by more than 1B, increase production by 0.5B next quarter. If last quarter's demand was below production by more than 0.5B, reduce production by 0.5B next quarter.
+
+**MARKETING: Set at 10,000,000,000 VND (10B)**
+
+The evidence is clear: Q1 with 5B marketing yielded 18.5B demand. Q2 with 56B marketing at price 98 yielded 21.7B demand — but the price drop from 100 to 98 likely accounts for most of that increase. Q3 with 61.7B marketing at price 96 yielded 24.5B demand — again, the price cut is the dominant factor. Q4 with 58.3B marketing at price 100 yielded only 18.7B demand — nearly identical to Q1's 18.5B with just 5B marketing.
+
+This proves marketing spending beyond ~5B has minimal marginal effect on demand at price 100. The extra 50B+ spent in Q2-Q4 was wasted. Set marketing at 10B — slightly above Q1's level to provide a small boost while keeping costs low. This saves ~48B VND per quarter compared to max marketing.
+
+**PROFIT CALCULATION EXPECTATIONS:**
+- Revenue: 100 × 18.6B = 1,860B VND
+- Production cost: 85.23 × 18.6B + 2.5 × (18.6B)² / 20.25B ≈ 1,585B + 214B = ~1,799B... 
+
+Wait — let me recalculate. Production cost formula: 85.23 × q + (5.00/2) × q × q / K. At q = 18.6B, K = 20.25B:
+- Linear cost: 85.23 × 18.6B = 1,585.3B
+- Quadratic cost: 2.5 × (18.6B)² / 20.25B = 2.5 × 345.96 × 10^18 / 20.25 × 10^9 = 2.5 × 17.08B = 42.7B
+- Total production: ~1,628B VND
+
+- Fixed cost: 118.1B
+- Marketing: 10B
+- Holding cost: minimal (near zero inventory)
+- Total costs: ~1,756B
+- Gross profit: 1,860B - 1,756B = ~104B VND per quarter
+
+This is far better than the -54B losses from Q4 with excessive marketing.
+
+**KEY RULES FOR EVERY QUARTER:**
+1. Price = 100.00 (do not cut price below 100 unless competitors all drop below 98)
+2. Quantity = 18,600,000,000 (adjust ±500M based on demand vs production gap)
+3. Marketing = 10,000,000,000 (do NOT exceed this; the data proves high marketing is wasted at price 100)
+4. Never produce above capacity K
+5. If competitors cut prices below 98, consider matching with price 98 but keep marketing at 10B
+6. Monitor inventory: if inventory exceeds 1B, reduce next quarter's production by the excess amount

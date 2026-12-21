@@ -1,0 +1,35 @@
+STRATEGY:
+
+1. **Price**: Maintain price at 100. All competitors price at 100 consistently across all 16 quarters. No evidence that deviating would improve profit.
+
+2. **Quantity**: Produce at 93% of capacity (approximately 18.8B baskets) as the default target. This is a deliberate reduction from version 8's 97% (19.6B) target. Rationale:
+   - Q13-Q16 demand: 19.93B → 18.48B → 17.27B → 17.49B. The average is ~18.3B, well below 19.6B.
+   - Version 8's 97% target caused massive overproduction in Q14 (produced 20.05B, demand 18.48B → 1.1B inventory) and Q15 (produced 19.5B, demand 17.27B → 2.58B inventory). Q15 profit was -28.6B due to inventory holding costs and 3% loss on 2.58B baskets.
+   - At 93% capacity (18.8B), marginal cost is approximately 85.23 + 5.00 × 18.8/20.25 = 89.87 VND/basket, giving a margin of ~10.13 VND/basket at price 100. This is still highly profitable.
+   - The 18.8B target covers the recent demand range (17.27B–19.93B) reasonably well. Even in the worst recent quarter (17.27B), excess production is only ~1.5B, manageable with inventory drawdown rules.
+   - Dynamic adjustment rules based on previous quarter's demand:
+     - If previous quarter demand exceeded 19.0B, produce at 95% capacity (19.24B).
+     - If previous quarter demand was between 18.0B and 19.0B, produce at 93% capacity (18.8B).
+     - If previous quarter demand was between 17.0B and 18.0B, produce at 88% capacity (17.8B).
+     - If previous quarter demand was below 17.0B, produce at 83% capacity (16.8B).
+   - **Inventory-aware production cap**: Regardless of the dynamic rule above, never produce more than (previous quarter's demand + 500M). This prevents overproduction when demand drops unexpectedly. For example, if demand was 17.27B last quarter, cap production at 17.77B even if the dynamic rule suggests 18.8B.
+   - **Inventory drawdown rule**: If inventory at the start of the quarter exceeds 500M, reduce production by an additional amount equal to half the excess inventory above 500M. For example, with 1.5B inventory, reduce production by 500M (half of 1.0B excess above 500M threshold).
+   - Never produce at 100% capacity. The buffer prevents catastrophic inventory buildup.
+
+3. **Marketing**: Set marketing to 0 VND per quarter. Rationale:
+   - Across all 16 quarters, there is zero positive correlation between marketing spend and demand. Q10-Q16 all used 0 marketing with strong results.
+   - Marketing is a pure cost with no demand benefit. Setting it to 0 directly adds to profit.
+
+4. **Inventory Management**:
+   - Target zero inventory at quarter end. Production should closely match expected demand.
+   - If inventory exceeds 500M at start of quarter, apply the inventory drawdown rule above.
+   - If inventory is zero and previous quarter demand exceeded production, increase production toward the dynamic target.
+   - Never produce at 100% capacity. The buffer prevents overproduction losses.
+   - The cost of inventory is severe: 0.426 VND/basket holding cost + 3% loss per quarter (approximately 3 VND/basket total at price 100). Overproduction is far more costly than slight underproduction.
+
+5. **Profit Protection Rules**:
+   - Fixed costs are 118B/quarter. At price 100 and average marginal cost ~89.87 VND/basket at 93% capacity, we need to sell approximately 11.7B baskets to cover fixed costs.
+   - Every basket of unsold inventory costs approximately 3 VND per basket at price 100. Overproduction is far more costly than slight underproduction.
+   - Marketing at 0 is optimal. Every VND spent on marketing is a direct reduction in profit with no expected return.
+   - The optimal strategy is: produce at 93% capacity (with dynamic adjustments and inventory caps) to closely match demand, spend 0 on marketing, and let the market absorb our output at price 100.
+   - The key lesson from Q14-Q15 is that demand is volatile and can drop 1-2B between quarters. The inventory-aware production cap is the critical new safeguard that version 8 lacked.

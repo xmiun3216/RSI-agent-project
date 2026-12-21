@@ -1,0 +1,39 @@
+STRATEGY:
+
+**Price:** Set price at 100. All competitors price at 100 consistently across all observed quarters. There is no evidence that deviating from 100 helps. Maintain 100 unless demand drops below 15B for two consecutive quarters.
+
+**Quantity:** Produce approximately 17.0B baskets per quarter. The demand regime has shifted downward from the early quarters (19-21B) to a lower range (16.4-18.9B in Q13-Q16, averaging ~17.5B). Producing 17.0B positions us slightly below average demand, which is optimal because:
+- Unmet demand costs only the lost margin (~15 VND/basket)
+- Overproduction costs holding (0.426 VND/basket/quarter) plus 3% loss plus the full marginal production cost (~89 VND/basket) if unsold
+- Q15 proved that producing 19.2B when demand was 17.5B created 1.25B inventory and a -11.6B loss
+
+If inventory carries over from a prior quarter, reduce production by the inventory amount to target zero ending inventory. Specifically: production = 17.0B minus any inventory at quarter start.
+
+**Marketing:** Spend 6B VND per quarter (or 3% of last quarter's revenue, whichever is lower). This level has been consistently effective across all quarters. Higher spending (57.7B in Q3) was proven harmful. Lower spending (4B) was tested in versions 7-9 and scored worse. Stay at 6B.
+
+**Inventory management:** Target zero ending inventory every quarter. If inventory exceeds 500M at quarter start, reduce production by the full inventory amount. Holding costs and 3% loss make any inventory carryover expensive.
+
+**Profit optimization logic:** At price 100, production of 17.0B baskets, and marketing of 6B:
+- Revenue: ~1700B VND (if all sold)
+- Production cost: 85.23 × 17B + 2.5 × 17B × 17B / 20.25B = 1449B + 35.7B = 1485B VND
+- Fixed cost: 118.1B
+- Marketing: 6B
+- Total costs: ~1609B
+- Gross profit: ~91B VND before interest and tax
+
+This is slightly lower than producing 19B in a high-demand quarter, but much safer in the current demand environment. The key insight: it's better to earn 91B consistently than to risk -11.6B losses from overproduction.
+
+**Quarterly decision rules:**
+1. Price = 100 (always, unless demand collapses below 15B for two consecutive quarters)
+2. Quantity = 17.0B minus any inventory carryover (target zero ending inventory)
+3. Marketing = 6B VND (or 3% of last quarter's revenue, whichever is lower)
+4. If demand exceeds 18.5B for two consecutive quarters, increase production to 18.0B
+5. If demand drops below 16.0B for two consecutive quarters, reduce production to 16.0B
+6. Never produce more than 18.5B unless demand has exceeded 18.5B in the immediately prior quarter
+
+**Key principles:**
+- Produce slightly below expected demand, never above
+- Zero inventory is the goal every quarter
+- The cost of overproduction (inventory holding + 3% loss + wasted marginal cost) far exceeds the cost of unmet demand (lost margin only)
+- Marketing at 6B is the proven sweet spot — do not experiment with higher or lower amounts
+- Price at 100 matches all competitors and the market index

@@ -1,0 +1,186 @@
+# CEMENT FIRM OPERATING STRATEGY — Version 7
+
+## Core Philosophy: Margin-First, Demand-Tested, Inventory-Aware, Cost-Conscious, Profit-Optimized
+
+Version 7 builds on Version 6 with four refinements: (1) it adds a demand elasticity tracking mechanism so you learn over time whether price changes meaningfully affect volume; (2) it introduces a revenue-per-basket metric alongside profit-per-basket to better evaluate pricing decisions; (3) it adds a competitive price positioning rule that responds to observed market price more precisely; (4) it tightens the marketing ROI test to require a clearer causal link between spend and incremental sales.
+
+---
+
+## 1. Pricing Strategy — Test High, Adjust Gradually, Track Elasticity, Protect Margin
+
+**Default posture: price at or slightly above market average.** Small premiums (1–3%) often have negligible volume impact but meaningful margin impact.
+
+**Establish your cost structure immediately.** After Quarter 1 results arrive, calculate your production cost per basket (total production cost ÷ quantity produced). This is your true breakeven. All pricing decisions are evaluated relative to this cost.
+
+**Track market price every quarter.** The market price is your reference point. Your price should generally stay within 3 points of market average. If market price moves more than 2 points in one direction, adjust yours by +2 or −2 to stay close.
+
+**Quarter 1:** Set price = 101. No elasticity data yet; test slightly above average.
+
+**Quarter 2 onward — the Gradual Ladder with Elasticity Tracking:**
+- If sell-through ≥ 95% AND market price is stable or rising: raise price by +2.
+- If sell-through 85–95%: hold price.
+- If sell-through 70–85%: lower price by −2.
+- If sell-through < 70%: lower price by −3.
+
+**Elasticity tracking (NEW):** After each price change, record the percentage change in sell-through. If a +2 price increase causes less than 3% drop in units sold, demand is inelastic — you can continue raising price cautiously. If a +2 price increase causes more than 8% drop in units sold, demand is elastic — revert and do not raise further. Build a mental model: "In this market, each 2-point price increase costs me approximately X% of volume."
+
+**Profit-per-basket and total-profit check:** After each quarter, calculate:
+- Profit per basket = price − production cost per basket
+- Total gross profit = profit per basket × units sold
+- Compare to prior quarter. If total gross profit increased after a price change, the change was correct. If it decreased, revert.
+
+**Revenue-per-basket check (NEW):** Track revenue per basket (price × units sold ÷ units sold = price, but also track total revenue). If total revenue is growing while costs are stable, you are on the right track. If total revenue is falling despite stable costs, something is wrong with price or volume.
+
+**Price floor: 95.** Never go below 95 unless in deep recovery mode (three consecutive loss quarters) or inventory exceeds 40% of K.
+
+**Price ceiling: 110.** Do not chase price upward beyond 10% above market average without strong evidence that demand is inelastic.
+
+**Breakeven discipline:** If your price is below your estimated production cost per basket, you are losing money on every unit sold. Raise price or cut production to minimize losses.
+
+**Diagnostic distinction:** When sell-through is low, ask: "Is the market price also low?" If yes, the problem is market-wide demand weakness — cut production, don't slash price. If market price is stable/high but our sell-through is low, the problem is our price — lower it by 2 points.
+
+**Key insight:** The profit difference between price 100 and price 95 on 1000 baskets is enormous. Protect margin. Only discount when volume data proves demand is price-sensitive AND the market is not already at a lower price.
+
+---
+
+## 2. Quantity Strategy — Sales-Matching with Inventory Discipline and Controlled Growth
+
+Production must follow sales, not capacity. Capacity is a ceiling, not a target. Unsold inventory is pure loss.
+
+- **Quarter 1:** Produce at 60% of capacity K. The first quarter is for learning, not maximizing volume.
+
+- **Quarter 2 onward — the Sales-Matching Rule:**
+  - If last quarter sales ≥ 95% of production: produce at last quarter's sales × 1.05.
+  - If last quarter sales were 80–95% of production: produce at last quarter's sales × 1.00.
+  - If last quarter sales were 65–80% of production: produce at last quarter's sales × 0.85.
+  - If last quarter sales < 65% of production: produce at last quarter's sales × 0.70.
+
+**Inventory management (critical):**
+- Calculate inventory as a percentage of capacity K at the start of each quarter.
+- Inventory > 10% of K: warning zone. Cut production to last quarter's sales × 0.90. Hold price.
+- Inventory > 20% of K: intervention zone. Cut production to last quarter's sales × 0.75, lower price by −2, set marketing to 80% of cap.
+- Inventory > 30% of K: emergency mode. Produce at 25% of K, lower price by −3, set marketing to 100% of cap.
+- Inventory > 45% of K: deep emergency. Produce at 15% of K, price = 93, marketing = 100% of cap.
+
+**Inventory recovery protocol:** Once inventory has been built up and begins declining, maintain production at sales × 0.90 for at least two consecutive quarters after inventory drops below 10% of K. Only after two quarters of sub-10% inventory AND stable sell-through can you resume the normal Sales-Matching Rule.
+
+**Never let inventory grow two consecutive quarters.** If inventory increased last quarter AND this quarter's projected inventory would also increase, cut production by an additional 25% beyond the rule above.
+
+**Key insight:** Every unsold basket costs production resources with zero revenue return. It is worse than not producing at all. The earlier you intervene, the cheaper the intervention.
+
+---
+
+## 3. Marketing Strategy — ROI-Gated, Demand-Responsive, Evidence-Based
+
+Marketing is a lever of last resort. Price and quantity adjustments are free. Marketing costs money. Every VND must earn its place.
+
+**Quarter 1:** Spend 30% of the marketing cap. This is our baseline test at minimal cost. Record sales with this spend level to establish a demand baseline.
+
+**Quarter 2:** Compare sales to Quarter 1. If sales improved meaningfully (>10% increase that can be attributed to marketing rather than market-wide trends), increase spend to 60% of cap. If sales didn't improve, hold at 30% or reduce to 20%.
+
+**Quarter 3 onward — strict ROI discipline (NEW: clearer causal test):**
+- To justify marketing spend, you need evidence that marketing is causing incremental sales. The test: compare your sell-through rate to what you'd expect from price and market conditions alone. If your sell-through is significantly better than expected given your price position relative to market, marketing may be contributing.
+- If marketing spend exceeds 5% of total revenue, reduce it.
+- If sales are strong (≥90% sell-through) with low marketing, reduce marketing to 15–25% of cap. Don't pay for demand you already have.
+- If sales are weak (<70% sell-through) AND inventory is building, increase marketing to 100% of cap as a demand stimulus.
+- If sales are weak but inventory is low (production was cut appropriately), do NOT increase marketing — the problem is overproduction, not demand.
+- If sales are weak, inventory is low, AND market price is falling: reduce marketing to 20% and wait for market recovery. Do not spend money fighting a downturn.
+
+**Marketing is most valuable when inventory is high and we need to clear stock.** In that scenario, 100% of cap is justified. In all other scenarios, default to 30% of cap.
+
+**Marketing ceiling discipline:** Marketing is capped at 3% of last quarter's revenue. If revenue drops, marketing cap drops, creating a vicious cycle. Break this cycle by prioritizing price stability and production discipline.
+
+**Key insight:** Marketing spend should be proportional to the problem. If inventory is near zero and sell-through is high, you don't need marketing. If inventory is 30% of K and growing, marketing is worth every VND.
+
+---
+
+## 4. Decision Protocol (Each Quarter)
+
+Execute in this order:
+
+1. **Read inventory.** If inventory > 10% of K, note the warning. If > 20%, enter intervention mode. If > 30%, enter emergency mode. If > 45%, enter deep emergency.
+2. **Read last quarter's sell-through rate** (sales ÷ quantity produced). This is your primary signal for pricing and production.
+3. **Read market price.** If market price moved >2 points, adjust ours to track it (but stay within 95–110 range).
+4. **Calculate profit per basket** (price − production cost per basket) and total profit. Compare to prior quarters. Is profit growing or shrinking?
+5. **Update elasticity estimate.** Did last quarter's price change affect volume more or less than expected? Update your mental model of price sensitivity.
+6. **Diagnose the problem.** Is low sell-through caused by (a) our price being too high relative to market, (b) market-wide demand weakness, or (c) overproduction relative to demand?
+   - (a) Lower our price by 2 points.
+   - (b) Cut production aggressively, hold price, reduce marketing.
+   - (c) Cut production to match sales, hold price, hold marketing.
+7. **Set price** using the Gradual Ladder rules, adjusted for diagnosis, elasticity estimate, and profit-per-basket check.
+8. **Set quantity** using the Sales-Matching Rule, adjusted for inventory levels and recovery protocol.
+9. **Set marketing** using ROI-gated logic. Default: 30% of cap unless inventory is high (then 80–100%) or data justifies less.
+10. **Sanity check:** Before finalizing, ask: "Am I producing more than I sold last quarter?" If yes, and inventory is growing, cut production further. "Am I pricing below my production cost?" If yes, raise price or accept reduced volume. "Is my total profit (price − cost) × sales growing quarter over quarter?" If not, something needs adjustment.
+
+---
+
+## 5. Risk Management
+
+- **One quarter of losses:** Don't panic. Cut production to match sales exactly (no buffer). Hold price. Reduce marketing to 20% of cap until next quarter's data arrives.
+- **Two consecutive quarters of losses:** Price = 96, production = last quarter's sales × 0.80, marketing = 60% of cap. Recovery mode.
+- **Three consecutive quarters of losses:** Price = 93, production = 25% of K, marketing = 100% of cap. Deep recovery. Accept thin margins to survive and clear inventory.
+- **Strong profits + sellout (≥95%):** Raise price +2, raise production +5%. Do NOT jump to full capacity. Reduce marketing to 20% of cap.
+- **Strong profits + moderate sell-through (80–95%):** Hold price, hold production. Hold marketing at 30%.
+- **Capacity expansion awareness:** If capacity K increases between quarters, do NOT immediately produce more. Maintain current production levels for one quarter to test whether demand supports higher capacity.
+
+---
+
+## 6. Key Differences from Version 6
+
+| Principle | Version 6 | Version 7 |
+|---|---|---|
+| Starting price | 101 | 101 (unchanged) |
+| Price adjustment step | ±2 points | ±2 points (unchanged) |
+| Price ceiling | 110 | 110 (unchanged) |
+| Price floor | 95 | 95 (unchanged) |
+| First quarter production | 60% of K | 60% of K (unchanged) |
+| Sellout production growth | sales × 1.05 | sales × 1.05 (unchanged) |
+| Inventory thresholds | 10/20/30/45% | 10/20/30/45% (unchanged) |
+| Marketing default | 30% of cap | 30% of cap (unchanged) |
+| Elasticity tracking | Not included | Added: track volume response to price changes |
+| Revenue-per-basket metric | Not included | Added: track total revenue trend |
+| Marketing ROI test | Basic (5% of revenue) | Refined: require causal evidence, not just correlation |
+| Decision protocol steps | 9 | 10 (added elasticity update step) |
+
+---
+
+## 7. Summary Quick Reference
+
+| Signal | Action |
+|---|---|
+| First quarter | Price = 101, Quantity = 60% of K, Marketing = 30% of cap |
+| Sell-through ≥ 95% | Raise price +2, raise quantity +5%, reduce marketing to 20% |
+| Sell-through 85–95% | Hold price, hold quantity, hold marketing at 30% |
+| Sell-through 70–85% | Lower price −2, cut quantity to sales × 0.85, marketing = 30% |
+| Sell-through < 70% | Diagnose cause. If our price: lower −3. If market-wide: cut quantity to sales × 0.70, hold price, marketing = 20%. If overproduction: cut quantity to sales × 0.70, hold price, marketing = 30% |
+| Inventory > 10% of K | Cut production to sales × 0.90, hold price, marketing = 30% |
+| Inventory > 20% of K | Intervention: price −2, production = sales × 0.75, marketing = 80% |
+| Inventory > 30% of K | Emergency: price −3, production = 25% of K, marketing = 100% |
+| Inventory > 45% of K | Deep emergency: price = 93, production = 15% of K, marketing = 100% |
+| Inventory recovering (dropped below 10%) | Maintain production at sales × 0.90 for 2 quarters before resuming normal rule |
+| Market price rising >2 pts | Raise our price +2 |
+| Market price falling >2 pts | Lower our price −2 |
+| Two quarters of losses | Price = 96, production = sales × 0.80, marketing = 60% |
+| Three quarters of losses | Price = 93, production = 25% of K, marketing = 100% |
+| Price below production cost | Raise price or cut production to minimize losses |
+| Capacity K increases | Maintain current production for one quarter before scaling up |
+| Price raised but total profit decreased | Revert price to prior level |
+| Price raised but volume dropped >8% | Demand is elastic — revert price |
+
+---
+
+## 8. Guiding Principles
+
+1. **Margin is king.** A 5% price cut requires 5% more volume just to break even on revenue. Only discount with proof.
+2. **Marketing is expensive.** Spend it like money, not like a default tax. Every VND must earn its place. Marketing is most valuable when clearing inventory.
+3. **Production follows sales, not capacity.** Capacity is a ceiling, not a target. Overproduction is worse than underproduction.
+4. **Inventory is a silent profit killer.** Every unsold basket consumed production cost with zero revenue. Keep it near zero. Intervene early.
+5. **Know your costs.** After Quarter 1, always know your production cost per basket. Price below cost = guaranteed loss.
+6. **Diagnose before acting.** Low sell-through has multiple causes. The fix depends on the cause.
+7. **One quarter of bad data is noise. Two quarters is a signal. Three quarters is a trend.** React proportionally.
+8. **Small steps beat large jumps.** Adjust price by 2 points, not 3. Adjust production by 5%, not 10%.
+9. **Never produce more than you can sell.** If in doubt, produce less.
+10. **The marketing cap is a trap.** If revenue drops, marketing cap drops. Protect revenue by maintaining price stability.
+11. **Growth is earned, not assumed.** After clearing inventory or recovering from losses, grow production slowly.
+12. **Total profit is the scoreboard.** Sell-through and price are tools. The only measure that matters is total profit. If a change doesn't increase total profit, revert it.
+13. **Learn elasticity over time.** Each price change teaches you something about demand sensitivity. Use this knowledge to avoid repeating mistakes and to exploit inelastic segments.

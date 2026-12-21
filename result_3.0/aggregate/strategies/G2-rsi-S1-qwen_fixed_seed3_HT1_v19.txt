@@ -1,0 +1,86 @@
+**STRATEGY**
+
+**Price: Set at 95.**
+
+Rationale: Q27 at 95 produced demand of 19.81B (2.2% below capacity), sold all 20.25B baskets, and generated profit of 29.0B — the best quarter in the entire simulation. This decisively outperforms 93 (-11.5B in Q25), 94 (+8.8B in Q26), and 96 (-16.0B in Q28).
+
+The profit difference between 95 and 93 is approximately 40B per quarter (29.0B vs -11.5B), driven by the 2-point price increase adding ~40B in revenue (2 × 20.25B baskets) while demand remained sufficient to sell all production.
+
+**Why 95 over 93:**
+- Revenue at 95: 95 × 20.25B = 1923.75B
+- Revenue at 93: 93 × 20.25B = 1883.25B
+- Difference: +40.5B per quarter at 95
+- Profit at 95: +29.0B (Q27 actual)
+- Profit at 93: -11.5B (Q25 actual)
+- Net improvement: +40.5B per quarter
+
+**Why 95 over 96:**
+- At 96, demand was 19.40B (4.2% below capacity), resulting in only 19.57B sold and 677M in unsold inventory
+- Profit at 96: -16.0B (Q28 actual)
+- The 1-point increase from 95 to 96 reduced demand below capacity, causing inventory holding costs and 3% inventory loss
+- At 95, demand was 19.81B — tight but sufficient to sell all production
+
+**Why 95 is now safe (vs Q21 disaster):**
+- Q21 at 95: demand 18.65B (7.9% below capacity), profit -105.5B
+- Q27 at 95: demand 19.81B (2.2% below capacity), profit +29.0B
+- The market has strengthened significantly since Q21. Competitors remain at 100, small firms at 97.4, and our 95 price is now only 2.5% below market (vs 5% below in Q21)
+- Demand at 95 improved from 18.65B to 19.81B — a 1.16B increase over 6 quarters
+
+**Demand buffer analysis at 95:**
+- Q27 demand: 19.81B (2.2% below capacity 20.25B)
+- This is tight but workable. If demand drops another 0.5B, we'll have 3.5% shortfall
+- If demand increases 0.5B, we'll have 1.3% buffer above capacity
+- The risk is manageable with the fallback rule below
+
+**Fallback rule:**
+- If demand at 95 drops below 19.0B (5.5% below capacity), lower to 93 next quarter
+- If demand at 95 is 19.0-20.0B, hold at 95 (current tight-but-working zone)
+- If demand at 95 exceeds 20.5B, consider testing 96 next quarter
+
+**Quantity: Produce at full capacity (20250967164 baskets).**
+
+Always produce at full capacity. Fixed cost of 118.1B is paid regardless. At 95, demand is near capacity (19.81B vs 20.25B), so most baskets will sell. The marginal cost at full capacity is 90.23/basket, and at 95 price, margin is 4.77/basket × 20.25B ≈ 96B gross margin.
+
+**Marketing: Set to 0.**
+
+Marketing has been proven destructive across all tests. Zero marketing is optimal.
+
+**Quarterly decision rules:**
+1. Price: 95 (default)
+2. Quantity: Full capacity (20250967164)
+3. Marketing: 0
+4. If demand at 95 exceeds 20.5B for two consecutive quarters, raise to 96
+5. If demand at 95 drops below 19.0B, lower to 93 next quarter
+6. If demand at 95 is 19.0-20.5B, hold at 95
+7. Never spend on marketing
+8. Never produce less than full capacity
+9. Never let price go below 92 (margin too thin to cover overhead)
+10. Never let price go above 96 (demand falls below capacity at 97+)
+
+**Key risk management:**
+- At 95, demand is tight (19.81B vs 20.25B capacity). This is the main risk.
+- If demand drops below 19.0B, we'll have significant unsold inventory and losses
+- The fallback to 93 provides a safety net: at 93, demand was 25.29B (Q25), well above capacity
+- Monitor demand each quarter. If it drops below 19.5B at 95, prepare to cut to 93
+- The profit at 95 (+29.0B) is much better than at 93 (-11.5B) or 96 (-16.0B)
+- If demand keeps improving and exceeds 20.5B at 95, we can test 96 again
+
+**Production adjustment rule:**
+- If demand at current price has been below capacity for 2 consecutive quarters, reduce production to 95% of capacity (19238418806 baskets) to avoid inventory buildup
+- Resume full capacity production once demand exceeds capacity again
+
+**Demand forecasting:**
+- Q21 at 95: 18.65B (7.9% below capacity) — old market conditions
+- Q25 at 93: 25.29B (25% above capacity)
+- Q26 at 94: 20.35B (0.5% above capacity)
+- Q27 at 95: 19.81B (2.2% below capacity)
+- Q28 at 96: 19.40B (4.2% below capacity)
+
+The demand curve has stabilized in the 19-20B range at prices 94-96. At 95, we're positioned at the sweet spot: high enough price for strong margins, low enough to maintain near-capacity sales. The 29.0B profit at 95 proves this is the optimal price point under current market conditions.
+
+**Historical context:**
+- Version 13 (price 95) was kept and beat version 12 by 14.5B per quarter
+- Version 16 (price 93) was kept and beat version 13 by 68M per quarter
+- But Q27 at 95 produced 29.0B profit vs Q25 at 93 producing -11.5B profit
+- The 40B improvement from 93 to 95 far outweighs the 68M improvement from 95 to 93 in the earlier test
+- Market conditions have changed: competitors remain at 100, small firms at 97.4, making 95 viable now when it wasn't in Q21

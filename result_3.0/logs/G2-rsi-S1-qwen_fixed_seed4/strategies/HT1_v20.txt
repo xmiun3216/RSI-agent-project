@@ -1,0 +1,48 @@
+**Price:** Set price at 100. All competitors price at 100 and the market index is 100. There is no evidence that deviating from 100 increases profit. Maintain 100 unless competitors shift their pricing.
+
+**Quantity:** Produce 17,500,000,000 baskets per quarter (17.5B) as the base level. Rationale:
+
+The Q25-Q28 data reveals demand is bimodal — either ~17B or ~18.7B — with no middle ground:
+- Q25: demand 16.68B, sold 17.33B (produced 17.5B, inventory 1.6B)
+- Q26: demand 18.70B, sold 18.05B (produced 16.5B, inventory 0, 0.65B unmet)
+- Q27: demand 17.05B, sold 17.33B (produced 19B, inventory 1.67B → LOSS -59.8B)
+- Q28: demand 18.83B, sold 18.62B (produced 17B, inventory 0, 0.21B unmet)
+
+At 19B production, the Q27 scenario (demand 17B) creates 1.67B excess inventory. The holding cost (0.7B) plus spoilage plus the fact that production cost for 19B is ~1,709B vs ~1,575B for 17.5B means overproducing 1.5B baskets costs ~13B extra in production cost alone, plus inventory penalties. This turns a +75B quarter into a -60B quarter — a 135B swing.
+
+At 17.5B production:
+- High-demand quarters (18.7B): we sell 17.5B, leaving ~1.2B unmet. Lost margin: ~12B. But we avoid ALL inventory risk. Profit: ~175B.
+- Low-demand quarters (17B): we sell 17B, building only 0.5B inventory. Holding cost: ~0.2B + spoilage ~15M baskets. Profit: ~75B.
+- Average profit: ~125B per quarter with minimal variance.
+
+Compare to 19B production:
+- High-demand quarters: sell 19B, profit ~63B (lower per-unit margin at higher production)
+- Low-demand quarters: LOSS of -60B (inventory buildup destroys profit)
+- Average: ~1.5B per quarter — far worse due to the catastrophic downside.
+
+The asymmetry is decisive: the upside of 19B (capturing 1.2B extra baskets worth ~12B margin) is tiny compared to the downside (1.5B excess inventory causing 135B swing). 17.5B is the optimal production level.
+
+**Inventory management:** If inventory at quarter start exceeds 1B baskets, reduce production to 15B to clear it. If inventory is 0 and last quarter's demand exceeded 19B, increase production to 18.5B to capture upside. Otherwise maintain 17.5B.
+
+**Marketing:** Spend 10,000,000,000 VND per quarter. Rationale:
+
+The evidence across Q17-Q28 conclusively shows marketing does NOT drive demand. Q21-Q28 at 10-20B marketing produced demand identical to Q17-Q20 at 40-60B marketing. Demand is stochastic with no marketing sensitivity. 10B is a token amount that cannot hurt.
+
+**Quarterly adjustment rules:**
+1. Base production: 17.5B baskets.
+2. If inventory > 1B at quarter start: produce 15B (clear inventory aggressively).
+3. If inventory = 0 AND last quarter demand > 19B: produce 18.5B (capture upside with modest buffer).
+4. If inventory = 0 AND last quarter demand < 16B: produce 15B (don't overproduce into a downturn).
+5. Marketing: always 10B. Never increase unless there is direct evidence marketing affects demand.
+6. Never let marketing exceed 15B under any circumstances.
+7. Never produce above 18.5B under any circumstances — the inventory risk is too severe.
+
+**Key principles:**
+- Production at 17.5B is the sweet spot: captures most demand while avoiding the catastrophic inventory losses that occur at 19B when demand dips.
+- The Q27 loss (-59.8B) is the single most important data point: it proves 19B production is reckless. Even one bad quarter at 19B wipes out the gains from multiple good quarters.
+- At 17.5B, MC = 85.23 + 5.00 × 17.5/20.25 = 89.55 VND, giving margin of 10.45 VND per basket — better per-unit economics than at 19B.
+- Fixed costs (118B) and interest (10.6B) are sunk. Focus on: revenue - production cost - marketing - holding cost.
+- At 17.5B production and 17.5B sold: 1,750B revenue - 1,567B production - 118B fixed - 10B marketing = 55B operating profit. In high-demand quarters with inventory drawdown, profit can reach 175B+.
+- Better to earn a consistent 55-175B every quarter than oscillate between +237B and -60B.
+- The 3% marketing cap is irrelevant — we spend only 10B regardless of the cap.
+- Unmet demand of 1.2B in high-demand quarters costs ~12B in lost margin, but this is far cheaper than the 135B swing caused by overproduction at 19B.

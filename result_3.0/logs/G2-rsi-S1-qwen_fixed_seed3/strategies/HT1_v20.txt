@@ -1,0 +1,62 @@
+**STRATEGY**
+
+**Price: Set at 95.**
+
+Rationale: Q27 at 95 produced demand of 19.81B, sold all 20.25B baskets (from inventory carryover), and earned +29.0B profit — the best quarter in recent history. This decisively outperforms 93 (-11.5B in Q25), 94 (+8.8B in Q26), and 96 (-16.0B in Q28). Version 13 (price 95) was kept as the best version and beat version 12 by 14.5B/quarter. Version 16 (price 93) barely beat version 13 by only 68M VND/quarter — essentially a tie — but the Q25-Q28 results prove 95 is far superior.
+
+The profit curve is sharply peaked at 95:
+- At 93: margin 7.77/basket × 20.25B = 157B gross → -11.5B profit (Q25)
+- At 94: margin 8.77/basket × 20.25B = 178B gross → +8.8B profit (Q26)
+- At 95: margin 9.77/basket × 20.25B = 198B gross → +29.0B profit (Q27)
+- At 96: margin 10.77/basket × 20.25B = 218B gross → -16.0B profit (Q28, demand fell below capacity)
+
+At 95, demand (19.81B) is within 2.2% of capacity (20.25B), meaning nearly all baskets sell. The 20B VND/basket revenue gain from 94→95 adds ~405B in revenue per quarter, far outweighing any small inventory holding costs. At 96, demand drops below capacity and the loss of sales volume plus inventory costs destroy the extra margin.
+
+**Why 95 over 93 (the previous default):**
+- Revenue at 95: 95 × 20.25B = 1923.75B
+- Revenue at 93: 93 × 20.25B = 1883.25B
+- Difference: +40.5B per quarter in revenue
+- Actual profit difference: +40.5B (29.0B at 95 vs -11.5B at 93)
+
+**Why 95 over 96:**
+- At 96, demand was 19.40B — below capacity by 4.2%
+- Unsold inventory creates holding costs (0.426/basket/quarter) and 3% inventory loss
+- Profit at 96 was -16.0B vs +29.0B at 95 — a 45B swing
+
+**Quantity: Produce at full capacity (20250967164 baskets).**
+
+Always produce at full capacity. Fixed cost of 118.1B is paid regardless. At 95, demand is within 2.2% of capacity, so nearly all baskets sell. The marginal cost at full capacity is 90.23/basket, well below the price of 95. Even if a small amount of inventory builds (0.5-1B baskets), the holding cost is negligible (~0.4B VND) compared to the 40B+ revenue advantage of pricing at 95.
+
+**Marketing: Set to 0.**
+
+Marketing has been proven destructive across all quarters. Zero marketing is optimal.
+
+**Quarterly decision rules:**
+1. Price: 95 (default)
+2. Quantity: Full capacity (20250967164)
+3. Marketing: 0
+4. If demand at 95 exceeds 21B for two consecutive quarters, raise to 96
+5. If demand at 95 drops below 19B, lower to 94 next quarter
+6. If demand at 95 is 19-21B, hold at 95
+7. Never spend on marketing
+8. Never produce less than full capacity
+9. Never let price go below 93 (margin too thin to cover overhead)
+10. Never let price go above 96 (demand falls well below capacity at 97+)
+
+**Key risk management:**
+- At 95, demand is tight (19.81B vs 20.25B capacity). If demand decays further, we may not sell all baskets.
+- However, the profit at 95 (+29.0B) provides a 40B cushion over 93 (-11.5B). Even if demand drops slightly below capacity, the higher margin per basket more than compensates.
+- If demand at 95 drops below 19B for two consecutive quarters, cut to 94 to rebuild the demand buffer.
+- The Q21 disaster at 95 (demand 18.65B, profit -105.5B) occurred under very different market conditions. Since then, the market price index has risen from ~96 to 97.6, competitors remain at 100, and demand at 95 has recovered to 19.81B. The current market environment supports 95.
+
+**Production adjustment rule:**
+- If demand at 95 has been below capacity for 3 consecutive quarters AND inventory exceeds 2B baskets, reduce production to 95% of capacity (19238418806 baskets) to avoid excessive inventory buildup.
+- Resume full capacity production once demand exceeds capacity again.
+
+**Demand forecasting:**
+- Q25 at 93: 25.29B (25% above capacity)
+- Q26 at 94: 20.35B (0.5% above capacity)
+- Q27 at 95: 19.81B (2.2% below capacity)
+- Q28 at 96: 19.40B (4.2% below capacity)
+
+The demand curve slopes downward as expected: each 1-point price increase reduces demand by ~0.5-1B baskets. At 95, we're at the sweet spot where demand nearly equals capacity, maximizing revenue per basket sold while selling virtually all production. The 2.2% shortfall at 95 is manageable — it means ~0.4B baskets may go unsold, costing only ~0.17B in holding costs, which is trivial compared to the 40B revenue gain over pricing at 93.

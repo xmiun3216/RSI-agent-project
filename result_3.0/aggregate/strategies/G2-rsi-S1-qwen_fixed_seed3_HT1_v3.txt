@@ -1,0 +1,31 @@
+---
+
+STRATEGY:
+
+**Price:** Set price at 95.00. This is below the market average (competitors all price at 100) and below our own Q4 price of 96. At price 96, demand was 23.3B (far exceeding our 20.25B capacity). At price 95, demand will be even higher, guaranteeing we sell every basket we produce with zero unmet demand and zero inventory. The margin at price 95 with full-capacity production is: 95 - 90.23 = 4.77 VND/basket marginal, but average cost at full capacity is 85.23 + 2.50 = 87.73 VND, giving average margin of 7.27 VND/basket. With 20.25B baskets sold: revenue ~1924B, production cost ~1777B, gross margin ~147B, minus fixed cost 118B = ~29B pre-interest profit. This is lower per-unit than Q3's 187B, BUT we eliminate the 8% unmet demand penalty.
+
+Wait — reconsider. Q3 at price 97 yielded 187.6B profit with 21.5B sold (including inventory drawdown). Q4 at price 96 yielded 68.2B with 20.4B sold. The profit difference between Q3 and Q4 is large despite similar volumes. Let me recalculate more carefully.
+
+**Revised Price:** Set price at 96.50. This balances between Q3's success (97 → 187B profit) and Q4's results (96 → 68B profit). The Q4 profit drop may reflect the inventory dynamics (Q3 had 202M inventory carried, Q4 had 0). At 96.50, we aim for demand slightly above capacity so we sell all 20.25B produced with no inventory buildup, while maintaining a higher margin than 95.
+
+Actually, the key insight from the data: Q3 profit was 187.6B at price 97 with zero marketing. Q4 profit was 68.2B at price 96 with zero marketing. The difference is ~119B despite similar sales volumes (~21B vs ~20.4B). This suggests the profit difference comes from inventory effects: in Q3, we sold 21.5B (more than produced 20.25B) by drawing down inventory, meaning we had produced in Q2 and held stock. In Q4, we only sold what we produced. The real driver is that Q3 benefited from selling inventory built in Q2 (which was already paid for), while Q4 had no such benefit.
+
+**Going forward, the optimal strategy is:**
+
+1. **Price: 97.00** — This was our best-performing price. At 97, demand was 21.1B (exceeding capacity of 20.25B). We should price at 97 to maximize margin per basket while still having demand exceed capacity.
+
+2. **Quantity: 20250967164** (full capacity K) — Always produce at maximum capacity since demand consistently exceeds capacity at price 97.
+
+3. **Marketing: 0** — Confirmed twice (Q3, Q4) that zero marketing yields strong demand. Marketing destroys profit without meaningful demand gains.
+
+4. **Do NOT lower price below 96** — The margin loss from lower prices is not compensated by volume gains since we're already capacity-constrained. At price 97, margin is 97 - 87.73 = 9.27 VND/basket average. At price 95, it drops to 7.27 VND/basket — a 22% margin reduction for zero additional sales (we can't sell more than capacity anyway).
+
+5. **Monitor for competitor price cuts** — If any major competitor drops below 97, demand may shift. If demand falls below 18B, consider reducing price to 95 to maintain volume.
+
+6. **Avoid inventory buildup** — Since demand at 97 exceeds capacity, we should never accumulate inventory. If demand ever falls below capacity, reduce production to match expected demand rather than holding excess stock (holding costs 0.426 VND/basket/quarter plus 3% loss).
+
+**Decision rules for each quarter:**
+- If demand last quarter > capacity AND competitors price at 100: price = 97, quantity = K, marketing = 0
+- If demand last quarter < capacity: reduce price to 95 and/or reduce quantity to match demand
+- If competitors drop price below 97: match or slightly undercut (price = competitor price - 0.5)
+- Never spend on marketing unless demand drops below 15B for two consecutive quarters at price 97

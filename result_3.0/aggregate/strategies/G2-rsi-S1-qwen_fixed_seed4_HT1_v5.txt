@@ -1,0 +1,35 @@
+**Price:** Set price at 100. All competitors price at 100 and the market index is 100. There is no evidence that deviating from 100 increases profit. Maintain 100 unless competitors shift their pricing.
+
+**Quantity:** Produce at 95% of capacity (approximately 19,238,418,806 baskets). Rationale:
+- Q5 produced 20.25B (100% capacity) → 1.77B inventory → -106B loss
+- Q7 produced 20.25B (100% capacity) → 1.61B inventory → -76B loss
+- Q6 produced 19.8B → 0 inventory → +253B profit
+- Q8 produced 18.5B → 1.41B inventory (carried from Q7) → +97B profit
+- The pattern is clear: producing at or near 100% capacity creates inventory when demand dips, and inventory costs (3% spoilage + holding fees) destroy profit. At 95% capacity, even if demand drops to 17B, inventory is only ~2.2B which is manageable. If demand exceeds 19.2B, we sell everything produced with zero inventory cost.
+- At 19.24B production, marginal cost is ~89.98 VND, still well below price of 100 (margin ~10 VND per basket).
+- The expected demand at 35B marketing is ~18-19B based on Q8 data, which is well within 95% capacity. This means we sell all production with minimal or zero inventory.
+
+**Marketing:** Spend 35,000,000,000 VND per quarter. Rationale:
+- Version 2 used 35B in Q1-Q4 and achieved the best grade (83.9B average profit per quarter).
+- Q8 at 30B marketing yielded demand of 18.2B — close to the 35B target.
+- Q6 at 45B yielded 21.2B demand but Q7 at same 45B yielded only 18.4B — showing high variance at 45B.
+- Q5 at 58.5B yielded only 17.85B demand — clearly wasteful overspending.
+- At 35B marketing, estimated demand is ~18-19B, which aligns well with 95% capacity production (19.24B). We capture most demand while avoiding inventory risk.
+- Marketing at 35B is ~1.8% of revenue (within the 3% cap) and leaves room for future increases if needed.
+- The marginal calculation: at 35B, each additional 1B generates ~0.5-0.8B additional demand at ~10 VND margin = 5-8B revenue gain, yielding positive returns. But the variance risk at higher levels (45B+) is not worth the uncertain upside.
+
+**Quarterly adjustment rules:**
+1. If demand exceeds production by more than 500M baskets AND inventory is zero, increase production by 3% next quarter (up to 98% capacity max).
+2. If inventory builds above 500M baskets at quarter end, reduce production to 90% capacity next quarter to clear inventory.
+3. If profit per quarter drops below 50B for two consecutive quarters, reduce marketing by 5B and reassess.
+4. If competitors increase marketing significantly (above 10B for any major competitor), consider matching up to 40B but not beyond.
+5. Always check marketing cap (3% of last quarter's revenue) before setting marketing budget.
+6. If demand drops below 16B at 35B marketing, increase marketing to 40B next quarter.
+
+**Key principles:**
+- NEVER produce at 100% capacity. The inventory risk is catastrophic: 1.6B inventory costs ~48M baskets in spoilage + ~684M in holding fees per quarter, and forces production cuts the following quarter.
+- Marketing is the primary demand lever; price is fixed at market level.
+- Fixed costs (118B) and interest (10.6B) are sunk — focus on maximizing contribution margin times volume sold.
+- Target: sell 18-19B baskets per quarter at 100 price with ~10 VND margin = ~180-190B gross margin minus 118B fixed minus 35B marketing minus ~10.6B interest = ~16-26B pre-tax profit per quarter in normal conditions. In high-demand quarters (like Q6), profit can reach 250B+.
+- The asymmetry matters: one bad quarter with inventory (-106B) wipes out 4-5 good quarters of profit. Conservative production at 95% capacity prevents these disasters while still capturing most demand.
+- Zero inventory is the goal. Any inventory is a warning sign to reduce production next quarter.

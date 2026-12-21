@@ -1,0 +1,17 @@
+STRATEGY:
+
+PRICE: Set price at 100. All competitors price at 100, and the market price index is 100. There is no evidence that deviating from 100 helps. Maintain 100 unless demand consistently exceeds 19B baskets, in which case test 101.
+
+QUANTITY: Produce 18,500,000,000 baskets per quarter (approximately 91% of capacity). This aligns closely with observed demand (~18-19B) and avoids building excess inventory. If ending inventory from the previous quarter exceeds 500M baskets, reduce production by that amount. Never produce above 19,000,000,000 unless demand in the prior quarter exceeded 19.5B.
+
+MARKETING: Spend no more than 2,000,000,000 VND per quarter on marketing. Q1 demonstrated that 6B marketing yielded ~18.96B demand. Q3 showed that 57.7B marketing actually REDUCED demand to 17.84B, proving severe diminishing returns or negative effects at high spend levels. The marginal benefit of marketing beyond ~2B is unproven and likely negative. Keep marketing at a modest 1-2B level to maintain baseline demand without wasting capital.
+
+INVENTORY MANAGEMENT: If inventory exceeds 1B baskets at quarter start, reduce production to (expected demand minus inventory). Holding costs (0.426 VND/basket/quarter) plus 3% loss per quarter make inventory accumulation destructive to profit.
+
+PROFIT OPTIMIZATION LOGIC: At price 100 and production 18.5B, marginal cost is ~89.8 VND, giving ~10.2 VND margin per basket. With 18.5B sold, gross margin is ~189B VND. Fixed cost is ~118B, interest ~10.6B, marketing ~2B, leaving ~58B pre-tax profit. This is sustainable and avoids the catastrophic losses seen when marketing or overproduction exceeded optimal levels.
+
+MONITORING RULES:
+- If demand drops below 17B for two consecutive quarters, reduce production to 17B and investigate whether marketing cuts are hurting demand.
+- If demand exceeds 19.5B, increase production toward 19.5B but never to full capacity unless demand consistently exceeds 20B.
+- If competitors significantly increase marketing above 10B, do NOT respond by increasing marketing. Q3 proved high marketing spend is counterproductive. Instead, consider a small price reduction to 99 to capture share through price rather than marketing.
+- Always check inventory at quarter start. If inventory > 500M, subtract from production target.
