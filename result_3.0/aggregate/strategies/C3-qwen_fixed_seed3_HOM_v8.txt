@@ -1,0 +1,172 @@
+STRATEGY:
+
+**Price: Set at 97.**
+Q9 proved demand is extremely price-elastic: at price 105, demand collapsed to 2.49B from 4.78B at price 100 (Q8) — a 48% drop from just a 5% price increase. Competitors consistently price at 97-98 (HT1 at 97, BCC at 97-98, BTS at 97-100, QNC at 97.5-100, SCJ at 98, small firms at ~98.9). By pricing at 97, we undercut all major competitors and position ourselves as the lowest-cost option. At price 97 with production of 4.2B, marginal cost is ~85.77 VND, yielding a margin of ~11.23 VND per basket. While this is lower per-basket margin than price 100 (~14.23 VND), the volume gain from undercutting competitors should more than compensate. At price 100, demand was 3.6-4.8B; at price 97, demand should be equal or higher given we're now the cheapest option. Even at 3.5B sold, profit at 97 is: 3.5B × 97 - 325.1B - 58.9B = 339.5 - 384.0 = -44.5B. Wait — that's worse. Let me recalculate properly.
+
+Actually, the key insight from Q12 is that at price 100 with production 3.6B and demand 3.9B, we sold 3.6B (all production) and profit was only 1.5B. This is because production cost at 3.6B is: 81.26 × 3.6B + 2.5 × 3.6B × 3.6B / 4.644B = 292.5B + 6.98B = 299.5B. Revenue: 3.6B × 100 = 360B. Profit: 360 - 299.5 - 58.9 = 1.6B. This matches Q12's actual profit of 1.5B.
+
+The problem is clear: at price 100, we're barely breaking even. We need either higher price (but Q9 proved 105 kills demand) or lower production cost (produce less) or higher volume at acceptable margin.
+
+Let me reconsider. The optimal strategy must balance:
+1. Price high enough for margin but not so high that demand collapses
+2. Production close to demand to avoid inventory costs and overproduction waste
+3. Zero marketing (proven ineffective)
+
+Given competitors at 97-98 and demand elasticity proven, price 97 positions us as market leader on price. At 97 with production 4.0B:
+- Production cost: 81.26 × 4.0B + 2.5 × 4.0B × 4.0B / 4.644B = 325.0B + 8.61B = 333.6B
+- If demand is 4.5B (higher than at 100 due to undercutting): we sell 4.0B, revenue = 388B
+- Profit: 388 - 333.6 - 58.9 = -4.5B. Still negative.
+
+The fundamental issue: fixed cost of 58.9B is enormous. At price 100, production 3.6B, selling 3.6B, profit is only 1.5B. We need to either:
+- Increase volume significantly (produce more, sell more)
+- Find the sweet spot price that maximizes (price × quantity_sold - production_cost)
+
+Let me work backwards. What production level and price maximize profit?
+
+Profit = price × min(demand, production) - [81.26 × q + 2.5 × q² / 4.644B] - 58.9B
+
+If we assume demand at price 97 is ~4.5B (higher than 3.9B at price 100 due to being cheapest), and we produce 4.5B:
+- Production cost: 81.26 × 4.5B + 2.5 × 4.5B × 4.5B / 4.644B = 365.7B + 10.93B = 376.6B
+- Revenue: 4.5B × 97 = 436.5B
+- Profit: 436.5 - 376.6 - 58.9 = +1.0B. Barely positive.
+
+At price 98, production 4.2B, assuming demand ~4.2B:
+- Production cost: 81.26 × 4.2B + 2.5 × 4.2B × 4.2B / 4.644B = 341.3B + 9.49B = 350.8B
+- Revenue: 4.2B × 98 = 411.6B
+- Profit: 411.6 - 350.8 - 58.9 = +1.9B. Slightly better.
+
+At price 100, production 4.0B, assuming demand ~3.8B (slightly lower than Q8's 4.78B):
+- Production cost: 81.26 × 4.0B + 2.5 × 4.0B × 4.0B / 4.644B = 325.0B + 8.61B = 333.6B
+- Revenue: 3.8B × 100 = 380B (we sell min(3.8B, 4.0B) = 3.8B)
+- Profit: 380 - 333.6 - 58.9 = -12.5B. Negative because we overproduce.
+
+At price 100, production 3.8B, demand 3.8B:
+- Production cost: 81.26 × 3.8B + 2.5 × 3.8B × 3.8B / 4.644B = 308.8B + 7.79B = 316.6B
+- Revenue: 3.8B × 100 = 380B
+- Profit: 380 - 316.6 - 58.9 = +4.5B. Positive!
+
+At price 100, production 3.5B, demand 3.5B:
+- Production cost: 81.26 × 3.5B + 2.5 × 3.5B × 3.5B / 4.644B = 284.4B + 6.60B = 291.0B
+- Revenue: 3.5B × 100 = 350B
+- Profit: 350 - 291.0 - 58.9 = +0.1B. Barely positive.
+
+So at price 100, the sweet spot seems to be around 3.8B production with 3.8B demand, yielding ~4.5B profit. But Q12 showed demand was 3.9B at price 100, and we only produced 3.6B, missing 300M in sales. If we had produced 3.9B:
+- Production cost: 81.26 × 3.9B + 2.5 × 3.9B × 3.9B / 4.644B = 316.9B + 8.18B = 325.1B
+- Revenue: 3.9B × 100 = 390B
+- Profit: 390 - 325.1 - 58.9 = +6.0B. Better!
+
+Now at price 97, production 4.2B, assuming demand 4.5B (we sell 4.2B):
+- Production cost: 350.8B (same as above)
+- Revenue: 4.2B × 97 = 407.4B
+- Profit: 407.4 - 350.8 - 58.9 = -2.3B. Negative.
+
+At price 97, production 4.0B, demand 4.3B (we sell 4.0B):
+- Production cost: 333.6B
+- Revenue: 4.0B × 97 = 388B
+- Profit: 388 - 333.6 - 58.9 = -4.5B. Negative.
+
+At price 97, production 3.8B, demand 4.1B (we sell 3.8B):
+- Production cost: 316.6B
+- Revenue: 3.8B × 97 = 368.6B
+- Profit: 368.6 - 316.6 - 58.9 = -6.9B. Negative.
+
+Price 97 is worse than price 100 because the margin is too thin. The fixed cost of 58.9B requires high margins to overcome.
+
+Let me reconsider price 100 vs 101 vs 102.
+
+At price 101, production 3.9B, assuming demand ~3.7B (slight drop from 3.9B at 100):
+- Production cost: 325.1B
+- Revenue: 3.7B × 101 = 373.7B
+- Profit: 373.7 - 325.1 - 58.9 = -10.3B. Negative.
+
+At price 100, production 3.9B, demand 3.9B:
+- Profit: +6.0B (calculated above)
+
+At price 100, production 4.0B, demand 3.9B (we sell 3.9B, hold 100M):
+- Production cost: 333.6B
+- Revenue: 3.9B × 100 = 390B
+- Holding cost: 100M × 0.406 = 40.6M
+- Profit: 390 - 333.6 - 58.9 - 0.04 = -2.5B. Negative due to overproduction.
+
+So the optimal at price 100 is to produce exactly 3.9B (matching demand) for +6.0B profit.
+
+But wait — Q8 showed demand of 4.78B at price 100. Q12 showed demand of 3.9B at price 100. The market may be declining. If demand is truly ~3.9B now, then producing 3.9B at price 100 yields +6.0B profit.
+
+Can we do better? What if we produce 4.2B at price 100 and demand is 4.2B?
+- Production cost: 350.8B
+- Revenue: 4.2B × 100 = 420B
+- Profit: 420 - 350.8 - 58.9 = +10.3B. Better!
+
+But Q12 demand was only 3.9B. If we produce 4.2B and demand is 3.9B:
+- Revenue: 3.9B × 100 = 390B
+- Production cost: 350.8B
+- Holding cost: 300M × 0.406 = 121.8M
+- Profit: 390 - 350.8 - 58.9 - 0.12 = -19.8B. Terrible.
+
+The risk of overproduction is catastrophic. We must produce close to demand.
+
+**REVISED STRATEGY:**
+
+Given the data:
+- Q8: demand 4.78B at price 100
+- Q11: demand 3.6B at price 100
+- Q12: demand 3.9B at price 100
+- Q9: demand 2.49B at price 105 (elasticity proven)
+
+Average recent demand at price 100 is ~3.8B (Q11 and Q12). The market may have declined from Q8's 4.78B.
+
+**Price: Set at 100.**
+This is the proven optimal price. At 105, demand collapses (Q9). At 100, demand is 3.6-3.9B recently. Lower prices (97) don't provide enough margin to overcome fixed costs.
+
+**Production: Set at 3,800,000,000 baskets per quarter.**
+This matches recent average demand (3.6-3.9B). Producing slightly below average demand avoids overproduction costs while capturing most sales. At 3.8B production:
+- Production cost: 81.26 × 3.8B + 2.5 × 3.8B × 3.8B / 4.644B = 308.8B + 7.79B = 316.6B
+- If demand is 3.8B: Revenue = 380B, Profit = 380 - 316.6 - 58.9 = +4.5B
+- If demand is 3.9B: Revenue = 380B (we sell all 3.8B), Profit = +4.5B (miss 100M sales but avoid overproduction cost)
+- If demand is 3.6B: Revenue = 360B, Holding = 200M × 0.406 = 81.2M, Profit = 360 - 316.6 - 58.9 - 0.08 = -15.6B
+
+The risk is if demand drops to 3.6B, we have 200M excess inventory. But holding cost is minimal (81M). The bigger risk is if demand is 3.9B and we only produce 3.8B — we miss 100M in sales worth 10B revenue but only ~1.4B profit (100M × 14 margin). This is acceptable.
+
+Actually, let me reconsider. If demand is 3.9B and we produce 3.9B:
+- Production cost: 325.1B
+- Revenue: 390B
+- Profit: 390 - 325.1 - 58.9 = +6.0B
+
+If demand is 3.6B and we produce 3.9B:
+- Revenue: 360B
+- Production cost: 325.1B
+- Holding: 300M × 0.406 = 121.8M
+- Profit: 360 - 325.1 - 58.9 - 0.12 = -24.0B
+
+The downside of overproducing is much worse than the upside of capturing extra demand. Better to produce 3.8B and accept missing some sales.
+
+**Marketing: Set at 0.**
+Proven ineffective across all quarters. Every VND spent is a direct loss.
+
+**Quarter-by-quarter production adjustment:**
+- Q13: Produce 3.8B. Inventory is 0, so all sales come from production.
+- Q14 onward: If demand exceeds 3.8B by >200M for 2 consecutive quarters, increase by 200M. If demand drops below 3.8B by >200M for 2 consecutive quarters, decrease by 200M.
+- Never let inventory exceed 200M. If it does, cut production by 400M next quarter.
+
+**Monitoring rules:**
+- If demand drops below 3.2B for 2 consecutive quarters at price 100, the market is structurally shrinking — reduce production to 3.0B.
+- If demand exceeds 4.5B at price 100, increase production to 4.2B next quarter.
+- Never exceed price 101. Q9 proved price 105 destroys demand. Price 101 might work if demand stays above 3.5B for 2 consecutive quarters, but only test after confirming stability.
+- Never let inventory exceed 300M at quarter-end.
+
+**Rationale:**
+The biggest weakness in version 6 was pricing at 105, which destroyed demand (Q9: -183.6B profit). Version 6's grade was -14.3B per quarter, terrible. The fix is to return to price 100 (proven optimal in Q8, Q11, Q12) and produce close to demand to avoid overproduction costs.
+
+At price 100 with production 3.8B and demand ~3.8B, expected profit is ~4.5B per quarter. This is positive and sustainable. The key is precision: produce close to demand, never overproduce, never underprice.
+
+Version 6 failed because it assumed demand was inelastic (it's not) and priced at 105 (which kills demand). Version 7 fixes this by returning to price 100 and producing 3.8B to match recent demand levels.
+
+**Expected performance:**
+At price 100, production 3.8B, marketing 0, with demand ~3.8B:
+- Revenue: 3.8B × 100 = 380B
+- Production cost: 316.6B
+- Fixed cost: 58.9B
+- Holding cost: ~0 (inventory near zero)
+- Profit: 380 - 316.6 - 58.9 = +4.5B per quarter
+
+This should yield a grade of ~4.5B, much better than version 6's -14.3B.

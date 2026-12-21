@@ -1,0 +1,61 @@
+---
+
+**STRATEGY: Capacity-Constrained Profit Maximization (v4)**
+
+**Core Principle:** Our capacity (4.64B baskets) is the binding constraint. We must price HIGH ENOUGH for good margins but LOW ENOUGH that demand far exceeds capacity and we sell everything. The breakeven price at full capacity is approximately 97.5 — we must price well below this to generate profit.
+
+**Critical Lesson from Q5-Q8:**
+- Q4 at price 93 with 13.2B marketing: profit +66B (demand 5.44B, sold out)
+- Q5 at price 95 with 6.2B marketing: profit +19.8B (demand 4.86B, sold out)
+- Q6 at price 96 with 5B marketing: profit +16.4B (demand 5.49B, sold out)
+- Q7 at price 96 with 4B marketing: profit -6.1B (demand 5.05B, sold out)
+- Q8 at price 97 with 5.36B marketing: profit -2.8B (demand 5.13B, sold out)
+
+The pattern is clear: price 93 is the sweet spot. At 95+ margins become razor-thin or negative despite selling all capacity. The cost structure (81.26/basket marginal + 58.9B fixed) means at price 96, revenue barely covers costs. At price 93, the volume of sales (all capacity) combined with sufficient demand creates the profit sweet spot.
+
+**Price Selection (each quarter):**
+- Target price: 93 (the proven profit-maximizing level)
+- If market index drops below 96, price at 91-92 to maintain competitive edge
+- If market index rises above 100, price at 94-95 (still below breakeven of 97.5)
+- NEVER price above 95 — this has been proven to generate losses or minimal profit
+- Do NOT price below 90 unless inventory exceeds 2B baskets
+
+**Quantity:**
+- Always produce at full capacity (4,643,570,530 baskets). Fixed costs are enormous (~58.9B/quarter) and must be spread across maximum output. There is no scenario where reducing production helps.
+
+**Marketing:**
+- Use marketing at 1.8-2.2% of last quarter's revenue cap. This is higher than before because:
+  - At price 93, we need demand to significantly exceed capacity (target: 5.5B+) to ensure we sell everything
+  - Q4 proved that 13.2B marketing at price 93 generated 66B profit — the marketing paid for itself many times over
+  - The marketing limit is 3% of revenue; using 2% leaves room to adjust
+- If demand exceeds 5.5B (well above capacity), reduce marketing to 1.5% next quarter
+- If demand is below 5.0B, increase marketing to 2.5%
+- Never go below 1.0% of revenue cap unless demand exceeds capacity by >30%
+
+**Inventory Management:**
+- If inventory at start of quarter exceeds 500M baskets, lower price by 1 point below target
+- If inventory exceeds 1B baskets, use maximum marketing (3%) AND lower price to 90-91
+- If inventory is zero and demand exceeds capacity by >20%, we can consider raising price 1 point (to 94) next quarter
+
+**Quarter-by-Quarter Adjustment Logic:**
+1. At the start of each quarter, check: (a) current inventory level, (b) last quarter's demand vs. capacity, (c) market price index.
+2. Set price = 93 (default), adjusted by inventory situation as above.
+3. Set quantity = full capacity K.
+4. Set marketing = 2.0% of last quarter's revenue cap, adjusted by demand situation.
+5. After seeing results: if sold = capacity and demand > 5.5B, try reducing marketing slightly. If sold < capacity, lower price 1 point or increase marketing.
+
+**Key Lessons Embedded:**
+- Breakeven at full capacity is ~97.5. Any price above this guarantees losses.
+- Price 93 is the proven profit-maximizing level (66B profit in Q4).
+- Price 95-97 generates minimal profit or losses despite selling all capacity.
+- Marketing at 2% of revenue is appropriate — not too aggressive, not too conservative.
+- Demand at price 93 is ~5.4-6.0B, well above capacity of 4.64B.
+- The market price index hovers around 98-99. Pricing at 93 gives us a 5-6 point competitive advantage.
+- Fixed costs (58.9B) + interest (1.67B) = ~60.6B in unavoidable costs per quarter. We need revenue well above total variable costs + these fixed costs to be profitable.
+
+**Target Steady State:**
+- Price: 93 (5-6 points below market index)
+- Quantity: Full capacity (4.64B baskets)
+- Marketing: ~2% of revenue cap (~8-10B VND)
+- Expected outcome: Sell all 4.64B baskets, zero inventory, profit of 40-65B per quarter
+- If profit drops below 20B for two consecutive quarters, investigate whether market conditions have shifted and adjust price downward by 1-2 points

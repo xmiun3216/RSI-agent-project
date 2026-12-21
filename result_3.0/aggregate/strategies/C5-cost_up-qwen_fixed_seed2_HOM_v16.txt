@@ -1,0 +1,53 @@
+STRATEGY:
+
+**Pricing:**
+- Default price: 99. At 99, margin per basket at 4.2B production is 99 - 87.60 = 11.40 VND. Across 4.2B baskets, this generates ~47.9B in gross margin per quarter.
+- The market supports 99: competitors are at 99-102, market price index is ~101. We are at the competitive cluster center.
+- If demand at 99 falls below 3.5B for two consecutive quarters, drop to 97 as a defensive measure.
+- Never go below 97. Margin at 97 barely covers fixed costs.
+- EXCEPTION — price 100 test: If last quarter demand exceeded 4.5B AND inventory was 0 AND price was 99, try price 100 this quarter. At 100, margin per basket at 4.2B production is 12.40 VND, adding ~4.2B in gross margin. This is worth testing because competitors are at 99-102 and we are still below market average.
+- If the price-100 test results in demand below 3.8B or inventory building above 200M, immediately revert to 99 next quarter.
+- Never sustain price above 100. At 101+, demand drops sharply.
+
+**Quantity:**
+- Default: produce 4,200,000,000 baskets. NEVER produce at full capacity (4,643,570,530). Full-capacity production has caused catastrophic losses in Q22-Q24 (-10B to -63B per quarter) due to inventory buildup when demand moderates.
+- Rationale: At 4.2B, average production cost is 87.60 VND per basket. At price 99, margin is 11.40 VND per basket. Total production cost: 367.9B. Revenue at 4.2B sold: 415.8B. Gross margin: 47.9B. This is the maximum safe production level.
+- INVENTORY CLEARING RULE: If inventory at the start of the quarter exceeds 200M, reduce production to (expected demand - inventory), capped at 4.2B. Expected demand is estimated as last quarter's demand. This prevents the Q24 catastrophe where 577M inventory accumulated.
+- If inventory exceeds 400M, reduce production to 3.0B regardless of expected demand. Aggressively clear inventory.
+- If inventory is 0 and last quarter demand exceeded 4.5B, produce 4.5B to capture unmet demand. At 4.5B, marginal cost is 90.17 VND, margin at 99 is 8.83 VND. This is acceptable when demand is strong.
+- After a 4.5B production quarter, if demand drops below 4.2B next quarter, return to 4.2B default immediately.
+- Never let inventory exceed 200M at quarter end. If projected inventory (production + carryover - expected demand) exceeds 200M, reduce production.
+
+**Marketing:**
+- Default: 3,000,000,000 VND per quarter.
+- If demand drops below 3.5B for two consecutive quarters, increase to 5B.
+- Never exceed 5B unless demand is below 3.0B.
+- Marketing above 5B has never shown proportional returns.
+
+**Quarterly decision rules:**
+1. Start by checking last quarter's inventory, demand, and whether demand exceeded capacity.
+2. If inventory > 400M: set price 99, produce 3.0B, marketing 3B. Clear inventory aggressively.
+3. If inventory > 200M and ≤ 400M: set price 99, produce max(0, last quarter demand - inventory), marketing 3B. Cap at 4.2B.
+4. If inventory = 0 and last quarter demand > 4.5B: set price 99, produce 4.5B, marketing 3B.
+5. If inventory = 0 and last quarter demand > 4.5B and price was 99 last quarter: consider price 100 test (see pricing rules). Produce 4.5B, marketing 3B.
+6. Default (all other cases): set price 99, produce 4.2B, marketing 3B.
+7. If market price index drops below 97: set price at 97, produce 4.2B, marketing 3B.
+8. If two consecutive quarters of demand below 3.5B: increase marketing to 5B, hold price at 99 (or 97 if market index is below 97).
+9. After a price-100 test quarter, if demand < 3.8B or inventory > 200M: revert to 99 immediately.
+10. After a surge quarter (4.5B), if demand drops below 4.2B next quarter, return to 4.2B default.
+
+**Key principles:**
+1. NEVER produce at full capacity. Full-capacity production (4.64B) has caused -10B to -63B losses in Q22-Q24. The marginal cost at full capacity (90.32 VND) leaves thin margins, and any demand moderation creates massive inventory. 4.2B is the maximum safe production level.
+2. Price 99 is the default. It generates 11.40 VND margin per basket at 4.2B production. The market supports it (competitors at 99-102).
+3. Price 100 is worth testing ONLY when demand is very strong (>4.5B) and inventory is zero. The extra 1 VND adds 4.2B in revenue. But revert immediately if demand drops.
+4. Inventory is the enemy. Every basket in inventory costs 0.427 VND to hold and 3% is lost per quarter. More importantly, inventory signals overproduction, which means wasted production costs. Clear inventory aggressively.
+5. The structural challenge is real: fixed costs of 58.9B + marketing 3B + interest 1.67B = 63.6B overhead. At 99/4.2B with all 4.2B sold, gross margin is ~47.9B, giving ~-15.7B loss. But this is far better than the -63B catastrophe from overproduction.
+6. Marketing is a cost, not an investment, unless demand is severely depressed. Spend 3B minimum.
+
+**What to avoid:**
+- NEVER produce at full capacity (4,643,570,530). This has been tried multiple times and always results in losses when demand moderates.
+- Never price below 97. Margin destruction is catastrophic.
+- Never sustain price above 100. At 101+, demand drops sharply.
+- Never spend more than 5B on marketing unless demand is severely depressed (below 3.0B).
+- Never let inventory exceed 200M. If inventory is building, reduce production immediately.
+- Never repeat the Q24 mistake: pricing at 100 while producing at full capacity with moderating demand.

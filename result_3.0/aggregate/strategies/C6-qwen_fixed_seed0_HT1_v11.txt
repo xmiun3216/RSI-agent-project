@@ -1,0 +1,52 @@
+---
+
+**STRATEGY: Demand-Responsive Production with Inventory Priority**
+
+**Core Principle:** The single biggest threat to profit is inventory buildup. At price 101 with ~11 VND margin per basket, each basket held in inventory costs ~3.1 VND (0.426 holding + 3% loss on ~89 VND marginal cost), destroying 28% of its value. Q13's 4.75B inventory caused a -262B loss. Q16's 1.28B inventory cut profit from a potential ~50B to 8.6B. The fix: cap production at 95% capacity (19.24B) to build in a safety buffer, and make inventory drawdown the absolute priority — if inventory exists, reduce production below even the demand-responsive target to clear it.
+
+**Price:**
+- Set price at 101. This has been validated across Q5-Q16 as the optimal price point. Demand at 101 has been resilient (15.4-19.6B range), and the +1 VND margin over price 100 adds ~17-18B per quarter on typical volumes.
+- If demand drops below 14B at price 101 for two consecutive quarters, revert to price 100.
+- Never price below 98. Never price above 102.
+
+**Quantity:**
+- **Step 1 — Inventory check (overrides everything else):**
+  - If ending inventory from last quarter exceeds 500M baskets: reduce production by 2B from whatever the demand-responsive target would be. This is non-negotiable. Inventory is the #1 profit killer.
+  - If ending inventory exceeds 2B baskets: reduce production by 4B from the demand-responsive target.
+  - If ending inventory is below 500M: proceed to Step 2.
+
+- **Step 2 — Demand-responsive production (only if inventory is below 500M):**
+  - If last quarter's demand exceeded production by more than 500M baskets: produce at 95% of capacity (≈19.24B).
+  - If last quarter's demand was within 500M of production: produce at 92% of capacity (≈18.63B).
+  - If last quarter's demand was below production by more than 1B baskets: produce at 85% of capacity (≈17.21B).
+  - If last quarter's demand was below production by more than 3B baskets: produce at 80% of capacity (≈16.20B).
+
+- **Hard ceiling: never produce above 95% capacity (19.24B).** The marginal cost at 95% is ~89.98 VND, leaving ~11 VND margin at price 101. But the risk of overproduction is asymmetric: producing 1B too many costs ~3.1B in holding/losses, while producing 1B too few costs only ~11B in lost margin. The 95% cap prevents the Q13 and Q16 disasters.
+
+- **Hard floor: never produce below 80% capacity (16.20B).** Fixed costs of 118B are sunk regardless. Underproduction wastes margin on baskets that could have been sold profitably.
+
+**Marketing:**
+- Set marketing at 8B VND per quarter. This level has been validated across Q5-Q16 as sufficient to maintain demand without wasting resources.
+- Do NOT increase marketing above 10B. Q4 proved that 25B marketing is destructive.
+- Do NOT decrease marketing below 6B. Below 6B risks demand erosion.
+- Only consider reducing to 6B if demand exceeds 20B for two consecutive quarters.
+
+**Quarter-by-quarter guidance for Q17 onward:**
+- Q17: Inventory is 1.28B (above 500M threshold). Q16 demand was 17.96B, which is within 500M of production (19.85B - 17.96B = 1.89B gap, but demand was below production by ~1.9B). Demand-responsive target: 85% capacity ≈ 17.21B. Apply inventory reduction of 2B: produce at 15.21B. This clears most of the 1.28B inventory. Marketing 8B. Price 101.
+- Q18: If inventory drops below 500M, resume demand-responsive production. If Q17 demand is above 17B, produce at 95% capacity. If demand is 15-17B, produce at 88% capacity.
+- Q19+: Continue demand-responsive production with inventory priority. Target steady profit of 80-150B per quarter with near-zero inventory.
+
+**Inventory management rules:**
+- If inventory exceeds 1B at end of any quarter, reduce production by 3B next quarter regardless of demand signal.
+- If inventory is below 500M, it's safe to produce at the demand-responsive target.
+- Inventory holding cost (0.426 VND/basket/quarter) plus 3% loss means each basket held costs ~3.1 VND total. At price 101 with ~11 VND margin, holding inventory destroys 28% of its value. Minimize inventory aggressively.
+- The cost of underproducing by 1B baskets is ~11B in lost margin. The cost of overproducing by 1B baskets is ~3.1B in holding/losses PLUS the risk of cascading inventory buildup. Underproduction is the safer error.
+
+**Key lessons embedded in this strategy:**
+1. Q13 proved that producing 19.85B against demand of 15.4B creates catastrophic inventory (4.75B) and a -262B loss. The inventory-drawdown rule prevents this.
+2. Q16 proved that even moderate overproduction (19.85B vs 17.96B demand) creates 1.28B inventory that costs ~4B and cuts profit by 50%+. The 95% cap prevents this.
+3. Q15 proved that zero inventory + strong demand (19.58B) yields maximum profit (477B). This is the target state.
+4. Q7 proved demand can exceed capacity (20.5B vs 20.25B cap). The 95% cap means we may leave ~1B demand unserved in extreme cases, but this is a small price for avoiding inventory disasters.
+5. Price 101 is validated. Marketing 8B is validated. The only variable that matters is production quantity.
+6. Fixed costs (118B) + interest (10.6B) = ~129B overhead. At price 101 with 17B baskets sold and ~11 VND margin, gross margin is ~187B, covering overhead and leaving ~50B for marketing and profit. At 19B baskets, gross margin is ~209B, leaving ~72B. Every basket sold matters, but every basket held in inventory costs 28% of its value.
+7. The production cost function is convex: marginal cost rises from 85.23 at q=0 to 90.23 at full capacity. At 95% capacity, marginal cost is ~89.98. At price 101, margin is ~11 VND. This is still healthy, but the risk of overproduction outweighs the marginal gain of pushing to 98%.

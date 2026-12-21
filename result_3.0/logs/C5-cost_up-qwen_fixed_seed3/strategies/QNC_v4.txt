@@ -1,0 +1,63 @@
+---
+
+**STRATEGY (Version 4)**
+
+**Price: 96–98, with 96 as the floor**
+
+- Set price at 96 as the default. This is the minimum price that reliably generates positive profit at full capacity.
+- If demand exceeds capacity by more than 15%: raise price by 1 point (to 97).
+- If demand exceeds capacity by 5–15%: keep price at 96.
+- If demand is within 5% of capacity (between 95% and 105%): keep price at 96.
+- If demand falls below 95% of capacity: lower price by 1 point, but NEVER below 96.
+- Rationale from data:
+  - Price 94: demand 6.25B but profit -8.0B (margins too thin — marginal cost at full capacity is 94.27)
+  - Price 95: demand 5.07–5.38B, profit 3.0–55.3B (borderline; profit depends heavily on whether inventory carries over)
+  - Price 96: demand 5.69B, profit 2.4B (positive, demand exceeds capacity)
+  - Price 98: demand 4.14B, profit -68.7B (demand collapses)
+  - The profit-maximizing price is 96–97. At 96, gross margin per basket is ~4.23 VND (96 - 91.77 avg cost), yielding ~22.2B gross on 5.25B baskets. After fixed (17.76B) + marketing (2B) = 2.4B net. At 97, margin is ~5.23 VND → ~27.5B gross → ~7.7B net, IF demand stays above capacity. Test 97 only when demand at 96 exceeds capacity by 15%+.
+- NEVER price below 96. The loss at 94 (-8.0B) proves that sub-96 pricing destroys value even with high demand.
+
+**Quantity: Produce at 100% of capacity (5,246,023,019 baskets)**
+
+- Always produce at full capacity. Demand has exceeded capacity in 3 of the last 4 quarters at prices 94–96.
+- Unsold inventory risk is minimal at price 96+ since demand consistently meets or exceeds capacity.
+- If inventory from prior quarter exceeds 200M baskets, reduce production by 200M to clear it.
+- Do NOT produce more than capacity.
+
+**Marketing: 2,000,000,000 VND per quarter (fixed)**
+
+- Marketing has negligible impact on demand (proven across Q2–Q8: spending 2B vs 15B made no meaningful difference to demand).
+- 2B is sufficient to maintain baseline market presence.
+- NEVER exceed 3B regardless of competitor activity.
+- If the 3% cap allows less than 2B (due to low prior-quarter revenue), spend the maximum allowed.
+
+**Decision Rules Each Quarter:**
+
+1. Check last quarter's demand vs. capacity (5,246,023,019):
+   - If demand > capacity × 1.15: raise price by 1 (max 98)
+   - If demand > capacity × 1.05: keep price
+   - If demand > capacity × 0.95: keep price
+   - If demand < capacity × 0.95: lower price by 1 (min 96)
+2. Set marketing at 2,000,000,000 VND (or the 3% cap if lower)
+3. Set quantity at full capacity (5,246,023,019)
+4. If inventory > 200M, reduce production by 200M
+
+**Price Ceiling Logic:**
+- At price 97: if demand still exceeds capacity, the extra 1 VND/basket × 5.25B = 5.25B additional profit per quarter. Worth testing.
+- At price 98: demand collapsed to 4.14B in Q4. The 2 VND/basket gain is NOT worth losing 1.1B in sales volume. Cap at 98 maximum, and only reach 98 if demand at 97 exceeds capacity by 15%+.
+
+**Key Principles:**
+- Profit = Price × Sales - Production Cost - Fixed Cost (17.76B) - Marketing (2B) - Holding Cost
+- Interest (10.92B) and 20% tax on positive profit are taken from equity separately
+- At price 96, full capacity: Revenue ≈ 503.6B, Production Cost ≈ 481.3B, Gross ≈ 22.3B, Net after fixed+marketing ≈ 2.5B
+- At price 97, full capacity: Revenue ≈ 508.9B, Production Cost ≈ 481.3B, Gross ≈ 27.6B, Net after fixed+marketing ≈ 7.8B
+- The difference between 96 and 97 is ~5.3B per quarter in profit — significant! Always test 97 when demand signals support it.
+- The difference between 96 and 95 is ~5.3B per quarter — 95 is NOT worth the risk of thin margins.
+- The difference between 96 and 94 is catastrophic — 94 loses money.
+
+**What NOT to do:**
+- Do NOT price below 96 (proven loss-making)
+- Do NOT spend more than 3B on marketing (waste of capital)
+- Do NOT reduce production below capacity unless clearing large inventory
+- Do NOT chase competitor pricing — their prices don't determine my demand; the absolute price level relative to market average does
+- Do NOT raise price above 98 (demand collapses)

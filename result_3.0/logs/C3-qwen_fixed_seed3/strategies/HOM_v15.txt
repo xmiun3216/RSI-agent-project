@@ -1,0 +1,101 @@
+STRATEGY:
+
+**Price: 102**
+The market price index has been stable at 97.5-97.7 for the last 4 quarters. Our firm has been priced at 97-100, averaging 99.25. At price 100, we earned +40.4B (Q17) and +34.8B (Q20) — both strongly profitable. At price 97 (Q20), we earned +34.8B with demand of 3.83B. The margin at 100 is ~15 VND/basket; at 102 it would be ~17 VND/basket — a 13% margin increase. Given that demand at price 100 has been 3.0B-3.83B (highly variable), and our best quarters came at price 100 with demand 3.7-3.8B, pricing at 102 tests whether we can capture more margin per basket without significant demand loss. If demand drops below 3.0B at price 102, revert to 100 immediately. The key insight: at price 100 with 3.5B sold, profit is ~35B. At price 102 with 3.3B sold, profit would be ~3.3B × 17 - costs ≈ similar or better. The upside of higher margin outweighs modest demand reduction.
+
+**Production: 3,600,000,000 baskets per quarter**
+The demand data from Q17-Q20 shows:
+- Q17: demand 3.72B at price 100 → sold 3.82B (including inventory)
+- Q18: demand 3.00B at price 100 → catastrophic overproduction at 3.7B
+- Q19: demand 2.90B at price 100 → still overproduced at 3.1B
+- Q20: demand 3.83B at price 97 → sold 3.62B
+
+The pattern: demand oscillates between ~2.9B and ~3.8B. The average is ~3.36B. At price 102, demand will likely be slightly lower than at 100 — perhaps 5-10% less, putting it at 2.6B-3.4B range. Producing 3.6B is aggressive but justified by:
+- Q17 proved demand can reach 3.72B
+- Q20 proved demand can reach 3.83B
+- At 3.6B production: cost = 81.26 × 3.6B + 2.5 × 3.6B² / 4.644B = 292.5B + 6.98B = 299.5B
+- Fixed cost: 58.9B. Total cost: 358.4B
+- Revenue at 102 × 3.3B sold = 336.6B → profit = -21.8B (bad)
+- Revenue at 102 × 3.6B sold = 367.2B → profit = +8.8B (good)
+- Revenue at 100 × 3.6B sold = 360B → profit = +1.6B
+
+Wait — at price 102, if demand is only 3.0B, we'd have 600M excess inventory costing ~50B in wasted production. That's the Q18 disaster again. Let me reconsider.
+
+Actually, the safer play: produce 3.4B at price 102.
+- Cost at 3.4B: 81.26 × 3.4B + 2.5 × 3.4B² / 4.644B = 276.3B + 6.2B = 282.5B
+- Fixed: 58.9B. Total: 341.4B
+- Revenue at 102 × 3.0B = 306B → profit = -35.4B (still bad if demand drops)
+- Revenue at 102 × 3.4B = 346.8B → profit = +5.4B
+- Revenue at 100 × 3.4B = 340B → profit = -1.4B
+
+Hmm. The fundamental problem: fixed cost of 58.9B means we need revenue > 341B just to break even at 3.4B production. At price 100, that requires selling 3.41B baskets. At price 102, we need 3.35B.
+
+The real question: what price maximizes expected profit given demand uncertainty?
+
+Let me recalculate properly. The breakeven production level where revenue = total cost:
+- At price P, producing Q: P × Q = 81.26Q + 2.5Q²/K + 58.9B
+- P × Q - 81.26Q - 2.5Q²/K = 58.9B
+- Q(P - 81.26 - 2.5Q/K) = 58.9B
+
+At P=100, Q=3.5B: 3.5B × (100 - 81.26 - 2.5×3.5/4.644) = 3.5B × (100 - 81.26 - 1.88) = 3.5B × 16.86 = 59.0B ≈ 58.9B ✓
+So breakeven at price 100 is exactly 3.5B production (if all sold).
+
+At P=102, Q=3.5B: 3.5B × (102 - 81.26 - 1.88) = 3.5B × 18.86 = 66.0B > 58.9B → profit = +7.1B
+At P=102, Q=3.3B: 3.3B × (102 - 81.26 - 2.5×3.3/4.644) = 3.3B × (102 - 81.26 - 1.78) = 3.3B × 18.96 = 62.6B > 58.9B → profit = +3.7B
+
+So at price 102, even producing 3.3B and selling all of it gives +3.7B profit. The breakeven at price 102 is lower: approximately Q where Q × (102 - 81.26 - 2.5Q/4.644) = 58.9B. Solving: Q ≈ 3.15B.
+
+This is the key insight: **at price 102, breakeven production is only 3.15B** (vs 3.5B at price 100). This gives us much more room for demand uncertainty.
+
+**Production: 3,400,000,000 baskets per quarter**
+At price 102 and production 3.4B:
+- If demand ≥ 3.4B: sell 3.4B, revenue = 346.8B, cost = 282.5B + 58.9B = 341.4B, profit = +5.4B
+- If demand = 3.0B: sell 3.0B, revenue = 306B, cost = 341.4B, profit = -35.4B, inventory = 400M
+
+The inventory problem remains. But at price 102, demand should be lower than at 100. Recent demands at price 100: 3.72B, 3.0B, 2.9B, 3.83B. Average = 3.36B. At price 102 (2% above market), demand might be 5% lower: ~3.2B average.
+
+Actually, let me reconsider the price. The evidence shows:
+- Q17 at price 100: demand 3.72B → profit +40.4B (sold 3.82B including inventory)
+- Q20 at price 97: demand 3.83B → profit +34.8B (sold 3.62B)
+
+At price 97, margin is only ~12.5 VND. At price 100, margin is ~15 VND. The Q17 profit was higher despite lower demand because margin was better.
+
+What about price 101? A small increase that might not hurt demand much:
+- At 101, margin = ~16 VND
+- Breakeven at 101: Q × (101 - 81.26 - 2.5Q/4.644) = 58.9B → Q ≈ 3.3B
+- If we produce 3.4B at price 101 and sell 3.4B: profit = 3.4B × (101 - 81.26 - 1.83) - 58.9B = 3.4B × 17.91 - 58.9B = 60.9B - 58.9B = +2.0B
+
+**Final decision: Price 101, Production 3,400,000,000**
+
+At price 101:
+- Margin per basket: ~17.9 VND (vs 15 at price 100, vs 12.5 at price 97)
+- Breakeven production: ~3.3B (vs 3.5B at price 100)
+- If demand ≥ 3.4B: profit ≈ +2.0B to +5.0B depending on exact demand
+- If demand = 3.0B: loss from 400M excess inventory, but smaller than at price 100 because margin covers more fixed costs
+
+The 1-point price increase from 100 to 101 is modest enough that demand shouldn't collapse, but provides meaningful margin improvement. This is different from version 12 (which tried price 97 and failed) and different from version 11 (which stayed at 100).
+
+**Production adjustment rules:**
+- Base: 3.4B every quarter at price 101.
+- If demand exceeds 3.4B with zero inventory for 2 consecutive quarters, increase to 3.6B.
+- If demand drops below 3.0B, reduce to 3.0B.
+- If inventory > 200M at quarter-end, cut next quarter by 400M.
+- If inventory > 400M at quarter-end, cut next quarter by 600M.
+- Never produce above 3.8B.
+- If profit is negative for 2 consecutive quarters, reduce production by 200M and consider price 100.
+
+**Price adjustment rules:**
+- Start at 101.
+- If demand at 101 is below 2.8B for any quarter, drop to 100.
+- If demand at 101 exceeds 3.5B, consider testing 103 next quarter.
+- Never go below 97 (proven unprofitable margins) or above 105 (demand collapse risk from Q9).
+
+**Marketing: 0**
+No measurable benefit from marketing across all quarters. Competitors spend heavily (up to 35B) but market sales remain stable at 89-92B. Our zero-marketing strategy has worked — demand is driven by market conditions, not our marketing spend. Save all budget.
+
+**Key principles:**
+1. Price 101 gives better margin than 100 with minimal demand risk.
+2. Production at 3.4B matches the breakeven at price 101 with small buffer.
+3. Never overproduce — the asymmetry remains: 400M excess costs ~34B, while 200M shortfall costs only ~3.5B in missed margin.
+4. Inventory is the enemy. Any inventory > 200M triggers immediate production cuts.
+5. The fixed cost of 58.9B/quarter means we MUST sell enough to cover it. At price 101, that's 3.3B baskets minimum.

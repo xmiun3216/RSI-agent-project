@@ -1,0 +1,56 @@
+**STRATEGY:**
+
+**Pricing:**
+Set price at 99. Evidence:
+- Q25 at 99: demand 4.65B, profit +605M
+- Q26 at 99: demand 5.19B, profit +66.7B
+- Q27 at 101: demand collapsed to 3.86B, profit -61.3B — price 101 is too high
+- Q28 at 99: demand 4.44B, profit +77.6B
+- At price 99, margin per basket ≈ 99 - 93.62 = 5.38 VND (at 4.5B production)
+- At price 97, margin per basket ≈ 97 - 93.62 = 3.38 VND — 59% less margin
+- Price 99 is the proven sweet spot: high enough for strong margin, low enough to sustain demand above 4.4B
+
+Adjustment rules:
+- Never go above 99 or below 97
+- If demand exceeds 5.0B at price 99 for 2 consecutive quarters, consider raising to 100 (not 101)
+- If demand drops below 3.5B at price 99, reduce price to 97
+
+**Quantity:**
+Produce 4,500,000,000 baskets per quarter. Rationale:
+- Average demand at price 99 across Q25-Q28: (4.65 + 5.19 + 4.44) / 3 = 4.76B, but Q25 and Q28 were lower (4.65B and 4.44B)
+- At 4.5B production, marginal cost = 89.27 + 5.00×(4.5B/5.246B) = 93.55 VND
+- Margin at price 99: 99 - 93.55 = 5.45 VND per basket
+- Gross margin: 5.45 × 4.5B = 24.5B, minus 17.76B fixed = 6.7B operating profit before interest
+- Critically, 4.5B production closely matches average demand, minimizing inventory buildup
+- Q28 proved this works: produced 4.0B, sold 4.65B (drawing down inventory), profit +77.6B
+- Inventory is the enemy: 0.446 VND holding + 3% spoilage per quarter destroys profits when production exceeds demand
+
+Production adjustment rules:
+- If last quarter had inventory above 200M, cut production by 300M next quarter
+- If last quarter had inventory below 50M and demand exceeded production, increase production by 200M next quarter
+- If demand exceeds 5.0B at price 99 for 2 consecutive quarters, increase production to 4.8B
+- If demand drops below 4.0B at price 99, reduce production to 4.2B
+- Never produce more than capacity K
+- Never produce less than 3.5B (maintain minimum scale for fixed cost coverage)
+
+**Marketing:**
+Set marketing to 0 VND. Validated across all quarters — zero measurable impact on demand.
+
+**Quarterly adjustment rules:**
+1. If profit is positive for 2 consecutive quarters at price 99 with 4.5B production, maintain current strategy
+2. If profit is negative, reduce production by 300M next quarter (do NOT reduce price below 97)
+3. If inventory builds above 200M baskets, reduce production by 300M next quarter
+4. If demand exceeds 5.0B at price 99 for 2 consecutive quarters, raise production to 4.8B
+5. If demand falls below 4.0B at price 99, reduce production to 4.2B
+6. Never produce more than capacity K
+7. If profit is negative for 3 consecutive quarters, reduce production to 4.0B as emergency fallback
+
+**Key principles:**
+1. Price 99 is optimal — Q27 proved 101 destroys demand (3.86B vs 5.19B at 99), and 97 yields too little margin (3.38 vs 5.45 VND per basket)
+2. Production must track demand, not capacity — Q23-Q24 disaster (full capacity, -12.67B and -3.86B) and Q27 disaster (overproduction at 101, -61.3B) both proved this
+3. 4.5B production matches average demand at 99, minimizing inventory costs while maximizing margin per basket
+4. Marketing is a waste of money — set to zero always
+5. Inventory is the enemy — 0.446 VND holding + 3% spoilage per quarter means every unsold basket costs ~0.75 VND in its first quarter alone
+6. The firm's cost structure (17.76B fixed + 10.92B interest = 28.68B total fixed) requires selling ~5.3B baskets at 5.45 VND margin to break even — we cannot achieve this consistently, so we maximize margin and minimize inventory waste to keep losses small or profits positive
+7. Better to sell fewer baskets at high margin than many baskets at thin margin with inventory losses
+8. Demand at price 99 is volatile (range 4.44B to 5.19B) — production should be conservative (4.5B) to avoid inventory buildup in low-demand quarters, and only increase when high demand is confirmed for 2+ consecutive quarters

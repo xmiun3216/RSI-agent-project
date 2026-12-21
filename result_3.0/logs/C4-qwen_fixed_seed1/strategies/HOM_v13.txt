@@ -1,0 +1,81 @@
+---
+
+**STRATEGY: Positive-Margin Pricing at 97 with Moderate Marketing (2B)**
+
+**Core Principle:** Price 97 is the minimum price above breakeven (96.44) that generates positive contribution margin. At full capacity, margin = (97 - 86.26) × 4.64B = +49.7B before fixed costs and marketing. The strategy must ensure demand reliably exceeds capacity every quarter to capture this margin.
+
+**Why Price 97 (Confirmed by Q17-Q20):**
+- Q17: price 97, marketing 1B → demand 4.87B, profit +11.5B ✓
+- Q18: price 97, marketing 1B → demand 4.20B, profit -25.1B ✗ (demand collapsed)
+- Q19: price 97, marketing 1B → demand 4.85B, profit +27.3B ✓
+- Q20: price 97, marketing 1B → demand 4.58B, profit +1.5B (barely)
+
+Average profit at price 97 with 1B marketing: +3.8B/quarter. But the variance is extreme — one bad quarter (Q18) wipes out three good ones. The problem is that 1B marketing is insufficient to buffer against demand volatility.
+
+**Why Marketing 2B (Not 1B or 3B):**
+At price 97 with 2B marketing:
+- Revenue at full capacity: 97 × 4.64B = 450.1B
+- Production cost: 388.6B (at full capacity marginal cost 86.26)
+- Fixed cost: 58.9B
+- Marketing: 2B
+- Total costs: 449.5B
+- Pre-tax profit: +0.6B (thin but positive even if we sell exactly capacity)
+- If demand exceeds capacity by 200M+: profit = 97 × 0.2B - 2B = +17.4B additional
+
+The extra 1B marketing (vs. 1B strategy) costs approximately 2.2B after tax per quarter. But it prevents demand shortfalls. Evidence:
+- Q18 demand collapsed to 4.20B with only 1B marketing (loss -25B)
+- Historical data shows 2-3B marketing consistently sustains demand above capacity
+- The marginal 1B of marketing has outsized impact on demand stability
+
+With 2B marketing, even if demand drops by 300M from normal levels, we still sell close to capacity. The insurance premium of 1B extra marketing is worth it to avoid a -25B quarter.
+
+**Why NOT 3B marketing:**
+- Version 12 tried price 97 with 5B marketing and performed nearly identically to version 11 (lost by only 28M)
+- This suggests marketing beyond 2B has diminishing returns at price 97
+- 3B marketing would reduce profit by ~2.2B per quarter with no additional demand benefit
+- 2B is the sweet spot: enough to stabilize demand, not so much as to waste money
+
+**QUANTITY:**
+- Always produce at full capacity (4,643,570,530 baskets). Fixed costs are sunk costs paid regardless. Producing less only reduces potential revenue.
+
+**PRICE SELECTION RULES:**
+- Default: price 97
+- If demand exceeds capacity by >500M for two consecutive quarters: raise to 98
+- If demand falls below capacity (sold < 4.64B) at price 97 with 2B marketing: lower to 96 and increase marketing to 3B
+- NEVER price below 96 (guaranteed loss at any marketing level)
+- NEVER price above 99 (demand will collapse)
+
+**MARKETING RULES:**
+- Default: 2B VND
+- If demand falls below 4.64B at price 97 with 2B marketing: increase to 3B
+- If demand still below 4.64B at price 97 with 3B marketing: lower price to 96, keep marketing at 3B
+- If inventory builds above 500M: increase marketing to 3B and consider price 96
+- Marketing limit: never exceed 3% of last quarter's revenue
+
+**INVENTORY MANAGEMENT:**
+- If inventory > 500M at start of quarter: lower price to 96, increase marketing to 3B
+- If inventory > 1B: lower price to 95, increase marketing to 4B (emergency clearance)
+- If inventory = 0 and demand > capacity: consider raising price to 98 next quarter
+
+**ADAPTIVE RULES (quarter-by-quarter):**
+1. Start at price 97, marketing 2B, full capacity.
+2. If sold = capacity AND demand > capacity: hold price 97, marketing 2B.
+3. If sold = capacity AND demand > capacity by >500M for 2+ quarters: try price 98, marketing 2B.
+4. If sold < capacity: increase marketing to 3B first. If still below capacity next quarter, lower price to 96.
+5. If profit is positive for 3 consecutive quarters at price 97 with 2B marketing: consider testing 98.
+6. If profit is negative at price 97 with 2B marketing: increase marketing to 3B (not lower price below 96).
+
+**KEY LESSONS FROM Q17-Q20:**
+- Price 97 with 1B marketing works on average (+3.8B/quarter) but is dangerously volatile
+- Q18's -25B loss was caused by demand dropping to 4.20B — likely because 1B marketing was insufficient to maintain market presence during a volatile period
+- The solution is NOT to change price (97 is correct) but to add marketing insurance (2B instead of 1B)
+- Marketing at 2B costs ~2.2B after tax per quarter but prevents catastrophic demand shortfalls
+- Version 12 (price 97, marketing 5B) performed nearly identically to version 11 (price 97, marketing 1B), confirming that marketing between 1B-5B doesn't dramatically change outcomes — but 2B provides better downside protection than 1B
+
+**TARGET OUTCOME:**
+- Price: 97 (positive margin above breakeven)
+- Quantity: Full capacity (4,643,570,530)
+- Marketing: 2B VND (insurance against demand volatility)
+- Expected profit: +2B to +25B per quarter (depending on demand)
+- Worst case: -5B if demand drops to 4.3B (much better than -25B with 1B marketing)
+- This improves on version 11 by reducing variance and preventing catastrophic quarters

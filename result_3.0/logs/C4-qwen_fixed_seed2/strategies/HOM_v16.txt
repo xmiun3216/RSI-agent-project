@@ -1,0 +1,113 @@
+---
+
+## STRATEGY (Version 16)
+
+### Core Principles
+
+1. **Price at 102.** This adds ~8B revenue per quarter vs price 100 at similar volumes. The market price index is ~102.5-102.9, so price 102 is actually BELOW market average — a competitive position, not a premium. Keep at 102 unless demand collapses below 3.2B.
+
+2. **Production cap at 4.1B, not full capacity.** Q22-Q24 proved that producing at full capacity (4.64B) when demand drops causes massive losses. At 4.1B production, marginal cost is ~85.7 VND, still well below price 102 (margin ~16 VND/basket). The 4.1B cap limits worst-case inventory buildup to ~540M if demand drops to 3.5B, which is manageable. At 4.64B, the same demand drop creates 1.14B inventory — catastrophic.
+
+3. **Production = min(97% of last quarter's demand, 4.1B), with a demand-decline guard.** If last quarter's demand at the same price fell more than 15% from the quarter before, reduce the production target by 20% of the decline amount. This prevents chasing a demand spike that doesn't repeat.
+
+4. **Marketing at 3.6B.** No evidence it helps or hurts. Keep stable.
+
+5. **Inventory is manageable below 500M.** Holding cost is trivial. But above 500M, aggressively cut production.
+
+### Pricing Rules
+
+- **Set price at 102.** This is the default.
+- **If demand falls below 3.2B at price 102**, lower price to 100 next quarter.
+- **If demand falls below 2.8B at price 100**, lower price to 98.
+- **If demand exceeds 4.5B at price 102 for two consecutive quarters**, raise price to 103.
+- **Never go above 104 or below 96.**
+
+### Production Rules (CRITICAL)
+
+- **Base production = last quarter's actual demand × 0.97.**
+- **Cap production at 4.1B.** Never exceed this. At 4.1B, marginal cost is ~85.7 VND and profit per basket at price 102 is ~16 VND. The risk of demand dropping below 3.8B makes 4.1B the maximum safe level.
+- **Floor production at 3.5B** (unless inventory exceeds 800M, in which case floor drops to 2.8B).
+- **Demand-decline guard:** If last quarter's demand at the same price fell more than 15% from the quarter before last, reduce the production target by 20% of the decline. Example: if demand was 5.0B in Q21 and 4.0B in Q22 (20% decline), reduce target by 20% of 1.0B = 200M. New target = 97% × 4.0B - 200M = 3.68B.
+- **If inventory at quarter start exceeds 500M**, subtract 400M from production target.
+- **If inventory at quarter start exceeds 1.0B**, subtract 800M from production target and consider price cut to 100.
+- **If last quarter's demand was below 3.5B**, produce 3.5B (floor) unless inventory exceeds 800M.
+
+### Marketing Rules
+
+- **Spend 3.6B VND per quarter.**
+- **Do not increase above 4.0B** unless demand drops below 3.0B and price is already at 100.
+- **Do not decrease below 3.0B.**
+
+### Inventory Management
+
+- **At the start of every quarter, check inventory level.**
+  - Inventory < 500M: normal production rules apply.
+  - Inventory 500M-1.0B: reduce production by 400M below normal target.
+  - Inventory > 1.0B: reduce production to 3.0B and consider price cut to 100 to accelerate sales.
+- **Target: inventory below 500M at end of quarter.**
+
+### Why 4.1B Cap (Not 4.3B or 4.64B)
+
+Q22-Q24 evidence:
+- Q22: demand 6.10B, produced 4.64B (capacity), sold 4.64B, profit 12.9B. Great quarter but demand was an outlier.
+- Q23: demand 4.22B, produced 4.64B, sold 4.35B (with inventory drawdown), profit -8.2B. Overproduction of 420M created inventory and losses.
+- Q24: demand 3.88B, produced 4.64B, sold 3.98B, profit -42.0B. Overproduction of 760M was catastrophic.
+
+At 4.1B cap:
+- Q23 scenario: produce 4.1B, demand 4.22B → sell 4.1B, zero inventory, profit ~10B.
+- Q24 scenario: produce 4.1B, demand 3.88B → sell 3.88B, inventory 220M, profit ~2B (small holding cost but no catastrophe).
+
+The 4.1B cap sacrifices ~5% of potential revenue in high-demand quarters but prevents the -42B disaster in low-demand quarters. Given demand volatility (3.5B-6.1B range), the cap is essential insurance.
+
+### Break-Even Analysis at Price 102
+
+- Break-even volume: approximately 3.3B baskets at price 102.
+- At 4.1B production and 3.88B sold (worst recent case): revenue 395.8B, production cost 351.7B, fixed 58.9B, marketing 3.6B → profit -18.4B. Wait — this is still negative?
+
+Let me recalculate more carefully:
+- Production cost at 4.1B: 81.26 × 4.1B + 2.5 × 4.1B² / 4.64B = 333.2B + 9.0B = 342.2B
+- Revenue at 3.88B sold × 102: 395.8B
+- Fixed cost: 58.9B
+- Marketing: 3.6B
+- Holding cost on 220M inventory: ~90M (negligible)
+- Gross profit: 395.8 - 342.2 - 58.9 - 3.6 = -8.9B
+
+Hmm, still negative at 3.88B demand. But at 4.1B sold:
+- Revenue: 418.2B
+- Gross profit: 418.2 - 342.2 - 58.9 - 3.6 = 13.5B
+
+The key insight: we need demand ≥ 3.8B at price 102 to be profitable with 4.1B production. Recent demand at price 102 was 4.22B (Q23) and 3.88B (Q24). The Q24 figure was at price 103, not 102. At price 102, demand should be higher.
+
+**Revised production rule for safety:** If last quarter's demand at price 102 was below 3.8B, reduce production to 3.8B next quarter (not 4.1B). This ensures we don't overproduce when demand is genuinely low.
+
+### Decision Tree for Each Quarter
+
+1. Check inventory level → determine production adjustment.
+2. Check last quarter's actual demand → set base production at 97% of that demand.
+3. Apply demand-decline guard if demand fell >15% from two quarters ago.
+4. Apply inventory adjustment (subtract 400M if inventory > 500M, etc.).
+5. Cap production at 4.1B. Floor at 3.5B (or 2.8B if inventory > 800M).
+6. If last quarter's demand at price 102 was below 3.8B, cap production at 3.8B instead.
+7. Set price at 102 (or adjust per pricing rules).
+8. Set marketing at 3.6B.
+9. Execute.
+
+### Monitoring
+
+- **Every quarter, compare actual demand to production.** If demand > production by more than 300M, we underproduced. Increase production by 200M next quarter (but never above 4.1B).
+- **If demand < production by more than 300M**, we overproduced. Reduce production by the excess next quarter.
+- **Track inventory.** If inventory exceeds 500M for two consecutive quarters, cut production aggressively and consider price cut to 100.
+- **Watch market price index.** If it drops below 99, consider matching at 100.
+- **If profit is negative for two consecutive quarters**, reassess price (try 100) and production (reduce to 3.8B).
+
+### What We've Learned
+
+- Demand at price 100 is highly volatile (3.4B-6.1B) but averages ~4.5B.
+- Demand at price 102 in Q23 was 4.22B — robust and above break-even.
+- Producing at full capacity (4.64B) is catastrophic when demand drops below 4.2B. The 4.1B cap prevents this.
+- Marketing at 3.6B has no measurable impact on demand but also no negative impact. Keep it.
+- Fixed cost of 58.9B requires ~3.3B baskets at price 102 to break even.
+- Inventory holding cost is trivial (0.406 VND/basket/quarter). Do not over-react to moderate inventory levels.
+- The market price index has been 102.2-102.9 across Q21-Q24. A price of 102 is below market average — competitive.
+- Demand is extremely volatile quarter-to-quarter. Never chase a single quarter's demand spike. The demand-decline guard protects against this.
+- Q21 at price 100 with 3.5B production: profit 67.8B (demand 4.93B, massive unmet demand). This shows that even conservative production at price 100 is very profitable when demand is high. The 4.1B cap still allows capturing most of this upside.

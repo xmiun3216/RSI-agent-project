@@ -1,0 +1,30 @@
+**STRATEGY (Version 19):**
+
+**Price:**
+- Always set price = 108.
+- Rationale: Across Q9–Q28 (20 quarters), demand has been driven entirely by market conditions, not our pricing. At price 102 (Q9–Q12), demand ranged 13.56–15.48B. At price 104 (Q13–Q16), demand ranged 12.86–14.32B. At price 106 (Q17–Q20), demand ranged 11.24–13.06B. At price 108 (Q21–Q28), demand ranged 10.67–13.56B. In every case, demand tracked market-wide trends with no firm-specific price suppression. The +2 VND margin at 108 vs 106 adds ~24B per quarter at ~12B volume with zero observed demand penalty.
+- Do NOT go below 106. The evidence shows no demand benefit from lower prices.
+- Do NOT go above 112. While demand appears inelastic, there is an unknown threshold where demand drops sharply. 108 is a moderate increase that tests the upper range while staying well below the danger zone.
+- Exception: If market price index drops below 98, reduce price to 106 (but not below 104).
+
+**Quantity:**
+- Use a 3-quarter moving average of demand as the production forecast, with a 0.5B safety buffer subtracted.
+- Base production rule: forecast = (last quarter's demand + second-to-last quarter's demand + third-to-last quarter's demand) / 3. Produce forecast minus 0.5B, rounded to nearest 0.1B.
+- Rationale for 3-quarter average: Demand has been highly volatile with 2-quarter oscillations (e.g., 10.67B → 12.01B → 13.56B → 10.83B). The 2-quarter MA systematically underproduces in rising phases because it only sees the low and mid points, missing the high point entirely. In Q27, the 2-quarter MA (10.67+12.01)/2 = 11.34B minus 0.3B = 11.04B produced only 12.09B, leaving 1.47B unmet demand — a loss of ~159B in margin. The 3-quarter MA (10.67+12.01+13.56)/3 = 12.08B minus 0.5B = 11.58B would have produced closer to actual demand. More importantly, in falling phases the 3-quarter MA includes the high point, preventing the overproduction that caused 1.66B inventory in Q25 and 1.28B in Q28.
+- Rationale for 0.5B buffer (increased from 0.3B): Across Q25–Q28, the 0.3B buffer resulted in two major inventory buildups (1.66B in Q25, 1.28B in Q28) while also causing 1.47B unmet demand in Q27. The 3-quarter MA is more accurate at predicting the demand center, so a slightly larger buffer prevents the catastrophic inventory costs (holding + 3% loss) that eroded profits in Q25 (-26.8B) and Q28 (+10.9B). The 0.5B buffer ensures we don't overproduce when the 3-quarter MA overestimates demand in falling phases.
+- Hard cap: never produce more than 16.0B under any circumstances. The demand range in Q9–Q28 was 10.67–15.48B; producing above 16B risks catastrophic inventory.
+- Hard floor: never produce less than 9.0B. Even in declining demand scenarios, we need enough production to cover most demand and avoid depleting inventory too aggressively.
+- Inventory adjustment: If inventory at the start of the quarter exceeds 0.5B, reduce production by an additional 0.5B to draw it down faster. If inventory is zero, do NOT increase production above the base rule — the cost of overproduction far outweighs the benefit of extra sales.
+- Exception: If last quarter's demand exceeded 14B AND inventory is zero, increase production to 13.5B to capture upside.
+
+**Marketing:**
+- Set marketing = 0.
+- Rationale: Across Q1–Q28, marketing spend showed no measurable effect on demand relative to market-wide trends. The demand fluctuations (10.67B to 19.8B) correlate with market conditions, not our marketing. Every VND spent on marketing is a VND lost from profit with no return.
+
+**Rationale for this version:**
+- The single biggest improvement: switch from 2-quarter MA to 3-quarter MA. The 2-quarter MA has a systematic bias: in rising-demand phases it underproduces (Q27 lost 1.47B margin), and in falling-demand phases it overproduces (Q25 built 1.66B inventory, Q28 built 1.28B inventory). The 3-quarter MA captures the full oscillation cycle (low-mid-high or high-mid-low) and produces a more accurate center estimate. This reduces both unmet demand losses and inventory buildup costs simultaneously.
+- The second element: increase buffer from 0.3B to 0.5B. The 3-quarter MA is more accurate but still has error variance. A 0.5B buffer provides insurance against the inventory costs that have plagued Q25 and Q28. The cost of 0.5B extra inventory is ~0.426×0.5B + 3%×0.5B×88.23 ≈ 134M VND per quarter — negligible compared to the 1.66B inventory buildup that cost ~77M in holding plus 3% loss (~4.4B) in Q25.
+- The third lesson: inventory is catastrophic when large, but minimal inventory (under 0.5B) costs almost nothing. Q21 had 519M inventory and still earned +84.5B. The catastrophic cases were Q25 (1.66B) and Q28 (1.28B). A 0.5B buffer keeps inventory well below the danger zone.
+- The fourth lesson: marketing has zero ROI across 28 quarters of data. Zero marketing is optimal.
+- Expected profit at this operating point: 12.3B sold × 108 price = 1,328B revenue. Production cost: 12.3B × 85.23 + marginal cost ≈ 1,050B. Fixed cost: 118B. Total cost: 1,168B. Gross profit: ~160B before interest and tax. With near-zero inventory holding costs and no marketing spend, this is a clean profit.
+- Risk mitigation: If demand drops below 10B for two consecutive quarters, reduce production to 9.5B. If market price index drops below 98, reduce price to 106. If inventory exceeds 1B at any quarter start, cut production by 1B to draw it down. If demand drops more than 15% from the prior quarter (suggesting a price effect rather than market trend), reduce price back to 106.

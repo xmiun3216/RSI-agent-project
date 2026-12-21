@@ -1,0 +1,50 @@
+---
+
+## STRATEGY
+
+### Core Principle
+Fixed costs (~37.6B) plus interest (~16.2B) total ~53.8B VND/quarter unavoidable. Every quarter is a loss unless production and sales are high enough to generate sufficient margin. The biggest lever is producing enough to capture demand — not underproducing. Overproduction risk is real but secondary: at 85% K, marginal cost is ~99.13 VND, still near price 98, so excess inventory is costly but not catastrophic if kept below 500M baskets.
+
+### Pricing Rule
+**Set price at 98 every quarter.** Do not cut below 98. At 98, demand has ranged 5.7B–7.0B (78%–96% of K). This is the optimal price point balancing volume and margin.
+
+### Production Rule
+
+**Step 1: Estimate demand.**
+Use last quarter's demand as the primary estimate. If last quarter's demand was above 6.0B, assume this quarter's demand will be 5.5B–6.5B. If below 5.5B, assume 5.0B–5.5B.
+
+**Step 2: Calculate production.**
+Production = MIN(expected_demand, K) − current_inventory × 0.90
+
+**Step 3: Apply ceiling.**
+Never produce more than 85% of K (6.21B baskets). This is the absolute maximum.
+
+**Step 4: Apply floor.**
+Never produce less than 80% of K (5.84B baskets) unless inventory exceeds 1B.
+
+**Step 5: Inventory adjustments.**
+- If inventory > 500M: subtract 5% of K from production.
+- If inventory > 1B: cap production at 70% of K.
+- If inventory > 1.5B: cap production at 60% of K.
+
+### Marketing Rule
+**Spend 0 VND on marketing.** Marketing has never proven effective.
+
+### Quarterly Decision Checklist
+1. Read inventory from last quarter.
+2. Read last quarter's demand.
+3. Calculate: production = last_quarter_demand − (inventory × 0.90).
+4. Cap at 85% K (6.21B). Floor at 80% K (5.84B).
+5. If inventory > 500M, subtract 5% K.
+6. If inventory > 1B, cap at 70% K.
+7. Set price at 98. Set marketing at 0.
+
+### Key Lessons
+- Q17-Q19: demand averaged 6.57B (90% K) but production was capped at 80% K, leaving 9% demand unserved. The 80% ceiling was too conservative.
+- Q20: produced 84% K (6.14B) based on Q19's 7.02B demand, but demand crashed to 5.69B, creating 333M inventory and a -64B loss. The 85% ceiling allows this risk, but the inventory adjustment rules (subtract 5% K if inventory > 500M) will prevent buildup.
+- At 85% K, marginal cost is ~99.13 VND — slightly above price 98. This means the last ~300M baskets at 85% K produce negative margin. However, the revenue from baskets 80-85% K (at ~96-99 VND marginal cost) still contributes positively to covering fixed costs compared to producing nothing.
+- The optimal production level is 80-85% K depending on demand signals. When demand is strong (>6.5B), produce at 85% K. When demand is moderate (5.5-6.5B), produce at 80-82% K. When demand is weak (<5.5B), produce at 75-78% K.
+- Zero inventory remains the goal. The inventory adjustment rules protect against buildup.
+
+### Why This Beats Version 10
+Version 10's 80% K ceiling (5.84B) was too conservative for the observed demand environment (average 6.57B in Q17-Q19). By raising the ceiling to 85% K (6.21B) and floor to 80% K (5.84B), we capture more demand in strong quarters while maintaining the inventory protection rules. The floor increase from 75% to 80% K ensures we don't underproduce in moderate-demand quarters. The net effect is higher revenue per quarter, which — while still likely negative given fixed costs — reduces the magnitude of losses compared to leaving 9% of demand unserved.

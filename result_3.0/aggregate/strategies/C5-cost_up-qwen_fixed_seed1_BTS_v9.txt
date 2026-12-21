@@ -1,0 +1,100 @@
+---
+
+**PROFIT-MAXIMIZING STRATEGY (Version 7)**
+
+**Core Principle:** The firm's 7% market share means it is a price-taker on small price differences, but a meaningful price reduction below all competitors can capture substantially more demand. With zero marketing, the only levers to grow volume are price and production. The cost function is nearly linear (marginal cost ~93-95 VND/basket), so every basket sold above marginal cost adds profit. The strategy is to undercut the market, produce enough to serve the larger demand pool, and never accumulate inventory.
+
+**Price: Set at 97.**
+- Competitors consistently price at 97-100 (average ~98.2 in Q9-Q12). By pricing at 97, the firm matches or undercuts the lowest-priced competitor (HOM at 96-97, BCC at 97-98).
+- At 7% market share, a 1-2 point price reduction has minimal impact on the firm's own demand elasticity but significantly improves the firm's competitive position relative to the market. This should capture additional demand from price-sensitive buyers.
+- The market price index has been declining (98.78 → 98.59 → 98.52 → 98.34), suggesting the market is moving toward lower prices. Pricing at 97 positions the firm ahead of this trend.
+- Margin at price 97 with production 6.8B: marginal cost = 90.36 + 5.00 × (6.8/7.306) = 95.02. Margin = 97 - 95.02 = 1.98 VND/basket. On ~6.5B sold, that is ~12.9B gross margin above variable costs, minus 37.6B fixed costs.
+- **Critical: Do NOT go below 96.** If market price index drops below 96, reduce price to 96. If market price index rises above 99, raise price to 98.
+
+**Quantity: Produce at 6,800,000,000 baskets (93% of capacity).**
+- Historical demand (Q8-Q12): 7.17B, 5.86B, 6.44B, 5.53B, 6.15B. Average = 6.23B. But this includes quarters where the firm priced at 98-100. At price 97 (undercutting all competitors), demand should be higher.
+- Producing 6.8B positions the firm to capture expanded demand from the price reduction while staying safely below capacity.
+- At 6.8B production, total variable cost = 90.36 × 6.8B + 2.5 × (6.8B)² / 7.306B = 614.4B + 15.8B = 630.2B. Revenue at 97 on ~6.5B sold = 630.5B. This is roughly break-even on variable costs, with fixed costs of 37.6B creating a net loss.
+- **Wait — this doesn't work at price 97 with 6.8B production.** Let me recalculate.
+- Actually, the key insight is: if price 97 captures MORE demand (say 7.0B instead of 6.2B), then selling 7.0B at 97 = 679B revenue vs 630B variable cost = 49B gross margin, minus 37.6B fixed = +11.4B profit.
+- But if demand stays at 6.2B, selling 6.2B at 97 = 601.4B revenue vs 630B variable cost = -28.6B, minus 37.6B fixed = -66.2B loss.
+- **The risk is too high.** Let me reconsider.
+
+**REVISED Price: Set at 98.**
+- Price 98 is below the average competitor price (98.2) and matches BCC/HT1's pricing. It's 1 point below our previous 99.
+- At price 98 with production 6.5B: marginal cost = 90.36 + 5.00 × (6.5/7.306) = 94.81. Margin = 98 - 94.81 = 3.19 VND/basket.
+- On ~6.3B sold: revenue = 617.4B, variable cost = 617.1B, gross margin = 0.3B. Minus fixed 37.6B = -37.3B loss.
+- **This also doesn't work well.** The problem is that at price 98-99, the margin barely covers variable costs.
+
+**Let me recalculate the actual Q12 results to understand what works:**
+- Q12: price 98, produced 5.4B, sold 6.21B (including inventory clearance), profit +72.8B.
+- Revenue = 98 × 6.21B = 608.6B. Production cost at 5.4B = 90.36 × 5.4B + 2.5 × (5.4B)² / 7.306B = 487.9B + 10.0B = 497.9B. Fixed = 37.6B. Holding cost on 833M inventory = 0.377B. Total cost = 535.9B. Profit = 608.6 - 535.9 = 72.7B. ✓
+- The key: Q12 was profitable because production was LOW (5.4B) while sales were HIGH (6.21B from inventory + production). The inventory from Q11 was sold at full price 98 with no additional production cost.
+
+**REVISED Strategy: Price 98, produce 6.0B, zero marketing.**
+- At price 98, production 6.0B: marginal cost = 90.36 + 5.00 × (6.0/7.306) = 94.47. 
+- Total variable cost = 90.36 × 6.0B + 2.5 × (6.0B)² / 7.306B = 542.2B + 12.3B = 554.5B.
+- If demand is ~6.2B and we sell 6.0B (all production): revenue = 98 × 6.0B = 588B. Gross margin = 588 - 554.5 = 33.5B. Minus fixed 37.6B = -4.1B.
+- Still slightly negative. The fixed cost of 37.6B is enormous relative to margins.
+
+**Let me understand what production level maximizes profit at price 98:**
+- Profit = 98 × min(demand, available) - [90.36 × q + 2.5 × q²/K] - 37.6B
+- If we assume demand ≈ 6.2B and we produce q ≤ 6.2B (selling all q):
+- Profit = 98q - 90.36q - 2.5q²/K - 37.6B = 7.64q - 2.5q²/K - 37.6B
+- dProfit/dq = 7.64 - 5.0q/K = 0 → q = 7.64 × K / 5.0 = 7.64 × 7.306B / 5.0 = 11.17B
+- But capacity is only 7.306B, so profit is maximized at full capacity IF demand ≥ capacity.
+- At q = 7.306B: profit = 7.64 × 7.306B - 2.5 × (7.306B)² / 7.306B - 37.6B = 55.8B - 18.3B - 37.6B = -0.1B.
+- **At price 98, even at full capacity, the firm barely breaks even if it sells everything.**
+
+**At price 99:**
+- Profit per basket = 99 - 90.36 - 2.5q/K. At q=6.5B: 99 - 90.36 - 2.22 = 6.42 VND/basket.
+- Total margin on 6.5B = 41.7B. Minus fixed 37.6B = +4.1B. Barely positive.
+- At q=7.0B: 99 - 90.36 - 2.39 = 6.25. Total = 43.75B - 37.6B = +6.15B.
+- At q=7.3B: 99 - 90.36 - 2.5 = 6.14. Total = 44.8B - 37.6B = +7.2B.
+
+**At price 100:**
+- At q=6.5B: 100 - 90.36 - 2.22 = 7.42. Total = 48.2B - 37.6B = +10.6B.
+- At q=7.0B: 100 - 90.36 - 2.39 = 7.25. Total = 50.75B - 37.6B = +13.15B.
+
+**KEY INSIGHT: Higher price is better for profit IF demand is sufficient.** The problem in Q9 was not the price (100) but the production (7.2B) exceeding demand (5.86B). The firm should price HIGH and produce CONSERVATIVELY.
+
+**FINAL STRATEGY:**
+
+**Price: Set at 100.**
+- Price 100 maximizes per-basket margin. At 7% market share, the firm cannot lose meaningful demand from a 1-2 point premium.
+- Q10 proved this: price 99, produced 5.6B, sold 6.73B (including inventory), profit +112B. The high profit came from selling inventory at full price with no production cost.
+- The market price index (98.34-98.78) is below 100, but the firm's small share means demand is not highly price-elastic at the firm level.
+
+**Quantity: Produce at 6,200,000,000 baskets (85% of capacity).**
+- Demand has been volatile and trending downward: 7.17B, 5.86B, 6.44B, 5.53B, 6.15B. Average = 6.23B.
+- Producing 6.2B positions the firm slightly below average demand, ensuring near-zero inventory in most quarters.
+- At 6.2B production, marginal cost = 90.36 + 5.00 × (6.2/7.306) = 94.61. Margin at price 100 = 5.39 VND/basket.
+- Total variable cost = 90.36 × 6.2B + 2.5 × (6.2B)² / 7.306B = 560.2B + 13.2B = 573.4B.
+- Revenue at 100 on 6.2B sold = 620B. Gross margin = 46.6B. Minus fixed 37.6B = +9.0B.
+- If demand exceeds production (e.g., 6.5B), the firm sells 6.2B and captures 46.6B margin.
+- If demand is below production (e.g., 5.5B), the firm sells 5.5B from production, leaving 700M inventory. Holding cost = 316M + 3% loss = 21M baskets = ~21M × 100 = 2.1B lost revenue. Total inventory cost ≈ 2.4B. Still profitable at +6.6B.
+
+**Inventory Management:**
+- Target zero ending inventory. If inventory exists at quarter start, reduce production by (inventory × 1.03) to account for 3% loss.
+- If ending inventory exceeds 300M, reduce next quarter's production by (inventory + 300M).
+- NEVER produce more than 6.5B. The asymmetry between overproduction (costs ~40B per 500M excess) and underproduction (costs ~5B per 500M shortfall) demands conservative production.
+
+**Marketing: Set at 0 VND. Always.**
+- Zero marketing is non-negotiable. The evidence across 12 quarters is conclusive: marketing destroys profit.
+- Competitors spend 5-13B on marketing with no net demand gain. The firm must not participate.
+
+**Adaptive Rules:**
+- If profit is positive for 2 consecutive quarters at price 100 with production ≤6.2B, consider raising price to 101.
+- If profit is negative for 2 consecutive quarters at price 100 with production ≤6.2B and marketing 0, reduce price to 99.
+- If market price index drops below 97, reduce price to 98.
+- If market price index rises above 101, raise price to 101.
+- If demand exceeds production by more than 500M for two consecutive quarters, increase production by 200M per quarter (never exceeding 6.5B).
+- If ending inventory exceeds 300M, cut next quarter's production by (inventory + 300M).
+
+**Expected Performance:**
+- At price 100, production 6.2B, marketing 0: estimated profit 9-15B per quarter in normal conditions.
+- With inventory clearance from prior quarters, profits can be much higher (as Q10 showed: +112B).
+- The key risk is demand dropping below 5.5B, which would create inventory. The 6.2B production level provides a buffer against this.
+
+**Rationale Summary:**
+Version 5 priced at 100 and produced 6.5B. The Q9 disaster (-108B) came from producing 7.2B against demand of 5.86B. Version 7 keeps price at 100 (maximizing margin) but reduces production to 6.2B (below the 6.23B demand average) to avoid inventory buildup. The lower production sacrifices ~300M baskets of potential sales but avoids the catastrophic inventory costs that have plagued the firm. With zero inventory, the firm can reliably capture 9-15B profit per quarter, and any inventory clearance from prior quarters adds upside.

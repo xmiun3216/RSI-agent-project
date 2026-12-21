@@ -1,0 +1,39 @@
+**Price Selection:**
+- Default price: 97. This price has generated the highest profits (Q17: +8.7B, Q19: +54.2B, Q26: +46.1B) and aligns closely with the market average (96.70), minimizing demand volatility.
+- If demand drops below 4.8B at price 97, lower price to 96 next quarter. The previous 4.5B threshold was too low — Q27 demand was 4.24B at price 97, causing a -5.6B loss. At 4.8B, we trigger earlier to avoid these troughs.
+- If demand exceeds 5.5B at price 97 for two consecutive quarters, test price 98. Do not test 98 on a single strong quarter — demand is too volatile.
+- Never go below 96. At 96 with zero marketing, gross margin is 96 - 94.27 = 1.73 VND/basket at full capacity, which barely covers fixed costs. This is a floor, not a target.
+
+**Quantity Selection:**
+- **Core rule: Produce min(K, last quarter's demand × 1.10).** This adds a 10% buffer above last quarter's demand to capture the unmet demand we systematically miss. Diagnostics show we could not serve 10% of demand in Q25-Q28 because we produced exactly last quarter's demand, which is a lagging indicator. Demand is volatile and often rebounds the quarter after a dip. The 10% buffer converts lost sales into revenue.
+- **Why 10% and not more:** At 10% buffer, if last quarter's demand was 4.5B, we produce 4.95B. Even if demand drops to 4.5B again, we only have 450M excess inventory (cost: ~200M VND holding + ~14M loss), far less than the revenue gained from serving rebounded demand. The buffer is calibrated so that the cost of occasional excess inventory is less than the profit from capturing demand rebounds.
+- If last quarter's demand exceeded capacity (e.g., 5.9B in Q17), produce at full capacity K (5,246,023,019). We cannot produce more than K, so we capture all we can.
+- If last quarter's demand was below capacity, produce min(K, demand × 1.10). For example, if demand was 4.64B, produce 5.10B. If demand was 4.24B, produce 4.67B.
+- **Exception for inventory clearance:** If ending inventory from last quarter exceeds 300M baskets, reduce production by the inventory amount (but never below 0). This clears stock over 1-2 quarters. The threshold is raised from 200M to 300M because the 10% buffer naturally creates small inventory surpluses that are acceptable.
+- **Rationale:** Demand at price 97 has ranged from 4.24B to 6.34B over the last 4 quarters, averaging ~4.92B. Producing at last quarter's demand exactly (the old rule) systematically underproduces because demand rebounds after dips. The 10% buffer captures this rebound while keeping inventory risk manageable. The marginal cost at 5.1B production is 89.27 + 5.00 × 5.1/5.246 = 94.13 VND/basket, still well below price 97.
+
+**Marketing Selection:**
+- Set marketing at 1,000,000,000 VND per quarter (1B). This level is validated by 4 quarters of data: competitors spend 10-15B on marketing yet charge similar prices (95-100), and our demand remains strong at 1B spend. Marketing beyond 1B adds negligible demand while destroying profit.
+- Only increase marketing above 1B if demand drops below 4.0B AND price is already at 96. In that case, increase to 3B as a diagnostic test. If demand recovers above 4.5B with 3B marketing, reduce back to 1B next quarter.
+
+**Inventory Management:**
+- If ending inventory exceeds 300M baskets, cut production by the inventory amount next quarter (but never below 0).
+- Holding costs (0.446/basket) and 3% loss per quarter make inventory expensive. At 500M inventory, that's 223M VND holding + 15M VND lost product per quarter, plus the production cost of unsold baskets (~94 VND/basket × 500M = 47B wasted).
+- The 10% buffer may create small inventory surpluses (100-300M) in low-demand quarters. This is acceptable — the cost is ~134M VND holding per 300M baskets, far less than the profit from capturing demand rebounds. Only trigger the clearance rule when inventory exceeds 300M.
+
+**Quarterly Decision Logic:**
+1. Check last quarter's ending inventory. If > 300M, reduce production target by that amount.
+2. Check last quarter's demand. Set production = min(K, last quarter's demand × 1.10), adjusted down for inventory clearance if needed.
+3. Set price at 97. If demand was below 4.8B last quarter, set price at 96. If demand exceeded 5.5B for two consecutive quarters, test 98.
+4. Set marketing = 1,000,000,000 VND.
+
+**Expected Financial Impact:**
+- The 10% buffer converts the 10% unmet demand into actual sales. At price 97, capturing an extra 450M baskets (10% of 4.5B) adds 43.7B in revenue with marginal cost of ~42.4B, yielding ~1.3B additional profit per quarter.
+- Raising the price-reduction trigger to 4.8B prevents Q27-type losses (-5.6B) by switching to price 96 earlier, when demand is still moderate enough that the lower price stimulates sufficient volume.
+- With the buffer and earlier price adjustment:
+  - In moderate demand quarters (4.5-5.0B): produce 4.95-5.5B, sell 4.5-5.0B, small inventory 0-300M, profit 5-15B
+  - In strong demand quarters (5.0-5.5B): produce at capacity, sell most of it, profit 15-45B
+  - In weak demand quarters (<4.5B): price drops to 96, buffer helps capture rebound, profit 0-10B
+- The key improvement over version 15 is capturing the 10% unmet demand that was systematically lost, converting it into 1-3B additional profit per quarter without significantly increasing inventory risk.
+
+**Key Principle:** The firm's production rule must account for demand volatility and rebounds. Producing exactly last quarter's demand is too conservative — it systematically underproduces by ~10% because demand tends to rebound after dips. A 10% buffer captures this rebound while keeping inventory costs manageable. Price at 97 with 1B marketing remains optimal; the production buffer and earlier price-reduction trigger are the changes needed to increase average profit.

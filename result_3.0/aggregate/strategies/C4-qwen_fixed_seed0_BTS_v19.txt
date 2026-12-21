@@ -1,0 +1,27 @@
+---
+
+STRATEGY:
+
+**Price:** Set price at 100 every quarter. Do not go below 98 under any circumstances. At price 100, we have a 5.45 VND margin per basket at 85% capacity production. At price 95, we lose money on every basket produced at full capacity (marginal cost 95.36 > price 95). Even at price 97, the thin margin barely covers fixed costs. Q6 profit of +48.3B and Q8 profit of +78.2B both came at price 100—proving that margin per basket matters more than volume, but volume still drives total profit when margin is positive.
+
+**No price increases above 100:** The Q20 disaster at price 101 caused demand to collapse from 7.09B to 5.37B—a 24% drop from just 1 VND increase. Demand is extremely elastic above 100. Never price above 100 under any circumstances. The potential gain of 1 VND per basket is dwarfed by the catastrophic volume loss.
+
+**Quantity:** Produce at 85% of capacity (approximately 6,210,000,000 baskets) as the base level. This reduces marginal cost per basket to approximately 94.55 VND (90.36 + 5.00 × 0.85 = 94.55), giving a 5.45 VND margin at price 100. The rationale for 85% over 88%: Q26 at 92% capacity (6.72B) yielded only +11.7B profit with MC=94.95 and margin of only 5.05 VND. Q27 at 92% capacity yielded -26.5B when demand dropped to 6.14B. The extra baskets produced at 88%→85% cost 94.7 VND each on average, yielding only ~5.3 VND margin—barely worth the inventory risk if demand softens. At 85% capacity, total production cost is ~587B, and selling 6.2B at price 100 generates ~620B revenue, yielding ~33B gross margin after production costs—enough to cover fixed costs (37.6B) partially and generate profit depending on inventory dynamics. The 0.21 VND improvement in margin per basket (5.45 vs 5.24) across 6.2B baskets generates ~1.3B additional gross profit per quarter compared to 88% production.
+
+**Demand-responsive upward adjustment:** If the previous quarter's demand exceeded 7.0B AND inventory was zero at quarter end, increase production to 90% capacity (6,575,000,000 baskets) for the current quarter. This captures more of the high-demand quarters (Q25 had 7.61B demand, Q28 had 8.0B demand) while the zero-inventory condition ensures we are not already carrying excess stock. At 90% capacity, MC=94.86, margin=5.14 VND—still positive and worth capturing the additional 365M baskets when demand is high. If previous quarter demand was 7.0B or below, or if inventory was above zero, stay at 85% base production.
+
+**Why 85% not 80%:** At 80% capacity (5.84B), we leave significant demand unserved. Q25 had 7.61B demand with only 6.11B sold (1.5B unmet). Q28 had 8.0B demand with only 5.87B sold (2.13B unmet). Each unserved basket represents 5.45 VND in lost margin. Capturing an additional 370M baskets (85% vs 80%) at 5.45 VND margin generates ~2.0B additional gross profit per quarter. Over multiple quarters, this compounds significantly.
+
+**Marketing:** Set marketing to 0. All profitable quarters (Q3, Q6, Q8, Q21, Q22, Q23, Q25, Q28) had zero marketing. Q4 showed that 20.8B in marketing at price 95 still produced a -46.7B loss. Marketing is not efficiently converting spend into demand at our scale. Save every VND. If demand drops below 5.0B for two consecutive quarters at price 100 with 85% production, try 3B VND marketing as a test—but do not exceed 5B without clear evidence of ROI.
+
+**Inventory management:** Target near-zero inventory at quarter end. If ending inventory exceeds 200M baskets, reduce next quarter's production by 15% (to ~72% capacity, approximately 5.26B). Holding costs (0.452 VND/basket/quarter) plus 3% loss per quarter make inventory expensive. At 85% production (6.21B) and typical demand of 6.0-8.0B, inventory should be near zero in most quarters. The 200M threshold is tighter than the previous 300M to prevent the Q27-style disaster where 380M inventory led to -26.5B loss.
+
+**Quarterly decision rules:**
+1. If previous quarter demand > 7.0B AND inventory = 0: produce at 90% capacity (6,575,000,000).
+2. If previous quarter demand ≤ 7.0B AND inventory = 0: produce at 85% capacity (6,210,000,000).
+3. If inventory > 200M: cut production to 72% capacity (5,260,000,000) regardless of demand.
+4. If inventory > 500M: cut production to 65% capacity (4,749,000,000).
+5. If demand falls below 5.0B at price 100: consider price 99 (not lower) and test 3B marketing.
+6. Never produce above 90% capacity. Never price above 100. Never price below 98.
+
+**Why this works:** The fundamental insight from Q25-Q28 is that demand is volatile (6.1-8.0B range) and overproduction is devastating. By setting base production at 85% capacity (6.21B), we maintain a healthy 5.45 VND margin while avoiding the inventory trap that destroyed Q27 (-26.5B). The demand-responsive upward adjustment to 90% captures high-demand quarters (Q25: 7.61B, Q28: 8.0B) where unmet demand exceeds 1.0B, generating additional 365M baskets at 5.14 VND margin = ~1.9B extra profit. The zero-inventory condition for the upward adjustment prevents the Q27 disaster where 92% production met a demand crash. The tighter 200M inventory threshold ensures we cut production before inventory builds to dangerous levels. Fixed costs (~37.6B) plus interest (~16.2B) = ~53.8B total burden require roughly 9.9B baskets sold at 5.45 VND margin to fully cover—but we don't need to cover interest to be profitable on the operating line; we need to maximize operating profit, which this strategy does by balancing volume and margin optimally while avoiding inventory risk.

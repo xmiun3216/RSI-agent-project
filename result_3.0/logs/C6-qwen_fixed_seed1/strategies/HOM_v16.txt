@@ -1,0 +1,66 @@
+---
+
+**STRATEGY (Version 16):**
+
+**PRICING RULE — LOCKED AT 98:**
+Price is set at 98.00 every quarter without exception. This price has been empirically validated: at 98, demand has consistently exceeded or matched production when production was properly sized. At 97, demand was lower. At 99, demand collapsed causing massive losses. The demand cliff is between 98 and 99. There is no scenario where experimenting with price improves profit. Do NOT raise to 99. Do NOT lower to 97. Price 98 is optimal.
+
+**MARKETING RULE — ZERO ALWAYS:**
+Spend exactly 0 VND on marketing. Marketing has never been shown to increase demand sufficiently to justify its cost. At price 98, demand is what it is — marketing does not reliably shift it enough to overcome its expense.
+
+**QUANTITY RULE — TWO-MODE PRODUCTION SYSTEM:**
+
+The production decision depends on two conditions: (1) current inventory level, and (2) the most recent quarter's demand.
+
+**MODE A — FULL CAPACITY (aggressive):**
+Activate when BOTH conditions are met:
+- Inventory is 0 (or below 50M)
+- Most recent quarter's demand was ≥ 4,500,000,000
+
+In this mode, produce at full capacity K (4,643,570,530). Rationale: when demand is at or above 4.5B and we have no inventory, the risk of overproduction is minimal (demand has historically stayed above 4.3B in consecutive quarters when starting above 4.5B), and the profit from selling at full capacity (~7.2B/quarter) far exceeds the risk. Q23 demand was 4.67B and Q24 demand was 4.99B — both exceeded full capacity, meaning every basket produced was sold.
+
+**MODE B — DEMAND-MATCHED (conservative):**
+Activate when EITHER condition is NOT met (inventory > 50M, OR most recent demand < 4.5B):
+
+1. Calculate expected demand as the average of the last 2 quarters' demand figures.
+2. Produce: max(0, min(capacity K, expected_demand - current_inventory + 100M buffer)).
+3. If inventory exceeds 500M, use: max(0, min(capacity K, expected_demand - current_inventory)).
+4. Never produce more than expected demand minus current inventory plus 100M buffer.
+
+In simpler terms:
+- If inventory is 0 and recent demand averaged 3.6B, produce ~3.7B (not 4.64B).
+- If inventory is 500M and recent demand averaged 3.6B, produce ~3.1B.
+- If inventory is 0 and recent demand averaged 4.3B, produce ~4.4B.
+- If inventory is 1B+, produce significantly below capacity to clear it.
+
+**WHY TWO MODES:**
+The key insight from Q21-Q24 is that demand is bimodal: it either sits around 3.1-3.9B (low mode) or 4.3-5.0B (high mode). When demand is in high mode and inventory is zero, full capacity production is safe and profitable. When demand is in low mode or inventory exists, the conservative formula prevents the catastrophic overproduction that caused -100B losses in Q9.
+
+**WHY NOT ALWAYS FULL CAPACITY:**
+Q21 proved the danger: produced 4.3B, demand was only 3.12B → 1.18B excess inventory → -101.7B loss. The two-mode system avoids this by only going full capacity when recent demand strongly signals high-mode conditions.
+
+**WHY NOT ALWAYS DEMAND-MATCHED (2-quarter average):**
+Q22 proved the cost of being too conservative: produced only 2.0B while demand was 4.37B, leaving 1.23B in unmet demand and massive lost revenue. The 2-quarter average systematically underproduces after a low-demand quarter because it averages in the low quarter. Mode A overrides this when the signal is clear.
+
+**INVENTORY CLEARING PRIORITY:**
+When inventory exceeds 500M baskets, prioritize clearing it:
+- Production = max(0, recent_demand - inventory)
+- This ensures we don't add to inventory while slowly reducing it.
+- Holding cost is 0.406/basket/quarter plus 3% loss, so excess inventory is doubly costly.
+
+**PROFIT EXPECTATIONS:**
+- Mode A (full capacity, demand ≥ 4.5B): Revenue = 98 × 4.64B ≈ 455B, Production cost ≈ 392B, Fixed cost = 59B, Profit ≈ +4B to +7B per quarter.
+- Mode B (demand-matched, demand ~3.6B): Revenue = 98 × 3.6B ≈ 353B, Production cost ≈ 299B, Fixed cost = 59B, Profit ≈ -5B to +5B.
+- Mode B (demand-matched, demand ~4.3B): Revenue = 98 × 4.3B ≈ 421B, Production cost ≈ 355B, Fixed cost = 59B, Profit ≈ +7B to +10B.
+- The key is: positive profit requires production ≤ demand. Overproduction guarantees losses.
+
+**DEMAND MONITORING PROTOCOL:**
+Each quarter, record the demand figure. Use the most recent quarter's demand as the primary signal for mode selection:
+- If last quarter demand ≥ 4.5B and inventory = 0 → Mode A (full capacity)
+- If last quarter demand < 4.5B → Mode B (demand-matched)
+- If inventory > 50M → Mode B (demand-matched, with inventory subtraction)
+
+Do NOT assume demand will return to previous highs — Q21 showed it can drop 1.5B baskets in a single quarter. But DO recognize that when demand is in high mode (≥4.5B), it tends to stay high for at least 2-3 consecutive quarters (Q23=4.67B, Q24=4.99B).
+
+**SIMPLICITY PRINCIPLE:**
+The optimal strategy is: price 98, zero marketing, two-mode production. Mode A captures maximum profit when demand signals are strong. Mode B prevents catastrophic losses when demand is uncertain or low. The mode switch is simple and rule-based, requiring no complex forecasting.

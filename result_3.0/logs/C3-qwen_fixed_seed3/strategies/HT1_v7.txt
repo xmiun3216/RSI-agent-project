@@ -1,0 +1,48 @@
+---
+
+**Price: 97**
+
+Maintain price 97. This remains below the market average (~98.1-98.6) and below most competitors, ensuring maximum demand capture. The data confirms demand at 97 ranges from 18.8B to 21.2B — always near or above capacity. There is no benefit to raising price since the margin gain per basket is offset by demand reduction risk.
+
+**Quantity: Match to expected demand, NOT full capacity**
+
+This is the critical change. Full-capacity production (20.25B) caused inventory buildup in Q9 (1.16B excess) and Q12 (936M excess), leading to massive losses (-103B and -65B). The problem: demand at price 97 is volatile (18.8B to 21.2B), and producing 20.25B every quarter means ~50% of quarters will have excess inventory.
+
+New rule: **Produce min(capacity K, expected demand)**. Estimate expected demand as the average of the last 2 quarters' demand at price 97. If last 2 quarters averaged above 20.25B, produce full capacity. If below, produce the average.
+
+Specifically:
+- Calculate avg_demand = (last quarter demand + quarter-before-last demand) / 2
+- If avg_demand >= 20,250,000,000: produce full capacity 20,250,967,164
+- If avg_demand < 20,250,000,000: produce avg_demand (rounded down slightly, e.g., avg_demand × 0.98)
+- If inventory exists at quarter start, subtract it from production quantity
+
+This prevents the inventory holding costs (0.426 VND/basket/quarter) and 3% quarterly inventory loss that destroyed profits in Q9 and Q12.
+
+**Marketing: 1.5% of last quarter's revenue (approximately 25-30B VND)**
+
+The data shows marketing beyond ~30B provides no additional demand benefit:
+- Q8: 30B marketing at price 99 → 21.2B demand
+- Q10: 42B marketing at price 97 → 21.2B demand
+- Q11: 42B marketing at price 97 → 21.0B demand
+- Q9: 59B marketing at price 97 → 18.8B demand (WORSE — likely noise, but certainly no benefit)
+
+Marketing at 42B costs ~12B more per quarter than 30B with zero demand improvement. Over 4 quarters that's 48B wasted. Reduce to 1.5% of last quarter's revenue, which at price 97 and ~19-20B sales equals approximately 28-30B VND.
+
+Set marketing = min(1.5% of last quarter's revenue, 30,000,000,000). If this falls below 25B, set to 25B as a floor.
+
+**Decision rules for each quarter:**
+
+1. Set price = 97. Do not raise above 98.
+2. Calculate expected demand as average of last 2 quarters' demand at price 97.
+3. Set quantity = min(K, expected_demand × 0.98). If inventory exists, subtract inventory from quantity.
+4. Set marketing = min(1.5% of last quarter's revenue, 30B). Floor at 25B.
+5. If demand drops below 18B at price 97 for two consecutive quarters, reduce price to 96.
+6. Never let inventory accumulate. If inventory > 500M at quarter start, reduce production by inventory amount.
+
+**Why this beats version 6:**
+
+Version 6 produced full capacity every quarter regardless of demand, leading to inventory in 2 of 4 quarters (Q9, Q12) with losses of -103B and -65B. The inventory holding costs and 3% loss compounded these problems. By matching production to expected demand, we avoid inventory entirely while still selling all produced baskets (since demand ≥ production by design).
+
+Additionally, reducing marketing from 42B to 28B saves ~14B per quarter × 4 quarters = 56B in savings with no demand loss, since demand at price 97 exceeds capacity even with moderate marketing.
+
+Expected improvement: ~56B from marketing savings + ~100-170B from avoiding inventory losses in bad-demand quarters = significantly higher average profit.

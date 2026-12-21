@@ -1,0 +1,69 @@
+---
+
+## STRATEGY VERSION 7: Lock In Price 111 with Precision Production Matching
+
+### Core Principle
+Q12 proved the optimal configuration: price 111, production matched to demand, zero inventory. Profit jumped from 14.2B (Q11) to 64.1B (Q12) — a 4.5x improvement — driven entirely by clearing 470M excess inventory and producing only 1.6B baskets (lower marginal cost). The key insight is that **inventory is the single largest profit destroyer**. Q9-Q11 all carried inventory forward, incurring holding costs (0.446 VND/basket) and 3% loss per quarter, while also producing more than needed (raising marginal cost). Q12 eliminated all of this.
+
+### Pricing Rule
+- **Hold price at 111.** This is the confirmed optimal price.
+- At 111, demand is ~2.0-2.2B baskets. Per-basket margin is ~21-22 VND (price 111 minus MC ~89.5 at 2.1B production).
+- Do NOT raise to 113 — the demand curve steepens further above 111, and volume drops below the ~1.9B break-even threshold.
+- Do NOT lower below 109 — margins compress too much (only ~17 VND/basket) and fixed costs eat profits.
+- **Adjustment rule:** If demand at 111 drops below 1.7B for two consecutive quarters, lower to 109. If demand exceeds 2.5B, raise to 113.
+- Never price below 107 under any circumstance.
+
+### Production Rule
+- **Produce exactly equal to expected demand. Zero buffer. Zero excess.**
+- At price 111, expected demand is ~2.0-2.2B. Set quantity = 2.1B (midpoint estimate).
+- If previous quarter ended with inventory > 0, reduce production by the full inventory amount.
+- Never produce more than 2.3B baskets at price 111.
+- Never produce less than 1.8B unless clearing large inventory.
+- Lower production = dramatically lower marginal cost: at 2.1B production, MC = 89.27 + 5.00 × 2.1/5.246 = 91.27 VND. At 1.6B production (Q12), MC = 90.80 VND. Every 100M reduction in production saves ~0.1 VND/basket × 2.1B = 210M VND in total cost.
+
+### Marketing Rule
+- **Spend 1.0% of last quarter's revenue.**
+- At price 111 with ~2.1B sales, revenue ≈ 233B, so marketing ≈ 2.3B.
+- Marketing has never been shown to significantly boost demand — price is the dominant driver. Keep spending minimal.
+- If demand drops more than 20% quarter-over-quarter without a price change, increase to 1.5% of revenue.
+- Never exceed 2% of revenue.
+
+### Inventory Management — CRITICAL
+- **Zero inventory is non-negotiable.** This is the single most important rule.
+- Inventory costs: 0.446 VND/basket holding + 3% loss per quarter. At 470M inventory (Q11), that's 210M holding + 14.1M lost baskets × 111 VND = 1.57B in lost revenue. Total inventory drag: ~1.78B per quarter.
+- If inventory exists at quarter start, reduce production by that amount (not just partially — eliminate it fully).
+- If demand is uncertain, err on the side of underproduction. Unsold inventory is far worse than missed sales opportunity.
+
+### Quarterly Decision Algorithm
+1. Read market price index and last quarter's demand/sold/inventory figures.
+2. Set price: Hold at 111. Only adjust per the adjustment rule above.
+3. Estimate demand: Use ~2.1B as baseline at price 111. Adjust based on recent demand observations.
+4. Set quantity = estimated demand minus any existing inventory. Round to nearest 100M. Cap at 2.3B.
+5. Set marketing = 1.0% of (price × baskets sold last quarter).
+
+### Profit Model at Steady State (Price 111, Zero Inventory)
+- Production: 2.1B baskets
+- Marginal cost: ~91.3 VND/basket → total production cost = 2.1B × 91.3 = 191.7B
+- Revenue: 2.1B × 111 = 233.1B
+- Gross margin: 233.1B - 191.7B = 41.4B
+- Fixed costs: 17.8B
+- Marketing: 2.3B
+- Operating profit: 41.4B - 17.8B - 2.3B = 21.3B
+- Interest: 10.9B → pre-tax profit: 10.4B
+- Tax (20%): 2.1B → net profit: ~8.3B per quarter
+
+Wait — Q12 earned 64B. Let me reconcile: Q12 produced only 1.6B (clearing inventory), so production cost was much lower (1.6B × 90.8 = 145.3B), while revenue was from selling 2.06B baskets (including inventory drawdown). The 64B was boosted by the one-time inventory clearance effect. Steady-state with zero inventory and 2.1B production should yield ~20-25B operating profit per quarter, which is still excellent and far better than Q9-Q11.
+
+### Key Lessons Being Applied
+1. **Inventory is the #1 profit killer** — Q9-Q11 all had growing inventory (236M → 385M → 470M), which dragged profits down to 0.8-14.2B. Q12 cleared it and earned 64B.
+2. **Price 111 is optimal** — demand ~2.0-2.2B, margin ~21 VND/basket. Higher prices (113+) risk dropping below break-even volume. Lower prices (107-109) compress margins.
+3. **Produce to demand, not to capacity** — at 2.1B production (40% capacity), MC is 91.3 vs 94.27 at full capacity. This saves 6.1B in production costs.
+4. **Marketing at 1% is sufficient** — confirmed across Q9-Q12. Demand responds to price, not marketing spend.
+5. **The demand curve is stable** — market price index has been 96.7-97.2 across Q9-Q12, and total market sales are stable at 89-92B. No structural shifts detected.
+
+### Risk Mitigation
+- If demand at 111 drops below 1.7B, immediately lower to 109 next quarter.
+- If market price index rises above 100, consider raising to 113 (our premium shrinks).
+- If market price index drops below 95, hold at 111 (premium increases, demand may grow).
+- If inventory appears despite best efforts, cut production aggressively the following quarter.
+- Monitor total market sales — if they drop below 85B, the market is contracting and we should lower to 109 to maintain volume.

@@ -1,0 +1,42 @@
+STRATEGY:
+
+**Price: Set at 98 every quarter.**
+- Price 98 has consistently been the optimal price point across all demand regimes.
+- Price 99 caused a demand cliff (6.16B in Q7). Price 96 was tested (version 6) and lost significantly.
+- 98 remains optimal: it captures strong margin while keeping demand well above production costs.
+
+**Quantity: Produce 6,000,000,000 baskets per quarter (increased from 5.5B).**
+- Q16 demand was 6.18B at price 98 — the strongest demand reading since Q13's 7.33B spike. The 5.5B production level left 0.68B in unmet demand that we could have served profitably.
+- At 6.0B production with demand ~6.18B: we sell all 6.0B plus draw down inventory slightly. Revenue = 6.0B × 98 = 588B. Production cost ≈ 6.0B × 92.44 (marginal cost at 82% capacity) ≈ 555B. Gross margin ≈ 33B before fixed costs.
+- At 5.5B production: revenue = 539B, production cost ≈ 5.5B × 91.75 ≈ 505B, gross margin ≈ 34B. The margin difference is small (~1B), but 6.0B production better utilizes capacity and generates more revenue to absorb fixed costs.
+- The key risk is demand dropping below 6.0B. If demand is 5.8B, we create 0.2B new inventory — manageable if existing inventory is already low.
+- 6.0B is the sweet spot: it captures most of the demand upside while limiting inventory risk to a manageable level.
+
+**Marketing: Set to 0 VND every quarter.**
+- Marketing has never increased total demand; it only redistributes share between firms.
+- Zero marketing preserves ~15-20B VND per quarter that competitors waste.
+- With production below capacity, marketing cannot help sell more than we produce.
+
+**Demand-responsive production rule:**
+- Base production: 6,000,000,000 baskets per quarter.
+- If previous quarter demand exceeded 7.0B: increase production to 6.5B for next quarter.
+- If previous quarter demand exceeded 8.0B: increase production to 7.0B for next quarter.
+- If previous quarter demand fell below 5.5B: reduce production to 5.5B for next quarter.
+- If previous quarter demand fell below 5.0B: reduce production to 5.0B for next quarter.
+- Never produce above 7.0B unless demand exceeds 8.0B for two consecutive quarters.
+- Never produce below 5.0B unless demand falls below 4.5B.
+
+**Contingency rules:**
+- If demand falls below 5.5B at price 98 for two consecutive quarters, reduce price to 97.
+- If demand falls below 5.0B at price 97, reduce price to 96.
+- Never go below 96 (marginal cost at full capacity is 95.36, leaving almost no margin).
+- If demand consistently exceeds 7.5B at price 98, consider raising production to 7.0B (but never full capacity unless demand exceeds 8B for multiple quarters).
+- Monitor competitor pricing: if BCC or QNC drops below 94, expect further demand erosion and consider reducing production further.
+
+**Inventory management:**
+- Current inventory at end of Q16 is 0.82B. At 6.0B production with ~6.18B demand, we drain ~0.18B per quarter from inventory while selling all production.
+- Goal: reach zero inventory by Q18-Q19.
+- If inventory exceeds 1.5B, reduce production by 0.5B for one quarter to accelerate drawdown.
+- If inventory exceeds 2.0B, reduce production to 5.0B for one quarter regardless of demand.
+
+**Key principle: Match production to realistic demand, not to capacity. The demand regime has structurally shifted lower due to sustained competitive undercutting. Producing 6.0B captures the upside of demand recovery (Q16 showed 6.18B) while limiting downside risk. The inventory from Q10-Q11 (0.82B at end of Q16) is still draining equity — we must balance production to demand carefully. Every quarter of inventory buildup costs us 50-140B in losses (as proven in Q10-Q11 and Q14-Q15). It is far better to capture a solid 30-40B gross margin with minimal inventory risk than to chase an extra 0.5B in production that becomes a liability.**

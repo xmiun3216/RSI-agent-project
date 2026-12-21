@@ -1,0 +1,40 @@
+**Price: 100.00 every quarter.**
+Market price index is 98.5–98.6. We still sell all demand at 100. Lowering destroys margin. Raising risks unsold inventory. Hold at 100.
+
+**Marketing: 0 VND every quarter.**
+Marketing has never improved profit. Zero marketing preserves billions per quarter.
+
+**Quantity: 50/50 simple average of last two quarters' demand, capped at 80% capacity (3,714,856,424 baskets).**
+
+The 70/30 formula failed because it overweights the most recent quarter. When demand crashes (Q25: 4.43B→3.18B), the 70/30 formula still produced 4.19B based on the prior high, causing -85.6B loss. When demand was moderate (Q28: 3.66B→3.17B), it produced 3.69B, causing -39.1B loss.
+
+The 50/50 simple average is more conservative and naturally dampens volatility:
+- Before Q25: 0.50×4.14B + 0.50×3.86B = 4.00B (vs 70/30's 4.34B) → avoids catastrophic overproduction
+- Before Q28: 0.50×3.66B + 0.50×3.44B = 3.55B (vs 70/30's 3.59B) → closer to actual 3.17B demand
+
+The 80% cap (3.71B) prevents overproduction when demand crashes. At 3.71B, marginal cost is ~85.2 VND, leaving ~14.8 VND margin per basket. Fixed costs of 58.9B require ~3.93B sales to break even, but overproduction losses far exceed the profit from capturing marginal upside.
+
+**Production procedure (MANDATORY):**
+1. Check inventory at start of quarter.
+2. Calculate demand_estimate = 0.50 × most_recent_demand + 0.50 × previous_demand. If only one quarter of data, use that figure.
+3. Set production = max(0, demand_estimate - inventory_at_start).
+4. Cap production at 3,714,856,424 (80% capacity).
+5. Set price = 100.
+6. Set marketing = 0.
+
+**Inventory clearance rule:**
+If inventory exists, production must be reduced to clear it. Production = max(0, demand_estimate - inventory). If negative, produce 0.
+
+**Risk management:**
+- Never produce above 80% capacity.
+- Never produce above demand estimate.
+- If demand drops below 3.0B for two consecutive quarters, reduce cap to 70% (3.25B).
+- If demand exceeds 4.0B for two consecutive quarters, raise cap to 85% (3.95B).
+
+**Summary of quarterly decision procedure:**
+1. Check inventory.
+2. Estimate demand = 0.50 × most_recent + 0.50 × previous.
+3. Production = max(0, demand_estimate - inventory).
+4. Cap at 3,714,856,424.
+5. Price = 100.
+6. Marketing = 0.

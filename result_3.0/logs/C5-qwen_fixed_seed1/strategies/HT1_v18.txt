@@ -1,0 +1,44 @@
+STRATEGY:
+
+PRICE: Set price at 98.0 every quarter. This is the proven optimal price point. At 98.0, demand has ranged from 16.6B to 20.2B across all quarters. At 97.0 (Q20), demand was only 16.6B and profit was -165B — the price cut destroyed margin without meaningfully boosting demand. At 99+, demand collapses (version 15 test confirmed). Never deviate from 98.0 unless competitors collectively drop below 96.
+
+QUANTITY: Use a proactive demand estimation formula rather than reactive averaging of past demand. The formula is:
+
+Estimated Demand = 18.0B + 0.8B × (98.5 - competitor average price) + 0.3B × (marketing in billions - 3)
+
+Where competitor average price is the average of the 5 main firms' prices (BCC, BTS, QNC, HOM, SCJ), and marketing is in billions of VND.
+
+Then produce: min(0.95 × Estimated Demand, capacity K).
+
+This formula captures the key demand drivers:
+- Base demand of 18.0B at price 98.0 with 3B marketing and competitors at 98.5
+- When competitors price lower (e.g., 97.5 avg), demand increases because our relative price advantage grows
+- When competitors price higher (e.g., 99.5 avg), demand decreases because our relative disadvantage grows
+- Marketing has a modest positive effect on demand
+
+The 0.95 multiplier provides a safety margin: it's better to slightly underproduce (losing ~0.9B in potential sales, costing ~12B in margin) than to overproduce (creating inventory that costs holding fees and 3% loss). The cost of underproduction is bounded and predictable; the cost of overproduction compounds through inventory.
+
+WORKED EXAMPLES:
+- Competitors at 98.5 avg, marketing 3B: demand = 18.0B, produce 17.1B
+- Competitors at 98.0 avg, marketing 3B: demand = 18.4B, produce 17.5B
+- Competitors at 97.5 avg, marketing 3B: demand = 18.8B, produce 17.9B
+- Competitors at 98.5 avg, marketing 5B: demand = 18.6B, produce 17.7B
+- Competitors at 97.0 avg, marketing 5B: demand = 19.4B, produce 18.4B
+
+If the formula produces a number below 16B, floor production at 16B (the observed minimum demand at 98.0). If above 19.2B, cap at 19.2B (95% of capacity) to maintain safety margin.
+
+MARKETING: Set marketing at 3B VND per quarter. Evidence that 3B is sufficient:
+- Q21 had 5B marketing and competitors at 98.33 avg → demand 19.73B
+- Q23 had 5B marketing and competitors at 98.0 avg → demand 18.52B
+- The formula predicts demand at 3B marketing with same competitors would be 19.13B and 17.92B respectively — still within the observed range
+- Version 13 tested 3B marketing and the primary failure was the production cap (85% capacity), not the marketing level
+- Saving 2B per quarter on marketing adds directly to profit
+- The 2B saved on marketing costs only ~0.6B in lost demand margin (0.3B × ~13 VND/basket margin), netting +1.4B per quarter
+
+Never exceed 5B marketing. Never go below 2B.
+
+INVENTORY MANAGEMENT: With the proactive formula targeting 95% of estimated demand, inventory should remain near zero. If inventory exceeds 1B at the start of a quarter, reduce production by 1B below the formula's output for that quarter to accelerate drawdown. If inventory is zero, produce at the formula's output without adjustment.
+
+ADJUSTMENTS: If competitors collectively drop below 96, consider matching at 97. If competitors raise above 99.5, hold at 98.0 (our relative advantage increases). If demand drops below 16B at price 98.0 with 3B marketing, investigate whether this is seasonal or structural before reacting. Do NOT cut price below 98.0 in response to weak demand — the Q20 data proves that lower prices reduce margin faster than they increase volume.
+
+PROFIT TARGET: At price 98.0, producing ~17-18B, selling ~17-18B, marketing 3B: revenue ~1,666-1,764B, production cost ~1,450-1,535B, fixed cost 118B, marketing 3B, minimal holding cost. Expected profit ~110-160B per quarter depending on demand level. The key advantage of the proactive formula is that it adapts production to actual market conditions (competitor pricing) rather than lagging behind reactive averages, reducing both overproduction and underproduction.

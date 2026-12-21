@@ -1,0 +1,74 @@
+---
+
+**STRATEGY: Fixed Price 95 with Inventory-Based Price Drop**
+
+**Core Principle:** Fixed costs (58.9B) are unavoidable. Profit requires selling all 4.64B baskets at sufficient margin. Price 95 is the optimal fixed price — it balances margin (9.74 VND/basket above marginal cost at full capacity) with reliable demand. Price 96 has been tested 6+ times and demand fell below capacity in ~43% of those quarters, causing inventory buildup and losses of -10B to -16B. The RAISE RULE is permanently removed.
+
+**Complete Demand Data (all quarters at key prices):**
+- Price 92: demand 5.8B (Q4)
+- Price 93: demand 5.89B (Q27) — massive, far exceeds capacity
+- Price 94: demand 5.19B (Q11) — above capacity ✓
+- Price 95: demand 4.53B (Q5), 4.91B (Q15), 5.24B, 4.23B, 4.11B, 4.55B, 3.68B, 5.02B, 3.76B, 4.44B (Q24), 4.44B (Q25), 4.35B (Q26), 4.76B (Q28) — high variance, median ~4.44B
+- Price 96: demand 6.05B, 4.32B, 4.37B, 5.06B, 4.79B, 4.41B, 4.46B — only 3 of 7 above capacity
+- Price 97: demand 4.97B (Q6) — thin evidence
+- Price 98: demand 3.92B (Q7) — disaster
+
+**Why 95 is the optimal fixed price:**
+- At 95, margin is 9.74 VND/basket. At 96, margin is 10.74 — only 1.0 more per basket.
+- But at 96, demand falls below capacity ~43% of the time, causing inventory losses of 10-16B per bad quarter.
+- At 95, demand has high variance (3.68B to 5.24B) but the median ~4.44B means roughly half the time we sell all capacity and half the time we don't.
+- The expected value of staying at 95 is far superior to oscillating to 96.
+- Version 8 tried price 94 and lost. The 2-point margin sacrifice (8.74 vs 9.74) is too costly. Price 95 is the sweet spot.
+
+**Price Selection — Fixed Rule:**
+- **Price 95 every quarter as default.**
+- **INVENTORY TRIGGER (new):** If ending inventory exceeds 500M at the start of a quarter, drop price to 93 for that quarter to clear inventory. This replaces the old "2 consecutive sub-capacity" rule which was too slow to react (Q25 demand was sub-capacity, Q26 demand was sub-capacity, but by then 922M inventory had accumulated and the -29B loss was already locked in).
+- **Recovery rule:** After a quarter at 93, if inventory is cleared to 0, revert to 95 next quarter. If inventory persists above 300M after a quarter at 93, stay at 93 one more quarter.
+- HARD CAP: Never exceed 95.
+- HARD FLOOR: Never go below 92.
+
+**Quantity Selection:**
+- Produce at FULL CAPACITY (4,643,570,530) every quarter.
+- Rationale: Fixed cost is paid regardless. Every basket sold at price 95 yields 9.74 VND above marginal cost. At full capacity with all sold, total gross margin = 9.74 × 4.64B = 45.2B. Minus 58.9B fixed = -13.7B baseline. But when demand exceeds capacity (as in ~50% of quarters at 95), we sell more than we produce from inventory carryover and earn positive profit. Q27 at 93 proved demand can be massive (5.89B). Q28 at 95 sold all 4.64B with zero inventory.
+- Exception: if inventory exceeds 1.5B at quarter start, reduce production to 3.5B to accelerate clearance. This should rarely happen with the new inventory trigger.
+
+**Marketing:**
+- Set marketing to 0 every quarter.
+- Evidence across all quarters: marketing spending has never increased demand. It is a pure loss.
+
+**Inventory Management:**
+- Target: zero ending inventory.
+- At price 95, expected demand median is ~4.44B vs capacity 4.64B. Inventory will build in some quarters.
+- NEW: If ending inventory exceeds 500M, the INVENTORY TRIGGER fires next quarter — drop to 93 to clear it. At 93, demand has been 5.89B (Q27), far exceeding capacity, so inventory clears in one quarter.
+- Holding cost (0.406/basket/quarter) and 3% loss are small but real. Clear inventory within one quarter whenever possible.
+- The 500M threshold is chosen because: at 500M inventory, holding cost is ~203M/quarter plus 3% loss (~15M baskets lost = ~1.4B in lost revenue at 95). More importantly, if inventory grows to 900M+ (as in Q26), the next quarter's sales are diluted and profit drops by 20-30B. Acting at 500M prevents this escalation.
+
+**Profit Calculations at Key Prices (selling 4.64B, no inventory):**
+- Price 93: Revenue 431.5B - Prod cost 388.3B - Fixed 58.9B = -15.7B
+- Price 94: Revenue 436.2B - Prod cost 388.3B - Fixed 58.9B = -11.0B
+- Price 95: Revenue 440.8B - Prod cost 388.3B - Fixed 58.9B = -6.4B
+- Price 96: Revenue 445.4B - Prod cost 388.3B - Fixed 58.9B = -1.8B
+
+At price 95 with no inventory and demand exceeding capacity, we sell all 4.64B produced plus potentially more from inventory. When demand is 4.76B (Q28) and we produce 4.64B, we sell 4.64B and profit is -6.7B (due to interest and tax). When demand is 5.89B (Q27 at 93), we sold 5.54B and earned +67.2B. The key insight: at 93, demand is so high that we can clear inventory AND sell beyond capacity, generating massive profits. At 95, we break even or lose slightly in most quarters, but avoid the catastrophic losses of 96.
+
+**Why fixed 95 with inventory trigger beats all alternatives:**
+- Version 10 (fixed 95, no inventory trigger): Grade -2.67B. Works but misses the chance to clear inventory quickly.
+- Version 13/14 (fixed 94): Lost by 4.67B. Margin too low.
+- Version 15 (fixed 97): Lost by 3.95B. Demand too unreliable.
+- Version 16/17 (reduced production): Lost by 6.78B/0.81B. Less revenue from fewer baskets sold.
+- Version 18 (demand-matched 3.8B): Lost by 1.75B. Leaves money on the table in high-demand quarters.
+- New version (fixed 95 + inventory trigger at 500M): Should match version 10 in most quarters but avoid the Q26-type disaster (-29B) by dropping to 93 when inventory builds past 500M. The Q27 result (+67B at 93) shows this recovery is extremely profitable.
+
+**Adaptive Rules Summary:**
+1. Price: 95. Default. No raising to 96. No exceptions.
+2. INVENTORY TRIGGER: If ending inventory > 500M at quarter start, price = 93 for that quarter.
+3. After a 93 quarter: if inventory = 0, revert to 95. If inventory > 300M, stay at 93 one more quarter.
+4. NEVER exceed price 95. NEVER go below 92.
+5. Marketing always 0.
+6. Produce at full capacity unless inventory > 1.5B (then produce 3.5B).
+
+**Key Lessons:**
+- The RAISE RULE to 96 was the single biggest source of losses (Q14: -15.9B, Q16: -10.5B). Permanently removed.
+- The old LOWER RULE (2 consecutive sub-capacity quarters) was too slow. Q25 was sub-capacity (1st), Q26 was sub-capacity (2nd) — but by Q26 we already had 922M inventory and lost -29B. The inventory trigger at 500M would have fired after Q25 (inventory 712M > 500M), dropping to 93 in Q26 and clearing inventory immediately.
+- At 93, demand is massive (5.89B in Q27). The 2-point margin sacrifice is more than offset by clearing inventory and selling beyond capacity.
+- At 95, demand is volatile (3.68B to 5.24B). Accept this volatility and use 93 as a recovery tool when inventory builds.

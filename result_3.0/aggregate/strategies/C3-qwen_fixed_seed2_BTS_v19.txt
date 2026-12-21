@@ -1,0 +1,63 @@
+**STRATEGY:**
+
+**Price:** Set price equal to the market price index (rounded to nearest integer). Do NOT add a premium above market. Evidence from Q25-Q28 is conclusive: at price 97 (market+1), demand collapsed to 5.55B in Q25 with -97B loss. At price 96 (market+0), demand was 6.0-6.6B with better results. The +1 premium consistently underperforms because competitors (HT1 at 96, BCC at 93-96, QNC at 94-95, SCJ at 95-96) undercut us, destroying our demand. Matching market price exactly removes this disadvantage. If market index is 96, set price to 96. If market index is 95, set price to 95. Never price above market index.
+
+**Quantity:** Produce 5.8B baskets (79% of capacity). This is the critical change. Evidence:
+- Q25: produced 6.575B, demand only 5.55B → 1.02B inventory → -97B loss
+- Q26: produced 5.5B, demand 6.03B → sold 6.38B (with inventory), profit +61.5B
+- Q27: produced 6.3B, demand 6.61B → sold 6.41B, profit -11B (thin margin at high volume)
+- Q28: produced 6.4B, demand 5.79B → 388M inventory → -59B loss
+
+At 5.8B production:
+- Marginal cost: 90.36 + 5.0×5.8/7.306 = 94.33 VND/basket
+- At price 96: margin = 1.67 VND/basket × 5.8B = 9.7B on production
+- Fixed + interest: 53.8B
+- Marketing: ~5.5B
+- Net before inventory effects: 9.7 - 53.8 - 5.5 = -49.6B
+
+Wait—this shows we need higher volume or lower costs. But the alternative (producing more) risks inventory losses. The key insight: Q26 proved that producing 5.5B with demand 6.03B yielded +61.5B profit because inventory drawdown added revenue at zero marginal cost. The winning formula is: produce slightly below demand, let inventory drawdown fill the gap.
+
+**Revised quantity rule:** Produce 6.0B baskets (82% capacity). At q=6.0B:
+- Marginal cost: 90.36 + 5.0×6.0/7.306 = 94.47 VND/basket
+- At price 96: margin = 1.53 VND/basket × 6.0B = 9.2B on production
+- If demand is 6.0-6.5B, we sell all 6.0B produced plus draw down inventory
+- Inventory drawdown at 96 adds revenue without production cost
+
+The Q26 success (profit +61.5B) came from producing 5.5B when demand was 6.03B. The inventory drawdown of 388M at price 96 added ~37B revenue at zero marginal cost, turning a thin production margin into strong profit. We should target production at 6.0B—slightly below expected demand of 6.0-6.5B—to capture this effect while avoiding the inventory buildup that destroyed Q25 and Q28.
+
+**Final quantity rule:** Produce 6.0B baskets (82% capacity). Adjust based on inventory:
+- If inventory < 200M: produce 6.0B (82% capacity)
+- If inventory 200M-400M: produce 5.5B (75% capacity) to clear inventory
+- If inventory > 400M: produce 5.0B (68% capacity) to aggressively clear inventory
+- Never produce above 6.2B (85% capacity) under any circumstances
+
+**Marketing:** Spend 1.0% of last quarter's revenue (price × last quarter's sold quantity). At price 96 and ~6.0B sold, this is ~5.8B VND. This level has been sufficient in Q26-Q28. Do not exceed 1.2% of revenue. Marketing is a necessary cost but not the profit driver—price and quantity management are.
+
+**Decision logic each quarter:**
+1. Read market price index from the quarter report.
+2. Set price = market index (rounded to nearest integer). Never price above market index.
+3. Check inventory at quarter start:
+   - If inventory < 200M: produce 6.0B (82% capacity).
+   - If inventory 200M-400M: produce 5.5B (75% capacity).
+   - If inventory > 400M: produce 5.0B (68% capacity).
+4. Set marketing = 1.0% of last quarter's revenue.
+5. After the quarter, evaluate:
+   - If profit is positive and inventory decreased: maintain current strategy.
+   - If profit is negative and inventory increased: reduce production by 500M next quarter.
+   - If profit exceeds 50B for two consecutive quarters: consider increasing production to 6.2B.
+   - If demand exceeds production by more than 500M and profit is positive: increase production by 200M next quarter (up to 6.2B max).
+
+**Why this works:**
+- Price at market (not market+1) eliminates the demand penalty from being above competitors. Q25 proved that at price 97 (market+1), demand collapsed to 5.55B. At price 96 (market+0), demand was 6.0-6.6B consistently.
+- Production at 6.0B (82% capacity) balances volume with inventory risk. Q26 proved that producing 5.5B with demand 6.03B yielded +61.5B profit through inventory drawdown. Q25 and Q28 proved that producing 6.4-6.6B when demand is 5.5-5.8B creates catastrophic inventory losses.
+- The 6.0B target is slightly below expected demand (6.0-6.5B at price 96), allowing us to capture inventory drawdown revenue while avoiding buildup.
+- Marketing at 1.0% is sufficient; competitors spend more but we compete on price parity and volume management.
+
+**Key principles:**
+- Price must equal market index. Never price above market.
+- Production must not exceed demand estimate. When in doubt, produce less.
+- Inventory is toxic: 0.452 VND/basket/quarter holding + 3% loss per quarter.
+- The winning formula is: price at market, produce slightly below demand, let inventory drawdown fill the gap.
+- Q26 is the template: price 96, produce 5.5B, demand 6.03B, profit +61.5B. Replicate this pattern.
+
+**Monitor:** If market index drops below 94, set price at 94. If market index rises above 97, set price at 97. Always match market exactly. If profit is negative for two consecutive quarters at market price with 6.0B production, reduce production to 5.5B to prioritize inventory clearance over volume.

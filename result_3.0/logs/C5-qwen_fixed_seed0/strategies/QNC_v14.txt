@@ -1,0 +1,65 @@
+---
+
+## STRATEGY: Demand-Matched Production at Price 101 with 85% Capacity Ceiling
+
+### Core Principle
+The data across Q17-Q20 reveals the optimal operating zone: **produce at 80-85% of capacity when demand is stable above 4.0B, and drop to 50-60% only when clearing inventory.** Q17 (1.4B production, 3.18B sold from inventory) yielded +176B. Q20 (2.7B production, 3.69B sold) yielded +108B. Q18 (4.7B production, 4.7B sold) yielded +24B — profitable but thin because MC was high at 90% capacity. Q19 (4.7B production, demand crashed to 3.64B) yielded -80B. The lesson: **85% capacity is the sweet spot — it captures most demand while keeping MC at 93.5 (margin 7.5) and leaving a 1.5B buffer against demand drops. Never exceed 85%. Never go below 65% unless clearing inventory.**
+
+### Pricing Rule
+- Set price at **101**. This has been consistently profitable across all quarters.
+- If demand drops below 3.0B for two consecutive quarters, lower to 100.
+- Never exceed 102. At 103, demand collapses.
+- Never go below 99. Lower prices thin the margin too much.
+- Target price range: 100-101.
+
+### Production Rule (CRITICAL — most important decision)
+- **Produce at 80-85% of capacity as the standard target.** For K=5.246B, this means 4.2B-4.46B baskets.
+- **NEVER produce more than 85% of capacity under any circumstances.** At 85% (4.46B): MC = 89.27 + 4.25 = 93.52, margin = 7.48. At 90% (4.72B): MC = 93.79, margin = 7.21. The extra 260M baskets at 90% cost 0.27 VND more per basket in MC — not worth the risk.
+- **Minimum production: 65% of capacity (3.41B)** unless inventory exceeds 500M baskets or demand is catastrophically low (<2.5B).
+- If demand in the current quarter exceeds production by more than 20%: increase production by 5% next quarter (but never above 85% capacity).
+- If demand is within 10% of production: hold production level.
+- If demand is below production by more than 10%: reduce production by 15% next quarter.
+- If inventory exists from prior quarter, reduce production by the inventory amount (but never below 50% capacity unless inventory > 1B).
+
+### Marketing Rule
+- Set marketing at **20% of the allowed cap**.
+- Rationale: Q17 used 1B marketing and got 4.57B demand. Q18 used 2.5B and got 4.54B. Q20 used 2.5B and got 4.21B. Marketing level has minimal impact on demand at our price point. The cheapest effective level is best.
+- If demand exceeds production by more than 30%: increase marketing to 30% of cap (maximum).
+- If demand is below production: reduce marketing to 10% of cap.
+- **Never spend more than 30% of cap on marketing.**
+- **Never spend less than 10% of cap** (some marketing is essential).
+
+### Inventory Management
+- Target: zero end-of-quarter inventory.
+- If inventory builds up (>500M baskets), cut production by 20% next quarter.
+- If inventory exceeds 1B baskets, cut production to 50% capacity next quarter.
+- Holding cost (0.446 VND/basket + 3% loss) is manageable but avoidable.
+
+### Quarterly Decision Algorithm
+1. Calculate marginal cost at proposed production: MC = 89.27 + 5.00 × q / K.
+2. At 85% capacity (4.46B): MC = 89.27 + 4.25 = 93.52. Margin at price 101 = 7.48 VND/basket.
+3. At 80% capacity (4.20B): MC = 89.27 + 4.00 = 93.27. Margin at price 101 = 7.73 VND/basket.
+4. Estimate total quarterly overhead: 17.8B fixed + marketing + interest (10.9B) = ~31B minimum.
+5. Calculate breakeven sales: overhead / margin per basket. At margin 7.48: breakeven = 31B / 7.48 = 4.14B baskets sold. At margin 7.73: breakeven = 31B / 7.73 = 4.01B.
+6. **Critical check**: If expected demand < breakeven, reduce production to lower MC and reduce marketing. At 70% capacity (3.67B): MC = 92.77, margin = 8.23, breakeven = 31B / 8.23 = 3.77B.
+7. Set marketing at 20% of cap (adjust per rules above).
+8. Final check: estimated profit = (price × expected_sales) - (MC × production) - 17.8B - marketing - holding_cost. If negative, reduce production by 10% and re-check.
+9. **HARD CAP: production ≤ 85% of capacity. No exceptions.**
+
+### Monitoring Competitors
+- Competitors average price ~98. Our 101 is +3 above them. This has worked well.
+- If competitors raise above 99, we can hold at 101 confidently.
+- If competitors drop below 96, do NOT follow. Hold price at 100 and increase marketing to 30% cap.
+- If a major competitor exits, raise price to 102 and increase production to 85% capacity.
+
+### Key Lessons Embedded
+- **Q17 is the template for maximum profit**: price 101, production 1.4B (27% capacity, inventory clearance), marketing 1B → 176B profit. But this only works when clearing large inventory.
+- **Q20 proves moderate production works**: price 101, production 2.7B (51% capacity), marketing 2.5B → 108B profit. Again, inventory clearance mode.
+- **Q18 shows 90% capacity is too aggressive**: produced 4.7B, sold 4.7B, but only 24B profit because MC was 93.74 (margin 7.26). The thin margin barely covers overhead.
+- **Q19 shows the danger of overproduction**: produced 4.7B, demand crashed to 3.64B → -80B loss. The 85% cap (4.46B) would have left only 0.82B unsold instead of 1.03B, reducing the loss significantly.
+- **85% capacity is the new optimal ceiling**: At 4.46B production with demand of 4.2-4.5B, we sell nearly all production with minimal inventory risk. MC at 93.52 gives margin 7.48, which covers overhead when sales ≥ 4.14B.
+- **The 75% cap was too conservative**: It caused us to miss 11% of demand in Q17 and Q20, leaving profit on the table. The extra 500M baskets at 80-85% capacity generate 3.7-3.9B additional revenue at 7.5+ margin = 28-30B additional gross profit, far outweighing the marginal MC increase.
+- **Marketing at 20% cap is optimal**: Q17 (1B) and Q18 (2.5B) got nearly identical demand. Marketing doesn't drive demand at price 101. Spend the minimum that works.
+- **Demand is volatile but averages 4.0-4.5B**: Q17=4.57B, Q18=4.54B, Q19=3.64B, Q20=4.21B. Average = 4.24B. At 85% capacity (4.46B), we produce slightly above average demand — acceptable because the buffer cost is small (0.22B excess × 93.52 MC = 20.6B cost vs 22.4B revenue = +1.8B net) while the upside of capturing demand spikes is large.
+- **Inventory is the enemy**: any unsold baskets cost 0.446 VND holding + 3% loss per quarter. Match production to demand.
+- **Breakeven at 85% capacity is 4.14B sales**: With average demand of 4.24B, we are above breakeven on average. In low-demand quarters (3.6B), we need to cut production to 70% to stay profitable.

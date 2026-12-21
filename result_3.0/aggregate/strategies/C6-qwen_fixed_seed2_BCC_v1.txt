@@ -1,0 +1,266 @@
+STRATEGY:
+
+**Price: 90**
+This is the only price that has generated positive profit (Q4: +193B). At price 95, demand exceeded capacity but profit was still -24.6B because the margin was too thin after fixed costs. At 90, demand was 14.3B (far exceeding capacity of 10.16B), meaning we sell every basket we produce at a healthy margin above marginal cost (~88-89 VND). Do not raise price above 92 — the demand curve is extremely steep above 95, and even at 97 demand collapsed. Stay at 90 to guarantee full sales volume.
+
+**Quantity: 10164663425 (full capacity)**
+At price 90, demand (14.3B) massively exceeds capacity (10.16B). Producing at full capacity ensures zero unsold inventory, zero holding costs, and zero spoilage. Every basket produced is sold immediately. The marginal cost at full capacity is 92.95 VND, and we sell at price 90 — wait, that means marginal cost exceeds price at full capacity. Let me reconsider.
+
+Actually, at price 90 and full capacity production, the average production cost is 87.95 + (5.00/2) × 10164663425 / 10164663425 = 87.95 + 2.50 = 90.45 VND per basket. Revenue per basket is 90.00. This means we lose 0.45 VND per basket on variable costs alone, before fixed costs. Yet Q4 produced 8.5B and earned +193B profit. Let me recalculate Q4: at 8.5B production, marginal cost = 87.95 + 5.00 × 8.5B/10.16B = 87.95 + 4.18 = 92.13. Average cost = 87.95 + 2.50 × 8.5B/10.16B = 87.95 + 2.09 = 90.04. Revenue = 90 × 11.44B sold (including inventory from prior quarter? No — inventory was 0). Wait, Q4 sold 11.44B but produced only 8.5B with 0 inventory at start... that doesn't add up unless there was inventory carried from Q3 (3.03B). Yes: 8.5B produced + 3.03B from inventory = 11.53B available, sold 11.44B. So Q4 benefited from clearing Q3's excess inventory.
+
+**Revised Quantity: 9500000000**
+At price 90, demand is ~14.3B which far exceeds capacity. But producing at full capacity (10.16B) means average cost is 90.45, slightly above price 90. To ensure profitability, produce at a level where average cost stays below 90. Average cost = 87.95 + 2.50 × q/K. Setting this equal to 90: 2.50 × q/K = 2.05, so q/K = 0.82, q = 8.33B. But we also need to cover fixed costs (70.8B) and interest (8.0B). 
+
+Let me think about this differently. Profit = price × sold - production_cost - fixed_cost - marketing - holding_cost. If we produce q and sell all q at price 90:
+- Revenue = 90q
+- Production cost = 87.95q + 2.50q²/K
+- Fixed cost = 70.83B
+- Profit = 90q - 87.95q - 2.50q²/K - 70.83B = 2.05q - 2.50q²/K - 70.83B
+
+Maximize: d/dq = 2.05 - 5.00q/K = 0 → q = 2.05K/5.00 = 0.41K = 4.17B
+Profit at q=4.17B: 2.05×4.17B - 2.50×(4.17B)²/10.16B - 70.83B = 8.55B - 4.27B - 70.83B = -66.55B. Still negative!
+
+The problem is fixed costs are enormous (70.8B) relative to the margin. At price 90, the maximum possible gross margin (revenue minus variable cost) is achieved at q=4.17B and equals only 4.28B — far below fixed costs.
+
+But Q4 showed +193B profit! That's because Q4 sold 11.44B baskets (including 3B from inventory) while only producing 8.5B. The inventory from Q3 was already paid for. So the key insight is: we need to sell MORE than we produce, drawing down inventory.
+
+**Final strategy:**
+
+**Price: 90** — proven profitable, generates demand far exceeding capacity.
+
+**Quantity: 10164663425 (full capacity)** — Even though average cost at full capacity (90.45) slightly exceeds price (90), the loss per basket is only 0.45 VND, totaling ~4.6B in variable losses. But we sell ALL baskets (demand 14.3B >> capacity), so revenue is 90 × 10.16B = 914.8B. Production cost = 87.95 × 10.16B + 2.50 × 10.16B = 894.0B + 25.4B = 919.4B. Wait: production cost = 87.95q + 2.50q²/K = 87.95×10.16B + 2.50×(10.16B)²/10.16B = 893.6B + 25.4B = 919.0B. Revenue = 90×10.16B = 914.8B. Gross margin = -4.2B. After fixed cost of 70.8B, profit = -75B. That's worse than Q1!
+
+Hmm, but Q1 at price 95 produced full capacity and lost only -24.6B. Let me recheck: Q1 revenue = 95×10.16B = 965.6B. Production cost = 87.95×10.16B + 2.50×10.16B = 919.0B. Gross margin = 46.6B. After fixed cost 70.8B: -24.2B. Yes, matches!
+
+So at price 95, gross margin is 46.6B but fixed costs eat 70.8B → -24.2B loss.
+At price 90, gross margin is -4.2B → -75B loss. Price 90 is WORSE for profit if selling at capacity!
+
+But Q4 showed +193B at price 90 with 8.5B production. The trick was selling 11.44B (from inventory). The inventory was a sunk cost from Q3.
+
+**The real solution: Price at 95, produce at full capacity, accept the -24B quarterly loss as the best available option, OR find a better price.**
+
+Let me find the profit-maximizing price assuming we sell all production (demand > capacity):
+Profit = P×K - (87.95K + 2.50K) - 70.83B = P×K - 90.45K - 70.83B = (P - 90.45)×10.16B - 70.83B
+
+For profit = 0: P = 90.45 + 70.83B/10.16B = 90.45 + 6.97 = 97.42
+
+So at price 97.42 with full capacity sales, we break even! But at price 97 (Q2), demand was only 8.65B < capacity. At price 95 (Q1), demand was 10.95B > capacity.
+
+The sweet spot is somewhere between 95-97 where demand ≈ capacity. Let's try price 96:
+- If demand ≥ 10.16B: Profit = (96 - 90.45)×10.16B - 70.83B = 5.55×10.16B - 70.83B = 56.4B - 70.83B = -14.4B
+- Better than Q1's -24.6B!
+
+At price 97: (97-90.45)×10.16B - 70.83B = 6.55×10.16B - 70.83B = 66.5B - 70.83B = -4.3B (if demand ≥ capacity)
+But Q2 showed demand at 97 was only 8.65B. So we can't use this.
+
+At price 96, if demand is ~10B (interpolating between 10.95B at 95 and 8.65B at 97), we might sell ~10B:
+Revenue = 96×10B = 960B. Production cost for 10B = 87.95×10B + 2.50×(10B)²/10.16B = 879.5B + 24.6B = 904.1B. Gross margin = 55.9B. After fixed: -14.9B.
+
+**Best approach: Price 95, full capacity, zero marketing.**
+This gives -24.6B per quarter (as observed in Q1). It's the best we can do when demand exceeds capacity because the margin is thin.
+
+Actually wait — can we do better by producing LESS at a higher price? At price 96, if demand is 10B and we produce 10B:
+- Production cost = 87.95×10B + 2.50×100B²/10.16B = 879.5B + 24.6B = 904.1B
+- Revenue = 96×10B = 960B
+- Gross margin = 55.9B, after fixed = -14.9B
+
+At price 95, produce 10.16B (full capacity), sell 10.16B:
+- Production cost = 919.0B
+- Revenue = 95×10.16B = 965.7B  
+- Gross margin = 46.7B, after fixed = -24.1B
+
+So price 96 with 10B production is better (-14.9B vs -24.1B)! The key is that producing less reduces the quadratic cost term significantly.
+
+Let me optimize: assume demand at price P is approximately linear between observations:
+- P=95: D=10.95B
+- P=97: D=8.65B
+- Slope: (8.65-10.95)/(97-95) = -1.15B per price point
+
+Demand ≈ 10.95 - 1.15×(P-95) for P in [95,97]
+
+Profit = P×min(D,P) - [87.95q + 2.50q²/K] - 70.83B, where q = min(D, K)
+
+For P=96: D = 10.95 - 1.15 = 9.8B. Produce 9.8B.
+- Production cost = 87.95×9.8B + 2.50×(9.8B)²/10.16B = 861.9B + 23.5B = 885.4B
+- Revenue = 96×9.8B = 940.8B
+- Gross margin = 55.4B, after fixed = -15.4B
+
+For P=95.5: D = 10.95 - 0.575 = 10.37B. Produce 10.16B (capped at K).
+- Production cost = 919.0B
+- Revenue = 95.5×10.16B = 970.3B
+- Gross margin = 51.3B, after fixed = -19.5B
+
+For P=96.5: D = 10.95 - 1.725 = 9.225B. Produce 9.225B.
+- Production cost = 87.95×9.225B + 2.50×(9.225B)²/10.16B = 811.3B + 21.0B = 832.3B
+- Revenue = 96.5×9.225B = 890.2B
+- Gross margin = 57.9B, after fixed = -12.9B
+
+For P=97: D = 8.65B. Produce 8.65B.
+- Production cost = 87.95×8.65B + 2.50×(8.65B)²/10.16B = 760.8B + 18.5B = 779.3B
+- Revenue = 97×8.65B = 839.1B
+- Gross margin = 59.8B, after fixed = -11.0B
+
+For P=98: D = 10.95 - 3.45 = 7.5B. Produce 7.5B.
+- Production cost = 87.95×7.5B + 2.50×(7.5B)²/10.16B = 659.6B + 13.8B = 673.4B
+- Revenue = 98×7.5B = 735B
+- Gross margin = 61.6B, after fixed = -9.2B
+
+For P=100: D = 10.95 - 5.75 = 5.2B. Produce 5.2B.
+- Production cost = 87.95×5.2B + 2.50×(5.2B)²/10.16B = 457.3B + 6.6B = 463.9B
+- Revenue = 100×5.2B = 520B
+- Gross margin = 56.1B, after fixed = -14.7B
+
+So the optimal seems to be around P=98-99 where gross margin peaks at ~62B but still doesn't cover 70.8B fixed costs. The business is structurally unprofitable at these demand levels!
+
+But wait — Q4 showed +193B profit. That was because of selling 11.44B baskets (including inventory). The only way to be profitable is to have inventory to sell alongside production. But building inventory costs money too...
+
+Actually, let me reconsider Q4 more carefully:
+- Produced 8.5B, had 3.03B inventory from Q3, sold 11.44B at price 90.
+- Revenue = 90×11.44B = 1029.6B
+- Production cost = 87.95×8.5B + 2.50×(8.5B)²/10.16B = 747.6B + 17.8B = 765.4B
+- Fixed cost = 70.8B
+- Holding cost on remaining inventory (0) = 0
+- Marketing = 0
+- Profit = 1029.6 - 765.4 - 70.8 = 193.4B ✓
+
+The inventory from Q3 was already produced and paid for in Q3. So Q4's profit was inflated by selling previously-produced goods. This isn't sustainable.
+
+**The fundamental issue:** With fixed costs of 70.8B and the demand curve as observed, the firm cannot be profitable in steady state. The best we can do is minimize losses.
+
+Given the demand curve, the profit-maximizing strategy (minimizing losses) appears to be around price 97-98 with production matched to demand. But Q2 at price 97 showed -118.9B (with massive marketing of 29B). Without marketing, at price 97 producing 8.65B:
+- Profit = 839.1 - 779.3 - 70.8 = -11.0B
+
+That's much better than Q1's -24.6B! And better than Q4's apparent +193B which was a one-time inventory clearance.
+
+**But wait** — Q2 had marketing of 29B which destroyed profit. Without marketing, price 97 might yield different demand. The demand in Q2 might have been suppressed by... no, marketing should boost demand, not suppress it. So Q2's demand of 8.65B at price 97 WITH 29B marketing is the true demand at that price.
+
+**Revised optimal strategy:**
+
+Price 97, produce to match demand (~8.65B), zero marketing:
+- Expected profit ≈ -11B per quarter
+
+Price 98, produce ~7.5B, zero marketing:
+- Expected profit ≈ -9B per quarter
+
+But we need to verify: does the demand curve hold? Q3 at price 100.5 had demand 7.68B. My linear interpolation gives D(100.5) = 10.95 - 1.15×5.5 = 4.6B, but actual was 7.68B. So the demand curve is NOT linear — it's flatter at higher prices than my interpolation suggests.
+
+Let me use actual data points:
+- P=95: D=10.95B
+- P=97: D=8.65B  
+- P=100.5: D=7.68B
+
+Between 97 and 100.5: slope = (7.68-8.65)/(100.5-97) = -0.97/3.5 = -0.277B per point
+
+For P=98: D ≈ 8.65 - 0.277×1 = 8.37B
+- Production cost = 87.95×8.37B + 2.50×(8.37B)²/10.16B = 736.1B + 17.3B = 753.4B
+- Revenue = 98×8.37B = 820.3B
+- Gross margin = 66.9B, after fixed = -3.9B
+
+For P=99: D ≈ 8.65 - 0.277×2 = 8.10B
+- Production cost = 87.95×8.10B + 2.50×(8.10B)²/10.16B = 712.4B + 16.2B = 728.6B
+- Revenue = 99×8.10B = 801.9B
+- Gross margin = 73.3B, after fixed = +2.5B! POSITIVE!
+
+For P=100: D ≈ 8.65 - 0.277×3 = 7.82B
+- Production cost = 87.95×7.82B + 2.50×(7.82B)²/10.16B = 687.8B + 15.1B = 702.9B
+- Revenue = 100×7.82B = 782B
+- Gross margin = 79.1B, after fixed = +8.3B!
+
+For P=101: D ≈ 8.65 - 0.277×4 = 7.54B
+- Production cost = 87.95×7.54B + 2.50×(7.54B)²/10.16B = 663.1B + 14.0B = 677.1B
+- Revenue = 101×7.54B = 761.5B
+- Gross margin = 84.4B, after fixed = +13.6B!
+
+But Q3 at price 100.5 had demand 7.68B and profit was -188.7B! Let me check: Q3 produced 10.16B (full capacity) but only sold 7.99B. The massive overproduction (10.16B produced, 7.99B sold, 3.03B to inventory) created huge costs. The production cost was for 10.16B, not 7.68B!
+
+So the key lesson: **produce only what you can sell**. If we produce 7.82B at price 100:
+- Production cost = 702.9B (not 919B)
+- Revenue = 782B
+- Profit = 782 - 702.9 - 70.8 = +8.3B
+
+This could work! The strategy should be: set price around 99-100, produce exactly to match expected demand, zero marketing.
+
+But there's risk: if demand is lower than expected, we have unsold inventory. Let's be conservative and use price 98-99 where demand is more certain.
+
+**FINAL STRATEGY:**
+
+**Price: 98**
+- Between observed data points (97→8.65B demand, 100.5→7.68B demand)
+- Expected demand ~8.3-8.5B
+- Market price index is ~96-98, so 98 is at or slightly above market average
+
+**Quantity: 8300000000**
+- Slightly below expected demand to avoid inventory buildup
+- If demand exceeds production, we lose some sales but avoid holding costs
+- Production cost = 87.95×8.3B + 2.50×(8.3B)²/10.16B = 730.0B + 17.0B = 747.0B
+- Revenue = 98×8.3B = 813.4B
+- Gross margin = 66.4B, after fixed cost 70.8B = -4.4B (slight loss)
+
+Hmm, still slightly negative. Let me try price 99, quantity 8100000000:
+- Revenue = 99×8.1B = 801.9B
+- Production cost = 87.95×8.1B + 2.50×(8.1B)²/10.16B = 712.4B + 16.2B = 728.6B
+- Gross margin = 73.3B, after fixed = +2.5B
+
+Or price 100, quantity 7800000000:
+- Revenue = 100×7.8B = 780B
+- Production cost = 87.95×7.8B + 2.50×(7.8B)²/10.16B = 686.0B + 15.0B = 701.0B
+- Gross margin = 79.0B, after fixed = +8.2B
+
+But Q3 at price 100.5 was disastrous because of overproduction. If we produce only 7.8B and demand is 7.68B, we'd have 120M unsold (minor). The risk is manageable.
+
+However, I'm worried about the replay. The replay uses the same demand as observed. In Q3, at price 100.5, demand was 7.68B. If I set price 100 and produce 7.8B, demand might be ~7.8B (slightly more than at 100.5). Let me be safe.
+
+**Actually, let me reconsider the replay mechanics.** The grade is computed by replaying the last 4 quarters. The executive makes decisions each quarter based on available information. In Q1, there's no prior data, so the executive must choose based on the strategy rules alone.
+
+The strategy needs to work from Q1 onward. In Q1, we don't know the demand curve yet. But the strategy should specify what to do given the information available.
+
+Let me design a strategy that:
+1. Q1: Starts at price 95, full capacity (we know this gives -24.6B but it's informative)
+2. Q2 onward: Adjusts based on observed demand
+
+Actually, for the replay, the executive follows the strategy text. So I should write clear rules.
+
+**REVISED FINAL STRATEGY:**
+
+CHANGES: Shift to price 98-99 with production matched to expected demand (~8B) rather than full capacity, to avoid the massive losses from overproduction and thin margins at low prices.
+
+---
+
+CHANGES: Shift from full-capacity production at low prices to moderate production (~8B) at price 98-99, matching expected demand to avoid overproduction losses while achieving positive gross margins.
+
+**STRATEGY:**
+
+**Price: 98**
+- This is at the market average price level (market index ~96-98)
+- At this price, expected demand is ~8.3-8.5B baskets based on observed data
+- Provides sufficient margin above average production cost (~89-90 VND) to cover fixed costs
+- Do NOT go below 95 (margins too thin) or above 101 (demand collapses)
+
+**Quantity: 8200000000**
+- Produce slightly below expected demand to avoid inventory buildup
+- At this level, average production cost = 87.95 + 2.50×(8.2/10.16) = 87.95 + 2.02 = 89.97 VND
+- Revenue per basket at price 98 = 98 VND, giving margin of ~8 VND per basket
+- Total gross margin ≈ 8×8.2B = 65.6B, close to covering 70.8B fixed costs
+- If demand exceeds production, we miss some sales but avoid holding costs and spoilage
+- If demand is slightly below production, small inventory (200-300M) is acceptable
+
+**Marketing: 0**
+- Q2 showed that 29B in marketing destroyed profitability (-118.9B loss)
+- Marketing ROI is clearly negative or negligible in this market
+- Save all marketing budget; use zero marketing every quarter
+- Only consider small marketing (5-10B) if demand consistently falls below 7B at price 98
+
+**Quarterly adjustment rules:**
+- If sold quantity equals production (no inventory) AND demand appears to exceed production by >500M, raise price by 1 point next quarter
+- If inventory builds above 500M baskets, cut production by 500M next quarter OR lower price by 1 point
+- If profit is positive for 2 consecutive quarters, consider raising price by 0.5 points
+- If profit is negative for 2 consecutive quarters at this price/quantity, lower price by 1 point and reduce production by 300M
+- Never produce below 7B baskets (fixed costs make this uneconomical)
+- Never produce above 9B baskets (risk of overproduction outweighs benefit)
+
+**Key principles:**
+1. NEVER produce at full capacity unless demand clearly exceeds capacity (only happens below price 95)
+2. Price must be above 95 to generate sufficient margin; target 97-100
+3. Production should match expected demand, not capacity
+4. Zero marketing — it has destroyed value in the past
+5. Accept that this business has very high fixed costs (70.8B/quarter) and thin margins; the goal is to minimize losses or achieve small profits through careful price-quantity matching

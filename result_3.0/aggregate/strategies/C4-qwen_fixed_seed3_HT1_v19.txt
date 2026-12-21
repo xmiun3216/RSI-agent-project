@@ -1,0 +1,25 @@
+STRATEGY:
+
+PRICE: Set price at 98 every quarter. This price has consistently generated demand in the 14.4B–19.9B range. Do not raise above 98 — testing showed demand drops below capacity at 100+, creating costly inventory. Do not lower below 98 — margin per basket shrinks without gaining meaningful extra demand since demand is already below capacity at 98.
+
+QUANTITY: Produce 18,000,000,000 baskets per quarter as the default. Rationale: Across Q9–Q28, demand at price 98 has averaged ~17.7B with extreme oscillation between ~14.4B and ~19.9B. The most recent 4 quarters (Q25-Q28) averaged 17.38B. Producing 18.0B captures most upside when demand spikes above 18B (which happens roughly every other quarter) while the inventory risk remains manageable because demand regularly exceeds 17B. The Q25 result proved 18B works well: demand was 19.59B, all 18B sold, zero inventory, profit 157B. The key danger is not 18B production in normal conditions — it is 18B production when demand drops below 16B, which the inventory drawdown rules below address.
+
+MARKETING: Set marketing to ZERO every quarter. Evidence across Q9–Q28 is conclusive: zero marketing consistently achieves demand equal to or higher than any marketing level tested. Every VND spent on marketing is a direct loss with no demand benefit. Never spend on marketing.
+
+INVENTORY MANAGEMENT: Target zero ending inventory. The key lesson from Q21 and Q23 is that overproduction creates devastating losses through holding costs, 3% inventory loss, and wasted production costs. With production at 18.0B and demand averaging ~17.7B, inventory should hover near zero in most quarters. If inventory exists at quarter start, it adds to available stock for sales but does NOT increase production — production is always based on the target below.
+
+QUARTER-BY-QUARTER RULES:
+1. Default: price=98, quantity=18000000000, marketing=0.
+2. If previous quarter's demand was below 16.0B: reduce production to 16,000,000,000 next quarter. This prevents inventory buildup in deep troughs.
+3. If previous quarter's demand was above 18.5B AND inventory is zero: increase production to 18,500,000,000 next quarter to capture upside.
+4. If inventory exceeds 1.0B at end of quarter: reduce production by 2,000,000,000 from the default (or from rule 2/3 value) next quarter to aggressively draw down inventory. This is the critical fix — Q23's 4.24B inventory cost 335B in losses.
+5. If inventory exceeds 2.5B at end of quarter: reduce production to 15,000,000,000 next quarter regardless of other rules, to force inventory drawdown.
+6. Never spend on marketing — it demonstrably does not increase demand and only reduces profit.
+7. Never raise price above 98 or lower below 98.
+
+KEY PRINCIPLES:
+- Underproduction costs less than overproduction. A missed sale costs ~12.77 VND in lost margin (98 - 85.23). An unsold basket costs 0.426 VND holding + 3% of 85.23 VND production cost = ~2.98 VND loss per quarter. But inventory compounds: if you produce 4B extra (as in Q23), that's 4B × 3.4 VND = ~13.6B loss per quarter, plus the production cost of 4B × 85.23 = 341B wasted. The Q23 loss of -335B proves this.
+- The demand pattern shows extreme oscillation between ~14.4B and ~19.9B with no structural trend. By producing 18.0B, we capture the high-demand quarters fully while accepting that low-demand quarters will trigger the inventory drawdown rules.
+- Fixed cost (118B) and interest (10.6B) are paid regardless. Every quarter of positive profit after these costs adds to equity. The goal is consistent positive profit, not maximum single-quarter profit.
+- The inventory drawdown rule (rule 4) is the most important safeguard: if inventory ever exceeds 1B, immediately cut production by 2B to prevent catastrophic buildup. This rule overrides the default and other rules.
+- Rule 2 threshold is set at 16.0B (not 17.5B) because demand oscillates widely and cutting production too aggressively after a single low quarter prevents us from capturing the inevitable high-demand recovery. The Q27 evidence showed that producing 14.5B when demand was 16.58B left 0.48B unmet demand — we should not be so conservative that we miss sales in moderate-demand quarters.

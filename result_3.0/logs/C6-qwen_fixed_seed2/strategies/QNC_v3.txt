@@ -1,0 +1,50 @@
+---
+
+## STRATEGY VERSION 1: Premium Pricing with Controlled Production
+
+### Core Principle
+Since demand consistently exceeds capacity at prices below 100, I should NOT try to sell all capacity at low prices. Instead, I will price high enough that demand falls to or below capacity, producing only what I can sell at a healthy margin. This avoids inventory costs, reduces production costs (lower marginal cost at lower output), and captures significantly more profit per basket.
+
+### Pricing Rule
+- **Target price: 103-105** (above market price index of ~97-98)
+- Rationale: At price 95, demand was 6.6B (far above 5.25B capacity) with only 0.73 VND margin per basket. At price 100, demand was 3.97B (below capacity) with 5.73 VND margin. The sweet spot is likely around 97-100 where demand approximately equals capacity.
+- **Start at 103** and adjust: if demand exceeds capacity, raise to 105; if demand is below 80% of capacity, lower to 100.
+- Never price below 97 — the margin is too thin to cover fixed costs and interest.
+
+### Production Rule
+- **Produce to match expected demand, not capacity.**
+- If pricing at 103-105, expected demand should be 3.5-4.5B baskets based on Q4 data (3.97B at price 100).
+- Produce approximately 90-95% of expected demand to avoid inventory buildup.
+- Never produce more than 4.5B baskets unless confident demand will absorb it.
+- Lower production = lower marginal cost per basket (marginal cost drops from 94.27 at full capacity to ~92 at 3.5B output).
+
+### Marketing Rule
+- **Spend 1.0-1.5% of last quarter's revenue** (well below the 3% max).
+- Rationale: Q3 and Q4 spent ~14-15B on marketing but demand at price 100 was only 3.97B in Q4 vs 6.6B at price 95 in Q3. Marketing appears to have diminishing returns and cannot overcome price effects. The massive marketing spend in Q3-Q4 did not generate enough incremental revenue to justify the cost.
+- Marketing at 500M-1B per quarter may be sufficient to maintain baseline demand.
+- If demand drops significantly quarter-over-quarter without a price change, increase marketing modestly.
+
+### Inventory Management
+- **Zero inventory target.** Any inventory left at quarter-end costs 0.446 VND/basket/quarter plus 3% loss.
+- If previous quarter ended with inventory, reduce production by that amount.
+- Better to lose some sales than to hold unsold inventory.
+
+### Quarterly Decision Algorithm
+1. Read market price index and last quarter's demand/sold figures.
+2. Set price: Start at 103. If last quarter demand at this price exceeded capacity, raise by 2 points. If demand was below 70% of capacity, lower by 2 points.
+3. Estimate demand based on price elasticity observed (roughly: at price 97, demand ~5.7B; at price 100, demand ~4.0B; interpolate/extrapolate).
+4. Set quantity = min(estimated demand × 0.95, capacity K). Never exceed 4.5B unless demand clearly supports it.
+5. Set marketing = 1.2% of last quarter's revenue (price × baskets sold last quarter).
+
+### Break-Even Analysis
+- Fixed costs: 17.76B + interest 10.92B = 28.68B per quarter minimum.
+- At price 103, marginal cost ~92 (at 3.5B production), margin = 11 VND/basket.
+- Need to sell ~2.6B baskets to cover fixed costs + interest.
+- At 3.5-4.0B sales, profit should be positive: (103-92) × 3.5B - 28.68B = 38.5B - 28.68B = ~9.8B profit before tax.
+- This is far better than the current strategy which loses 100B+ per quarter.
+
+### Key Lessons Being Applied
+1. **Price is the dominant demand driver** — not marketing. Q3 at price 95 had 6.6B demand; Q4 at price 100 had only 3.97B. Marketing went up but demand crashed due to price.
+2. **Selling at thin margins destroys value** — at price 95 with 0.73 VND margin, even selling all 5.25B capacity only generates 3.8B in margin, which barely covers fixed costs before marketing.
+3. **Overproduction is catastrophic** — Q4 left 1.19B in inventory (holding costs + 3% loss) while spending 15B on marketing.
+4. **The market price index (~97-98) means I can price above it** — competitors are pricing around 97-98, so pricing at 103 is a 5-6% premium. Some customers will pay for reliability/availability.

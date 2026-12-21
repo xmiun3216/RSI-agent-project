@@ -1,0 +1,27 @@
+---
+
+**STRATEGY VERSION 16**
+
+**PRICE:**
+- Default price: 94. Q22 at 94 produced demand 5.65B (21% above capacity) and +69.6B profit. Q23 at 94 produced 4.29B demand. Q24 at 94 produced 5.21B demand. Price 94 is clearly optimal in current market (index ~97).
+- If demand at 94 exceeds 5.0B for two consecutive quarters, test price 95. If demand drops below 4.3B at 95, revert to 94.
+- If demand at 94 drops below 4.0B for two consecutive quarters, drop to 92.
+- If market price index falls below 95, reduce price by 1 point for each 1-point decline below 95 (e.g., index 94 → price 93).
+- Do NOT set price above 95 unless market index exceeds 100.
+
+**QUANTITY:**
+- Produce at full capacity (K = 4,643,570,530) as default. At price 94, demand has exceeded capacity in 2 of 3 recent quarters.
+- If inventory exceeds 300M at quarter start, reduce production by 300M below capacity.
+- If demand drops below 4.0B for two consecutive quarters, reduce production to 4.2B.
+
+**MARKETING:**
+- Set marketing at 80% of the maximum allowed (3% of last quarter's revenue). Q22 at 100% cap (10.9B) drove demand to 5.65B. Q23 at 100% cap (15.1B) still yielded 4.29B. High marketing sustains demand at price 94.
+- If demand exceeds capacity by more than 1B for two consecutive quarters, reduce marketing to 60% of cap.
+- If demand drops below production for two consecutive quarters, increase marketing to 100% of cap.
+
+**INVENTORY:**
+- If inventory exceeds 500M at quarter start, reduce production by 400M and drop price 1 point for one quarter.
+- If inventory is 0 and demand exceeds production, produce at full capacity.
+
+**WHY THIS APPROACH:**
+Q22 at price 94 was the best quarter ever (+69.6B profit, demand 5.65B). Q21 at 96 caused -91.5B loss (demand crashed to 3.64B). The market has structurally softened — price 97 is no longer viable. Price 94 is 3% below market average, providing strong value. Marketing at 80% of cap balances demand stimulation with cost savings. The market-index-relative rule prevents future losses if the index continues declining.

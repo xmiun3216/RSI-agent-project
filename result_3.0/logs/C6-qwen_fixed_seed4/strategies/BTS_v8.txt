@@ -1,0 +1,51 @@
+---
+
+**STRATEGY (Version 7)**
+
+**Price:**
+Set price at 98 as the default. This is the optimal balance between demand generation and per-basket margin based on observed data:
+- At 97: demand ranges 7.0B-8.9B (high volume, thin margin)
+- At 99: demand ranges 5.7B-6.0B (low volume, better margin but inventory risk)
+- At 98: expected demand ~7.0-7.5B, which aligns well with reduced production
+
+Price adjustment rules:
+- If inventory = 0 AND demand > production: raise price by 1 (max 100).
+- If inventory > 0 AND inventory < 1B: lower price by 1 (min 96).
+- If inventory ≥ 1B: lower price by 2 immediately (min 96).
+- Absolute ceiling: 100. Absolute floor: 96.
+
+**Quantity:**
+Produce 6,500,000,000 baskets per quarter (89% of capacity K=7,305,596,075). This is the critical change from previous versions.
+
+Rationale: In Q10-Q12, the firm produced 7.3B every quarter but demand at price 97-99 ranged from 5.7B to 7.6B. This created 2.0-2.5B inventory each quarter, incurring:
+- Holding cost: ~1.0-1.1B VND per quarter (0.452 × 2.3B)
+- Spoilage: 3% × 2.3B = ~69M baskets lost per quarter
+- Production cost on unsold baskets: ~93 VND × 2.3B = ~214B VND wasted
+
+By producing 6.5B instead of 7.3B:
+- Marginal cost savings: 0.8B baskets × ~93 VND = ~74B VND per quarter
+- Eliminates inventory holding costs and spoilage entirely
+- At price 98 with demand ~7.0B, the 6.5B production + any small carryover inventory will sell completely
+
+The lower production also reduces marginal cost per basket: at q=6.5B, marginal cost is 90.36 + 5.00 × 6.5/7.3 = 94.81 VND vs 95.36 at full capacity.
+
+**Marketing:**
+Spend 5,000,000,000 VND per quarter. This level has been sufficient to support demand. There is no evidence that higher marketing improves demand proportionally, and Q1-Q4 showed that 19-22B marketing destroyed profits without meaningful demand gains.
+
+**Quarterly Decision Rules (in priority order):**
+
+1. **Inventory emergency rule:** If ending inventory > 1B baskets, cut price by 2 points immediately (floor 96). The cost of holding inventory is compounding: 0.452 VND/basket/quarter holding + 3% spoilage. Act decisively.
+
+2. **Price adjustment rule:** If inventory = 0 AND demand > production: raise price by 1 (max 100). If inventory > 0 AND inventory < 1B: lower price by 1 (min 96). If inventory ≥ 1B: apply emergency rule above.
+
+3. **Marketing rule:** Default 5B. If demand < 6B for two consecutive quarters at price ≤ 98, increase to 7B as a test. Never exceed 10B.
+
+4. **Production rule:** Maintain 6.5B production regardless of inventory level. Do NOT increase production to full capacity even if demand exceeds 6.5B — the inventory costs from overproduction have consistently destroyed more value than the additional sales generate. Only exception: if inventory = 0 AND demand > 7B for two consecutive quarters, consider increasing to 7.0B as a test.
+
+**Key Principles:**
+- The single biggest lesson from Q10-Q12 is that overproduction creates inventory that bleeds cash through holding costs, spoilage, and wasted production costs. Producing 6.5B instead of 7.3B saves ~74B VND per quarter in avoided costs.
+- At price 98 with 6.5B production: revenue ~637B, production cost ~616B (6.5B × 94.81), gross margin ~21B, minus 37.6B fixed costs minus 5B marketing = ~-21.6B loss. This is still negative, but far better than the -144B and -26B losses from Q10-Q11.
+- The path to profitability requires BOTH right-sizing production AND finding the right price. If 98 doesn't work, the next test should be 97 with 6.5B production.
+- Interest (16.2B) and tax (20% of positive profit after interest) are taken from equity regardless. They cannot be avoided but are manageable when the firm is profitable.
+- Do NOT chase volume with price cuts below 96. Do NOT chase margin with prices above 100.
+- The firm should aim for zero inventory every quarter. Any inventory is a sign of overproduction or mispricing.

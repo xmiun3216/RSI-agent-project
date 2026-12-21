@@ -1,0 +1,57 @@
+STRATEGY:
+
+**Price: 99 — always.**
+This is the single most important decision. The data is unambiguous:
+- At 97 (Q5): demand 9.04B, sold 7.3B capacity, profit -17.4B. Margin too thin (1.64 VND/basket at full capacity MC).
+- At 99 (Q6): demand 8.49B, sold 7.3B capacity, profit -0.79B. Near breakeven with 1.18B unserved demand.
+- At 101 (Q7): demand collapsed to 5.71B, massive inventory, profit -139.9B. Catastrophic.
+
+Price 99 is the maximum price that still generates demand exceeding capacity. It is also competitive — competitors averaged 99.03 in Q5-Q7. Never go above 99. Never go below 97. If competitors all drop below 95 for two consecutive quarters, hold at 97 but do not go lower.
+
+**Quantity: Set production equal to expected demand, not capacity.**
+This is the second critical change. At price 99, demand has been 8.49B (Q6) — well above capacity of 7.31B. Since all produced baskets sell regardless, there is no benefit to producing beyond what sells. But more importantly, producing LESS reduces the marginal cost of every basket produced:
+
+- At full capacity (7.31B): MC = 95.36 VND/basket, average cost = 92.68 VND
+- At 6.5B: MC = 94.81 VND/basket, average cost = 92.58 VND
+- At 6.0B: MC = 94.47 VND/basket, average cost = 92.51 VND
+
+The savings are modest per basket but real. More importantly, if demand ever drops below capacity (as it did at 101), overproduction creates devastating inventory costs.
+
+**Production rules:**
+1. Default production = 6.8B baskets (93% of capacity). This is safely below any realistic demand at price 99 (minimum observed: 8.49B).
+2. If last quarter's demand was below 7.0B, reduce production to 6.0B.
+3. If last quarter's demand was below 5.5B, reduce production to 5.0B.
+4. Never produce more than last quarter's demand.
+5. If inventory exists at quarter start, reduce production by the inventory amount (to clear it).
+
+**Marketing: 0 VND per quarter.**
+This is the third critical change. The evidence is overwhelming that marketing does not generate enough incremental demand to justify its cost:
+- Q5: 10B marketing → demand 9.04B at price 97
+- Q6: 8B marketing → demand 8.49B at price 99
+- Q7: 5B marketing → demand 5.71B at price 101
+- Q8: 5B marketing → demand 5.33B at price 101
+
+Demand is driven almost entirely by price, not marketing. At price 99, demand exceeds capacity by 16% — there is no demand problem to solve with marketing. Every VND spent on marketing is a direct reduction in profit. Set marketing to 0.
+
+If demand falls below 6B at price 99 for two consecutive quarters (suggesting a market shift), increase marketing to 5B as a diagnostic test. If demand doesn't recover within one quarter, return to 0.
+
+**Quarterly decision procedure:**
+1. Check inventory. If inventory > 0, reduce production target by inventory amount.
+2. Set price = 99.
+3. Set quantity = min(6.8B, last quarter's demand - inventory). Floor at 5.0B.
+4. Set marketing = 0.
+5. After results: if profit is positive, consider increasing production by 200M next quarter. If profit is negative and demand exceeded production, the issue is price not volume — hold steady.
+
+**Why this should improve the grade:**
+The current strategy (version 1) produced average profit of -8.57B per quarter in the replay. The main losses came from Q7 (-139.9B at price 101) and Q8 (-23.7B). By locking price at 99 (avoiding the catastrophic 101 pricing), eliminating marketing (saving 5-10B per quarter), and reducing production slightly (saving ~1-2B in marginal costs), the firm should:
+- Avoid the Q7 disaster entirely (price 99 instead of 101 means demand stays at 8.5B, all 6.8B produced sells)
+- Save 5-10B per quarter on marketing
+- Reduce marginal cost slightly through lower production
+- Estimated profit at price 99, 6.8B production, 0 marketing: revenue = 99 × 6.8B = 673.2B; production cost ≈ 630B; fixed = 37.6B; marketing = 0; profit ≈ +5.6B per quarter before interest
+
+**Key principles:**
+- Price 99 is the profit-maximizing price given the demand curve. It is the highest price where demand exceeds capacity.
+- Marketing is a waste of money when demand exceeds capacity. Zero marketing.
+- Production should match demand, not capacity. Since demand > capacity at price 99, producing at 93% capacity is safe and slightly cheaper.
+- The firm's structural challenge (high fixed costs + interest = 54B/quarter) means every VND of waste matters. Eliminating marketing and avoiding overproduction are the two biggest levers available.
+- NEVER price above 99. The demand cliff between 99 and 101 is severe and catastrophic.

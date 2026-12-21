@@ -1,0 +1,20 @@
+STRATEGY:
+
+PRICE: Set price at 97. This is the empirically validated optimal price. Over Q18-Q20 at price 97, demand was remarkably stable (2.89B-2.96B) and generated the best profits of the entire simulation (10.7B, 17.3B, 7.3B). The margin at price 97 is approximately 3.7 VND/basket at typical production levels, which is the highest sustainable margin that maintains demand near 2.9B. Do NOT drop to 95 — the lower price sacrifices ~1.7 VND/basket in margin for only ~100-200M extra baskets, which is a net loss. Do NOT raise to 98 unless demand exceeds 3.0B for two consecutive quarters.
+
+QUANTITY: Produce last quarter's demand plus 100 million baskets. Rationale: across Q17-Q20, actual sales consistently exceeded reported demand by 50-100M (Q17: +80M, Q18: +222M, Q19: +48M, Q20: +67M). This suggests the demand figure is slightly conservative or that inventory carryover helps. Adding 100M captures this upside while keeping inventory risk minimal. If this quarter's demand exceeds production by more than 200M, add 200M next quarter instead. If demand drops below production by more than 150M, reduce next quarter's production to exactly last quarter's demand (no buffer). Never produce below 2.7B or above capacity K.
+
+MARKETING: Spend 0 VND on marketing. Demand at price 97 has been consistently strong (2.89B-2.96B) without any marketing spend. Marketing only makes sense if demand drops below 2.6B for two consecutive quarters at price 97.
+
+INVENTORY MANAGEMENT: Target end-of-quarter inventory at zero or very low. The demand-plus-100M rule should naturally keep inventory minimal since we're producing close to what we sell. If inventory exceeds 150M at quarter-end, reduce next quarter's production by the full inventory amount plus 150M to clear stock.
+
+PROFIT TARGET: At price 97, production ~2.95B, sales ~2.95B: revenue ~286B, production cost ~267B (88.39*2.95B + 2.5*2.95B²/K), gross margin ~19B, minus fixed cost 11.07B = ~8B operating profit. This is the target range. The key driver is maintaining price at 97 and production near 2.9-3.0B.
+
+ADAPTIVE RULES:
+- If demand at price 97 exceeds 3.05B (near capacity): raise price to 98 next quarter and produce at capacity.
+- If demand at price 97 is below 2.70B for two consecutive quarters: lower price to 96 next quarter.
+- If market price index drops below 94: reduce price to 95 and produce to match demand.
+- If market price index rises above 98: raise price to 98 and produce to match demand.
+- If profit is negative for two consecutive quarters: cut production to 2.7B and price to 96.
+- Never let inventory exceed 200M. If it does, cut next quarter's production by 300M below demand-matched level to clear stock rapidly.
+- If demand exceeds production by 200M+ for two consecutive quarters: increase the production buffer to 200M above demand and consider price 98.

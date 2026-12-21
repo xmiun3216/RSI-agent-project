@@ -1,0 +1,99 @@
+**STRATEGY**
+
+**Core Principle: Match production to demand, price slightly below market to maximize volume, and avoid inventory at all costs.**
+
+**Evidence from Q9-Q12:**
+- Q9: price 98, produced 7.3B, demand 6.53B, sold 6.66B → profit -65.4B (overproduction)
+- Q10: price 98, produced 6.7B, demand 6.78B, sold 7.09B → profit +34.3B (good match)
+- Q11: price 98, produced 7.3B, demand 5.91B, sold 6.12B → profit -118.7B (disaster)
+- Q12: price 98, produced 6.5B, demand 6.31B, sold 6.45B → profit -10.2B (still losing)
+
+**Critical Finding: Demand has collapsed from 7.5-7.8B (Q5-Q8) to 5.9-6.8B (Q9-Q12).**
+
+The market has changed. At price 98 with market index ~98.3, we're only 0.3 below market. This small gap is insufficient to drive demand above 6.5B. Full capacity production (7.3B) now creates 0.8-1.4B inventory per quarter, which costs holding fees and 3% loss per quarter.
+
+**Price: Set at 97**
+
+Rationale:
+- At price 98 with market ~98.3: gap = 0.3, demand = 5.9-6.8B (avg 6.4B)
+- At price 97 with market ~98.3: gap = 1.3, demand should be 7.0-7.5B (similar to Q6/Q8 when gap was 1.3-0.9)
+- Lower price increases demand, allowing us to sell more and spread fixed costs (37.6B) over more baskets
+- At price 97 with 7.0B sold: revenue = 679B, production cost at 7.0B = 90.36×7.0 + 2.5×7.0²/7.3 = 632.5 + 16.8 = 649.3B, profit = 679 - 649.3 - 37.6 - 2 = -9.9B (still negative but better than -118B)
+- At price 97 with 7.3B sold: revenue = 708.1B, profit = 708.1 - 677.9 - 37.6 - 2 = -9.4B
+
+Wait — even at price 97 with full capacity sold, we're barely breakeven. The problem is fixed costs (37.6B) + interest (16.2B) = 53.8B/quarter overhead.
+
+**Alternative: Price 96 to maximize demand**
+
+At price 96 with market ~98.3: gap = 2.3, demand should be 7.5-8.0B (very high)
+- At price 96 with 7.3B sold: revenue = 698.8B, profit = 698.8 - 677.9 - 37.6 - 2 = -18.7B (worse!)
+
+Lower price reduces margin per basket. At price 98, margin is 98 - 95.36 = 2.64 VND/basket at full capacity. At price 97, margin is 1.64 VND/basket. At price 96, margin is 0.64 VND/basket.
+
+**The real insight: we need to produce LESS to reduce costs and match demand.**
+
+At price 98, producing 6.0B:
+- Production cost: 90.36×6.0 + 2.5×6.0²/7.3 = 542.2 + 12.3 = 554.5B
+- If demand is 6.4B and we have 6.0B, we sell 6.0B
+- Revenue: 98×6.0 = 588B
+- Profit: 588 - 554.5 - 37.6 - 2 = -6.1B
+
+At price 98, producing 6.5B:
+- Production cost: 90.36×6.5 + 2.5×6.5²/7.3 = 587.3 + 14.4 = 601.7B
+- If demand is 6.4B, we sell 6.4B (have 6.5B, sell 6.4B, inventory 0.1B)
+- Revenue: 98×6.4 = 627.2B
+- Profit: 627.2 - 601.7 - 37.6 - 2 - 0.05 = -14.2B
+
+The problem: at price 98 with current demand (6.0-6.8B), we CANNOT make positive profit. Fixed costs are too high.
+
+**The only path to profit is to RAISE PRICE to increase margin, even if demand drops.**
+
+At price 99 with demand 6.0B:
+- Produce 6.0B: cost = 90.36×6.0 + 2.5×6.0²/7.3 = 554.5B
+- Revenue: 99×6.0 = 594B
+- Profit: 594 - 554.5 - 37.6 - 2 = -0.1B (breakeven!)
+
+At price 99 with demand 6.2B:
+- Produce 6.2B: cost = 90.36×6.2 + 2.5×6.2²/7.3 = 560.2 + 13.2 = 573.4B
+- Revenue: 99×6.2 = 613.8B
+- Profit: 613.8 - 573.4 - 37.6 - 2 = +0.8B (small profit!)
+
+At price 100 with demand 6.0B (Q7 evidence):
+- Produce 6.0B: cost = 554.5B
+- Revenue: 100×6.0 = 600B
+- Profit: 600 - 554.5 - 37.6 - 2 = +5.9B (profitable!)
+
+**But Q7 at price 100 lost -105.8B because we produced 7.3B and only sold 6.03B, creating 1.3B inventory.**
+
+The lesson: at price 100, produce ONLY what you can sell (6.0B), not full capacity.
+
+**FINAL STRATEGY:**
+
+**Price: 99**
+- Higher margin per basket (99 - 95.36 = 3.64 VND at full capacity, or 99 - 90.36 = 8.64 VND at low production)
+- Demand at 99 should be ~6.0-6.5B (between Q7's 6.03B at price 100 and Q9-Q12's 6.4B at price 98)
+- At price 99 with 6.2B sold: profit ≈ +1B (small but positive)
+
+**Quantity: Produce 6,200,000,000 baskets**
+- Match expected demand at price 99 (~6.0-6.5B)
+- Avoid inventory buildup
+- Production cost at 6.2B: 573.4B
+- If demand is 6.2B, we sell 6.2B with zero inventory
+
+**Marketing: 2,000,000,000 VND**
+- Proven optimal level
+- Higher marketing destroys profit
+
+**CONTINGENCY RULES:**
+1. If Q13 demand at price 99 is ≥6.5B: continue price 99, produce 6.5B next quarter.
+2. If Q13 demand at price 99 is <6.0B: lower price to 98, produce 6.0B next quarter.
+3. If inventory exceeds 300M at quarter end: reduce next quarter's production by inventory amount.
+4. NEVER produce more than 6.5B unless demand consistently exceeds 6.5B.
+5. NEVER price above 100.
+6. NEVER exceed 3B marketing.
+
+**Why this should work:**
+- Q9-Q12 losses were caused by overproduction (7.3B) when demand was only 6.0-6.8B
+- Price 99 with 6.2B production matches demand and avoids inventory
+- Higher price (99 vs 98) provides better margin to cover fixed costs
+- Expected profit: +1B to +6B per quarter (vs -65B to -118B in Q9-Q11)

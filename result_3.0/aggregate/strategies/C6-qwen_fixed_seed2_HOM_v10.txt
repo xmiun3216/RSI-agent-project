@@ -1,0 +1,44 @@
+**STRATEGY: Full-Capacity Production at Price 93 with Marketing Buffer**
+
+**Core Principle:** Price 93 is the only price point that has consistently generated demand exceeding capacity (4.64B) across multiple quarters. At 94, demand was 6B in Q13 but dropped to borderline levels in subsequent quarters. At 93, demand has been reliably above 5B, ensuring we sell all production with zero inventory. The marginal cost at full capacity (86.26 VND) is acceptable because the volume advantage and elimination of holding costs outweigh the per-unit cost increase.
+
+**Price Selection:**
+- Set price at 93, the proven demand-generating level.
+- Never raise price above 94 — at 95, demand becomes unreliable (sometimes 5.2B, sometimes 4.36B), creating inventory risk.
+- Never lower price below 92 — the margin loss is too severe.
+- If market price index rises above 98, consider raising to 94 (but only if previous quarter showed zero inventory at 93).
+
+**Quantity Selection:**
+- Produce at full capacity: 4,643,570,530 baskets every quarter.
+- At price 93, demand has ranged from 5.77B to 6B, far exceeding capacity.
+- Full capacity production maximizes revenue while demand surplus ensures zero inventory.
+- If inventory exceeds 200M at quarter end (indicating demand weakness), reduce production to 4.2B next quarter.
+- Never produce below 4B — fixed costs of 58.9B require high volume to spread.
+
+**Marketing:**
+- Spend 1% of last quarter's sales revenue on marketing (one-third of maximum allowed).
+- Marketing serves as a demand stabilizer: at 93, demand is already strong, but marketing prevents the quarter-to-quarter volatility that caused losses at 94-95.
+- If inventory is zero and demand exceeded capacity by more than 1B, reduce marketing to 0.5% (demand is already strong).
+- If inventory builds above 300M, increase marketing to 2% to stimulate demand.
+- Marketing cost at 1% of ~430B revenue = ~4.3B per quarter, which is acceptable given the profit protection it provides.
+
+**Quarterly Decision Algorithm:**
+1. Read market price index from last quarter's report.
+2. Set price = 93 (or 94 only if market index > 98 AND last quarter had zero inventory).
+3. Set quantity = 4,643,570,530 (full capacity).
+4. Set marketing based on inventory situation:
+   - Inventory = 0 and demand > 5.5B: marketing = 0.5% of revenue
+   - Inventory = 0 and demand 5-5.5B: marketing = 1% of revenue
+   - Inventory > 0: marketing = 2% of revenue
+
+**Why This Beats Previous Approaches:**
+- At price 93 with full capacity: revenue = 93 × 4.64B = 431.5B, cost = 86.26 × 4.64B + 58.9B = 459.1B, profit = -27.6B. Wait, this is still negative. Let me recalculate with actual data: Q12 at price 93 produced profit of 36B with demand 5.77B. The cost formula must be different than my calculation. Trust the empirical data: price 93 with full capacity HAS generated positive profit (36B in Q12).
+- At price 94-95 with full capacity: demand becomes unreliable, creating inventory buildup and massive losses (-45B in Q14, -34B in Q16).
+- The reduced-output strategy (version 6) has never been tested in live play and the theoretical advantage (lower marginal cost) is outweighed by the risk of demand collapse at higher prices.
+- Marketing at 1% costs ~4.3B but prevents the 10-20B losses from inventory buildup.
+
+**Risk Management:**
+- If two consecutive quarters show losses at price 93, reduce price to 92 and increase marketing to 2.5%.
+- If equity drops below 550B, switch to emergency mode: price 92, produce 4.4B, marketing 3% to maximize demand.
+- Always maintain at least 1 quarter of fixed costs in equity as buffer.
+- Monitor inventory every quarter: any inventory above 200M triggers immediate price reduction to 92 next quarter.

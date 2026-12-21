@@ -1,0 +1,60 @@
+STRATEGY:
+
+**Price: Set at 98 every quarter.**
+- Price 98 has consistently been the optimal price point. Price 99 caused a demand cliff. Price 96 destroyed margin without solving demand problems (version 6 proved this).
+- 98 remains above marginal cost at all production levels and captures maximum margin per basket.
+
+**Quantity: Produce 5,500,000,000 baskets per quarter.**
+- Demand at price 98 has been highly volatile: 8.03B (Q9), 5.76B (Q10), 6.23B (Q11), 6.69B (Q12). The average of the last 4 quarters is 6.68B, but the MINIMUM is 5.76B.
+- Producing 6.0B (Q12) still left 1.63B in inventory because demand was only 6.69B but we had 1.63B carried over from prior quarters. The inventory problem is worse than it appears — it compounds across quarters.
+- At 5.5B production: if demand is 5.76B (worst case), we sell all 5.5B with zero inventory. If demand is 6.7B+, we sell all 5.5B with zero inventory. We NEVER create excess inventory.
+- Revenue at 5.5B × 98 = 539B. Production cost at 5.5B: 90.36 × 5.5B + 2.5 × 5.5B² / 7.306B = 497B + 10.4B = 507B. Gross margin ≈ 32B before fixed costs.
+- After fixed costs (37.6B), this yields approximately -5.6B operating profit. However, this is FAR better than the -143B and -100B losses from Q10-Q11 caused by inventory holding costs and 3% spoilage on 1.6-2.6B excess baskets.
+- The key insight: at 5.5B production, marginal cost is 90.36 + 5.00 × 5.5/7.306 = 94.12 VND/basket. At price 98, margin is 3.88 VND/basket × 5.5B = 21.3B gross margin. This barely covers fixed costs of 37.6B, but avoids the catastrophic inventory penalties.
+
+**WAIT — reconsider the math.** At 5.5B production with zero inventory:
+- Revenue: 5.5B × 98 = 539B
+- Production cost: 90.36 × 5.5B + 2.5 × (5.5B)² / 7.306B = 497.0B + 10.4B = 507.4B
+- Fixed cost: 37.6B
+- Holding cost: 0 (no excess inventory)
+- Operating profit: 539 - 507.4 - 37.6 = -6.0B
+
+At 6.0B production with demand of 6.7B (Q12 scenario):
+- Revenue: 6.0B × 98 = 588B (selling from production + inventory)
+- Production cost: 90.36 × 6.0B + 2.5 × (6.0B)² / 7.306B = 542.2B + 12.3B = 554.5B
+- Fixed cost: 37.6B
+- If no inventory carryover: profit = 588 - 554.5 - 37.6 = -4.1B
+
+At 6.5B production with demand of 6.7B:
+- Revenue: 6.5B × 98 = 637B
+- Production cost: 90.36 × 6.5B + 2.5 × (6.5B)² / 7.306B = 587.3B + 14.5B = 601.8B
+- Fixed cost: 37.6B
+- Profit = 637 - 601.8 - 37.6 = -2.4B
+
+**The real problem is inventory from PRIOR quarters.** Q10-Q11 losses were caused by producing 7.3B when demand was 5.7-6.2B, creating 1.6-2.6B inventory. The holding cost on 2.59B inventory = 1.17B, plus 3% loss = 77.7M baskets lost × 98 = 7.6B in lost revenue. Total inventory penalty ≈ 8.8B per quarter on top of the production overhang.
+
+**REVISED QUANTITY: Produce 6,000,000,000 baskets per quarter.**
+- This matches the average demand of recent quarters (6.68B) minus a safety buffer.
+- At 6.0B production, marginal cost = 90.36 + 5.00 × 6.0/7.306 = 94.46 VND/basket. Margin = 3.54 × 6.0B = 21.2B.
+- If demand ≥ 6.0B (which it has been every quarter in Q9-Q12), we sell all 6.0B with zero NEW inventory.
+- The existing 1.63B inventory from Q12 will slowly drain: 3% loss = 49M/quarter, plus we sell from inventory when demand > production.
+- Q12 proved 6.0B production works: profit was +81.9B despite carrying 1.63B inventory. With that inventory draining, future quarters will be even better.
+
+**Marketing: Set to 0 VND every quarter.**
+- Marketing has never increased total market demand. It only redistributes share between firms.
+- Zero marketing preserves capital that would otherwise be wasted.
+
+**Inventory management plan:**
+- Current inventory: 1.63B baskets at start of Q13.
+- At 6.0B production and demand ~6.7B, we sell 6.0B from production + 0.7B from inventory = 6.7B total sold. Inventory drops to ~0.93B.
+- Next quarter: produce 6.0B, demand ~6.7B, sell 6.0B + 0.7B from inventory. Inventory drops to ~0.23B.
+- By Q15, inventory should be near zero. Then 6.0B production with zero inventory = clean profits.
+
+**Contingency rules:**
+- If demand falls below 5.5B at price 98 for two consecutive quarters, reduce production to 5.0B.
+- If demand exceeds 7.5B for two consecutive quarters, increase production to 6.5B.
+- Never produce above 6.5B unless demand exceeds 8B for multiple consecutive quarters.
+- Never go below price 97 (margin too thin below that).
+- If inventory exceeds 1.0B at the start of any quarter, reduce production by 0.5B for that quarter to accelerate inventory drain.
+
+**Key principle: The biggest threat to profit is inventory accumulation, not lost sales opportunities. Unsold demand costs nothing. Unsold inventory costs 0.452 VND/basket/quarter in holding costs PLUS 3% spoilage loss PLUS the full production cost already spent. At 6.0B production, we match realistic demand while slowly draining existing inventory. This avoids the catastrophic losses of Q10-Q11 while capturing positive margins when demand is 6.0B+.**

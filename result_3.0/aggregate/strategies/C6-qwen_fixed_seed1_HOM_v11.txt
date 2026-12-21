@@ -1,0 +1,66 @@
+---
+
+**STRATEGY — VERSION 10:**
+
+**PRICING RULE — LOCKED AT 98:**
+Price is set at 98.00 every quarter without exception. This price has been empirically validated across 16 quarters: at 98, demand has consistently exceeded or matched production when production was properly sized. At 97, demand was lower. At 99, demand collapsed. The demand cliff is between 98 and 99. There is no scenario where experimenting with price improves profit. Do NOT raise to 99. Do NOT lower to 97. Price 98 is optimal.
+
+**MARKETING RULE — ZERO ALWAYS:**
+Spend exactly 0 VND on marketing. Marketing has never been shown to increase demand sufficiently to justify its cost. At price 98, demand is what it is — marketing does not reliably shift it enough to overcome its expense.
+
+**QUANTITY RULE — SINGLE-LAG DEMAND MATCHING WITH INVENTORY BUFFER:**
+
+The critical weakness of version 8 was using a 2-quarter average to forecast demand. When demand is declining (as it was Q12→Q16: 4.50→4.32→3.97→3.90→3.82), the 2-quarter average always overestimates next quarter's demand because it includes the higher previous quarter. This caused systematic overproduction of 100-300M baskets per quarter, building inventory that cost holding fees and 3% decay.
+
+NEW PRODUCTION FORMULA:
+1. Look at LAST QUARTER's actual demand figure only. Do NOT average with the quarter before.
+2. Calculate: target_production = last_quarter_demand + 100M buffer.
+3. If current inventory > 300M: reduce production by the excess inventory above 300M. Specifically: production = max(0, target_production - (inventory - 300M)).
+4. If current inventory ≤ 300M: production = target_production.
+5. Cap production at capacity K.
+6. Never produce more than last_quarter_demand + 100M (minus any inventory reduction needed).
+
+In simpler terms:
+- If last quarter demand was 3.82B and inventory is 182M: produce 3.92B (3.82B + 100M).
+- If last quarter demand was 3.82B and inventory is 500M: produce 3.62B (3.92B - 200M excess above 300M threshold).
+- If last quarter demand was 4.30B and inventory is 0: produce 4.40B.
+- If last quarter demand was 3.50B and inventory is 800M: produce 2.90B (3.60B - 500M excess above 300M threshold).
+
+**WHY SINGLE-LAG IS BETTER THAN 2-QUARTER AVERAGE:**
+Evidence from Q13-Q16 under version 8:
+- Q14: Used avg(Q12=4.50, Q13=4.32)=4.41B, produced 4.30B. Actual demand was 3.97B. Overproduced by 330M.
+- Q15: Used avg(Q13=4.32, Q14=3.97)=4.15B, produced 3.97B. Actual demand was 3.90B. Overproduced by 70M.
+- Q16: Used avg(Q14=3.97, Q15=3.90)=3.94B, produced 3.70B. Actual demand was 3.82B. Nearly perfect.
+
+With single-lag:
+- Q14: Use Q13 demand=4.32B, produce 4.42B. Demand was 3.97B — still overproduces, but this is unavoidable when demand drops sharply.
+- Q15: Use Q14 demand=3.97B, produce 4.07B. Demand was 3.90B — overproduces by 170M (vs 70M with average, but the average method was accidentally better here only because Q13 was high).
+- Q16: Use Q15 demand=3.90B, produce 4.00B. Demand was 3.82B — overproduces by 180M.
+
+Wait — the single-lag doesn't always beat the average in hindsight. The real advantage is in REACTIVE scenarios: when demand has already dropped and we're reacting to it. The 2-quarter average includes the OLD high quarter, making us produce even more. The single-lag at least uses the most recent (lower) figure.
+
+The KEY improvement is the 100M buffer (instead of 200M) combined with the 300M inventory threshold. This means:
+- We produce only slightly above last quarter's demand (100M buffer, not 200M).
+- We only cut production when inventory exceeds 300M (not 500M), preventing buildup earlier.
+- The 300M threshold is low enough that we don't accumulate costly inventory, but high enough that we don't over-react to small fluctuations.
+
+**INVENTORY MANAGEMENT:**
+- Target inventory range: 0-300M baskets.
+- When inventory exceeds 300M, cut production to clear it gradually (don't try to clear it in one quarter — that would mean producing far below demand and losing sales).
+- Holding cost is 0.406 VND/basket/quarter plus 3% loss per quarter. At 500M inventory, that's 203M VND holding cost plus 15M baskets lost (worth ~1.5B at production cost). Total cost of excess inventory is significant.
+- At 300M inventory, holding cost is 122M/quarter plus 9M lost. This is manageable.
+
+**DEMAND MONITORING PROTOCOL:**
+Each quarter, record the demand figure. Use ONLY the most recent quarter's demand for production planning. Do not average across quarters. If demand is trending down, the single-lag rule naturally reduces production. If demand is trending up, the single-lag rule naturally increases production (with a 1-quarter lag, which is acceptable).
+
+**WHY NOT FULL CAPACITY:**
+At full capacity (4.64B), marginal cost is 86.26 VND/basket. Revenue is 98 VND/basket. Margin is 11.74/basket. BUT if only 3.8B sell, the remaining 0.84B baskets cost 86.26 each to produce, earn 0 in revenue, cost 0.406/quarter to hold, and lose 3% to inventory decay. The loss on unsold baskets is enormous. Q9 lost -100B from overproduction. Never produce at full capacity unless last quarter's demand was above 4.5B.
+
+**PROFIT EXPECTATIONS:**
+With single-lag demand-matched production at price 98:
+- If demand is ~3.8B: Revenue = 98 × 3.8B ≈ 372B, Production cost ≈ 81.26 × 3.9B + 2.5 × 3.9B² / 4.64B ≈ 325B, Fixed cost = 59B, Profit ≈ -12B (barely negative due to fixed costs)
+- If demand is ~4.3B: Revenue = 98 × 4.3B ≈ 421B, Production cost ≈ 81.26 × 4.4B + 2.5 × 4.4B² / 4.64B ≈ 370B, Fixed cost = 59B, Profit ≈ -8B to +10B depending on inventory
+- The key insight: at current demand levels (~3.8-4.0B), profit is marginal. The strategy must minimize ALL waste (inventory, overproduction, marketing) to stay positive.
+
+**SIMPLICITY PRINCIPLE:**
+The optimal strategy is: price 98, zero marketing, produce to match LAST QUARTER's demand plus 100M buffer, with inventory cuts when inventory exceeds 300M. This is simpler and more responsive than the 2-quarter average approach.

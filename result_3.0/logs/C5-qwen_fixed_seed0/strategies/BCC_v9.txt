@@ -1,0 +1,54 @@
+**STRATEGY FOR THE EXECUTIVE**
+
+**Price:**
+Set price at 97. Rationale:
+- At price 98, demand has been below capacity in 3 of 4 quarters (Q9: 9.99B, Q10: 9.70B, Q11: 9.74B, Q12: 8.72B vs capacity 10.16B). This means we are producing baskets we cannot sell, incurring holding costs and 3% inventory loss.
+- At price 97 (tested in Q5–Q8), demand consistently exceeded capacity (9.28B–11.77B). This ensures all produced baskets sell immediately with zero inventory.
+- The 1-point price reduction costs ~10B in revenue per quarter (97 × 10.16B vs 98 × 10.16B), but eliminates inventory holding costs and the 3% quarterly inventory loss, which together can cost 5–10B per quarter when inventory builds.
+- More critically, at price 97 with 90% capacity production (9.15B), demand will exceed production, so we sell every basket at full price with no waste.
+- Range: 96–97. If demand at 97 drops below 9B, lower to 96. If demand exceeds 10B, consider raising to 98.
+
+**Quantity:**
+Produce at 90% capacity (9,148,197,083 baskets). Rationale:
+- At full capacity (10.16B) with price 98, we have accumulated 1.31B in inventory by Q12, incurring holding costs (0.44 VND/basket/quarter) and losing 3% of inventory each quarter. This is a pure cost drain.
+- At 90% capacity (9.15B) with price 97, demand (historically 9.3B–11.8B) will exceed production, ensuring all baskets sell immediately.
+- Production cost at 9.15B: marginal cost is 87.95 + 5.00 × 9.15B/10.16B = 92.45 VND/basket. Total production cost: 92.45 × 9.15B ≈ 846B VND.
+- Revenue at price 97 × 9.15B ≈ 888B VND. Gross margin: 888B - 846B = 42B VND.
+- Fixed costs: 71B VND. Marketing: 0 VND. Net: 42B - 71B = -29B VND.
+- Wait — this is still negative. Let me recalculate more carefully.
+- Actually, at 90% capacity, the average production cost per basket is lower. The cost function is 87.95 × q + 2.50 × q²/K. At q = 9.15B: cost = 87.95 × 9.15B + 2.50 × (9.15B)²/10.16B = 804.7B + 20.5B = 825.2B VND.
+- Revenue: 97 × 9.15B = 887.6B VND. Gross margin: 887.6B - 825.2B = 62.4B VND.
+- Fixed costs: 70.8B VND. Net before interest: 62.4B - 70.8B = -8.4B VND.
+- This is much better than the -110B loss in Q12 at full capacity with inventory buildup.
+- If demand exceeds 9.15B (which it historically does at price 97), we sell all 9.15B with zero inventory cost.
+- If demand drops below 9B for two consecutive quarters, reduce to 85% capacity.
+
+**Marketing:**
+Spend 0 VND per quarter. Rationale:
+- Marketing has been empirically proven to be a pure cost drain with zero demand-boosting effect. Q9 spent 29.6B on marketing and demand was LOWER than at zero marketing in Q10–Q12.
+- Q10, Q11, Q12 spent 0 on marketing. Q11 achieved +13.5B profit — the only positive quarter in this cycle.
+- Competitors spend heavily (HT1: 20B, QNC: 7–12B) yet our zero-marketing approach outperformed them.
+- Every VND spent on marketing is a VND lost from profit. Zero marketing is the optimal strategy.
+- If the simulation requires a minimum marketing spend, spend the minimum allowed (likely 0).
+
+**Quarter-by-quarter adjustment rules:**
+1. If profit is positive for two consecutive quarters at price 97 with 90% capacity, raise price to 98 and maintain 90% capacity.
+2. If demand drops below 8.5B at price 97, lower price to 96 next quarter.
+3. If demand exceeds 10B at price 97, raise production to 95% capacity next quarter.
+4. Never spend on marketing regardless of profit/loss situation.
+5. Never price below 95. Never price above 99.
+6. If inventory builds above 500M baskets, reduce production to 85% capacity next quarter.
+
+**What to avoid:**
+- Do not produce at full capacity unless demand has exceeded capacity for two consecutive quarters. Inventory buildup is a silent profit killer.
+- Do not spend any amount on marketing. This is the most critical rule.
+- Do not price below 95. Lower prices destroy margins without generating enough volume to compensate.
+- Do not chase competitors' prices downward. Focus on our own margin optimization.
+- Do not interpret negative profit as a signal to increase production or marketing. The solution is right-sizing production to match demand and eliminating all marketing costs.
+
+**Key economic reality:**
+- Fixed costs (70.8B) + interest (8B) = 78.8B overhead per quarter regardless of operations.
+- At 90% capacity (9.15B) and price 97: revenue ≈ 888B, production cost ≈ 825B, fixed ≈ 71B, marketing ≈ 0B. Total cost ≈ 896B. This is slightly negative (-8B).
+- At 90% capacity and price 98: revenue ≈ 897B, production cost ≈ 825B, fixed ≈ 71B. Total cost ≈ 896B. This is roughly breakeven (+1B).
+- The path to positive profit requires: (a) price at 98 with 90% capacity and zero marketing, or (b) demand growing enough that we can price higher, or (c) reducing fixed costs through scale.
+- For now, produce at 90% capacity with price 97 and zero marketing to avoid inventory losses and position for profit when market conditions improve.

@@ -1,0 +1,29 @@
+---
+
+**STRATEGY VERSION 1**
+
+**Pricing rule:**
+Set price at 95. This is the lowest price at which demand has been observed to exceed capacity (Q1: demand 6.31B at price 95). At this price, every basket produced is sold, maximizing revenue per unit of production. Do not raise price above 95 unless demand falls below capacity for two consecutive quarters at 95. Do not lower price below 95 unless demand at 95 falls below capacity.
+
+**Quantity rule:**
+Produce at full capacity (K = 4,643,570,530 baskets) every quarter. Since demand at price 95 exceeds capacity, there is no benefit to producing less. Unsold inventory is a major cost drain (holding costs + 3% loss per quarter), so never produce more than you can sell. At price 95 with full capacity sold, this is guaranteed.
+
+**Marketing rule:**
+Spend 2% of last quarter's sales revenue on marketing (well within the 3% cap). At price 95 with full capacity sold, last quarter's revenue is approximately 95 × 4,643,570,530 ≈ 441B VND, so marketing budget ≈ 8.8B VND per quarter. Marketing should help sustain or increase demand at price 95, ensuring we continue to sell all output. If demand drops below capacity despite marketing, reduce marketing to 0 and reassess.
+
+**Inventory management:**
+If inventory is positive at the start of a quarter (which should not happen at price 95 with full capacity production), reduce production to match expected demand plus current inventory minus 3% loss. Target zero inventory at all times.
+
+**Monitoring and adjustment triggers:**
+- If demand at price 95 falls below capacity (i.e., we cannot sell all 4.64B baskets), reduce price by 2 points next quarter.
+- If demand at price 95 exceeds capacity by more than 30% (demand > 6B), consider raising price to 97 to capture additional margin while still selling all output.
+- If marketing spending does not appear to increase demand (demand stays same or drops), reduce marketing to 0.
+- Never let inventory exceed 500M baskets. If it does, cut production to clear it.
+
+**Key economic logic:**
+- Fixed costs are 58.9B/quarter regardless of production.
+- At full capacity, production cost ≈ 389B (81.26 × 4.64B + 5/2 × 4.64B²/4.64B).
+- Revenue at price 95 × 4.64B sold ≈ 441B.
+- Gross margin ≈ 52B, which partially offsets fixed costs.
+- The goal is to maximize (price - marginal cost) × quantity sold. Since we're capacity-constrained at price 95, we want the highest price where demand still exceeds capacity. Price 95 is proven to work; we test 97 cautiously.
+- Marketing is a tool to ensure demand stays above capacity. If it doesn't help, we stop spending it.

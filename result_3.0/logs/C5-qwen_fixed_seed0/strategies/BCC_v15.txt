@@ -1,0 +1,56 @@
+**STRATEGY FOR THE EXECUTIVE**
+
+**Price:**
+Set price at 98. Rationale:
+- Price 98 has been tested extensively and represents the optimal balance between margin capture and demand generation.
+- The market price index has remained stable at 98.06-98.19, confirming 98 is at or very near market equilibrium.
+- Lower prices (96-97) destroy per-unit margin without sufficient volume gain. Higher prices (99-100) risk demand collapse.
+- Range: 97-99. If demand drops below 8.0B for two consecutive quarters, lower to 97. If demand exceeds 10.5B, consider raising to 99.
+- Never go below 97. Never go above 99.
+
+**Quantity:**
+Produce exactly last quarter's observed demand, capped at 90% of capacity (9,148,197,083 baskets). Rationale:
+- The fundamental problem causing catastrophic losses (Q18: -17B, Q20: -155B) is producing significantly more than demand. When demand drops from 10B to 8.3B (Q20), producing at full capacity creates 1.8B+ unsold baskets with devastating holding costs and 3% inventory loss.
+- By producing exactly last quarter's demand (capped at 90% capacity), we align production with the most recent demand signal. This adapts dynamically:
+  - If last quarter demand was 10.0B → produce 9.15B (capped at 90%). We sell from inventory + production, capturing upside.
+  - If last quarter demand was 8.5B → produce 8.5B. We avoid overproduction entirely.
+  - If last quarter demand was 9.5B → produce 9.15B (capped at 90%). Slight underproduction, inventory draws down.
+- This rule prevents the Q20 disaster: Q19 demand was 10.03B, but Q20 demand crashed to 8.33B. Under this rule, we would have produced 9.15B (capped from 10.03B) instead of 10.16B, avoiding 1.8B of excess inventory.
+- The 90% cap ensures we never produce more than 9.15B regardless of demand signals, providing a hard safety ceiling.
+- Production cost at 9.15B: marginal cost ≈ 92.45 VND/basket. Total production cost: ~846B VND.
+- Production cost at 8.5B: marginal cost ≈ 92.13 VND/basket. Total production cost: ~783B VND.
+- Revenue at 9.15B sold × 98: 897B VND. At 8.5B sold × 98: 833B VND.
+- Fixed costs: 71B VND per quarter regardless.
+- The key insight: it is far better to underproduce by 0.5B baskets (losing ~49B in potential revenue) than to overproduce by 1.5B baskets (losing ~150B+ in holding costs, inventory loss, and wasted production).
+
+**Marketing:**
+Spend 0 VND per quarter. Rationale:
+- Marketing has been tested at multiple levels (0B, 1B, 15B, 29.6B) with zero evidence of demand-boosting value.
+- Every VND spent on marketing is a direct reduction in profit with no measurable return.
+- Zero marketing is the only rational choice. Do not spend even 1B as a "token" amount.
+- If the simulation requires minimum marketing spend, spend the absolute minimum allowed, but the rules show 0 is permitted.
+
+**Quarter-by-quarter adjustment rules:**
+1. Each quarter, look at last quarter's demand figure. Produce that exact amount, but never exceed 9,148,197,083 (90% capacity) and never go below 7,000,000,000 (floor to avoid fixed-cost-only losses).
+2. If inventory at quarter-end exceeds 1.0B baskets, reduce next quarter's production by an additional 500M below the demand-tracking figure (to draw down inventory faster).
+3. If profit is negative for two consecutive quarters AND demand is below 8.5B, lower price to 97 to stimulate demand.
+4. If demand exceeds 10.0B for two consecutive quarters, raise the 90% cap to 95% capacity (9,656,430,254 baskets) for one quarter to test if higher production is safe.
+5. Never spend any money on marketing regardless of profit/loss situation.
+6. Never reduce price below 97. Never increase price above 99.
+
+**What to avoid:**
+- Do not produce at full capacity. The Q20 disaster (-155B profit) proves that overproduction relative to demand creates catastrophic losses. The 90% cap is a hard ceiling.
+- Do not produce based on a fixed percentage of capacity. Demand is volatile (ranging from 8.3B to 10.0B in recent quarters), and fixed production levels cannot adapt. Always track last quarter's demand.
+- Do not spend any money on marketing. This is pure waste.
+- Do not price below 97. Lower prices reduce per-unit margin without sufficient volume gain.
+- Do not chase competitors' production levels or marketing spend. Focus on our own demand-matching optimization.
+- Do not interpret a single high-demand quarter as a permanent surge. Q19 showed 10.03B demand, but Q20 crashed to 8.33B. Always use the most recent demand as the production guide, not the best recent quarter.
+
+**Key economic reality:**
+- Fixed costs (71B) + interest (8B) = 79B overhead per quarter regardless of operations.
+- At 90% capacity (9.15B) and price 98: revenue ≈ 897B, production cost ≈ 846B, fixed ≈ 71B. Gross margin ≈ -20B before interest. This is slightly negative but manageable.
+- At 85% capacity (8.64B) and price 98: revenue ≈ 847B, production cost ≈ 797B, fixed ≈ 71B. Gross margin ≈ -21B. Similar.
+- The path to positive profit requires demand to exceed production level so that inventory is drawn down (selling more than we produce generates extra revenue from existing stock without additional production cost).
+- The demand-tracking rule maximizes the chance of this: by producing at or below recent demand, we ensure that when demand is stable or growing, we sell from inventory and capture the margin on those sales.
+- When demand crashes (like Q20), the rule prevents us from adding to the inventory problem.
+- The asymmetry of losses is critical: overproduction by 1B baskets costs ~92B in wasted production + ~0.44B in holding + ~3B in inventory loss = ~95B total penalty. Underproduction by 1B baskets costs only ~5.55B in lost margin (98 - 92.45). Always err on the side of underproduction.

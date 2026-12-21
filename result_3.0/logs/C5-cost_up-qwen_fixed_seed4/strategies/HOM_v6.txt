@@ -1,0 +1,33 @@
+---
+
+STRATEGY:
+
+**Price: 99.50**
+
+At price 99, demand has consistently exceeded capacity (4.71B–4.92B vs 4.64B capacity). Since I cannot sell more than capacity allows, every basket sold earns maximum margin. Raising price to 99.50 adds ~0.50 VND per basket in margin (~2.3B extra revenue per quarter at full capacity) while demand should remain above capacity. The Q8 test at 99.50 showed demand of 4.39B, but that quarter had competitors at lower prices (HT1 at 97.5, SCJ at 95). If competitors are at similar or higher prices, 99.50 should still fill capacity. If demand drops below 4.2B at 99.50, revert to 99.0 next quarter.
+
+**Quantity: 4643570530 (full capacity)**
+
+Capacity is the binding constraint. Demand has exceeded capacity in 3 of 4 observed quarters at price 99. Producing less wastes the fixed cost coverage. Even if demand dips slightly below capacity in one quarter, the inventory holding cost (0.406/basket) is trivial compared to the lost margin from underproduction. Always produce at full capacity.
+
+**Marketing: 5,000,000,000 VND**
+
+This is the critical change. Analysis shows marketing is NOT the primary driver keeping demand above capacity at price 99. Evidence:
+- Q5: marketing 10.8B → demand 4.71B (barely above capacity)
+- Q6: marketing 10B → demand 4.92B (well above capacity)
+- Q7: marketing 12B → demand 4.76B (above capacity)
+
+Higher marketing did NOT produce higher demand. The demand variation is driven by competitor pricing and market conditions, not my marketing spend. Since demand already exceeds capacity at price 99, marketing dollars are pure cost with no marginal benefit. Reducing from 12B to 5B saves 7B per quarter — that is 7B directly added to profit.
+
+If demand drops below 4.4B for two consecutive quarters at 99.50 with 5B marketing, increase marketing to 8B as a diagnostic step. If demand recovers with 8B, then marketing matters and I should use 10B. If demand doesn't recover even with 8B, the issue is price or market conditions, not marketing.
+
+**Quarterly adjustment rules:**
+1. If demand < 4.2B at price 99.50: lower price to 98.50 next quarter, keep marketing at 5B.
+2. If demand > 4.64B at price 99.50: consider testing 100.0 next quarter.
+3. If profit is negative for two consecutive quarters: lower price to 98.0 and increase marketing to 8B.
+4. Never let inventory exceed 500M baskets — if it does, reduce production to 4.4B next quarter.
+5. Monitor competitor prices: if major competitors (HT1, BCC, BTS) are all below 97, consider lowering to 98.0.
+
+**Why this should beat version 0:**
+
+Version 0 averaged ~11.6B profit per quarter over Q5-Q8, but Q8 was -18B. The losses came from: (a) high marketing spend (12B) that didn't improve demand, and (b) price 99.50 combined with competitor price cuts. By reducing marketing to 5B, I save 7B per quarter regardless of demand outcome. At full capacity with ~4.6B baskets sold at price 99.50, revenue is ~460B, production cost is ~380B, fixed cost is ~59B, marketing is 5B, leaving ~16B before interest/tax. This is better than version 0's average because the marketing savings are guaranteed while the demand risk is minimal (demand has been above capacity in 3/4 quarters).

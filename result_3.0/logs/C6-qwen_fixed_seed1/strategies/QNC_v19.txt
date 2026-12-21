@@ -1,0 +1,81 @@
+**STRATEGY VERSION 19**
+
+**Pricing Rule:**
+- Set price at 101. Proven optimal across all quarters.
+- Never price above 102 or below 99.
+
+**Marketing Rule:**
+- Set marketing to 0 VND. Zero marketing confirmed optimal.
+
+**Production Rule:**
+
+- Step 1: Compute 2-quarter weighted average:
+  avg2 = 0.60 × demand_Q-1 + 0.40 × demand_Q-2
+
+- Step 2: Apply momentum filter:
+  If demand_Q-1 < 0.90 × demand_Q-2, multiply avg2 by 0.95.
+  If demand_Q-1 > 1.10 × demand_Q-2, multiply avg2 by 1.03.
+
+- Step 3: Apply demand acceleration cap (NEW):
+  If demand_Q-1 > 1.15 × demand_Q-2 (demand surged >15%), cap production at 1.10 × demand_Q-1. This prevents overproduction when chasing a demand spike that may not sustain. In Q27, demand surged from 3.59B to 4.67B (+30%), and we produced 4.67B based on that spike — but actual demand was only 4.30B, causing a -3.8B loss. With this cap: 1.10 × 4.67 = 5.14B... that's too high. Let me reconsider.
+
+Actually, the Q27 problem was different. At Q27's decision point, we saw Q25=3.59B and Q26=4.67B. avg2 = 0.60×4.67 + 0.40×3.59 = 4.24B × 0.97 = 4.11B. But we produced 4.67B — far above the formula target. The executive overrode the formula because of the demand surge. The fix is to NEVER override the formula upward.
+
+**Revised Step 3: Hard rule — never produce above avg2 × 0.97 regardless of demand surge signals. The formula already accounts for recent demand through the weighted average. If demand surges, the 60% weight on the recent quarter captures most of it. Do not add extra production beyond the formula.**
+
+- Step 4: Apply 3-quarter weighted average ceiling:
+  avg3 = 0.50 × demand_Q-1 + 0.30 × demand_Q-2 + 0.20 × demand_Q-3
+  base_target = min(avg2_after_filters, avg3)
+
+- Step 5: Apply safety margin:
+  final_target = base_target × 0.97
+
+- Step 6: Hard limits:
+  Cap: never produce above 4.2B unless last 3 quarters ALL had demand above 4.3B.
+  Floor: never produce below 2.5B unless clearing inventory above 1B.
+
+- Step 7: Inventory adjustment:
+  If inventory at quarter start exceeds 150M, reduce production by the full inventory amount.
+  If inventory under 150M, produce at target level.
+
+**Why this fixes Q27:**
+- At Q27 decision: Q25=3.59B, Q26=4.67B. avg2 = 0.60×4.67 + 0.40×3.59 = 4.24B.
+- Momentum filter: 4.67 > 1.10×3.59 = 3.95, so multiply by 1.03: 4.24×1.03 = 4.37B.
+- 3-qtr ceiling: need Q24=3.50B. avg3 = 0.50×4.67 + 0.30×3.59 + 0.20×3.50 = 4.07B.
+- min(4.37, 4.07) = 4.07B × 0.97 = 3.95B.
+- Inventory was 0 (from Q26). Produce 3.95B.
+- Actual Q27 demand was 4.30B. We'd produce 3.95B, sell 3.95B, miss 350M demand.
+- But we'd avoid the -3.8B loss from producing 4.67B. Profit at 3.95B: revenue 3.95×101=399B, cost ~89.27×3.95+2.5×3.95²/5.246=352.6+7.4=360B, fixed 17.8B. Profit ~21B. Much better than -3.8B.
+
+Wait — but the actual Q27 production was 4.67B, not from the formula. The formula would have given ~3.95B. So the issue was the executive overriding the formula. The fix is simply: ALWAYS follow the formula, never override upward.
+
+**Key addition to strategy text: NEVER produce above the formula target. The formula is calibrated. Overrides have caused losses (Q27: produced 4.67B vs formula ~3.95B, lost 3.8B).**
+
+**Quarter-by-quarter logic:**
+1. Check inventory and last 3 quarters' demand.
+2. Compute avg2 = 0.60×Q-1 + 0.40×Q-2.
+3. Momentum filter: if Q-1 < 0.90×Q-2, ×0.95. If Q-1 > 1.10×Q-2, ×1.03.
+4. 3-qtr ceiling: avg3 = 0.50×Q-1 + 0.30×Q-2 + 0.20×Q-3. Take min(avg2_filtered, avg3).
+5. ×0.97 safety margin.
+6. Hard cap 4.2B (unless last 3 all >4.3B), floor 2.5B.
+7. If inventory >150M, subtract full inventory from target.
+8. NEVER produce above this final target. No overrides.
+
+**Key numbers:**
+- Fixed cost: 17.8B/quarter. Interest: 10.9B/quarter. Combined: 28.7B.
+- Marginal cost at 3.6B: ~92.7 VND/basket. Margin at price 101: ~8.3 VND.
+- At 3.6B sold: gross margin ~30B, minus 28.7B fixed = ~1.3B.
+- At 4.0B sold: gross margin ~33B, minus 28.7B fixed = ~4.5B.
+- Actual profits higher due to inventory dynamics. Trust the formula.
+
+**What went wrong:**
+- Q27: Overrode formula, produced 4.67B chasing demand spike. Demand was 4.30B. Lost 3.8B.
+- Q24: Produced 4.05B, demand crashed to 3.50B. Lost 20.6B.
+- Q10: Chased demand spike, produced full capacity, lost 70.6B.
+
+**What went right:**
+- Q25: Conservative 3.50B production, profit 39.4B.
+- Q26: 3.60B production, demand 4.67B, profit 51.2B (missed demand but still highly profitable).
+- Q28: 4.47B production, demand 4.53B, profit 41.9B.
+
+**The path forward:** Follow the formula exactly. Never override upward. The formula with momentum filter, 3-qtr ceiling, and 97% margin has produced strong results when followed. Overrides have caused the worst losses. Price 101, zero marketing, trust the formula.

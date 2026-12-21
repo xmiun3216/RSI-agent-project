@@ -1,0 +1,42 @@
+---
+
+STRATEGY:
+
+**Price:** Set price at 100 every quarter. Never exceed 100. Never go below 98. The Q9 test at price 101 collapsed demand from ~5.9B to ~5.0B (a 15% drop from a 1% price increase), confirming demand is extremely elastic above 100. Price 100 is the proven sweet spot: it yields a 5–7 VND margin per basket depending on production level, and has generated profits of +50.4B (Q10) and +141.4B (Q12). The conditional price 101 rule from version 4 is removed—Q9 proved it destroys more volume than the extra 1 VND per basket can compensate for.
+
+**Quantity:** Produce at 90% of capacity (approximately 6,575,000,000 baskets). This is the key improvement over version 4's 85% target.
+
+**Why 90% instead of 85%:** Across Q9–Q12, demand at price 100 ranged from 5.4B to 6.9B, averaging ~6.1B. At 85% capacity (6.21B), we barely match average demand and frequently leave demand unserved (Q10 had 1.23B unmet demand). At 90% capacity (6.575B), we capture nearly all demand in most quarters while keeping marginal cost at 90.36 + 5.00 × 0.90 = 94.86 VND, yielding a 5.14 VND margin at price 100. The extra 365M baskets produced compared to 85% adds ~1.9B in gross margin (365M × 5.14), which more than covers the slightly lower per-basket margin on the base production.
+
+**Inventory-based production cap (critical safety rule):** Regardless of the 90% target, NEVER produce more than (current demand estimate + 500M) baskets if ending inventory from last quarter exceeds 500M. This prevents the Q11 disaster where producing 7.31B against 5.4B demand created 1.5B in inventory and a -136.6B loss. Specifically:
+- If ending inventory = 0: produce 90% capacity (6.575B).
+- If ending inventory is 1–500M: produce 85% capacity (6.21B) to gradually clear inventory.
+- If ending inventory > 500M: produce min(6.575B, estimated demand + 500M - inventory). In practice, cut to 70% capacity (5.11B) or lower until inventory drops below 500M.
+
+**Why not 100% capacity:** At full capacity (7.31B), marginal cost rises to 95.36, leaving only 4.64 VND margin. Q11 proved that full capacity production is catastrophic when demand dips to 5.4B—the resulting 1.9B inventory creates massive holding costs (0.452 × 1.9B = 859M) plus 3% loss (57M baskets lost = 5.7B in value). The 90% target with the inventory cap provides a safety buffer: even if demand drops to 5.5B, we produce 6.575B and end with ~1.075B inventory, which is manageable. But if inventory was already >500M entering the quarter, the cap prevents compounding the problem.
+
+**Marketing:** Set marketing to 0. All profitable quarters had zero marketing. Q4 showed 20.8B in marketing at price 95 still produced a -46.7B loss. Marketing has never demonstrated positive ROI at our scale. Save every VND. If demand falls below 4.5B at price 100 for two consecutive quarters with zero inventory, test 2B VND marketing—but do not exceed 3B without clear evidence of incremental demand exceeding the marketing cost.
+
+**Inventory management:** Target zero ending inventory. Holding costs (0.452 VND/basket/quarter) plus 3% loss per quarter make inventory expensive. At 90% production (6.575B) and typical demand of 5.4–6.9B:
+- High demand quarter (6.5B+): inventory near zero or slightly positive. Good.
+- Low demand quarter (5.4B): inventory ~1.2B. Concerning—next quarter must cut production.
+- The inventory cap rule above handles this automatically.
+
+**Quarterly decision rules:**
+1. If ending inventory = 0 and demand > 6.0B at price 100: produce 90% capacity (6.575B), price 100.
+2. If ending inventory = 0 and demand ≤ 6.0B: produce 85% capacity (6.21B), price 100.
+3. If ending inventory is 1–500M: produce 85% capacity (6.21B), price 100.
+4. If ending inventory > 500M: produce 70% capacity (5.11B) or less, price 100. Do not produce above estimated demand + 500M.
+5. If demand falls below 4.5B at price 100: consider price 99 (not lower) and test 2B marketing.
+6. If demand exceeds 7.0B at price 100 for two consecutive quarters: increase production to 95% capacity.
+7. Never produce above 95% capacity. Never price above 100. Never price below 98.
+
+**Why this works better than version 4:** Version 4's 85% target (6.21B) was calibrated when demand was observed at 5.9–6.8B. But Q10 showed demand can spike to 6.9B, and Q12 showed demand of 6.66B even when we only produced 4.0B. By raising to 90% (6.575B), we capture more of this demand—especially in strong quarters—adding ~1.9B in gross margin. The inventory cap prevents the catastrophic overproduction that version 4's rules allowed (Q11 produced 7.31B because the "if demand exceeds 7.0B for two consecutive quarters" rule was triggered by Q10's 6.9B demand, but Q11 demand dropped to 5.4B). The new rules are more conservative: they never allow production above 95% capacity, and they actively cut production when inventory builds. This should improve average quarterly profit by capturing more upside in strong demand quarters while avoiding the downside risk that caused Q11's -136.6B loss.
+
+**Key lessons embedded in this strategy:**
+- Price 100 is optimal. Price 101 destroys 15% of demand for 1% more revenue per basket—net loss.
+- Full capacity production is dangerous. The Q11 disaster (-136.6B) proved that producing 7.31B against 5.4B demand creates inventory costs that dwarf any margin gains.
+- Zero marketing is correct. Marketing has never generated positive ROI.
+- Inventory is expensive. 0.452 VND holding cost + 3% loss per quarter means 1B in inventory costs ~900M per quarter in direct costs plus opportunity cost.
+- Demand is volatile (5.4B–6.9B range). Production must be flexible, not fixed. The inventory cap provides this flexibility.
+- The profit formula is: profit = price × sold - production cost - fixed cost - holding cost. With fixed cost of 37.6B and interest of 16.2B, we need ~53.8B in gross margin to break even on equity. At 5.14 VND margin and 6.0B sold, gross margin is ~30.8B—so we need either higher volume or higher margin to be strongly profitable. The 90% production target with zero inventory maximizes volume while maintaining healthy margins.

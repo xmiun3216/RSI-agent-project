@@ -1,0 +1,16 @@
+STRATEGY:
+
+PRICE: Set price at 95 every quarter. At 96, demand fluctuated between 18.87B and 22.0B (average ~20.2B), causing inventory buildup in weak quarters and losses. At 95, margin drops from ~5.77 to ~4.77 VND/basket, but demand should increase by 1.5-3B baskets due to lower price and improved competitiveness vs. the market index (~97.5). This higher sell-through reduces inventory holding costs (0.426 VND/basket/quarter) and 3% inventory loss, while generating more revenue per quarter. The net effect should be positive: more baskets sold at a slightly lower margin beats fewer baskets sold at a higher margin when demand is volatile.
+
+QUANTITY: Produce at full capacity (20250967164 baskets) every quarter. The marginal cost at full capacity is 90.23 VND, well below price 95, so every basket produced contributes positive margin. Inventory holding and loss costs are small relative to the margin gained from full production.
+
+MARKETING: Set marketing at 10,000,000,000 VND (10B) per quarter as the baseline. This level has proven effective — at price 96 with 10B marketing, the firm achieved +247B profit in Q10 and +36B in Q12. However, add a conditional escalation rule: if demand at price 95 with 10B marketing falls below 19B for two consecutive quarters, raise marketing to 15,000,000,000 VND (15B) for the next quarter. The additional 5B spend is justified if it recovers 1-2B baskets of demand (worth ~4.77-9.54 VND margin each = 4.77-9.54B additional gross margin), since 5B extra marketing would break even at just ~1.05B additional baskets sold. If profit is positive for 2 consecutive quarters at 15B marketing, hold steady. If profit turns negative at 15B, revert to 10B.
+
+ADAPTIVE RULES:
+- If demand at price 95 with 10B marketing exceeds 21B (well above capacity), raise price to 96.
+- If demand drops below 17B at price 95 with 10B marketing, reduce price to 94.
+- If profit is positive for 3 consecutive quarters, consider testing price at 96 again to compare.
+- If profit is negative for 2 consecutive quarters at price 95 with 10B marketing, reduce marketing to 5B and hold price at 95 for one more quarter before making further changes.
+- Never exceed 15B marketing unless profit has been positive for 2+ consecutive quarters.
+
+KEY PRINCIPLE: The firm's profitability is driven by sell-through volume, not margin per basket. At price 96, demand was volatile (18.87B-22.0B), causing alternating profits and losses due to inventory dynamics. Lowering to 95 stabilizes demand at a higher level, reducing the variance in quarterly profit. The 1 VND margin reduction is offset by selling 1-3B more baskets per quarter and avoiding inventory losses. Marketing at 10B is the proven sweet spot — it is sufficient to sustain demand without the massive waste of 55-62B seen in earlier quarters. The conditional 15B escalation provides a safety valve if demand softens, without committing to higher spend preemptively.

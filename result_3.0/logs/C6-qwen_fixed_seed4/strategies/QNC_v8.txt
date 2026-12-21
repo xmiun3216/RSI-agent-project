@@ -1,0 +1,51 @@
+**STRATEGY (Version 7):**
+
+**Pricing:**
+Set price at 98. The evidence shows a clear demand cliff: at price 100, demand was 5.37B in Q8 but fell to 4.4B by Q11-Q12. At price 103, demand collapsed to 4.24B. The market price index has also drifted down from 98.74 to 97.86, meaning our effective premium over market has been growing. Lowering to 98 should:
+- Recover demand closer to the 5.0-5.3B range by reducing our premium over market price index
+- Still maintain healthy margins: at 98, marginal cost at 5.0B production is ~93.5 VND, giving ~4.5 VND margin per basket, or ~22.5B gross margin before fixed costs
+- Avoid the inventory buildup that destroyed profits in Q9-Q10
+
+Adjustment rules:
+- If demand at price 98 exceeds 5.0B, raise price to 100 next quarter
+- If demand at price 98 stays below 4.5B, reduce price to 96 next quarter
+- If demand at price 98 is between 4.5B and 5.0B, maintain price 98
+- Never exceed price 101 (proven demand cliff above this)
+- Never go below 96 (proven to destroy profit in earlier versions)
+
+**Quantity:**
+Produce at 4,800,000,000 baskets per quarter (approximately 91.5% of capacity). This is a deliberate reduction from full capacity because:
+- At price 98, expected demand is 4.8-5.3B. Producing 4.8B ensures we sell nearly all production without building inventory
+- Inventory holding cost (0.446 VND/basket) plus 3% spoilage per quarter is a significant drag: 900M inventory costs ~400M in holding plus ~27M baskets lost to spoilage per quarter
+- The marginal cost at 4.8B production is 89.27 + 5.00 × 4.8B / 5.246B = 93.84 VND, still well below price 98
+- Producing 4.8B at price 98 yields revenue of ~470B, production cost of ~450B, leaving ~20B gross margin after fixed costs of 17.76B
+
+Critical inventory rule:
+- If inventory at start of quarter exceeds 200M baskets, reduce production by (inventory - 200M) to draw down excess
+- If inventory at start of quarter is below 50M baskets, increase production toward 5.0B
+- Never let inventory exceed 500M baskets - if projected inventory would exceed 500M, cut production further
+
+**Marketing:**
+Set marketing to 0 VND. This remains the correct decision based on overwhelming evidence:
+- Q5: 15.1B marketing → demand 5.35B
+- Q6: 8.0B marketing → demand 5.51B (HIGHER with LESS)
+- Q7: 10.0B marketing → demand 5.42B
+- Q8: 0 marketing → demand 5.37B (nearly identical)
+- Q9-Q12: 0 marketing → demand 4.0-4.4B (demand decline is price/market-driven, not marketing-driven)
+
+Marketing has zero measurable impact on demand. Every VND spent is a direct profit loss.
+
+**Quarterly adjustment rules:**
+1. If profit is positive for 2 consecutive quarters at price 98 with production 4.8B, consider raising price to 100
+2. If profit is negative, reduce price by 2 points (to 96) and reduce production to 4.5B
+3. If inventory exceeds 500M, cut production to 3.5B next quarter regardless of other considerations
+4. If demand exceeds production by more than 300M for 2 consecutive quarters, raise production by 300M
+5. If market price index falls below 95, reduce price to 96 and maintain full capacity
+6. If market price index rises above 100, consider raising price to 100
+
+**Key principles:**
+1. Demand recovery is more important than price optimization right now - getting demand back above 5.0B at a slightly lower price generates more total profit than maintaining price 100 with 4.4B demand
+2. Inventory is profit destruction: every basket held costs 0.446 VND plus 3% spoilage. Never produce more than you can sell
+3. Marketing is a waste of money - always zero
+4. The firm's cost structure requires price above 96 to be profitable; target 98-100 range
+5. Production should track demand, not capacity. The goal is to sell every basket produced at maximum margin with zero excess inventory

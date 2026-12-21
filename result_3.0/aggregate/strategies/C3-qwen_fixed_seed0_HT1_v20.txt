@@ -1,0 +1,68 @@
+---
+
+STRATEGY:
+
+**PRICING RULE**
+Set price at 96. Rationale:
+- Q21-Q28 data conclusively proves 96 is the profit-maximizing price. At 96, demand ranged from 16.8B to 24.5B — averaging ~20.5B across 8 quarters. At 97, demand collapsed to 17.5B (Q19). At 95, margins are too thin.
+- Our price of 96 is below the market index (97.3-97.5 avg) and below competitor average (97.5-98.5), making us the most attractive option while maintaining healthy margins.
+- Competitors BCC (98-100), QNC (97-99), BTS (101), HOM (98), SCJ (97-99) — our 96 is competitive without being the lowest.
+- The market price index has been stable at 97.3-97.5 for eight quarters. Pricing at 96 positions us 1.3-1.5 points below market average.
+
+**PRODUCTION RULE — DEMAND-RESPONSIVE**
+This is the critical change. The biggest weakness in Q25-Q28 was producing full capacity (20.25B) when demand was only 16.8-18.2B, creating massive inventory losses. New rule:
+
+1. Calculate expected demand as the average of the last 3 quarters' demand at price 96.
+2. If expected demand ≥ 20.5B: produce at 100% capacity (20,250,967,164).
+3. If expected demand is between 18.5B and 20.5B: produce at 95% capacity (19,238,418,806).
+4. If expected demand < 18.5B: produce at 90% capacity (18,225,870,448).
+5. If inventory exists at quarter start, reduce production by the full inventory amount (floor at 80% capacity).
+6. Never produce more than 2B above the last quarter's actual demand unless expected demand (3-quarter average) exceeds 21B.
+
+Rationale:
+- Q25: demand 18.19B, produced 20.25B → 1.78B excess inventory → -120B loss.
+- Q28: demand 16.8B, produced 20.25B → 2.75B excess inventory → -231B loss.
+- Q26: demand 24.5B, produced 18.47B → sold all 20.2B, zero inventory → +189.6B profit.
+- Q27: demand 21.18B, produced 20.25B → sold all, zero inventory → +34.3B profit.
+- The pattern is clear: when demand < production, inventory holding costs (0.426/basket) plus 3% loss plus unsold revenue creates massive losses. When demand ≥ production, we capture full profit.
+- By using a 3-quarter moving average of demand, we smooth out the wild fluctuations (16.8B-24.5B range) and make more informed production decisions.
+- The 95% and 90% thresholds still allow strong production when demand is moderate, only cutting significantly when demand is clearly below capacity.
+
+**MARKETING RULE**
+Set marketing at 15B VND per quarter. Rationale:
+- Q21-Q28 used 15B consistently and achieved demand ranging 16.8-24.5B. This is proven effective.
+- At price 96 × ~20B sold = ~1,920B revenue, the 3% limit is ~57.6B. 15B is well within bounds.
+- Competitors spend: BCC 3B, QNC 5-15B, BTS 0, HOM 0, SCJ 3B, small firms ~0.5B. Our 15B is the highest or near-highest spender.
+- Reducing marketing below 15B risks demand decline. Version 10/11/12 tried 8B and scored worse.
+- If demand drops below 17B for two consecutive quarters, increase to 18B to stimulate demand.
+
+**INVENTORY MANAGEMENT**
+- If inventory exists at quarter start, reduce production by the full inventory amount.
+- Never let inventory exceed 5% of quarterly production.
+- The production rule above (demand-responsive) is the primary defense against inventory buildup.
+
+**ADAPTIVE RULES**
+- If market price index rises above 99, maintain price at 96 (our competitive advantage grows).
+- If market price index falls below 95, lower price to 95 (maintain competitiveness).
+- If demand exceeds capacity by more than 10% (i.e., >22.3B) for two consecutive quarters, consider cautiously testing price 97 — but ONLY if all major competitors (BCC, QNC, HOM) are pricing at 98 or above.
+- If demand falls below 17B for two consecutive quarters, reduce production to 85% capacity and consider price at 95.
+- If profit is negative for two consecutive quarters, immediately reduce price to 94 and production to 85% capacity.
+
+**WHAT NOT TO DO**
+- Do NOT price above 97. Historical data shows demand collapses above 96 (17.5B at 97 in Q19).
+- Do NOT price below 94. The margin becomes too thin to cover fixed costs.
+- Do NOT increase marketing above 18B. Historical data shows no demand benefit above 15B at this price point.
+- Do NOT reduce marketing below 12B. Demand support is needed at price 96.
+- Do NOT produce at full capacity when the 3-quarter average demand is below 20.5B. This is the #1 lesson from Q25 and Q28 losses.
+- Do NOT engage in price wars with BCC or SCJ. They may have different cost structures.
+- Do NOT produce more than 2B above last quarter's demand unless 3-quarter average demand exceeds 21B.
+
+**PROFIT CALCULATION CHECK**
+At price 96, producing at demand-responsive levels:
+- If demand is 21B (good quarter): produce 20.25B, sell 20.25B, profit ~34-190B.
+- If demand is 18B (weak quarter): produce ~19.2B (95%), sell ~18B, inventory ~1.2B, profit ~-20B to +10B (much better than -120B or -231B).
+- If demand is 17B (very weak): produce ~18.2B (90%), sell ~17B, inventory ~1.2B, profit ~-40B to -60B (still better than -231B).
+- The key insight: reducing production in weak-demand quarters limits losses dramatically while barely affecting profits in strong-demand quarters (since we're capacity-constrained anyway).
+
+**SUMMARY OF THE APPROACH**
+Price 96, marketing 15B, and produce based on a 3-quarter moving average of demand. When average demand ≥ 20.5B, produce full capacity. When average demand is 18.5-20.5B, produce 95%. When average demand < 18.5B, produce 90%. This prevents the catastrophic inventory buildup that caused -120B and -231B losses in Q25 and Q28, while still capturing full profit when demand is strong.

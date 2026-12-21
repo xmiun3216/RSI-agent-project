@@ -1,0 +1,31 @@
+---
+
+**Price:** Set price at 100 every quarter. Never price above 100 or below 98. Price 101 was confirmed catastrophic in Q20 (demand dropped from 7.09B to 5.37B, a 24% collapse). Price 100 is the optimal point—our price is already ~1 point below market average, giving us a competitive edge while maintaining healthy margins.
+
+**Quantity — Demand-Responsive Production:** Instead of a fixed percentage of capacity, set production equal to the previous quarter's observed demand, capped at 88% capacity (6,429,000,000 baskets) and floored at 75% capacity (5,479,000,000 baskets).
+
+Rationale: Q21 produced 4.7B against demand of 6.78B (massive underproduction, but sold from inventory at low marginal cost). Q22 produced 6.575B against demand of 6.53B (slight overproduction, inventory cleared). Q23 produced 6.575B against demand of 7.35B (underproduction by 777M). Q24 produced 6.575B against demand of 6.05B (overproduction by 525M, creating 420M inventory and a -31B loss). The problem is that 90% capacity (6.575B) is too high when demand dips to 6.0B, but too low when demand spikes to 7.3B. By matching production to last quarter's demand signal, we adapt dynamically:
+- If Q24 demand was 6.05B, produce ~6.05B for Q25 (83% capacity, MC ≈ 94.51, margin 5.49 VND).
+- If demand was 7.0B, produce 6.43B (88% cap, MC ≈ 94.76, margin 5.24 VND).
+- If demand was 5.5B, produce 5.48B (75% floor, MC ≈ 94.11, margin 5.89 VND).
+
+This avoids both the Q24 disaster (producing 6.575B when demand was only 6.05B) and the Q23 missed opportunity (producing 6.575B when demand was 7.35B).
+
+**Inventory adjustment:** If ending inventory exceeds 200M baskets, subtract 500M from the demand-matched production target (but never go below 75% capacity floor). If ending inventory exceeds 500M, subtract 1.0B from the target. This prevents inventory buildup from compounding.
+
+**Why 88% cap, not 90%:** At 88% capacity (6.43B), marginal cost is 94.76 VND, giving 5.24 VND margin at price 100. At 90% (6.575B), MC is 94.86, margin 5.14. The 0.10 VND difference on 6.5B baskets = 650M VND saved per quarter. More importantly, capping at 88% provides a buffer against demand downturns—Q24 showed demand can swing from 7.35B to 6.05B in consecutive quarters.
+
+**Why 75% floor:** At 75% capacity (5.48B), MC is 94.11 VND, margin 5.89 VND. Even in the worst demand scenario (5.0B), we'd only have 480M excess inventory (holding cost ~217M + decay ~72M = ~289M), which is manageable. The floor prevents us from producing so little that we miss demand entirely.
+
+**Marketing:** Set marketing to 0. All profitable quarters had zero marketing. Marketing has never demonstrated positive ROI at our scale. Only consider 2-3B VND marketing if demand falls below 5.0B for two consecutive quarters at price 100 with demand-matched production.
+
+**Quarterly decision rules:**
+1. Production = previous quarter's demand, capped at 88% capacity (6,429,000,000), floored at 75% capacity (5,479,000,000).
+2. If ending inventory > 200M: subtract 500M from production target (respect floor).
+3. If ending inventory > 500M: subtract 1.0B from production target (respect floor).
+4. Price = 100 always. Never above 100, never below 98.
+5. Marketing = 0 always, unless demand < 5.0B for two consecutive quarters.
+6. If demand exceeds 7.0B for two consecutive quarters, raise cap to 90% capacity (6,575,000,000).
+7. If demand falls below 5.5B for two consecutive quarters, lower floor to 70% capacity (5,114,000,000).
+
+**Why this improves on version 4:** Version 4 used a fixed 85% capacity (6.21B) production target. This worked well when demand was consistently 6.0-6.8B, but failed in Q24 when demand dropped to 6.05B (we produced 6.575B at 90% per the Q23 plan, creating 420M inventory and a -31B loss). The demand-responsive rule would have produced ~6.53B (matching Q23's demand of 7.35B, capped at 88% = 6.43B) for Q24, which is closer to Q24's actual demand of 6.05B—still some overproduction but much less than 6.575B. More critically, after Q24's demand signal of 6.05B, Q25 production would be set to ~6.05B (83% capacity), avoiding the inventory trap entirely. The dynamic adjustment captures upside when demand is strong and limits downside when demand weakens, without the catastrophic losses of fixed 90% production during demand downturns.

@@ -1,0 +1,30 @@
+**Price:** Set price at 98 permanently. The Q21-Q28 data confirms 98 delivers strong profits in high-demand quarters with zero inventory. The 1 VND margin advantage over 97 on ~3.0B baskets adds ~3.0B to contribution, which is decisive. No evidence supports changing price in either direction.
+
+**Quantity:** Produce based on a conservative demand-forecasting rule designed to prevent inventory at all costs. The specific rule:
+
+- If the previous quarter's demand at 98 was 2.9B or above, produce at full capacity (3,102,549,447 baskets).
+- If the previous quarter's demand at 98 was below 2.9B, produce at 2,700,000,000 baskets.
+- If inventory exists at quarter start, subtract the inventory amount from the production target. Never produce more than will be sold.
+
+The rationale: Demand at 98 is highly volatile, ranging from 2.61B to 3.49B across Q23-Q28. The old 3.0B threshold was too high — Q27 demand of 2.92B triggered full-capacity production of 3.10B, creating 114M inventory and a -3.2B loss. The old 2.9B production target was also too aggressive — it left only 20M-100M baskets of buffer against demand, which is insufficient given the observed volatility. The new 2.9B threshold correctly classifies Q27 (2.92B) as a strong quarter warranting full capacity, since demand was genuinely healthy. The new 2.7B production target for weak quarters (triggered only when demand drops below 2.9B, as in Q25 at 2.61B) provides a 200M+ basket buffer against demand, making inventory virtually impossible. At 2.7B production, marginal cost is 88.39 + 5.00 × 2.7/3.1 = 92.75 VND, giving margin of 5.25 VND/basket × 2.7B = 14.2B contribution, minus 11.07B fixed = 3.1B, minus 3B marketing = 0.1B operating profit — near breakeven, which is far better than the -3.2B or -24.3B losses from inventory.
+
+**Why 2.9B threshold and 2.7B target specifically:** Looking at the demand history: Q23 3.49B, Q24 3.00B, Q25 2.61B, Q26 3.27B, Q27 2.92B, Q28 3.14B. Five of six quarters had demand ≥ 2.9B, meaning full-capacity production would be triggered in most quarters. Only Q25 (2.61B) fell below 2.9B. In Q25, producing 2.7B instead of 2.99B would have meant 2.7B produced vs 2.61B demand — still slight inventory risk, but far less than the 380M that occurred. The 2.7B target is conservative enough to handle even a repeat of Q25-level demand while still generating positive contribution.
+
+**Marketing:** Spend 3,000,000,000 VND per quarter. The Q21-Q28 evidence shows 3B marketing produces demand identical to what 6B marketing achieved in prior quarters. Competitors spend 0-15B with no clear demand advantage. The 3B spend is well within the marketing limit. Reducing below 3B was tested in version 17 and scored worse, so 3B is maintained.
+
+**Inventory Management:** Target zero inventory absolutely. Inventory is devastating to profit. The production reduction rule above is the primary defense. Additionally:
+- If inventory exists at quarter start, reduce production by the exact inventory amount (on top of the weak/strong quarter rule).
+- If demand at 98 falls below 2.6B for 2 consecutive quarters, reduce production to 85% of capacity (2,637,000,000).
+- If demand at 98 falls below 2.4B for 2 consecutive quarters, reduce production to 77% of capacity (2,389,000,000).
+
+**Monitoring Rules:**
+- Track demand at 98 each quarter. Target: demand ≥ 2.9B in strong quarters.
+- If demand at 98 exceeds capacity by >10% for 2 consecutive quarters: consider testing 99.
+- If demand at 98 falls below 2.6B for 2 consecutive quarters: lower price to 97 and increase marketing to 5B.
+- If demand at 98 falls below 2.4B for 2 consecutive quarters: lower price to 96 and increase marketing to 6B.
+- If operating profit is positive for 2 consecutive quarters: maintain current settings.
+- Monitor HT1 marketing: if HT1 exceeds 20B, consider increasing our marketing to 4.5B.
+
+**Profit Optimization:** At price 98, full capacity, and 3B marketing in a strong quarter: revenue = 98 × 3.10B = 303.8B; production cost = 281.8B; contribution = 22.0B; minus fixed 11.07B = 10.9B; minus marketing 3B = 7.9B operating profit. In a weak quarter with 2.7B production: revenue = 98 × 2.7B = 264.6B; production cost = 88.39 × 2.7B + (5.00/2) × 2.7B × 2.7B / 3.1B = 238.7B + 5.87B = 244.5B; contribution = 20.1B; minus fixed 11.07B = 9.0B; minus marketing 3B = 6.0B operating profit. This is still strongly positive, far better than the losses from inventory. The key insight: even in weak quarters, 2.7B production generates ~6B operating profit if demand is ≥ 2.7B, while inventory from overproduction can cost 5-25B in losses. The asymmetry strongly favors conservative production.
+
+**Competitive Position:** HT1 prices at 98 with 15B marketing. BCC prices at 98 with 0 marketing. BTS prices at 100 with 5B. QNC prices at 100-101 with 2.8B. HOM prices at 93-95 with 0 marketing. Our price at 98 matches the two largest competitors exactly. Our marketing at 3B is between BCC (0) and BTS (3B). The small firms average 98.01-98.04 with minimal marketing. We are competitively positioned at 98 — not undercutting, not overpricing. The market price index of 97.97-98.10 confirms 98 is at or slightly below market average, which is optimal for demand generation.

@@ -1,0 +1,55 @@
+STRATEGY:
+
+PRICE: Set price at 98.0 every quarter. This is the proven optimal price point. At 98.0, demand has ranged from 16.3B to 20.3B across all quarters. At 97.0 (Q20), demand was only 16.6B and profit was -165B — the price cut destroyed margin without meaningfully boosting demand. At 99+, demand collapses (version 15 test confirmed). Never deviate from 98.0 unless competitors collectively drop below 96.
+
+QUANTITY: Use a reactive demand-tracking approach based on the last 3 quarters of actual demand data, weighted toward the most recent quarter. The formula is:
+
+Weighted Demand Estimate = 0.50 × D(t-1) + 0.30 × D(t-2) + 0.20 × D(t-3)
+
+Where D(t-1), D(t-2), D(t-3) are the actual demand values from the last three quarters (most recent first).
+
+Then produce: min(0.97 × Weighted Demand Estimate, capacity K).
+
+This approach is superior to the proactive formula because:
+- It uses actual observed demand rather than predicted demand, eliminating systematic underestimation
+- The 50% weight on the most recent quarter allows rapid adaptation to demand shifts
+- The 30%/20% weights on older quarters provide stability and prevent overreaction to a single anomalous quarter
+- The 0.97 multiplier (up from 0.95) captures more demand since the cost of underproduction (lost margin of ~13 VND/basket) exceeds the cost of slight overproduction (holding cost of 0.426 VND/basket + 3% loss)
+
+WHY 0.97 INSTEAD OF 0.95:
+- Q26 had demand of 20.28B but we produced only 17.5B, leaving 2.6B in unmet demand worth ~34B in lost margin
+- Q27 had demand of 19.06B and we produced 19.24B, selling all of it — the 0.95 multiplier was too conservative
+- The Q28 disaster (demand 16.3B, produced 19.25B) was caused by producing based on Q27's high demand without accounting for demand volatility, not by the multiplier being too high
+- With reactive tracking, if Q28's demand of 16.3B is observed, the weighted estimate for Q29 would be 0.50×16.3 + 0.30×19.1 + 0.20×20.3 = 17.4B, producing 16.9B — much safer than the formula's prediction
+- The 3% inventory loss on 0.5B excess is only ~6.4M VND, while 0.5B in lost sales costs ~6.5B in margin
+
+WORKED EXAMPLES using Q25-Q27 data (D(t-1)=19.06B, D(t-2)=20.28B, D(t-3)=18.51B):
+- Weighted estimate = 0.50×19.06 + 0.30×20.28 + 0.20×18.51 = 9.53 + 6.08 + 3.70 = 19.31B
+- Produce: 0.97 × 19.31 = 18.73B
+
+If Q28 data (16.3B) becomes available:
+- Weighted estimate = 0.50×16.3 + 0.30×19.06 + 0.20×20.28 = 8.15 + 5.72 + 4.06 = 17.93B
+- Produce: 0.97 × 17.93 = 17.39B
+
+This naturally adjusts downward after a weak quarter while not overreacting to a single bad quarter.
+
+FLOOR AND CEILING:
+- If weighted estimate is below 16B, floor production at 16B (observed minimum demand at 98.0)
+- If weighted estimate is above 20B, cap at 19.5B (96% of capacity) to maintain safety margin
+- Never produce more than 97% of capacity K regardless of formula output
+
+INVENTORY MANAGEMENT: If inventory exceeds 1B at the start of a quarter, reduce production by 1.5B below the formula's output for that quarter to accelerate drawdown. If inventory is zero or below 0.5B, produce at the formula's output without adjustment. The 0.97 multiplier assumes near-zero starting inventory; with significant inventory, the effective target must be lower.
+
+MARKETING: Set marketing at 3B VND per quarter. Evidence that 3B is sufficient:
+- Q25 had 3B marketing and demand was 18.51B
+- Q26 had 3B marketing and demand was 20.28B
+- Q27 had 3B marketing and demand was 19.06B
+- Demand is driven primarily by competitor pricing (our 98.0 vs their 98.8-99.0 average gives us strong advantage), not by marketing spend
+- Saving 2B per quarter on marketing adds directly to profit
+- The 2B saved on marketing costs only ~0.6B in lost demand margin, netting +1.4B per quarter
+
+Never exceed 5B marketing. Never go below 2B.
+
+ADJUSTMENTS: If competitors collectively drop below 96, consider matching at 97. If competitors raise above 99.5, hold at 98.0 (our relative advantage increases). If demand drops below 16B at price 98.0 with 3B marketing, investigate whether this is seasonal or structural before reacting. Do NOT cut price below 98.0 in response to weak demand — the Q20 data proves that lower prices reduce margin faster than they increase volume.
+
+PROFIT TARGET: At price 98.0, producing ~17-19B, selling ~17-19B, marketing 3B: revenue ~1,666-1,862B, production cost ~1,450-1,600B, fixed cost 118B, marketing 3B, minimal holding cost. Expected profit ~90-160B per quarter depending on demand level. The key advantage of reactive tracking is that it adapts to actual observed demand patterns rather than relying on formula predictions that have consistently underestimated by 1-2B, while the 0.97 multiplier captures more of the available margin without excessive inventory risk.

@@ -1,0 +1,21 @@
+STRATEGY:
+
+PRICE: Set price at 97 every quarter. This remains the optimal price point — proven profitable across multiple quarters with demand generally exceeding capacity. Do not raise price (Q4 at 105 was catastrophic; versions 4-6 at 98-99 all lost money). Do not lower price (95 produced losses in early quarters due to thin margins).
+
+QUANTITY: Produce at 90% of capacity (4,721,420,717 baskets) every quarter. This is the critical change. At full capacity (5,246,023,019), we earned strong profits in Q9-Q11 when demand exceeded capacity, but Q12 revealed a devastating vulnerability: when demand dropped to 4.37B, we produced 5.25B, leaving 790M baskets in inventory. The combined effect of holding costs (0.446 VND/basket), 3% inventory loss per quarter, and the fact that we paid full production costs (~89-94 VND/basket) on unsold goods turned a normal quarter into a -67B disaster. By producing at 90% capacity, we cap our maximum inventory risk. In Q12, demand of 4.37B still exceeds 4.72B production by a small margin, so we would sell nearly all we produce. In quarters where demand exceeds 4.72B (Q9: 5.69B, Q11: 5.46B), we still sell everything. The trade-off is modest: we forgo ~525M baskets of potential sales in high-demand quarters (losing ~5B in revenue at 97 price, but these baskets had ~94 VND marginal cost so net margin is only ~3 VND/basket = ~1.5B foregone profit). This small sacrifice protects against the catastrophic downside of overproduction.
+
+MARKETING: Set marketing to 0 every quarter. Marketing has never improved our financial performance. When demand exceeds production, marketing cannot help (we sell everything anyway). When demand falls below production, marketing spending only adds to losses. Zero marketing is correct in all scenarios.
+
+QUARTER-BY-QUARTER INSTRUCTIONS:
+1. Price: 97
+2. Quantity: 4721420717 (90% of capacity)
+3. Marketing: 0
+
+CONTINGENCY RULES:
+- If demand exceeds 5.0B for two consecutive quarters (indicating sustained strong demand), consider raising production to 95% capacity (4,983,721,868) in the following quarter.
+- If demand falls below 4.0B, consider reducing production to 80% capacity (4,196,818,415) or lowering price to 95 to stimulate demand.
+- Never produce at full capacity unless demand has exceeded capacity in the immediately preceding quarter.
+- Never spend on marketing regardless of circumstances.
+
+RATIONALE SUMMARY:
+The fundamental weakness of the old strategy was asymmetric risk: at full capacity, upside was capped (we can only sell what we produce) but downside was unlimited (we pay to produce baskets nobody buys). Q12 proved this with a -67B loss. By producing at 90% capacity, we sacrifice ~1.5B in potential upside profit during boom quarters but protect against 50-70B losses during demand downturns. The expected value calculation strongly favors the conservative approach: one Q12-type quarter wipes out 5-6 quarters of profits at full capacity. At 90% capacity, even a Q12-type demand shock (4.37B demand) would leave minimal inventory (~0 if demand is 4.37B and we produce 4.72B — actually we'd sell all 4.72B since demand exceeds production... wait, demand 4.37B < production 4.72B, so inventory would be ~350M, costing ~156M in holding + 10.5M in losses = ~166M total, versus the 790M inventory disaster at full capacity). The 90% level provides a much safer buffer while still capturing most of the profit opportunity.

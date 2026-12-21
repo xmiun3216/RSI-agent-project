@@ -1,0 +1,54 @@
+---
+
+**STRATEGY: Demand-Responsive Production with Inventory Adjustment**
+
+**Core Principle:** Demand at price 101 averages 16-19.6B baskets with high volatility. The key to maximizing profit is matching production to demand while keeping inventory near zero. The critical improvement over version 6 is that production targets must account for existing inventory — if you have 1B+ in inventory, you must reduce production below what the demand signal alone would suggest, because inventory adds to available supply and excess inventory costs ~6.3 VND/basket/quarter (holding + 3% loss on ~89 VND marginal cost).
+
+**Price:**
+- Set price at 101. This has been validated across Q13-Q16 with market price index averaging 99.85 and demand remaining resilient at 15-19.6B.
+- If demand drops below 14B at price 101, revert to price 100 next quarter.
+- Never price below 98. Never price above 102.
+
+**Quantity — Two-Step Rule:**
+
+Step 1: Determine the demand-responsive target based on last quarter's demand:
+- If last quarter's demand exceeded production by more than 500M baskets: target = 98% capacity (≈19.85B).
+- If last quarter's demand was within 500M of production: target = 95% capacity (≈19.24B).
+- If last quarter's demand was below production by more than 1B baskets: target = 88% capacity (≈17.82B).
+- If last quarter's demand was below production by more than 3B baskets: target = 82% capacity (≈16.61B).
+
+Step 2: Adjust for inventory. Subtract the ending inventory from the target:
+- If ending inventory is 0-500M: no adjustment. Produce at the Step 1 target.
+- If ending inventory is 500M-1.5B: reduce target by 1B.
+- If ending inventory is 1.5B-3B: reduce target by 2B.
+- If ending inventory exceeds 3B: reduce target by 3B (floor at 80% capacity = 16.2B).
+
+The rationale: inventory from last quarter will be available to sell this quarter alongside new production. If you have 1.28B in inventory (as in Q16) and produce 19.85B, total available supply is 21.13B against demand of ~18B, creating 3B+ inventory. By reducing production by 1B when inventory is 500M-1.5B, you keep total supply closer to expected demand.
+
+**Hard floors and ceilings:**
+- Never produce below 80% capacity (16.2B) — fixed costs are sunk, so underproduction wastes margin.
+- Never produce above 98% capacity (19.85B) — marginal cost at 98% is ~90.11 VND, leaving only ~10.9 VND margin at price 101.
+- If the inventory-adjusted target falls below 80% capacity, produce at 80% capacity regardless.
+
+**Marketing:**
+- Set marketing at 8B VND per quarter. This level is validated across all observed quarters as maintaining demand without waste.
+- Do NOT increase above 10B. Q4 proved 25B marketing is destructive.
+- Do NOT decrease below 6B. Below 6B risks demand erosion.
+
+**Quarter-by-quarter guidance for Q17 onward:**
+- Q17: Q16 demand was 17.96B, production was 19.85B, so demand was ~1.9B below production → Step 1 target = 88% capacity (17.82B). Ending inventory was 1.28B → Step 2 adjustment: reduce by 1B. Final production: 16.82B. Marketing 8B.
+- Q18: Adjust based on Q17 results using the same two-step rule.
+- Q19+: Continue two-step demand-responsive production. Target steady profit of 80-150B per quarter with inventory below 500M.
+
+**Inventory management priority:**
+- Inventory is the single largest destroyer of profit. Each basket held costs ~6.3 VND (0.426 holding + 3% × ~89 VND loss + opportunity cost). At 18B baskets sold with ~11 VND margin, gross margin is ~198B. A 2B inventory buildup costs ~12.6B — that's 6% of gross margin destroyed.
+- Target: keep ending inventory below 500M every quarter. If inventory exceeds 1B at end of any quarter, the next quarter's production MUST be reduced by at least 2B from the Step 1 target.
+- The Q13 disaster (-262B) and Q16 near-disaster (+8.6B) both resulted from ignoring inventory when setting production. The two-step rule prevents this.
+
+**Key lessons embedded in this strategy:**
+1. Q13 proved that producing 19.85B when demand is 15.4B creates 4.75B inventory and catastrophic losses. The demand-responsive rule caught this, but Q16 showed it's not enough — producing 19.85B with 1.28B existing inventory still creates excess.
+2. Q15 proved that aggressive inventory drawdown works: producing 14B against 19.58B demand cleared 4.15B inventory and generated 476.9B profit. But this required accepting 1.55B unserved demand — a trade-off.
+3. The two-step rule balances these: produce enough to serve demand, but subtract inventory from the target to avoid overproduction.
+4. Price 101 is validated. Marketing 8B is validated. The only lever that needs improvement is production quantity.
+5. Fixed costs (118B) + interest (10.6B) = ~129B overhead. At price 101 with 17B baskets sold and ~11 VND margin, gross margin is ~187B, covering overhead and leaving ~50B for marketing and profit. At 18B baskets, gross margin is ~198B, leaving ~61B. Every basket sold matters, but every basket of excess inventory costs ~6.3 VND.
+6. Version 7 (raising production targets) and version 8 (raising price to 103) both failed badly. Version 9 (fixed 95% with price 102) also failed. The demand-responsive approach with inventory adjustment is the correct path — it adapts to volatility while preventing the inventory buildup that caused the worst losses.

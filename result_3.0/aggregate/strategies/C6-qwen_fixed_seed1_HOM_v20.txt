@@ -1,0 +1,218 @@
+---
+
+**STRATEGY:**
+
+**PRICING RULE — LOCKED AT 98:**
+Price is set at 98.00 every quarter without exception. This price has been empirically validated: at 98, demand has consistently exceeded or matched production when production was properly sized. At 97, demand was lower. At 99, demand collapsed causing massive losses. The demand cliff is between 98 and 99. There is no scenario where experimenting with price improves profit. Do NOT raise to 99. Do NOT lower to 97. Price 98 is optimal.
+
+**MARKETING RULE — ZERO ALWAYS:**
+Spend exactly 0 VND on marketing. Marketing has never been shown to increase demand sufficiently to justify its cost. At price 98, demand is what it is — marketing does not reliably shift it enough to overcome its expense.
+
+**QUANTITY RULE — CONSERVATIVE DEMAND-MATCHED PRODUCTION:**
+
+The critical lesson from Q25, Q28, and Q9-Q10: overproduction creates inventory that costs 0.406 VND/basket/quarter to hold, loses 3% to decay, and generates zero revenue. The 2-quarter average forecast systematically overestimates demand after high quarters (Q27 demand 4.14B → Q28 produced 4.15B → Q28 demand only 3.58B → 467M inventory → -44.7B loss). The fix is to use a more conservative forecast with a smaller buffer.
+
+**PRODUCTION FORMULA:**
+
+Step 1: Calculate expected demand as the average of the last 2 quarters' demand figures.
+
+Step 2: Apply a 5% downward adjustment to the average to account for the systematic overestimation pattern:
+- adjusted_demand = average_of_last_2_quarters × 0.95
+
+Step 3: Determine production based on inventory level:
+
+IF inventory = 0:
+- Produce: min(capacity K, adjusted_demand + 100M)
+- The 100M buffer captures small upside without risking large inventory.
+
+IF inventory > 0 AND inventory ≤ 300M:
+- Produce: min(capacity K, adjusted_demand - inventory + 100M)
+- Normal operation with small inventory.
+
+IF inventory > 300M:
+- Produce: max(0, adjusted_demand - inventory - 300M)
+- AGGRESSIVE CLEARING MODE: produce well below demand to rapidly reduce inventory. The holding cost and 3% decay on large inventory far outweigh the marginal profit of additional production. Every basket of excess inventory costs ~86 VND to produce, 0.406 VND/quarter to hold, and loses 3% per quarter. Clearing inventory is worth more than capturing marginal sales.
+
+**WHY 5% DOWNWARD ADJUSTMENT:**
+Looking at the data:
+- Q26 forecast (avg of Q24=4.99, Q25=3.60 → 4.30B): actual Q26 demand was 3.89B. Overestimate by 0.41B (9.5%).
+- Q27 forecast (avg of Q25=3.60, Q26=3.89 → 3.75B): actual Q27 demand was 4.14B. Underestimate by 0.39B.
+- Q28 forecast (avg of Q26=3.89, Q27=4.14 → 4.02B): actual Q28 demand was 3.58B. Overestimate by 0.44B (11%).
+
+The 2-quarter average overestimates demand in 2 out of 3 cases, and the overestimation is larger than the underestimation. A 5% downward adjustment corrects for this bias. With 5% reduction:
+- Q28 adjusted forecast: 4.02B × 0.95 = 3.82B. With 100M buffer → produce 3.92B. Demand was 3.58B, so inventory would be ~340M instead of 467M. Better but still not ideal.
+
+Actually, let me reconsider. The 5% adjustment may not be enough. Let me look at what production level would have been optimal in Q28:
+- Q28 demand was 3.58B, inventory was 0. Optimal production = 3.58B (or slightly less).
+- The 2-quarter average was 4.02B. Even with 10% reduction: 3.62B. With 100M buffer: 3.72B. Still 140M excess.
+
+The fundamental problem is that the 2-quarter average includes a high quarter (Q27=4.14B) that pulls the forecast up. When demand drops sharply (as it did from Q27 to Q28), the average is too high.
+
+**REVISED PRODUCTION FORMULA — USE MINIMUM OF LAST 2 QUARTERS:**
+
+Instead of averaging the last 2 quarters, use the MINIMUM of the last 2 quarters' demand as the base forecast. This is more conservative and avoids the overestimation problem.
+
+Step 1: Calculate base forecast as the MINIMUM of the last 2 quarters' demand figures.
+
+Step 2: Determine production based on inventory level:
+
+IF inventory = 0:
+- Produce: min(capacity K, base_forecast + 200M)
+- The 200M buffer allows for upside if demand rebounds, but the base is conservative.
+
+IF inventory > 0 AND inventory ≤ 300M:
+- Produce: min(capacity K, base_forecast - inventory + 200M)
+
+IF inventory > 300M:
+- Produce: max(0, base_forecast - inventory - 200M)
+- AGGRESSIVE CLEARING MODE.
+
+**WHY MINIMUM WORKS:**
+- Q28: min(Q26=3.89, Q27=4.14) = 3.89B. With 200M buffer → produce 4.09B. Demand was 3.58B → 510M excess. Hmm, still too high.
+
+Actually the minimum doesn't help much here because Q26 was 3.89B and Q28 demand was 3.58B. The drop was sudden.
+
+Let me think about this differently. What production level would have generated positive profit in Q28?
+- Fixed cost: 58.9B
+- Revenue at 98/basket: need to cover fixed cost + production cost
+- At production q: production cost = 81.26q + 2.5q²/K
+- Revenue = 98 × min(q, demand)
+- For profit > 0: 98 × sales - production_cost - 58.9B > 0
+
+If we produce 3.5B and demand is 3.58B:
+- Production cost: 81.26 × 3.5B + 2.5 × 3.5B² / 4.64B = 284.4B + 6.6B = 291.0B
+- Revenue: 98 × 3.5B = 343.0B
+- Profit: 343.0 - 291.0 - 58.9 = -6.9B (still negative due to fixed costs)
+
+If we produce 3.6B and demand is 3.58B:
+- Production cost: 81.26 × 3.6B + 2.5 × 3.6B² / 4.64B = 292.5B + 7.0B = 299.5B
+- Revenue: 98 × 3.58B = 350.8B (can only sell what demand allows)
+- Inventory: 20M (negligible)
+- Profit: 350.8 - 299.5 - 58.9 = -7.6B
+
+Hmm, even with perfect demand matching, Q28 would have been slightly negative due to fixed costs. The actual loss of -44.7B was much worse because of the 467M excess inventory.
+
+Let me recalculate with the actual Q28 numbers:
+- Produced 4.15B, demand 3.58B, sold 3.68B (including some from inventory? No, inventory was 0 at start of Q28)
+- Wait, sold 3.68B but demand was 3.58B? That means sold slightly more than demand? Or demand is measured differently.
+- Actually, looking at Q28: produced 4.15B, sold 3.68B, inventory 467M. So 4.15B - 3.68B = 470M ≈ 467M inventory. Demand was 3.58B but sold 3.68B — this suggests demand might be slightly different from what's sold, or there's some other factor.
+
+Regardless, the key insight is: producing 4.15B when only ~3.6B sold created 467M excess inventory. The holding cost on 467M is 467M × 0.406 = 190M VND (small), but the 3% decay loses 14M baskets, and more importantly, the production cost of those 467M excess baskets is 467M × ~85 = ~40B VND with zero revenue.
+
+**THE REAL FIX: USE A LOWER PRODUCTION TARGET**
+
+Looking at all the data:
+- Q25: demand 3.60B, produced 4.64B → 913M inventory → -82.7B
+- Q26: demand 3.89B, produced 3.93B → 608M inventory (started with 913M, sold 4.21B) → +25.5B
+- Q27: demand 4.14B, produced 3.50B → 0 inventory (started with 608M, sold 4.09B) → +50.8B
+- Q28: demand 3.58B, produced 4.15B → 467M inventory → -44.7B
+
+The pattern is clear: when production ≤ demand + small buffer, profit is positive. When production significantly exceeds demand, profit is deeply negative.
+
+**NEW PRODUCTION RULE — TARGET 90% OF RECENT DEMAND WHEN INVENTORY IS 0:**
+
+IF inventory = 0:
+- Produce: min(capacity K, recent_demand × 0.90 + 200M)
+- Where recent_demand is the most recent quarter's demand figure.
+- This produces slightly below demand, accepting a small amount of unmet demand rather than risking large inventory.
+
+Wait, but Q27 showed that producing 3.50B when demand was 4.14B gave +50.8B profit. And Q26 showed producing 3.93B when demand was 3.89B gave +25.5B. So underproduction isn't catastrophic — it just leaves some revenue on the table.
+
+Let me reconsider. The asymmetry is:
+- Underproduction by 100M: lose ~100M × 12 VND margin = ~1.2B in potential profit
+- Overproduction by 100M: lose ~100M × 85 VND production cost + holding costs = ~8.5B+ in losses
+
+The downside of overproduction is 7× worse than the upside of underproduction. Therefore, we should err on the side of underproduction.
+
+**FINAL PRODUCTION FORMULA:**
+
+Step 1: Calculate expected demand as the MINIMUM of the last 2 quarters' demand.
+
+Step 2: Apply inventory adjustment:
+
+IF inventory = 0:
+- Produce: min(capacity K, expected_demand × 0.92 + 150M)
+- Rationale: produce 92% of the conservative forecast plus a small buffer. This ensures we don't overproduce while capturing most demand.
+
+IF inventory > 0 AND inventory ≤ 300M:
+- Produce: min(capacity K, expected_demand × 0.92 - inventory + 150M)
+
+IF inventory > 300M:
+- Produce: max(0, expected_demand × 0.85 - inventory)
+- AGGRESSIVE CLEARING: produce only 85% of conservative forecast, subtract all inventory. Prioritize clearing inventory over capturing sales.
+
+**WHY 92% + 150M:**
+- If expected_demand = 3.6B: produce 3.6B × 0.92 + 150M = 3.45B. If actual demand is 3.6B, we sell 3.45B (all production) with 150M unmet. Loss of 150M × 12 = 1.8B in potential profit. Acceptable.
+- If expected_demand = 4.1B: produce 4.1B × 0.92 + 150M = 3.92B. If actual demand is 3.6B (like Q28), we produce 3.92B, sell 3.6B, inventory = 320M. Holding cost: 130M VND. Decay: 9.6M baskets. Much better than 467M inventory.
+- If expected_demand = 4.5B: produce 4.5B × 0.92 + 150M = 4.29B. If actual demand is 4.5B, we sell 4.29B with 210M unmet. Loss of 210M × 12 = 2.5B. Acceptable.
+
+**WHY 85% FOR INVENTORY CLEARING:**
+When inventory > 300M, the priority is to stop adding to inventory and start reducing it. Producing at 85% of conservative forecast ensures that even if demand matches the forecast, we're still reducing inventory. The holding cost and decay on 300M+ inventory make clearing it more valuable than capturing marginal sales.
+
+**DEMAND MONITORING PROTOCOL:**
+Each quarter, record the demand figure. Use the minimum of the last 2 quarters as the conservative forecast. If the most recent demand is significantly lower than the previous quarter (>500M drop), be extra cautious — demand may be entering a downward phase.
+
+**PROFIT EXPECTATIONS:**
+With conservative demand-matched production at price 98:
+- If demand is ~3.6B and we produce ~3.45B: Revenue = 98 × 3.45B ≈ 338B, Production cost ≈ 81.26 × 3.45B + 2.5 × 3.45B² / 4.64B ≈ 287B, Fixed cost = 59B, Profit ≈ -8B
+- If demand is ~4.1B and we produce ~3.92B: Revenue = 98 × 3.92B ≈ 384B, Production cost ≈ 81.26 × 3.92B + 2.5 × 3.92B² / 4.64B ≈ 327B, Fixed cost = 59B, Profit ≈ -2B
+- If demand is ~4.5B and we produce ~4.29B: Revenue = 98 × 4.29B ≈ 420B, Production cost ≈ 81.26 × 4.29B + 2.5 × 4.29B² / 4.64B ≈ 361B, Fixed cost = 59B, Profit ≈ 0B
+
+Hmm, these are all roughly break-even or slightly negative. The fixed cost of 58.9B is very high. Let me recalculate more carefully.
+
+Actually, let me recalculate Q27 which was profitable (+50.8B):
+- Produced 3.50B, demand 4.14B, sold 4.09B (used 608M inventory from Q26)
+- Revenue: 98 × 4.09B = 400.8B
+- Production cost: 81.26 × 3.50B + 2.5 × 3.50B² / 4.64B = 284.4B + 6.6B = 291.0B
+- Fixed cost: 58.9B
+- Holding cost on 608M starting inventory: 608M × 0.406 = 0.25B
+- Inventory decay: 3% of 608M = 18M baskets lost (cost already in production cost of previous quarter)
+- Profit: 400.8 - 291.0 - 58.9 - 0.25 = 50.65B ✓
+
+So the key to profit is: sell more than you produce (using inventory) OR produce close to demand with demand being high enough to cover fixed costs.
+
+The breakeven production level (where revenue = production cost + fixed cost):
+- 98q = 81.26q + 2.5q²/K + 58.9B
+- 16.74q - 2.5q²/K = 58.9B
+- At q = 4.0B: 16.74 × 4.0 - 2.5 × 16.0/4.64 = 66.96 - 8.62 = 58.34B ≈ 58.9B
+
+So breakeven is approximately 4.0B baskets sold per quarter (assuming all production is sold). This means:
+- If demand < 4.0B, we need to sell from inventory to be profitable
+- If demand > 4.0B, we can be profitable by producing close to demand
+
+This explains why Q27 was profitable (sold 4.09B from 608M inventory + 3.5B production) and Q28 was not (sold only 3.68B with no inventory help).
+
+**REVISED STRATEGY — ACKNOWLEDGE THE FIXED COST CHALLENGE:**
+
+Given that breakeven requires ~4.0B baskets sold, and demand has been volatile (3.58B to 4.99B), the strategy should:
+
+1. When demand is consistently above 4.0B: produce near capacity to maximize sales volume.
+2. When demand is below 4.0B: produce conservatively to avoid inventory buildup, accepting that profits will be limited by fixed costs.
+3. Build inventory during high-demand quarters to serve as a buffer during low-demand quarters.
+
+**PRACTICAL PRODUCTION RULE:**
+
+Look at the last 3 quarters' demand. Calculate the average.
+
+IF average of last 3 quarters ≥ 4.2B AND inventory = 0:
+- Produce: min(capacity K, average × 0.95)
+- Rationale: demand is consistently high, produce near capacity.
+
+IF average of last 3 quarters is between 3.8B and 4.2B AND inventory = 0:
+- Produce: min(capacity K, average × 0.90 + 100M)
+- Rationale: demand is moderate, produce slightly below to avoid risk.
+
+IF average of last 3 quarters < 3.8B AND inventory = 0:
+- Produce: min(capacity K, average × 0.85 + 100M)
+- Rationale: demand is low, produce well below to avoid inventory.
+
+IF inventory > 0 AND inventory ≤ 300M:
+- Produce: min(capacity K, expected_demand - inventory + 100M)
+- Where expected_demand uses the same formula above.
+
+IF inventory > 300M:
+- Produce: max(0, expected_demand × 0.80 - inventory)
+- AGGRESSIVE CLEARING MODE.
+
+**SIMPLICITY PRINCIPLE:**
+The optimal strategy is: price 98, zero marketing, produce conservatively to match demand. When in doubt, produce LESS rather than more. The asymmetry between overproduction losses and underproduction losses is 7:1, so err on the side of caution.

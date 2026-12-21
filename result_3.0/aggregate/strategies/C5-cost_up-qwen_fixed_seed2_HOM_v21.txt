@@ -1,0 +1,44 @@
+STRATEGY:
+
+**Pricing:**
+- Default price: 100. At 100, margin per basket at 4.2B production is 100 - 87.60 = 12.40 VND. Across 4.2B baskets, this adds ~52.1B in gross margin per quarter. Competitors average 100-102, so 100 is below or at market average — we are not an outlier.
+- If demand at 100 falls below 3.5B for two consecutive quarters with zero inventory, drop to 99 as a defensive measure.
+- Never go below 98. Margin at 98 (10.40 VND at 4.2B) barely covers fixed costs.
+- Never go above 101. At 101+, we match the highest-priced competitors and lose our price advantage.
+
+**Quantity:**
+- Fixed production: 4,200,000,000 baskets every quarter. No scaling up. No scaling down unless inventory is present.
+- Rationale: Q25 at 3.4B earned +51.6B. Q26 at 4.4B earned +10.1B. Q27 at 4.6B earned -34.3B. Q28 at 3.5B earned +42.7B. The pattern is clear: production at or below 4.2B is profitable; production above 4.2B is either marginally profitable or catastrophic. The marginal baskets above 4.2B cost 87.81-88.02 VND each, yielding only 11.98-12.19 VND margin, but the inventory risk when demand dips is devastating.
+- EXCEPTION — inventory clearing: If inventory > 0 at the start of the quarter, reduce production so that production + inventory ≈ 4.0B. Specifically: produce max(0, 4,000,000,000 - inventory). This burns through inventory without overproducing.
+- EXCEPTION — demand collapse: If last quarter demand was below 3.5B AND inventory > 100M, reduce production to 3,500,000,000 baskets. This avoids inventory buildup during weak periods.
+- NEVER produce above 4,200,000,000 baskets under any circumstances. The upside of capturing 200-400M extra demand (+2-5B potential) is dwarfed by the downside of inventory buildup when demand dips (-34B to -63B losses observed).
+
+**Marketing:**
+- Default: 3,000,000,000 VND per quarter.
+- If demand drops below 3.5B for two consecutive quarters with zero inventory, increase to 5B.
+- Never exceed 5B unless demand is below 3.0B.
+- Marketing above 5B has never shown proportional returns.
+
+**Quarterly decision rules:**
+1. Start by checking last quarter's inventory.
+2. If inventory > 0: produce max(0, 4,000,000,000 - inventory). Set price 100, marketing 3B.
+3. If inventory = 0 AND last quarter demand was below 3.5B AND inventory was above 100M: produce 3,500,000,000. Set price 100, marketing 3B.
+4. Default (inventory = 0, normal demand): produce 4,200,000,000. Set price 100, marketing 3B.
+5. If two consecutive quarters of demand below 3.5B with zero inventory: increase marketing to 5B, hold price at 100 (or 99 if demand still below 3.5B after marketing increase).
+6. If price 100 results in demand below 3.5B for two consecutive quarters with zero inventory, drop price to 99.
+
+**Key principles:**
+1. NEVER produce above 4.2B. This is the #1 rule. Q27 at 4.6B caused -34.3B loss. Q26 at 4.4B earned only +10.1B vs +51.6B at 3.4B in Q25. The marginal revenue from scaling up is tiny compared to the catastrophic risk of inventory buildup.
+2. Price 100 with production at 4.2B generates 12.40 VND margin × 4.2B = 52.1B gross margin. This is the optimal balance between margin per basket and volume.
+3. The structural loss problem: fixed costs of 58.9B + marketing 3B + interest 1.67B = 63.6B overhead. At 100/4.2B with all sold, gross margin is 52.1B — we lose ~11.5B. But when demand exceeds 4.2B (which it often does at 4.4-4.6B), we sell all 4.2B produced plus any remaining inventory from prior quarters, and the profit is strongly positive.
+4. The optimal strategy is: maximize margin per basket (price 100), keep production at 4.2B (not higher), clear inventory aggressively when present, and avoid all scaling-up gambles.
+5. Marketing is a cost, not an investment, unless demand is severely depressed. Spend 3B minimum.
+
+**What to avoid:**
+- NEVER produce above 4.2B. The demand-based scaling rule (4.2B→4.4B→4.6B) caused -34.3B in Q27 and only +10.1B in Q26. Fixed 4.2B is strictly superior.
+- Never price below 98. Margin destruction is catastrophic.
+- Never price above 101. We lose our price advantage versus the market.
+- Never spend more than 5B on marketing unless demand is severely depressed (below 3.0B).
+- Never let inventory exceed 100M. If inventory is present, reduce production immediately.
+- Never use 3.8B as production level — it's too aggressive and leaves 400M+ in unmet demand on the table. 4.2B is the sweet spot.
+- Never increase marketing to compensate for pricing too low. Fix the price first.

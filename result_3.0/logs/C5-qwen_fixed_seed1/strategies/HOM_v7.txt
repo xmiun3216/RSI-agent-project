@@ -1,0 +1,61 @@
+---
+
+**Price: Set at 100.00 every quarter.**
+Price 100 is competitive enough. Market price index hovers at 98.3–98.5, meaning competitors price lower, yet we still serve most demand at 100. Lowering price destroys margin without meaningful volume gain (Q4 proved this). Raising above 100 risks unsold inventory. Hold at 100.
+
+**Marketing: Set at 0 VND every quarter.**
+Marketing has consistently destroyed profit. Zero marketing preserves 12–14B VND per quarter. Demand is driven by market conditions and competitor actions, not our spend.
+
+**Quantity: Produce at 95% of estimated demand, capped at 90% of capacity (4,179,000,000 baskets). Never exceed 90% capacity.**
+
+Rationale for 95% of demand (not 100%):
+- Q12: demand was 4.02B, we produced 2.86B, sold 3.20B (from production + inventory), and still had 825M in unmet demand. We left money on the table.
+- Q10: demand was 3.41B, we produced 3.15B, sold 3.50B (from production + inventory). We sold more than we produced thanks to inventory drawdown.
+- The cost of one extra basket at 95% capacity is ~85.76 VND. At price 100, each additional basket sold contributes ~14.24 VND margin. The risk of holding one unsold basket is 0.406 VND holding + 3% spoilage (~2.58 VND) = ~3.0 VND. The asymmetry strongly favors producing slightly more than we might sell, as long as we don't massively overproduce.
+- 95% of demand balances capturing upside demand spikes against the risk of modest overproduction.
+
+**How to estimate expected demand:**
+- Use the average of the last 2 quarters' demand figures.
+- If only one quarter of data is available, use that figure.
+- Recent demand has ranged from 3.15B to 4.02B. Use the 2-quarter average as the primary estimate.
+- If the most recent quarter's demand exceeded the prior quarter's by more than 15%, weight the most recent quarter at 60% and the prior at 40% (demand may be in an upward trend).
+
+**Production formula:**
+1. Estimate demand = average of last 2 quarters' demand (with trend weighting if applicable).
+2. Target sales = 0.95 × estimated demand.
+3. Production = max(0, target sales - inventory at start of quarter).
+4. Cap production at 4,179,000,000 (90% of capacity).
+5. If inventory at start exceeds 500M, reduce production by an additional 200M to accelerate clearance.
+
+**Inventory drawdown rule (MANDATORY):**
+If inventory at the start of a quarter exceeds 300M baskets, subtract the full excess above 100M from the production target:
+- Production = max(0, target sales - inventory at start)
+- If this yields a negative number, produce 0.
+- This ensures inventory is cleared within 1–2 quarters.
+
+**Why 90% capacity (4.179B) is the new production ceiling:**
+At 90% capacity, marginal cost is ~85.76 VND/basket. At full capacity, it is 86.26 VND. The difference is small, but the real reason for the cap is demand risk. Demand has ranged from 3.15B to 4.02B in recent quarters. The 90% cap provides headroom for demand spikes (like Q12's 4.02B) while still protecting against catastrophic overproduction (like Q5/Q7 where we produced 4.64B against demand of 3.7B).
+
+**Profitability analysis at various production levels (price 100, zero marketing, zero inventory):**
+- At 3.5B production: Revenue 350B, production cost ~295B, fixed 58.9B → profit ~-3.9B (loss)
+- At 3.8B production: Revenue 380B, production cost ~319B, fixed 58.9B → profit ~2.1B
+- At 4.0B production: Revenue 400B, production cost ~337B, fixed 58.9B → profit ~4.1B
+- At 4.2B production: Revenue 420B, production cost ~355B, fixed 58.9B → profit ~6.1B
+
+Break-even volume is approximately 3.7B baskets. We must produce and sell at least 3.7B to be profitable. When demand is below 3.7B, we will lose money regardless—producing less only reduces the loss slightly (since fixed costs are unavoidable). In that case, produce at 95% of demand to minimize inventory costs.
+
+**Monitoring rules:**
+- If demand exceeds 4.0B for two consecutive quarters, increase production toward 4.18B (90% cap).
+- If demand drops below 3.5B, investigate competitor pricing. Consider price 99 only if demand stays below 3.5B for three consecutive quarters.
+- If inventory exceeds 500M at quarter start, produce at 95% of demand minus 200M extra to accelerate clearance.
+- Never produce at full capacity. Never. This remains the single most important lesson from Q5 and Q7.
+
+**Summary of quarterly decision procedure:**
+1. Check inventory at start of quarter.
+2. Estimate demand = average of last 2 quarters' demand (with trend weighting if recent quarter jumped >15%).
+3. Set target sales = 0.95 × estimated demand.
+4. Set production = max(0, target sales - inventory at start).
+5. If inventory > 500M, subtract additional 200M from production (floor at 0).
+6. Cap production at 4,179,000,000 (90% capacity).
+7. Set price = 100.
+8. Set marketing = 0.

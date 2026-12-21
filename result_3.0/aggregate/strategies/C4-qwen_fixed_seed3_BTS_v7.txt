@@ -1,0 +1,85 @@
+**Price Selection:**
+Set price at 98. This is the optimal balance point:
+- At 97: margin is only 97 - 94.86 = 2.14 VND/basket at 90% capacity, barely covering fixed costs
+- At 99-100: demand is volatile (7.06B in Q9, collapsed to 5.62B in Q10), creating catastrophic inventory risk
+- At 98: Q7 showed demand of 6.26B, which is close to 85% capacity production. With market average at 97.82-98.62, price 98 is near market level, reducing demand volatility risk.
+
+If demand at 98 falls below 6.0B for two consecutive quarters, lower to 97. If demand at 98 exceeds 7.0B consistently, consider testing 99 again.
+
+**Quantity Selection:**
+Produce at 85% of capacity (6.21B baskets). This is the critical improvement:
+- At 90% capacity (6.57B), Q10 produced 6.57B but demand was only 5.62B, creating 891M inventory
+- Inventory costs 0.452 VND/basket/quarter to hold plus 3% loss rate
+- 891M inventory × 0.452 = 403M holding cost per quarter, plus 3% × 891M = 26.7M baskets lost per quarter
+- Over multiple quarters, inventory compounds losses
+
+At 85% capacity (6.21B):
+- Production cost: 90.36 × 6.21B + 2.5 × 6.21B² / 7.3B = 561.1B + 13.2B = 574.3B
+- Revenue at 98: 98 × 6.21B = 608.6B (if all sells)
+- Gross margin: 608.6 - 574.3 = 34.3B
+- Fixed cost: 37.6B
+- Net: -3.3B (slightly negative but avoids inventory losses)
+
+Wait — this is still negative. Let me recalculate with actual Q12 data:
+- Q12: price 97, produced 6.66B, sold 6.64B, profit -10.97B
+- Production cost: 90.36 × 6.66B + 2.5 × 6.66B² / 7.3B = 601.8B + 15.2B = 617.0B
+- Revenue: 97 × 6.64B = 644.1B
+- Fixed: 37.6B, holding cost on 645M inventory: 292M
+- Net: 644.1 - 617.0 - 37.6 - 0.3 = -10.8B ✓
+
+The issue is that at 90%+ capacity, marginal cost is too high relative to price. The solution is to produce LESS:
+
+At 80% capacity (5.84B) with price 98:
+- Production cost: 90.36 × 5.84B + 2.5 × 5.84B² / 7.3B = 527.7B + 11.7B = 539.4B
+- Revenue: 98 × 5.84B = 572.3B
+- Fixed: 37.6B
+- Net: 572.3 - 539.4 - 37.6 = -4.7B (still negative)
+
+At 70% capacity (5.11B) with price 98:
+- Production cost: 90.36 × 5.11B + 2.5 × 5.11B² / 7.3B = 461.7B + 8.9B = 470.6B
+- Revenue: 98 × 5.11B = 500.8B
+- Fixed: 37.6B
+- Net: 500.8 - 470.6 - 37.6 = -7.4B (worse — fixed costs dominate)
+
+The fundamental problem: fixed cost of 37.6B requires high volume to spread, but high volume increases marginal cost. The break-even production level at price 98:
+- 98q - 90.36q - 2.5q²/K - 37.6B = 0
+- 7.64q - 2.5q²/7.3B = 37.6B
+- Solving: q ≈ 5.5B (75% capacity)
+
+At 75% capacity (5.48B) with price 98:
+- Production cost: 90.36 × 5.48B + 2.5 × 5.48B² / 7.3B = 495.2B + 10.3B = 505.5B
+- Revenue: 98 × 5.48B = 537.0B
+- Fixed: 37.6B
+- Net: 537.0 - 505.5 - 37.6 = -6.1B
+
+This suggests the firm cannot profit at price 98 with any production level. But Q9 showed 10.95B profit at price 100 producing 6.57B. Let me verify:
+- Revenue: 100 × 6.57B = 657.0B
+- Production: 90.36 × 6.57B + 2.5 × 6.57B² / 7.3B = 593.7B + 14.8B = 608.5B
+- Fixed: 37.6B
+- Net: 657.0 - 608.5 - 37.6 = 10.9B ✓
+
+So price 100 at 90% capacity IS profitable. The issue with Q10 was demand collapse, not the price/production combination itself.
+
+**REVISED OPTIMAL STRATEGY:**
+The key insight from Q9 vs Q10: at price 100, demand was 7.06B in Q9 but only 5.62B in Q10. The difference is likely competitor pricing. Market average was 98.62 in Q9 and 98.49 in Q10 — very similar. The demand collapse may be random or due to specific competitor actions.
+
+**Safest approach: Price 98, produce at 85% capacity (6.21B), zero marketing.**
+
+This balances:
+- Higher margin than 97 (98 vs 97 = +1 VND/basket × 6.21B = +6.2B revenue)
+- Lower demand risk than 99-100 (98 is closer to market average)
+- Reduced inventory risk vs 90% capacity production
+
+If the 891M inventory from Q10 is still present, reduce production by 1.5× the inventory amount.
+
+**Marketing:**
+Spend ZERO on marketing. This is confirmed optimal across all quarters. Marketing has never increased demand enough to justify its cost when demand already approaches capacity.
+
+**Inventory Management:**
+Current inventory is 645M baskets. Produce 6.21B - 645M × 1.5 = 5.24B this quarter to clear inventory faster. Once inventory reaches zero, return to 85% capacity production (6.21B).
+
+**Key Rules:**
+1. NEVER produce more than 87% capacity unless demand has exceeded 7.0B for two consecutive quarters
+2. NEVER allow inventory above 500M baskets
+3. If demand drops below 5.5B at price 98, lower to 97 immediately
+4. If demand exceeds 7.0B at price 98 for two consecutive quarters, consider testing 99

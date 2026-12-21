@@ -1,0 +1,44 @@
+STRATEGY:
+
+PRICE: Use a market-index-relative pricing rule. Each quarter, observe the market price index from the prior quarter's report. Set your price as follows:
+
+- Default: price = market_price_index - 1.5 (rounded to nearest integer).
+- If market_price_index is between 99.0 and 100.0, set price = 98 (the proven sweet spot).
+- If market_price_index is above 100.0, set price = market_price_index - 1.5 (e.g., index 101 → price 99.5, index 102 → price 100.5).
+- If market_price_index is below 99.0, set price = market_price_index - 1.5 (e.g., index 98 → price 96.5, index 97 → price 95.5).
+- Floor: never price below 95.
+- Ceiling: never price above 100. If the formula yields above 100, cap at 100.
+- If prior quarter demand fell below 2.80B, cut price by 2 points from the formula result next quarter.
+- If prior quarter demand exceeded 3.50B (massive excess demand), add 0.5 to the formula result next quarter (test upward).
+
+RATIONALE: Across Q21-Q24, the market index has been remarkably stable at 99.45-99.52. At price 98 (index minus ~1.5), demand has been 3.08B-3.58B — always at or above capacity. The index-relative rule automatically adapts if the market shifts, rather than being locked to a fixed number that may become suboptimal. The -1.5 offset has been validated: at 98 with index ~99.5, we consistently sell out. If the index rises to 101+, we can price at 99.5 and capture more margin. If it drops to 97, we price at 95.5 and maintain volume.
+
+QUANTITY: Always produce at full capacity (3,102,549,447 baskets). At the target price offset of -1.5 from market index, demand has never fallen below capacity in any recent quarter. Full capacity ensures maximum revenue capture. Only reduce production if:
+- Demand fell below 2.80B in the prior quarter AND inventory exceeds 200M baskets.
+- In that case, reduce production to 2.90B baskets.
+
+MARKETING: Increase marketing to 1,000,000,000 VND per quarter (up from 500M). Rationale:
+- At price 98 with 3.10B baskets sold, revenue is ~304B. The 3% cap allows up to ~9.1B in marketing.
+- 1B VND is only 0.33% of revenue — still very conservative.
+- Previous tests of higher marketing (700M, 1B) were rejected when combined with price changes. Testing marketing alone at 1B while keeping the proven -1.5 offset pricing isolates the marketing effect.
+- If demand already exceeds capacity by 300M+ baskets, the extra marketing may not help (we're capacity-constrained). But if demand softens, 1B marketing provides a buffer.
+- If the marketing cap is below 1B, spend the maximum allowed.
+- If prior quarter profit was negative, cut marketing to 500M next quarter.
+
+INVENTORY MANAGEMENT: At the target price offset, inventory should remain near zero. If inventory builds above 100M baskets, cut price by 1 point below the formula next quarter. If inventory exceeds 300M, cut by 2 points. Do not accumulate inventory — holding costs and 3% loss per quarter erode value.
+
+PROFIT PROTECTION RULES:
+- Fixed costs + interest = ~21.4B VND/quarter minimum overhead.
+- At price 98 with index ~99.5, margin is ~4.61 VND/basket. At 3.10B baskets sold, contribution is ~14.3B.
+- At price 99.5 (if index rises to 101), margin is ~6.11 VND/basket. At 3.10B baskets, contribution is ~18.9B.
+- At price 96.5 (if index drops to 98), margin is ~3.11 VND/basket. At 3.10B baskets, contribution is ~9.6B.
+- We need the formula price to reliably cover fixed costs. If formula yields below 96, we're in trouble — cut marketing to 200M and hold price at 96 minimum.
+
+SUMMARY OF KEY RULES:
+1. Price: market_index - 1.5, rounded to nearest integer. Floor 95, ceiling 100. If index is 99.0-100.0, use 98.
+2. Quantity: Full capacity always (3,102,549,447 baskets).
+3. Marketing: 1,000,000,000 VND per quarter (or cap if lower). Cut to 500M if prior profit was negative.
+4. If prior quarter demand exceeded 3.50B, add 0.5 to formula price next quarter.
+5. If prior quarter demand fell below 2.80B, subtract 2 from formula price next quarter.
+6. If inventory exceeds 100M, subtract 1 from formula price. If exceeds 300M, subtract 2.
+7. Never price below 95. Never price above 100.

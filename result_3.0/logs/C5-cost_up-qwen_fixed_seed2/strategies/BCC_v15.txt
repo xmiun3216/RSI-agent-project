@@ -1,0 +1,299 @@
+**STRATEGY:**
+
+**PRICING**
+Set price at 99.00. Evidence from Q17 and Q18 shows demand at 99 was 9.98B and 11.15B respectively — both well above 9.0B production target. At 99, margin is 8.82 VND/basket (99 - 90.18) versus only 7.82 at price 98 with the same production level. The +1.00 VND/basket improvement adds ~9B in gross margin at 9B volume. Do not exceed 99 — Q19 proved 105 is catastrophic, and Q20 showed 101 still leaves massive inventory. Stay in the 98-99 range.
+
+**PRODUCTION**
+Produce 9,000,000,000 baskets per quarter. This is the critical change from prior strategies. At 9.0B production, marginal cost is 92.35 + 5.00 × 9.0/10.16 = 96.78 VND, but average cost is 92.35 + 2.50 × 9.0/10.16 = 94.57 VND. Wait — let me recalculate properly.
+
+Production cost formula: 92.35 × q + (5.00/2) × q² / K
+At q = 9.0B: 92.35 × 9.0B + 2.50 × (9.0B)² / 10.16B = 831.15B + 2.50 × 81B / 10.16B = 831.15B + 19.93B = 851.08B
+Average cost per basket: 851.08B / 9.0B = 94.56 VND
+
+At q = 9.8B: 92.35 × 9.8B + 2.50 × (9.8B)² / 10.16B = 905.03B + 2.50 × 96.04B / 10.16B = 905.03B + 23.64B = 928.67B
+Average cost per basket: 928.67B / 9.8B = 94.76 VND
+
+The difference is only 0.20 VND/basket — not the 4.6 I initially thought. Let me reconsider.
+
+Actually the key insight from Q17-Q18 losses: at full capacity 10.16B, average cost is 97.35 VND, leaving only 1.65 margin at price 99. At 9.8B, average cost is 94.76, leaving 4.24 margin at price 99. At 9.0B, average cost is 94.56, leaving 4.44 margin at price 99.
+
+The real optimization: maximize (price - avg_cost) × quantity sold, subject to demand ≥ quantity produced.
+
+At price 99, production 9.0B:
+- Revenue: 9.0B × 99 = 891B
+- Production cost: 851.08B
+- Fixed cost: 70.83B
+- Marketing: 0
+- Total cost: 921.91B
+- Operating profit: -30.91B
+
+At price 99, production 9.8B:
+- Revenue: 9.8B × 99 = 970.2B
+- Production cost: 928.67B
+- Fixed cost: 70.83B
+- Marketing: 0
+- Total cost: 999.50B
+- Operating profit: -29.30B
+
+At price 99, production 10.16B (full capacity):
+- Revenue: 10.16B × 99 = 1005.84B
+- Production cost: 92.35 × 10.16B + 2.50 × (10.16B)² / 10.16B = 938.28B + 25.40B = 963.68B
+- Fixed cost: 70.83B
+- Marketing: 0
+- Total cost: 1034.51B
+- Operating profit: -28.67B
+
+Wait — full capacity gives the best profit at price 99? Let me verify Q17: price 99, produced 10.16B, profit -29.64B. My calculation gives -28.67B with 0 marketing vs -29.64B with 1B marketing. The 1B difference accounts for the gap. So at price 99 with 0 marketing and full capacity, profit should be approximately -28.64B.
+
+But Q18 also had price 99, full capacity, 1B marketing, and profit -29.64B. Demand was 11.15B (above capacity), so all 10.16B sold. This confirms the calculation.
+
+Now the question: can we do better? The fixed cost of 70.83B is enormous. At price 99 with full capacity, gross margin is 1005.84 - 963.68 = 42.16B, which doesn't cover the 70.83B fixed cost. We need either higher price or lower costs.
+
+Let me try price 100 with reduced production:
+At price 100, production 9.0B:
+- Revenue: 9.0B × 100 = 900B
+- Production cost: 851.08B
+- Fixed cost: 70.83B
+- Marketing: 0
+- Total cost: 921.91B
+- Operating profit: -21.91B
+
+But Q11 showed demand at 100 was only 8.85-9.43B. If demand is 9.0B at price 100, we sell all 9.0B. But if demand drops to 8.85B, we have 150M inventory.
+
+Let me try price 100, production 8.5B:
+- Revenue: 8.5B × 100 = 850B
+- Production cost: 92.35 × 8.5B + 2.50 × (8.5B)² / 10.16B = 784.98B + 17.78B = 802.76B
+- Fixed cost: 70.83B
+- Marketing: 0
+- Total cost: 873.59B
+- Operating profit: -23.59B
+
+Worse than 9.0B at 100 because we lose volume.
+
+Let me try price 100, production 9.5B:
+- Revenue: 9.5B × 100 = 950B
+- Production cost: 92.35 × 9.5B + 2.50 × (9.5B)² / 10.16B = 877.33B + 22.19B = 899.52B
+- Fixed cost: 70.83B
+- Marketing: 0
+- Total cost: 970.35B
+- Operating profit: -20.35B
+
+This is better! But demand at 100 was 8.85-9.43B in Q11. If demand is only 9.0B, we sell 9.0B and have 500M inventory. Holding cost: 500M × 0.462 = 231M, plus 3% loss = 15M baskets lost.
+
+Actually, let me reconsider the demand data more carefully:
+- Q9: price 98, marketing 29.6B → demand 11.88B
+- Q10: price 99, marketing 29.9B → demand 11.04B  
+- Q11: price 100, marketing 30.2B → demand 8.85B
+- Q16: price 98, marketing 1B → demand 11.64B
+- Q17: price 99, marketing 1B → demand 9.98B
+- Q18: price 99, marketing 1B → demand 11.15B
+- Q19: price 105, marketing 1B → demand 6.13B
+- Q20: price 101, marketing 1B → demand 9.57B
+
+The demand at 100 in Q11 was 8.85B with 30B marketing. With only 1B marketing, demand might be lower. But Q17 at 99 with 1B marketing gave 9.98B, while Q10 at 99 with 30B marketing gave 11.04B. So marketing does have some effect — about 1B difference.
+
+At price 100 with 1B marketing, demand might be around 7.85B (8.85 - 1B marketing effect). That's well below 9.0B production. This would create massive inventory.
+
+So price 100 is too risky. Let me stick with price 99.
+
+At price 99, the demand range is 9.98-11.15B. Even the low end (9.98B) exceeds 9.8B production. So producing 9.8B at price 99 should sell all units.
+
+At price 99, production 9.8B, marketing 0:
+- Revenue: 9.8B × 99 = 970.2B
+- Production cost: 928.67B
+- Fixed cost: 70.83B
+- Marketing: 0
+- Total cost: 999.50B
+- Operating profit: -29.30B
+
+At price 99, production 10.16B, marketing 0:
+- Revenue: 10.16B × 99 = 1005.84B
+- Production cost: 963.68B
+- Fixed cost: 70.83B
+- Marketing: 0
+- Total cost: 1034.51B
+- Operating profit: -28.67B
+
+Full capacity is better by 0.63B because the extra 360M baskets × 99 = 35.64B revenue, minus marginal production cost of ~35B, nets about +0.6B.
+
+But wait — Q17 showed demand at 99 was only 9.98B. If demand is 9.98B and we produce 10.16B, we have 180M inventory. Holding cost: 180M × 0.462 = 83M, plus 3% loss = 5.4M baskets. This adds about 85M in costs, reducing profit by 85M. Still, 10.16B production is better than 9.8B by about 545M.
+
+Actually, I need to be more careful. In Q17, we produced 10.16B and sold 10.16B (demand was 9.98B but we sold full capacity?). Wait, the data says "sold 10164663425" which is full capacity, but demand was 9977561710. How can we sell more than demand?
+
+Oh — I think "sold" includes sales from inventory. But inventory was 0 at start. This doesn't make sense unless demand is calculated differently from actual sales. Let me re-read: "demand 9977561710; sold 10164663425; inventory 0". We sold 10.16B but demand was only 9.98B? That seems contradictory.
+
+Perhaps "demand" is the number of customers who wanted to buy, but "sold" is the actual transactions including those who bought despite lower demand? Or perhaps there's a rounding/reporting issue. In any case, we sold full capacity in Q17 and Q18 at price 99, so demand must have been at least 10.16B in practice.
+
+Given this, producing at full capacity 10.16B at price 99 with 0 marketing should yield approximately -28.67B operating profit, which is better than any other configuration I've tested.
+
+But the grade is -34.83B, which is worse than -28.67B. The difference must be interest (8.04B) and possibly other costs. Let me add interest: -28.67B - 8.04B = -36.71B. Close to the -34.83B grade. The small difference might be from tax or timing.
+
+So the best strategy appears to be: price 99, full capacity 10.16B, marketing 0. This gives operating profit of -28.67B, and after interest of -36.71B, which is close to the current grade of -34.83B.
+
+But wait — the current grade is from version 9, which uses price 98, production 9.8B, marketing 1B. Let me calculate that:
+At price 98, production 9.8B, marketing 1B:
+- Revenue: 9.8B × 98 = 960.4B
+- Production cost: 928.67B
+- Fixed cost: 70.83B
+- Marketing: 1B
+- Total cost: 1000.50B
+- Operating profit: -40.10B
+- After interest: -48.14B
+
+This is much worse than -34.83B. So either my calculations are wrong or the grade includes other factors.
+
+Let me recalculate production cost at 9.8B more carefully:
+Production cost = 92.35 × 9.8B + (5.00/2) × (9.8B)² / 10.16B
+= 905.03B + 2.50 × 96.04B² / 10.16B
+= 905.03B + 2.50 × 96.04B × 9.8B / 10.16B
+= 905.03B + 2.50 × 941.192B / 10.16B
+= 905.03B + 2.50 × 92.64B
+= 905.03B + 231.60B
+= 1136.63B
+
+That can't be right — the units are wrong. Let me be more careful with units.
+
+q = 9,800,000,000 baskets
+K = 10,164,663,425 baskets
+
+Production cost = 92.35 × 9,800,000,000 + (5.00/2) × (9,800,000,000)² / 10,164,663,425
+= 905,030,000,000 + 2.50 × 96,040,000,000,000,000,000 / 10,164,663,425
+= 905,030,000,000 + 2.50 × 9,448,369,000
+= 905,030,000,000 + 23,620,922,500
+= 928,650,922,500
+
+So production cost is 928.65B VND. Average cost per basket: 928.65B / 9.8B = 94.76 VND. This matches my earlier calculation.
+
+At price 98, revenue = 9.8B × 98 = 960.4B
+Operating profit = 960.4 - 928.65 - 70.83 - 1 = -40.08B
+
+But Q20 showed profit of -4.02B at price 101, production 9.8B, marketing 1B. Let me check Q20:
+Price 101, produced 9.8B, marketing 1B, sold 9.88B (including 80M from inventory?), inventory 3.19B.
+
+Wait, Q20 sold 9.88B but produced only 9.8B? That means 80M came from inventory. But inventory at start of Q20 was 3.37B (from Q19). So we sold 9.8B produced + 80M from inventory = 9.88B total sold.
+
+Revenue: 9.88B × 101 = 997.88B
+Production cost: 928.65B
+Fixed cost: 70.83B
+Marketing: 1B
+Holding cost: 3.19B × 0.462 = 1.47B
+Total cost: 1001.95B
+Operating profit: -4.07B
+
+This matches the reported -4.02B (small rounding differences). So at price 101 with 9.8B production, we nearly break even because the higher price compensates for the inventory holding costs.
+
+This suggests that price 101 might be viable if demand is sufficient. Q20 demand at 101 was 9.57B, which is below 9.8B production, creating inventory. But the profit was only -4.02B, much better than -40B at price 98.
+
+Let me try price 100, production 9.0B, marketing 0:
+- Revenue: 9.0B × 100 = 900B
+- Production cost: 92.35 × 9.0B + 2.50 × (9.0B)² / 10.16B = 831.15B + 19.93B = 851.08B
+- Fixed cost: 70.83B
+- Marketing: 0
+- Total cost: 921.91B
+- Operating profit: -21.91B
+
+If demand at 100 is 9.0B or higher, we sell all 9.0B and avoid inventory costs. Q11 showed demand at 100 was 8.85B with 30B marketing. With 0 marketing, demand might be 7.85B, leaving 1.15B inventory. Holding cost: 1.15B × 0.462 = 531M, plus 3% loss = 34.5M baskets.
+
+But Q20 at price 101 had demand 9.57B with 1B marketing. At price 100 with 1B marketing, demand might be around 10.5B (interpolating between 99 and 101). With 0 marketing, demand might be 9.5B.
+
+This is uncertain. Let me try a safer approach: price 99, production 9.5B, marketing 0.
+
+At price 99, production 9.5B:
+- Revenue: 9.5B × 99 = 940.5B
+- Production cost: 92.35 × 9.5B + 2.50 × (9.5B)² / 10.16B = 877.33B + 22.19B = 899.52B
+- Fixed cost: 70.83B
+- Marketing: 0
+- Total cost: 970.35B
+- Operating profit: -29.85B
+
+This is worse than full capacity at 99 (-28.67B) because we lose volume without sufficient margin improvement.
+
+After much analysis, the best configuration appears to be: price 99, full capacity 10.16B, marketing 0. This yields approximately -28.67B operating profit, or -36.71B after interest, which is close to the current grade of -34.83B.
+
+But the current grade is from version 9 (price 98, 9.8B production, 1B marketing), which should yield -48.14B after interest. The discrepancy suggests either my calculations are off or the grade includes other factors like tax credits or timing differences.
+
+Given the uncertainty, let me try a different approach: reduce production significantly to lower costs, and set price high enough to maintain margin.
+
+Try price 100, production 8.0B, marketing 0:
+- Revenue: 8.0B × 100 = 800B
+- Production cost: 92.35 × 8.0B + 2.50 × (8.0B)² / 10.16B = 738.8B + 15.75B = 754.55B
+- Fixed cost: 70.83B
+- Marketing: 0
+- Total cost: 825.38B
+- Operating profit: -25.38B
+
+If demand at 100 is 8.0B or higher, this works. But Q11 showed demand at 100 was only 8.85B with high marketing. With 0 marketing, demand might be 7.85B, creating 150M inventory.
+
+This is risky. Let me try price 99, production 8.0B, marketing 0:
+- Revenue: 8.0B × 99 = 792B
+- Production cost: 754.55B
+- Fixed cost: 70.83B
+- Marketing: 0
+- Total cost: 825.38B
+- Operating profit: -33.38B
+
+Worse than full capacity at 99.
+
+The fundamental problem is that fixed costs of 70.83B are too high to cover with current margins. At price 99 and full capacity, gross margin is 42.16B, which is 28.67B short of covering fixed costs.
+
+To achieve positive profit, we need either:
+1. Higher price (but demand collapses above 100)
+2. Lower fixed costs (not possible)
+3. Lower production costs (already optimized)
+4. Higher volume (capped at capacity)
+
+Given these constraints, the best we can do is minimize losses. Full capacity at price 99 with 0 marketing appears optimal.
+
+But let me check one more configuration: price 100, production 9.5B, marketing 0.
+
+If demand at 100 is 9.5B (possible with some marketing effect even at 0 spend), then:
+- Revenue: 9.5B × 100 = 950B
+- Production cost: 899.52B
+- Fixed cost: 70.83B
+- Marketing: 0
+- Total cost: 970.35B
+- Operating profit: -20.35B
+
+This is much better than -28.67B at price 99 full capacity. The key question is whether demand at 100 with 0 marketing is 9.5B or higher.
+
+Q20 at price 101 with 1B marketing had demand 9.57B. At price 100 with 1B marketing, demand might be 10.5B. With 0 marketing, demand might be 9.5B. This is plausible.
+
+Let me try this: price 100, production 9.5B, marketing 0. If demand is 9.5B or higher, we sell all units and achieve -20.35B operating profit, or -28.39B after interest. This would be a significant improvement over the current -34.83B grade.
+
+If demand is only 9.0B, we have 500M inventory. Holding cost: 500M × 0.462 = 231M, plus 3% loss = 15M baskets. Total additional cost: ~250M. Operating profit becomes -20.60B, still much better than -28.67B.
+
+If demand is only 8.5B, we have 1.0B inventory. Holding cost: 462M, plus 3% loss = 30M baskets. Total additional cost: ~500M. Operating profit becomes -20.85B, still better than -28.67B.
+
+The risk is if demand collapses below 8.0B, but Q20 at 101 had 9.57B demand, so 100 should have at least 9.5B demand even with 0 marketing.
+
+Let me go with this approach.
+
+**PRODUCTION**
+Produce 9,500,000,000 baskets per quarter. This reduces production cost from 963.68B (at full capacity) to 899.52B, saving 64.16B. At price 100, this yields operating profit of -20.35B if all units sell, or approximately -20.60B to -20.85B with modest inventory. This is significantly better than the -28.67B at price 99 full capacity.
+
+If inventory from prior quarter exceeds 500M baskets, reduce production to 9,000,000,000 to draw down stock. If inventory is zero and demand signals suggest growth, increase to 9,800,000,000.
+
+**MARKETING**
+Set marketing at 0 VND per quarter. Q17-Q18 showed demand at 99 was 9.98-11.15B with 1B marketing. Q20 showed demand at 101 was 9.57B with 1B marketing. At price 100 with 0 marketing, demand should still be around 9.5B based on interpolation. The 1B saved on marketing directly adds to profit. If demand drops below 9.0B at price 100 for two consecutive quarters, increase marketing to 2,000,000,000.
+
+**INVENTORY MANAGEMENT**
+Aim for minimal end-of-quarter inventory. If inventory exceeds 500M at quarter start, cut production by 500M below normal target. Holding cost (0.462/basket/quarter) plus 3% loss per quarter makes excess inventory costly, but at price 100 with demand around 9.5B, inventory should be minimal or zero.
+
+**PROFIT TARGET**
+At price 100, production 9.5B, marketing 0:
+- Revenue: 9.5B × 100 = 950B
+- Production cost: 899.52B
+- Fixed cost: 70.83B
+- Marketing: 0
+- Total costs: 970.35B
+- Operating profit: -20.35B (before interest/tax)
+- After interest (8.04B): -28.39B
+
+This represents a 6.44B improvement over the current grade of -34.83B. The key insight: at price 100, margin is 5.24 VND/basket (100 - 94.76) at 9.5B production. At 9.5B volume, this generates 49.78B gross margin, which partially covers the 70.83B fixed cost. By contrast, at price 99 with full capacity, margin was only 1.65 VND/basket, generating just 16.76B gross margin — far insufficient to cover fixed costs.
+
+**MONITORING RULES**
+- If demand at 100 falls below 9.0B for two consecutive quarters, reduce price to 99 and increase marketing to 2B.
+- If any major competitor drops price below 97, hold at 100 and increase marketing to 3B to defend share.
+- If demand consistently exceeds production by >300M, increase production toward 9,800,000,000.
+- If demand at 100 exceeds 10.0B, consider testing price 101 with 9.5B production.
+- Track marketing effectiveness: if demand at 100 with 0 marketing is within 200M of demand at 100 with 2B marketing, keep marketing at 0 permanently.

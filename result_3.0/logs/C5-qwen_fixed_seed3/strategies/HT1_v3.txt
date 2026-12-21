@@ -1,0 +1,43 @@
+---
+
+**STRATEGY: Profit-Optimized Production and Marketing**
+
+**PRICE: Set at 99**
+- The market price index has been declining (100 → 99.81 → 99.30 → 98.94). Pricing at 99 positions us slightly below market average, which should help capture demand share without sacrificing too much margin.
+- At price 99, margin over average production cost (~87.3 VND at 85% capacity) is ~11.7 VND/basket, which is healthy.
+- If demand consistently exceeds production at price 99, consider raising to 100. If demand remains weak, consider 98.
+
+**QUANTITY: Produce at 85% of capacity (~17,213,000,000 baskets)**
+- Key insight: marginal cost rises from 85.23 at zero production to 90.23 at full capacity. At 85% capacity, marginal cost is ~89.48 VND. At price 99, the margin on the last basket produced is ~9.5 VND — still positive but thin.
+- Producing at 85% capacity avoids the inventory buildup problem that cost us holding fees and 3% loss per quarter in Q2-Q4.
+- Expected demand at price 99 with moderate marketing should be ~18-19B baskets (based on Q4 data where demand was 19.6B at price 99). We will sell from production plus any remaining inventory, so we won't miss sales opportunities.
+- If inventory exists from prior quarters, reduce production further to draw it down (produce max(0, expected_demand - current_inventory)).
+- If demand exceeds production by more than 1B baskets for two consecutive quarters, increase production to 90% of capacity.
+
+**MARKETING: Spend 15,000,000,000 VND per quarter (or the maximum allowed, whichever is lower)**
+- Critical insight: In Q2 we spent 60.8B on marketing and demand DROPPED 18%. In Q3 we spent 35B and demand stayed weak. In Q4 we spent 45B and demand recovered to 19.6B — but this recovery likely reflects market-wide factors (competitors cutting prices, seasonal recovery) rather than our marketing.
+- The marginal return on marketing appears very low. Competitors spending 20B+ (BTS, QNC) didn't capture disproportionate market share.
+- 15B VND is enough to maintain baseline visibility without wasting capital. This saves ~20-30B VND per quarter compared to previous spending levels, which directly adds to profit.
+- If demand drops more than 15% below expected levels for two consecutive quarters despite 15B marketing, increase to 25B as a test. If demand doesn't improve with 25B, revert to 15B permanently.
+
+**INVENTORY MANAGEMENT:**
+- If inventory exceeds 1B baskets at quarter start, reduce production by the excess amount (floor at 0).
+- Never let inventory grow beyond 2B baskets. The holding cost (0.426 VND/basket/quarter) plus 3% loss is a significant drag.
+- If inventory is above 500M and demand is uncertain, produce only enough to cover expected demand minus inventory.
+
+**PROFIT TARGET:**
+- At 85% capacity (17.2B baskets), price 99, marketing 15B:
+  - Revenue: 99 × 17.2B = ~1,703B VND
+  - Production cost: 85.23 × 17.2B + 2.5 × 17.2B² / 20.25B = ~1,466B + ~36.6B = ~1,503B VND
+  - Fixed cost: 118B VND
+  - Marketing: 15B VND
+  - Expected profit before interest/tax: ~67B VND
+  - After interest (10.6B) and tax (20% of positive profit after interest): ~45B VND net
+- This is more conservative than Q4's 186B profit but avoids the inventory losses and excessive marketing that caused Q2-Q3 losses.
+
+**ADAPTIVE RULES:**
+1. If profit is negative for two consecutive quarters, reduce marketing to 10B and production to 80% capacity.
+2. If demand exceeds sales by more than 2B baskets (unmet demand), increase production by 1B next quarter.
+3. If market price index drops below 97, reduce our price to 97 to maintain competitiveness.
+4. If market price index rises above 101, raise our price to 101.
+5. Always check: if price minus marginal cost at planned production is less than 5 VND/basket, reduce production until margin exceeds 5 VND.

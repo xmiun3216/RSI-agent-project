@@ -1,0 +1,34 @@
+**STRATEGY:**
+
+**Price:** Set price at 99 by default. This remains competitive against BTS, SCJ, HOM, and small firms while staying below QNC’s higher pricing. Do not chase BCC down to 96 unless demand falls below 16B for two consecutive quarters while we are already producing near the demand forecast. If price is cut, only cut to 98, not lower, because margin loss is severe.
+
+**Quantity:** The key improvement is to stop treating demand as permanently capacity-constrained. Q5 showed demand above capacity, but Q6-Q7 showed demand collapsing while production stayed near full capacity, causing huge inventory losses.
+
+At the start of each quarter, estimate expected demand using the most recent quarters:
+
+- If inventory is 0 or below 500M baskets: expected demand = average of the last 3 quarters’ demand, capped at capacity.
+- If inventory is above 500M: expected demand = average of the last 2 quarters’ demand, capped at capacity.
+- If the latest quarter’s demand is more than 10% below the prior quarter’s demand, treat the latest quarter as more important: expected demand = 0.7 × latest demand + 0.3 × prior demand.
+- Never produce more than expected demand + 500M baskets unless inventory is below 500M and the last quarter clearly showed demand above capacity.
+
+Production rule:
+
+- If inventory is 0: produce min(capacity, expected demand + 500M).
+- If inventory is 500M to 2B: produce min(capacity, expected demand - 300M).
+- If inventory is above 2B: produce min(capacity, expected demand - 1B), and never produce more than 16B while inventory is above 2B.
+- If inventory exceeds 4B, cut production aggressively to expected demand - 2B, even if that is far below capacity.
+
+This rule is the main change: full-capacity production is only correct when demand is clearly above capacity. In Q6-Q7, demand fell to 17.5B and 16.9B, but production stayed near 20.25B, creating inventory that destroyed profit. The improved strategy should have produced much less in those quarters.
+
+**Marketing:** Keep marketing at 6B VND per quarter. This level has been sufficient and there is no evidence that higher marketing improves demand. Do not exceed 8B unless demand falls below 16B for two consecutive quarters while price remains at 99 and inventory is under control. Never return to 12B-15B marketing.
+
+**Inventory management:** Inventory is the largest profit risk. Holding cost and 3% loss make excess baskets very expensive, especially when demand is uncertain. Target inventory below 1B by quarter end. If inventory is above 2B, prioritize cash recovery and inventory reduction over short-term production volume.
+
+**Monitoring rules:**
+- If demand exceeds capacity by more than 1B and inventory is low, produce at full capacity.
+- If demand is between 17B and 19B, produce around demand, not capacity.
+- If demand falls below 16B, reduce production to demand and consider price 98 only if inventory remains high after one quarter.
+- If competitors raise prices to 100+, hold at 99 and continue demand-matched production.
+- If BCC stays at 96, do not automatically follow; only consider 98 if our demand falls below 16B and inventory is above 1B.
+
+**Profit logic:** The best profit outcome comes from selling close to demand without creating inventory. At price 99, demand can range from 17B to 22B, so production must adapt quarterly. Producing 20B+ is profitable only when demand is clearly above 20B. When demand drops below capacity, overproduction turns a good margin into large losses through holding costs, inventory loss, and wasted marginal production cost.

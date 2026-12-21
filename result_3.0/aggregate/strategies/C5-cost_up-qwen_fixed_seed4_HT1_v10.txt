@@ -1,0 +1,61 @@
+---
+
+**STRATEGY: Demand-Matched Production at Optimal Price with Adaptive Marketing**
+
+**Core Principle:** The two biggest profit killers are (1) overproduction creating inventory holding costs and losses, and (2) excessive marketing that costs more than the incremental demand it generates. Fix both by producing strictly below or at expected demand and by keeping marketing at the minimum level that sustains demand near capacity. The Q16 disaster (-444B) proved that producing at full capacity when demand can suddenly drop is catastrophic — we must use a demand-forecasting guard.
+
+**Price:**
+- Set price at 97.0 consistently. This is the proven level: demand has been 14.6B–21.9B at this price across Q13–Q16. The margin at 97.0 is ~6.77 VND/basket.
+- Never exceed 97.5. At 97.5 in Q9, demand crashed to 15.6B. At 98+, demand is even lower. The demand cliff is between 97.0 and 97.5.
+- Do not go below 96.5 unless competitors all drop below 96. At 96.5, margin drops to ~6.27 and the volume gain is marginal.
+
+**Marketing:**
+- Set marketing at 30B VND per quarter (up from 25B). Rationale: Q16 demand dropped to 14.6B with 25B marketing. While this may have been a market-wide shock (total market sales also dropped from 89.2B to 86.0B), a slightly higher marketing budget provides insurance against demand softening. The extra 5B costs far less than the 444B loss from overproduction.
+- Evidence: At 47B marketing (Q10), demand was 20.69B. At 61B (Q11), demand was only 18.09B. At 25B (Q13–Q15), demand was 19.5B, 21.9B, 20.3B. The marginal return above 30B is still negative.
+- Only increase marketing above 35B if demand drops below 16B at price 97.0 for two consecutive quarters (indicating a structural demand shift, not noise).
+- Never spend more than 40B on marketing unless demand exceeds capacity by more than 2B.
+
+**Quantity — CRITICAL CHANGE: Demand-Forecasting Guard:**
+- The Q16 disaster happened because we produced 20.25B (full capacity) when demand was only 14.6B. We must NEVER blindly produce at full capacity.
+- **Production formula:** production = min(capacity, forecast_demand - current_inventory + 0.3B buffer)
+- **Forecast demand calculation:**
+  - Start with baseline of 19.0B (average of Q13–Q15 demand at 97.0 with 25B marketing).
+  - If the most recent quarter's demand was below 17B, reduce forecast to 16.0B for the next quarter (conservative reset after a demand shock).
+  - If the most recent quarter's demand was 17–19B, use 18.0B as forecast.
+  - If the most recent quarter's demand was 19–21B, use 19.5B as forecast.
+  - If the most recent quarter's demand exceeded 21B, use 20.0B as forecast (still below capacity to avoid overproduction risk).
+- **Hard rules (override forecast):**
+  - If inventory > 1B at quarter start: produce at most 16B (aggressively clear stock).
+  - If inventory is 0.5–1B: produce at most 18B.
+  - If inventory < 0.5B: produce at most 19.5B.
+  - If last quarter's demand was below 17B: produce at most 17B regardless of inventory (demand shock protection).
+  - Never produce more than 20.0B regardless of inventory level (safety cap below full capacity of 20.25B).
+- The cost of overproducing 1B baskets: ~88B wasted (production cost + holding + 3% loss). The cost of underproducing 1B: lose ~6.77B margin. Underproduction is 13x cheaper than overproduction. Always err on the side of underproduction.
+
+**Inventory Management:**
+- Target zero inventory at all times.
+- Each basket held costs 0.426 VND/quarter + 3% loss per quarter. At 2B inventory, that's ~0.85B holding + ~2.5B in lost product value = ~3.35B per quarter.
+- If inventory exceeds 1B at quarter start, reduce production by 2B below normal target.
+- If inventory exceeds 2B, reduce production to 15B maximum.
+- If inventory exceeds 4B (like Q16's 5B), reduce production to 12B maximum and consider dropping price to 96.5 to accelerate sales.
+
+**Monitoring and Adjustments:**
+- Track demand each quarter. If demand at 97.0 with 30B marketing is consistently below 17B for 2+ quarters, consider:
+  - Reducing price to 96.5 to stimulate demand.
+  - Increasing marketing to 40B (but not beyond 45B).
+- If demand exceeds 20B consistently (3+ quarters), consider testing 97.25 (but only if inventory is zero).
+- If market price index drops below 97, consider reducing price to 96.5 to maintain competitive position.
+- If competitors all price below 96, reduce to 95.5.
+- **Key lesson from Q16:** Total market sales dropped from 89.2B to 86.0B in Q16. If total market sales drop more than 3% quarter-over-quarter, reduce production forecast by 15% to account for demand shock.
+
+**Profit Target:**
+- At price 97.0, producing 19.0B, selling 19.0B with 30B marketing:
+  - Revenue: 97.0 × 19.0B = 1843B
+  - Production cost: ~1620B (at 19B production)
+  - Fixed cost: 118.1B
+  - Marketing: 30B
+  - Holding: ~0 (target zero inventory)
+  - Gross profit: ~75B before interest/tax
+- This is conservative but avoids the catastrophic losses from overproduction (-444B in Q16) and marketing waste (-173B in Q11).
+- If demand exceeds capacity and we can sell 20B+, profit rises to ~90-100B.
+- The key insight: consistent 50-80B profit per quarter beats the boom-bust cycle. The demand-forecasting guard prevents the catastrophic downside while the proven price and lean marketing capture steady upside.

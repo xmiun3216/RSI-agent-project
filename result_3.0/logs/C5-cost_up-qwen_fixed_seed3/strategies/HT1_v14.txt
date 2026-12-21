@@ -1,0 +1,83 @@
+---
+
+**STRATEGY (Version 13):**
+
+**Price: Set at 98 every quarter.**
+The market price index has been running at 98.23–98.49 in recent quarters, and competitors (BTS at 100, QNC at 97, small firms averaging ~99.6) are pricing well above 96. At price 98, we are at or below the market average, which should keep demand healthy. Historical data shows demand at 97 was 19.6B (Q19) and 19.3B (Q20) — still very strong. At 98, demand may be slightly lower (perhaps 17-18B) but the margin per basket is dramatically higher. With the 5% input cost increase (base 89.49), we MUST capture more margin per basket or we cannot cover fixed costs. Price 98 gives margin of ~5.07/basket at 14B production vs only ~2.07 at price 96 with 18B production. The total margin is far superior at 98/14B.
+
+**Quantity: Produce 14,000,000,000 baskets per quarter (69% of capacity).**
+This is the critical fix. The fundamental problem is that the quadratic cost term makes high-volume production extremely expensive. At 14B production:
+- Marginal cost = 89.49 + 5.00 × 14/20.25 = 92.93 VND/basket
+- Average cost = 89.49 + 2.5 × 14/20.25 = 91.22 VND/basket
+- At price 98, margin = 6.78/basket average, ~5.07/basket marginal
+- Revenue from 14B sold = 98 × 14B = 1,372B
+- Production cost = 89.49 × 14B + 2.5 × 14B² / 20.25B = 1,252.86B + 241.98B = 1,494.84B... 
+
+Wait — let me recalculate. Production cost formula: 89.49 × q + (5.00/2) × q² / K.
+At q = 14B: 89.49 × 14B + 2.5 × (14B)² / 20.25B = 1,252.86B + 2.5 × 196B² / 20.25B = 1,252.86B + 2.5 × 9.68B = 1,252.86B + 24.2B = 1,277.06B.
+Revenue at 98 × 14B = 1,372B. Gross margin = 1,372B - 1,277.06B = 94.94B.
+Fixed cost = 118.11B. Operating profit = 94.94B - 118.11B = -23.17B. Still negative but MUCH better than -53B.
+
+Actually, let me reconsider. The fixed cost of 118.11B is enormous. We need to maximize (price - avg_cost) × quantity sold to exceed 118.11B.
+
+Let me try q = 16B at price 98:
+- Production cost = 89.49 × 16B + 2.5 × 256B² / 20.25B = 1,431.84B + 2.5 × 12.63B = 1,431.84B + 31.58B = 1,463.42B
+- Revenue = 98 × 16B = 1,568B
+- Gross margin = 1,568B - 1,463.42B = 104.58B
+- Operating profit = 104.58B - 118.11B = -13.53B
+
+Try q = 17B at price 98:
+- Production cost = 89.49 × 17B + 2.5 × 289B² / 20.25B = 1,521.33B + 2.5 × 14.27B = 1,521.33B + 35.68B = 1,557.01B
+- Revenue = 98 × 17B = 1,666B
+- Gross margin = 1,666B - 1,557.01B = 108.99B
+- Operating profit = 108.99B - 118.11B = -9.12B
+
+Try q = 18B at price 98:
+- Production cost = 89.49 × 18B + 2.5 × 324B² / 20.25B = 1,610.82B + 2.5 × 16.0B = 1,610.82B + 40.0B = 1,650.82B
+- Revenue = 98 × 18B = 1,764B
+- Gross margin = 1,764B - 1,650.82B = 113.18B
+- Operating profit = 113.18B - 118.11B = -4.93B
+
+Try q = 19B at price 98:
+- Production cost = 89.49 × 19B + 2.5 × 361B² / 20.25B = 1,700.31B + 2.5 × 17.83B = 1,700.31B + 44.57B = 1,744.88B
+- Revenue = 98 × 19B = 1,862B
+- Gross margin = 1,862B - 1,744.88B = 117.12B
+- Operating profit = 117.12B - 118.11B = -0.99B
+
+Try q = 20B at price 98:
+- Production cost = 89.49 × 20B + 2.5 × 400B² / 20.25B = 1,789.8B + 2.5 × 19.75B = 1,789.8B + 49.38B = 1,839.18B
+- Revenue = 98 × 20B = 1,960B
+- Gross margin = 1,960B - 1,839.18B = 120.82B
+- Operating profit = 120.82B - 118.11B = +2.71B
+
+So at price 98, producing 20B gives positive operating profit of ~2.7B! But demand at 98 might be lower than 20B. If demand is ~17-18B at price 98, we'd produce 20B but only sell 17-18B, creating inventory.
+
+The key insight: we should produce to match demand, not exceed it. If demand at 98 is ~17B, produce 17B. If demand at 98 is ~18B, produce 18B.
+
+But we don't know demand at 98 yet. Let's be strategic: produce 17B at price 98. If demand exceeds 17B, we sell all 17B and lose some potential sales but avoid inventory. If demand is below 17B, we have modest inventory.
+
+**REVISED PLAN:**
+
+**Price: 98**
+**Quantity: 17,000,000,000 baskets (84% of capacity)**
+**Marketing: 0 VND**
+
+At 17B production and price 98:
+- If demand ≥ 17B: sell all 17B, operating profit ≈ -9B (much better than -53B)
+- If demand < 17B: small inventory, manageable holding costs
+- This avoids the catastrophic overproduction that caused -53B losses
+
+**Quarterly decision rules:**
+1. If demand at 98 exceeds 18B: raise production to 18B next quarter.
+2. If demand at 98 is below 16B: cut production to 15B and consider lowering price to 97.
+3. If inventory exceeds 2B: cut production to 15B next quarter.
+4. If operating profit is positive for two consecutive quarters: consider raising production to 18B.
+5. Never produce above 19B — the quadratic cost term makes high volumes unprofitable at any reasonable price.
+6. Never spend on marketing — zero evidence it works.
+7. If demand at 98 drops below 15B for two consecutive quarters: lower price to 96 and produce 16B.
+
+**Monitoring:**
+- Watch inventory. Target: keep below 1.5B.
+- Watch equity. Each quarter we pay ~10.6B interest. Need operating profit > 10.6B to stabilize equity.
+- The fixed cost of 118.11B is the dominant constraint. We need gross margin > 118.11B to be profitable. At price 98, this requires producing ~19-20B AND selling all of it. If demand can't support that, we must accept losses and minimize them.
+- Competitors are pricing at 96-100. At 98 we are mid-range, which should be acceptable.

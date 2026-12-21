@@ -1,0 +1,46 @@
+**Price:** Set price at 99. Q15 proved price 101 generates 6.66B demand and 142.5B profit. Q16 at price 100 generated 7.06B demand. At price 99, demand should be 7.0-7.3B (near capacity). Competitors average 97-99, so our premium is only 0-2 points—minimal demand erosion. Per-basket margin at q=7.0B is 100 - (90.36 + 5×7.0/7.3) = 100 - 95.15 = 4.85 VND. On 7.0B baskets that's ~34B gross margin. At price 99, margin is ~3.85 VND × 7.0B = ~27B. At price 100, margin is ~4.85 × 7.0B = ~34B. Price 100 is better than 99 if demand stays at 7.0B.
+
+**Revised Price:** Set price at 100. Q16 showed demand of 7.06B at price 100 with zero inventory. Margin at 100 on 7.0B baskets: revenue 700B, production cost = 90.36×7.0 + 2.5×7.0²/7.3 = 632.5 + 16.8 = 649.3B, gross margin = 50.7B. Fixed + interest = 53.8B. Marketing ~7B. Net = 50.7 - 53.8 - 7 = -10.1B. That's negative!
+
+Wait—let me recalculate. At price 100, q=7.0B: production cost = 90.36×7.0B + (5.0/2)×7.0B×7.0B/7.305B = 632.52B + 16.77B = 649.29B. Revenue = 700B. Gross margin = 50.71B. Fixed cost = 37.62B. Marketing = 5.7B. Operating profit = 50.71 - 37.62 - 5.7 = 7.39B. Interest = 16.22B. Net after interest = -8.83B. But Q16 showed profit of 7.37B—so interest is deducted from equity, not from profit calculation.
+
+**Corrected understanding:** Profit = price×sold - production cost - fixed cost - marketing - holding cost. Interest and tax come from equity separately. So at price 100, q=7.0B: profit = 700 - 649.3 - 37.6 - 5.7 = 7.4B. This matches Q16's 7.37B.
+
+At price 101, q=6.6B (Q15): profit = 101×6.58 - [90.36×5.2 + 2.5×5.2²/7.3] - 37.6 - 5.7 = 664.6 - [469.9 + 9.3] - 43.3 = 664.6 - 479.2 - 43.3 = 142.1B. Matches Q15's 142.5B.
+
+**Key insight:** Q15 produced only 5.2B but sold 6.58B (drawing from inventory). The low production cost at 5.2B (marginal cost ~93.9) vs selling at 101 created massive margin. The optimal strategy is: produce LESS than demand to keep marginal cost low, while pricing high enough to maximize per-basket margin.
+
+**Optimal strategy:** Price 101, produce ~5.2-5.5B (well below capacity to keep marginal cost low), let demand exceed production. At q=5.2B, marginal cost = 90.36 + 5×5.2/7.3 = 93.92. Selling at 101 gives 7.08 VND margin per basket. On 6.5B sold = 46B gross margin minus fixed 37.6B minus marketing 5.7B = 2.7B profit... but Q15 showed 142.5B!
+
+Let me re-examine Q15: produced 5.2B, sold 6.58B. Revenue = 101×6.58 = 664.6B. Production cost = 90.36×5.2 + 2.5×5.2×5.2/7.3 = 469.9 + 9.27 = 479.2B. Fixed = 37.6B. Marketing = 5.7B. Holding cost on inventory drawdown ≈ 0. Profit = 664.6 - 479.2 - 37.6 - 5.7 = 142.1B. ✓
+
+The magic: producing 5.2B costs only 479B but selling 6.58B at 101 earns 665B. The gap is enormous because production cost is convex (quadratic) while revenue is linear.
+
+**Strategy:** Price 101, produce 5.2B. Expected demand ~6.5-6.7B. Sell from production + inventory. This maximizes the revenue-minus-production-cost spread.
+
+**Quantity:** Produce 5.2B. This keeps marginal cost at ~94 VND while demand at price 101 is ~6.5B. The 1.3B gap between demand and production is filled from inventory (if available) or represents lost sales. With zero starting inventory, we sell 5.2B and build no inventory. Wait—Q15 had inventory from Q14 (1.43B). We can't replicate that.
+
+With zero inventory: produce 5.2B, sell min(demand, 5.2B) = 5.2B. Revenue = 101×5.2 = 525.2B. Production cost = 479.2B. Profit = 525.2 - 479.2 - 37.6 - 5.7 = 2.7B. Much less than 142.5B.
+
+To replicate Q15's profit we need to produce MORE. At q=6.5B: production cost = 90.36×6.5 + 2.5×6.5²/7.3 = 587.3 + 14.47 = 601.8B. Revenue at 101×6.5 = 656.5B. Profit = 656.5 - 601.8 - 37.6 - 5.7 = 11.4B. Better but not 142B.
+
+Q15's 142B profit was a one-time windfall from having cheap inventory (produced at lower cost in prior quarters) selling at high price. We cannot replicate this.
+
+**Realistic optimal:** Price 101, produce 6.5B (matching demand). Profit ≈ 11.4B per quarter. Or price 100, produce 7.0B: profit ≈ 7.4B. Price 101 with 6.5B production is better.
+
+**Final strategy:**
+
+**Price:** 101. Q15 proved this generates 6.66B demand. Competitors at 96-99, our 2-point premium is sustainable.
+
+**Quantity:** 6.5B. Matches expected demand at 101. Marginal cost at 6.5B = 90.36 + 5×6.5/7.3 = 94.81. Margin per basket = 101 - 94.81 = 6.19 VND. Total gross margin = 6.19×6.5B = 40.2B. After fixed (37.6B) and marketing (5.7B): profit ≈ -3.1B. Hmm, that's negative.
+
+Recalculate properly: Revenue = 101×6.5 = 656.5B. Production = 90.36×6.5 + 2.5×6.5²/7.3 = 587.34 + 14.47 = 601.81B. Gross margin = 54.69B. Fixed = 37.62B. Marketing = 5.7B. Profit = 54.69 - 37.62 - 5.7 = 11.37B. ✓
+
+**Marketing:** 1.0% of last quarter's revenue. At 101×6.5B = 656.5B, marketing = 6.57B.
+
+**Decision logic:**
+1. Price = 101.
+2. Quantity = min(capacity, 6.5B). If demand exceeds 6.5B by >200M, increase to 6.8B next quarter.
+3. Marketing = 1.0% of last quarter's revenue.
+4. If profit < 0 for two consecutive quarters, reduce price to 100 and produce 7.0B.
+5. If profit > 30B, consider raising price to 102.

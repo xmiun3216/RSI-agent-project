@@ -1,0 +1,31 @@
+---
+
+**Price:** Set price at 95 as the default. Q8 at price 95 generated +29.4B profit with demand of 3.23B (exceeding capacity), while Q7 at price 96 generated -33.8B with demand collapsing to 2.64B. The 1-point price reduction more than compensates through higher volume. At 95, margin is ~6.6 VND per basket (95 - 88.39 base cost) vs only ~2.6 VND at 96 — the volume boost at 95 is worth far more than the thin margin at 96. Only raise price to 96 if demand exceeds 3.5B for two consecutive quarters (indicating we could capture more margin without losing sales). Never go below 94.
+
+**Quantity:** Produce at 90% of capacity (approximately 2,792,000,000 baskets). Rationale: At full capacity (3.10B), the marginal cost is 93.39 VND/basket, leaving only 1.61 VND margin at price 95. At 90% capacity, the marginal cost drops to ~92.83 VND/basket, improving margin to ~2.17 VND/basket. Since demand has exceeded 3.3B for five consecutive quarters (Q8–Q12), we can sell 2.79B with zero inventory risk while saving ~1.7B VND in production costs per quarter. This is the single most impactful change: the quadratic cost function penalizes full-capacity production heavily, and we have ample demand to absorb 90% output.
+
+Specific quantity rule:
+- Default: 2,792,000,000 (90% of current capacity K).
+- If demand falls below 2.8B for two consecutive quarters: reduce to 2,600,000,000 (84% capacity) to avoid inventory buildup.
+- If demand exceeds 3.5B for three consecutive quarters AND profit exceeds 3B: consider increasing to 95% capacity (2,947,000,000) to capture more volume, accepting the higher marginal cost only when the margin gap is proven sufficient.
+- Never produce above 95% capacity unless demand exceeds 3.8B for two consecutive quarters.
+
+**Marketing:** Use a demand-responsive rule:
+- If last quarter's demand exceeded capacity (sold out): spend 1.5B (minimum effective level — we don't need more when demand already exceeds supply).
+- If last quarter's demand was between 2.8B and capacity: spend 2.5B (moderate boost to push demand toward capacity).
+- If last quarter's demand fell below 2.8B: spend 4B (aggressive push to recover volume, since lost sales at price 95 cost ~6.6 VND margin per basket × volume gap).
+- Never exceed 3% of last quarter's revenue cap.
+
+Rationale: Q5 spent 8.66B and sold out (overkill). Q7 spent 2B and demand collapsed to 2.64B (underkill). Q8 spent 1.5B and demand was 3.23B (sufficient). The optimal marketing level depends on whether demand is already strong enough to fill capacity. When it is, save money; when it isn't, invest to recover.
+
+**Profit discipline:** At price 95 with 90% capacity production (~2.79B baskets), the average production cost is approximately 90.62 VND/basket (88.39 + 2.5 × 0.90 × 0.90 = 90.41, plus base). Revenue is 2.79B × 95 = 265.1B. Production cost is approximately 252.8B. Gross margin is ~12.3B. After fixed cost (11.07B) and marketing (1.5B), operating profit is approximately -0.3B to +1B depending on exact cost calculation. However, the key improvement over full capacity is that we save ~1.7B in production costs by avoiding the highest-cost baskets, which directly improves the bottom line.
+
+The critical formula: maximize (price - average cost) × quantity sold minus marketing minus fixed cost. At 90% capacity, average cost is lower, and since demand far exceeds 2.79B, we lose no sales by producing less. The trade-off is slightly lower revenue volume vs. significantly lower per-unit cost.
+
+**Monitoring rules:**
+- If demand at price 95 falls below 2.8B for two consecutive quarters despite marketing at 4B, consider price 94 (but never below 94 — Q4 proved 93 destroys margins).
+- If demand at price 95 exceeds 3.5B consistently AND profit at 90% capacity exceeds 3B, test increasing production to 95% capacity next quarter.
+- If profit is negative for two consecutive quarters at price 95 with 90% capacity and marketing at 4B, the problem is likely competitor pricing — check if rivals dropped below 93 and consider holding at 94 rather than following them down further.
+- Track BCC's marketing spend — if they sustain high spend (5B+), our demand may be suppressed; increase our marketing proportionally.
+- If inventory exceeds 100M at quarter end, cut production to 2.6B next quarter regardless of price.
+- If profit improves above 3B at 90% capacity for two consecutive quarters, consider testing 95.5 price with 90% capacity to see if margin improvement outweighs any volume risk.

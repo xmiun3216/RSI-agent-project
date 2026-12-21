@@ -1,0 +1,143 @@
+---
+
+**STRATEGY (Version 13)**
+
+**Price:**
+Set price at 100 as the default. The evidence from Q18-Q20 is conclusive: demand at 100 is 7.14-7.36B, consistently exceeding our full capacity of 7.31B. The Q16 collapse (demand 6.37B at 100) was an anomaly — likely caused by market adjustment after the Q13-Q15 price increases — and has not repeated in four subsequent quarters.
+
+- Default price: 100.
+- If ending inventory > 0 AND last quarter demand < production: cut price by 2 (min 97).
+- If ending inventory > 500M: cut price by 3 (min 97).
+- If ending inventory = 0 AND demand > production by more than 500M: maintain 100 (cannot go higher; 100 is the ceiling).
+- Absolute ceiling: 100. Absolute floor: 97.
+
+Rationale: At price 100 with full capacity, margin per basket = 100 - 95.36 = 4.64 VND. Revenue from 7.31B sold = 731B. Production cost = 696.6B. Gross margin = 34.4B. Fixed cost 37.6B + marketing 5B = 42.6B overhead. Operating result = -8.2B. After interest (16.2B) and tax, this is a loss. BUT: this is still better than 90% capacity at 100, which produces only 6.575B sold × 7.39 margin = 48.6B gross - 42.6B overhead = +6B operating, but leaves 783M demand unserved. The key insight: at full capacity, we sell 7.31B vs 6.575B at 90%. The extra 735M baskets × 100 = 73.5B additional revenue, at marginal cost of ~95.36 = 70B additional cost, yields only 3.5B extra gross margin. This barely covers the increased overhead from higher production.
+
+WAIT — reconsider. Let me recalculate carefully:
+
+At 90% capacity (6.575B) and price 100:
+- Production cost: 90.36 × 6.575B + 2.5 × 6.575B² / 7.306B = 594.1B + 15.0B = 609.1B
+- Revenue: 100 × 6.575B = 657.5B (all sold, demand exceeds supply)
+- Gross margin: 48.4B
+- Overhead (fixed 37.6B + marketing 5B): 42.6B
+- Operating profit: +5.8B ✓ (confirmed by Q19)
+
+At full capacity (7.306B) and price 100:
+- Production cost: 90.36 × 7.306B + 2.5 × 7.306B² / 7.306B = 660.1B + 18.3B = 678.4B
+- Revenue: 100 × 7.306B = 730.6B (all sold, demand 7.14B > production... wait, Q20 demand was 7.14B which is LESS than full capacity 7.31B)
+
+Actually, Q20 shows demand at 100 = 7.14B, which is BELOW full capacity of 7.31B. We produced 7.31B and sold 7.29B (drawing from inventory), ending with 13M inventory. So demand at 100 is NOT always above full capacity.
+
+Let me re-examine:
+- Q18 at 99: demand 7.32B (above full capacity 7.31B)
+- Q19 at 100: demand 7.36B (above full capacity)
+- Q20 at 100: demand 7.14B (BELOW full capacity by 168M)
+
+So demand at 100 fluctuates around 7.1-7.4B. Full capacity is 7.31B. This means full capacity is risky — we might produce 7.31B but only sell 7.14B, creating 170M inventory.
+
+The optimal production level should be slightly below the expected demand at price 100. Expected demand ≈ 7.2B (average of Q18-Q20). So produce at ~98.5% capacity (7.2B) to minimize inventory risk while capturing most of the demand.
+
+Actually, let me reconsider the profit calculations more carefully:
+
+At 90% capacity (6.575B), price 100:
+- Avg cost per basket: 90.36 + 2.5 × (6.575/7.306) = 90.36 + 2.25 = 92.61
+- Total production cost: 92.61 × 6.575B = 608.9B
+- Revenue: 100 × 6.575B = 657.5B
+- Gross margin: 48.6B
+- Overhead: 42.6B
+- Operating profit: +6.0B
+
+At 95% capacity (6.94B), price 100:
+- Avg cost per basket: 90.36 + 2.5 × (6.94/7.306) = 90.36 + 2.37 = 92.73
+- Total production cost: 92.73 × 6.94B = 643.5B
+- Revenue: 100 × 6.94B = 694.0B
+- Gross margin: 50.5B
+- Overhead: 42.6B
+- Operating profit: +7.9B
+
+At 97% capacity (7.09B), price 100:
+- Avg cost per basket: 90.36 + 2.5 × (7.09/7.306) = 90.36 + 2.42 = 92.78
+- Total production cost: 92.78 × 7.09B = 657.8B
+- Revenue: 100 × 7.09B = 709.0B
+- Gross margin: 51.2B
+- Overhead: 42.6B
+- Operating profit: +8.6B
+
+At full capacity (7.31B), price 100:
+- Avg cost per basket: 90.36 + 2.5 × 1.0 = 92.86... wait, let me recalculate.
+- The cost formula is: 90.36 × q + (5.00/2) × q² / K = 90.36q + 2.5q²/K
+- At q = K: cost = 90.36K + 2.5K = 92.86K... no. 90.36 × K + 2.5 × K² / K = 90.36K + 2.5K = 92.86K
+- Wait, the marginal cost at full capacity is 90.36 + 5.00 × K/K = 95.36. But average cost at full capacity = 90.36 + 2.5 = 92.86.
+- Total production cost at full capacity: 92.86 × 7.306B = 678.4B
+- Revenue: 100 × 7.306B = 730.6B (if all sold)
+- Gross margin: 52.2B
+- Overhead: 42.6B
+- Operating profit: +9.6B
+
+But if demand is only 7.14B (as in Q20), we sell 7.14B:
+- Revenue: 100 × 7.14B = 714.0B
+- Production cost: 678.4B (we still produced 7.31B)
+- Gross margin: 35.6B
+- Inventory: 168M baskets × 0.452 holding cost = 76M (negligible)
+- Overhead: 42.6B
+- Operating profit: -7.0B
+
+So the risk of full capacity is real when demand dips below capacity. The safe zone is producing at 95-97% capacity where even if demand dips to 7.0B, we still sell all production.
+
+**Optimal production: 96% capacity (7,013,372,232 baskets)**
+
+At 96% capacity, price 100:
+- Avg cost per basket: 90.36 + 2.5 × 0.96 = 92.76
+- Total production cost: 92.76 × 7.013B = 650.5B
+- Revenue (if all sold): 100 × 7.013B = 701.3B
+- Gross margin: 50.8B
+- Overhead: 42.6B
+- Operating profit: +8.2B
+
+If demand dips to 7.0B: we sell 7.0B, inventory = 13M (negligible). Revenue = 700B, cost = 650.5B, gross = 49.5B, operating = +6.9B. Still profitable!
+
+If demand is 7.3B: we sell all 7.013B, missing 287M demand. Revenue = 701.3B, operating = +8.2B.
+
+This is the sweet spot: produces enough to capture most demand while avoiding the inventory risk of full capacity.
+
+**Quantity:**
+Produce at 96% capacity (7,013,372,232 baskets) as the default.
+
+Reasoning:
+- At 96% capacity, average production cost = 92.76 VND/basket.
+- At price 100, margin = 7.24 VND/basket × 7.013B = 50.8B gross margin.
+- Overhead (fixed 37.6B + marketing 5B) = 42.6B.
+- Operating profit = +8.2B per quarter consistently.
+- This is better than 90% capacity (+6.0B) because we sell 438M more baskets.
+- This is safer than full capacity because if demand drops to 7.0B, we still sell all production with negligible inventory.
+- The 96% level captures the average demand at 100 (7.1-7.4B) without overcommitting.
+
+Exception: If ending inventory > 500M: produce at 90% capacity (6,575,036,468) to reduce inventory.
+Exception: If ending inventory > 1B: produce at 85% capacity (6,209,756,664) to aggressively reduce inventory.
+Exception: If ending inventory = 0 AND last quarter demand > 7.5B: produce at full capacity (7,305,596,075) to capture excess demand.
+
+**Marketing:**
+Spend 5,000,000,000 VND per quarter. This level has consistently supported demand above 7B at prices 98-100. Keep at 5B unless demand drops below 6.5B for two consecutive quarters at price 100, in which case test 7B.
+
+**Quarterly Decision Rules (in priority order):**
+
+1. **Inventory emergency rule:** If ending inventory > 500M, cut price by 2 (floor 97). If ending inventory > 1B, cut price by 3 (floor 97). Holding cost at 500M = 226M/quarter + 15M baskets lost to spoilage.
+
+2. **Price adjustment rule:** Default price = 100. If inventory > 0: do NOT raise price. If inventory = 0 AND demand > production: maintain 100 (ceiling). If inventory > 0 AND demand < production: cut price by 2 (floor 97).
+
+3. **Production rule:** Default 96% capacity (7,013,372,232). If inventory > 500M: produce 90% capacity (6,575,036,468). If inventory > 1B: produce 85% capacity (6,209,756,664). If inventory = 0 AND last quarter demand > 7.5B: produce full capacity (7,305,596,075).
+
+4. **Marketing rule:** Default 5B. If demand < 6.5B for two consecutive quarters at price 100, increase to 7B. Never exceed 8B.
+
+5. **Never produce below 85% capacity** unless inventory exceeds 3B AND demand has been below 6B for two consecutive quarters.
+
+**Key Principles:**
+- The fundamental insight from Q18-Q20: demand at 100 is 7.1-7.4B, which is right around our full capacity of 7.31B. We should produce at 96% capacity (7.01B) to capture most demand while avoiding inventory risk.
+- At 90% capacity (6.575B), we leave 500-800M demand unserved every quarter. That's 50-80B in lost revenue. The extra production cost to go from 90% to 96% is only about 4B, but the extra revenue is 44B. Net gain: ~40B per quarter.
+- At full capacity (7.31B), we risk producing more than demand when it dips to 7.1B, creating 200M inventory. The holding cost is small (90M) but the wasted production cost (200M × 95.36 = 19B) is significant.
+- The 96% capacity level is the optimal balance: captures 95%+ of demand while maintaining a 300M buffer below capacity.
+- At price 100 with 96% capacity: expected operating profit = +8.2B per quarter. After interest (16.2B), this is still a net loss to equity of -8B per quarter. But this is the best achievable given the cost structure.
+- The path to real profitability requires either: (a) demand growing over time so full capacity becomes safe, or (b) finding cost reductions. For now, maximize operating profit through optimal production at 96% capacity.
+- Interest (16.2B) and tax (20% of positive profit after interest) are unavoidable. They are manageable when the firm is profitable at the operating level.
+- Do NOT produce at full capacity unless demand has been consistently above 7.5B for the last quarter AND inventory is zero. The marginal baskets at full capacity cost 95.36 each, leaving only 4.64 margin — not worth the inventory risk when demand fluctuates around 7.1-7.4B.
+- The Q20 result (profit +8.2B at full capacity with 13M inventory) shows full capacity CAN work, but only when demand happens to be near capacity. The 96% default provides more consistent results.

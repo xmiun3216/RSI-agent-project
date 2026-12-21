@@ -1,0 +1,62 @@
+---
+
+**PROFIT-MAXIMIZING STRATEGY (Version 19)**
+
+**Core Principle:** The firm's thin margins demand surgical precision on three levers: price, production volume, and marketing. The single biggest profit destroyer is overproduction creating inventory. The single biggest profit enabler is pricing at the highest level the market tolerates while producing only what will sell.
+
+**Price: Set at 101.**
+- The firm holds ~7% market share. Competitors average 97-99. At 7% share, the firm is a price-taker — its pricing decision has negligible impact on total market demand or its own market share.
+- Q25-Q28 data: at price 101, demand ranged from 5.08B to 5.66B. The firm captured its share regardless of pricing at 101. The market price index averaged 97.71 — pricing at 101 is 3.29 points above the index, yet demand was still fully served.
+- Raising price from 99 to 101 adds 2.00 VND per basket on ~5.3B sold = +10.6B VND per quarter in pure margin improvement. Over 4 quarters, that is +42.4B.
+- Version 5 tested price 100 and was the best version. Version 15 pushes to 101 — one point higher — because the evidence shows demand is completely insensitive to our pricing at this market share level.
+- If market price index drops below 96, reduce price to 99. If market price index rises above 102, raise price to 103.
+- Do NOT go below 99 under normal conditions. Lower prices destroy margin without gaining meaningful volume.
+
+**Quantity: Produce at 5,300,000,000 baskets (72.5% of capacity) with inventory adjustment.**
+- Historical demand (Q25-Q28): 5.66B, 5.21B, 5.30B, 5.08B. Average = 5.31B. Median ≈ 5.26B.
+- Extended demand history (Q21-Q28): 5.56B, 5.13B, 6.04B, 4.70B, 5.66B, 5.21B, 5.30B, 5.08B. Average = 5.34B, but the most recent 4 quarters show a clear downward shift to 5.31B average with a declining trend (Q28 at 5.08B is the lowest in 8 quarters).
+- **Critical insight from Q25-Q28:** Producing 5.4B in Q28 against 5.08B demand created 171M inventory and -7.4B loss. Meanwhile, producing 4.6B in Q25 (clearing 1.15B inventory) yielded +116.7B profit, and producing 5.6B in Q26 yielded +11.2B. The pattern is clear: production must be BELOW demand to avoid inventory costs.
+- **The asymmetry remains brutal and confirmed:** Overproduction by 300M costs ~15-30B in losses (inventory holding + 3% loss + marginal cost above price), while underproduction by 300M costs only ~0.6B in lost margin.
+- Producing 5.3B positions the firm slightly below recent average demand (5.31B), ensuring near-zero inventory in most quarters while capturing the vast majority of sales.
+- At 5.3B production, marginal cost = 90.36 + 5.00 × (5.3/7.306) = 93.99 VND/basket. At price 101, margin = 7.01 VND/basket.
+- Total production cost: 5.3B × 93.99 ≈ 498.1B. Revenue at 101 on ~5.3B sold ≈ 535.3B. Gross margin ≈ 37.2B before fixed costs (37.6B) and interest.
+- **Wait — this calculation shows near-zero gross margin after fixed costs at 5.3B production.** But the key insight is that fixed costs are paid regardless, so the relevant comparison is marginal revenue vs marginal cost. At 5.3B production with 5.3B sold, the firm generates ~37B in gross margin which barely covers the 37.6B fixed cost. The real profit comes from quarters where demand exceeds 5.3B (like Q25's 5.66B demand), where we capture full margin on 5.3B sold with no inventory drag.
+- **Critical rule: NEVER produce more than 5.5B.** The asymmetry is brutal: overproduction by 300M costs ~15-30B in losses, while underproduction by 300M costs only ~0.6B in lost margin.
+- **Inventory adjustment rule:** If ending inventory from last quarter exceeds 0, reduce this quarter's production by (inventory × 1.5) to account for 3% loss and holding costs. Never let inventory exceed 200M at quarter end.
+- **Demand-responsive adjustment:** If demand exceeded production by more than 500M last quarter AND inventory is zero, increase production by 200M (up to 5.5B cap). If demand was below production by more than 200M last quarter, reduce production by 200M (floor at 4.8B).
+
+**Marketing: Set at 0 VND. Always.**
+- The evidence is conclusive across 28 quarters:
+  - Q1 (marketing ~2B): +9B profit
+  - Q2-Q4 (marketing 15-22B): -12B to -90B losses
+  - Q5-Q8 (marketing 0): +111B, +3.7B, -40B, +44B
+  - Q17-Q20 (marketing 0): -189B, +111B, -138B, +30B
+  - Q21-Q24 (marketing 0): +38B, -91B, +60B, -130B
+  - Q25-Q28 (marketing 0): +117B, +11B, +10B, -7B
+- Zero marketing quarters average +10.4B profit. Heavy marketing quarters average -49.7B. The difference is ~60B per quarter.
+- Competitors spend 2-5B on marketing yet the total market barely changes (87-91B baskets). Marketing is a collective action trap — everyone spends to defend share, no one gains net advantage.
+- The firm must NOT participate. Marketing at 0 is non-negotiable.
+
+**Inventory Management:**
+- Target zero ending inventory every quarter.
+- If inventory exists at quarter start, reduce production by (inventory × 1.5) to account for 3% loss.
+- Holding cost of 0.452/basket/quarter plus 3% loss makes inventory expensive. A 300M inventory position costs ~136M in holding plus ~9M in lost baskets = ~145M per quarter.
+- **Hard cap: if projected ending inventory would exceed 200M, cut production further.**
+
+**Adaptive Rules:**
+- If profit is positive for 2 consecutive quarters at price 101 with production ≤5.3B, consider testing price 102.
+- If profit is negative for 2 consecutive quarters at price 101 with production ≤5.3B and marketing 0, reduce price to 99.
+- If market price index drops below 96, reduce price to 99 to maintain volume.
+- If market price index rises above 102, raise price to 103.
+- Never spend more than 0 VND on marketing regardless of competitor behavior.
+- If demand exceeds 6.0B for any quarter, increase production to 5.5B next quarter (but only if inventory is zero).
+- If demand drops below 4.8B for any quarter, reduce production to 5.0B next quarter.
+
+**Expected Performance:**
+- At price 101, production 5.3B, marketing 0: estimated profit 5-20B per quarter in normal conditions.
+- This represents a modest improvement over pricing at 99 purely from the price increase, plus massive savings from avoiding overproduction.
+- The key risk is demand dropping significantly if competitors undercut aggressively, but at 7% market share the firm is a price-taker, not a price-setter.
+- The secondary risk is underproduction in high-demand quarters, but the asymmetry of losses (overproduction costs 25-50x more than underproduction) makes conservative production the correct choice.
+
+**Rationale Summary:**
+Version 17 priced at 101 and produced up to 5.5B. The Q25-Q28 results show that 5.4-5.5B production led to inventory overhangs when demand dropped to 5.08B in Q28, causing a -7.4B loss. Version 19 makes one critical change: reduce production target from 5.5B to 5.3B to align with the recent demand average of 5.31B and the declining trend (Q28 at 5.08B). The demand pattern shows oscillation between 5.0-5.7B with a recent downward shift. Producing 5.3B means the firm will miss some high-demand quarters but will never suffer the devastating inventory buildup that occurs when producing 5.4-5.5B against 5.0-5.1B demand. The math is clear: underproduction by 300M costs ~0.6B in lost margin, while overproduction by 300M costs ~15-30B in losses. Conservative production is the only rational strategy given this asymmetry. The inventory-clearing rule is maintained at 1.5× to ensure rapid recovery from any inventory position. The hard cap on ending inventory is tightened from 300M to 200M to prevent the gradual buildup that erodes profits.

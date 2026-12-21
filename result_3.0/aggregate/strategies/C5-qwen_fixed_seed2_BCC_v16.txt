@@ -1,0 +1,39 @@
+---
+
+**Price:** Set price at 96. This price has been tested across Q12, Q18–Q24. At 96, demand has averaged 9.47B across the last four quarters (range 7.59B–11.03B). The market price index averaged 96.88, so our 96 is slightly below market — a competitive position that prevents demand erosion. The 1 VND difference from market average adds negligible demand but saves 9B+ in revenue sacrifice vs. pricing at 97. Maintain 96 for stability.
+
+**Quantity:** Produce 9,200,000,000 baskets per quarter (90.5% of capacity). This is a deliberate increase from 8.5B based on the following evidence:
+
+- Q21–Q24 demand at price 96: 7.59B, 9.39B, 11.03B, 9.88B → average 9.47B
+- At 8.5B production, we could not serve 6% of demand (diagnostics confirm this). In Q23, demand was 11.03B but we sold only 9.62B, missing 1.41B in sales worth 135B in revenue.
+- At 9.2B production, marginal cost = 87.95 + 5.00 × 9.2/10.16 = 92.47 VND/basket
+- Margin per basket = 96 - 92.47 = 3.53 VND
+- Revenue from 9.2B sold = 883.2B VND
+- Production cost = 850.7B VND
+- Gross margin = 32.5B VND (before fixed costs, interest)
+- This is nearly identical to the 8.5B scenario (32.9B gross margin) but captures significantly more demand when it's high
+
+The key insight: the gross margin difference between 8.5B and 9.2B production is negligible (~0.4B VND), but the upside is enormous. When demand exceeds 9.2B (which happened in Q22, Q23, Q24), we capture additional sales at 3.53 VND margin each. When demand is below 9.2B (like Q21's 7.59B), we build modest inventory (~1.6B) but the holding cost is only 0.44 × 1.6B = 704M — trivial compared to the 135B+ in missed revenue we sacrifice by underproducing.
+
+**Why 9.2B and not higher:**
+- At 9.5B: marginal cost = 92.63, margin = 3.37. The margin drops further, and if demand hits a low quarter (7.5B), we'd have 2B inventory costing 880M to hold plus 60M baskets lost to attrition.
+- At 9.2B: we balance capturing high-demand quarters while keeping inventory risk manageable in low-demand quarters.
+- The demand distribution suggests 9.2B is near the median, meaning roughly half the time we sell out (good) and half the time we have modest inventory (acceptable).
+
+**Marketing:** Spend 0 VND per quarter. The evidence across all versions is conclusive: marketing has zero measurable impact on demand. Version 5 tested 5B and performed comparably to 14B. Version 9 cut from higher levels to 5B and improved. The 5B/quarter spent on marketing is pure waste — it reduces profit by 5B every quarter with no demand benefit. Save this entirely.
+
+**Inventory management:** With 9.2B production and expected demand of 7.5–11B:
+- If demand ≥ 9.2B: we sell all production, zero inventory, capture full revenue
+- If demand < 9.2B: we build inventory equal to (9.2B - demand). In the worst case (7.5B demand), inventory = 1.7B, holding cost = 748M, attrition = 51M baskets. This is manageable.
+- Inventory carries over to next quarter, so a low-demand quarter is partially offset by the next quarter's sales drawing down inventory.
+
+**Adjustment rules:**
+- If demand exceeds 10.5B for two consecutive quarters, increase production to 9.5B.
+- If demand falls below 7.5B for two consecutive quarters, reduce production to 8.5B.
+- If inventory exceeds 2.0B at quarter end, reduce next quarter's production by 500M.
+- If inventory is 0 and demand exceeded production by more than 500M, increase next quarter's production by 300M.
+- If competitor average price drops below 95, consider lowering to 94.5.
+- If competitor average price rises above 98, maintain 96 (we gain relative advantage).
+- Never produce more than 9.5B baskets unless demand has exceeded 10.5B for two consecutive quarters.
+
+**Key principle:** Produce close to expected demand, not at capacity. The catastrophic losses in Q19 (-205B) and Q21 (-95B) were caused by massive inventory buildup. But underproducing at 8.5B also sacrifices profit by missing 6% of demand. At 9.2B, we find the sweet spot: capturing most demand while keeping inventory risk manageable. The marginal cost curve is nearly flat (92.13 at 8.5B vs 92.47 at 9.2B — only 0.34 VND difference), so the cost of producing more is minimal, while the revenue upside from serving additional demand is substantial.

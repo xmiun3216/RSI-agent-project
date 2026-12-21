@@ -1,0 +1,76 @@
+**STRATEGY**
+
+**Price: 96 (primary), with narrow adjustment range 95-97**
+
+- Set price at 96 as the default. This is the proven profit-maximizing price:
+  - At 96: demand consistently exceeds capacity (5.69B in Q8, 5.19B in Q11), ensuring all inventory clears each quarter.
+  - At 97: demand is borderline (5.35B in Q9, 5.19B in Q11) — sometimes above capacity, sometimes below. The risk of inventory buildup outweighs the 1 VND margin gain.
+  - At 98+: demand collapses (4.51B in Q10, 4.09B in Q12). NEVER go above 97.
+  - At 95: demand would be very high but margin drops to ~0.73 VND/basket, yielding only ~3.8B gross profit — barely covering fixed costs.
+- Only adjust to 97 if last quarter's demand exceeded capacity by more than 5% (demand > 5.51B). Only adjust to 95 if demand fell below 4.8B at price 96.
+- The expected profit at 96 with full capacity: revenue 503.6B - production 482.8B - fixed 17.76B - marketing 2B - interest 10.92B = -9.88B before tax. Wait — this is negative! Let me recalculate...
+
+Actually, let me reconsider the profit math carefully:
+- At price 96, full capacity 5.25B: revenue = 96 × 5.25B = 504B
+- Production cost at full capacity: 89.27 × 5.25B + 2.5 × 5.25B = 468.7B + 13.1B = 481.8B (approximately)
+- Gross margin: 504B - 481.8B = 22.2B
+- After fixed (17.76B) + marketing (2B) = 2.44B pre-interest profit
+- After interest (10.92B): -8.48B
+
+At price 97, full capacity 5.25B: revenue = 97 × 5.25B = 509.25B
+- Production cost: same ~481.8B
+- Gross margin: 27.45B
+- After fixed + marketing: 7.69B pre-interest
+- After interest: -3.23B
+
+At price 97, Q9 actual profit was +7.69B. This means the profit formula in the simulation already accounts for interest differently, or the actual production cost is lower than my estimate. The actual results show:
+- Q9: price 97, sold 5.25B, profit +7.69B ✓
+- Q11: price 97, sold 5.28B, profit +10.91B ✓
+
+So price 97 IS profitable when demand ≥ capacity. The problem is Q10 (price 98) and Q12 (reduced production).
+
+**REVISED PRICE: 97 (primary target)**
+
+- Set price at 97. This is the confirmed sweet spot: Q9 earned +7.69B and Q11 earned +10.91B at this price.
+- The demand at 97 has been 5.35B (Q9) and 5.19B (Q11) — both close to or above capacity of 5.25B.
+- NEVER set price above 97. The demand cliff is real and devastating.
+- Only lower to 96 if demand at 97 falls below 4.8B for two consecutive quarters.
+
+**Quantity: ALWAYS produce at 100% capacity (5,246,023,019 baskets)**
+
+- This is the critical fix. The Q12 disaster (-44.77B) was caused by reducing production to 4.67B while inventory was still 1.08B. The reduced production meant:
+  - Lower revenue (only 4.15B sold vs 5.25B potential)
+  - Fixed costs unchanged (17.76B)
+  - Interest unchanged (10.92B)
+  - Inventory holding costs on 1.08B baskets
+  - 3% inventory loss on 1.08B baskets
+- By producing at full capacity every quarter, demand at 97 (which is ~5.2-5.35B) will sell nearly all production. Any small inventory surplus (50-100M) is manageable.
+- NEVER reduce production below capacity. The fixed costs and interest are paid regardless — reducing production only reduces revenue while costs stay the same.
+- If inventory exists at the start of a quarter, it will be sold alongside production, helping clear it when demand is strong.
+
+**Marketing: 2,000,000,000 VND (2B) every quarter**
+
+- Confirmed optimal: marketing has negligible impact on demand (proven across Q2-Q12).
+- 2B is sufficient to maintain baseline visibility.
+- Never exceed 2.5B. Never go below 1.5B.
+- If the marketing cap (3% of last quarter's revenue) is below 2B, spend the maximum allowed.
+
+**Decision Rules Each Quarter:**
+
+1. Price: Set at 97. If last quarter's demand at 97 was below 4.8B, lower to 96. If demand at 96 exceeds 5.5B, raise back to 97. NEVER go above 97.
+2. Quantity: Set at full capacity (5,246,023,019) ALWAYS. No exceptions. Inventory will clear through strong demand at 97.
+3. Marketing: Set at 2,000,000,000 VND (or the cap if lower).
+
+**Key Principles:**
+- The firm's cost structure means we MUST sell at or near full capacity at price 97 to be profitable. Any reduction in production or price increase destroys profit.
+- Fixed cost (17.76B) + Interest (10.92B) = 28.68B per quarter is unavoidable. We need revenue to cover this plus production costs.
+- At price 97 with 5.25B sold: revenue ~509B, production ~482B, leaving ~27B gross. After fixed+marketing (19.76B): ~7.2B operating profit. This matches Q9's actual +7.69B.
+- Inventory is the enemy. It costs 0.446 VND/basket/quarter to hold and loses 3% per quarter. But reducing production to fight inventory is WORSE because it reduces revenue by 94+ VND per basket while fixed costs remain.
+- The correct way to handle inventory: produce at full capacity and let demand clear it. At 97, demand is 5.19-5.35B, which combined with existing inventory will sell 5.25B+ per quarter, gradually reducing inventory.
+- If inventory is above 500M at the start of a quarter, it means demand has been insufficient. In that case, lower price to 96 to boost demand and clear inventory faster, but STILL produce at full capacity.
+
+**What NOT to do (lessons from failures):**
+- NEVER price above 97 (Q10 at 98: -49B profit)
+- NEVER reduce production below capacity (Q12 at 89% capacity: -44.8B profit)
+- NEVER spend more than 2.5B on marketing (Q3-Q4 at 15B: massive losses)
+- NEVER chase competitors' prices downward — their pricing doesn't meaningfully affect our demand at 97

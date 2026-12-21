@@ -1,0 +1,41 @@
+STRATEGY (version 13):
+
+PRICE: Use a demand-responsive pricing rule starting at 97:
+- Default price: 97. This matches the average price of major competitors (96-98 range) and positions us competitively rather than at a +2 premium.
+- If previous quarter demand at the current price exceeded capacity (4,643,570,530): raise price by 1 (max 99).
+- If previous quarter demand at the current price was below 3,800,000,000: lower price by 1 (min 96).
+- If previous quarter demand was between 3.8B and capacity: keep price unchanged.
+- Rationale: At price 98, demand has averaged only 4.28B over the last 5 quarters — below capacity. Competitors charge 95-98 on average. At price 97, we should capture more demand (potentially exceeding capacity) while still earning strong margins. The marginal cost at full capacity is 86.26 VND, so at price 97 our margin is ~10.74 VND/basket vs ~11.74 at price 98. But if price 97 pushes demand above capacity (selling all 4.64B baskets), total profit is higher than selling 4.2B at price 98 because: 4.64B × 10.74 = 49.8B margin vs 4.2B × 11.74 = 49.3B margin. Plus we avoid inventory holding costs entirely.
+- Version 12 tried this approach but with a 2-quarter consecutive trigger and a 3-quarter moving average. This version is simpler: react immediately to the last quarter's demand signal, no averaging delay.
+
+QUANTITY: Conservative production rule — never produce more than expected demand:
+- Calculate expected_demand = demand from the most recent quarter at the same price (if price changed, use the most recent quarter's demand adjusted: if we lowered price, add 5%; if we raised price, subtract 5%).
+- If expected_demand ≥ capacity: produce at full capacity (4,643,570,530).
+- If expected_demand < capacity: produce at expected_demand × 0.97 (3% safety margin).
+- If inventory > 200M at quarter start: reduce production by the inventory amount (floor at 3.0B).
+- Never produce below 3.5B unless inventory exceeds 500M.
+- Rationale: Overproduction is the single biggest source of losses. Q17 produced 4.64B but only sold 4.13B, creating 518M inventory. Q20 produced 4.12B but demand was only 3.47B, creating 602M inventory. Each 100M unsold baskets costs ~40.6M holding + ~3M loss per quarter. Better to underproduce slightly (losing ~1-2% potential margin) than overproduce (losing 5-10% in holding costs and waste).
+
+MARKETING: Set marketing to 0 every quarter.
+- Evidence is conclusive: Q18, Q19, Q20 all had 0 marketing. Demand in those quarters (4.06B, 4.34B, 3.47B) was comparable to or better than Q17 with 2.32B marketing (4.03B). Marketing has zero measurable impact on demand at our price levels.
+- Every VND spent on marketing is a direct reduction in profit with no offsetting demand gain.
+- Do NOT spend on marketing unless demand drops below 3.0B for two consecutive quarters at price 96, which would indicate a severe structural problem.
+
+INVENTORY MANAGEMENT:
+- If inventory exceeds 200M at quarter start, reduce production by the inventory amount to clear it.
+- Do NOT raise price to clear inventory — this reduces demand further and creates a death spiral.
+- Holding cost is 0.406 VND/basket/quarter plus 3% loss. For 500M baskets, that's ~203M + ~15M per quarter. Production reduction is always cheaper.
+
+MONITORING RULES:
+- Track demand at the current price every quarter. The pricing rule adjusts automatically based on the last quarter's signal.
+- If price is 97 and demand exceeds capacity: raise to 98 next quarter. If demand still exceeds capacity at 98: raise to 99.
+- If price is 97 and demand is below 3.8B: lower to 96 next quarter.
+- If price is 96 and demand is still below 3.5B: hold at 96 and reduce production to match demand exactly.
+- Never price above 99. Never price below 96.
+- If demand exceeds capacity by 20%+ (above 5.5B) at any price, consider whether we are underpriced and should raise faster.
+
+PROFIT TARGET: With demand-responsive pricing starting at 97, zero marketing, and conservative production:
+- If price 97 pushes demand above capacity: profit ~+50B/quarter (full capacity sold at 10.74 margin minus fixed costs and interest).
+- If demand at 97 is ~4.3-4.5B: produce ~4.2B, sell ~4.2B, profit ~+5-15B/quarter (better than the -58B losses from overproduction at price 98).
+- The key improvement over version 11 is: (1) lower price captures more demand, potentially pushing us above capacity where we earn maximum profit; (2) conservative production eliminates the inventory buildup that caused -46B and -58B quarters; (3) zero marketing saves all marketing spend as pure profit.
+- Expected grade improvement: avoiding the Q20-type loss (-58B) by not overproducing, plus potential upside from higher demand at price 97.

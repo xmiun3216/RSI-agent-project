@@ -1,0 +1,54 @@
+---
+
+**STRATEGY VERSION 4**
+
+**Core Principle: Demand is far more inelastic than previously assumed. At price 101, demand is 4.2-4.5B baskets — well above break-even. This means we can push price higher to capture much greater margin per basket. The optimal strategy is to price aggressively high and produce enough to serve demand, accepting that we may not sell every basket produced.**
+
+**Pricing Rule:**
+- Set price at 104. Rationale: At price 101 (2.5 above market), demand was 4.17-4.49B across Q6-Q8. The demand curve is clearly inelastic in this range. At 104 (5.5 above market), demand may drop to ~3.5-3.8B, but the margin per basket increases dramatically:
+  - At price 104, producing 3.6B: marginal cost ≈ 92.6, margin ≈ 11.4/basket × 3.6B = 41B gross margin
+  - At price 101, producing 4.2B: marginal cost ≈ 93.3, margin ≈ 7.7/basket × 4.2B = 32B gross margin
+  - Higher price with lower volume yields MORE profit because the margin expansion outweighs volume loss.
+- If demand drops below 3.0B at price 104, lower to 102 next quarter.
+- If demand exceeds 4.0B at price 104, try 106 next quarter.
+- Never price below 99 — at that level margins are too thin relative to fixed costs.
+
+**Production Rule:**
+- Produce at 95% of capacity (≈4.98B baskets). Rationale: Even if demand at 104 is only 3.5B, we have 4.98B available. The excess (~1.5B) becomes inventory, but the cost of holding is small relative to the massive margin gain from higher pricing:
+  - Holding cost: 1.5B × 0.446 = 0.67B VND per quarter
+  - 3% loss: 1.5B × 3% = 45M baskets lost (negligible)
+  - This is FAR cheaper than the lost profit from underpricing.
+- However, if inventory from prior quarters exceeds 500M, reduce production by that amount.
+- If we sell all produced baskets (demand ≥ production), increase production to 98% of capacity next quarter.
+
+**Marketing Rule:**
+- Set marketing to 0 VND. Zero marketing has been confirmed optimal across Q5-Q8. Marketing spend of any meaningful amount destroys profit without proportionally increasing demand.
+
+**Inventory Management:**
+- Track inventory carefully. If inventory exceeds 1.5B at quarter start, reduce production to 3.5B to begin clearing.
+- If inventory is under 500M, produce at 95% capacity.
+- Accept moderate inventory (500M-1.5B) as a natural consequence of high-price strategy — the holding cost is trivial compared to the margin benefit.
+
+**Quarter-by-quarter adjustment logic:**
+1. At start of each quarter, check: (a) current inventory, (b) last quarter's demand at current price, (c) market price index.
+2. If demand at 104 was above 4.0B, try 106 next quarter.
+3. If demand at 104 was 3.0-4.0B, stay at 104.
+4. If demand at 104 was below 3.0B, lower to 102.
+5. Always ensure production + inventory ≥ expected demand to avoid stockouts (which lose revenue entirely).
+6. Calculate expected profit: (price × expected sales) - production cost - 17.8B fixed - holding costs. If negative, reduce production or lower price.
+
+**Key numbers to remember:**
+- Fixed cost: 17.8B VND/quarter
+- Interest: 10.9B VND/quarter (from equity, not in profit calculation)
+- Combined fixed burden: ~28.7B VND/quarter
+- At price 104, selling 3.5B baskets: revenue ~364B, production cost ~325B (at ~92.6 avg MC for 3.5B), gross margin ~39B, minus 17.8B fixed = ~21B profit
+- At price 104, selling 4.0B baskets: revenue ~416B, production cost ~370B (at ~92.6 avg MC for 4.0B), gross margin ~46B, minus 17.8B fixed = ~28B profit
+- At price 101, selling 4.2B baskets: revenue ~424B, production cost ~392B (at ~93.3 avg MC for 4.2B), gross margin ~32B, minus 17.8B fixed = ~14B profit
+- The higher price strategy generates 50-100% more profit per quarter despite lower volume.
+
+**What went wrong before:**
+- Q4 disaster: price 103 killed demand to 3.6B, but we produced 5.2B AND spent 7B on marketing. The disaster was marketing + overproduction, NOT the price itself. At 103 with zero marketing and controlled production, the result would have been fine.
+- Q5: Price 100 was too low — only 5.4B profit despite near-full capacity sales. We left massive money on the table.
+- Q6-Q7: Price 101 worked but generated only 60-120B profit. At 104, the same demand level would generate significantly more.
+
+**The path forward:** Price at 104, produce at 95% capacity (4.98B), zero marketing. Target 25-40B profit per quarter. If demand proves even more inelastic (above 4B at 104), push to 106. The key insight is that our demand curve is much flatter than we assumed — we've been leaving enormous profits on the table by pricing too conservatively.

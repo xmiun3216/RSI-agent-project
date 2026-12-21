@@ -1,0 +1,122 @@
+---
+
+## STRATEGY (Version 13)
+
+### Core Principles
+
+1. **Price at 102.** This is validated across Q17-Q19: profit averaged 9.1B per quarter at price 102 with zero inventory. The 2-point premium over market adds ~8B in revenue at 4B volume. Demand at 102 (3.5B-4.6B) is only marginally lower than at 100, and the margin gain far outweighs any volume loss.
+
+2. **Production = 90% of last quarter's demand, capped at 3.8B.** This is the critical change. Version 12 used 97% of demand capped at 4.3B, which led to Q20's disaster: demand dropped from 4.63B to 3.50B while production was 4.50B, creating 736M inventory and a -55B loss. The 3.8B cap ensures that even if demand drops 20% from last quarter, we don't overproduce. At 3.8B production, marginal cost is ~85.3 VND, still well below price 102. The 90% factor (instead of 97%) provides a 10% safety buffer against demand volatility.
+
+3. **Marketing at 3.6B is stable. Keep it.** No evidence it helps or hurts. Do not change.
+
+4. **Zero inventory is the target.** Holding cost is small per basket but the real danger is that unsold inventory signals overproduction, which forces emergency cuts next quarter that sacrifice sales. A small amount of unmet demand (5-10%) is far less costly than excess inventory.
+
+### Pricing Rules
+
+- **Set price at 102.** This is the default and should remain unless demand collapses.
+- **If demand falls below 3.2B at price 102**, lower price to 100 next quarter.
+- **If demand falls below 2.8B at price 100**, lower price to 98.
+- **If demand exceeds 4.5B at price 102 for two consecutive quarters**, raise price to 103.
+- **Never go above 104 or below 96.**
+
+### Production Rules (CRITICAL — LEARNED FROM Q20 DISASTER)
+
+- **Base production = last quarter's actual demand × 0.90.** This captures 90% of demand while leaving a 10% safety margin against the high volatility we've observed (demand has ranged from 3.5B to 4.6B in recent quarters).
+- **Cap production at 3.8B. Never exceed this under any circumstance.** At 3.8B production, marginal cost is ~85.3 VND and profit per basket at price 102 is ~16.7 VND. The 3.8B cap prevents the catastrophic overproduction that caused Q20's -55B loss when demand dropped 25% from the prior quarter.
+- **Floor production at 3.2B** (unless inventory exceeds 500M, in which case floor drops to 2.5B).
+- **If inventory at quarter start exceeds 300M**, subtract 300M from production target.
+- **If inventory at quarter start exceeds 600M**, subtract 600M from production target and consider price cut to 100.
+- **If last quarter's demand was below 3.5B**, produce 3.2B (floor) unless inventory exceeds 500M.
+
+### Why 3.8B Cap and 90% Factor
+
+The demand volatility in this market is extreme: Q18 demand was 3.68B, Q19 demand was 4.63B (+26%), Q20 demand was 3.50B (-24%). Using 97% of last quarter's demand with a 4.3B cap meant that after Q19's 4.63B demand, we produced 4.50B — but Q20 demand was only 3.50B, leaving 736M unsold. 
+
+With the new rules: after Q19's 4.63B demand, we would produce min(4.63B × 0.90, 3.8B) = 3.8B. If Q20 demand is 3.50B, we sell 3.50B with zero inventory. If Q20 demand is 4.0B, we sell 3.8B with 200M unmet demand — a small loss of ~20B in potential revenue, far better than a -55B loss from overproduction.
+
+The tradeoff: we leave 5-10% of demand unserved in high-demand quarters. At 4.0B demand and 3.8B sold, that's 200M × 102 = 20.4B in foregone revenue. But the cost of overproduction (inventory holding + 3% loss + potential price cuts) is far worse. The asymmetry of risk demands a conservative cap.
+
+### Marketing Rules
+
+- **Spend 3.6B VND per quarter.**
+- **Do not increase above 4.0B** unless demand drops below 3.0B and price is already at 100.
+- **Do not decrease below 3.0B.**
+
+### Inventory Management
+
+- **At the start of every quarter, check inventory level.**
+  - Inventory < 300M: normal production rules apply.
+  - Inventory 300M-600M: reduce production by 300M below normal target.
+  - Inventory > 600M: reduce production to 2.8B and consider price cut to 100 to accelerate sales.
+- **Target: zero inventory at end of quarter.** Any inventory is a warning sign.
+
+### Profit Calculation at Price 102 with 3.8B Production
+
+- At price 102 and 3.8B baskets sold:
+  - Revenue: 102 × 3.8B = 387.6B
+  - Production cost at 3.8B: 81.26 × 3.8B + 2.5 × 3.8B² / 4.64B ≈ 308.8B + 7.8B = 316.6B
+  - Marketing: 3.6B
+  - Fixed cost: 58.9B
+  - Gross profit: 387.6 - 316.6 - 3.6 - 58.9 = 8.5B
+  - After interest (1.67B) and tax: ~5.5B net
+
+- At price 102 and 3.5B baskets sold (if demand is low):
+  - Revenue: 102 × 3.5B = 357B
+  - Production cost at 3.5B: 81.26 × 3.5B + 2.5 × 3.5B² / 4.64B ≈ 284.4B + 6.6B = 291.0B
+  - Gross profit: 357 - 291.0 - 3.6 - 58.9 = 3.5B
+  - After interest and tax: ~1.5B net
+
+- Comparison: Version 12 at 4.5B production with 3.5B demand (Q20 scenario):
+  - Revenue: 102 × 3.5B = 357B (only 3.5B sold)
+  - Production cost at 4.5B: 81.26 × 4.5B + 2.5 × 4.5B² / 4.64B ≈ 365.7B + 10.9B = 376.6B
+  - Inventory holding: 1.0B × 0.406 = 0.4B + 3% loss = 30M × 102 = 3.1B
+  - Gross profit: 357 - 376.6 - 3.6 - 58.9 - 0.4 - 3.1 = -85.6B (catastrophic)
+
+The 3.8B cap turns a potential -85B disaster into a +3.5B profit even in the worst demand scenario.
+
+### Break-Even Analysis at Price 102
+
+- Break-even volume: solve 102 × Q = 81.26Q + 2.5Q²/4.64B + 58.9B + 3.6B
+- Approximately 3.3B baskets at price 102.
+- With 3.8B cap, we always produce above break-even, ensuring positive profit even if we sell all production.
+
+### What We've Learned
+
+- Demand is extremely volatile (3.5B-4.6B range in Q17-Q20) with quarter-to-quarter swings of ±25%.
+- Price 102 works: Q17-Q19 averaged 9.1B profit per quarter with zero inventory.
+- Overproduction is catastrophic: Q20's -55B loss came from producing 4.5B when demand was only 3.5B.
+- The 97% demand factor with 4.3B cap (version 12) is too aggressive given the volatility. A 90% factor with 3.8B cap provides safety.
+- Marketing at 3.6B has no measurable impact on demand but also no negative impact. Keep it.
+- Fixed cost of 58.9B requires ~3.3B baskets at price 102 to break even.
+- Inventory holding cost is trivial per basket but the real cost is the forced production cuts and price reductions that follow overproduction.
+- The market price index has been stable at 101.0-101.7 across Q17-Q20. A price of 102 is only 0.3-1.0 points above market.
+
+### Decision Tree for Each Quarter
+
+1. Check inventory level → determine production adjustment.
+2. Check last quarter's actual demand → set base production at 90% of that demand.
+3. Apply inventory adjustment (subtract 300M if inventory > 300M, etc.).
+4. Cap production at 3.8B. Floor at 3.2B (or 2.5B if inventory > 500M).
+5. Set price at 102 (or adjust per pricing rules).
+6. Set marketing at 3.6B.
+7. Execute.
+
+### Monitoring
+
+- **Every quarter, compare actual demand to production.** If demand > production by more than 300M, we underproduced. Increase production by 100M next quarter (but never above 3.8B).
+- **If demand < production by more than 200M**, we overproduced. Reduce production by the excess next quarter and check inventory.
+- **Track inventory.** If inventory exceeds 300M at any point, cut production aggressively next quarter.
+- **Watch market price index.** If it drops below 99, consider matching at 100.
+- **If profit is negative for two consecutive quarters**, reassess price (try 100) and production (reduce to 3.5B).
+
+### Risk Asymmetry Principle
+
+The key insight of this version: **the cost of underproduction is linear, but the cost of overproduction is exponential.** 
+
+- Underproducing by 200M baskets costs ~20B in foregone revenue (200M × 102).
+- Overproducing by 200M baskets costs: 200M × 85.3 (production cost) + 200M × 0.406 (holding) + 6M × 102 (3% loss) + potential price cuts + potential emergency production cuts next quarter = 17B + 0.08B + 0.6B + unknown cascading effects.
+
+But the real danger is when demand drops 20-25% (as it did Q19→Q20). Overproducing by 1B baskets in that scenario costs 85B+ in production cost with no revenue to offset it. The 3.8B cap makes this scenario impossible.
+
+By accepting a small, predictable loss from unmet demand (5-10% of demand = 15-20B foregone revenue in high-demand quarters), we eliminate the risk of catastrophic losses (-55B to -90B) in low-demand quarters. The expected value is strongly positive.

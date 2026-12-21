@@ -1,0 +1,31 @@
+STRATEGY:
+
+PRICE: Set price at 98 every quarter. This is the proven optimal price — demand at 98 has ranged from 3.30B to 5.04B across all quarters tested. Never price above 99 or below 96.
+
+QUANTITY: Use a demand-responsive production rule based on the average demand from the last 3 quarters at price 98:
+- Calculate avg_demand = average of demand observed in the last 3 quarters at price 98 (exclude quarters where price was not 98).
+- If avg_demand ≥ 4,643,570,530 (capacity): produce at full capacity (4,643,570,530).
+- If avg_demand < capacity: produce at avg_demand × 0.95 (5% safety margin below expected demand to avoid inventory buildup).
+- Rationale: The 0.88/0.85 multipliers caused catastrophic underproduction in Q22-Q24. In Q22, demand was 3.87B but we produced only 2.90B (0.85 × 3.42B), leaving 962M unmet demand and generating only 284.7B revenue — not enough to cover 58.9B fixed costs plus production costs, resulting in -14.85B loss. At 0.95 × 3.87B = 3.68B production, revenue would be ~360B, production cost ~305B, fixed 58.9B → profit ~-4B (much better than -14.85B). The 5% margin is sufficient because demand has never dropped more than 15% quarter-to-quarter in recent history (Q20→Q21 was -4%, Q21→Q22 was +17%, Q22→Q23 was +3%). Even a 10% demand drop from 3.9B to 3.5B would still be served by 3.68B production with only 180M inventory (manageable).
+- Exception: If inventory is above 200M baskets at the start of a quarter, reduce production by the inventory amount (or to avg_demand × 0.95, whichever is lower) to clear the backlog faster.
+- Consecutive demand trigger: If demand has been below capacity for 3 consecutive quarters AND the 3-quarter average is below 3.5B, use avg_demand × 0.90 instead of 0.95 for moderate conservatism during sustained weakness. This is less aggressive than the old 0.85 trigger which caused underproduction losses.
+
+MARKETING: Set marketing to 0 VND. Evidence from Q18-Q24 confirms zero marketing has no negative impact on demand at price 98. Every VND of marketing is pure profit loss. Do NOT spend any marketing unless demand drops below 3.0B at price 98 for two consecutive quarters, which would suggest a structural collapse requiring intervention.
+
+INVENTORY MANAGEMENT:
+- If inventory exceeds 200M at quarter start, reduce production to clear it over 1 quarter.
+- Do NOT raise price to clear inventory — this causes demand collapse (proven at price 99).
+- Holding cost is 0.406 VND/basket/quarter plus 3% loss. For 200M baskets, that's ~81M + ~5.9B in lost product value per quarter. Production reduction is always cheaper than holding.
+
+MONITORING RULES:
+- Track demand at price 98 every quarter. If demand is below capacity for 3+ consecutive quarters AND average is below 3.5B, the consecutive demand trigger activates (0.90 multiplier).
+- If demand exceeds capacity by 10%+ (above 5.1B), consider testing price 99 ONLY if inventory is zero and the previous quarter also had demand above 5.0B.
+- If demand drops below 3.0B at price 98, investigate competitor pricing — if competitors are all at 95 or below, consider matching at 96.
+- Never price above 100. Never price below 96.
+- CRITICAL: Never let production fall below 3.2B unless demand is genuinely below 3.4B. At 3.2B production, revenue is ~314B, production cost ~264B, fixed 58.9B → profit ~-9B. At 3.5B production, revenue ~343B, cost ~290B, fixed 58.9B → profit ~-6B. At 3.8B production, revenue ~372B, cost ~316B, fixed 58.9B → profit ~-3B. We need production above 3.5B to approach breakeven. Underproduction is the biggest profit killer.
+
+PROFIT TARGET: With price 98, demand-responsive production (0.95 multiplier), and zero marketing:
+- In high-demand quarters (demand > capacity): profit ~+75B (full capacity sold, zero marketing cost).
+- In moderate-demand quarters (demand 3.5-4.6B): produce at 0.95 × demand, sell nearly all production, profit should be -5B to +15B.
+- In low-demand quarters (demand < 3.5B): produce at 0.90 × demand (consecutive trigger), minimize losses while avoiding inventory buildup.
+- The key improvement over version 14 is raising the production multiplier from 0.88/0.85 to 0.95/0.90. Version 14's excessive conservatism caused 10% unmet demand and systematic underproduction losses in Q22-Q24 (-14.85B, -2.2B, -6.0B). The 0.95 multiplier produces 8% more output, generating ~30B more revenue per quarter at the margin, which is enough to flip marginal quarters from loss to profit or near-breakeven.

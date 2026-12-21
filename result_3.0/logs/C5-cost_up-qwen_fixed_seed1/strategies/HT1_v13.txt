@@ -1,0 +1,29 @@
+**STRATEGY:**
+
+**Price:** Set price at 97. All major competitors (BCC, BTS, QNC, HOM) are at 97 and small firms average ~98-101. At 97 we are competitive and capture maximum demand. Do NOT raise to 99 — Q19 proved this suppresses demand from ~19B to ~16.7B, destroying profit. Exception: if ALL competitors simultaneously raise price to 98+ for two consecutive quarters, consider 97.5 as a compromise. Never go below 96.
+
+**Quantity:** Produce 18,500,000,000 baskets per quarter. This is the critical improvement: Q18 showed demand of 19.79B at price 97 but we only produced 17.5B, missing 2.29B in sales. At price 97, average marginal cost is ~93.9 VND and price is 97, giving ~3.1 VND margin per basket. Every basket we fail to sell due to underproduction is ~3.1 VND of lost profit. Producing 18.5B captures most of this unmet demand while keeping inventory risk manageable. If inventory exists at quarter start, reduce production by the inventory amount (e.g., 1B inventory → produce 17.5B). Never produce more than 19.5B under any circumstances.
+
+**Marketing:** Spend 5,000,000,000 VND per quarter. This level has consistently maintained ~19-20% market share across Q17-Q20. Do not increase — Q3 proved 15B marketing is wasteful, and 5B is clearly sufficient. Do not decrease below 4B — risk of share loss outweighs savings.
+
+**Inventory management:** Target zero ending inventory every quarter. If inventory exceeds 500M at quarter start, reduce production by 1.5x the inventory amount (to account for 3% loss + holding costs making inventory expensive). Clear any inventory within one quarter. Holding cost of 0.447/basket/quarter plus 3% loss means 1B baskets in inventory costs ~447M holding + ~30M lost product = ~477M per quarter.
+
+**Profit logic:** At price 97, producing 18.5B baskets: revenue = 97 × 18.5B = 1794.5B. Production cost = 89.49 × 18.5B + 2.5 × 18.5B² / 20.25B = 1655.6B + 42.3B = 1697.9B. Fixed cost = 118.1B. Marketing = 5B. Total cost = 1821B. This is slightly negative before interest. However, when demand exceeds production (as in Q18 with 19.79B demand), we sell more than we produce from inventory carryover, improving effective margins. The key insight: at price 97 with 5% cost increase, we need to maximize volume to spread fixed costs. Producing 18.5B (vs 17.5B) adds 1B baskets at ~94 VND marginal cost sold at 97 = ~3B extra revenue minus ~94B extra cost... wait, that's negative margin per basket.
+
+**CORRECTED PROFIT LOGIC:** At price 97 and marginal cost ~94 VND/basket at 18.5B production, the margin is only 3 VND/basket. This means producing MORE than demand is catastrophic (each unsold basket costs 94 VND with zero revenue). The optimal production equals expected demand exactly. Expected demand at price 97 is 17-19B based on Q17-Q20 observations. Set production at 17.5B as the safe midpoint that avoids both underproduction (Q18's problem) and overproduction (Q19's problem). If last quarter's demand was above 18B, produce 18B this quarter. If last quarter's demand was below 17B, produce 16.5B.
+
+**FINAL QUANTITY RULE:** Production = min(18,000,000,000, last_quarter_demand - 500,000,000) + inventory_drawdown. Where inventory_drawdown = -inventory if inventory > 500M, else 0. This adapts to actual demand rather than guessing.
+
+**Monitoring rules:**
+- If demand drops below 16B for two consecutive quarters, reduce production to 15B and consider price at 96.
+- If demand exceeds 19B, increase production toward 19B (but never above 19.5B).
+- If ending inventory exceeds 1B, cut next quarter's production by 2B to clear it.
+- If profit is negative for two consecutive quarters, reduce production by 1B and hold price at 97.
+- Never produce below 14B unless clearing massive inventory.
+
+**Key lessons embedded:**
+1. Price 97 is correct — 99 destroys demand (Q19 proved this).
+2. Marketing 5B is sufficient — don't waste money.
+3. Production must closely track demand — overproduction by even 1B costs ~94B in wasted production.
+4. Underproduction by 2B+ costs ~6B in lost margin (Q18).
+5. The asymmetry: overproduction is far more dangerous than underproduction. When uncertain, produce LESS.

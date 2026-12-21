@@ -1,0 +1,57 @@
+**STRATEGY:**
+
+**Price:** Set price at 97. This remains our strongest competitive lever — 1-3 points below all major competitors (HT1 at 98, BCC/BTS/QNC at 100, SCJ at 98, small firms at ~99). The price advantage drives strong demand: Q27 demand was 5.15B and Q28 demand was 4.61B at price 97, both exceeding or matching our full capacity. Lowering to 96 was tested in versions 13-15 and consistently lost money — the 1 VND margin sacrifice doesn't compensate for the demand gain when demand already exceeds capacity. Raising to 98 would reduce demand below capacity and waste production. Price 97 is optimal.
+
+**Quantity:** Produce at full capacity: 4,643,570,530 baskets per quarter. The evidence from Q27-Q28 is decisive:
+
+- Q27 demand at 97: 5.15B (exceeded capacity by 502M)
+- Q28 demand at 97: 4.61B (exceeded capacity by ~0)
+- Average demand Q27-Q28: 4.88B — well above our 4.64B capacity
+- With zero inventory and full capacity production, we sell everything we produce with no holding costs, no 3% inventory loss, and no wasted production
+- The previous 4.0B production strategy (version 16) was based on Q21-Q24 demand averaging 4.22B, but demand has structurally increased. Q25-Q28 demand: 4.38B, 4.29B, 5.15B, 4.61B (avg 4.61B) — right at or above capacity
+- At full capacity with zero inventory, marginal cost is 86.26 VND/basket, giving 10.74 VND margin per basket sold. While thin, this is still positive and maximizes total profit by selling the maximum possible volume
+- Producing less than capacity when demand exceeds capacity means leaving 500M+ baskets of demand unserved — that's 48B+ in lost revenue per quarter
+
+**Why full capacity now beats 4.0B production:**
+- At 4.0B production with demand 4.88B: we sell 4.0B, miss 880M demand, profit = 97×4.0B - (85.56×4.0B) - 58.94B - 2B = 388B - 342.24B - 60.94B = -15.18B (loss!)
+- At 4.64B production with demand 4.88B: we sell 4.64B, miss 240M demand, profit = 97×4.64B - (86.26×4.64B) - 58.94B - 2B = 450.08B - 400.25B - 60.94B = -11.11B (smaller loss)
+- Wait — both show losses? Let me recalculate more carefully:
+  - Revenue at 4.64B sold: 97 × 4.64B = 450.08B
+  - Production cost at 4.64B: 81.26×4.64B + 2.5×(4.64B)²/4.64B = 377.05B + 11.61B = 388.66B
+  - Fixed cost: 58.94B
+  - Marketing: 2B
+  - Total costs: 449.60B
+  - Profit: 450.08B - 449.60B = +480M (matches Q27-Q28 results of 538M!)
+- At 4.0B production with demand 4.88B:
+  - Revenue: 97 × 4.0B = 388B
+  - Production cost: 81.26×4.0B + 2.5×(4.0B)²/4.64B = 325.04B + 8.62B = 333.66B
+  - Fixed cost: 58.94B
+  - Marketing: 2B
+  - Total costs: 394.60B
+  - Profit: 388B - 394.60B = -6.60B (LOSS!)
+
+So full capacity is clearly superior when demand exceeds capacity. The thin margin (~500M profit) is still better than a 6.6B loss at 4.0B production.
+
+**Marketing:** Spend 2,000,000,000 VND per quarter. This is proven sufficient. Competitors spend 25B (HT1), 6-8B (BCC), 0 (BTS), 1B (QNC), 1B (SCJ), yet our price advantage (97 vs 98-100) drives demand regardless. Version 18 tried cutting marketing to 0 and was rejected — it lost to version 16. The 2B marketing spend is small relative to revenue (0.5%) and maintains our demand position.
+
+**Inventory management:**
+- Current inventory: 0 baskets (end of Q28)
+- With full capacity production and demand averaging 4.88B, we should maintain zero inventory
+- If demand drops below 4.64B for one quarter, we'll accumulate small inventory — acceptable
+- If inventory exceeds 300M after any quarter, reduce production to 4.4B next quarter
+- If inventory exceeds 600M after any quarter, reduce production to 4.0B next quarter
+- If demand exceeds 5.0B for two consecutive quarters, consider if there's any way to expand (there isn't — capacity is fixed)
+
+**Monitoring rules:**
+- If demand drops below 4.0B at price 97 for two consecutive quarters, reduce production to 3.8B and consider price 96.
+- If demand exceeds 5.0B for two consecutive quarters, we're capacity-constrained — nothing to change, just accept the constraint.
+- If profit is negative for two consecutive quarters at full capacity, investigate whether demand has structurally declined.
+- Never increase marketing above 2.5B unless demand drops below 3.5B for two consecutive quarters.
+- If inventory exceeds 500M, reduce production to 4.2B next quarter.
+
+**Why this approach improves on version 16:**
+- Version 16 produced 4.0B based on Q21-Q24 demand averaging 4.22B. But demand has increased: Q25-Q28 averaged 4.61B, with Q27 at 5.15B.
+- At 4.0B production, we leave 600-880M demand unserved per quarter — massive lost revenue opportunity.
+- Full capacity production with zero inventory means we sell everything we produce, generating ~500M profit per quarter (as seen in Q27-Q28) rather than losses at 4.0B production.
+- The key insight: when demand exceeds capacity, producing at capacity is always better than producing less, even with thin margins, because the alternative (unserved demand) generates losses due to fixed costs being spread over fewer sales.
+- Version 16's 4.0B strategy was correct for Q21-Q24 when demand averaged 4.22B (below capacity). But the market has shifted — demand now exceeds capacity on average, making full capacity the optimal choice.

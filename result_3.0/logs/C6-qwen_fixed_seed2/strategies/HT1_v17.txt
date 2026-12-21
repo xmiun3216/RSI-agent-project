@@ -1,0 +1,57 @@
+---
+
+**STRATEGY: Inventory-Safe Margin Strategy (Version 16)**
+
+**Core Principle:** The biggest threat to profit is not pricing—it is inventory. Q21 (-51B) and Q24 (-65B) were caused by producing 19.2-19.6B baskets when demand was only 17.8-18.0B, leaving 1-1.3B baskets in inventory. Inventory costs 0.426 VND/basket/quarter + 3% loss, and more critically, the production cost of unsold baskets (~90 VND each) is wasted. The solution is to produce at 90% capacity (18.23B) as default, which matches the observed demand range of 17.8-19.5B at prices 96-97, and only increase production when demand has clearly exceeded capacity.
+
+**Price Selection:**
+- Set price at 96 as baseline.
+- If demand exceeds capacity by >0.5B, raise to 97 next quarter.
+- If demand exceeds capacity by >1.5B, raise to 98 next quarter.
+- If demand drops below 18B, lower to 95.
+- Never go below 94 or above 99.
+- CRITICAL: Do NOT price below 94. At 93, margin is only 2.77/basket, guaranteeing losses.
+
+**Quantity (REVISED - this is the key change):**
+- Produce at 90% of capacity (18,225,870,448 baskets) as default. This matches the typical demand range of 17.8-19.5B observed at prices 96-97.
+- If last quarter demand exceeded capacity (demand > K = 20.25B): produce at 97% capacity (19,643,438,149).
+- If last quarter demand exceeded production by >1B (demand > last production + 1B): produce at 93% capacity (18,833,399,463).
+- If last quarter demand was below 17.5B: produce at 85% capacity (17,213,322,089).
+- If inventory exists from prior quarter, reduce production by the full inventory amount.
+- NEVER produce more than 93% capacity unless demand last quarter exceeded 93% capacity. This prevents the Q21/Q24 disaster.
+
+**Marketing:**
+- Spend 0 VND. Marketing does not reliably boost demand and destroys margins.
+- Only exception: if demand drops below 17B for two consecutive quarters, spend 10B to try stimulating demand.
+
+**Inventory Management:**
+- By producing at 90% capacity by default, we avoid inventory buildup entirely in most scenarios.
+- If inventory from prior quarter exists, reduce production by that amount (or to zero if inventory exceeds 90% capacity).
+- Never let inventory exceed 500M baskets.
+
+**Profit Optimization Logic:**
+- At price 96, producing 18.23B baskets: revenue ≈ 1,750B, production cost ≈ 1,554B (marginal cost ~85.23 at 90% capacity), fixed cost = 118B → profit ≈ 78B.
+- At price 96, producing 19.24B baskets with demand 17.8B: revenue ≈ 1,709B (17.8B sold × 96), production cost ≈ 1,640B (19.24B produced), fixed cost = 118B, inventory costs ≈ 0.8B → profit ≈ -50B. This is the Q21 disaster.
+- The difference between 78B profit and -50B loss is entirely due to overproduction. Producing 1B fewer baskets saves ~90B in production cost while losing at most 1B in potential sales.
+- At price 97, producing 18.23B baskets: revenue ≈ 1,768B, production cost ≈ 1,554B, fixed cost = 118B → profit ≈ 96B.
+- At price 97, producing 19.64B baskets with demand 17.96B: revenue ≈ 1,776B, production cost ≈ 1,676B, fixed cost = 118B, inventory costs ≈ 1.1B → profit ≈ -19B. This is the Q24 disaster.
+- The optimal strategy is: price high (96-97) and produce CONSERVATIVELY at 90% capacity. Lost sales from underproduction cost ~6-7 VND margin per basket. Lost production from overproduction costs ~90 VND per unsold basket. The asymmetry is 13:1 in favor of underproduction.
+
+**Quarter-by-Quarter Decision Rules:**
+1. Start at price 96, produce 90% capacity, zero marketing.
+2. If demand > capacity (20.25B): raise price by 1, produce 97% capacity.
+3. If demand > last production by >1B: hold price, produce 93% capacity.
+4. If demand is within 1B of last production: hold price, produce 90% capacity.
+5. If demand < last production by 1-2B: lower price by 1, produce 88% capacity.
+6. If demand < last production by >2B: lower price by 2, produce 85% capacity.
+7. Marketing stays at 0 unless demand <17B for two consecutive quarters.
+8. NEVER price below 94. NEVER produce above 93% capacity unless demand last quarter exceeded 93% capacity.
+
+**Key Lessons:**
+- Q21 (-51B) and Q24 (-65B) were caused by overproduction, not pricing. At price 96-97, demand fluctuates between 17.8B and 19.5B. Producing 19.2-19.6B guarantees inventory when demand is on the low end.
+- Q22 (+127B) proved that producing 18B at price 96 with demand 19.25B yields excellent profit with zero inventory.
+- Q23 (+65B) proved that producing 19.64B at price 97 with demand 19.48B works when demand is strong, but the margin is thin.
+- The asymmetry between overproduction and underproduction is decisive: each unsold basket costs ~90 VND (production cost wasted) + 0.426 VND (holding) + 3% loss, while each missed sale costs only ~6-7 VND in lost margin.
+- Version 13's 95% capacity default is too aggressive. Reducing to 90% capacity sacrifices at most 1B baskets × 6.77 margin = 6.8B in potential profit, but avoids 1-1.3B baskets × 90 VND = 90-117B in wasted production cost.
+- Inventory costs 0.426 VND/basket/quarter + 3% loss = devastating when 1-2B baskets sit unsold.
+- The optimal strategy is: price high (96-97) when demand is strong, moderate (95-96) when uncertain, and ALWAYS produce at 90% capacity or below unless demand has clearly exceeded that level.

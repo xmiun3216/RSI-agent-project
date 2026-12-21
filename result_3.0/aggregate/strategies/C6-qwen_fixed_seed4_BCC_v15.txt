@@ -1,0 +1,43 @@
+STRATEGY:
+
+1. **Price**: Set price to 103.0 in steady-state. Evidence: Q17-Q18 at price 102 yielded demand of 7.1-7.15B and profits of 76-127B. Q19 at price 105 yielded demand of only 6.24B and profit of 31B. The demand curve is steep between 102 and 105. At price 103, demand should be approximately 6.6-6.8B — a midpoint that balances margin (103 - ~88.3 marginal cost = ~14.7 VND per basket) against volume. Revenue at 103 × 6.7B = 690B vs 102 × 7.1B = 724B, but production cost at 6.5B is ~574B vs ~577B at 7.0B, so gross margin is ~116B vs ~147B. However, the key insight is that at 102 with 7B production, we consistently build inventory (Q17: 801M, Q20: 741M) because demand sometimes exceeds production and sometimes doesn't. At 103 with 6.5B production, we match demand more precisely, avoiding inventory losses. Use price 100 for inventory drawdown quarters.
+
+2. **Quantity**: Produce 6.5B baskets at price 103. This matches expected demand at 103 (~6.6-6.8B) while leaving a small buffer. At 6.5B production, marginal cost = 87.95 + 5.00 × 6.5/10.164 = 91.15 VND. Total production cost = 87.95 × 6.5B + 2.5 × 42.25B²/10.164B = 571.7B + 10.4B = 582.1B. Never produce more than 6.5B in steady-state. In drawdown mode (price 100), produce 5.5B.
+
+3. **Marketing**: Set marketing to 5000000000 VND. This is the proven efficient level across all quarters. Do not exceed 5B. Do not reduce below 5B — marketing sustains demand.
+
+4. **Inventory Management Rules**:
+   - If inventory > 500M at start of quarter: Price 100, produce 5.5B, marketing 5B. At price 100, demand is ~8.0B (proven in Q12). With 5.5B production plus inventory, total available is well within demand, so we sell everything and clear inventory. The lower price sacrifices margin per basket but eliminates holding costs and 3% inventory loss.
+   - If inventory ≤ 500M at start of quarter: Price 103, produce 6.5B, marketing 5B. This is steady-state. Demand at 103 should be ~6.6-6.8B, matching or slightly exceeding production. Any small inventory buildup (<200M) is negligible.
+
+5. **Rationale for price 103 over price 102**:
+   - Q17 at 102: demand 7.15B, sold 7.25B (with inventory), profit 126.8B. But inventory grew to 801M.
+   - Q18 at 102: demand 7.1B, sold 7.2B, profit 76.6B. Inventory nearly cleared (75M).
+   - Q20 at 105: demand 6.32B, produced 7.2B, sold 6.47B, inventory 741M, profit -43B. Catastrophic overproduction at high price.
+   - At price 103 with 6.5B production: Revenue = 103 × 6.7B = 691B. Production cost = 582B. Gross margin = 109B. After fixed (70.8B) + marketing (5B) = 33.2B profit. This is conservative but safe.
+   - Better case: if demand at 103 is 7.0B (optimistic), revenue = 103 × 7.0B = 721B. Gross margin = 139B. Profit = 63.2B.
+   - The real advantage: at 103 with 6.5B production, we are much less likely to overproduce than at 102 with 7B. Q20 proved that overproduction at higher prices is devastating. Price 103 with 6.5B production is the safe middle ground.
+
+6. **Rationale for price 100 drawdown over price 97 drawdown**:
+   - At price 100, demand is ~8.0B (proven Q12). This means even with 5.5B production + 1B inventory = 6.5B available, we sell all of it easily.
+   - At price 97, demand is higher (~9B) but margin per basket is only ~9 VND vs ~12 VND at price 100. Price 100 captures more revenue per basket while still guaranteeing full sales.
+   - The drawdown quarter's goal is to clear inventory, not maximize profit. Price 100 achieves this reliably.
+
+7. **Decision Rules (Final)**:
+   - If inventory > 500M at start of quarter: Price 100, produce 5.5B, marketing 5B.
+   - If inventory ≤ 500M at start of quarter: Price 103, produce 6.5B, marketing 5B.
+   - If demand at price 103 exceeds 7.0B in a quarter: increase production to 7.0B next quarter.
+   - If demand at price 103 drops below 6.0B: reduce production to 6.0B next quarter.
+   - If inventory grows above 500M after a steady-state quarter: switch to drawdown mode (price 100) next quarter.
+   - Never produce more than 7.0B under any circumstances.
+   - Never price above 105.
+
+8. **Key Lessons Embedded**:
+   - Q20 proved that producing 7.2B at price 105 when demand is only 6.3B creates a -43B loss. NEVER overproduce, especially at higher prices where demand is lower.
+   - Q17-Q18 proved that price 102 yields demand of 7.0-7.15B and profits of 76-127B. This is the proven sweet spot for volume.
+   - Q19 proved that price 105 yields demand of only 6.24B and profit of 31B. The demand cliff between 102-105 is real.
+   - Price 103 is the optimal compromise: higher margin than 102 (~14.7 vs ~14.0 VND per basket) without the demand collapse at 105.
+   - Production of 6.5B at price 103 matches demand precisely, avoiding inventory buildup.
+   - Marketing at 5B is essential. Do not cut it.
+   - Fixed costs (70.8B) + interest (8B) = 78.8B require gross margin of at least 83.8B (including 5B marketing). At price 103 with 6.5B production and 6.7B sold, gross margin is ~109B — comfortably above the threshold.
+   - Inventory holding cost (0.44 VND/basket/quarter) and 3% loss per quarter make inventory buildup expensive. Always aim for near-zero inventory.

@@ -1,0 +1,20 @@
+STRATEGY:
+
+PRICE: Set price at 98. The market price index has been rising steadily (96.51 → 97.23 → 97.32 → 97.42) and demand has remained strong even at 97. At price 98, we are still below the market index trajectory and capture approximately 1 VND more per basket than at price 97, which translates to ~3B VND additional profit per quarter at full capacity. Monitor the market price index each quarter: if it drops below 96, reduce price to 95; if it rises above 100, raise price to 100.
+
+QUANTITY: Produce at full capacity 3,102,549,447 baskets per quarter. Demand has exceeded capacity in 3 of the last 4 quarters (Q5: 2.93B, Q7: 3.44B, Q8: 3.22B), and even the weakest quarter (Q6: 2.64B) only left 108M in inventory. At full capacity, marginal cost is 93.39 VND/basket, but at price 98 the margin is 4.61 VND/basket, yielding ~14.3B VND gross margin before fixed costs. The risk of inventory buildup is minimal given sustained demand above 3B. If demand drops below 2.8B for two consecutive quarters, reduce production to 2.8B.
+
+MARKETING: Spend 0 VND on marketing. Demand has been strong without any marketing spend. Only consider marketing if demand drops below 2.5B for two consecutive quarters while we are priced above 95.
+
+INVENTORY MANAGEMENT: Target end-of-quarter inventory below 150M baskets. If we inherit inventory from a prior quarter, reduce production by the inherited amount. The 0.442 VND holding cost plus 3% spoilage makes inventory expensive, but at current demand levels, inventory should remain near zero.
+
+PROFIT TARGET: Aim for quarterly profit above 15B VND. At price 98, full capacity 3.103B, and all sold: revenue ~304B, production cost ~287.5B, fixed cost 11.07B, gross profit ~5.4B before interest. However, if demand exceeds capacity (as in Q7/Q8), we sell everything at full margin. The key improvement over version 2 is the price increase from 96-97 to 98, which adds ~3B VND in margin per quarter.
+
+ADAPTIVE RULES:
+- If market price index drops below 95: reduce price to 94 and production to 2.7B.
+- If market price index rises above 100: raise price to 100 and maintain full capacity.
+- If demand exceeds capacity by 300M+ for two consecutive quarters: raise price to 99.
+- If demand drops below 2.8B for two consecutive quarters: reduce production to 2.8B and price to 96.
+- If profit is negative for two consecutive quarters: cut production to 2.5B and price to 94.
+- Never let inventory exceed 300M baskets. If it does, cut next quarter's production to 2.5B to clear stock.
+- If we are forced to cut price below 93 due to market collapse, reduce production to 2.0B to minimize losses.

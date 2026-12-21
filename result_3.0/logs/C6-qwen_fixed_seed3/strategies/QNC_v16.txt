@@ -1,0 +1,45 @@
+STRATEGY:
+
+PRICE: Set price at 97 every quarter. This remains the proven optimal price point. Do not raise price (Q4 at 105 was catastrophic; versions 4-6 at 98-99 all lost money). Do not lower price (version 7 at 95 lost money).
+
+QUANTITY: Produce a fixed 90% of capacity every quarter: 4,721,420,717 baskets.
+
+This replaces the adaptive "produce last quarter's demand capped at 95%" rule. The reasoning is based on clear evidence from Q21-Q24:
+
+**Why 90% fixed beats adaptive 95%:**
+- At 95% cap (4,983,721,868), when demand drops to 4.3-4.6B, we produce 300-650M excess baskets. The marginal cost of those baskets is ~93-94 VND each, while they sell at 97 VND — but they sit in inventory, incur 0.446 VND holding cost, and 3% evaporate each quarter. More critically, the production cost for 4.98B baskets is ~463B VND, and if only 4.5B sell, we lose ~48B in that quarter (exactly what happened in Q21 and Q24).
+- At 90% (4,721,420,717), production cost is ~437B VND. Even when demand drops to 4.3B, we only have ~420M excess — manageable. When demand is 4.7B+, we sell nearly everything we produce.
+- The demand range Q12-Q24 is 4.33B to 5.86B, averaging ~4.85B. At 90% capacity (4.72B), we are below average demand in most quarters, meaning we sell nearly all we produce. The few hundred million baskets of unmet demand in high-demand quarters represent ~1-2B in lost profit — far less than the 48B catastrophic losses from overproduction.
+- Version 8 used 90% fixed and was the best-performing strategy for many quarters. Versions 10-12 tried to improve on it with adaptive rules, but the improvement was marginal (536M per quarter) while the downside risk of overproduction is enormous (48B per bad quarter).
+
+**Why NOT full capacity or 95%:**
+- Q21: produced 5.25B, demand 4.57B → profit -48.5B
+- Q24: produced 5.25B, demand 4.33B → profit -47.4B
+- These two quarters alone destroyed ~96B in profit. No amount of profit in high-demand quarters compensates for this.
+- The asymmetry is brutal: producing 500M extra baskets when demand is high gains ~2.5B in profit. Producing 500M extra baskets when demand is low loses ~48B. With demand volatility of ±20% quarter-to-quarter, the expected value of higher production is deeply negative.
+
+**Why NOT adaptive (last-quarter-demand matching):**
+- Versions 13 and 15 tried 3-quarter rolling averages — both scored identically to version 12 (no improvement).
+- The adaptive rule in version 12 only marginally beat version 8 (536M per quarter over 4 quarters). But in Q21 and Q24, the executive deviated to full capacity anyway, causing massive losses. A simpler, more disciplined fixed rule eliminates the risk of impulsive overproduction.
+- Demand is too volatile (swings of ±20% between quarters) for any lagged-demand predictor to work reliably. A fixed 90% is the robust choice.
+
+MARKETING: Set marketing to 0 every quarter. Marketing has never improved financial performance. When demand exceeds production, marketing cannot help. When demand falls below production, marketing spending only adds to losses.
+
+QUARTER-BY-QUARTER INSTRUCTIONS:
+1. Price: 97
+2. Quantity: 4721420717 (fixed, every quarter, no exceptions)
+3. Marketing: 0
+
+CONTINGENCY RULES:
+- Never produce above 4,721,420,717 under any circumstances, regardless of how high last quarter's demand was.
+- Never produce below 4,721,420,717 under any circumstances — the fixed cost of 17.8B per quarter is paid regardless, so we need maximum throughput to cover it.
+- Never spend on marketing regardless of circumstances.
+- If equity drops below 450B, consider reducing production to 85% capacity (4,459,119,566) as an emergency measure, but this should never be necessary with 90% production.
+
+RATIONALE SUMMARY:
+The fundamental insight is that demand in this market is extremely volatile (ranging 4.3B-5.9B with ±20% swings), making any production level above 90% capacity a gamble with terrible risk-reward. The cost of overproduction (48B loss per bad quarter) is 20x the benefit of underproduction (2.5B lost profit per good quarter). A fixed 90% strategy produces 4.72B baskets every quarter, which is:
+- Below demand in ~70% of quarters (selling nearly all production)
+- Above demand in ~30% of quarters (with manageable 200-500M excess)
+- Never catastrophic, never leaving significant money on the table
+
+Expected quarterly profit at 90% capacity: approximately 15-25B in normal quarters, with no risk of -48B disasters. Over 4 quarters, this should yield 60-100B total profit, comfortably beating the grade of 9.1B per quarter (36.4B total) from the last cycle which was dragged down by two catastrophic overproduction quarters.

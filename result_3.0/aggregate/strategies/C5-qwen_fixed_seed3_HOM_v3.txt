@@ -1,0 +1,47 @@
+---
+
+**STRATEGY: Premium Pricing for Margin Maximization**
+
+**Core Insight:** With fixed costs of 58.9B VND/quarter and capacity of 4.64B baskets, we cannot generate enough volume to cover fixed costs at low margins. At price 92, margin was only ~10.7 VND/basket yielding ~49.7B gross margin — still far below fixed costs. We must maximize margin per basket by pricing HIGH, not low. The demand is highly elastic downward (price cuts massively boost demand) but we are capacity-constrained. Therefore, we should price as high as the market will bear to extract maximum revenue per basket sold.
+
+**Pricing Rule:**
+- Set price at 130-140 index range. The market average is ~99-100, and competitors are pricing at 97-100. By pricing significantly above market, we accept lower volume but much higher margin per basket.
+- Start at 135. If demand is still well above capacity (which it likely will be given the market structure), this is optimal. If demand drops below capacity, lower price gradually toward 115-120.
+- Never price below 110. At any price below 110, the margin per basket is too thin to matter given our capacity constraint.
+
+**Quantity Rule:**
+- Produce at full capacity (4,643,570,530 baskets) every quarter. Since demand at high prices will still likely exceed capacity (the market is large and we are one of many firms), we should always sell all we produce.
+- If in any quarter demand falls below capacity, reduce production to match expected demand exactly (avoid inventory holding costs and 3% loss).
+
+**Marketing Rule:**
+- Set marketing to 0 VND. At premium pricing above market, our demand comes from customers willing to pay more for our product regardless of marketing spend. Marketing at low prices was wasteful — it boosted demand we couldn't serve anyway. Save every VND for profit.
+- Only use marketing if demand drops significantly below capacity AND we have already tried lowering price. In that case, use moderate marketing (up to 1% of revenue limit) as a last resort.
+
+**Quarterly Adjustment Logic:**
+1. If sold = capacity (all produced): raise price by 3-5 points next quarter.
+2. If sold < capacity by more than 10%: lower price by 3-5 points next quarter.
+3. If sold < capacity by less than 10%: hold price steady.
+4. Target: find the price where demand ≈ capacity. That price maximizes revenue given our constraint.
+
+**Why This Works:**
+- At price 135, margin per basket ≈ 135 - 86.26 = 48.74 VND (at full capacity marginal cost).
+- Revenue per basket at 135 index = 135 VND (since 1 basket = 100 VND at price 100, so at price 135, each basket sells for 135 VND).
+- Wait — correction: price index means price = index × base_price. At index 100, price = market average. Revenue = price_index × baskets_sold × (base revenue per basket). Actually, revenue = price × baskets_sold where price is in index and baskets are in units where 1 basket = 100 VND at index 100. So revenue per basket = price_index × 100/100 = price_index VND... 
+
+Let me reconsider the revenue calculation:
+- Revenue = price × sold (where price is the index number and sold is in baskets, giving VND directly based on the simulation's accounting).
+- At price 90, sold 4.64B: revenue = 90 × 4.64B = 417.9B VND. Production cost = 81.26 × 4.64B + 2.5 × 4.64B² / 4.64B = 377.1B + 11.6B = 388.7B. Gross margin = 417.9 - 388.7 = 29.2B. Minus fixed 58.9B = -29.7B (close to actual -42.8B with marketing).
+- At price 135, if we sell 4.64B: revenue = 135 × 4.64B = 626.4B. Production cost same 388.7B. Gross margin = 237.7B. Minus fixed 58.9B = +178.8B PROFIT!
+- Even if we only sell 3B at price 135: revenue = 405B. Production cost = 81.26×3B + 2.5×3B²/4.64B = 243.8B + 4.85B = 248.6B. Margin = 156.4B - 58.9B = +97.5B.
+
+The math is clear: HIGH PRICING IS ESSENTIAL. Even at reduced volume, high prices generate profit while low prices guarantee massive losses.
+
+**Risk Mitigation:**
+- If competitors also raise prices, we maintain our advantage.
+- If demand collapses at high price, we quickly lower price in subsequent quarters.
+- We have sufficient equity (791B) to survive several loss-making quarters while finding optimal price.
+
+**Summary of Decisions Each Quarter:**
+- Price: Start at 135, adjust ±3-5 based on whether we sell all capacity.
+- Quantity: Full capacity (4,643,570,530) unless demand clearly below capacity.
+- Marketing: 0 VND (save costs; demand at premium prices comes from willingness to pay, not promotion).

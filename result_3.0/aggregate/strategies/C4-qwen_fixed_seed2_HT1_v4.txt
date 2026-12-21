@@ -1,0 +1,26 @@
+STRATEGY:
+
+**Price:**
+- If the market price index from the last quarter was 99.0 or above, set price = 100.
+- If the market price index dropped below 99.0, set price = 98.
+- Never go below 95 or above 105 unless there is strong evidence of a major market shift.
+
+**Quantity:**
+- Forecast expected demand using a weighted average: 60% of the most recent quarter's demand + 40% of the prior quarter's demand. If fewer than two quarters of data exist, use the single available quarter's demand.
+- Produce the forecasted demand amount, but never exceed 95% of capacity K.
+- **Inventory cap rule:** If inventory from last quarter exceeds 500 million baskets, reduce production by the full amount of excess inventory above 500M. For example, if inventory is 2.7B, reduce production by 2.2B (the amount above 500M). This prevents inventory from accumulating.
+- **Hard ceiling:** Never let projected end-of-quarter inventory exceed 1 billion baskets. If the forecast would result in inventory above 1B, cut production to bring projected inventory down to 1B.
+- Never produce more than 19.5 billion baskets per quarter, regardless of demand forecast. This keeps marginal cost below ~90 VND/basket and avoids the cost escalation at high volumes.
+- If inventory is zero or very low (<200M), produce exactly the forecasted demand.
+
+**Marketing:**
+- Set marketing = 0. Across all quarters tested, marketing spend showed no clear positive effect on demand relative to market-wide trends. Avoid spending on marketing until evidence shows it lifts demand above what the market trend alone would predict.
+
+**Rationale:**
+- The single biggest profit killer is overproduction leading to excess inventory. Q8 produced 20B when demand was only 16.6B, creating 2.7B inventory and a -146B loss. Q6 produced 18.5B when demand was 16.6B, creating 2.3B inventory and a -42B loss. Meanwhile Q7 produced 17.5B matching demand of 19.8B (with inventory drawdown), yielding 325B profit with zero inventory.
+- The weighted demand forecast (60% recent + 40% prior) reduces overshoot by anchoring to the most recent signal while smoothing volatility. In Q8, the prior quarter's demand was 19.85B which led to overproduction; the weighted forecast would have been 0.6×19.85 + 0.4×16.64 = 18.56B, much closer to actual demand of 16.6B.
+- The 19.5B production ceiling keeps marginal cost at ~89.9 VND (below 90), preserving margin. At 20B production, marginal cost hits 90.23 VND, squeezing margins dangerously thin.
+- The inventory cap rule (reduce by excess above 500M) ensures we never carry more than ~500M baskets into the next quarter, eliminating holding costs (~0.426/basket) and 3% inventory loss per quarter.
+- Price 100 captures maximum margin when market supports it. The market index has been consistently 99.3-100.0 across Q5-Q8, supporting price 100.
+- Fixed costs (118B) + interest (10.6B) = ~129B overhead per quarter. At price 100 and marginal cost ~87-89 VND at ~17-18B volume, margin is ~11-13 VND/basket. Selling 17-18B baskets yields ~187-234B gross margin, minus 129B overhead = ~58-105B profit. With zero inventory losses, this is the reliable target.
+- Excess inventory costs compound: 2.7B inventory costs ~1.15B in holding + ~81M baskets lost (3%) worth ~8.1B at price 100 + the wasted production cost of ~2.7B × 87 = ~235B. Total excess inventory cost can exceed 240B per quarter. Eliminating this is worth far more than any pricing or marketing optimization.

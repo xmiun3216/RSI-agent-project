@@ -1,0 +1,47 @@
+STRATEGY:
+
+PRICE: Set price at 97 every quarter. This remains the proven optimal price point. Do not raise price (Q4 at 105 was catastrophic; versions 4-6 at 98-99 all lost money). Do not lower price (version 7 at 95 lost money).
+
+QUANTITY: Produce at 95% of capacity (4,983,721,868 baskets) every quarter. This is a fixed level, not adaptive. The rule is:
+
+**Production = 4,983,721,868 (95% of capacity K = 5,246,023,019)**
+
+This approach works because:
+
+1. **Demand is fundamentally unpredictable.** Over Q12-Q20, demand ranged from 4.37B to 5.86B with quarter-to-quarter swings of up to 24% (Q17→Q18: 5.13B→4.49B; Q18→Q19: 4.49B→5.58B). The average is ~5.0B. Using last quarter's demand as a predictor is no better than using the long-run average — in fact it's worse, because it systematically overproduces after high-demand quarters and underproduces after low-demand quarters.
+
+2. **95% capacity (4.98B) is very close to the demand average (~5.0B).** In the 9 quarters observed, demand exceeded 4.98B in 6 of them (67%). When demand exceeds production, we sell all we have and capture strong margins. When demand falls below production, the excess is modest (typically 100-500M baskets) and manageable.
+
+3. **The adaptive strategy (version 12) failed in Q18 and Q20.** In Q18, it produced 4.98B (capped from Q17's 5.13B demand) but demand dropped to 4.49B, creating 496M excess inventory and a -19.8B loss. In Q20, it produced full capacity 5.25B but demand was only 4.93B, creating 316M excess and only 9.7B profit. A fixed 95% approach would have produced 4.98B in both cases — in Q18 the excess would be the same (unavoidable), but in Q20 we'd produce 266M fewer baskets, reducing excess from 316M to 49M and saving ~4.4B in production costs.
+
+4. **In high-demand quarters, 95% captures most of the profit.** Q19 demand was 5.58B but we'd only produce 4.98B, leaving 600M unserved. However, the marginal cost at 4.98B is ~94.0 VND, and at full capacity it's 94.27 VND. The extra 266M baskets at full capacity would generate 266M × (97 - 94.27) = ~725M additional profit — but only if demand actually exceeds 5.25B. Given demand volatility, this is not reliable enough to justify the overproduction risk.
+
+5. **Worst-case scenario at 95%:** If demand drops to 4.37B (the minimum observed), we'd have 613M excess inventory. Holding cost: 613M × 0.446 = 273M. Inventory loss: 613M × 3% × 97 = 1.78B. Total worst-case inventory cost: ~2.05B. This is manageable compared to the 35B+ profits in good quarters.
+
+MARKETING: Set marketing to 0 every quarter. Marketing has never improved financial performance. When demand exceeds production, marketing cannot help. When demand falls below production, marketing spending only adds to losses.
+
+QUARTER-BY-QUARTER INSTRUCTIONS:
+1. Price: 97
+2. Quantity: 4983721868 (always, every quarter, no exceptions)
+3. Marketing: 0
+
+CONTINGENCY RULES:
+- If demand falls below 3.5B for two consecutive quarters (a level never previously observed), reduce production to 4.0B as a safety measure.
+- Never produce at full capacity (5,246,023,019) under any circumstances.
+- Never spend on marketing regardless of circumstances.
+- Do not attempt to adapt production to last quarter's demand — the volatility makes this counterproductive.
+
+RATIONALE SUMMARY:
+The adaptive strategy (version 12) tried to track demand quarter-to-quarter, but demand is too volatile for this to work. The fundamental problem: when last quarter's demand was high (5.13B), this quarter's demand often drops (4.49B), causing overproduction. When last quarter's demand was low (4.49B), this quarter's demand often spikes (5.58B), causing underproduction. A fixed 95% capacity level avoids this whipsaw effect by always producing close to the long-run average demand (~5.0B).
+
+The 95% level (4.98B) is chosen over 90% (4.72B) because:
+- It captures 262M more baskets per quarter in high-demand periods
+- The marginal cost difference is tiny (94.0 vs 93.7 VND)
+- The worst-case inventory cost (~2B) is small relative to typical profits (35B)
+- Version 8 at 90% was the best-performing fixed strategy, and 95% should improve on it by capturing more upside
+
+The 95% level is chosen over full capacity (100%) because:
+- Full capacity (version 11) lost 16.5B per quarter vs version 8 in replay tests
+- The marginal cost at full capacity (94.27) leaves only 2.73 VND margin per basket
+- Overproduction risk at full capacity is catastrophic (Q12: -67B, Q20: only 9.7B profit)
+- The 266M extra baskets at full capacity generate only ~725M additional profit when demand is high, but risk 10-20B in losses when demand is low

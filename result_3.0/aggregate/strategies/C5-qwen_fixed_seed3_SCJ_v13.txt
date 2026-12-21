@@ -1,0 +1,69 @@
+---
+
+## STRATEGY (Version 13)
+
+### Pricing — Fixed at 98
+The evidence is conclusive across five quarters:
+- Price 99 (Q12): demand 3.08B, near capacity, profit +11.8B.
+- Price 100 (Q13): demand collapsed to 2.52B, profit -37.7B.
+- Price 98 (Q14): demand 3.07B, profit +41.1B.
+- Price 98 (Q15): demand 2.59B, profit -33.7B (demand variability, not price-driven).
+- Price 98 (Q16): demand 3.64B, profit +63.5B.
+- Price 98 (Q17–Q20): demand range 2.74B–3.22B, profits +1.9B to +30.6B.
+
+**Rule:** Set price at exactly 98 every quarter. Do not raise to 99 or above. The demand cliff between 98 and 99 is real and catastrophic — a 1-point increase costs 500M+ in demand and 40–70B in profit. The margin gain of 1 VND per basket (~3B) is dwarfed by the demand loss.
+
+**Exception:** If demand exceeds 3.5B for two consecutive quarters at price 98, test 99 once. If demand drops below 3.0B at 99, revert immediately to 98.
+
+### Production — Demand-Responsive, Target 2.9B Base
+The key lesson from Q19–Q20:
+- Q19: produced 3.1B (full capacity), demand only 2.74B → 248M inventory → -16B profit.
+- Q20: produced 2.8B, demand 3.14B → sold 3.04B (including inventory drawdown) → +30.6B profit.
+
+Q20 proves that 2.8B is too conservative — we left 96M baskets of demand unserved, worth ~9B in lost margin. Q19 proves that 3.1B is too aggressive when demand dips. The sweet spot is 2.9B: close enough to average demand (~3.0B) to capture most sales, but low enough to avoid inventory buildup in soft quarters.
+
+**New rule:**
+- **Base production: 2,900,000,000 baskets.** This is below capacity (3.1B) and close to average demand at price 98 (~3.0B), balancing revenue capture against inventory risk.
+- **If last quarter's demand exceeded 3.2B:** produce 3,050,000,000 (near capacity, capturing upside).
+- **If last quarter's demand was below 2.6B:** produce 2,500,000,000 (conservative, matching soft demand).
+- **If inventory is above 100M at quarter start:** reduce production by 200M below the base rule until inventory drops below 50M.
+- **Never produce above 3,102,549,447 (capacity).**
+
+**Why 2.9B base:** At price 98, average demand across Q14–Q20 is ~3.0B. Producing 2.9B means we sell nearly all production in most quarters. The marginal cost at 2.9B is 88.39 + 5.00 × 2.9/3.1 = 93.07 VND, yielding 4.93 VND margin per basket × 2.9B = 14.3B gross margin before fixed costs and marketing. In a soft quarter (demand 2.6B), we'd have 300M unsold — manageable holding cost of ~133M plus 3% loss. In a strong quarter (demand 3.2B), we capture 2.9B of 3.2B demand — only 300M unmet, which is acceptable.
+
+### Marketing — 1.5B (Reduced from 2.5B)
+Marketing cap = 3% of last quarter's price × last quarter's sales revenue.
+
+**Rule:** Set marketing to 1,500,000,000 VND per quarter (approximately 18% of cap at typical revenue levels).
+
+**Evidence that marketing above 1.5B is wasteful:**
+- Q17: marketing 9.07B → profit +1.9B (marketing consumed nearly all margin).
+- Q18: marketing 9.12B → profit +1.86B (same pattern).
+- Q19: marketing 2.5B → profit -16B (but this was inventory-driven, not marketing-driven).
+- Q20: marketing 2.5B → profit +30.6B (strong demand quarter).
+
+The critical insight: demand at price 98 is driven by our price advantage over competitors (who average 99+), NOT by marketing spend. Q17 and Q18 prove that spending 9B on marketing yields the same demand as spending 1.5B — the extra 7.5B simply destroys profit. Even Q20's strong demand (3.14B) came despite only 2.5B marketing, suggesting demand would have been similar with less.
+
+**Why 1.5B specifically:** This maintains baseline brand presence without wasting funds. At 1.5B marketing, Q20's profit would have been ~31.6B instead of 30.6B — a 1B improvement per quarter. Over 4 quarters, that's 4B additional profit.
+
+**Exception:** If demand falls below 2.5B at price 98 for two consecutive quarters, increase marketing to 2.5B to stimulate demand before considering a price cut to 97.
+
+### Inventory Management
+- **Target inventory: 0–100M baskets.**
+- If inventory > 100M at quarter start → reduce production by 200M below base rule.
+- If inventory > 300M → reduce production to 2.3B immediately and hold price at 98.
+- If inventory = 0 and demand > 3.0B → increase production to 3.0B next quarter.
+
+### What to Avoid
+- Do NOT price above 98. The demand cliff at 99 is confirmed by Q13's collapse.
+- Do NOT produce at full capacity (3.1B) unless last quarter's demand exceeded 3.2B. Overproduction creates inventory that destroys profit (Q19 proved this: 248M inventory → -16B loss).
+- Do NOT spend marketing above 2B. Q17–Q18 proved that 9B marketing destroys profit without boosting demand. Demand is price-driven, not marketing-driven.
+- Do NOT let inventory exceed 200M. Holding costs and 3% loss compound quickly.
+
+### Monitoring
+Each quarter, check:
+1. **Did we sell all production?** If yes and demand > production → consider raising production to 3.0B next quarter.
+2. **Did inventory grow?** If yes → reduce production by 200M next quarter.
+3. **What is demand at price 98?** If demand < 2.6B for two quarters → increase marketing to 2.5B.
+4. **Are competitors pricing below 97?** If yes, our price advantage shrinks — consider 97 if demand drops below 2.5B.
+5. **Is profit positive?** If profit < 10B at price 98 with production ≤ 2.9B and marketing ≤ 1.5B → check for inventory issues or demand collapse.

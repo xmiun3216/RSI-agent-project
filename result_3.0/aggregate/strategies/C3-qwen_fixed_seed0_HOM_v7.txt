@@ -1,0 +1,18 @@
+STRATEGY:
+
+PRICE: Set price at 98 every quarter. This is the proven optimal price — demand at 98 has ranged from 4.0B to 5.22B, averaging ~4.7B, which exceeds our capacity of 4.64B in most quarters. Do not raise price above 98 — at 99, demand collapsed to 3.82B (a 27% drop from just 1 VND increase). Do not go below 97 — there is no benefit since we sell all we produce at 98 in most quarters.
+
+QUANTITY: Produce at full capacity (4,643,570,530 baskets) every quarter. At price 98, demand exceeds capacity in the majority of quarters (4 out of 5 observed quarters at price 98 had demand ≥ 4.48B, and 2 had demand > 5.0B). The expected value of producing full capacity is positive because the upside from selling all baskets in high-demand quarters outweighs the small inventory cost in low-demand quarters.
+
+MARKETING: Set marketing at 2.0% of last quarter's sales revenue (i.e., 0.020 × last quarter's price × last quarter's sold quantity). Rationale: At 1.5% (~7B), demand was highly variable — ranging from 4.0B to 5.22B at price 98. The lower bound (4.0B) fell well below capacity, causing inventory accumulation and large losses (-58.6B in Q12). Increasing marketing to 2.0% (~9-10B) should provide additional demand support to keep demand closer to the upper range (5.0B+), reducing the frequency and severity of demand shortfalls. The extra ~2-3B VND in marketing is small relative to the ~60B profit swing between high-demand and low-demand quarters, and is likely to reduce the probability of demand falling below capacity. If demand still falls below 4.5B at price 98 with 2.0% marketing, increase to 2.5% in the following quarter.
+
+INVENTORY MANAGEMENT: At price 98 with full capacity production, inventory should remain near zero in most quarters since demand typically exceeds capacity. If inventory accumulates above 500M baskets at end of quarter, reduce production by the inventory amount in the following quarter to clear it. Holding costs (0.406/basket/quarter) and 3% quarterly loss make inventory expensive — 1.5B inventory costs ~615M in holding plus ~45M in losses per quarter.
+
+PROFIT TARGET: With price 98, full capacity, and marketing at 2.0% of revenue (~9-10B), expected quarterly profit should be approximately: Revenue (98 × 4.64B = 455B) minus production cost (~381B) minus fixed cost (59B) minus marketing (~9.5B) minus interest (1.7B) = roughly +4B before tax in a typical quarter. In high-demand quarters (demand > 5.0B), profit should be significantly higher due to inventory clearance and potential excess demand. The key improvement over version 6 is reducing the frequency of demand-shortfall quarters through slightly higher marketing spend.
+
+MONITORING RULES:
+- If demand falls below 4.5B at price 98 with 2.0% marketing, increase marketing to 2.5% next quarter.
+- If demand exceeds 5.0B at price 98, maintain current marketing level — do not increase further since demand already exceeds capacity.
+- Never price above 98 — the data shows demand drops sharply above 98.
+- Never price below 96 — no benefit since we sell all capacity at 98 anyway.
+- If inventory exceeds 1.0B at end of any quarter, reduce production by that amount next quarter.

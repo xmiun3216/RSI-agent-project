@@ -1,0 +1,29 @@
+**Price:** Set price at 95.0 as the default. Q16 proved decisively that 95.0 is the profit-generating price: demand was 3.79B (far exceeding capacity), we sold 3.29B, and earned +55.4B profit. The attempt to raise price to 96.5 in Q13-Q14 caused demand to collapse from 3.40B to 2.74B-2.93B, producing massive losses (-23.2B and -5.9B). The 1.5 VND margin gain is completely overwhelmed by the demand loss. Even 95.5 in Q15 produced only 2.62B demand and -20.8B loss. The demand curve is extremely steep between 95.0 and 95.5 — a 0.5 VND increase cuts demand by ~30%. Never go above 95.0 unless demand at 95.0 falls below 2.5B for two consecutive quarters.
+
+**Quantity:** Produce at 2,950,000,000 (95% of capacity). This reduces marginal cost from 93.39 VND/basket at full capacity to approximately 92.93 VND/basket, saving ~0.46 VND per basket on 2.95B baskets (~1.36B per quarter). At price 95.0 with demand at 3.79B, we will sell all 2.95B produced plus draw down inventory. This production level balances cost efficiency against the massive demand buffer (demand exceeds capacity by 22% at price 95). If inventory exceeds 200M at quarter end for two consecutive quarters, reduce production to 2.8B. If demand at 95.0 exceeds 3.5B for two consecutive quarters, increase production to full capacity (3.10B) since the quadratic cost penalty is more than offset by additional sales margin.
+
+**Marketing:** Set marketing at 2,500,000,000 per quarter as the default. Q16 demonstrated that at price 95.0, demand is enormous (3.79B), but we should not cut marketing to 1.5B — the additional 1.0B spend helps sustain demand at high levels and prevents the demand collapse seen in Q13-Q15. The marketing limit is 3% of last quarter's revenue; at price 95.0 with ~2.95B sold, revenue is ~280B, so the cap is ~8.4B — 2.5B is well within limits. Demand-responsive rules:
+- If last quarter's demand exceeded 3.0B (sold out or near capacity): spend 2.5B (maintain strong demand).
+- If last quarter's demand was between 2.5B and 3.0B: spend 3.5B (boost demand).
+- If last quarter's demand fell below 2.5B: spend 5.0B (aggressive recovery).
+- Never exceed 3% of last quarter's revenue cap.
+
+**Profit calculation at new settings:** At price 95.0 with 2.95B produced and sold:
+- Revenue: 2.95B × 95.0 = 280.25B
+- Production cost: 88.39 × 2.95B + (5.00/2) × 2.95B² / 3.10B = 260.75B + 7.01B = 267.76B
+- Fixed cost: 11.07B
+- Marketing: 2.5B
+- Holding cost: minimal (target zero inventory)
+- Gross profit: 280.25B - 267.76B - 11.07B - 2.5B = -1.08B... 
+
+Wait — this doesn't match Q16's +55.4B. Let me recalculate Q16: sold 3.29B at 95.0 = 312.5B revenue. Produced 2.7B: cost = 88.39×2.7B + 2.5×2.7B²/3.10B = 238.65B + 5.87B = 244.52B. Fixed 11.07B, marketing 1.5B. Profit = 312.5 - 244.52 - 11.07 - 1.5 = 55.4B. ✓ The key was selling 3.29B (including inventory drawdown) while only producing 2.7B.
+
+**Revised quantity logic:** The profit comes from selling more than you produce (drawing down inventory) at a good margin. With zero inventory now, we need to build production back up. Produce at 2,950,000,000. If demand exceeds 3.0B, we sell all 2.95B. If demand is 3.5B+, we leave 550M+ unserved but avoid the high marginal cost of full capacity. The sweet spot balances marginal cost reduction against lost sales.
+
+**Monitoring rules:**
+- If demand at 95.0 falls below 2.5B for two consecutive quarters, investigate competitor pricing — they may have dropped below 94. Consider holding at 95.0 rather than following down, since Q16 proved 95.0 generates massive demand.
+- If demand at 95.0 exceeds 3.5B for two consecutive quarters, increase production to full capacity (3.10B) — the extra 150M baskets at marginal cost ~92.93 still yield 2.07 VND margin each, adding ~310M per quarter.
+- If profit is negative for two consecutive quarters at price 95.0 with production at 2.95B, the problem is likely structural demand decline — reduce production to 2.7B and increase marketing to 4B.
+- Track competitor pricing: if average drops below 94.5, consider matching at 94.5 rather than holding at 95.0.
+- If inventory exceeds 300M at quarter end, cut production to 2.6B next quarter regardless of price.
+- Never produce below 2.5B unless demand has been below 2.5B for two consecutive quarters.

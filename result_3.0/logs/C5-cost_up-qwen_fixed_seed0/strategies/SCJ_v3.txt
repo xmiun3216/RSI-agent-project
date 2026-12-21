@@ -1,0 +1,15 @@
+STRATEGY:
+
+PRICE: Set price at 98 for the first quarter. If demand exceeds capacity (sold = K and inventory = 0), hold at 98. If demand falls below capacity, lower to 97 next quarter. Never go below 96 unless competitors have dropped below 95. Never go above 100.
+
+QUANTITY: Always produce at full capacity (K = 3102549447). Fixed costs and interest total ~21.4B per quarter regardless of production, so maximizing volume is essential. The marginal cost at full capacity is 93.39, so any price above 94 is profitable per basket.
+
+MARKETING: Set marketing to 0 every quarter. Evidence from Q2 (4B marketing) and Q3 (9B marketing) shows marketing either had no effect or coincided with worse outcomes. The money spent on marketing is pure profit loss with no demonstrated demand uplift. Zero marketing is the default.
+
+ADJUSTMENT RULES:
+- If inventory builds up (unsold baskets at end of quarter), lower price by 1 point next quarter.
+- If demand exceeds capacity by more than 5%, consider raising price by 1 point to improve per-basket margin.
+- If market price index drops below 95, hold our price at 96 maximum and do not engage in a price war below that level.
+- If market price index rises above 100, we can raise our price toward 99-100 since our cost advantage gives us room.
+
+RATIONALE: Q1 at price 98 with zero marketing and full capacity produced 11B profit — the best quarter by far. The profit per basket at price 98 is ~4.61 VND (98 - 93.39 marginal cost), and selling 3.1B baskets yields ~14.3B gross margin, which after fixed costs and interest still leaves strong profit. Lowering price to 96 or 93 cuts margin to 2.61 or -0.39 per basket respectively, which cannot cover the 21.4B in fixed+interest costs. The optimal strategy is to price as high as the market allows while still selling full capacity, with zero marketing spend.

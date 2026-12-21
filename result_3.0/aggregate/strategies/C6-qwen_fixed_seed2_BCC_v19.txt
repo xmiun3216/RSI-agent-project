@@ -1,0 +1,18 @@
+STRATEGY:
+
+PRICE: Set price at 95.75. Rationale: In Q25, demand at 95.25 was 10.57B (above capacity), but by Q27 it dropped to 8.88B and Q28 showed 9.54B. The market price index has been consistently above 97, meaning competitors charge significantly more. At 95.75, we capture an additional 0.50/basket over 95.25 (~4.7B/quarter on ~9.4B sales) while staying below the 96 threshold that caused demand collapse in Q26. The demand at 95.75 should be approximately 9-10B based on the observed pattern that demand is in the 9-10.5B range at prices between 95-95.25. If demand drops below 8.5B at 95.75, immediately cut price to 95.00 next quarter.
+
+QUANTITY: Produce at 93% of capacity (9,453,136,985 baskets). Rationale: Recent demand at 95.25 has been 8.88B-9.54B, well below the 9.86B we were producing in version 17. This caused massive inventory buildup (678M in Q27, 291M in Q28) with holding costs and 3% losses. At 93% capacity, marginal cost is 87.95 + 5.00 × 0.93 = 92.60 VND/basket, compared to 92.80 at 97%. More importantly, production of 9.45B closely matches observed demand at 95.25-95.75, minimizing inventory risk. The Q28 result proves this works: producing 9.5B at 95.25 yielded positive profit (+11.1B) for the first time. We replicate that success while adding 0.50/basket margin improvement from the higher price.
+
+MARKETING: Keep at 0. Demand consistently exceeds or matches production at prices 95-95.75. Marketing spend would reduce profit without clear benefit.
+
+ADJUSTMENT RULES:
+- If inventory at quarter end exceeds 100M baskets, reduce production by 3% next quarter (down to 90% capacity floor).
+- If inventory is zero and demand exceeded production by more than 500M, increase production by 2% next quarter (up to 96% capacity max).
+- If profit is negative for two consecutive quarters at price 95.75, lower price to 95.00 next quarter.
+- If profit is positive, hold price at 95.75 and production at current level.
+- Never produce above 96% capacity — the inventory risk at high production levels has proven catastrophic (Q27: 678M inventory, -61B profit).
+- If demand drops below 8B at price 95.75, immediately cut price to 95.00 and production to 90% capacity.
+- If demand exceeds 10B at price 95.75 (suggesting demand is robust despite higher price), increase production to 96% capacity next quarter.
+
+KEY PRINCIPLE: Q28 proved the firm CAN be profitable at 95.25 with production of 9.5B (profit +11.1B). The formula is: match production to demand, avoid inventory, and maximize per-basket margin. By raising price to 95.75 (+0.50/basket) and keeping production at 9.45B (matching demand), we add ~4.7B in revenue while avoiding the inventory losses that destroyed Q27. The firm's fixed costs (70.8B) plus interest (8B) total ~79B per quarter. At 9.45B production and 9.45B sold at 95.75: revenue ~905B, production cost ~875B, gross margin ~30B, minus fixed 70.8B = still challenging but the reduced production cost at 93% capacity (vs 97%) saves ~1.9B in total production costs compared to version 17's 9.86B production. Combined with the +4.7B revenue from higher price, this should yield approximately +6.6B improvement over version 17's performance, pushing profit toward positive territory consistently.

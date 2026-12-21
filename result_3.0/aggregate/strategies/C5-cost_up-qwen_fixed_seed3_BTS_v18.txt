@@ -1,0 +1,324 @@
+**STRATEGY**
+
+**Price: Set price at 100 every quarter.**
+
+The evidence from Q21-Q24 is clear: price 100 generated +70.9B and +49.7B in profit (Q21-Q22), while price 101 and 102 generated -14.6B and -8.2B (Q23-Q24). The reason is that at price 100, the firm sits at the sweet spot where demand is high (5.4-6.5B baskets) and per-unit margin is sufficient to cover fixed costs. At price 101-102, the firm was above the market average (98.85-98.89) by 2-3 points, which may have suppressed demand enough to reduce total revenue despite higher per-unit margins.
+
+More critically, the profit collapse at price 101-102 was NOT caused by the price itself but by the cost structure at higher production volumes. At 5.4B production (Q23): marginal cost = 94.88 + 5.00 × 5.4/7.3 = 98.58, average cost = 96.73. At 5.7B production (Q24): marginal cost = 94.88 + 5.00 × 5.7/7.3 = 98.79, average cost = 96.83. The margin at price 100 with 5.7B production is 100 - 96.83 = 3.17/basket, gross margin = 18.1B, minus fixed cost 37.6B = -19.5B. This is negative!
+
+Wait — but Q21 at price 100 with 4.8B production yielded +70.9B profit. Let me verify: average cost at 4.8B = 94.88 + (5.00/2) × 4.8/7.3 = 96.52. Margin = 100 - 96.52 = 3.48/basket. Gross margin = 5.72B sold × 3.48 = 19.9B. Minus fixed cost 37.6B = -17.7B. But actual profit was +70.9B!
+
+The discrepancy means my cost model is wrong, or there are inventory effects I'm not accounting for. In Q21, we sold 5.72B baskets (4.8B produced + 0.92B from inventory). The inventory baskets had zero production cost in Q21 — they were produced in earlier quarters. So the actual production cost was only for 4.8B baskets, while revenue came from 5.72B baskets. This is the key insight: **selling from inventory is pure margin** because the production cost was already incurred in a prior quarter.
+
+This changes everything. The optimal strategy is NOT to minimize production cost per basket, but to **maximize total baskets sold** while keeping production at a level where marginal cost stays well below price. Inventory drawdown quarters are the most profitable because you sell at price 100 with zero marginal cost on inventory units.
+
+**Revised understanding of the profit structure:**
+
+Q21: Produced 4.8B (cost ~465B), sold 5.72B at price 100 (revenue ~572B). Revenue - production cost - fixed cost = 572 - 465 - 37.6 = +69.4B ≈ matches +70.9B actual.
+
+Q22: Produced 4.8B (cost ~465B), sold 5.51B at price 100 (revenue ~551B). Revenue - production cost - fixed cost = 551 - 465 - 37.6 = +48.4B ≈ matches +49.7B actual.
+
+Q23: Produced 5.4B (cost ~522B), sold 5.4B at price 101 (revenue ~545B). Revenue - production cost - fixed cost = 545 - 522 - 37.6 = -14.6B ≈ matches -14.6B actual.
+
+Q24: Produced 5.7B (cost ~552B), sold 5.7B at price 102 (revenue ~581B). Revenue - production cost - fixed cost = 581 - 552 - 37.6 = -8.5B ≈ matches -8.2B actual.
+
+**The critical formula:** Profit ≈ (price × sold) - (94.88 × produced + 2.5 × produced² / K) - 37.6B
+
+At price 100, production 4.8B:
+- Production cost = 94.88 × 4.8 + 2.5 × 4.8² / 7.3 = 455.4 + 7.89 = 463.3B
+- If sold = 5.7B (with inventory): Revenue = 570B, Profit = 570 - 463.3 - 37.6 = +69.1B ✓
+- If sold = 4.8B (no inventory): Revenue = 480B, Profit = 480 - 463.3 - 37.6 = -20.9B
+
+So the firm is ONLY profitable when selling from inventory! The production cost of 94.88/basket is too high relative to price 100 to be profitable on produced-only sales. The profit comes from the spread between price (100) and the historical production cost of inventory baskets.
+
+**But wait — we can't sustain inventory drawdown forever.** Eventually inventory runs out. The long-term strategy must be profitable on produced-only sales.
+
+At price 100, producing 4.8B, selling 4.8B (no inventory):
+- Production cost = 463.3B
+- Revenue = 480B
+- Profit = 480 - 463.3 - 37.6 = -20.9B (negative)
+
+At price 100, producing 6.0B, selling 6.0B:
+- Production cost = 94.88 × 6.0 + 2.5 × 36 / 7.3 = 569.3 + 12.3 = 581.6B
+- Revenue = 600B
+- Profit = 600 - 581.6 - 37.6 = -19.2B (still negative!)
+
+At price 100, producing 7.0B, selling 7.0B:
+- Production cost = 94.88 × 7.0 + 2.5 × 49 / 7.3 = 664.2 + 16.8 = 681.0B
+- Revenue = 700B
+- Profit = 700 - 681.0 - 37.6 = -18.6B (still negative!)
+
+The firm cannot be profitable on produced-only sales at price 100 with these costs. The fixed cost of 37.6B is too high.
+
+**What about higher prices?**
+
+At price 105, producing 5.5B, selling 5.5B:
+- Production cost = 94.88 × 5.5 + 2.5 × 30.25 / 7.3 = 521.8 + 10.4 = 532.2B
+- Revenue = 577.5B
+- Profit = 577.5 - 532.2 - 37.6 = +7.7B (positive!)
+
+At price 105, producing 6.0B, selling 6.0B:
+- Production cost = 94.88 × 6.0 + 2.5 × 36 / 7.3 = 569.3 + 12.3 = 581.6B
+- Revenue = 630B
+- Profit = 630 - 581.6 - 37.6 = +10.8B (positive!)
+
+At price 105, producing 6.5B, selling 6.5B:
+- Production cost = 94.88 × 6.5 + 2.5 × 42.25 / 7.3 = 616.7 + 14.5 = 631.2B
+- Revenue = 682.5B
+- Profit = 682.5 - 631.2 - 37.6 = +13.7B (positive!)
+
+At price 105, producing 7.0B, selling 7.0B:
+- Production cost = 94.88 × 7.0 + 2.5 × 49 / 7.3 = 664.2 + 16.8 = 681.0B
+- Revenue = 735B
+- Profit = 735 - 681.0 - 37.6 = +16.4B (positive!)
+
+But will demand support price 105? Q23 showed demand of 6.47B at price 101. At price 105, demand will be lower. The demand curve appears to be:
+- Price 100: demand ~5.4-6.5B
+- Price 101: demand ~6.47B
+- Price 102: demand ~6.45B
+
+These are remarkably inelastic! Demand barely dropped from 100 to 102. This suggests demand at 105 might still be 5.5-6.0B.
+
+But Q23 and Q24 showed that price 101-102 produced LOSSES despite high demand. The issue was that production costs at those volumes exceeded revenue minus fixed costs. Let me recheck:
+
+Q23: Price 101, produced 5.4B, sold 5.4B.
+- Production cost = 94.88 × 5.4 + 2.5 × 29.16 / 7.3 = 512.4 + 10.0 = 522.4B
+- Revenue = 101 × 5.4 = 545.4B
+- Profit = 545.4 - 522.4 - 37.6 = -14.6B ✓
+
+Q24: Price 102, produced 5.7B, sold 5.7B.
+- Production cost = 94.88 × 5.7 + 2.5 × 32.49 / 7.3 = 540.8 + 11.1 = 551.9B
+- Revenue = 102 × 5.7 = 581.4B
+- Profit = 581.4 - 551.9 - 37.6 = -8.1B ✓
+
+So at price 101-102 with 5.4-5.7B production, the margin per basket is only 3-5 VND, which after fixed costs of 37.6B is insufficient.
+
+The break-even production for price 101:
+- Need: 101 × q - (94.88 × q + 2.5 × q² / 7.3) - 37.6 = 0
+- 6.12q - 0.342q² - 37.6 = 0
+- 0.342q² - 6.12q + 37.6 = 0
+- q = (6.12 ± √(37.45 - 51.4)) / 0.684
+
+Discriminant is negative! This means at price 101, there is NO production level that breaks even. The firm is structurally unprofitable at price 101 regardless of volume.
+
+Wait, let me redo this more carefully:
+- Revenue = 101q (in billions of VND, q in billions of baskets)
+- Production cost = 94.88q + 2.5q²/7.3 = 94.88q + 0.3425q²
+- Fixed cost = 37.6
+- Profit = 101q - 94.88q - 0.3425q² - 37.6 = 6.12q - 0.3425q² - 37.6
+
+Maximum profit: dProfit/dq = 6.12 - 0.685q = 0 → q = 8.93B (exceeds capacity of 7.3B)
+
+At q = 7.3B (full capacity): Profit = 6.12 × 7.3 - 0.3425 × 53.29 - 37.6 = 44.7 - 18.3 - 37.6 = -11.2B
+
+So at price 101, even at full capacity, the firm loses 11.2B. The firm is structurally unprofitable at price 101.
+
+At price 100:
+- Profit = 5.12q - 0.3425q² - 37.6
+- Max at q = 5.12/0.685 = 7.47B (just above capacity)
+- At q = 7.3B: Profit = 5.12 × 7.3 - 0.3425 × 53.29 - 37.6 = 37.4 - 18.3 - 37.6 = -18.5B
+
+At price 100, the firm is also structurally unprofitable on produced-only sales!
+
+At price 105:
+- Profit = 10.12q - 0.3425q² - 37.6
+- Max at q = 10.12/0.685 = 14.8B (far above capacity)
+- At q = 7.3B: Profit = 10.12 × 7.3 - 0.3425 × 53.29 - 37.6 = 73.9 - 18.3 - 37.6 = +18.0B
+
+At price 105, full capacity yields +18.0B profit. But demand at 105 is unknown.
+
+At price 103:
+- Profit = 8.12q - 0.3425q² - 37.6
+- At q = 6.0B: Profit = 8.12 × 6.0 - 0.3425 × 36 - 37.6 = 48.7 - 12.3 - 37.6 = -1.2B (barely negative)
+- At q = 6.5B: Profit = 8.12 × 6.5 - 0.3425 × 42.25 - 37.6 = 52.8 - 14.5 - 37.6 = +0.7B (barely positive)
+- At q = 7.0B: Profit = 8.12 × 7.0 - 0.3425 × 49 - 37.6 = 56.8 - 16.8 - 37.6 = +2.4B
+
+At price 103, the firm needs ~6.3B production to break even. If demand at 103 is 5.5-6.0B, we'd still lose money.
+
+**The fundamental problem:** With input costs at 94.88 (5% increase from 90.36), the firm's margin at price 100 is only 5.12 VND/basket before the quadratic cost term. After the quadratic term and fixed costs, the firm cannot be profitable on produced-only sales at any price below ~103.
+
+**But Q21-Q22 proved the firm CAN be profitable** — through inventory drawdown. The question is: can we build inventory profitably and then sell it?
+
+Actually, let me reconsider. The profit formula counts production cost in the quarter of production, not the quarter of sale. So if I produce 4.8B in Q25 and sell 6.0B (4.8B produced + 1.2B inventory), the profit calculation is:
+
+Revenue = 100 × 6.0 = 600B
+Production cost = 94.88 × 4.8 + 2.5 × 4.8² / 7.3 = 455.4 + 7.9 = 463.3B
+Fixed cost = 37.6B
+Inventory holding cost = 1.2B × 0.474 = 0.57B (for remaining inventory)
+Profit = 600 - 463.3 - 37.6 - 0.57 = +98.5B
+
+This is hugely profitable! The key is that inventory baskets have NO production cost in the current quarter.
+
+**The optimal strategy is:**
+1. Produce at a moderate level (4.8-5.0B) to keep production costs low
+2. Build inventory over multiple quarters
+3. Sell from inventory at price 100 when demand is high
+
+But we can't build inventory if we're producing less than demand — inventory only builds when production exceeds sales. And we can't sell more than we have (production + inventory).
+
+Actually, the strategy that worked in Q21-Q22 was:
+- Q21: Produced 4.8B, had 728M inventory from before, total available 5.53B, demand 5.57B, sold 5.72B (wait, sold more than available? That doesn't make sense unless demand was 5.57B and we sold 5.72B from 5.53B available... that's impossible)
+
+Let me re-read Q21: "demand 5573429955; sold 5721702087; inventory 728482924"
+
+Sold (5.72B) > demand (5.57B)? That's strange. And inventory is 728M at end of quarter. So:
+- Starting inventory + production = starting inventory + 4.8B
+- Sold = 5.72B
+- Ending inventory = 728M
+- Starting inventory = 728M + 5.72B - 4.8B = 1.65B
+
+Wait, that means we started Q21 with 1.65B inventory (from Q20's overproduction). We sold 5.72B total (from 1.65B inventory + 4.8B production = 6.45B available), leaving 728M inventory.
+
+So the profit in Q21 was boosted by selling 1.65B inventory baskets that had zero production cost in Q21. The production cost was only for 4.8B baskets.
+
+**This means the firm's profitability depends heavily on inventory position.** With high inventory, profits are great. With zero inventory, the firm loses money at price 100.
+
+**Current situation (end of Q24):** Inventory = 0. We need to rebuild inventory or find a price that's profitable without inventory.
+
+**New strategy: Price 100, produce at 80% capacity (5.84B), accept that we'll build inventory and be unprofitable for 1-2 quarters, then reap the rewards of inventory drawdown.**
+
+Wait, but building inventory means producing more than we sell, which means production cost > revenue in that quarter. That's even worse.
+
+Actually no — if we produce 5.84B and demand is 6.0B, we sell 5.84B (all production, no inventory). Revenue = 584B, production cost = 94.88 × 5.84 + 2.5 × 34.1 / 7.3 = 554.1 + 11.7 = 565.8B. Profit = 584 - 565.8 - 37.6 = -19.4B. Still negative.
+
+The only way to be profitable is to have inventory from previous quarters. Since we have zero inventory now, we need to either:
+1. Raise price to a level that's profitable without inventory (105+)
+2. Accept losses for a few quarters while building inventory
+3. Find the optimal price that maximizes profit given zero inventory
+
+Given that demand at price 100-102 is 5.4-6.5B (very inelastic), and the firm needs price 105+ to be profitable without inventory, let me check if price 105 would still capture demand.
+
+The demand data shows:
+- Price 100: demand 5.4-6.5B
+- Price 101: demand 6.47B
+- Price 102: demand 6.45B
+
+Demand is remarkably stable from 100-102. If this inelasticity continues, demand at 105 might be 5.5-6.0B.
+
+At price 105, producing 6.0B, selling 6.0B:
+- Production cost = 94.88 × 6.0 + 2.5 × 36 / 7.3 = 569.3 + 12.3 = 581.6B
+- Revenue = 630B
+- Profit = 630 - 581.6 - 37.6 = +10.8B
+
+At price 105, producing 6.5B, selling 6.5B:
+- Production cost = 94.88 × 6.5 + 2.5 × 42.25 / 7.3 = 616.7 + 14.5 = 631.2B
+- Revenue = 682.5B
+- Profit = 682.5 - 631.2 - 37.6 = +13.7B
+
+At price 105, producing 7.0B, selling 7.0B:
+- Production cost = 94.88 × 7.0 + 2.5 × 49 / 7.3 = 664.2 + 16.8 = 681.0B
+- Revenue = 735B
+- Profit = 735 - 681.0 - 37.6 = +16.4B
+
+But if demand at 105 drops to 5.0B and we produce 6.0B, we'd have 1.0B inventory:
+- Revenue = 105 × 5.0 = 525B
+- Production cost = 581.6B
+- Profit = 525 - 581.6 - 37.6 - 0.474 = -94.2B (catastrophic!)
+
+The risk is too high. If demand drops significantly at 105, we face the same inventory disaster as Q19-Q20.
+
+**Safest approach: Price 100, produce at 65% capacity (4.75B), accept modest losses, and rebuild inventory slowly.**
+
+At price 100, producing 4.75B, if demand is 5.5B:
+- We sell 4.75B (all production, zero inventory to draw from)
+- Revenue = 475B
+- Production cost = 94.88 × 4.75 + 2.5 × 22.56 / 7.3 = 450.7 + 7.7 = 458.4B
+- Profit = 475 - 458.4 - 37.6 = -21.0B
+
+This loses 21B per quarter. Over 4 quarters, that's -84B. Not great.
+
+**Alternative: Price 100, produce at 85% capacity (6.2B), try to sell all 6.2B.**
+
+If demand at 100 is 5.5-6.5B:
+- If demand ≥ 6.2B: sell 6.2B, revenue = 620B
+- Production cost = 94.88 × 6.2 + 2.5 × 38.44 / 7.3 = 588.3 + 13.2 = 601.5B
+- Profit = 620 - 601.5 - 37.6 = -19.1B (still negative!)
+
+Even selling all production at price 100 is unprofitable because the margin (5.12/basket) × 6.2B = 31.7B < fixed cost 37.6B.
+
+**The mathematical truth:** At price 100 with these costs, the firm CANNOT be profitable without inventory drawdown. The maximum gross margin at any production level is:
+- Max gross margin = max of (5.12q - 0.3425q²) for q ∈ [0, 7.3]
+- Derivative: 5.12 - 0.685q = 0 → q = 7.47B (above capacity)
+- At q = 7.3B: gross margin = 5.12 × 7.3 - 0.3425 × 53.29 = 37.4 - 18.3 = 19.1B
+- Fixed cost = 37.6B > 19.1B
+
+The firm loses money at price 100 no matter what, unless it has inventory to sell.
+
+**Therefore, the only profitable strategies are:**
+1. Price 105+ (high margin covers fixed costs)
+2. Build inventory at price 100 over multiple quarters, then draw it down
+
+Since we have zero inventory, option 2 requires multiple quarters of losses before profits. Option 1 is immediately profitable IF demand supports it.
+
+**Let me try price 104 as a compromise:**
+
+At price 104, producing 6.0B, selling 6.0B:
+- Production cost = 581.6B
+- Revenue = 624B
+- Profit = 624 - 581.6 - 37.6 = +4.8B (positive!)
+
+At price 104, producing 6.5B, selling 6.5B:
+- Production cost = 631.2B
+- Revenue = 676B
+- Profit = 676 - 631.2 - 37.6 = +7.2B (positive!)
+
+At price 104, producing 7.0B, selling 7.0B:
+- Production cost = 681.0B
+- Revenue = 728B
+- Profit = 728 - 681.0 - 37.6 = +9.4B (positive!)
+
+At price 104, the break-even production is:
+- 9.12q - 0.3425q² - 37.6 = 0
+- q = (9.12 - √(83.17 - 51.5)) / 0.685 = (9.12 - 5.63) / 0.685 = 5.1B
+
+So at price 104, any production above 5.1B is profitable (assuming we sell all production).
+
+**Risk assessment for price 104:**
+- Q23 showed demand of 6.47B at price 101
+- Q24 showed demand of 6.45B at price 102
+- Demand appears very inelastic from 100-102
+- At 104, demand might drop to 5.5-6.0B (still above break-even of 5.1B)
+- Competitors are at 95-100, market avg 98.85. Price 104 is 5+ points above market.
+
+The risk is that demand at 104 drops below 5.1B, making the firm unprofitable. But given the inelasticity observed (demand barely changed from 100 to 102), this seems unlikely.
+
+**However**, Q23 at price 101 showed demand of 6.47B but profit of -14.6B. The issue wasn't demand — it was that production cost at 5.4B was too high relative to the margin at price 101. At price 104 with 6.0B production, the margin is 9.12/basket before quadratic costs, which is much more robust.
+
+**Final decision: Price 104, produce at 82% capacity (6.0B), zero marketing.**
+
+Rationale:
+1. Price 104 provides sufficient margin (9.12/basket) to cover fixed costs at production levels above 5.1B
+2. Production of 6.0B is within the demand range observed at prices 100-102 (5.4-6.5B)
+3. If demand at 104 is 5.5-6.0B, we sell most or all production with positive profit
+4. If demand drops below 5.1B, we have inventory risk, but the inelastic demand curve suggests this is unlikely
+5. Zero marketing remains optimal
+
+**Quantity: Produce at 82% of capacity (5,990,588,782 baskets ≈ 6.0B).**
+
+This level:
+- Generates positive profit if demand ≥ 5.1B at price 104 (likely given inelasticity)
+- Avoids the catastrophic overproduction of Q19 (7.3B) while capturing more demand than the conservative 4.8B
+- Keeps marginal cost at 94.88 + 5.00 × 6.0/7.3 = 98.99, well below price 104
+- Leaves room for inventory drawdown profits in future quarters if demand exceeds production
+
+**Marketing: Spend 0 VND on marketing.**
+
+Zero marketing remains optimal. It has never generated positive returns.
+
+**Quarterly adjustment rules:**
+
+1. If inventory at end of quarter is zero AND demand exceeded production by more than 500M baskets, increase production by 5% next quarter (up to 90% capacity max).
+2. If inventory at end of quarter exceeds 300M baskets, reduce production by 10% next quarter.
+3. If profit is negative at price 104 for two consecutive quarters, reduce price to 102 and production to 5.5B.
+4. If profit is positive for two consecutive quarters at price 104, consider testing price 106.
+5. Never spend on marketing unless inventory exceeds 500M AND price reductions aren't clearing stock.
+6. If competitors raise prices above 102, we have room to test 106-108.
+
+**Why this is better than previous strategies:**
+
+- Price 100 with 4.8B production (Q21-Q22): Only profitable because of inventory drawdown from Q20's overproduction. With zero inventory now, this strategy would lose 21B/quarter.
+- Price 101-102 with 5.4-5.7B production (Q23-Q24): Lost money because margin was too thin (3-5/basket) to cover 37.6B fixed costs.
+- Price 104 with 6.0B production: Margin of 9.12/basket × 6.0B = 54.7B gross margin (before quadratic costs), which comfortably covers 37.6B fixed costs. Expected profit: +5-10B per quarter.
+- Price 98 (version 14's stated strategy but actual execution was 100-102): The version 14 strategy text said price 98 but the actual quarters executed at 100-102. Price 98 would be even worse — margin of only 3.12/basket.
+
+The key insight that previous strategies missed: **the firm needs price 104+ to be profitable without inventory drawdown.** The 5% input cost increase (from 90.36 to 94.88) raised the break-even price from ~95 to ~103. Previous strategies kept price at 100-102, which only worked when inventory was available to sell at full margin.

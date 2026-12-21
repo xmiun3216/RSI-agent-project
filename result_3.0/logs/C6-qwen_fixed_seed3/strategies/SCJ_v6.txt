@@ -1,0 +1,31 @@
+**STRATEGY VERSION 4**
+
+**Core principle: Maximize total profit = (price - avg_cost) × quantity_sold. Price slightly below market index to capture maximum demand. Never let inventory build.**
+
+**Pricing rule:**
+- Set price at 97. This is below market index (~98.8) giving competitive advantage. At 97, margin over avg cost (~92.5 at 2.8B production) is ~4.5 VND/basket. At 98, demand was 2.99B. At 97, demand should be ~3.1-3.3B, filling near capacity.
+- If market price index drops below 97, set price = market index - 1.
+- If market price index rises above 100, set price = 99.
+
+**Quantity rule:**
+- Produce at 95% of capacity = 2,947,000,000 baskets. This avoids inventory buildup while maximizing sales.
+- After each quarter: if inventory > 0, reduce production by 15% next quarter. If inventory = 0 and demand > production, increase by 5%.
+- Never let inventory exceed 100M baskets.
+
+**Marketing rule:**
+- Set marketing to 0 VND. Marketing has been proven catastrophic at our margin structure.
+
+**Quarter-by-quarter adjustment:**
+1. Start at price 97, produce 2,947,000,000, marketing 0.
+2. If sold = produced (zero inventory): hold steady.
+3. If inventory > 0: reduce production 15%, consider price -1.
+4. If demand > production by >200M: increase production 5%, consider price +1.
+5. Never exceed 95% capacity (2,947,000,000).
+6. Never let inventory exceed 100M.
+
+**Key lessons:**
+- Price 99 with full capacity (Q5) yielded +101B profit. Price 101 (Q6) yielded -12B. Price 98 (Q8) yielded +93B.
+- Demand at 98 was 2.99B — close to capacity. At 97, demand should exceed capacity, allowing us to sell everything produced.
+- Inventory is devastating: 966M inventory in Q7 caused -51B loss.
+- Marketing at any significant level destroys profits.
+- Optimal: price 97, produce ~2.95B, marketing 0, zero inventory carryover.

@@ -1,0 +1,83 @@
+---
+
+**STRATEGY — Version 10**
+
+**Price: Set price at exactly 100 every quarter.**
+- Demand is extremely elastic above 100. Q4 at price 102 caused a 30% demand collapse. Never raise price above 100.
+- Do not lower price below 100 either. At price 100, demand already approaches or exceeds capacity in strong quarters. Cutting price would flood demand beyond what we can profitably serve given marginal costs near 89–94 VND.
+- Our price of 100 vs market index of ~99 has not hurt demand in Q5–Q16. The premium is sustainable.
+
+**Quantity: Demand-matched production with a higher cap and spike rule.**
+
+The core principle remains: produce to match expected demand, not a fixed percentage of capacity. But the 90% cap (4.72B) was too conservative — in Q15, demand was 5.36B and we produced only 4.39B, leaving 940M baskets unserved. At ~10.7 VND margin per basket, that's ~10B in foregone profit. The 90% cap must be raised.
+
+**New production formula:**
+
+1. Calculate candidate = average of last two quarters' demand figures.
+2. If last quarter had unmet demand (demand > sold by more than 500M), set candidate = last quarter's demand × 0.95 (a 5% haircut on the spike to account for mean reversion, but still aggressive).
+3. If last quarter's demand was below 4.0B, reduce candidate by 5% as a safety margin against continued decline.
+4. Subtract any inventory carried into this quarter.
+5. Cap at 97% of capacity. Floor at 3.0B.
+6. Produce this amount.
+
+**Why 97% instead of 90%:**
+- At 97% capacity (5.09B), marginal cost is 89.27 + 5.00 × 5.09B / 5.246B = 94.13 VND per basket. At price 100, margin is 5.87 VND — still positive.
+- The Q16 disaster (produced 5.25B = 100% capacity, demand only 4.43B, inventory 698M, profit -45.7B) was caused by producing at 100% capacity ignoring the demand signal, NOT by the cap level. The demand-matched rule prevents this: if last quarter's demand was 4.43B, we'd produce ~4.43B, not 5.09B.
+- The 97% cap only binds when the demand-spike rule fires (last quarter demand > production by 500M+). In that case, we WANT to produce near capacity because demand clearly exceeds supply.
+- In normal quarters (demand 4.0–4.7B), the demand-matched formula produces 4.0–4.7B, well below the 97% cap. The cap doesn't bind.
+
+**Why the spike rule uses 95% of demand (not 100%):**
+- Q15 demand was 5.36B. If we produce at 95% = 5.09B (capped at 97% capacity), we serve most demand while leaving a small buffer.
+- Q16 demand dropped to 4.43B — a 17% decline from Q15. If Q15 demand was 5.36B and we applied 95%, we'd produce 5.09B. Q16 demand of 4.43B means we'd have 660M inventory. That's bad.
+- But wait: the spike rule only fires when demand > sold by 500M+. In Q15, demand was 5.36B and sold was 4.42B (gap = 940M). So the spike rule fires for Q16. We'd produce 5.36B × 0.95 = 5.09B. Q16 demand was 4.43B. Inventory = 5.09B - 4.43B = 660M. Holding cost = 660M × 0.446 = 294M. Plus 3% loss = 20M baskets lost. Total inventory cost ≈ 294M + 20M × 93 = 2.15B.
+- Compare to the alternative: produce at 4.42B (last quarter's sold), sell 4.42B, miss 940M in demand. Foregone profit = 940M × 10.7 = 10.06B.
+- So even with the spike rule causing some inventory in Q16, the net gain is 10.06B - 2.15B = +7.91B. The spike rule is clearly worth it.
+
+**Refinement — use the LOWER of last quarter's demand and the average of the last two quarters' demand (for normal quarters):**
+- This smooths out volatility. If Q14 demand was 4.39B and Q13 was 4.54B, the average is 4.47B. Produce at min(4.39B, 4.47B) = 4.39B.
+- If Q15 demand drops to 3.96B, next quarter we'd use min(3.96B, avg of Q14+Q15) = min(3.96B, 4.18B) = 3.96B. Much safer.
+- The spike rule overrides this when demand clearly exceeds production.
+
+**Complete production decision tree:**
+1. If last quarter demand > sold by 500M+ (demand spike):
+   - candidate = last quarter's demand × 0.95
+   - Cap at 97% capacity. Floor at 3.0B.
+2. Else (normal quarter):
+   - candidate = average of last two quarters' demand
+   - If last quarter's demand was below 4.0B, reduce candidate by 5%
+   - Cap at 97% capacity. Floor at 3.0B.
+3. Subtract any inventory carried into this quarter from candidate.
+4. Produce the result.
+
+**Marketing: Set marketing at 1B VND (approximately 7% of the allowed cap).**
+- Q8 with 3B marketing achieved demand of 5.24B. Q9 with 3B marketing achieved demand of 5.07B. Q11 with 2B marketing achieved demand of 4.92B. Q12 with 2B marketing achieved demand of 3.96B. Q13–Q16 with 1B marketing achieved demand of 4.54B, 4.39B, 5.36B, 4.43B.
+- The demand variation (3.96B to 5.36B) is clearly driven by market conditions, not our marketing spend. Competitors like HT1 spend 35B on marketing but our demand doesn't collapse when we spend 1B.
+- At 1B marketing, we save 1B per quarter vs the 2B level. Over 4 quarters that's 4B additional profit.
+- If demand drops below 3.5B for two consecutive quarters, increase marketing to 2B as a diagnostic test. Otherwise, keep at 1B.
+- The marketing cap is 3% of last quarter's revenue. At 4.5B sold × price 100 = 450B revenue, the cap is 13.5B. We're using only 7.4% of the cap. This is fine — the data shows marketing has negligible marginal impact.
+
+**Inventory management: Target zero inventory every quarter.**
+- Never let inventory exceed 10% of capacity at quarter end. If projected inventory would exceed this, cut production immediately.
+- If inventory exists from a previous quarter, reduce production by that amount first.
+- The demand-matched production rule should naturally keep inventory near zero in normal quarters, but the spike rule may create some inventory. Monitor carefully.
+
+**Monitoring rules:**
+- If the market price index drops below 97, competitors are cutting prices aggressively. Hold price at 100 but reduce production to 85% of capacity (4.46B) to avoid inventory risk.
+- If our firm's price is more than 2 points above the market price index, demand will suffer. Keep our price at 100 regardless — the data shows 100 works even when index is 98.68.
+- Never produce more than 97% of capacity under any circumstance. The risk of inventory at 100% capacity (Q16 disaster: -45.7B) far outweighs any marginal revenue.
+- If demand exceeds production by more than 500M (significant unmet demand), the spike rule fires next quarter — produce at 95% of that demand, capped at 97% capacity.
+
+**Profit reality check:**
+- Fixed costs are 17.8B per quarter. Interest is 10.9B per quarter. That is 28.7B in fixed obligations.
+- At demand-matched production (~4.5B baskets) sold at price 100 with 1B marketing: revenue ~450B, production cost at 4.5B baskets: 89.27 × 4.5B + 2.5 × 4.5B² / 5.246B = 401.7B + 9.65B = 411.4B. Fixed cost ~17.8B, marketing ~1B, holding ~0. Total profit before interest and tax: ~19.8B. After interest (10.9B), equity impact is roughly +8.9B per quarter.
+- At 5.09B (97% cap) sold at price 100 with 1B marketing: revenue ~509B, production cost: 89.27 × 5.09B + 2.5 × 5.09B² / 5.246B = 454.4B + 12.3B = 466.7B. Fixed ~17.8B, marketing ~1B. Profit ~23.5B. After interest: ~12.6B positive.
+- The key insight: every VND of unnecessary spending directly erodes thin margins. Marketing at 1B instead of 2B saves 1B/quarter. Demand-matched production avoids the catastrophic inventory losses that cost 40–64B in Q10 and Q12.
+- The 97% capacity cap means we can capture demand spikes (like Q15's 5.36B) without the catastrophic overproduction risk of 100% capacity. The spike rule ensures we only push production high when demand clearly justifies it.
+
+**Version comparison rationale:**
+- Version 9 (best so far) used 90% cap with demand-matched production and 1B marketing. Grade: 42.5B average profit per quarter.
+- Version 10 raises the cap to 97% and adds a demand-spike rule. This captures the ~10B in foregone profit from Q15's unmet demand while still preventing the Q16-style overproduction disaster.
+- The spike rule is the key improvement: when demand exceeds production by 500M+, we produce at 95% of that demand (capped at 97% capacity). This is aggressive enough to capture most of the demand spike but conservative enough to avoid the 100%-capacity disaster.
+- In normal quarters (demand 4.0–4.7B), the production formula is identical to Version 9 — the 97% cap doesn't bind because demand-matched production is below 4.72B anyway.
+- Risk: if a demand spike is followed by a sharp decline (like Q15→Q16), the spike rule causes some inventory. But the math shows the net gain is still positive (+7.9B in the Q15→Q16 scenario) because the foregone profit from not producing is much larger than the inventory holding cost.
+- The 97% cap is safe because marginal cost at 97% capacity is 94.13 VND, well below price 100. We still make 5.87 VND margin on every basket produced at the cap.

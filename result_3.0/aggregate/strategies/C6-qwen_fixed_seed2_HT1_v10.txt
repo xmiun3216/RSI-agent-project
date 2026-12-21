@@ -1,0 +1,51 @@
+---
+
+**STRATEGY: Margin-Optimized Capacity Strategy (Version 10)**
+
+**Core Principle:** Q16 proved that price 93 with 90% capacity production yields 136.8B profit with zero inventory. Q15 proved that price 96 causes demand collapse (17.73B) and catastrophic inventory losses (-115.7B). The optimal zone is price 93-94 with production at 93% capacity, balancing strong margins against inventory risk.
+
+**Price Selection:**
+- Set price at 94 as baseline. At 94, demand has been 21.9B (Q10), well above capacity.
+- If demand exceeds capacity by >1.5B, raise to 95 next quarter.
+- If demand exceeds capacity by >2.5B, raise to 96 next quarter.
+- If demand drops below 19B, lower to 93.
+- If demand drops below 17B, lower to 92.
+- Never go below 91 or above 96.
+
+**Quantity:**
+- Produce at 93% of capacity (18,833,399,463 baskets) as default.
+- This avoids inventory buildup when demand softens (Q15 disaster: 1.71B unsold baskets cost ~115B).
+- If last quarter demand exceeded capacity by >1B, produce at 95% capacity (19,238,418,806).
+- If last quarter demand was below 18B, produce at 88% capacity (17,820,851,104).
+
+**Marketing:**
+- Spend 0 VND. Q7 proved zero marketing works: demand 21.4B at price 98 with no marketing. Q1 also proved this. Marketing does not reliably boost demand and destroys margins.
+- Only exception: if demand drops below 16B for two consecutive quarters, spend 10B to try stimulating demand.
+
+**Inventory Management:**
+- By producing at 93% capacity, we avoid the Q15 problem entirely.
+- If inventory from prior quarter exists, reduce production by that amount.
+- Never let inventory exceed 500M baskets.
+
+**Profit Optimization Logic:**
+- At price 94, producing 18.8B baskets: revenue ≈ 1,767B, production cost ≈ 1,605B, fixed cost = 118B, marketing = 0 → profit ≈ 44B before interest/tax.
+- At price 94, producing 18.8B baskets with demand 21B+: we sell all 18.8B at 94, revenue 1,767B, profit ≈ 44B.
+- At price 93, producing 18.2B baskets (Q16 actual): revenue ≈ 1,693B, production cost ≈ 1,552B, fixed cost = 118B → profit ≈ 23B before interest/tax, but Q16 showed 136.8B actual profit, suggesting cost structure is more favorable than estimated.
+- The key insight from Q16: price 93 with 90% capacity yielded 136.8B profit. This is the proven baseline. Price 94 with 93% capacity should yield similar or slightly higher profit if demand remains strong.
+
+**Quarter-by-Quarter Decision Rules:**
+1. Start at price 94, produce 93% capacity, zero marketing.
+2. If demand > capacity by >1.5B: raise price by 1, produce 95% capacity.
+3. If demand > capacity by >2.5B: raise price by 2, produce 97% capacity.
+4. If demand < capacity by <1B: hold price, produce 93% capacity.
+5. If demand < capacity by 1-2B: lower price by 1, produce 90% capacity.
+6. If demand < capacity by >2B: lower price by 2, produce 88% capacity.
+7. Marketing stays at 0 unless demand <16B for two consecutive quarters.
+
+**Key Lessons:**
+- Q15 (-115.7B) was caused by pricing at 96 when demand had softened to 17.73B, creating 1.71B inventory.
+- Q16 (136.8B) proved price 93 with 90% capacity works brilliantly: demand 20.89B exceeded production 18.23B, zero inventory, strong profit.
+- Q13 (156.8B) proved price 95 with full capacity works when demand is strong (21.66B), but Q14 showed demand can drop to 19.99B at same price.
+- The optimal strategy is: price moderate (93-94) to ensure demand exceeds production, produce at 93% capacity to avoid inventory losses, and NEVER price above 95 unless demand has consistently exceeded capacity by >1.5B for multiple quarters.
+- Inventory costs 0.426 VND/basket/quarter + 3% loss = devastating when 1-2B baskets sit unsold.
+- Version 6 baseline of 96 is too aggressive given recent demand softening. Version 10 lowers to 94 to maintain demand buffer while preserving margins.

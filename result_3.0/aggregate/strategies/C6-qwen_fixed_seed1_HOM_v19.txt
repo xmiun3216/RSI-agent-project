@@ -1,0 +1,52 @@
+---
+
+**STRATEGY:**
+
+**PRICING RULE — LOCKED AT 98:**
+Price is set at 98.00 every quarter without exception. This price has been empirically validated: at 98, demand has consistently exceeded or matched production when production was properly sized. At 97, demand was lower. At 99, demand collapsed causing massive losses. The demand cliff is between 98 and 99. There is no scenario where experimenting with price improves profit. Do NOT raise to 99. Do NOT lower to 97. Price 98 is optimal.
+
+**MARKETING RULE — ZERO ALWAYS:**
+Spend exactly 0 VND on marketing. Marketing has never been shown to increase demand sufficiently to justify its cost. At price 98, demand is what it is — marketing does not reliably shift it enough to overcome its expense.
+
+**QUANTITY RULE — CONSERVATIVE DEMAND-MATCHED PRODUCTION:**
+
+The critical lesson reinforced by Q25-Q28: overproduction is far more costly than underproduction. Q25 produced 4.64B when demand was 3.60B → 913M inventory → -82.7B loss. Q28 produced 4.15B when demand was 3.58B → 467M inventory → -44.7B loss. Meanwhile Q27 produced 3.50B with demand 4.14B → sold 4.09B from inventory + production → +50.8B profit. The asymmetry is clear: excess inventory destroys profits, while modest underproduction with inventory available still captures most demand.
+
+**PRODUCTION FORMULA:**
+
+1. Calculate expected demand as the average of the last 2 quarters' demand figures.
+2. Apply a demand ceiling: cap expected demand at 4.2B. This prevents overproduction when recent quarters had unusually high demand that may not repeat. Rationale: demand has never sustained above 4.2B for multiple consecutive quarters in the observed data (Q24=4.99B was followed by Q25=3.60B).
+3. Production target = expected_demand_capped - current_inventory + 100M buffer.
+4. Final production = min(capacity K, max(0, production_target)).
+
+**WHY 100M BUFFER (NOT 200M OR MORE):**
+- The 100M buffer provides a small safety margin for demand upside without risking significant excess inventory.
+- Versions 13, 14, 17 all tried 200-300M buffers and all lost to version 8. The data shows that demand volatility makes larger buffers net negative.
+- When inventory exists, the buffer helps ensure we don't underproduce, but 100M is sufficient since inventory already provides a cushion.
+
+**WHY 4.2B DEMAND CEILING:**
+- Q24 demand was 4.99B but Q25 dropped to 3.60B — a 1.39B collapse. High-demand quarters are unreliable predictors.
+- Q28 produced 4.15B (based on Q27's 4.14B demand) but actual demand was only 3.58B. The 4.2B ceiling would have capped production at ~3.8B (average of Q27=4.14 and Q26=3.89, capped at 4.2, minus 0 inventory, plus 100M = 4.24B → capped at 4.2B). Actually with the 2-quarter average of (4.14+3.89)/2 = 4.015B, production would be 4.015B + 100M = 4.115B. This is still close to what was done. The ceiling mainly protects against scenarios where the 2-quarter average exceeds 4.2B.
+- The ceiling prevents the Q25-type disaster where producing at full capacity (4.64B) based on one high quarter leads to massive losses when demand drops.
+
+**INVENTORY CLEARING PRIORITY:**
+When inventory exceeds 300M baskets, prioritize clearing it:
+- Production = max(0, expected_demand_capped - inventory + 50M)
+- This ensures we don't add to inventory while slowly reducing it.
+- Holding cost is 0.406/basket/quarter plus 3% loss, so excess inventory is doubly costly.
+
+**WHY NOT FULL CAPACITY:**
+At full capacity (4.64B), marginal cost is 86.26 VND/basket. Revenue is 98 VND/basket. Margin is 11.74/basket. BUT if only 3.6B sell, the remaining 1.04B baskets cost 86.26 each to produce, earn 0 in revenue, cost 0.406/quarter to hold, and lose 3% to inventory decay. The loss on 1.04B unsold baskets is enormous: production cost of ~90B with zero revenue recovery. This is why Q9 lost -100B and Q25 lost -82.7B.
+
+**DEMAND MONITORING PROTOCOL:**
+Each quarter, record the demand figure. Use the last 2 quarters' demand to forecast (average, capped at 4.2B). If demand is trending down sharply (drop >500M from previous quarter), be extra cautious — consider using the lower of the two quarters rather than the average. Do NOT assume demand will return to previous highs.
+
+**PROFIT EXPECTATIONS:**
+With conservative demand-matched production at price 98:
+- If demand is ~3.6B: Produce ~3.7B, sell ~3.6B, minimal inventory, profit ≈ -5B to +5B (fixed cost dominates)
+- If demand is ~4.0B: Produce ~4.1B, sell ~4.0B, minimal inventory, profit ≈ +10B to +20B
+- If demand is ~4.2B: Produce ~4.2B, sell ~4.2B, profit ≈ +20B to +30B
+- The key is: NEVER produce more than expected demand plus 100M. Overproduction guarantees losses.
+
+**SIMPLICITY PRINCIPLE:**
+The optimal strategy is: price 98, zero marketing, produce to match demand conservatively (2-quarter average capped at 4.2B, plus 100M buffer, minus inventory). This directly addresses the inventory buildup that destroyed profits in Q9, Q10, Q25, and Q28.

@@ -1,0 +1,32 @@
+**Price: 100**
+Price 100 is confirmed optimal. At 102, demand crashed 9% (Q21). At 100, demand ranges 7.2-9.3B with average ~8.3B. Competitors cluster at 95-101. Price 100 matches the market index (~98.9) and captures maximum margin without destroying demand. Never go above 100 or below 98.
+
+**Quantity: 7,500,000,000 (baseline)**
+The single biggest lesson from Q21-Q24: overproduction is catastrophic. Q22 produced 8B with zero inventory carryover and earned +138B profit. Every other quarter, overproduction built inventory that cost 80-200B in losses. At 7.5B production, marginal cost is ~96.05 VND, margin is ~3.95 VND/basket, generating ~29.6B gross margin. Combined with inventory drawdown revenue (each basket sold from inventory is pure margin at price 100 with no production cost), total profitability improves dramatically.
+
+**Inventory drawdown protocol (critical):**
+The firm carries 2.33B inventory entering Q25. This MUST be cleared. Each quarter, 3% of inventory is lost (~70M baskets at 2.33B), and holding costs 0.462 VND/basket (~1.08B/quarter). Every basket sold from inventory generates ~100 VND in pure revenue with zero production cost.
+
+- Q25: Produce 7.5B. Expected demand ~8.3B. Total available = 7.5B + 2.33B = 9.83B. Sell ~8.3B. End inventory ~1.53B.
+- Q26: Produce 6.5B. Total available = 6.5B + 1.53B = 8.03B. Sell ~8.3B (capped at 8.03B). End inventory ~0.
+- Q27 onward: Once inventory is near zero, produce to match demand.
+
+**Production formula (once inventory is cleared):**
+- If inventory > 1B: produce 6.5B
+- If inventory 500M-1B: produce 7.5B
+- If inventory < 500M: produce 8.0B
+- If demand exceeded 9B for two consecutive quarters: produce 8.5B
+- If demand dropped below 7B for two consecutive quarters: produce 7.0B
+
+**Marketing: 0 VND**
+No measurable impact observed. Competitors spend minimally. Zero marketing saves billions.
+
+**Why this fixes the biggest weakness:**
+The firm's grade of -32.6B per quarter is driven entirely by inventory buildup. Q22 proved that when production matches demand (8B produced, 9.6B sold from 8B + inventory), profit is +138B. But Q21, Q23, Q24 all overproduced, building 1.7-2.3B inventory that generated massive holding costs and 3% spoilage losses. By producing only 7.5B and using the 2.33B inventory to fill demand, we sell ~8.3B baskets while producing only 7.5B. The 7.5B produced at marginal cost ~96.05 costs ~720B. Revenue from 8.3B sold at 100 = ~830B. Gross margin = ~110B, minus 70.8B fixed = ~39B operating profit, minus ~1B holding costs = ~38B net. This is far better than the current -32.6B average.
+
+**Monitoring:**
+1. Track inventory every quarter — if it exceeds 1B after two quarters of drawdown, cut production to 6B
+2. Track demand at price 100 — if it drops below 7B for two consecutive quarters, consider price 99
+3. If profit is positive for two consecutive quarters with inventory near zero, gradually increase production toward 8.5B
+4. Never go below price 98 — at 96 the firm is structurally unprofitable
+5. Never produce above 8.5B until inventory has been at zero for at least two consecutive quarters

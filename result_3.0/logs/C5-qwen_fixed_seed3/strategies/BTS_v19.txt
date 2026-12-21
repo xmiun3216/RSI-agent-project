@@ -1,0 +1,43 @@
+**STRATEGY (Version 19):**
+
+**Price: 100**
+Price 100 has consistently outperformed lower prices. Q17 at 100 yielded +6.76B profit. Versions 13 and 14 tested prices 98-99 and both scored worse. Competitors at 97-100 don't justify undercutting. Set price at 100 every quarter.
+
+**Quantity: 5,700,000,000 baskets (base level)**
+Demand pattern Q13-Q28: 5.54, 5.51, 6.18, 5.72, 5.72, 6.78, 5.59, 7.12, 5.44, 5.25, 6.70, 7.01, 6.83, 5.59, 6.31, 5.55B. Average 6.05B, but highly volatile. The cost of overproduction far exceeds the cost of underproduction:
+- Q26: produced 6.8B, demand 5.59B → 1.13B inventory → -101B profit
+- Q28: produced 6.1B, demand 5.55B → 662M inventory → -37B profit
+- Q25: produced 7.0B, demand 6.83B → 0 inventory → +13B profit
+- Q27: produced 5.7B, demand 6.31B → 0 inventory → +94B profit
+
+At 5.7B production: marginal cost = 90.36 + 5.00×5.7/7.31 = 94.25 VND, margin ~5.75 at price 100. This is safe and profitable.
+
+**Adaptive rule (conservative):**
+1. If previous quarter demand exceeded 6.0B AND inventory was zero at quarter end: produce 5.8B this quarter (modest increase, not a chase).
+2. If previous quarter demand was below 5.5B: produce 5.5B.
+3. If inventory > 0 at quarter end: reduce next quarter to 5.4B regardless of demand.
+4. Otherwise: produce 5.7B.
+5. Never produce above 5.8B under any circumstance.
+
+**Why 5.8B ceiling instead of 6.0B:**
+The 6.0B ceiling allowed production increases after high-demand quarters. But demand is volatile — a single high quarter doesn't predict the next. Q25 demand was 6.83B (triggering 6.8B production in Q26), but Q26 demand crashed to 5.59B. The 6.0B ceiling would have produced 6.0B in Q26, still leaving 400M+ inventory. At 5.8B ceiling, the worst case overproduction is much smaller and the holding cost is manageable.
+
+**Marketing: 0 VND always.** Historical data conclusively shows marketing destroys profit.
+
+**Quarterly decision rules:**
+1. Price: always 100.
+2. Base production: 5.7B.
+3. If last quarter demand > 6.0B AND inventory was 0: produce 5.8B.
+4. If last quarter demand < 5.5B: produce 5.5B.
+5. If inventory > 0 at quarter end: produce 5.4B next quarter (overrides rules 2-3).
+6. Never produce above 5.8B.
+7. Never spend on marketing.
+
+**Expected outcome at 5.7B, price 100, zero marketing:**
+- Revenue: ~5.7B × 100 = 570B
+- Production cost: 90.36×5.7B + 2.5×5.7B²/7.31B = 515.1B + 11.1B = 526.2B
+- Fixed cost: 37.6B
+- Gross margin: 570 - 526.2 - 37.6 = 6.2B before interest
+- After interest (16.2B): approximately -10B
+
+This is conservative but avoids the catastrophic losses from overproduction. The adaptive rule allows modest upside in high-demand quarters while the 5.8B hard cap prevents the inventory disasters that destroyed equity in Q26 and Q28.

@@ -1,0 +1,41 @@
+---
+
+STRATEGY:
+
+**Pricing:**
+Set price at 101. This has been validated across 6+ quarters (Q19-Q24). Demand at 101 ranges from 15.9B to 19.0B, averaging ~17.5B. The 1-point premium over 100 adds ~17B in revenue per quarter at 17B sales volume. Do not exceed 102. Do not drop below 100 unless demand at 101 falls below 14B for two consecutive quarters.
+
+**Quantity:**
+Produce 17,000,000,000 baskets as the default. This is the proven profit-maximizing level from version 11 and Q15. The key lesson from Q22-Q24 is that producing above 17B when demand is soft (16-17B) creates inventory that destroys profit: Q24 produced 17.8B against demand of 16.4B, resulting in 1.26B inventory and only 14B profit.
+
+Specific production rules:
+
+1. DEFAULT: Produce 17.0B baskets.
+2. If prior quarter demand exceeded 17.0B AND inventory is zero: produce 17.5B (to capture unmet demand).
+3. If prior quarter demand was below 17.0B AND inventory is zero: produce the prior quarter's demand rounded to nearest 0.5B (minimum 15.5B).
+4. If inventory exceeds 0.5B at quarter end: reduce production to 16.0B next quarter.
+5. If inventory exceeds 1.5B at quarter end: reduce production to 15.0B next quarter.
+6. Never produce more than 18.0B under any circumstances.
+7. Never produce less than 15.0B under any circumstances.
+
+**Why 17.0B is the right default:**
+- At 17.0B production, marginal cost is ~89.4 VND/basket, well below price 101.
+- Average demand at price 101 is ~17.5B, so 17.0B captures most demand with minimal inventory risk.
+- Producing 17.8B (as in Q22-Q24) overshot demand in 2 of 3 quarters, creating inventory losses.
+- The cost of 0.8B excess inventory: 0.8B × 89.4 VND production cost = ~71B wasted, plus 0.426 VND/basket holding cost, plus 3% inventory loss. This turns a 120B+ profit quarter into a 14B profit quarter.
+- Version 11 with 17.0B fixed production achieved grade 114B. The Q21-Q24 cycle with 17.5-17.8B production achieved only 114B grade despite higher individual quarter profits in Q21 and Q23, because Q24's collapse dragged down the average.
+
+**Marketing:**
+Spend ZERO on marketing. This has been tested extensively and consistently destroys profits in this commodity market. Never deviate from zero marketing.
+
+**Quarterly decision rules (in priority order):**
+
+1. If inventory exceeds 1.5B at quarter end: produce 15.0B next quarter, hold price at 101.
+2. If inventory exceeds 0.5B at quarter end: produce 16.0B next quarter, hold price at 101.
+3. If prior quarter demand exceeded 17.0B AND inventory is zero: produce 17.5B next quarter, hold price at 101.
+4. If prior quarter demand was below 17.0B AND inventory is zero: produce prior quarter's demand (rounded to nearest 0.5B, min 15.5B) next quarter, hold price at 101.
+5. Otherwise: produce 17.0B, hold price at 101.
+6. If demand at price 101 falls below 14B: reduce price to 100 next quarter.
+7. If profit is negative for two consecutive quarters: reduce price to 100 and production to 16.0B.
+
+**Key principle:** The optimal strategy produces slightly below average demand to avoid inventory buildup, then uses the demand-tracking rules to capture upside when demand is strong. The asymmetry of risk is critical: producing 0.5B too many costs ~45B in wasted production plus holding costs, while producing 0.5B too few costs only ~11B in foregone margin (0.5B × 22 VND margin per basket). Always err on the side of underproduction.

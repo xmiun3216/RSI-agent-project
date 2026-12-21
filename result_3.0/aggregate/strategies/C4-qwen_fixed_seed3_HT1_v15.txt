@@ -1,0 +1,50 @@
+STRATEGY:
+
+PRICE: Set price at 98 every quarter. This price has consistently generated demand in the 16.5B–19.9B range across all quarters tested. Do not raise above 98 — testing showed demand drops below capacity at 100+, creating costly inventory. Do not lower below 98 — margin per basket shrinks without gaining meaningful extra demand since demand is already below capacity at 98.
+
+MARKETING: Set marketing to ZERO every quarter. Evidence across Q9–Q20 is conclusive: zero marketing consistently achieves demand equal to or higher than any marketing level tested. Every VND spent on marketing is a direct loss with no demand benefit. Never spend on marketing.
+
+QUANTITY — DEMAND-RESPONSIVE PRODUCTION RULE:
+The core principle: produce what will sell, not what you hope will sell. The cost of unsold inventory (0.426 VND/basket/quarter holding + 3% loss per quarter ≈ 2.98 VND/basket loss) far outweighs the marginal profit from producing extra baskets that don't sell. Meanwhile, underproduction costs ~12.77 VND per missed basket in lost margin. Therefore, the optimal strategy is to produce as close to expected demand as possible, erring slightly low rather than high.
+
+ALGORITHM (apply in order):
+
+Step 1 — Base production target:
+Set base = last quarter's demand (the demand figure reported, not the sold figure).
+
+Step 2 — Inventory correction:
+If ending inventory from last quarter > 0:
+  - Subtract 50% of ending inventory from base. (We want to draw down inventory gradually but not so fast that we underproduce.)
+  - Example: if inventory = 663M, subtract 331M from base.
+
+Step 3 — Trough guard:
+If base < 17,000,000,000: set base = 16,500,000,000 (floor).
+Rationale: demand has never dropped below 16.5B in 12 quarters of data. Producing below 16.5B risks severe underproduction if demand rebounds.
+
+Step 4 — Peak cap:
+If base > 19,500,000,000: set base = 19,500,000,000 (cap).
+Rationale: at 19.5B production, marginal cost is ~90 VND/basket, eroding margins. The highest demand observed was 19.9B, but producing 19.5B captures most of peak demand while keeping marginal costs manageable.
+
+Step 5 — Capacity check:
+If base > capacity K: set base = K.
+
+Step 6 — Final production = base (rounded to nearest 100M for cleanliness, but not required).
+
+QUARTER-BY-QUARTER EXAMPLES:
+- Q20 demand was 16.46B, inventory 0. Base = 16.46B. Trough guard raises to 16.5B. Produce 16.5B.
+- If Q21 demand is 19.0B, inventory 0. Base = 19.0B. Produce 19.0B.
+- If Q22 demand is 17.5B, inventory 500M. Base = 17.5B - 250M = 17.25B. Produce 17.25B.
+- If Q23 demand is 16.8B, inventory 200M. Base = 16.8B - 100M = 16.7B. Produce 16.7B.
+
+INVENTORY MANAGEMENT:
+- Target zero ending inventory every quarter.
+- If ending inventory exceeds 1.0B: in the next quarter, subtract the FULL inventory amount from base (not just 50%), to aggressively draw down.
+- If ending inventory exceeds 2.0B: produce only 15.0B next quarter regardless of demand forecast, to prevent catastrophic losses.
+
+KEY PRINCIPLES:
+- Demand-responsive production beats fixed production. The demand oscillation (16.5B–19.9B) is too wide for any fixed number to work well. By producing last quarter's demand, we adapt to the cycle automatically.
+- Underproduction costs less than overproduction. A missed sale costs ~12.77 VND in lost margin. An unsold basket costs ~2.98 VND in holding + loss. But inventory compounds across quarters. The asymmetry favors conservative production.
+- The 50% inventory correction balances drawdown speed against underproduction risk. Full drawdown in one quarter would mean producing 0.5B less than demand, losing ~6.4B in margin. Half drawdown loses ~3.2B but avoids the risk of a demand spike.
+- Fixed cost (118B) and interest (10.6B) are paid regardless. Every quarter of positive profit after these costs adds to equity. The goal is consistent positive profit, not maximum single-quarter profit.
+- Never spend on marketing — it demonstrably does not increase demand and only reduces profit.
+- Never raise price above 98 or lower below 98.

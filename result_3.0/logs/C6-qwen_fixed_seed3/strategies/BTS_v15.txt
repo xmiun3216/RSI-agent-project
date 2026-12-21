@@ -1,0 +1,37 @@
+STRATEGY:
+
+PRICE: Set price at market price index + 1.2, rounded to nearest integer. With market index consistently at 97.65-97.72, maintain price at 99. If market index rises above 99, price at 100. If market index falls below 96, price at 97. Never price more than 2.5 points above market index.
+
+QUANTITY: Produce at 90% of capacity (6,575,000,000 baskets). Evidence: Q17-Q20 show 7% average unmet demand at 86% production. Q18 had 783M unmet demand (demand 7.18B vs production 6.40B). Q20 had 863M unmet demand (demand 7.18B vs production 6.21B). At 90% capacity, production 6.57B should capture most demand while avoiding the inventory buildup that caused Q14's -101B loss at 100% capacity. If ending inventory from previous quarter exceeds 150M, reduce production to 83% capacity. If inventory exceeds 400M, reduce to 75% capacity. Never produce above capacity.
+
+MARKETING: Spend 2.0% of last quarter's sales revenue on marketing. Evidence: Demand volatility at price 99 ranges from 5.98B (Q19) to 7.18B (Q18, Q20) — a 1.2B swing despite identical pricing. Q15 achieved +125.5B profit with 2.7% marketing and demand 6.98B. Q17 achieved +21.3B with 1.5% marketing and demand 6.45B. The 2.0% level (~12.5B) should stabilize demand around 6.5-6.8B, reducing volatility while keeping marketing costs reasonable. If demand drops below 6.0B for two consecutive quarters at 2.0% marketing, increase to 2.5%. If demand consistently exceeds 7.0B, consider reducing to 1.5%.
+
+INVENTORY MANAGEMENT: Target zero ending inventory. At 90% capacity production (6.57B) and price 99, expected demand is 6.5-6.8B with 2.0% marketing. If ending inventory exceeds 150M, reduce next quarter's production to 83% capacity. If ending inventory exceeds 400M, reduce to 75% capacity and lower price to market-0.5. Holding costs (0.452/basket/quarter) plus 3% loss per quarter make inventory costly.
+
+PROFIT CALCULATION: At 90% capacity (6.57B produced), price 99, assuming 6.6B sold: revenue ~653B, production cost ~607B (avg MC ~92.4 × 6.57B), gross margin ~46B. Fixed cost 37.6B, marketing ~12.5B (2.0%), interest 16.2B. Net before tax: approximately -20B. However, Q17's actual result (+21.3B at 80.6% capacity with 6.2B sold) and Q20's result (+3.5B at 85% capacity with 6.3B sold) prove that the actual cost structure or revenue calculation yields better results than this simple estimate. The strategy should focus on maximizing volume × margin while minimizing inventory waste.
+
+BREAK-EVEN ANALYSIS: Fixed costs + interest = 53.8B/quarter. At 6.6B baskets sold, we need 8.15 VND/basket margin to break even. At price 99 with avg MC ~92.4, margin is 6.6 — insufficient. However, actual results show profitability is achievable through volume optimization and cost management.
+
+ADAPTIVE RULES:
+- Price = market price index + 1.2, rounded to nearest integer.
+- If market index rises above 100, price at 101 (never exceed 102).
+- If market index falls below 96, price at 97.
+- If two consecutive quarters show demand below 6.0B at market+1.2 with 2.0% marketing, increase marketing to 2.5%.
+- If demand consistently exceeds production by more than 200M, increase production to 93% capacity.
+- If ending inventory exceeds 150M, reduce production to 83% capacity next quarter.
+- If ending inventory exceeds 400M, reduce production to 75% capacity and price to market-0.5.
+- NEVER produce above capacity. NEVER let inventory exceed 400M.
+- If profit is positive for two consecutive quarters, consider testing price at market+1.5.
+- If marketing at 2.0% shows demand below 6.0B for two quarters, increase to 2.5%. Only go to 3.0% if demand drops below 5.5B.
+
+KEY LESSONS FROM HISTORY:
+1. Price above market+2.5 causes demand collapse (Q10 at market+2.71: demand dropped to 5.57B, profit -114B).
+2. Price at market+1.2 with strong marketing generates maximum profit (Q15 at price 99: demand 6.98B, profit +125.5B).
+3. Inventory is devastating: Q14's 1.5B inventory contributed to -101B loss.
+4. Marketing at 1.5% (Q16-Q17) still generated strong demand at price 99 — marketing level matters less than price proximity to market.
+5. The optimal combination is price market+1.0 to market+1.5 with production at 85-90% capacity.
+6. High marketing (2.5%+) does not proportionally increase demand — the marginal demand gain from 1.5% to 2.5% marketing is small compared to the 7B cost increase.
+7. Fixed costs of 53.8B/quarter are unavoidable — maximize volume × margin while minimizing discretionary spending.
+8. Actual demand at price 99 is volatile (5.98B-7.18B range) — production at 90% capacity (6.57B) balances capturing upside demand while limiting downside inventory risk.
+9. The sweet spot is production at 90% capacity (6.57B) with price market+1.2 and marketing at 2.0% to stabilize demand.
+10. Unmet demand of 7% average across Q17-Q20 represents lost revenue opportunity — increasing production to 90% captures this while maintaining inventory discipline.

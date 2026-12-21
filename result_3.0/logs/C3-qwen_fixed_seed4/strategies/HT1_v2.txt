@@ -1,0 +1,25 @@
+STRATEGY:
+
+**Price: 100.5**
+- Demand has exceeded available supply in every quarter. When demand exceeds supply, raising price increases margin without losing sales. At 100.5, margin over marginal cost (~89.7 at 18B production) is ~10.8 VND per basket vs ~10.3 at price 99.
+- Competitors price at 97-100. A 0.5 premium is small enough to avoid significant demand loss while capturing extra revenue.
+- If demand drops below production in a future quarter, revert to 99.
+
+**Quantity: 19,500,000,000**
+- Produce well above expected demand (~18-19B) to build a small inventory buffer. Unsold inventory costs only 0.426 VND/basket/quarter plus 3% loss — far cheaper than the lost profit from unmet demand.
+- Marginal cost at 19.5B is ~89.99, still well below price of 100.5.
+- This also ensures we never miss sales opportunities (diagnostics showed 2% unmet demand).
+- If inventory builds above 2B for two consecutive quarters, reduce production to 18B.
+
+**Marketing: 17,900,000,000 (near the 3% cap)**
+- Diagnostics reveal marketing was only 0.7% of sales revenue when the cap allows 3%. This is a massive underutilization.
+- Marketing directly boosts demand. With demand already exceeding supply, higher marketing ensures we capture maximum market share and can justify the higher price.
+- Set marketing at exactly 3% of last quarter's revenue (price × sales volume) each quarter. This is the maximum allowed and should meaningfully increase demand.
+- If the 3% cap allows less than 15B (due to lower revenue), use the full cap amount.
+
+**Quarterly adjustment rules:**
+1. Calculate marketing cap = 0.03 × (last quarter's price × last quarter's sales). Set marketing = cap.
+2. If inventory > 2B at quarter start, reduce quantity to 18B.
+3. If demand falls below 17B for two consecutive quarters, lower price to 99.
+4. If competitors all drop below 98, consider matching at 99 to protect volume.
+5. Monitor marginal cost: at 19.5B production it's ~90.0. If price drops below 95, reduce production to 17B to keep margins viable.

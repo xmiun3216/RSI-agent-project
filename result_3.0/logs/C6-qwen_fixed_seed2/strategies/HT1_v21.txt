@@ -1,0 +1,65 @@
+---
+
+**STRATEGY: Demand-Matched Production at Premium Price (Version 19)**
+
+**Core Principle:** The single biggest driver of profit is matching production to actual demand. Every profitable quarter (Q22 +127B, Q26 +172B) had near-zero inventory. Every catastrophic loss (Q21 -51B, Q24 -65B, Q28 -189B) had 1-2.5B baskets of unsold inventory. The solution is not to produce at a fixed percentage of capacity, but to produce exactly what was demanded last quarter, capped at 90% capacity for safety.
+
+**Why demand-matched beats fixed-percentage:**
+- Q26 proved this: produced 17B (84% capacity) with 1.53B inventory carried over, total supply 18.5B, demand was 18.47B → near-perfect match, profit +172B.
+- Q28 failed because we produced 18.83B (93% capacity) based on Q27's demand of 19.72B, but Q28 demand crashed to 15.7B → 2.55B inventory, profit -189B.
+- The problem with Q28 was NOT the 93% rule itself — it was that demand swung 4B between quarters. No fixed percentage can handle 4B swings. But demand-matched production at least anchors to the most recent observation.
+- With 2.55B inventory at end of Q28, we must clear it in Q29 by producing ZERO and selling from inventory.
+
+**Price Selection:**
+- Set price at 97 as baseline. Evidence: at 97, demand was 19.72B (Q27) and 15.7B (Q28). At 96, demand was 16.13B (Q25) and 18.47B (Q26). The average demand at 97 is 17.71B; at 96 it is 17.3B. Price 97 yields higher margin (6.77 vs 5.77 per basket at 90% capacity) with similar demand.
+- If demand drops below 16B: lower price to 96 next quarter.
+- If demand drops below 15B: lower price to 95 next quarter.
+- If demand exceeds 19B: hold at 97 (already at premium).
+- Never go below 95 or above 99.
+- CRITICAL: Do NOT price below 95. At 94, margin is only 3.77/basket — barely covers fixed costs.
+
+**Quantity (THE KEY CHANGE — Demand-Matched Production):**
+- Default rule: produce exactly last quarter's observed demand, rounded down, capped at 90% capacity (18,225,870,448 baskets).
+- If inventory exists from prior quarter: produce ZERO. Sell from inventory only. This is the most important rule — never add to inventory when you already have excess.
+- If last quarter's demand was below 15B: produce at 80% capacity (16,200,773,731) as a floor, since demand that low is likely a temporary dip.
+- If last quarter's demand exceeded 90% capacity: produce at 90% capacity (18,225,870,448). We cannot produce more, so we accept the lost sales.
+- NEVER produce more than 90% capacity under any circumstance. The quadratic cost function means marginal cost at 90% is 87.46 VND, leaving only 9.54 margin at price 97. At 93% capacity, marginal cost is 89.86, leaving only 7.14 margin. The risk-reward is terrible above 90%.
+
+**Marketing:**
+- Spend 0 VND. Marketing has never boosted demand in any observed quarter and destroys margins.
+- Only exception: if demand drops below 15B for two consecutive quarters, spend 5B to try stimulating demand.
+
+**Inventory Management:**
+- If inventory exists at start of quarter: produce ZERO. Sell from inventory. This single rule would have prevented Q28's disaster (we would have produced 0 instead of 18.83B, avoiding 18.83B × 90 = 1,695B in wasted production cost).
+- If inventory exceeds 1B and we have been producing zero for two quarters: lower price by 2 to accelerate sales.
+- Never let inventory exceed 500M baskets at quarter end.
+
+**Profit Optimization Logic:**
+- At price 97, producing 18.23B baskets (90% capacity): revenue ≈ 1,768B, production cost ≈ 1,554B, fixed cost = 118B → profit ≈ 96B.
+- At price 97, producing 18.23B with demand 15.7B: revenue ≈ 1,523B (15.7B sold × 97), production cost ≈ 1,554B, fixed cost = 118B → profit ≈ -149B. This is what happened in Q28.
+- At price 97, producing 0 with 2.55B inventory and demand 15.7B: revenue ≈ 1,523B (2.55B sold from inventory × 97), production cost = 0, fixed cost = 118B, holding cost ≈ 1.1B → profit ≈ 1,404B. Wait — that's wrong because we can only sell min(inventory, demand) = 2.55B baskets. Revenue = 2.55B × 97 = 247B, minus fixed cost 118B, minus holding cost ~1B → profit ≈ 128B. Actually better than producing!
+- The demand-matched rule works because: (1) it adapts to demand swings, (2) it never creates inventory when inventory already exists, (3) it caps production at 90% to limit downside.
+
+**Quarter-by-Quarter Decision Rules:**
+1. If inventory > 0 at start of quarter: produce ZERO, set price at 97 (or lower by 2 if inventory > 1B for two quarters).
+2. If inventory = 0 and last quarter's demand was 15-19B: produce exactly last quarter's demand, capped at 90% capacity.
+3. If inventory = 0 and last quarter's demand was < 15B: produce at 80% capacity.
+4. If inventory = 0 and last quarter's demand was > 19B: produce at 90% capacity.
+5. Price at 97 baseline. Lower to 96 if demand < 16B. Lower to 95 if demand < 15B.
+6. Marketing stays at 0 unless demand < 15B for two consecutive quarters.
+7. NEVER produce above 90% capacity. NEVER price below 95.
+
+**Key Lessons:**
+- Q26 (+172B) proved demand-matched production works: produced 17B, had 1.53B inventory, total supply 18.5B matched demand 18.47B perfectly.
+- Q28 (-189B) proved that producing based on a single quarter's high demand (19.72B in Q27) is dangerous when demand swings 4B. The 93% capacity rule failed because it was still a fixed percentage, not demand-matched.
+- Q27 (+55B) showed that at 97 with 90% capacity production, we left 1.5B demand unmet. But the profit was still positive because we had zero inventory. The lost sales cost ~10B in margin, but overproducing to capture them would have risked 90B+ in inventory costs.
+- The asymmetry remains: each unsold basket costs ~90 VND (production cost wasted) + 0.426 VND (holding) + 3% loss, while each missed sale costs only ~6.77 VND in lost margin. The ratio is 13:1.
+- Demand is volatile: ranged 15.7B-19.72B over Q25-Q28 at prices 96-97. No fixed percentage can reliably match this. Demand-matched production is the only adaptive approach.
+- Version 18 tried demand-matched production at price 95 and lost to version 13. But version 18 used price 95 (lower margin) and didn't have the inventory-clearance rule (produce zero when inventory exists). Version 19 uses price 97 (higher margin) AND the inventory-clearance rule, which is the critical missing piece.
+
+**Why Version 19 should beat Version 17:**
+- Version 17 uses fixed 90% capacity (18.23B) regardless of demand. When demand is 15.7B (Q28), this produces 2.5B excess → catastrophic loss.
+- Version 19 produces last quarter's demand. If Q27 demand was 19.72B, we'd produce 18.23B (capped at 90%). If Q28 demand is 15.7B, we'd produce 15.7B in Q29 — much closer to actual demand.
+- Version 19's inventory-clearance rule (produce zero when inventory exists) would have turned Q28's -189B into a much smaller loss or even profit, since we'd produce 0 instead of 18.83B.
+- Version 19's price 97 captures 1 VND more per basket than version 17's baseline of 96, adding ~18B in revenue when demand is 18B.
+- The only risk: if demand swings UP sharply after a low-demand quarter, we underproduce. But underproduction costs only 6.77 VND/basket in lost margin, while overproduction costs 90 VND/basket in wasted cost. The asymmetry protects us.

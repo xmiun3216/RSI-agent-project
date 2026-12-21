@@ -1,0 +1,49 @@
+---
+
+**STRATEGY (Version 7):**
+
+**Price: 99 as default. Drop to 98 only if demand falls below 5.5B for two consecutive quarters.**
+
+Price 99 has been profitable in 3 of 4 quarters (Q9: +168B, Q11: +64B, Q12: +42B). The only loss (Q10: -153B) was caused by overproduction, not pricing. Keep 99 as the default. However, the market is contracting: demand fell from 7.6B (Q9) to 5.6B (Q10) to 6.1B (Q11) to 6.4B (Q12). If demand drops below 5.5B for two consecutive quarters at price 99, test price 98 for one quarter. At 98, the margin is ~2.64 VND/basket at 6B production (vs 3.64 at 99), but if demand increases by 10%+ (to 6.6B+), the volume gain may offset the margin loss. If demand does not improve at 98, return to 99 immediately. Never go below 97 or above 100.
+
+**Quantity: Produce at 90% of estimated demand, capped at capacity. Never produce more than demand.**
+
+This is the most critical improvement. Q10 produced 7.31B against demand of 5.60B, creating 1.61B inventory. Q11 produced 5.5B against demand of 6.06B, still leaving 0.91B from prior inventory. Q12 produced 6.1B against demand of 6.40B, leaving 0.48B. Cumulative inventory of ~2.4B cost approximately 1.5B in holding fees and decay over Q10-Q12. The 90% rule prevents this.
+
+Production rules:
+- Estimate demand as the average of the last two quarters' demand figures.
+- Set quantity = min(estimated demand × 0.90, capacity × 0.95).
+- If inventory > 0.5B: reduce quantity by an additional 0.5B to accelerate inventory clearance.
+- If inventory > 1.5B: reduce quantity by an additional 1.5B (produce at ~60% of demand).
+- If inventory = 0 and demand exceeded production last quarter: increase quantity by 300M next quarter (still below demand).
+- Never produce more than 95% of capacity (6.94B) regardless of demand signals.
+
+The key principle: one unsold basket costs 0.452 VND holding + 3% decay (≈2.86 VND in lost value at the 95 VND cost level). Overproducing by 1B baskets costs ~3.3B per quarter in holding and decay. Underproducing by 300M baskets costs only ~1.1B in lost margin (3.64 × 300M). The asymmetry strongly favors conservative production.
+
+**Marketing: 0 VND per quarter.**
+
+Confirmed across Q9-Q12: zero marketing with strong results (168B, 64B, 42B profit in 3 of 4 quarters). Demand tracks price and market conditions, not ad spend. Competitors spending 20-61B on marketing (HT1) have not captured disproportionate market share — total market sales grew only 4.5% from Q9 to Q12 despite massive competitor marketing. Zero marketing is optimal.
+
+**Quarterly decision procedure:**
+
+1. Check inventory level from last quarter's report.
+2. Set price = 99 (unless the two-consecutive-quarter 5.5B rule triggers a test at 98).
+3. Estimate demand: average of last two quarters' demand. If only one quarter of data, use that quarter's demand.
+4. Set quantity = min(estimated demand × 0.90, capacity × 0.95).
+5. Apply inventory adjustment: if inventory > 0.5B, subtract 0.5B from quantity. If inventory > 1.5B, subtract 1.5B instead.
+6. Set marketing = 0.
+7. After the quarter: if inventory grew, cut production by 500M next quarter. If inventory cleared and demand exceeded production, increase production by 300M next quarter.
+
+**Why this should improve the grade:**
+
+The current strategy (version 5) produced at or near demand level, which left residual inventory in 3 of 4 quarters (Q10: 1.61B, Q11: 0.91B, Q12: 0.48B). The 90% rule eliminates this inventory buildup. Estimated savings: ~1.0-1.5B per quarter in reduced holding costs and decay, plus the avoided production cost of unsold baskets. Over 4 quarters, this is 4-6B in additional profit, which should push the grade above 30.5B.
+
+The demand-adaptive pricing rule (98 test) is a small upside option: if the market continues contracting below 5.5B demand, a 1-point price cut could recover volume. The downside is limited (one quarter at 98 with ~10B less margin if demand doesn't improve).
+
+**Key lessons encoded:**
+- Price 99 is the profit-maximizing price in a market with demand of 5.5-7.5B. Do not exceed 100 or go below 97.
+- Inventory is value destruction. Every basket unsold costs 0.452 VND holding + 3% decay. Produce at 90% of demand, never 100%.
+- Marketing does not work in this market. Zero spend is optimal. Competitors' heavy marketing (20-61B) has not changed market structure.
+- Demand is volatile and contracting. Use a 2-quarter average for estimates, not a single quarter.
+- The firm's fixed costs (37.6B) + interest (16.2B) = 53.8B per quarter overhead. At price 99 with 5.5B sold: revenue = 544.5B, production cost ≈ 497B, gross margin ≈ 47.5B, minus 37.6B fixed = +9.9B operating profit. With 0 marketing and 0 inventory, this is the best achievable outcome.
+- Underproduction by 300M costs ~1.1B in lost margin. Overproduction by 1B costs ~3.3B in holding + decay. Always err on the side of underproduction.

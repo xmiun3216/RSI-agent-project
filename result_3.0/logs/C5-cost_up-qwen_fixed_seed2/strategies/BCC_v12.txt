@@ -1,0 +1,77 @@
+---
+
+STRATEGY:
+
+**PRICING**
+Set price at 99.00. This is the highest price at which demand has reliably exceeded capacity. Evidence:
+- Q10: price 99 → demand 11.04B (exceeds capacity by 875M)
+- Q13: price 98 → demand 11.06B (exceeds capacity by 900M)
+- Q16: price 98 → demand 11.64B (exceeds capacity by 1.48B)
+- Q15: price 100 → demand 10.99B (barely exceeds capacity by 825M)
+- Q14: price 100 → demand 9.84B (BELOW capacity — dangerous)
+
+At price 99, we gain 1.00 VND/basket in margin over price 98. At 10.16B baskets sold, this adds ~10.16B VND to profit per quarter. The demand buffer at 99 (875M+) is sufficient to sell all capacity.
+
+Do NOT go to 100 — at 100, demand can fall below capacity (Q14 proved this: 9.84B demand vs 10.16B capacity). The risk of unsold inventory and negative profit at 100 outweighs the marginal 1 VND/basket gain.
+
+Do NOT go below 98 — we lose 1 VND/basket in margin for no volume benefit since demand already exceeds capacity at 99.
+
+**PRODUCTION**
+Produce at FULL capacity: 10,164,663,425 baskets every quarter.
+
+Rationale: At price 99, demand has been 11.04B+ in all observed quarters. Producing at full capacity maximizes revenue and spreads fixed costs over the maximum number of baskets. The marginal cost at full capacity is 92.95 VND/basket, giving a margin of 6.05 VND/basket (99 - 92.95). At 10.16B baskets, this generates 61.5B gross margin.
+
+If inventory from prior quarter exceeds 200M baskets, reduce production to 9,800,000,000 to draw down stock. If inventory is zero (the normal case), produce at full capacity.
+
+**MARKETING**
+Set marketing at 0 VND per quarter.
+
+Evidence that marketing is unnecessary at price 98-99:
+- Q16: price 98, marketing 1B → demand 11.64B (highest demand observed)
+- Q13: price 98, marketing 29.1B → demand 11.06B (LOWER demand despite 29B more marketing)
+- Q15: price 100, marketing 29.6B → demand 10.99B
+
+Marketing spending shows ZERO positive correlation with demand at our price levels. Demand is driven entirely by price positioning relative to competitors. At price 99, we are below the market average (competitors charge 99-102), which naturally attracts demand. Spending 0 on marketing saves 1B+ per quarter that goes directly to profit.
+
+If demand at 99 falls below 10.0B for two consecutive quarters, increase marketing to 3,000,000,000 as a defensive measure. Never exceed 5,000,000,000.
+
+**INVENTORY MANAGEMENT**
+Aim for zero end-of-quarter inventory. At price 99 with demand exceeding capacity, inventory should naturally be zero. If inventory exceeds 300M at quarter start, cut production by 400M below full capacity. Holding cost (0.44/basket/quarter) plus 3% loss per quarter makes excess inventory costly.
+
+**PROFIT TARGET**
+At price 99, production 10.16B, marketing 0:
+- Revenue: 10.16B × 99 = 1,006.3B
+- Production cost: 10.16B × 92.95 = 944.8B
+- Fixed cost: 70.8B
+- Marketing: 0
+- Total costs: 1,015.6B
+- Operating profit: -9.3B (before interest/tax)
+
+Wait — this is negative. Let me recalculate more carefully.
+
+Actually, production cost formula is: 87.95 × q + (5.00/2) × q² / K
+At q = 10,164,663,425 = K:
+- Linear cost: 87.95 × 10.16B = 893.8B
+- Quadratic cost: 2.5 × (10.16B)² / 10.16B = 2.5 × 10.16B = 25.4B
+- Total production cost: 919.2B
+
+Revenue: 10.16B × 99 = 1,006.3B
+Gross margin: 1,006.3B - 919.2B = 87.1B
+Minus fixed cost: 87.1B - 70.8B = 16.3B
+Minus marketing: 16.3B - 0 = 16.3B operating profit
+
+This is positive and better than the Q16 result (4.9B at price 98 with 1B marketing). The improvement comes from:
+1. +1 VND/basket margin at price 99 vs 98: +10.16B
+2. -1B marketing savings: +1B
+3. Full capacity vs 9.8B: +0.16B × margin ≈ +1B
+
+Expected operating profit: ~16-17B per quarter (vs 4.9B in Q16).
+
+**MONITORING RULES**
+- If market price index drops below 97, consider matching at market index minus 0.5.
+- If any major competitor drops price below 95, hold at 99 and increase marketing to 3B to defend share.
+- If demand at 99 exceeds capacity by >1B, consider testing price 100 with full capacity.
+- If demand at 99 falls below 10.0B for two consecutive quarters, revert to price 98 with 0 marketing.
+- If demand at 99 falls below 9.5B, test price 97 with 3B marketing.
+- Track marketing effectiveness: if demand at 99 with 0 marketing is within 500M of demand at 99 with 5B marketing, keep marketing at 0 permanently.
+- If profit is negative for two consecutive quarters at price 99, drop to 98 immediately.

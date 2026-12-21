@@ -1,0 +1,65 @@
+---
+
+**STRATEGY VERSION 10**
+
+**Core principle: Price at 99, produce responsively to demand signals with asymmetric adjustment — increase cautiously but capture demand spikes aggressively, zero marketing, and NEVER carry inventory above 100M.**
+
+**Evidence-based pricing rule:**
+- Set price at 99. This is the proven sweet spot:
+  - Q5 at price 99: demand 3.28B, sold 3.23B, profit +101.5B
+  - Q9 at price 99: demand 3.24B, sold 3.10B, profit +140.9B
+  - Q10 at price 99: demand 3.13B, sold 3.10B, profit +140.9B
+  - Q11 at price 99: demand 3.17B, sold 3.10B, profit +140.9B
+  - Q16 at price 99: demand 3.11B, sold 2.56B (constrained by low production), profit +43.2B
+- At price 99, margin is approximately 99 - 93.39 = 5.61 VND/basket at full capacity. With 3.1B baskets sold, gross margin ≈ 17.4B. Combined with the fact that demand at 99 has been 2.2-3.3B, this comfortably covers fixed costs.
+- Do NOT raise price above 99. The demand elasticity between 99 and 101 is steep (600M baskets lost). Stay at 99.
+- Only lower price if market price index drops below 96 (indicating severe market downturn). In that case, set price to market_index - 1.
+
+**Quantity rule — ASYMMETRIC DEMAND-RESPONSIVE PRODUCTION:**
+
+The key insight from Q16: demand spiked to 3.11B while we produced only 2.21B, leaving 550M in unmet demand. This represents ~55B VND in lost revenue opportunity. The asymmetry rule addresses this:
+
+**When demand is DECLINING or STABLE (demand ≤ previous quarter's demand):**
+- Produce at the LOWER of (previous quarter's demand) and (capacity minus current inventory).
+- This prevents overproduction and inventory buildup.
+- Example: If demand was 2.21B and capacity is 3.10B, produce 2.21B.
+
+**When demand is RISING (demand > previous quarter's demand by more than 200M):**
+- Produce at the HIGHER of (previous quarter's demand) and (current quarter's demand × 0.85), capped at capacity minus inventory.
+- Rationale: When demand is rising, it's safer to overproduce slightly than underproduce. The cost of holding 100-200M inventory (~44-88M VND holding + 3-6M loss) is far less than the cost of missing 500M+ in sales (500M × 5.61 margin = 2.8B lost profit).
+- Example: If previous demand was 2.21B and current demand is 3.11B (rising by 900M), produce at max(2.21B, 3.11B × 0.85) = max(2.21B, 2.64B) = 2.64B. This captures more of the rising demand while limiting inventory risk.
+- **CRITICAL CAP:** Never produce more than capacity minus current inventory. If inventory is 362M and capacity is 3.10B, max production is 2.74B.
+
+**CRITICAL INVENTORY PROTOCOL:**
+- If inventory is positive at the start of a quarter, reduce production by the amount of inventory: production = max(0, target_production - current_inventory).
+- NEVER let inventory exceed 100M. If projected inventory would exceed this, cut production immediately.
+- Inventory costs: 0.442 VND/basket/quarter holding + 3% loss. Even 200M inventory costs ~88M VND holding + 6M loss = 94M VND, plus the sunk production cost. Better to underproduce slightly than overproduce.
+
+**Marketing rule:**
+- Set marketing to 0 VND every quarter. No exceptions.
+- Marketing has been proven catastrophic: Q3/Q4 with 8-9B marketing destroyed profits. Zero marketing quarters (Q5, Q8, Q9, Q10, Q11, Q13-Q16) generated +10-141B profit. Demand is strong without marketing.
+
+**Quarter-by-quarter execution:**
+1. Start at price 99, marketing 0.
+2. Determine production quantity:
+   - Check if demand is rising: is last quarter's demand > quarter-before-last's demand by more than 200M?
+   - If YES (demand rising): target = max(last_demand, current_demand × 0.85), capped at capacity.
+   - If NO (demand stable or declining): target = last quarter's demand, capped at capacity.
+   - If inventory > 0: production = max(0, target - inventory).
+   - If inventory = 0 and demand ≥ capacity: produce at full capacity.
+3. After each quarter, check inventory:
+   - If inventory = 0 and demand ≥ capacity: produce at full capacity next quarter.
+   - If inventory = 0 and demand < capacity: produce at demand level next quarter (or use rising-demand rule if applicable).
+   - If inventory > 0: produce (target - inventory) next quarter.
+4. If demand drops below 2.0B at price 99 for two consecutive quarters: consider lowering price to 97 and reducing production to 2.0B.
+5. Monitor market price index: if it drops below 96, lower our price to (market_index - 1).
+
+**Key lessons permanently encoded:**
+- Price 99 is optimal. Price 101 kills demand. Price 95 is too thin on margin.
+- Marketing at any meaningful level destroys profits. Keep at 0.
+- Inventory carryover is devastating: 211M inventory caused -6.9B loss in Q12, 575M caused -24.0B in Q13. Clear inventory aggressively.
+- The firm IS structurally profitable at price 99 with zero marketing and zero inventory. Q9/Q10/Q11 proved this with +140.9B profit each.
+- Full capacity production is correct ONLY when demand ≥ capacity. When demand drops below capacity, producing at full capacity creates unsold inventory that destroys profits.
+- **NEW LESSON from Q16:** When demand spikes upward (e.g., from 2.21B to 3.11B), underproducing by 900M leaves massive revenue on the table. The asymmetric rule captures rising demand while limiting downside risk. The 0.85 multiplier ensures we don't overproduce, but we produce enough to capture most of the rising demand.
+- The only way to lose money is: (a) pricing too high, (b) marketing too high, or (c) carrying inventory. This strategy eliminates all three risks while capturing upside when demand recovers.
+- Demand is volatile: it can drop 30% over 4 quarters (Q11-Q15) then spike 40% in one quarter (Q15-Q16). The strategy must be adaptive, not rigid.

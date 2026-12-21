@@ -1,0 +1,26 @@
+**Price:** Set price at 98. Rationale: Across all 8 quarters of Q17-Q24, price 98 has consistently yielded demand of 14.2B-19.0B and sold volumes of 14.2B-16.5B. The market price index has been stable at 97.61-97.67, meaning our 98 is only 0.33-0.39 points above market average with no demand suppression. No price change is warranted — the problem is production volume, not pricing.
+
+**Quantity:** Produce at 65% of capacity (~13.2B) as the default. Rationale: The biggest weakness in Q21-Q24 was catastrophic inventory buildup from overproduction. At 85% capacity (17.2B), Q21 produced 17.2B but only sold 15.2B, creating 1.97B inventory and -128.8B profit. At 84% capacity (17.0B), Q23 produced 17.0B but only sold 14.7B, creating 2.32B inventory and -164.9B profit. Meanwhile, the two quarters where production was cut to 13.0B and 12.0B (Q22 and Q24) both yielded zero inventory and strong profits of 214.1B and 237.7B. The actual sales figures across Q21-Q24 were: 15.2B, 14.9B, 14.7B, 14.2B — averaging 14.75B with a minimum of 14.2B. At 65% capacity (13.2B), we produce below even the minimum observed sales, guaranteeing zero inventory. The margin at 13.2B is ~9.5 VND/basket (MC ~88.5), which is higher than at 17.2B (MC ~89.5, margin ~8.5). We sacrifice some potential revenue from unserved demand, but we eliminate the inventory risk that has been devastating profits.
+
+Specific production rules:
+- Default production: 65% of capacity (~13.2B).
+- If inventory is 0 AND previous quarter demand exceeded 16B: produce at 72% capacity (~14.6B).
+- If inventory is 0 AND previous quarter demand exceeded 18B: produce at 75% capacity (~15.2B).
+- If inventory is 1-2B: produce at 55% capacity (~11.1B) to draw down.
+- If inventory exceeds 2B: produce at 45% capacity (~9.1B) to draw down faster.
+- Never produce above 78% capacity (~15.8B) regardless of demand signals.
+- Never produce below 45% capacity unless inventory exceeds 4B.
+
+The key insight: the cost of overproduction (inventory holding + 3% loss + wasted production cost) far exceeds the cost of underproduction (lost margin on unserved baskets). At 13.2B production with ~9.5 margin, we earn ~125B gross margin minus 118B fixed = ~7B before interest. At 17.2B production, if demand is only 14.2B, we produce 3B excess baskets at ~89.5 cost each = 268B wasted, plus holding costs, turning a 7B profit into a -165B loss. The asymmetry is enormous: upside from producing more is ~10-20B in extra margin, but downside is -100B to -165B in losses. Conservative production is the only rational strategy given demand volatility.
+
+**Marketing:** Set marketing to 0. Rationale: Marketing has never been tested and the 3% cap limits spending. With production deliberately conservative, marketing spend would add cost without clear demand uplift evidence. Keep at 0 unless demand drops below 13B for two consecutive quarters at price 98, at which point test 1% of revenue cap.
+
+**Adjustment rules:**
+- If demand at 98 drops below 13B (below 65% of capacity), reduce price to 96 next quarter AND cut production to 55% capacity.
+- If demand at 98 exceeds 17B and inventory remains at 0, increase production to 72% capacity (~14.6B) next quarter — but never above 78%.
+- If inventory builds above 1B at price 98, reduce price to 96 to stimulate demand AND cut production to 55% capacity.
+- Never set price above 99. The demand cliff above 98-100 is too costly.
+- Never set price below 94 unless demand collapses below 12B, which would indicate a severe market shift.
+- Monitor market price index: if it drops below 96, our price at 98 becomes relatively expensive — consider reducing to 96.
+
+**Key principle:** The biggest threat to profit is inventory buildup, and the evidence from Q21-Q24 is overwhelming: every quarter where production exceeded ~15B resulted in inventory and massive losses (-128.8B and -164.9B), while every quarter where production was 12-13B resulted in zero inventory and strong profits (214.1B and 237.7B). Demand is extremely volatile (ranging from 14.2B to 19.0B quarter-to-quarter), making it impossible to reliably predict and match production to demand. The optimal strategy under this volatility is to produce conservatively at a level that is below the minimum observed sales, accepting some lost revenue from unserved demand in high-demand quarters as an insurance premium against the devastating losses of overproduction in low-demand quarters. The math is clear: losing 1-2B baskets of potential sales costs ~10-20B in foregone margin, but producing 2-3B excess baskets costs 100-165B in losses. Never let production exceed 78% capacity.

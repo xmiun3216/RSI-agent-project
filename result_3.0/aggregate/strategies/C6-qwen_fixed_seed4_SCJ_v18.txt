@@ -1,0 +1,31 @@
+---
+
+**STRATEGY: Rolling-Average Demand Targeting, Price 100, Marketing 500M**
+
+**Price:** Always set price = 100. Evidence across Q6–Q24 shows price 100 consistently works. Premium above +2.0 suppresses demand (Q14). Premium below +1.5 leaves margin on the table. Price 100 with market index ~98 gives premium ~+2.0, which is the sweet spot. Never go below 100 or above 101.
+
+**Quantity — Rolling Average Rule:**
+1. Calculate avg_demand = average of the last 3 quarters' demand figures (use all available history if fewer than 3 quarters).
+2. Set quantity = 0.95 × avg_demand.
+3. HARD CAP: Never exceed 85% of capacity (2,637,000,000).
+4. FLOOR: Never produce below 70% of capacity (2,172,000,000).
+5. If inventory from last quarter > 0, subtract that inventory from the target: quantity = max(0.95 × avg_demand − inventory, 0.70 × K).
+
+**Why this works better than the old three-tier rule:**
+- The old rule used fixed thresholds (2.5B, 2.65B) that misfired when demand shifted regimes. Q21 demand dropped from 2.72B to 2.56B — the old rule still produced 88% because 2.56B > 2.5B threshold, but actual demand was falling. A rolling average smooths this: after Q21 (2.56B), Q22 (2.25B), Q23 (2.31B), the 3-quarter average would be ~2.37B, and 95% of that = 2.25B — appropriately low.
+- During high-demand periods (Q17–Q20 avg ~2.81B), 95% × 2.81B = 2.67B, capped at 85% = 2.637B. This is close to what we'd produce anyway but avoids the 88% overproduction that caused Q21's small inventory.
+- The 0.95 multiplier means we intentionally leave ~5% of demand unserved, avoiding inventory risk while capturing most profit. At price 100, margin is ~7.4 VND/basket at 85% capacity. The cost of 5% unmet demand (~130M baskets × 7.4 = ~960M lost profit) is far less than the cost of overproduction (Q22: 477M excess × ~92.6 cost = massive loss).
+
+**Marketing:** Set marketing = 500,000,000 VND every quarter. No evidence that more marketing increases demand. Never exceed 1B.
+
+**Risk Overrides:**
+- If inventory > 100M at quarter end: reduce next quarter's quantity by an additional 100M.
+- If two consecutive quarters of negative profit: cut to 75% capacity, raise price to 101, reduce marketing to 200M.
+- If equity drops below 650B: defensive mode — 75% capacity, price 101, marketing 200M.
+
+**Key Lessons:**
+- Demand is volatile (range 2.25B–2.86B). Single-quarter readings are unreliable. Rolling averages smooth noise.
+- 85% capacity is the safe maximum. Q8 at 90% lost 1.3B. Q22 at 88% lost 6.0B.
+- Price 100 is optimal. Premium above +2.5 kills demand.
+- Marketing 500M is sufficient. Marketing is not the lever.
+- Inventory is expensive: 0.442 VND/basket holding + 3% spoilage per quarter. Avoid it.

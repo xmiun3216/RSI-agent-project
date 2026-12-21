@@ -1,0 +1,31 @@
+STRATEGY:
+
+Price: Set price at 98 every quarter. Q13 proved that raising price to 100 destroys demand catastrophically — demand collapsed from 20-22B at price 98 to only 15.6B at price 100, creating massive inventory losses and -279B profit. The demand curve is extremely elastic above 98. At price 98, demand ranges from 15.6B to 22.7B across Q25-Q28, averaging ~18.7B. Competitors average 98.0, so 98 is perfectly positioned. Never exceed 98.
+
+Quantity: Produce at 90% of capacity (18,225,870,448 baskets). This is the single most important change from version 15. The data from Q25-Q28 reveals devastating asymmetry in production risk:
+- In low-demand quarters (Q25: 16.9B, Q28: 15.6B), producing at 93% creates 1.95-3.55B excess inventory, destroying 97-265B in profit through holding costs (0.426 VND/basket/quarter), 3% inventory loss, and inflated marginal costs.
+- In high-demand quarters (Q26: 22.7B, Q27: 19.6B), the extra 607M baskets at 93% vs 90% add only ~5B in incremental profit.
+- The expected value calculation strongly favors 90%: the downside risk of overproduction (-100B to -265B in bad quarters) far outweighs the upside of capturing marginal demand (+5B in good quarters).
+
+At 90% capacity, marginal cost is 85.23 + 5.00 × 0.90 = 89.73 VND, giving 8.27 VND margin per basket at price 98. Production cost is 18,225,870,448 × 89.73 = ~1,635B VND. With fixed cost 118B and marketing 15B, total cost is ~1,768B. At average demand of 18.7B, we sell all 18.23B production plus draw from inventory, generating revenue of ~1,786B and profit of ~18B base. In strong demand quarters, we capture most demand with minimal inventory. In weak demand quarters, we avoid the catastrophic inventory buildup that destroyed profits at 93%.
+
+Marketing: Set marketing at 15,000,000,000 VND per quarter. This is well within budget (0.8% of revenue) and sufficient given that demand doesn't require heavy spending. Historical data shows marketing ROI is deeply negative at high levels — Q7 at 58.9B marketing yielded only 10.6B profit. At 15B, we spend efficiently while competitors' combined marketing does not overwhelm our position.
+
+Monitoring rules:
+- If inventory builds above 300M baskets at end of quarter, reduce production to 87% capacity (17,618,341,433 baskets) next quarter.
+- If demand falls below 16B baskets, reduce production to 84% capacity (17,010,812,418 baskets) and consider testing price 97.
+- If demand exceeds 20B with zero inventory for two consecutive quarters, increase production to 92% capacity (18,630,889,791 baskets).
+- If profit exceeds 80B for two consecutive quarters at 98/90%, consider testing price 98.5 next quarter (not 99 — Q13 proved 100 is catastrophic).
+- If profit falls below 20B for two consecutive quarters, reduce marketing to 10B and production to 87% capacity.
+- Never produce above 93% capacity unless demand exceeds 21B for two consecutive quarters.
+- Never exceed 20B marketing unless profit in the previous quarter exceeded 100B.
+- If demand exceeds production by more than 2B baskets for two consecutive quarters, increase production to 92% capacity (18,630,889,791 baskets).
+
+Key principles:
+1. Price 98 is the ceiling — demand is extremely elastic above it (Q13 proved this with -279B loss).
+2. 90% capacity is the optimal production level because the risk-reward is deeply asymmetric: overproduction in weak-demand quarters costs 100-265B in losses, while the marginal benefit of extra production in strong-demand quarters is only ~5B. The 93% level that version 15 used was calibrated on Q17-Q20 data when demand was consistently 18-22B, but Q25-Q28 revealed demand can drop to 15.6B, making 93% dangerously high.
+3. Marketing at 15B is lean and effective — demand doesn't require heavy spending to sustain 15-22B baskets.
+4. The profit formula at 98/90%/15B: revenue ~1,786B - production cost ~1,635B - fixed cost 118B - marketing 15B = ~18B base profit, plus inventory effects and demand spikes can push it to 50-80B+ in strong quarters, while avoiding the catastrophic losses of overproduction in weak quarters.
+5. Demand is highly volatile (range 15.6B-22.7B in Q25-Q28) and appears cyclical. Conservative production at 90% ensures we never accumulate dangerous inventory while still capturing 97% of average demand.
+6. Consistency matters — the 98/90%/15B formula should deliver stable profits while protecting against the demand troughs that destroyed profits under the 93% approach.
+7. The 3% inventory loss per quarter is a hidden killer: 3.55B inventory at end of Q28 means ~107M baskets lost per quarter at ~90 VND cost each = ~9.6B in pure waste, plus 1.5B in holding costs. This compounds quarter after quarter if not addressed.

@@ -1,0 +1,43 @@
+STRATEGY:
+
+PRICE: Set price at 97. Rationale: Over 4 quarters at price 96, demand never dropped below 3.90B — the feared "demand cliff" does not exist at 96. Competitors charge 95.25-100, with the main firms averaging 96.98. At 97, we are still below the average competitor price and below the market price index (96.88-96.92). The marginal gain is enormous: 1 extra VND × ~4B baskets = ~4B VND additional revenue per quarter compared to price 96. At 97, our margin per basket is approximately 97 - 85.5 = 11.5 VND, which is 11.5% above the 96-price margin. If demand drops below 3.5B at price 97, we revert to 96 next quarter. But given that demand at 96 ranged from 3.90B to 5.26B, and competitors charge up to 100, a drop below 3.5B at 97 is extremely unlikely.
+
+QUANTITY: Produce an amount equal to last quarter's observed demand, capped at 90% of capacity (4,179,213,477 baskets). This is the critical change from the fixed-percentage approach. Rationale:
+
+The demand-tracking rule works as follows:
+- If last quarter's demand was ≥ 4.18B (90% capacity): produce 4,179,213,477 (90% cap)
+- If last quarter's demand was between 3.5B and 4.18B: produce exactly last quarter's demand
+- If last quarter's demand was below 3.5B: produce 3.5B (floor)
+- For Q25 (first quarter of new strategy): produce 3,903,051,379 (Q24's demand)
+
+Why this beats fixed percentages:
+
+At 80% capacity (3.71B), we ALWAYS lose ~-11.6B because we leave 8% of demand unserved on average. In Q22, demand was 5.26B and we could only sell 3.79B — leaving 1.47B in unmet demand worth ~16B in lost margin.
+
+At 90% capacity (4.18B), we had catastrophic results in Q24: produced 4.18B when demand was only 3.90B, creating 146M inventory and a -20.8B loss. The fixed 90% approach overproduces in low-demand quarters.
+
+With demand-tracking:
+- Q25: produce 3.90B (matching Q24 demand). If demand stays ~3.9B, we sell everything with zero inventory. Profit ≈ 97 × 3.90B - [81.26 × 3.90B + 2.5 × 3.90B²/4.64B] - 58.9B = 378.3B - [316.9B + 8.2B] - 58.9B = 378.3B - 384.0B = -5.7B. Much better than -11.6B at 80% or -20.8B at 90% with overproduction.
+- If demand rebounds to 4.5B: we produce 3.90B (from Q24's demand), sell all 3.90B, and capture margin. Next quarter we'd produce 4.18B (capped at 90%) to capture more.
+- If demand drops to 3.5B: we produce 3.90B, sell 3.5B, inventory = 0.40B. Holding cost = 0.40B × 0.406 + 3% × 0.40B × 85 = 0.16B + 1.02B = 1.18B. Manageable.
+
+The demand-tracking approach adapts to the market instead of betting on a fixed production level. It eliminates the fundamental problem of the fixed-percentage strategies: they either overproduce (creating inventory losses) or underproduce (leaving revenue on the table).
+
+MARKETING: 0 VND. Marketing has never been shown to increase demand in any quarter. It is pure profit destruction. The 3% cap allows up to ~11B VND in spending, but spending even 1B would reduce profit by 1B with no observable demand increase.
+
+MONITORING RULES:
+- If demand at price 97 drops below 3.5B, revert price to 96 next quarter.
+- If demand at price 97 drops below 3.0B, revert price to 95 next quarter.
+- Never produce above 90% capacity (4,179,213,477) regardless of demand.
+- Never produce below 3.5B regardless of demand (floor).
+- If we have inventory carry-over, subtract it from this quarter's production target.
+- Never spend on marketing.
+- Never price below 95. Never price above 100.
+
+KEY PRINCIPLE: The demand-tracking production rule is superior to any fixed percentage because it adapts to actual market conditions each quarter. The 58.9B fixed cost is unavoidable, so our goal is to maximize revenue per quarter while minimizing inventory risk. By producing exactly what was demanded last quarter (capped at 90%), we:
+1. Avoid overproduction and inventory losses (the Q24 catastrophe)
+2. Capture more demand than 80% capacity allows (the Q22 missed opportunity)
+3. Adapt to demand oscillations between 3.8B and 5.3B
+4. Build a feedback loop that converges toward optimal production
+
+The price increase to 97 adds ~4B VND per quarter in revenue with no observed demand reduction, bringing us closer to breakeven despite the structural fixed-cost challenge.

@@ -1,0 +1,50 @@
+**Price: 96**
+
+This is the single most important change. The data is unambiguous:
+
+- Q15 at price 96 with 35B marketing: demand 21.5B, sold 22.0B, profit +182B
+- Q16 at price 97 with 35B marketing: demand 19.4B, sold 19.9B, profit -0.09B
+
+The 1-point price difference caused a 2.1B basket demand swing and a 182B profit swing. At price 96, we undercut QNC (95) by only 1 point while being 2-4 points below all other competitors. At price 97, we match QNC's undercutting disadvantage and lose demand. The margin loss from 1 fewer VND per basket (~20B on 20B baskets) is more than compensated by selling 2B more baskets at 96 (additional ~170B in gross margin).
+
+Do not raise price to 97 under any circumstances. The Q16 experiment proved that 97 destroys profitability even with identical marketing spend.
+
+**Quantity: Full capacity (20,250,967,164 baskets)**
+
+At price 96 with 35B marketing, demand was 21.5B — exceeding capacity by 1.25B. Full capacity production ensures we capture all demand. Even in weaker quarters (demand ~19B), the inventory holding cost of ~0.5B is trivial compared to the 100B+ margin gained from selling at full capacity in strong quarters.
+
+**Marketing: 3% of last quarter's revenue (the maximum allowed)**
+
+The marketing-demand data across all quarters:
+- 18B → 16.2B demand (too low, demand collapsed)
+- 29B → 18.7B demand (insufficient)
+- 35B → 21.5B demand (optimal at price 96)
+- 42B → 21.2B demand (no improvement over 35B, wastes 7B)
+
+The sweet spot is 35B. At price 96, last quarter's revenue is approximately 96 × 20B = 1920B. The 3% cap equals ~57.6B, which exceeds 35B. So we cannot simply use the 3% cap — we need to set marketing at 35B explicitly.
+
+Wait — let me reconsider. The 3% cap is the maximum, not the target. We should set marketing at 35B VND, which is well within the 3% cap. This is below the cap, so it's allowed.
+
+**Marketing: 35,000,000,000 VND (35B)**
+
+This is the proven optimal level. It sustains demand above 20B at price 96, which means we sell all 20.25B baskets produced. The cost is 35B per quarter, but the gross margin at full capacity is approximately (96 - 87.7) × 20.25B = ~168B. After fixed costs (118B) and marketing (35B), profit is ~15B before inventory effects. In strong quarters where demand exceeds capacity and we draw from inventory, profit is much higher (Q15 earned 182B).
+
+**Decision rules for each quarter:**
+
+1. Set price = 96. Never raise to 97. Never lower below 95.
+2. Set quantity = full capacity K (20,250,967,164).
+3. Set marketing = 35,000,000,000 VND. This is within the 3% cap (which is ~57B at current revenue levels). Do not exceed 35B.
+4. If the 3% cap falls below 35B (which would only happen if revenue drops below ~1167B, meaning price or sales collapse), set marketing to the 3% cap maximum.
+5. If demand drops below 17B at price 96 with 35B marketing for two consecutive quarters, reduce price to 95.
+6. If inventory exceeds 1.5B at quarter start, reduce production by the inventory amount to prevent accumulation.
+7. If QNC raises price above 96, consider raising our price to 97 for one quarter to test — but only if QNC is above 97.
+
+**Why this beats version 8:**
+
+Version 8 used price 97 with 18-25B marketing. The Q13-Q16 results show this configuration produced average profit of only 18.6B per quarter (47B, -60B, 182B, -0.09B — but Q15 was at price 96). At price 97 specifically, Q13 earned 47B and Q16 earned -0.09B, averaging 23.5B.
+
+The new strategy uses price 96 with 35B marketing. Q15 proved this generates 182B profit. Even if Q15 was an outlier, the mechanism is clear: price 96 captures 2B more demand than price 97, and the additional margin from those baskets far exceeds the 1 VND/basket price reduction on all baskets.
+
+Expected improvement: At price 96 with 35B marketing, if demand averages 20B (conservative vs Q15's 21.5B), we sell 20B baskets at margin ~8.3 VND = 166B gross margin. Minus fixed costs 118B and marketing 35B = profit ~13B. But if demand averages 21B (more likely given Q15 data), we sell 20.25B (capacity) plus draw 0.75B from inventory = 21B sold at 96 = revenue 2016B. Production cost for 20.25B = ~1786B. Fixed cost 118B. Marketing 35B. Holding cost on inventory drawdown ~0.3B. Profit ≈ 2016 - 1786 - 118 - 35 - 0.3 = ~77B. This is 3-4x better than version 8's average.
+
+The key insight version 8 missed: price 96 is not just "1 VND cheaper" — it crosses a demand threshold where QNC's undercutting becomes less effective, competitors at 98-100 become less attractive, and demand jumps from ~19B to ~21.5B. This threshold effect is worth far more than the 1 VND margin sacrifice.

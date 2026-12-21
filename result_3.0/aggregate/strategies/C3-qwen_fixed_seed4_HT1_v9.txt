@@ -1,0 +1,37 @@
+STRATEGY:
+
+1. **Pricing**: Set price at 97.5. This is the critical insight from Q9-Q12: price 97 generates 18-20B demand, price 98 generates only 15.7B demand. The cliff is between 97 and 98. By pricing at 97.5, we capture 0.5 additional VND per basket in margin (worth ~9B per quarter at 18B sales) while hopefully staying just below the demand cliff. This is a calculated bet: if demand at 97.5 stays above 17B, the extra margin more than compensates for any small demand reduction. If demand drops below 16B (indicating the cliff is at 97.5 not 98), immediately revert to 97 next quarter.
+
+2. **Marketing**: Set marketing at 15B VND per quarter. This level has been proven sufficient across Q10-Q12. Marketing has negligible marginal impact on demand - the data from Q5-Q12 consistently shows price dominates demand, not marketing. 15B is the minimum effective level; do not increase above 18B unless demand drops below 15B for two consecutive quarters at price 97.
+
+3. **Production**: Produce 19B baskets per quarter. With inventory now at zero (confirmed Q12), we can produce closer to demand levels. At price 97.5, expected demand is 17-19B. Producing 19B means:
+   - If demand is 18-19B: minimal or zero inventory, optimal profit
+   - If demand is 17B: 2B inventory costs ~0.85B in holding + 3% loss, acceptable
+   - Marginal cost at 19B production is ~89.92 VND, leaving ~7.58 VND margin at price 97.5
+   - Never produce below 17B unless clearing inventory above 2B
+
+4. **Inventory Management**: Target zero ending inventory. If previous quarter ended with inventory above 1B, reduce production by the inventory amount. If inventory exceeds 2B for any reason, cut production to 15B for one quarter to clear it. Inventory is the single largest profit destroyer - Q9's 8.1B inventory contributed to -252B loss.
+
+5. **Competitive Response**: Competitors are pricing at 95-100 range. At 97.5, we are below BTS (98), SCJ (97-98), QNC (98), and HOM (97-100), but above BCC (95). This positions us as the second-cheapest option with quality perception. Do not engage in price war with BCC at 95 - their low price with high marketing suggests they're losing money. Our advantage is moderate pricing with low marketing costs.
+
+6. **Profit Optimization Logic**: At 19B production, 97.5 price, 15B marketing:
+   - Revenue: 97.5 × 18B sold = 1755B
+   - Production cost: 85.23 × 19B + 2.5 × 19B² / 20.25B = 1619B + 44.6B = 1664B (approximate)
+   - Fixed cost: 118B
+   - Marketing: 15B
+   - Expected profit: ~-42B to +80B depending on exact demand
+   - The key lever is demand: every additional 1B sold at 97.5 adds ~7.5B profit. Every 0.5 price increase (if demand holds) adds ~9B.
+
+7. **Adaptive Rules**:
+   - If profit exceeds 200B at price 97.5: maintain this strategy
+   - If demand drops below 16B at price 97.5: revert to price 97 immediately
+   - If demand exceeds 20B at price 97.5: consider raising to 98 with production at 18B
+   - If profit is below -50B for two consecutive quarters: reduce production to 17B and price to 96
+   - If BCC raises price above 98: consider raising our price to 98 with production at 17B
+
+8. **Quarterly Decision Sequence**:
+   - Step 1: Check inventory. If > 1B, reduce production by inventory amount.
+   - Step 2: Set price at 97.5 (or revert to 97 if previous quarter showed demand cliff).
+   - Step 3: Set marketing at 15B.
+   - Step 4: Set production at 19B (adjusted for inventory).
+   - Step 5: Review after results - adjust based on adaptive rules above.

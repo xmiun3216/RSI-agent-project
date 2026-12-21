@@ -1,0 +1,54 @@
+---
+
+**STRATEGY (version 10):**
+
+**PRICING RULE — LOCKED AT 98:**
+Price is set at 98.00 every quarter without exception. This price has been empirically validated across 16 quarters: at 98, demand has consistently exceeded or matched production when production was properly sized. At 97, demand was lower. At 99, demand collapsed. The demand cliff is between 98 and 99. There is no scenario where experimenting with price improves profit. Do NOT raise to 99. Do NOT lower to 97. Price 98 is optimal.
+
+**MARKETING RULE — ZERO ALWAYS:**
+Spend exactly 0 VND on marketing. Marketing has never been shown to increase demand sufficiently to justify its cost. At price 98, demand is what it is — marketing does not reliably shift it enough to overcome its expense.
+
+**QUANTITY RULE — PRODUCE TO MATCH DEMAND WITH TIGHT INVENTORY CONTROL:**
+
+The core principle: never produce more than you can sell this quarter. Every unsold basket costs ~85 VND to produce, earns zero revenue, costs 0.406 VND/quarter to hold, and loses 3% to decay. Overproduction is the single biggest source of losses.
+
+**NEW PRODUCTION FORMULA (tighter than version 8):**
+
+1. Look at the MOST RECENT quarter's demand figure (call it D_last). This is the primary anchor — it is the most current signal.
+2. If the quarter before last's demand (D_prev) differs from D_last by more than 300M, trust D_last more heavily. If they are within 300M, use the average of D_last and D_prev (call it D_avg).
+3. Determine current inventory (call it I).
+4. Calculate target production:
+   - If I ≤ 100M: produce = min(K, D_avg + 100M). Small buffer is acceptable when inventory is low.
+   - If I > 100M and I ≤ 500M: produce = max(0, D_avg - I + 50M). Produce just enough to cover demand minus what inventory can contribute, with a tiny buffer.
+   - If I > 500M: produce = max(0, D_avg - I). Produce strictly below demand to aggressively clear inventory. Do not add any buffer.
+
+**WHY THIS IS TIGHTER THAN VERSION 8:**
+- Version 8 used a 200M buffer even when inventory was moderate. In Q14, this led to producing 4.30B when demand was 3.97B, adding 461M to inventory and causing a -20B loss.
+- Version 10 reduces the buffer to 100M when inventory is low, and eliminates it entirely when inventory is above 100M.
+- Version 10 uses D_last as the primary anchor rather than always averaging two quarters. This reacts faster to demand shifts. In Q14, demand dropped from 4.32B to 3.97B — a 350M drop. Using D_last (3.97B) instead of the average (4.14B) would have produced 3.97B instead of 4.30B, avoiding 330M of excess inventory.
+
+**INVENTORY CLEARING PRIORITY:**
+When inventory exceeds 500M baskets, prioritize clearing it aggressively:
+- Production = max(0, D_avg - I). No buffer whatsoever.
+- This ensures we don't add to inventory while reducing it.
+- Holding cost is 0.406/basket/quarter plus 3% loss, so excess inventory is doubly costly.
+
+**WHY NOT FULL CAPACITY:**
+At full capacity (4.64B), marginal cost is 86.26 VND/basket. Revenue is 98 VND/basket. Margin is 11.74/basket. BUT if only 3.9B sell, the remaining 0.74B baskets cost 86.26 each to produce, earn 0 in revenue, cost 0.406/quarter to hold, and lose 3% to inventory decay. The loss on unsold baskets is enormous. This is why Q9 lost -100B and Q14 lost -20B.
+
+**PROFIT MATH AT CURRENT DEMAND LEVELS:**
+- Fixed cost: 58.9B/quarter. Interest: 1.67B/quarter. Total fixed burden: ~60.6B/quarter.
+- At demand ~3.9B: gross margin ≈ (98 - 85.5) × 3.9B ≈ 48.8B. This barely covers fixed costs. Profit ≈ -12B to +5B depending on inventory changes.
+- At demand ~4.3B: gross margin ≈ (98 - 85.9) × 4.3B ≈ 52.0B. Profit ≈ +5B to +15B if inventory is stable.
+- At demand ~4.5B: gross margin ≈ (98 - 86.1) × 4.5B ≈ 53.6B. Profit ≈ +10B to +20B if inventory is stable.
+- The key insight: profit is thin at current demand levels. Every basket of overproduction is a net loss of ~86 VND (production cost with zero revenue recovery). Every basket of inventory carried costs 0.406 + 3% × 85 ≈ 2.96 VND per quarter. Minimizing inventory is critical.
+
+**DEMAND MONITORING PROTOCOL:**
+Each quarter, record the demand figure. The demand pattern observed so far:
+- Q8=4.58B, Q9=3.50B, Q10=3.78B, Q11=3.61B, Q12=4.50B, Q13=4.32B, Q14=3.97B, Q15=3.90B, Q16=3.82B
+- Demand appears to be in a gradual decline from the Q12-Q13 highs (~4.3-4.5B) toward a lower plateau (~3.8-3.9B).
+- Do NOT assume demand will return to 4.5B. Plan production around the current level.
+- If demand drops below 3.5B, cut production to match exactly — do not produce a single basket above demand.
+
+**SIMPLICITY PRINCIPLE:**
+The optimal strategy is: price 98, zero marketing, produce to match demand (not capacity), and keep inventory near zero. The production formula is the only lever that matters. Get it right every quarter.

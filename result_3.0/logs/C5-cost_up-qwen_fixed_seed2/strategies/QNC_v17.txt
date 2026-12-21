@@ -1,0 +1,60 @@
+**Price: 101**
+
+Q21 at price 101 generated demand of 5.89B (31% above 4.5B production). Q22-Q23 at price 102 generated demand of 5.0-5.14B (6-5% above 4.7-4.9B production). Q24 at price 102 with 5.25B production saw demand drop to 4.53B — below production — causing catastrophic losses. The demand curve is NOT flat: at price 101, demand is 5.5-6.0B; at price 102, demand is 4.5-5.1B. Price 101 provides a safer demand buffer above production while still earning meaningful margin. At 4.8B production and price 101: MC = 93.73 + 5×4.8/5.25 = 98.30, margin = 2.70/basket. At 4.8B and price 102: MC = 98.30, margin = 3.70/basket BUT demand risk is much higher (Q24 proved demand can fall to 4.53B at price 102). The extra 1 VND margin at 102 is NOT worth the risk of demand falling below production.
+
+**Quantity: 4800000000 (4.8B)**
+
+This is the critical fix. Q24 produced 5.25B (100% capacity) and demand at price 102 was only 4.53B, leaving 637M in inventory and generating -54.8B profit. The lesson: NEVER produce near capacity. At 4.8B production:
+- MC = 93.73 + 5×4.8/5.25 = 98.30 VND/basket
+- At price 101: margin = 2.70/basket × 4.8B = 12.96B gross margin
+- Production cost: 98.30 × 4.8B = 471.8B
+- Revenue: 101 × 4.8B = 484.8B
+- Fixed cost: 17.8B, Marketing: 2B
+- Pre-interest profit: 484.8 - 471.8 - 17.8 - 2 = -6.8B... 
+
+Wait — let me recalculate more carefully. Production cost = 93.73 × q + 2.5 × q²/K. At q=4.8B, K=5.25B:
+- Linear cost: 93.73 × 4.8B = 450.0B
+- Quadratic cost: 2.5 × 4.8²/5.25 = 2.5 × 23.04/5.25 = 10.97B
+- Total production cost: 460.9B
+- Revenue at 101: 484.8B
+- Fixed: 17.8B, Marketing: 2B
+- Pre-interest profit: 484.8 - 460.9 - 17.8 - 2 = 4.1B
+
+At q=4.7B:
+- Linear: 93.73 × 4.7B = 440.5B
+- Quadratic: 2.5 × 4.7²/5.25 = 2.5 × 22.09/5.25 = 10.52B
+- Total: 451.0B
+- Revenue at 101: 474.7B
+- Pre-interest profit: 474.7 - 451.0 - 17.8 - 2 = 3.9B
+
+At q=4.9B:
+- Linear: 93.73 × 4.9B = 459.3B
+- Quadratic: 2.5 × 4.9²/5.25 = 2.5 × 24.01/5.25 = 11.43B
+- Total: 470.7B
+- Revenue at 101: 494.9B
+- Pre-interest profit: 494.9 - 470.7 - 17.8 - 2 = 4.4B
+
+At q=4.9B and price 102:
+- Revenue: 102 × 4.9B = 500.1B
+- Pre-interest profit: 500.1 - 470.7 - 17.8 - 2 = 9.6B
+
+Q22 at 4.7B/102 earned 8.58B. Q23 at 4.9B/102 earned 9.32B. These are the best results. The problem was ONLY Q24 where production hit 5.25B. At 4.9B/102, demand was 5.14B (5% above production) — safe. At 4.8B/102, demand should be ~5.0B (4% above production) — also safe.
+
+**Revised optimal: price 102, quantity 4900000000**
+
+This replicates Q23 exactly, which earned +9.32B profit. Demand at 102 has been 5.0-5.14B in Q22-Q23, safely above 4.9B. The Q24 disaster was caused by producing 5.25B, not by price 102 itself.
+
+**Marketing: 2000000000 (2B VND)**
+
+Proven sufficient across all quarters. Demand exceeds production regardless of marketing level.
+
+**Quarterly adjustment rules:**
+- If sold = production (sold out) AND demand > 5.2B: increase production by 100M next quarter (max 5.0B).
+- If inventory > 0: reduce production by 300M next quarter.
+- If demand < 4.9B at price 102: reduce price to 101 next quarter.
+- If demand < 4.5B at price 101: reduce price to 99 and increase marketing to 5B.
+- If profit is negative for 2 consecutive quarters: reduce price to 100 and production to 4.5B.
+- NEVER produce above 5.0B. The Q24 disaster proved that producing at 100% capacity is catastrophic when demand dips.
+- If 3+ competitors price below 98, reduce price to 100.
+
+**Key principle:** The optimal strategy is price 102, production 4.9B, marketing 2B. This earned +9.32B in Q23. The ONLY reason Q24 failed was overproduction to 5.25B. By capping production at 4.9B and maintaining price 102, we capture maximum margin (3.61 VND/basket) while maintaining a 5% demand buffer. If demand weakens, we drop to price 101 rather than overproducing. The cardinal rule: NEVER produce above 5.0B regardless of how strong demand appears.

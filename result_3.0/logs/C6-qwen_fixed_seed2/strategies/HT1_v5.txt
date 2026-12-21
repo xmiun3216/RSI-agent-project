@@ -1,0 +1,52 @@
+---
+
+**STRATEGY: Demand-Responsive Pricing with Zero Marketing**
+
+**Core Principle:** Demand is volatile and sometimes falls well below capacity. The biggest profit destroyer is not pricing too low — it is pricing too high when demand has softened, producing full capacity into weak demand, and accumulating expensive inventory. The fix is to respond to demand signals by adjusting price downward before inventory builds, and to eliminate marketing spend entirely since it has never demonstrably increased demand.
+
+**Price Selection:**
+- Default price is 98 when last quarter's demand exceeded capacity (demand ≥ 20.25B baskets).
+- If last quarter's demand was between 19B and 20.25B (below capacity but not collapsed), set price to 97.
+- If last quarter's demand was below 19B, set price to 95.
+- If last quarter's demand was below 17B, set price to 93.
+- Never go below 90. Never go above 99.
+- Rationale: At price 98, margin is ~8 VND/basket. At price 95, margin is ~5 VND/basket. But selling 20B baskets at 95 (100B revenue margin) beats selling 18B at 98 (144B revenue margin minus inventory costs and holding losses). The Q8 disaster (-119B profit) happened because demand dropped to 17.8B at price 98, we produced 20.25B, and 2B baskets sat in inventory incurring holding costs and 3% loss. Lowering price preemptively when demand softens prevents this.
+
+**Quantity:**
+- Produce at full capacity (20,250,967,164 baskets) ONLY if last quarter's demand was at or above capacity (≥ 20.25B).
+- If last quarter's demand was below capacity, reduce production to match expected demand: produce approximately last quarter's demand level + 0.5B buffer. For example, if demand was 19B, produce 19.5B. If demand was 18B, produce 18.5B.
+- If demand was below 17B for two consecutive quarters, produce only 17B to avoid inventory buildup.
+- Rationale: Inventory costs 0.426 VND/basket/quarter to hold plus 3% loss per quarter. At 2B baskets of inventory, that's ~850M VND holding cost plus ~60M VND in lost product per quarter. More critically, producing into weak demand means paying full production cost (~85-90 VND/basket) for baskets that may not sell, devastating profit.
+
+**Marketing:**
+- Spend ZERO on marketing every quarter.
+- Rationale: Across 8 quarters, marketing has never reliably increased demand. Q1 at price 98 with zero marketing yielded 102.9B profit. Q7 at price 98 with zero marketing yielded 102.9B profit. Q8 with 15B marketing and price 98 yielded -119B profit (demand collapsed regardless of marketing). Q5 with 15B marketing at price 96 yielded 101.9B. Q6 with 15B marketing at price 97 yielded 28.8B. The pattern is clear: marketing spend does not prevent demand collapses and does not meaningfully boost demand when it's already strong. Every VND spent on marketing is a VND subtracted from profit with no reliable return.
+
+**Inventory Management:**
+- If inventory exceeds 0.5B baskets at the start of a quarter, reduce production by the excess amount (produce capacity minus inventory).
+- If inventory exceeds 1.5B baskets, reduce production to 17B regardless of demand signals.
+- Never let inventory grow beyond 2B baskets.
+
+**Quarter-by-Quarter Decision Rules:**
+1. Check last quarter's demand vs capacity.
+2. If demand ≥ 20.25B (exceeded capacity): price = 98, produce full capacity, marketing = 0.
+3. If demand was 19B–20.25B: price = 97, produce at demand level + 0.5B, marketing = 0.
+4. If demand was 17B–19B: price = 95, produce at demand level + 0.3B, marketing = 0.
+5. If demand < 17B: price = 93, produce at 17B, marketing = 0.
+6. If demand < 17B for two consecutive quarters: price = 90, produce at 16B, marketing = 0.
+7. Always check inventory: if inventory > 0.5B, subtract from production target.
+
+**Profit Optimization Logic:**
+- The key insight from Q8: producing 20.25B into demand of 17.8B created 2B+ inventory, which combined with holding costs and the fact that unsold baskets still incurred full production cost, turned a potentially breakeven quarter into a -119B disaster.
+- By reducing production to ~18B when demand is 17.8B, we avoid inventory buildup entirely. At price 95 with 18B sold: revenue = 1,710B, production cost ≈ 1,560B, fixed cost = 118B, marketing = 0 → profit ≈ 32B. This is far better than -119B.
+- When demand is strong (≥ 20.25B), price 98 with full capacity and zero marketing is optimal: ~103B profit as proven in Q1 and Q7.
+- The strategy captures upside when demand is strong (price 98, full capacity) while limiting downside when demand is weak (lower price to stimulate sales, reduce production to avoid inventory).
+
+**Key Lessons Embedded:**
+- Q1 and Q7 (price 98, zero marketing, demand > capacity): 103B profit each. This is the ceiling.
+- Q5 (price 96, 15B marketing, demand > capacity): 102B profit. Similar outcome but wasted 15B on marketing.
+- Q6 (price 97, 15B marketing, demand 19.1B < capacity): 29B profit. Demand softened; marketing didn't help.
+- Q8 (price 98, 15B marketing, demand 17.8B << capacity): -119B profit. Catastrophic. Caused by producing full capacity into collapsing demand.
+- Marketing is a cost with no reliable benefit. Eliminate it.
+- Production must be demand-responsive. Never blindly produce full capacity when demand is softening.
+- Price must also be demand-responsive. When demand drops, lower price to maintain sales volume and avoid inventory.

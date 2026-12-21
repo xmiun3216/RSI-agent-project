@@ -1,0 +1,50 @@
+STRATEGY:
+
+PRICE: Set price at market price index + 1.5, rounded to nearest integer. Evidence: Q25-Q28 all used price 99 (market+1.4 to +1.6) and achieved demand ranging from 6.34B to 7.79B. The +1.5 premium is sustainable — demand never collapsed. If market index is 97.5-98.0, price at 99. If market index rises above 99, price at 100. If market index falls below 96, price at 97. Never price more than 2.5 points above market index.
+
+QUANTITY: Produce previous quarter's actual demand plus 200 million baskets, capped at 88% of capacity (6,429,000,000 baskets). This demand-tracking approach replaces the fixed 85% capacity rule. Evidence: Q25 demand was 7.79B but we produced only 6.58B (90% cap), leaving 1.21B unmet demand — lost revenue opportunity. Q27 demand was 7.10B, we produced 6.21B (85%), leaving 334M unmet. Meanwhile Q26 produced 6.94B (95%) against demand of 6.35B, creating 571M inventory and -54B loss. Q28 produced 7.31B (100%) against demand of 6.34B, creating 851M inventory and -81B loss. The demand-tracking formula adapts to actual conditions: when demand is high (7.5B+), we produce near 88% cap and capture most demand; when demand is low (6.0-6.5B), we produce only 6.2-6.7B and avoid inventory. The 200M buffer accounts for demand volatility between quarters while keeping inventory risk minimal. The 88% cap prevents the catastrophic overproduction that destroyed Q26 and Q28 profits.
+
+ADAPTIVE PRODUCTION RULES:
+- Base production = previous quarter demand + 200,000,000.
+- Cap at 88% capacity (6,429,000,000). Never exceed this.
+- If ending inventory from previous quarter exceeds 100M, subtract that inventory from base production (to burn it off).
+- If ending inventory exceeds 400M, reduce production to 75% capacity (5,479,000,000) and lower price to market+0.5 to accelerate sales.
+- If demand exceeds production by more than 500M for two consecutive quarters, raise cap to 92% capacity (6,721,000,000).
+- If demand drops below 5.5B for two consecutive quarters, reduce cap to 82% capacity (5,990,000,000).
+- NEVER produce above capacity. NEVER let inventory exceed 400M.
+
+MARKETING: Spend 0.5% of last quarter's sales revenue on marketing. This is confirmed optimal across Q25-Q28: marketing at 0.5% (3.1-3.4B VND) sustained demand of 6.3-7.8B without any measurable demand suppression. The savings versus 1.0-1.5% marketing (6-10B VND) directly improve thin margins. Only increase marketing to 1.0% if demand drops below 5.5B for two consecutive quarters at price market+1.5. Only use 1.5%+ if demand drops below 5.0B.
+
+INVENTORY MANAGEMENT: Target zero ending inventory. The demand-tracking formula should naturally achieve this. If ending inventory exceeds 100M, reduce next quarter's production by that amount. If ending inventory exceeds 400M, cut production to 75% capacity and price at market+0.5 to clear inventory quickly. Holding costs (0.452/basket/quarter + 3% loss) make inventory expensive — Q28's 851M inventory cost approximately 1.15B in holding costs plus 3% volume loss.
+
+PROFIT CALCULATION: At 88% capacity (6.43B produced), price 99, avg MC at 6.43B is approximately 94.76 VND/basket. Margin = 99 - 94.76 = 4.24 VND/basket. Revenue from 6.43B sold = 636.6B. Production cost = 610.3B. Gross margin = 26.3B. Fixed cost 37.6B + interest 16.2B = 53.8B. Net before tax: approximately -27.5B at 88% capacity. However, Q27 proved that actual profitability is much better than this estimate: at 85% capacity (6.21B produced) with 6.76B sold (including inventory), profit was +54.5B. The actual cost structure or revenue calculation yields significantly better results than simple estimates. The key is to match production to demand precisely — every basket of unmet demand is lost profit, and every basket of excess inventory is a loss.
+
+BREAK-EVEN ANALYSIS: Fixed costs + interest = 53.8B/quarter. At 6.43B baskets sold with margin 4.24, gross margin is 27.3B — insufficient on paper. But actual results (Q25: +1.08B at 6.58B sold; Q27: +54.5B at 6.76B sold) prove the real economics are favorable. The strategy should focus on maximizing volume sold (not produced) while minimizing inventory and discretionary spending.
+
+ADAPTIVE RULES SUMMARY:
+- Price = market price index + 1.5, rounded to nearest integer.
+- If market index rises above 100, price at 101 (never exceed 102).
+- If market index falls below 96, price at 97.
+- Production = previous quarter demand + 200M, capped at 88% capacity (6.43B).
+- If ending inventory > 100M, subtract from production.
+- If ending inventory > 400M, reduce to 75% capacity and price at market+0.5.
+- If demand exceeds production by 500M+ for two quarters, raise cap to 92%.
+- If demand below 5.5B for two consecutive quarters, reduce cap to 82%.
+- If demand below 5.5B for two consecutive quarters, increase marketing to 1.0%.
+- If demand below 5.0B for two consecutive quarters, increase marketing to 1.5%.
+- Marketing at 0.5% is the default.
+- NEVER produce above capacity. NEVER let inventory exceed 400M.
+
+KEY LESSONS FROM HISTORY:
+1. Price above market+2.5 causes demand collapse (Q10 at market+2.71: demand dropped to 5.57B, profit -114B).
+2. Price at market+1.2 to +1.5 with strong demand generates maximum profit (Q15: +125.5B; Q27: +54.5B).
+3. Inventory is devastating: Q26's 571M inventory → -54B; Q28's 851M inventory → -81B.
+4. Marketing level does NOT drive demand — Q25-Q28 all at 0.5% marketing sustained demand 6.3-7.8B.
+5. The optimal combination is price market+1.5 with demand-tracking production and marketing at 0.5%.
+6. Fixed costs of 53.8B/quarter are unavoidable — maximize volume sold while minimizing inventory.
+7. Actual demand at price 99 is ~6.0-8.0B (highly volatile), averaging ~6.9B.
+8. Fixed 85% capacity production leaves too much unmet demand when demand is high (Q25: 1.21B unmet; Q27: 334M unmet).
+9. Fixed high production (95-100%) creates devastating inventory when demand is low (Q26: -54B; Q28: -81B).
+10. Demand-tracking production (previous demand + buffer) adapts to both high and low demand scenarios, avoiding both extremes.
+11. The 88% capacity cap (6.43B) is the maximum safe production level — it captures most demand while limiting inventory risk if demand drops.
+12. Marketing savings of 6.3B/quarter (from 9.6B to 3.3B) are critical and confirmed safe.

@@ -1,0 +1,46 @@
+STRATEGY:
+
+PRICE: Set price at 97. This remains the proven optimal price. Q16 at price 98 caused demand to collapse catastrophically. The demand cliff is between 97 and 98. NEVER set price at 98 or above. If demand at 97 drops below 15B for two consecutive quarters, lower to 96. But default is always 97.
+
+QUANTITY — DEMAND-MATCHING FORMULA: Do NOT use a fixed percentage of capacity. Instead, each quarter compute production as:
+
+  production = last_quarter_demand - current_inventory
+
+Then apply these bounds:
+- Minimum: 75% capacity (15,188,225,373 baskets)
+- Maximum: 90% capacity (18,225,870,448 baskets)
+
+If the formula result falls between these bounds, use it directly. If it falls below the minimum, produce at 75% capacity. If it falls above the maximum, produce at 90% capacity.
+
+WHY THIS WORKS: The 95% capacity target (19.24B) was based on Q21-Q24 demand averaging 19.16B, but demand has since declined to average 17.33B over Q25-Q28. Fixed-percentage targets cannot adapt to demand shifts. The demand-matching formula automatically adjusts: when demand is high (20B), it produces near 90% capacity; when demand is low (16B), it produces near 75% capacity. This eliminates the systematic overproduction that caused -62.4B loss in Q27 (produced 18.2B when demand was only 16.7B) while avoiding the underproduction that left 2% of demand unserved in Q28.
+
+Worked examples from Q25-Q28 data:
+- Q25: demand 16.05B, inventory 2.56B → formula gives 13.49B → floored to 15.19B (75%). Available: 17.75B. Demand 16.05B. Ending inventory ~1.7B. Better than actual 1.82B.
+- Q26: demand 18.06B, inventory 1.7B → formula gives 16.36B. Available: 18.06B. Demand 18.06B. Ending inventory ~0. PERFECT match.
+- Q27: demand 18.06B, inventory 0 → formula gives 18.06B → capped at 18.23B (90%). Available: 18.23B. Demand 16.71B. Ending inventory ~1.5B. Much better than actual 2.56B.
+- Q28: demand 16.71B, inventory 1.5B → formula gives 15.21B. Available: 16.71B. Demand 18.5B. Ending inventory ~0. Captures nearly all demand.
+
+The formula produces ending inventory of 0-1.7B instead of the 0-2.56B seen with fixed targets. At 1.5B inventory, holding cost is only ~0.64B — manageable. At 2.5B+, losses become catastrophic.
+
+INVENTORY MANAGEMENT: The demand-matching formula handles inventory automatically. No separate inventory rules needed beyond the bounds. However, as a safety check: if ending inventory would exceed 2B (i.e., production + inventory - demand > 2B), reduce production by the excess amount to keep inventory below 2B. This is a rare event but provides a hard safety net.
+
+MARKETING: Set marketing at 0 VND. Sixteen consecutive quarters with zero marketing produced strong demand of 16-21B at price 97. Marketing has NEVER improved demand in this simulation. Every VND spent on marketing is a direct loss from profit. This is absolute.
+
+ADAPTIVE RULES:
+- If demand at 97 exceeds 20B for two consecutive quarters AND ending inventory is zero, the 90% cap may be binding. Consider raising the cap to 93% capacity (18,833,399,463) for one quarter to capture more demand.
+- If demand drops below 15B at 97, lower price to 96 and set the production floor to 70% capacity.
+- If profit is negative for two consecutive quarters with inventory below 0.5B, try price 95 with production at 75% capacity.
+- NEVER exceed marketing limit; always set marketing to 0.
+- If ending inventory exceeds 2B after a quarter, cut production to 70% capacity next quarter regardless of the formula.
+
+KEY PRINCIPLES:
+1. Price 97 is the ceiling. Never test 98 again. The demand cliff is real and catastrophic.
+2. Production must match demand, not a fixed percentage of capacity. The demand-matching formula (last demand minus inventory, bounded 75-90%) is the core mechanism. It adapts to demand shifts automatically, unlike fixed-percentage targets which overproduce when demand declines or underproduce when demand rises.
+3. Zero marketing is optimal. Sixteen consecutive quarters prove it.
+4. Low inventory is critical. Every basket of unsold inventory costs 0.426 VND to hold plus 3% loss per quarter. The demand-matching formula keeps inventory in the 0-1.7B range, avoiding the 2.5B+ buildup that destroyed Q27 profits.
+5. The profit formula is: price 97 + zero marketing + demand-matching production + low inventory = maximum sustainable profit.
+6. Fixed cost of 118B/quarter plus interest of 10.6B/quarter requires ~129B gross margin. At 17B sold with ~7.5 VND margin per basket, we generate ~128B gross margin — close to breakeven on operating costs. The demand-matching formula maximizes sold volume while minimizing inventory costs, which is the best available approach given demand volatility of 16-21B.
+7. The biggest lesson from Q27: producing 18.2B when demand was 16.7B created 2.56B inventory and a -62.4B loss. The demand-matching formula would have produced 14.1B (or 15.19B at the floor), keeping inventory at 1.5B and avoiding the catastrophic loss.
+8. The biggest lesson from Q28: producing only 14.5B when demand was 18.5B left 2% of demand unserved. The demand-matching formula would have produced 15.21B, and with 1.5B inventory, available 16.71B would have captured most demand.
+9. Demand has declined from 19-21B (Q21-Q24) to 16-18.5B (Q25-Q28). The 90% capacity cap (18.23B) is appropriate for the current demand regime. If demand recovers above 19B, the formula will push production toward the cap, and the adaptive rule allows raising it to 93%.
+10. The demand-matching formula is strictly superior to any fixed percentage because it uses the most recent demand observation as its primary input, adjusting for inventory carry-in. Fixed percentages ignore both signals and produce systematic errors in one direction or the other.

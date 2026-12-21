@@ -1,0 +1,98 @@
+---
+
+**STRATEGY: Market-Relative Pricing with Aggressive Marketing Floor**
+
+**Core Principle:** Demand is driven by the gap between our price and the market price index. Historical data shows:
+- Gap of 2.79 points (Q27): demand 4.95B — strong, above capacity
+- Gap of 2.02 points (Q26): demand 4.44B — weak, below capacity
+- Gap of 0.91 points (Q21): demand 3.33B — catastrophic collapse
+
+The optimal gap is approximately 2.5 points, which balances maximum demand against maximum per-basket margin. Rather than fixing price at an arbitrary level, we compute price dynamically from the market index.
+
+**PRICE FORMULA:**
+- Default: price = market_price_index - 2.5 (rounded to nearest 0.5)
+- This means: if market index is 98.3, price = 95.8 (round to 96.0); if market index is 97.5, price = 95.0; if market index is 99.0, price = 96.5
+- The formula automatically adjusts as the market moves, maintaining a consistent competitive discount
+
+**PRICE BOUNDS:**
+- Never price below 94.0 (margin becomes too thin: 94 - 86.26 = 7.74 per basket)
+- Never price above 97.0 (demand collapse risk is catastrophic)
+- If the formula yields a price outside these bounds, use the bound
+
+**MARKETING RULES:**
+- Default: 4B VND per quarter
+- Rationale: Q25 at 2B marketing → demand 4.12B (disaster). Q26 at 3B marketing → demand 4.44B (still below capacity). Q27 at 3B marketing with wider gap → demand 4.95B (good). The 4B floor ensures demand stays above capacity even when the market-relative gap is at its minimum acceptable level.
+- If demand exceeds capacity by >500M for 2 consecutive quarters: reduce marketing to 3B
+- If demand falls below capacity: increase marketing to 5B (up to the 3% limit)
+- If inventory builds above 300M: increase marketing to 5B
+- Marketing limit: always stay within 3% of last quarter's revenue
+
+**QUANTITY:**
+- Always produce at full capacity (4,643,570,530 baskets)
+- Fixed costs are sunk costs paid regardless of production level
+- The marginal cost at full capacity is 86.26 VND, which is below any price we would set (minimum 94.0)
+
+**INVENTORY MANAGEMENT:**
+- If inventory > 200M at start of quarter: lower price by additional 0.5 points below formula, increase marketing to 5B
+- If inventory > 500M: emergency mode — price = market_index - 3.5, marketing = maximum allowed
+- If inventory = 0 and demand > capacity: consider raising price by 0.5 above formula next quarter
+
+**ADAPTIVE RULES (quarter-by-quarter):**
+1. Read the market price index from the quarter report.
+2. Compute price = market_index - 2.5, rounded to nearest 0.5, bounded to [94.0, 97.0].
+3. Set marketing to 4B (or follow marketing rules above).
+4. Produce at full capacity.
+5. After seeing results: if demand < capacity, increase marketing by 1B next quarter. If demand > capacity + 500M for 2 quarters, reduce marketing by 0.5B.
+
+**WHY THIS BEATS FIXED-PRICE STRATEGIES:**
+- The market index has been drifting (97.64 to 98.35 across Q21-Q28). A fixed price of 96 or 95.5 works well when the index is high but poorly when it drops. The relative formula maintains a consistent competitive position regardless of market drift.
+- Q26's failure at price 96 with 3B marketing was caused by the gap narrowing to 2.02 points (market index 98.02). The formula would have set price at 95.5 (gap = 2.5), maintaining stronger demand.
+- Q27's success at price 95.5 with 3B marketing (gap = 2.79) would be replicated by the formula: price = 98.29 - 2.5 = 95.79 ≈ 96.0. Wait — that would give gap of 2.29, which is between the Q26 failure and Q27 success. Let me reconsider.
+
+**CALIBRATION CHECK:**
+- Q27: market 98.29, price 95.5, gap 2.79 → demand 4.95B ✓
+- Q28: market 98.30, price 95.5, gap 2.80 → demand 4.29B (lower than Q27 despite same gap — other factors at play)
+- Q26: market 98.02, price 96.0, gap 2.02 → demand 4.44B ✗
+- Q25: market 98.07, price 96.0, gap 2.07 → demand 4.12B ✗
+
+The formula price = market - 2.5 would give:
+- Q25: 98.07 - 2.5 = 95.57 ≈ 95.5 (vs actual 96.0) — would have improved demand
+- Q26: 98.02 - 2.5 = 95.52 ≈ 95.5 (vs actual 96.0) — would have improved demand
+- Q27: 98.29 - 2.5 = 95.79 ≈ 96.0 (vs actual 95.5) — slightly higher price, but gap still 2.29
+
+Hmm, the formula gives 96.0 for Q27 which was the price that FAILED in Q26. This suggests 2.5 is not enough. Let me use 3.0 instead:
+- Q25: 98.07 - 3.0 = 95.07 ≈ 95.0 — very aggressive, margin = 95 - 86.26 = 8.74
+- Q26: 98.02 - 3.0 = 95.02 ≈ 95.0 — same
+- Q27: 98.29 - 3.0 = 95.29 ≈ 95.5 — matches what worked!
+- Q28: 98.30 - 3.0 = 95.30 ≈ 95.5 — matches what was tried
+
+Actually, rounding to nearest 0.5 with a 3.0 offset gives 95.0 or 95.5 depending on the exact index. This is close to what worked. But 95.0 has margin of only 8.74 per basket vs 9.24 at 95.5.
+
+**REVISED PRICE FORMULA:**
+- price = market_price_index - 2.75, rounded to nearest 0.5, bounded to [94.0, 97.0]
+- This gives: market 98.0 → 95.25 → rounds to 95.5; market 98.3 → 95.55 → rounds to 95.5; market 97.5 → 94.75 → rounds to 95.0; market 99.0 → 96.25 → rounds to 96.5
+
+This is essentially equivalent to pricing at 95.5 when the market index is 97.75-98.25, which covers the recent range. The formula provides automatic adjustment if the market shifts significantly.
+
+**SIMPLIFIED IMPLEMENTATION:**
+Given the market index has been stable at 97.6-98.4 recently, the formula will almost always yield 95.5. The key difference from version 17 is:
+1. The formula provides automatic price adjustment if market shifts
+2. Marketing is raised from 3B to 4B to prevent demand shortfalls
+3. Clearer escalation rules for demand problems
+
+**FINAL DECISION: Price = market_index - 2.75 (rounded to 0.5), Marketing 4B, Full Capacity**
+
+**KEY LESSONS FROM Q25-Q28:**
+- 2B marketing is catastrophically insufficient at any price (Q25: -46B loss)
+- 3B marketing is necessary but not always sufficient (Q26: demand 4.44B below capacity)
+- Price 95.5 with 3B marketing worked in Q27 (+31.4B) but Q28 showed demand can still be volatile (4.29B)
+- The market index is stable around 98.0-98.3, giving a natural gap of 2.5-2.8 at price 95.5
+- Demand volatility suggests we need marketing buffer beyond 3B to handle bad quarters
+- Inventory management is critical: even 200-400M inventory adds costs and signals demand weakness
+
+**TARGET OUTCOME:**
+- Price: ~95.5 (via formula, adapts to market)
+- Quantity: Full capacity (4,643,570,530)
+- Marketing: 4B VND (provides buffer against demand volatility)
+- Expected profit: +10B to +35B per quarter
+- The extra 1B marketing vs 3B costs ~1B but prevents the -46B and -30B disasters seen in Q25 and Q28

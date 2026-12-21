@@ -1,0 +1,31 @@
+STRATEGY:
+
+**Price:** Set price at 99.00. This remains optimal based on 16 quarters of evidence. At 99, demand ranges 2.58-3.17B with margin ~6.10 VND/basket. Do not raise to 100 (tested in versions 7 and 9, both lost). Do not lower below 98 (tested in version 8, lost). Hold at 99 unless ALL major competitors are below 98, in which case match at 97.
+
+**Quantity:** Produce 3,050,000,000 baskets per quarter (approximately 98% of capacity). Rationale: In Q16, demand was 3.17B but we only produced 2.8B, leaving 200M+ baskets of unmet demand worth ~1.2B in lost margin. In Q14, demand was 2.95B and we produced 2.55B, again leaving significant unmet demand. The cost of producing at 3.05B is MC ≈ 93.31 VND/basket, giving margin of ~5.69 VND at price 99. Even if demand is only 2.8B, the excess 250M in inventory costs only ~110M holding + ~220M loss = ~330M, far less than the 1.2B lost margin from underproduction.
+
+**Demand-responsive production rule:**
+- If previous quarter demand exceeded production by more than 100M: increase production by 150M (capped at 3,100,000,000).
+- If previous quarter demand was within 100M of production: hold production steady.
+- If previous quarter demand was below production by more than 200M AND inventory is above 100M: reduce production to 2,700,000,000.
+- If previous quarter demand was below production by more than 200M AND inventory is below 100M: reduce production to 2,800,000,000.
+- Never produce below 2,500,000,000 unless demand drops below 2.3B for two consecutive quarters.
+
+**Marketing:** Spend 500,000,000 VND per quarter. This is confirmed optimal across 16 quarters. Marketing spend above 1B has consistently shown negative ROI. Do not exceed 750M under any circumstances.
+
+**Key Principles:**
+1. Underproduction is now the bigger risk than overproduction. At 98% capacity (3.05B), even if demand dips to 2.7B, inventory holding + loss costs only ~300-400M. But if demand is 3.1B and we produce only 2.8B, we lose ~1.8B in margin. The asymmetry favors higher production.
+2. Inventory is expensive but not catastrophic at moderate levels. 250M baskets × 0.442 = 110M holding + 3% loss = 7.5M × 99 = 743M. Total ~850M. This is acceptable if it prevents 1B+ in lost sales.
+3. Fixed cost + interest = ~21.4B per quarter. At 3.05B production with ~5.69 VND margin on ~2.9B sold = ~16.5B gross margin. This is tight but the upside from capturing high-demand quarters (like Q14's 41.9B and Q16's 28.7B) outweighs the downside from moderate inventory.
+4. Marketing has negative ROI at high levels. Keep at 500M. Do NOT follow competitors into marketing wars.
+5. Price at 99 is optimal. Versions 7, 8, and 9 all tested alternatives and lost. The demand curve at 99 is well-understood: 2.5-3.2B range.
+6. The production target should be set so that expected sales (demand + inventory drawdown) are maximized while keeping ending inventory below 200M.
+
+**Quarterly Decision Process:**
+- Look at previous quarter's demand, sales, and ending inventory.
+- If ending inventory = 0 and demand > production: produce min(demand + 50M, 3,100,000,000).
+- If ending inventory = 0 and demand ≤ production: produce demand - 50M (but never below 2,700,000,000).
+- If ending inventory > 0 and demand < production: produce demand - inventory + 100M (to slowly clear inventory while maintaining some buffer).
+- If ending inventory > 200M: cut production to 2,600,000,000 regardless of demand.
+- Set marketing = 500,000,000 always.
+- Set price = 99 always (unless all competitors below 98, then 97).

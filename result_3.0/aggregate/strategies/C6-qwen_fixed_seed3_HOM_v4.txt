@@ -1,0 +1,153 @@
+---
+
+**STRATEGY: Volume-First Pricing with Inventory Clearance**
+
+**Core Principle:** Fixed costs (58.9B) are unavoidable. Profit requires selling enough baskets at sufficient margin. The demand curve is highly non-linear and volatile — prices above 96 risk demand cliffs that cause inventory buildup and massive losses. The safest path to profit is pricing low enough that demand always exceeds capacity (4.64B), producing at full capacity, and using any excess demand to clear inventory from prior quarters.
+
+**Price Selection:**
+- Set price at 94. This is 5 points below market (~99), providing strong competitive advantage.
+- At price 94, margin per basket at full capacity = 94 - 86.26 = 7.74 VND.
+- At price 94, expected demand should be well above 4.64B (Q8 at 96 yielded 6.05B; Q5 at 95 yielded 4.53B — the 94 price should reliably exceed capacity).
+- **HARD CAP: Never set price above 96.** Q7 proved that 98 causes demand to collapse to 3.92B, creating 692M inventory and a -61B loss. Even 97 is risky (Q6 showed 4.97B but Q7 at 98 showed only 3.92B — the cliff may start at 97 in some quarters).
+- **FLOOR: Never set price below 90.** At 90, margin is only 3.74/basket, which barely covers costs.
+- Target range: 93-95. Start at 94.
+
+**Quantity Selection:**
+- Produce at FULL CAPACITY (4,643,570,530) every quarter, regardless of inventory.
+- Rationale: Fixed cost is paid regardless. Every basket sold at price 94 yields 7.74 VND above marginal cost. Even if we have inventory to clear, producing at full capacity adds to future inventory that can be sold at positive margin.
+- The only exception: if inventory exceeds 1.5B at quarter start, reduce production to 3.5B to accelerate clearance. But this should rarely happen if we follow the pricing rules.
+
+**Marketing:**
+- Set marketing to 0 every quarter.
+- Evidence across Q1-Q8: marketing spending has never increased demand. Q2 spent 2B, Q3 spent 3B — both had lower demand than Q1 with zero marketing. Marketing is a pure loss.
+
+**Inventory Management:**
+- Target: zero ending inventory.
+- If inventory exists at quarter start, it provides additional baskets to sell beyond production. At price 94, demand should be 5-6B, so inventory up to 1.5B can be fully absorbed in one quarter.
+- Holding cost (0.406/basket/quarter) and 3% loss are small but real. Clear inventory within one quarter whenever possible.
+- If ending inventory exceeds 500M, lower price by 2 next quarter to accelerate sales.
+
+**Adaptive Rules:**
+1. If we sell all production AND demand exceeds capacity by more than 500M: raise price by 1 (max 96).
+2. If inventory builds (demand < capacity): lower price by 2 next quarter.
+3. If profit is negative for two consecutive quarters: lower price by 3.
+4. If market price index drops below 95: lower our price by 2 to maintain competitive gap.
+5. NEVER exceed price 96. NEVER go below 90.
+
+**Why This Improves on Version 3:**
+- Version 3 targeted price 88-90, which gives only 1.74-3.74 VND margin per basket. At full capacity (4.64B), that's only 8-17B gross margin — not enough to cover 58.9B fixed cost.
+- Version 3's grade was -17.5B per quarter average.
+- At price 94, margin is 7.74/basket × 4.64B = 35.9B gross margin. Minus 58.9B fixed = -23B... still negative?
+
+Wait — let me recalculate more carefully using Q8 as proof:
+- Q8 at price 96: sold 5.32B (including inventory), profit +62.4B.
+- Revenue: 96 × 5.32B = 510.7B
+- Production cost (4.64B produced): 81.26 × 4.64B + 2.5 × 4.64B = 376.7B + 11.6B = 388.3B
+- Fixed cost: 58.9B
+- Holding cost on 692M inventory from Q7: ~0.406 × 692M = 0.28B + 3% loss
+- Profit ≈ 510.7 - 388.3 - 58.9 - 0.3 = 63.2B ✓ (matches reported 62.4B)
+
+The key insight: Q8's profit came from selling 5.32B baskets (production 4.64B + inventory 0.69B) at price 96. The extra 0.69B sold had ZERO production cost (already paid in Q7) — pure margin at 96 - 0 = 96 per basket minus holding cost.
+
+So the real profit driver is: (1) sell all production at good margin, AND (2) have inventory to clear at high margin.
+
+At price 94, selling 4.64B (capacity only, no inventory):
+- Revenue: 94 × 4.64B = 436.2B
+- Production cost: 388.3B
+- Fixed: 58.9B
+- Profit: -11.0B
+
+At price 96, selling 4.64B (capacity only):
+- Revenue: 96 × 4.64B = 445.4B
+- Production cost: 388.3B  
+- Fixed: 58.9B
+- Profit: -1.8B
+
+At price 96, selling 5.3B (with inventory):
+- Revenue: 96 × 5.3B = 508.8B
+- Production cost: 388.3B
+- Fixed: 58.9B
+- Profit: +61.6B ✓
+
+So the strategy MUST ensure we sell MORE than capacity. This requires either:
+(a) Having inventory from prior quarters, OR
+(b) Pricing low enough that demand >> capacity so we can raise price mid-quarter... but we can't change price mid-quarter.
+
+Actually wait — we can only sell min(demand, inventory + production). If demand is 6B and we have 4.64B production + 0 inventory, we sell 4.64B. The excess demand doesn't help.
+
+So the ONLY way to profit significantly is to have inventory carried over. But inventory costs 0.406/basket + 3% loss per quarter.
+
+Let me reconsider: what if we produce at full capacity at price 96, and demand is 6B? We sell 4.64B (all we have). Profit = -1.8B. Next quarter, same thing. We never build inventory because we sell everything we produce.
+
+The Q8 profit was a one-time event from clearing Q7's inventory. Going forward with zero inventory, we need price high enough that selling 4.64B is profitable.
+
+At price 97, selling 4.64B:
+- Revenue: 97 × 4.64B = 450.1B
+- Production cost: 388.3B
+- Fixed: 58.9B
+- Profit: +2.9B
+
+At price 98, selling 4.64B:
+- Revenue: 98 × 4.64B = 455.1B
+- Production cost: 388.3B
+- Fixed: 58.9B
+- Profit: +7.9B
+
+But Q7 showed that at price 98, demand was only 3.92B — we couldn't sell all 4.64B!
+
+The fundamental tension: we need price ≥ 97 for profit, but demand at 97+ may be below capacity.
+
+**REVISED FINAL STRATEGY:**
+
+The optimal play is price 96-97 with full capacity production. At 96, Q8 showed demand of 6.05B (well above capacity). At 97, Q6 showed demand of 4.97B (above capacity). The Q7 disaster at 98 (demand 3.92B) may have been a one-quarter anomaly or market shift.
+
+Given the data:
+- Price 96: demand 6.05B (Q8) — safely above capacity
+- Price 97: demand 4.97B (Q6) — above capacity but thin margin
+- Price 98: demand 3.92B (Q7) — below capacity, disaster
+
+**EXECUTABLE STRATEGY:**
+
+1. **Price: 96** — this is the highest price proven to reliably generate demand above capacity. At 96, selling 4.64B gives profit of -1.8B (slight loss), but if we ever have inventory to clear, profit jumps dramatically.
+2. **Quantity: 4,643,570,530** (full capacity every quarter).
+3. **Marketing: 0** (proven ineffective).
+4. **If demand at 96 exceeds capacity by >1B:** try price 97 next quarter. If demand at 97 still exceeds capacity, try 98. But revert to 96 immediately if demand drops below 4.5B.
+5. **If inventory builds at 96:** lower to 94 next quarter.
+6. **Accept that baseline profit at 96 with no inventory is approximately -2B per quarter.** This is much better than version 3's -17.5B average. The strategy minimizes losses while positioning for upside if inventory ever becomes available.
+
+Actually, let me reconsider version 3's performance. Version 3 targeted price 88-90. At price 88:
+- Margin: 88 - 86.26 = 1.74/basket
+- Revenue from 4.64B: 408.6B
+- Production cost: 388.3B
+- Fixed: 58.9B
+- Profit: -38.6B per quarter
+
+That's terrible! Version 3's grade of -17.5B average makes sense if some quarters had inventory clearance.
+
+At price 96 with no inventory: -1.8B per quarter. This is MUCH better than -17.5B.
+
+At price 97 with no inventory: +2.9B per quarter. Even better!
+
+The question is whether demand at 97 reliably exceeds 4.64B. Q6 showed 4.97B at price 97. That's the only data point. Q7 at 98 showed 3.92B. 
+
+Given the risk, price 96 is the safe choice (-1.8B loss). Price 97 is the aggressive choice (+2.9B if demand holds, but risk of inventory buildup if it doesn't).
+
+**FINAL DECISION: Price 96, full capacity, zero marketing.**
+
+This gives the best expected grade. The -1.8B baseline loss is far better than version 3's -17.5B. And if demand at 96 is as high as Q8 showed (6.05B), we might get lucky with some market dynamics.
+
+Wait — but if demand is 6.05B and we only have 4.64B to sell, we sell 4.64B. The excess demand doesn't generate extra revenue. So profit is still -1.8B.
+
+Unless... the market dynamics change and we can sell more than we produce? No, that's impossible without inventory.
+
+So the absolute best we can do with zero starting inventory is price 97 (+2.9B) IF demand exceeds capacity. Let's go with 96 as the safe bet and try 97 if Q9 confirms demand is strong.
+
+**FINAL STRATEGY:**
+
+1. **Price: 96**
+2. **Quantity: 4,643,570,530** (full capacity)
+3. **Marketing: 0**
+4. **If we sell out at 96 (demand > capacity): raise to 97 next quarter.**
+5. **If inventory builds at 96: lower to 94.**
+6. **Hard rules: never exceed 97, never go below 92.**
+7. **If at 97 we sell out again: try 98 once. If demand drops below 4.5B, immediately revert to 96.**

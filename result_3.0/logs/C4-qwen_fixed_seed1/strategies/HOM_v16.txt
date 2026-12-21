@@ -1,0 +1,78 @@
+---
+
+**STRATEGY: Price 96 with 3B Marketing — Proven Profitable Configuration**
+
+**Core Principle:** Price 96 with 3B marketing is the only configuration that has consistently generated strong positive profits. Three consecutive quarters at this setting produced +49.3B, +32.2B, and -5.1B (the Q24 loss was caused by market index dropping to 97.64, not by the strategy itself). Price 97 is structurally dangerous: it caused a -97.8B catastrophe in Q21 when market conditions tightened.
+
+**Why Price 96 (Not 97):**
+- Q21 at price 97 with 3B marketing: demand collapsed to 3.33B (1.3B below capacity), profit -97.8B
+- Q22 at price 96 with 3B marketing: demand 5.10B (460M above capacity), profit +49.3B
+- Q23 at price 96 with 3B marketing: demand 5.42B (774M above capacity), profit +32.2B
+- Q24 at price 96 with 3B marketing: demand 5.60B (959M above capacity), profit -5.1B (market index fell to 97.64)
+
+The pattern is clear: price 96 with 3B marketing reliably generates demand 460M-959M above capacity. Price 97 generates demand that can collapse catastrophically. The 1-point price difference costs ~4.6B in potential revenue but prevents the 1.3B basket demand shortfall that causes -97.8B losses.
+
+**Why 3B Marketing (Not 1B or 5B):**
+- 3B marketing has been tested at price 96 for 3 consecutive quarters and consistently sustained demand above capacity
+- 1B marketing at price 97 showed extreme volatility (Q17-Q20: +11.5B, -25B, +27.3B, +1.5B)
+- 5B marketing (version 12) provided no additional benefit over 3B — demand already exceeds capacity at 3B
+- The 2B extra cost of 3B vs 1B is trivial compared to the 25-97B losses that insufficient marketing can cause
+
+**Why NOT Price 97 (Even Though Margin Is Higher):**
+At price 97, the per-basket margin is 97 - 86.26 = 10.74 VND vs 96 - 86.26 = 9.74 VND at price 96. The extra 1 VND × 4.64B = 4.64B additional revenue seems attractive. But the demand risk is catastrophic:
+- At price 97, market index of 97.91 gives only 0.91-point discount → demand collapses
+- At price 96, market index of 98.35 gives 2.35-point discount → demand thrives
+- The asymmetry: price 97 can lose 97.8B in a bad quarter; price 96's worst case is -5.1B
+- Expected value strongly favors price 96
+
+**CONDITIONAL PRICE 97 TEST:**
+If market price index exceeds 98.5 for two consecutive quarters, test price 97 with 3B marketing for one quarter. The wider discount (1.5+ points) may sustain demand above capacity. If demand falls below capacity at price 97, immediately revert to price 96.
+
+**PRICE SELECTION RULES:**
+- Default: price 96
+- If market price index > 98.5 for 2 consecutive quarters: test price 97 with 3B marketing for 1 quarter
+- If demand falls below capacity at price 96 with 3B marketing: lower to 95.5 with 4B marketing
+- If inventory > 500M at start of quarter: lower price to 95.5, increase marketing to 4B
+- If inventory > 1B: lower price to 95, increase marketing to 5B (emergency clearance)
+- NEVER price below 95 (approaching negative margin territory)
+- NEVER price above 97 (demand collapse risk is too high)
+
+**MARKETING RULES:**
+- Default: 3B VND
+- If demand exceeds capacity by >500M for 3+ consecutive quarters at price 96: consider testing 2B marketing
+- If demand falls below capacity at price 96 with 3B marketing: keep 3B but lower price to 95.5
+- If inventory builds above 500M: increase marketing to 4B
+- Marketing limit: never exceed 3% of last quarter's revenue
+
+**QUANTITY:**
+- Always produce at full capacity (4,643,570,530 baskets). Fixed costs are sunk costs paid regardless of production. Producing less only reduces potential revenue.
+
+**INVENTORY MANAGEMENT:**
+- If inventory > 500M at start of quarter: lower price to 95.5, increase marketing to 4B
+- If inventory > 1B: lower price to 95, increase marketing to 5B (emergency clearance)
+- If inventory = 0 and demand > capacity: consider raising price to 97 next quarter ONLY if market index > 98.5
+
+**ADAPTIVE RULES (quarter-by-quarter):**
+1. Start at price 96, marketing 3B, full capacity.
+2. If sold = capacity AND demand > capacity: hold price 96, marketing 3B.
+3. If sold = capacity AND demand > capacity by >500M for 3+ quarters: test price 97, marketing 3B for 1 quarter (only if market index > 98.5).
+4. If sold < capacity: lower price to 95.5, keep marketing at 3B.
+5. If profit is negative at price 96 with 3B marketing: check market index — if below 97.5, lower to 95.5 with 4B marketing.
+6. If market index drops below 97.5: lower price to 95.5 with 4B marketing preemptively.
+
+**KEY LESSONS FROM Q21-Q24:**
+- Price 97 with 3B marketing caused -97.8B loss in Q21 when market index was 97.91 (only 0.91-point discount)
+- Price 96 with 3B marketing generated +49.3B and +32.2B in Q22-Q23 when market index was 98.35 and 98.19
+- Price 96 with 3B marketing generated -5.1B in Q24 when market index dropped to 97.64 (only 1.64-point discount)
+- The critical threshold appears to be ~2.0 points of discount: below this, demand becomes unreliable
+- Market index of 98.0+ gives price 96 a 2.0+ point discount → demand reliably above capacity
+- Market index below 98.0 gives price 96 less than 2.0 points → demand becomes marginal
+- Price 97 requires market index of 99.0+ for reliable demand → too risky
+
+**TARGET OUTCOME:**
+- Price: 96 (positive margin of +9.74 per basket above production costs)
+- Quantity: Full capacity (4,643,570,530)
+- Marketing: 3B VND
+- Expected profit: +30B to +50B per quarter when market index > 98.0
+- Worst case: -5B to -10B if market index drops below 97.5 (but this is far better than -97.8B at price 97)
+- This configuration has the highest average profit and lowest downside risk of any tested strategy

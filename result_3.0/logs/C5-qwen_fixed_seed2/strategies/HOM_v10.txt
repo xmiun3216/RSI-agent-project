@@ -1,0 +1,21 @@
+STRATEGY:
+
+PRICE: Set price at 95. This remains the optimal price point. Do not raise to 96 — the demand cliff between 95 and 96 is too severe (Q6 showed demand collapses). Do not lower below 95 — we're typically capacity-constrained at 95, so lower prices only sacrifice margin on baskets we'd sell anyway.
+
+QUANTITY: Produce at full capacity (100% of K) every quarter. Demand at price 95 frequently exceeds capacity, and even in soft quarters the loss from producing slightly more than demand is far smaller than the loss from underproducing during high-demand quarters.
+
+MARKETING: Use a demand-responsive rule based on the previous quarter's demand relative to capacity:
+- If previous quarter demand exceeded capacity (demand > K): spend 0 VND on marketing. Demand is strong and will sell all baskets regardless.
+- If previous quarter demand was below capacity (demand < K): spend 2% of the marketing cap. This provides a modest demand boost to help clear inventory and avoid the compounding losses seen in Q16 where unsold inventory accumulated.
+- Rationale: Q13 proved zero marketing works brilliantly when demand exceeds capacity (6.04B demand, sold out, +45B profit). But Q16 showed that when demand drops below capacity (4.27B vs 4.64B capacity), zero marketing allows inventory to build (258M baskets) and losses to deepen (-31B). A small marketing spend (2% of cap, roughly 2-3B VND) in soft quarters may help pull demand back above capacity, turning a -31B quarter into a -7B or better quarter. The cost of 2-3B in marketing is far outweighed by the benefit of selling 300M+ more baskets at ~14 VND margin per basket (4-5B additional profit) plus avoiding inventory holding costs and losses.
+
+INVENTORY MANAGEMENT: With demand exceeding capacity at 95 in most quarters, inventory should remain at or near zero. If inventory builds unexpectedly (demand drops below capacity), the demand-responsive marketing rule will activate to help clear it. Do NOT cut production below capacity — the fixed costs are paid regardless, and underproduction during a cyclical upswing is far more costly than slight overproduction during a downswing.
+
+MONITORING RULES:
+- If demand at 95 falls below 4.0B for two consecutive quarters, the market has structurally contracted. In that case, try 94 with moderate marketing (3% of cap) to defend volume.
+- If competitors (especially BCC, QNC) drop below 93, consider matching at 94 rather than engaging in a race to the bottom.
+- Never price above 95. The demand cliff between 95 and 96 is too severe.
+- Never price below 93. We are capacity-constrained at 95 in most quarters; going lower only destroys margin.
+- Track whether the demand-responsive marketing actually helps in soft quarters. If marketing at 2% cap fails to lift demand above capacity in two consecutive soft quarters, reduce to 1% of cap (acknowledging that marketing may simply not work in this market).
+
+KEY PRINCIPLE: We are capacity-constrained at price 95 in most quarters. The optimal strategy is to maximize margin per basket (by keeping price at 95) and minimize costs (by using zero marketing when demand exceeds capacity). However, in soft quarters where demand dips below capacity, a small marketing investment is worth the cost because the marginal revenue from selling additional baskets exceeds the marketing spend. The asymmetry is clear: zero marketing saves 2-3B in a strong quarter (where it makes no difference) but can cost 10-20B in a weak quarter (where inventory builds and losses compound). The demand-responsive rule captures the best of both worlds.

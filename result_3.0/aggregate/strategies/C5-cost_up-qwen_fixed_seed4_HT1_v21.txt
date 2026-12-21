@@ -1,0 +1,81 @@
+---
+
+**STRATEGY: Market-Relative Pricing with Demand-Matched Production**
+
+**Core Principle:** The market has softened. Market price index dropped from 99.81 (Q25) to 97.67-97.81 (Q26-Q28). Pricing above market average destroys demand. Q28 proved that 97.5 — below market average — generates demand (19.83B) that nearly fills capacity, yielding 240B profit. The strategy must track the market price index and price slightly below it, while producing only what demand can absorb.
+
+**Price: Market Index minus 0.3**
+- Each quarter, observe the market price index from the previous quarter's report.
+- Set price = market price index - 0.3, rounded to nearest 0.25.
+- Floor: never go below 96.0.
+- Ceiling: never exceed 99.0.
+- Rationale: Pricing 0.3 below market average ensures we are competitive without being the cheapest. Q28 at 97.5 (market 97.81, so -0.31) generated 19.83B demand and 240B profit — the best quarter in this cycle. Q25 at 99.0 (market 99.81, so -0.81) generated only 17.7B demand and -93B loss. The sweet spot is being slightly below market, not far below or above.
+- If market index is 97.5: price at 97.25.
+- If market index is 98.0: price at 97.75.
+- If market index is 99.0: price at 98.75.
+- If market index is 100.0: price at 99.0 (capped).
+
+**Quantity: Demand-Matched Production**
+- **Default: produce 18.0B baskets per quarter.**
+- Q28 demand at 97.5 was 19.83B. Producing 18B leaves a small buffer for inventory carryover while avoiding the massive inventory buildup that plagued Q25-Q27.
+- **Adjustments:**
+  - If inventory > 0.5B at quarter start: reduce production by 1.0B below target.
+  - If inventory > 1.5B at quarter start: reduce production by 2.0B below target.
+  - If inventory = 0 at quarter start AND demand last quarter exceeded 19B: increase production to 19.0B.
+  - If total market sales < 86B: reduce production to 16B.
+  - If total market sales < 84B: reduce production to 14B.
+- **Never produce above 19.0B.** The marginal cost at 19B is ~89.9 VND/basket. At price 97.5, margin is only 7.6 VND/basket. Overproduction at high volume destroys profit through inventory costs.
+- **Never produce below 15B** unless market sales drop below 82B.
+
+**Marketing: 15B VND per quarter**
+- Reduce from 25B to 15B. Justification:
+  - Q28 at 97.5 with 25B marketing generated 19.83B demand — nearly capacity. The market is filling our product without heavy marketing.
+  - Competitors spend minimal marketing (BCC 8B, QNC 1B, others 0). We don't need to outspend them.
+  - At 15B marketing, we save 10B/quarter vs current 25B. Over 4 quarters that's 40B saved.
+  - If demand drops below 17B at market-relative price for two consecutive quarters, increase to 20B.
+- Marketing limit check: 3% of last quarter's revenue. At 97.5 × 18B = 1755B revenue, limit is 52.6B. 15B is well within bounds.
+
+**Inventory Management:**
+- Target: zero inventory at all times.
+- Current inventory entering Q29: ~0.17B (from Q28). This is negligible — sell through naturally.
+- Each basket held costs 0.426 VND/quarter + 3% loss. At 18B production with 19.8B demand, inventory should be zero.
+- If inventory appears (>0.5B), reduce next quarter's production by 1.5B.
+- Never let inventory exceed 1.0B.
+
+**Monitoring and Adjustments:**
+- Track market price index each quarter:
+  - If market index rises above 99.0: price caps at 99.0, consider increasing production to 19B.
+  - If market index drops below 96.0: price floors at 96.0, reduce production to 16B.
+- Track demand each quarter:
+  - If demand > 19B: production at 18B is safe, consider raising to 19B next quarter.
+  - If demand 17-19B: production at 18B is appropriate.
+  - If demand < 17B for two consecutive quarters: reduce price by 0.5 below market-relative formula.
+  - If demand < 15B: reduce production to 15B and price to 96.0.
+- Track total market sales:
+  - Above 89B: healthy market, maintain strategy.
+  - 86-89B: normal, maintain strategy.
+  - Below 86B: reduce production to 16B.
+  - Below 84B: reduce production to 14B.
+- Track competitor pricing:
+  - If BCC and QNC both drop below 97: market is softening, ensure our price stays below 97.0.
+  - If all competitors rise above 100: market is strong, price can go to 99.0.
+
+**Profit Target:**
+- At 97.5 with 18B sold: revenue 1755B, production cost ~1580B (18B × 87.8 avg), fixed 118B, marketing 15B = profit ~42B before interest/tax.
+- With inventory carryover from Q28 (0.17B sold at 97.5): additional ~16.5B revenue, minimal cost.
+- Compared to version 17 (99.0, 20.25B production, 25B marketing): avoids the -93B disaster of Q25 and the inventory losses of Q25-Q27.
+- Net expected improvement: consistent 40-80B profit per quarter vs volatile -93B to +240B swings.
+
+**Why this approach works:**
+- Q28 proved that pricing below market average (97.5 vs market 97.81) generates strong demand (19.83B) and high profit (240B).
+- The market-relative rule adapts to changing conditions automatically — no need to guess the "right" fixed price.
+- Reducing production to 18B matches actual demand patterns (17-20B range) and eliminates the inventory buildup that cost billions in Q25-Q27.
+- Cutting marketing to 15B saves 40B over 4 quarters with no expected demand loss, since demand is driven by price positioning relative to market, not marketing spend.
+- The strategy is self-correcting: if demand drops, production drops; if market softens, price drops.
+
+**Risk management:**
+- If demand at market-relative price drops below 16B: reduce production to 15B immediately.
+- If market sales drop below 84B: reduce production to 14B and price to 96.0.
+- Maximum downside: if demand drops to 15B at 97.5, we produce 18B, sell 15B, hold 3B inventory. Loss is ~3B × 0.426 + 3B × 3% × 97.5 = ~1.3B + 8.8B = ~10B. Mitigated by production guard.
+- Maximum upside: if demand stays at 19B+, we earn 40-80B per quarter consistently.
+- The production cap at 19B prevents the catastrophic overproduction that caused -93B in Q25.

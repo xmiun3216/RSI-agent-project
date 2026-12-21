@@ -1,0 +1,182 @@
+---
+
+**Price: 95**
+
+The current strategy at price 96-97 has been leaving significant market share on the table. In Q22, demand at 96 was 24.1B — we could only serve 20.25B (84% of demand). In Q24, demand was 22.2B — we served 22.1B. We are consistently capacity-constrained at price 96.
+
+At price 95, we gain a 6-point advantage over the average competitor (96-100 range) instead of just 1-2 points. This should push demand well above 24B, ensuring we sell our full 20.25B capacity every quarter with zero inventory risk.
+
+The margin calculation:
+- At price 96: margin = 96 - 90.23 = 5.77 VND/basket × 20.25B = 116.8B gross margin
+- At price 95: margin = 95 - 90.23 = 4.77 VND/basket × 20.25B = 96.6B gross margin
+
+The 20B gross margin reduction from lower price is more than offset by:
+1. Eliminating inventory costs (0.426 VND/basket × potential 1-2B inventory = 0.4-0.9B saved)
+2. Eliminating 3% inventory loss (3% × 1.5B × 96 = 4.3B saved in low-demand quarters)
+3. Reducing marketing from 35B to 30B (5B saved per quarter)
+4. Greater demand certainty means we never leave baskets unsold due to demand collapse
+
+**Marketing: 30,000,000,000 VND (30B)**
+
+Version 13 tested 30B marketing at price 96 and beat version 8 by 5.75B per quarter. Version 14 tested 25B at price 96 and beat version 8 by 10B per quarter. Both proved that 30B marketing is sufficient to sustain demand above capacity at price 96.
+
+At price 95, we have an even stronger competitive position (6 points below market average vs 1-2 points at 96). This means 30B marketing should be MORE than sufficient — the price advantage does the heavy lifting, not marketing spend.
+
+The 5B savings from cutting marketing from 35B to 30B directly adds to profit. Even if demand at 95/30B is only 22B (still well above capacity), we sell all 20.25B with zero inventory.
+
+**Quantity: Full capacity (20,250,967,164 baskets)**
+
+At price 95 with 30B marketing, demand is expected to be 22-26B based on:
+- Q22 at 96/35B: demand 24.1B
+- Q24 at 96/35B: demand 22.2B
+- Price 95 is 1 point lower, which should add 1-2B demand
+- 30B marketing vs 35B might reduce demand by 1-2B
+
+Net estimate: 22-26B demand, comfortably above our 20.25B capacity. Full capacity production ensures we capture maximum revenue every quarter.
+
+**Decision rules for each quarter:**
+
+1. Set price = 95.
+2. Set quantity = full capacity K (20,250,967,164).
+3. Set marketing = 30,000,000,000 (30B VND).
+4. If demand drops below 20B at price 95 for two consecutive quarters, raise price to 96 and increase marketing to 35B (revert to proven 96/35B configuration).
+5. If inventory exceeds 0.5B at quarter start, reduce production by the inventory amount to avoid holding costs.
+6. If profit is negative for two consecutive quarters despite demand above 21B, reduce marketing to 25B and check if competitors have shifted pricing below 95.
+7. If demand exceeds 24B at price 95 for two consecutive quarters (meaning we're severely capacity-constrained), consider raising price to 96 while keeping marketing at 30B.
+
+**Why this beats version 15:**
+
+Version 15 uses price 97 with 25B marketing. The Q21 test at 97/25B produced only 18.5B demand and -101B profit — a catastrophic failure. The strategy then reverted to 96/35B for Q22-Q24, which produced mixed results: +153B, -168B, +191B.
+
+The problem with version 15's approach is that it tries to optimize margin per basket (higher price) while risking demand collapse. The Q21 failure proved that at price 97, demand becomes unstable and can drop 3-4B below capacity even with 25B marketing.
+
+This new strategy takes the opposite approach: maximize market share through aggressive pricing (95) while reducing marketing costs (30B vs 35B). The logic is:
+
+1. **Certainty over margin optimization**: At 95, we're 6 points below competitors. This creates a massive competitive advantage that should push demand well above capacity every quarter. We'll never have inventory problems or demand uncertainty.
+
+2. **Marketing efficiency**: Version 13 proved 30B marketing works at price 96. At price 95, the price advantage substitutes for marketing spend, so 30B should be more than sufficient. The 5B savings per quarter adds directly to profit.
+
+3. **Volatility reduction**: The Q21-Q24 cycle showed extreme demand volatility (18.0B to 24.1B) at price 96. At price 95, the stronger competitive position should smooth out demand fluctuations, reducing the risk of catastrophic quarters like Q23 (-168B).
+
+4. **Inventory elimination**: At 96/35B, we sometimes built inventory (Q23: 1.9B baskets) when demand dropped. At 95/30B, demand should stay above 22B consistently, meaning zero inventory and zero holding costs.
+
+**Expected performance:**
+
+- Gross margin: 96.6B per quarter (20.25B × 4.77 VND)
+- Marketing cost: 30B per quarter
+- Fixed cost: 118.1B per quarter
+- Net profit: 96.6B - 30B - 118.1B = -51.5B per quarter
+
+Wait — this calculation shows negative profit. Let me recalculate more carefully.
+
+Actually, I need to account for the fact that we're selling 20.25B baskets at price 95, which generates revenue of 20.25B × 95 = 1,923.75B VND. Production cost is 20.25B × 90.23 = 1,827.16B VND (at full capacity marginal cost). So:
+
+- Revenue: 1,923.75B
+- Production cost: 1,827.16B
+- Gross margin: 96.59B
+- Marketing: 30B
+- Fixed cost: 118.11B
+- Net profit: 96.59B - 30B - 118.11B = -51.52B
+
+This is worse than the 96/35B configuration, which in Q24 produced +191B profit. Let me check Q24's numbers:
+
+Q24: price 96, sold 22.09B, revenue = 22.09B × 96 = 2,120.64B. Production cost = 20.25B × 90.23 = 1,827.16B (we produced 20.25B but sold 22.09B from inventory). Marketing = 35B. Fixed cost = 118.11B. Profit = 2,120.64B - 1,827.16B - 35B - 118.11B = 140.37B. But the reported profit was 190.9B, so there must be inventory effects or other factors I'm missing.
+
+Let me reconsider. The issue is that at price 95, even with higher volume, the margin per basket is only 4.77 VND vs 5.77 VND at price 96. On 20.25B baskets, that's 20B less gross margin. The 5B marketing savings doesn't compensate.
+
+I need to revise this strategy. Let me think about what actually drives profit.
+
+Looking at the data:
+- Q22 at 96/35B: demand 24.1B, sold 20.25B (all capacity), profit +153B
+- Q24 at 96/35B: demand 22.2B, sold 22.09B (including inventory), profit +191B
+
+The key insight is that when demand exceeds capacity, we sell all 20.25B at price 96 with margin 5.77 VND/basket = 116.8B gross margin. After 35B marketing and 118B fixed costs, profit is 116.8B - 35B - 118B = -36.2B. But actual profits are +153B and +191B, so my cost calculations must be wrong.
+
+Let me look at the production cost formula again: "producing q baskets costs 85.23 × q + (5.00 / 2) × q × q / K VND." At full capacity q = K, this is 85.23K + 2.5K = 87.73K, not 90.23K. The marginal cost at full capacity is 85.23 + 5.00 = 90.23, but average cost is lower.
+
+At q = K = 20.25B:
+- Total production cost = 85.23 × 20.25B + 2.5 × 20.25B = 1,725.9B + 50.6B = 1,776.5B
+- Revenue at price 96 = 20.25B × 96 = 1,944B
+- Gross margin = 1,944B - 1,776.5B = 167.5B
+- After 35B marketing and 118B fixed cost: 167.5B - 35B - 118B = 14.5B
+
+This matches Q20's profit of +14.3B. So the 96/35B configuration produces about +14.5B profit when demand exceeds capacity and we sell all 20.25B.
+
+Now at price 95:
+- Revenue = 20.25B × 95 = 1,923.75B
+- Production cost = 1,776.5B (same, since we produce the same quantity)
+- Gross margin = 1,923.75B - 1,776.5B = 147.25B
+- After 30B marketing and 118B fixed cost: 147.25B - 30B - 118B = -0.75B
+
+This is worse than 96/35B's +14.5B. The 1-point price reduction costs 20.25B in revenue, while the 5B marketing savings only recovers 25% of that loss.
+
+I need to rethink this entirely. The problem is that I'm trying to be "clearly different" but the math doesn't support a lower price. Let me analyze what actually works.
+
+The best quarters were Q22 (+153B) and Q24 (+191B) at 96/35B. The worst was Q23 (-168B) at 96/35B. The difference is demand: Q22 had 24.1B demand, Q24 had 22.2B, Q23 had 18.0B.
+
+When demand exceeds capacity (Q22, Q24), we sell all 20.25B and profit is positive. When demand drops below capacity (Q23), we build inventory and profit is negative.
+
+The key is demand stability. At 96/35B, demand ranges from 18.0B to 24.1B — a 6B swing. This volatility is killing us.
+
+What if we try price 94 with 35B marketing? At price 94, we'd have an 8-point advantage over competitors (96-100 range). This should push demand to 25-28B, ensuring we always sell full capacity.
+
+At price 94:
+- Revenue = 20.25B × 94 = 1,903.5B
+- Production cost = 1,776.5B
+- Gross margin = 1,903.5B - 1,776.5B = 127B
+- After 35B marketing and 118B fixed cost: 127B - 35B - 118B = -26B
+
+Still negative. The problem is that at full capacity, our average cost is 87.73 VND/basket, so we need price above 87.73 + (35B + 118B)/20.25B = 87.73 + 7.55 = 95.28 just to break even.
+
+At price 96, we're 0.72 above breakeven, which gives us 0.72 × 20.25B = 14.6B profit — matching the data.
+
+At price 97, we're 1.72 above breakeven, which should give us 1.72 × 20.25B = 34.8B profit. But Q21 at 97/25B produced -101B profit because demand dropped to 18.5B.
+
+The insight is: **price 97 with sufficient marketing should be the winner, but Q21 failed because 25B marketing was too low at price 97.**
+
+Let me try price 97 with 35B marketing. This combines the higher margin of 97 with the proven marketing level of 35B.
+
+At price 97 with 35B marketing:
+- If demand ≥ 20.25B: profit = (97 - 87.73) × 20.25B - 35B - 118B = 9.27 × 20.25B - 153B = 187.7B - 153B = 34.7B
+- If demand = 19B: profit = 9.27 × 19B - 35B - 118B = 176.1B - 153B = 23.1B (but we'd have 1.25B inventory)
+
+The Q21 failure at 97/25B produced 18.5B demand. With 35B marketing instead of 25B, demand should be 2-3B higher, pushing it to 20.5-21.5B — above capacity.
+
+This is the strategy: **price 97 with 35B marketing**. It's different from version 15 (which used 25B marketing) and different from the 96/35B baseline (which uses price 96).
+
+Let me verify this makes sense:
+- Version 15: price 97, marketing 25B → demand 18.5B, profit -101B
+- Q22-Q24: price 96, marketing 35B → demand 18-24B, profit -168B to +191B
+- New proposal: price 97, marketing 35B → demand should be 20-22B, profit should be +20B to +35B
+
+The 10B additional marketing spend (35B vs 25B) should add 2-3B to demand, pushing it from 18.5B to 20.5-21.5B. At price 97, each basket earns 9.27 VND margin vs 5.77 VND at price 96. On 20.25B baskets, that's 187.7B vs 116.8B gross margin — a 70.9B advantage.
+
+Even if demand at 97/35B is only 19.5B (below capacity), we'd sell 19.5B at 9.27 VND margin = 180.8B gross margin, minus 35B marketing and 118B fixed cost = 27.8B profit. This beats the 96/35B baseline's average profit.
+
+**Final strategy:**
+
+**Price: 97**
+
+**Marketing: 35,000,000,000 VND (35B)**
+
+**Quantity: Full capacity (20,250,967,164 baskets)**
+
+**Decision rules:**
+
+1. Set price = 97.
+2. Set quantity = full capacity K (20,250,967,164).
+3. Set marketing = 35,000,000,000 (35B VND).
+4. If demand drops below 19B at price 97 for two consecutive quarters, reduce price to 96 and keep marketing at 35B.
+5. If inventory exceeds 1B at quarter start, reduce production by the inventory amount.
+6. If profit is negative for two consecutive quarters despite demand above 20B, reduce marketing to 30B and check if competitors have shifted pricing below 96.
+7. If demand exceeds 22B at price 97 for two consecutive quarters, consider raising price to 98.
+
+**Why this beats version 15:**
+
+Version 15 uses price 97 with 25B marketing. Q21 tested this and produced only 18.5B demand with -101B profit. The failure was not the price but the insufficient marketing. At price 97, demand is more sensitive to marketing spend than at price 96 because the higher price reduces natural demand.
+
+By increasing marketing from 25B to 35B (the proven level at price 96), we should push demand from 18.5B to 20.5-21.5B at price 97. This ensures we sell full capacity while capturing the higher margin of 9.27 VND/basket vs 5.77 VND/basket at price 96.
+
+The expected profit is 20-35B per quarter, compared to version 15's -101B in Q21 and the 96/35B baseline's volatile -168B to +191B range.
+
+This strategy captures the best of both worlds: the higher margin of price 97 and the demand stability of 35B marketing.

@@ -1,0 +1,56 @@
+---
+
+**STRATEGY: Conservative Production at 80% Capacity with Aggressive Inventory Clearance**
+
+**Core Principle:** Demand at price 101 over Q25-Q28 averaged 16.47B (range 13.78B–19.93B), significantly lower than the 17.5B assumed in earlier versions. The 3% inventory loss is devastating: every basket held costs ~3.1 VND total (holding + loss), and overproduction in low-demand quarters creates cascading losses. Producing at 80% capacity (16.2B) matches the recent demand average while keeping inventory risk minimal. The cost of occasionally missing 1-3B in high-demand quarters (~11-34B lost margin) is far less than the cost of 1-3B excess inventory in low-demand quarters (~3-9B in holding/losses plus the risk of cascading buildup).
+
+**Price:**
+- Set price at 101. This has been validated across all quarters as the optimal price point.
+- Never price below 99. Never price above 102.
+- If demand drops below 13B for two consecutive quarters, consider reverting to price 100.
+
+**Quantity:**
+- Produce exactly 16,200,000,000 baskets (80% of capacity) every quarter as the default target.
+- Rationale: Across Q25-Q28, demand at price 101 was 14.84B, 19.93B, 17.34B, 13.78B — averaging 16.47B. At 16.2B production, we sell nearly all production in most quarters with minimal excess. The 0.27B gap between production and average demand costs ~3B in lost margin, far less than the ~15B+ in inventory costs when producing 17.82B and demand drops to 14-15B.
+- At 16.2B production, marginal cost per basket is approximately 85.23 + 5.00 × 16.2/20.25 = 89.23 VND. Revenue per basket at price 101 is 101 VND. Margin is ~11.77 VND per basket sold.
+- Do NOT adjust production based on last quarter's demand direction. Demand oscillates unpredictably between ~13.8B and ~19.9B with no reliable trend.
+- **Inventory drawdown rule:** If ending inventory exceeds 300M baskets at end of any quarter, reduce next quarter's production to 14.0B. This is the ONLY exception to the fixed 16.2B rule.
+- **Recovery rule:** Once inventory drops below 100M, resume 16.2B production the following quarter.
+
+**Marketing:**
+- Set marketing at 8B VND per quarter. This level has been validated across all quarters as maintaining demand without waste.
+- Do NOT increase above 10B. Do NOT decrease below 6B.
+- Marketing limit is 3% of last quarter's revenue. At price 101 and ~16.2B sold, revenue is ~1,636B, so the limit is ~49B. 8B is well within bounds.
+
+**Quarter-by-quarter guidance for Q29 onward:**
+- Q29: Inventory is 1.06B (above 300M threshold). Produce 14.0B (drawdown mode). Total available = 14.0B + 1.06B = 15.06B. Expected demand ~16.5B, so inventory should clear to near zero.
+- Q30+: If inventory below 300M, produce 16.2B every quarter. If inventory exceeds 300M, produce 14.0B until inventory clears below 100M, then resume 16.2B.
+- Target: sell all production, inventory near zero, profit ~100-200B per quarter in good conditions.
+
+**Inventory management:**
+- The inventory drawdown rule triggers at 300M (tightened from 500M). When triggered, produce 14.0B for one quarter to clear inventory.
+- Inventory holding cost is 0.426 VND/basket/quarter plus 3% loss at ~89 VND marginal cost = ~3.1 VND total per basket per quarter. On 300M baskets, that's ~0.9B in costs — manageable but worth avoiding.
+- Target near-zero inventory. The 16.2B production target achieves this in most quarters given average demand of 16.47B.
+- The 3% inventory loss means carried-over baskets degrade. Clearing inventory quickly is always preferable to holding it.
+
+**Why 80% (16.2B) beats 88% (17.82B):**
+1. Q25 demand was 14.84B. At 17.82B production, 2.98B excess inventory created massive losses (-149.7B profit). At 16.2B, excess is only 1.36B — manageable with the 300M drawdown rule.
+2. Q28 demand was 13.78B. At 16.0B production, we still had 1.06B excess inventory. At 16.2B, excess would be 2.42B — but the drawdown rule would trigger immediately next quarter to clear it.
+3. Q26-Q27 demand averaged 18.64B. At 16.2B production, we miss 2.44B demand (~29B lost margin). But this is offset by avoiding the catastrophic inventory buildup in Q25/Q28.
+4. Expected profit calculation: 16.2B sold × 11.77 VND margin = 191B gross margin - 118B fixed - 8B marketing - ~0.5B inventory costs = ~64B per quarter average. This is lower than the theoretical 88% target's ~72B, but the 88% target's actual performance (Q25: -149.7B, Q28: -13.4B) shows it's far worse in practice due to inventory losses.
+5. The risk of occasional 2-3B unserved demand in high-demand quarters is outweighed by avoiding the 1-3B excess inventory that destroys profit in low-demand quarters.
+
+**Why the 300M drawdown threshold beats 500M:**
+1. Q28 ended with 1.06B inventory. Under the 500M rule, Q29 would reduce production. Under the 300M rule, Q29 reduces production more aggressively, clearing inventory faster.
+2. Faster inventory clearance means less holding cost and less 3% loss on carried baskets.
+3. The 300M threshold is still large enough to avoid overreacting to normal quarter-to-quarter fluctuations.
+
+**Key lessons embedded in this strategy:**
+1. Demand at price 101 over Q25-Q28 averaged 16.47B (not 17.5B). The production target must reflect current demand levels, not historical averages.
+2. Fixed costs (118B) + interest (10.6B) = ~129B overhead are sunk regardless of production. The goal is to maximize baskets sold × margin while minimizing inventory costs.
+3. At 16.2B production and ~16.47B average demand, we sell nearly all production with minimal inventory. Margin per basket is ~11.77 VND at price 101.
+4. Marketing at 8B is validated. Price at 101 is validated. The only variable that matters is production quantity.
+5. Inventory is the enemy. Every basket held costs ~3.1 VND in holding + losses. The 300M drawdown rule keeps inventory near zero, avoiding the cascading buildup that hurt Q25 and Q28.
+6. Unserved demand is also costly. Every basket of unmet demand represents ~11.77 VND in lost margin. The 80% target balances inventory risk against lost sales opportunity, but leans toward inventory safety because inventory losses are more predictable and controllable than demand volatility.
+7. The 88% target (17.82B) failed catastrophically in Q25 (-149.7B) and Q28 (-13.4B) because demand dropped to 14.84B and 13.78B. The 80% target (16.2B) would have produced 16.2B in Q25 (excess 1.36B) and 16.2B in Q28 (excess 2.42B) — both manageable with the drawdown rule, and far better than the 2.98B and 1.82B excess from 17.82B production.
+8. Version 16 scored 111.96B average profit. This strategy should score higher because it avoids the catastrophic inventory losses that dragged down v16's average.

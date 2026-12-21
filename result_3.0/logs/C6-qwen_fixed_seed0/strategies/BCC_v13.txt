@@ -1,0 +1,40 @@
+STRATEGY:
+
+PRICE: Set price at 99 as the default. Evidence is clear: at price 99 (Q10), demand was 10.36B — well above capacity — and profit was +50.6B. At price 100 (Q11), demand dropped to 9.78B and profit fell to +18.8B. At price 101 (Q9), demand was only 9.36B and profit was -15.4B. The sweet spot is 99. Do not exceed 99.5 under any circumstances. If market price index rises above 101, we may raise to 100 (not higher). If market price index drops below 98, lower to 98.
+
+QUANTITY — DEMAND-ADAPTIVE PRODUCTION:
+The core lesson from Q17-Q20 is that demand at price 99 is highly variable (ranging from 9.1B to 10.9B) and unpredictable. A fixed percentage of capacity (whether 95% or 98%) fails because it cannot adapt to demand swings. Instead, use this rule:
+
+1. Estimate demand: Take the average of the last two quarters' observed demand. If only one quarter of data is available, use that quarter's demand. If no data, use 9.5B as a conservative starting estimate.
+
+2. Target production = 0.95 × estimated demand, but never exceed capacity K and never go below 85% of capacity.
+
+3. If inventory at the start of the quarter exceeds 500M baskets, reduce target production by an additional 500M baskets (to draw down inventory). If inventory exceeds 1B, reduce by an additional 1B.
+
+This approach would have produced:
+- Q18: avg(Q16,Q17 demand) ≈ 10.2B → target 9.69B (vs actual 10.16B → saved ~470M inventory)
+- Q19: avg(Q17,Q18 demand) ≈ 9.8B → target 9.31B (close to actual 9.3B ✓)
+- Q20: avg(Q18,Q19 demand) ≈ 10.2B → target 9.67B (vs actual 10.16B → saved ~490M inventory)
+
+The 95% buffer on estimated demand provides protection against demand drops while still capturing most profitable sales when demand is high.
+
+INVENTORY MANAGEMENT: If inventory at the start of a quarter exceeds 500M baskets, reduce production further to draw down inventory aggressively. If inventory exceeds 1B baskets, reduce production to 85% of capacity minimum. Never allow inventory to grow beyond 1B. Holding costs and 3% inventory loss compound quickly — Q12 showed 1.09B inventory led to -89.8B profit, and Q20 showed 960M inventory led to -84.4B profit.
+
+MARKETING: Set marketing at 5,000,000,000 VND (5B). Evidence across Q9-Q20 shows marketing at 5-6B has not prevented demand drops when price is at 99. Marketing appears to have minimal marginal impact on demand in this market. Saving 1B per quarter versus the previous 6B target adds directly to profit. If demand drops below 9B at price 99 with 5B marketing for two consecutive quarters, increase to 7B as a diagnostic.
+
+PROFIT TARGET AND ADJUSTMENT RULES:
+- Target: positive operating profit above 15B per quarter.
+- If profit is negative at price 99 with 5B marketing and demand-adaptive production, lower price to 98 and reduce production to 90% of estimated demand.
+- If market price index rises above 101, raise our price to 100 (maximum).
+- If market price index drops below 98, lower our price to 97.
+- Never let marketing exceed 7B.
+- Never produce below 85% of capacity and never above capacity.
+
+KEY PRINCIPLES:
+1. Price 99 is the proven profit-maximizing point. Do not chase higher prices — the demand cliff between 99 and 100 costs 30B+ in profit.
+2. Inventory is the biggest threat to profitability. Q12's -89.8B loss and Q20's -84.4B loss were both driven by ~1B unsold baskets. Production must be conservative enough to avoid this.
+3. Demand is volatile (9.1B to 10.9B range at price 99). A fixed production target cannot handle this volatility. Use the demand-adaptive rule: produce 95% of the average of the last two quarters' demand.
+4. Marketing has minimal marginal impact — keep it at 5B and reallocate that savings to profit.
+5. The market price index has been stable at ~99.5-99.7. We should price at 99 (slightly below market index) to maximize demand while maintaining healthy margins.
+6. Fixed cost is 70.8B per quarter regardless of production. At 9.5B baskets sold at price 99, revenue is ~940B, variable cost is ~875B (at 9.5B production, marginal cost ~92.65), leaving ~65B to cover fixed costs and marketing — yielding ~-10B operating profit. We need to sell closer to 10B to be solidly profitable. The demand-adaptive rule should target 9.5-10B production when demand supports it.
+7. The asymmetry of risk favors conservative production: producing 500M too few costs ~3B in foregone margin, but producing 500M too many costs ~500M × (92.65 + holding + 3% loss) ≈ 50B+ in losses. Always err on the side of underproduction.

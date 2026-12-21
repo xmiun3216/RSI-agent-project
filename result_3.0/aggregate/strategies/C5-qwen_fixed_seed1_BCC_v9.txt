@@ -1,0 +1,52 @@
+**STRATEGY: Demand-Responsive Production with Inventory Kill-Switch at Price 100**
+
+**Core Principle:** Demand at price 100 oscillates between ~7.9B and ~10B depending on competitor behavior. The optimal production level is the average of recent demand (~8.5-9B), not a fixed percentage of capacity. The Q12 disaster (-202B) came from producing 10.16B when demand was only 7.7B. The Q11 success (+158B) came from producing 6.8B when demand was 10B. The solution is to produce close to the average of the last two quarters' demand, never exceeding 90% capacity, and to cut production aggressively whenever inventory builds.
+
+**Pricing Rule:**
+- Set price at 100. This remains the only price that has generated sustained positive profit.
+- Never go below 98. At price 96-97, margins are too thin to cover the 70.8B fixed cost + 8B interest.
+- Do not raise above 100. Version 6 tested 102-105 and lost significantly. The demand curve is not inelastic above 100.
+- Hold at 100 regardless of competitor pricing. Competitors at 97-98 are sacrificing their own margins. My cost structure supports profitability at 100.
+
+**Production Rule — The Demand-Responsive Formula:**
+- Calculate expected demand as the average of the last two quarters' observed demand at price 100.
+- Produce at 95% of expected demand, capped at 90% capacity (9.15B) and floored at 60% capacity (6.1B).
+- This naturally adapts: when demand is high (10B), produce ~9.5B; when demand is low (7.9B), produce ~7.5B.
+- The 5% buffer below expected demand prevents inventory buildup while capturing most sales.
+
+**Inventory Kill-Switch (overrides the production formula):**
+- If inventory at quarter start exceeds 500M baskets, reduce production by an additional 1.5B baskets below the formula result.
+- If inventory at quarter start exceeds 1.5B baskets, reduce production to 65% capacity (6.6B) regardless of the formula.
+- If inventory at quarter start exceeds 2.5B baskets, reduce production to 55% capacity (5.6B) and hold price at 100. Do NOT cut price to clear inventory — the holding cost of 2.5B baskets (~1.1B + 3% loss ≈ 1.2B total) is far less than the margin destruction from a price cut on 8B+ baskets.
+- The kill-switch is the single most important rule. Q6, Q10, and Q12 all proved that overproduction creates cascading losses through inventory holding costs, 3% loss per quarter, and forced future production cuts.
+
+**Marketing Rule:**
+- Spend 3B VND per quarter on marketing as the baseline.
+- If demand drops below 7B at price 100 for two consecutive quarters, increase marketing to 4B.
+- Do not exceed 4B. The Q8 experiment with 5B marketing did not prevent losses. Marketing is a support tool, not a primary demand driver.
+- Marketing limit is 3% of last quarter's revenue. At price 100 and 8B sales, the limit is ~24B, so 3-4B is well within bounds.
+
+**Why This Works Better Than Version 4:**
+- Version 4 used a fixed 80% capacity (8.13B) production level. This was too low in high-demand quarters (Q11: demand 10B, produced 6.8B, left 1.56B unserved) and too high in low-demand quarters (Q10: demand 7.9B, produced 8.5B, created 1.67B inventory; Q12: demand 7.7B, produced 10.16B, created 2.25B inventory).
+- The demand-responsive formula adapts: in Q10 conditions (demand ~7.9B), it would produce ~7.5B instead of 8.5B. In Q11 conditions (demand ~10B), it would produce ~9.5B instead of 6.8B. In Q12 conditions (demand ~7.7B), it would produce ~7.3B instead of 10.16B.
+- The inventory kill-switch prevents the catastrophic overproduction that destroyed Q12. Even if the formula overestimates demand, the kill-switch catches it.
+
+**Expected Quarterly Economics:**
+- At price 100, producing 8.5B, selling 8.5B: revenue 850B, production cost ~755B (88.75 avg × 8.5B), fixed cost 70.8B, marketing 3B. Gross profit: ~21B. After interest (8B) and tax: ~10B net.
+- In high-demand quarters (demand 10B), producing 9.5B: revenue 950B, production cost ~850B (89.5 avg × 9.5B), fixed cost 70.8B, marketing 3B. Gross profit: ~26B. After interest and tax: ~14B net.
+- In low-demand quarters (demand 7.9B), producing 7.5B: revenue 750B, production cost ~660B (88.0 avg × 7.5B), fixed cost 70.8B, marketing 3B. Gross profit: ~16B. After interest and tax: ~6B net.
+- Average net profit: ~10B/quarter with zero inventory risk. This is modest but consistently positive, avoiding the -20B to -200B losses from overproduction.
+
+**Monitoring and Adjustment:**
+- Each quarter, record: (1) demand at price 100, (2) production, (3) sales, (4) inventory at quarter end.
+- Use the last two quarters' demand to set the next quarter's production via the formula.
+- If demand exceeds 9.5B for two consecutive quarters, the formula will naturally increase production toward 9B. No manual override needed.
+- If demand drops below 7B for two consecutive quarters, the formula will reduce production toward 6.6B. Increase marketing to 4B.
+- The inventory kill-switch is checked every quarter before the formula is applied.
+
+**Key Lessons from Q9-Q12:**
+1. Demand at price 100 is highly variable (7.7B to 10B). Static production levels fail.
+2. Q11 proved that underproduction is less harmful than overproduction. Unserved demand is lost revenue but no cost. Excess inventory costs holding fees + 3% loss + future production distortion.
+3. The inventory kill-switch would have prevented Q12's -202B loss. Starting with 1.67B inventory and producing 10.16B created 2.25B inventory — the kill-switch would have capped production at 6.6B.
+4. Price 100 with 3B marketing remains the optimal combination. No price change or marketing escalation has improved results.
+5. Competitor pricing (97-98.5) does not require matching. My margin advantage at price 100 is the sustainable edge.

@@ -1,0 +1,60 @@
+---
+
+**STRATEGY: Demand-Anchored Conservative Production (Version 19)**
+
+**Core Principle:** The biggest threat to profit is inventory, and inventory is caused by producing based on what demand was last quarter rather than anchoring to a conservative ceiling. Q28 (-188.5B) was caused by producing 18.83B (93% capacity) after seeing demand of 19.72B in Q27, but demand crashed to 15.70B in Q28 — a 4B swing. The 93% capacity rule was too aggressive because it was triggered by one strong quarter without accounting for demand volatility. The fix: NEVER produce more than 90% capacity (18.23B) regardless of last quarter's demand, AND cap production at last quarter's actual demand + 0.5B if that is lower than 90% capacity.
+
+**Price Selection:**
+- Set price at 96 as baseline.
+- If demand exceeds capacity (20.25B): raise to 97 next quarter.
+- If demand exceeds 19B: raise to 97 next quarter.
+- If demand drops below 17B: lower to 95.
+- Never go below 94 or above 99.
+- CRITICAL: Do NOT price below 94. At 93, margin is only 2.77/basket, guaranteeing losses.
+
+**Quantity (THE KEY CHANGE — demand-anchored cap):**
+- Calculate two ceilings:
+  - Ceiling A: 90% of capacity = 18,225,870,448 baskets.
+  - Ceiling B: Last quarter's actual demand + 500,000,000 baskets.
+- Produce at the LOWER of Ceiling A and Ceiling B.
+- If inventory exists from prior quarter, reduce production by the full inventory amount (or to zero if inventory exceeds the calculated production).
+- If last quarter's demand was below 16B: produce at 82% capacity (16,605,793,075) as an additional safety measure.
+- NEVER produce above 90% capacity under any circumstances. The Q28 disaster proved that 93% capacity is reckless when demand can swing 4B quarter-to-quarter.
+- NEVER produce more than last quarter's demand + 0.5B. This prevents chasing a single strong quarter into a demand crash.
+
+**Marketing:**
+- Spend 0 VND. Marketing does not reliably boost demand and destroys margins.
+- Only exception: if demand drops below 16B for two consecutive quarters, spend 10B to try stimulating demand.
+
+**Inventory Management:**
+- By producing at the lower of 90% capacity and (last demand + 0.5B), we avoid inventory buildup in most scenarios.
+- If inventory from prior quarter exists, reduce production by that amount.
+- Never let inventory exceed 500M baskets.
+- If inventory exceeds 1B, produce at 80% capacity or less to clear it.
+
+**Profit Optimization Logic:**
+- At price 96, producing 18.23B baskets with demand 18.5B: revenue ≈ 1,750B, production cost ≈ 1,554B, fixed cost = 118B → profit ≈ 78B. This is the Q26 scenario (actual: 171.7B due to inventory clearance dynamics).
+- At price 97, producing 18.23B baskets with demand 19.72B: revenue ≈ 1,768B, production cost ≈ 1,554B, fixed cost = 118B → profit ≈ 96B. Lost sales from underproduction cost ~6.77 VND margin per basket × 1.5B unmet = ~10B lost, but this is far better than the -188B loss from overproduction.
+- At price 97, producing 18.83B baskets with demand 15.70B: revenue ≈ 1,580B (16.29B sold from inventory+production), production cost ≈ 1,605B, fixed cost = 118B, inventory costs ≈ 1.1B → profit ≈ -188B. This is the Q28 disaster.
+- The asymmetry: each unsold basket costs ~90 VND (production cost wasted) + 0.426 VND (holding) + 3% loss, while each missed sale costs only ~6-7 VND in lost margin. The ratio is 13:1 in favor of underproduction.
+- The demand-anchored cap (Ceiling B) prevents the Q28 scenario: after Q27 demand of 19.72B, Ceiling B = 20.22B, but Ceiling A = 18.23B, so we produce 18.23B. After a weak quarter (demand 16B), Ceiling B = 16.5B < Ceiling A, so we produce only 16.5B, avoiding inventory.
+
+**Quarter-by-Quarter Decision Rules:**
+1. Start at price 96, produce min(90% capacity, last demand + 0.5B), zero marketing.
+2. If demand > capacity (20.25B): raise price to 97, produce 90% capacity.
+3. If demand > 19B: raise price to 97, produce 90% capacity.
+4. If demand is between 17B and 19B: hold price, produce min(90% capacity, last demand + 0.5B).
+5. If demand < 17B: lower price by 1 (to 95), produce min(85% capacity, last demand + 0.5B).
+6. If demand < 16B: lower price to 95, produce min(82% capacity, last demand + 0.5B).
+7. Marketing stays at 0 unless demand <16B for two consecutive quarters.
+8. NEVER price below 94. NEVER produce above 90% capacity. NEVER produce more than last demand + 0.5B.
+9. If inventory exists, subtract it from the production target.
+
+**Key Lessons:**
+- Q28 (-188.5B): produced 18.83B (93% capacity) after Q27 demand of 19.72B, but demand crashed to 15.70B. The 93% rule was triggered by one strong quarter without accounting for the 4B demand swing. The demand-anchored cap prevents this.
+- Q26 (+171.7B): produced 17B at price 96 with demand 18.47B. Near-perfect match, zero inventory. This is the target scenario.
+- Q27 (+55.3B): produced 18.23B at price 97 with demand 19.72B. Underproduced by 1.5B but still profitable. Lost ~10B in potential margin but avoided risk.
+- Q25 (+5.4B): produced 16.9B at price 96 with demand 16.13B. Had 1.34B inventory carryover. Barely profitable.
+- Demand volatility is 1.5-4B between quarters. A 90% capacity ceiling (18.23B) is the maximum safe production level. The demand-anchored cap (last demand + 0.5B) provides additional protection when demand is trending down.
+- The optimal strategy is: price 96-97, produce at min(90% capacity, last demand + 0.5B), zero marketing. This sacrifices at most 1.5B × 6.77 = 10B in potential profit from underproduction, but avoids 2-3B × 90 = 180-270B in wasted production cost from overproduction.
+- Version 17's 90% capacity default was correct, but the 93% escalation rule was the fatal flaw. Version 19 removes the escalation entirely and adds the demand-anchored cap as a second safety layer.

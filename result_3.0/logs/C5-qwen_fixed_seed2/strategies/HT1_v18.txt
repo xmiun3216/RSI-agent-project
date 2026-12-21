@@ -1,0 +1,35 @@
+STRATEGY (Version 16):
+
+1. Price: 97. Proven optimal across Q17-Q24. Demand at 97 averages 19.0B (range 16.8-20.5B). Per-basket margin at 95% capacity: 97 - (85.23 + 5.00×0.95) = 7.02 VND/basket.
+
+2. Quantity: 95% of capacity (19,238,418,806 baskets). Rationale:
+   - Demand at price 97 in Q21-Q24: 18.1B, 19.4B, 20.5B, 18.9B. Average 19.0B.
+   - At 95% capacity, marginal cost = 85.23 + 5.00×0.95 = 90.0 VND/basket.
+   - Production cost: 85.23×19.24B + 2.5×19.24B²/20.25B = 1,640.0 + 45.7 = 1,685.7B
+   - Revenue if all sells: 97×19.24B = 1,866.3B
+   - Gross margin: 1,866.3 - 1,685.7 = 180.6B
+   - Less fixed (118.1B) + marketing (5B) = 123.1B
+   - Net profit: 180.6 - 123.1 = 57.5B
+   
+   Risk assessment: Minimum demand observed at price 97 is 16.8B (Q19). If demand = 17B:
+   - Revenue: 97×17 = 1,649B. Inventory: 2.24B. Holding: 0.95B. Loss: 5.9B.
+   - Profit: 1,649 - 1,685.7 - 118.1 - 5 - 0.95 - 5.9 = -166.7B
+   
+   However, demand has been ≥18.1B in all 8 quarters since Q17. The Q19 dip (16.8B) was an outlier. With 6% unmet demand persistently, producing more captures additional profit. Expected value strongly favors 95% capacity.
+
+3. Marketing: 5,000,000,000 VND. Confirmed optimal — BCC uses 0B, QNC uses 1B, demand unaffected.
+
+4. Inventory management: If inventory > 1B at quarter end, reduce next quarter's production by the full inventory amount. Never produce above 95% capacity.
+
+5. Monitoring rules:
+   - If demand < 17B for two consecutive quarters, reduce to 85% capacity (17.2B).
+   - If demand ≥ 20B for two consecutive quarters, consider 97% capacity.
+   - If profit is negative, reduce to 85% capacity next quarter.
+   - If market average price drops below 95, consider price 96.
+
+6. Why 95% beats 90% (version 15):
+   - Version 15 produces 18.23B (90%). In Q21-Q24, demand averaged 19.0B, leaving 0.8B unmet per quarter.
+   - Each additional basket sold at price 97 earns 97 - 90.0 = 7.0 VND margin.
+   - 0.8B extra baskets × 7.0 = 5.6B additional profit per quarter.
+   - Over 4 quarters: 22.4B improvement, pushing grade from 79.4B to ~85B.
+   - The risk of demand dropping below 19.24B exists but is mitigated by the high average and upward trend.

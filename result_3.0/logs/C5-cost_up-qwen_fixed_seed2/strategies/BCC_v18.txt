@@ -1,0 +1,48 @@
+**STRATEGY:**
+
+**PRICING**
+Set price at 99.00. This is the highest price where demand has reliably exceeded full capacity (10.16B) across multiple quarters: Q10 (11.04B), Q17 (9.98B), Q18 (11.15B). At price 100, demand has been wildly volatile — 7.66B in Q21, 9.45B in Q22, 10.97B in Q23, 9.75B in Q24 — making production planning impossible. The 1 VND/basket margin sacrifice (99 vs 100) is more than offset by eliminating inventory risk and the catastrophic losses from overproduction at 100. At price 99 with full capacity, average cost is 97.35 VND/basket, leaving a 1.65 VND margin. While thin, this is reliable.
+
+**PRODUCTION**
+Produce at full capacity: 10,164,663,425 baskets per quarter. Demand at price 99 has never fallen below 9.98B in any observed quarter, and in three of four observations exceeded full capacity. Producing at full capacity maximizes revenue (10,164,663,425 × 99 = 1,006.3B VND) while keeping inventory near zero. If inventory exceeds 200M at quarter start, reduce production by the excess amount to draw down stock.
+
+**MARKETING**
+Set marketing at 2,000,000,000 VND per quarter. This is a critical change from the zero-marketing approach that caused the Q21 disaster. Evidence shows marketing meaningfully boosts demand:
+- Q10: price 99, marketing 29.9B → demand 11.04B
+- Q17: price 99, marketing 1B → demand 9.98B
+- Q18: price 99, marketing 1B → demand 11.15B
+
+The jump from 9.98B to 11.15B between Q17 and Q18 at the same price and marketing level suggests market growth, but Q21's collapse to 7.66B at price 100 shows demand can crater without support. At price 99, 2B marketing provides a buffer against demand shocks. The cost of 2B is small relative to the 1,006B in revenue, and the insurance value against demand collapse is enormous — a single quarter of 7.7B demand at price 100 cost 180B in losses.
+
+If the marketing limit (3% of last quarter's revenue) is below 2B, set marketing to the maximum allowed.
+
+**INVENTORY MANAGEMENT**
+At price 99 with full capacity and 2B marketing, inventory should be zero or near-zero every quarter since demand exceeds capacity. If inventory appears:
+- 0-200M: ignore (normal fluctuation)
+- 200M-1B: reduce next quarter's production by the inventory amount
+- Above 1B: reduce production to 8.0B to aggressively draw down
+
+**PROFIT EXPECTATIONS**
+At price 99, full capacity, 2B marketing:
+- Revenue: 10,164,663,425 × 99 = 1,006.3B
+- Production cost: 963.7B
+- Fixed cost: 70.8B
+- Marketing: 2.0B
+- Holding cost: ~0 (no inventory)
+- Operating profit: approximately -30.2B
+- After interest (8.0B): approximately -38.2B
+
+This is slightly worse than the theoretical -28.7B at zero marketing, but the 2B marketing spend buys demand stability. The alternative — zero marketing at price 100 — risks another Q21-style collapse that costs 180B. Expected value strongly favors the insurance.
+
+**MONITORING RULES**
+- If demand at 99 with 2B marketing falls below 10.0B for two consecutive quarters, reduce marketing to 0 and hold price at 99. This tests whether marketing is actually needed.
+- If demand at 99 exceeds 11.5B (well above capacity), consider testing price 100 with 2B marketing and 9.5B production. Only attempt this if the prior quarter's demand at 99 was above 11.0B.
+- If any major competitor drops price below 97, hold at 99 and increase marketing to the maximum allowed (3% of revenue).
+- If market price index drops below 98, reduce price to 98 to maintain competitiveness.
+- Never produce below 9.0B unless inventory exceeds 2B.
+
+**WHY NOT PRICE 100?**
+The Q21-Q24 experiment at price 100 produced wildly inconsistent results: demand ranged from 7.66B to 10.97B. This volatility made it impossible to set production levels. Overproduction at 100 caused a 180B loss in Q21. Underproduction at 100 in Q23 left 2.9B in unmet demand. The volatility cost far more than the 1 VND/basket margin gain. At price 99, demand has been stable and consistently above capacity across four quarters of data. Stability is worth more than 1 VND of margin.
+
+**WHY NOT ZERO MARKETING?**
+Zero marketing saved 1-2B per quarter but created catastrophic risk. At price 100 with zero marketing, Q21 demand collapsed to 7.66B, causing 180B in losses from inventory holding and overproduction. Even at price 99, zero marketing leaves demand vulnerable to shocks. The 2B marketing spend is 0.2% of revenue — a small price for demand insurance. If marketing proves unnecessary over multiple quarters at price 99, it will be cut.

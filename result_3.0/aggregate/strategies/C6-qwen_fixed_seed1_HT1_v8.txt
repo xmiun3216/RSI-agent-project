@@ -1,0 +1,65 @@
+---
+
+**STRATEGY FOR CEMENT FIRM — VERSION 7**
+
+**PRICE: Set at 97**
+
+- Demand at 97 has ranged from 15.86B to 19.92B across Q9-Q12, averaging ~16.9B. The market price index is ~97.8-98.0, so 97 is slightly below market — good for demand.
+- At 97 with cost ~85-90 VND/basket, margin is ~7-12 VND/basket depending on production level. This is solid.
+- Do NOT price above 97.5. The demand cliff is between 97 and 98.
+- If demand drops below 15B at 97 for two consecutive quarters, lower to 96.
+- If demand exceeds 19B at 97 for two consecutive quarters, consider testing 97.5.
+
+**QUANTITY: Produce min(17,000,000,000, expected_demand - inventory), floored at 0**
+
+This is the critical fix. The #1 failure in Q11-Q12 was producing 18.5-19B when demand was only ~16B, creating massive inventory losses. The production formula must be conservative.
+
+**Production formula (step by step):**
+1. Calculate available_inventory = inventory carried into this quarter.
+2. Look at the last 3 quarters' demand at price 97. Take the MINIMUM of those values. This is your conservative demand estimate.
+3. Calculate target_production = expected_demand_conservative - available_inventory.
+4. If target_production < 0, set target_production = 0 (do not produce; sell from inventory only).
+5. Cap target_production at 17,000,000,000 baskets (hard ceiling).
+6. Produce target_production baskets.
+
+**Why minimum of recent demand, not average:**
+- Q9-Q12 demand at 97: 15.88B, 19.92B, 15.86B, 16.34B. The average is 17.0B, but the minimum is 15.86B.
+- Using the minimum ensures we never overproduce. The cost of underproduction (lost margin of ~10 VND/basket) is far less than the cost of overproduction (inventory holding cost + 3% spoilage + wasted production cost of 85-90 VND/basket with no revenue).
+- If demand spikes (like Q10's 19.9B), we miss some sales but avoid the catastrophic inventory buildup that costs billions.
+
+**Why 17B hard cap:**
+- Even in the best demand quarter (Q10 at 19.9B), we only sold 16.25B due to production limits. Producing 17B gives us 17B available for sale, which covers the vast majority of demand in any scenario.
+- At 17B production, marginal cost is ~89.4 VND/basket, margin ~7.6 VND/basket at price 97.
+- At 19B production, marginal cost is ~89.9 VND/basket, margin ~7.1 VND/basket — barely better per basket, but the inventory risk is enormous.
+- The 17B cap prevents the Q11-Q12 disaster where 18.5-19B production created 2.5-4.3B inventory.
+
+**Inventory clearance rules:**
+1. If inventory > 2B at the start of a quarter, reduce production to (expected_demand_conservative - inventory). This may be 0 or very low.
+2. If inventory > 4B, produce 0 for one quarter to clear it entirely.
+3. NEVER let inventory grow quarter over quarter. If projected end-of-quarter inventory > beginning inventory, cut production immediately.
+4. Each quarter, inventory costs 0.426 VND/basket to hold and loses 3% to spoilage. 3B inventory costs ~1.3B/quarter in holding + 90M baskets lost.
+
+**MARKETING: Spend 0 VND**
+
+- At price 97, demand is 15.9-19.9B. Even the minimum (15.9B) is close to our production target (17B). Marketing is unnecessary.
+- Marketing only makes sense if demand structurally falls below 14B at price 97 for 2+ consecutive quarters AND price reduction doesn't help.
+- If demand drops below 14B for two consecutive quarters, test marketing at 1% of revenue limit.
+
+**KEY MONITORING RULES:**
+1. After each quarter, compare demand to (production + beginning inventory). If demand > available by more than 1B, consider raising production next quarter (but never above 17B).
+2. If demand < production by more than 500M, lower price to 96 and reduce production to 15B next quarter.
+3. Track inventory every quarter. If it grows for ANY quarter, cut production by 20% next quarter.
+4. Target profit per basket: at least 7 VND/basket margin. At price 97 with cost ~89-90 at 17B production, margin is ~7-8 VND/basket.
+
+**SUMMARY OF DECISION RULES:**
+- Price: 97 (adjust to 96 if demand weakens below 15B for 2 quarters, 97.5 if demand exceeds 19B for 2 quarters)
+- Quantity: min(17B, minimum of last 3 quarters' demand at 97 minus current inventory), floored at 0
+- Marketing: 0 (only activate if demand structurally falls below 14B for 2+ quarters)
+- Inventory: aggressively clear to below 1B within 2 quarters by reducing production. NEVER let inventory grow.
+
+**WHY THIS VERSION WILL BEAT VERSION 5:**
+- Version 5 used "average of last 2 quarters' demand" which produced 18.5-19B in Q11-Q12 when demand was only ~16B, creating 2.5-4.3B inventory and -306B in losses.
+- Version 7 uses the MINIMUM of last 3 quarters' demand, which would have produced ~15.86B in Q11 and ~15.86B in Q12 (instead of 19B and 18.5B).
+- With 15.86B production and 2.55B inventory in Q11, total available = 18.4B vs demand 15.86B — we'd have 2.5B excess instead of 2.55B, but more importantly, we'd avoid the massive overproduction that created 4.26B inventory by Q12.
+- The 17B hard cap prevents any scenario where production exceeds what we can reliably sell.
+- Expected improvement: avoid the -306B in Q11-Q12 losses, replacing them with ~100-150B profit per quarter.

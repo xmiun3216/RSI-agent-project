@@ -1,0 +1,71 @@
+---
+
+**STRATEGY**
+
+**Price: Set at 93 every quarter.**
+
+Rationale: At price 93, we are the cheapest firm in the market by a wide margin. Competitors are at 94-100. This maximizes demand and ensures we sell all we produce. Our marginal cost at full capacity is 90.23, so we still earn ~2.77 per basket margin. At 93, demand should exceed capacity given that at price 97 with zero marketing we had 25.7B demand vs 20.25B capacity. Even with competitors cutting prices, being 1-3 points below all of them drives maximum volume.
+
+**Quantity: Produce at full capacity (20,250,967,164) every quarter.**
+
+Rationale: At price 93, demand will almost certainly exceed capacity. In Q1 at price 97 with zero marketing, demand was 25.7B — far above capacity. At price 93, demand will be even higher. Producing at full capacity ensures we capture all available revenue. The marginal cost at full capacity (90.23) is still well below price 93, so every basket produced is profitable. Never leave demand unserved.
+
+**Marketing: Spend 0 VND every quarter.**
+
+Rationale: This is the single biggest lesson from the data. In Q1, we spent 0 on marketing and earned 64.4B profit with demand of 25.7B. In Q2, we spent 56.7B on marketing and earned only 11.4B profit with demand of 20.1B. In Q3, we spent 58.9B and lost 59.5B with demand of 19.0B. Marketing spending has NEVER increased demand above what we'd get without it — in fact, demand has consistently declined as we spent more. The correlation is clear: marketing is pure waste. Every VND spent on marketing is a VND subtracted directly from profit with zero return. Set marketing to 0 permanently.
+
+**Quarterly decision rules:**
+
+1. Price = 93 (unless competitors drop below 93, in which case match them minus 1 point, but never go below 91 where margin becomes too thin).
+2. Quantity = full capacity K (20,250,967,164).
+3. Marketing = 0.
+
+**Why this beats version 0:**
+
+Version 0 averaged 51.65B profit per quarter. The losses came from:
+- Q3: -59.5B due to massive marketing spend (58.9B) combined with inventory buildup
+- Q2: Only 11.4B profit despite good sales, because 56.7B was wasted on marketing
+
+If we had spent 0 on marketing in Q2 and Q3, profits would have been approximately:
+- Q2: 11.4B + 56.7B = ~68B (marketing was pure cost with no demand benefit)
+- Q3: -59.5B + 58.9B = ~-0.6B (still bad due to inventory, but much better)
+
+By producing at full capacity at price 93 with zero marketing, we expect:
+- Revenue: 93 × 20.25B = ~1,883B per quarter
+- Production cost: ~85.23 × 20.25B + 5.00/2 × 20.25B = ~1,726B + ~101B = ~1,827B (wait, let me recalculate)
+
+Actually, production cost = 85.23 × q + 2.5 × q²/K. At q = K: 85.23K + 2.5K = 87.73K = 87.73 × 20.25B ≈ 1,776B.
+Revenue at 93: 93 × 20.25B ≈ 1,883B.
+Gross margin: 1,883B - 1,776B = 107B.
+Minus fixed costs: 107B - 118B = -11B.
+
+Hmm, that's slightly negative. Let me reconsider. At price 95 (Q4 level):
+Revenue: 95 × 20.25B = 1,924B. Production cost: 1,776B. Gross: 148B. Minus fixed 118B = 30B profit.
+
+At price 97 (Q1 level with zero marketing):
+Revenue: 97 × 20.25B = 1,964B. Production cost: 1,776B. Gross: 188B. Minus fixed 118B = 70B profit.
+
+The Q1 result (64.4B profit at price 97, zero marketing, full capacity) is the best benchmark. The issue is that demand dropped over time as competitors cut prices. But marketing didn't help — it only hurt.
+
+**Revised optimal: Price = 95, Quantity = full capacity, Marketing = 0.**
+
+At price 95:
+- We're still competitive (below most competitors at 96-100)
+- Margin per basket at full capacity: 95 - 87.73 = 7.27 VND
+- Total gross: 7.27 × 20.25B ≈ 147B
+- Minus fixed costs 118B = ~29B profit per quarter
+- With zero marketing waste, this is clean profit
+
+But Q1 showed 64B profit at price 97. The question is whether demand at 95 will still exceed capacity. Given Q4 had demand of 22.3B at price 95 (even with 40B marketing), yes it will.
+
+**FINAL STRATEGY:**
+
+1. **Price = 95** — competitive enough to ensure demand exceeds capacity, but high enough to maintain healthy margins. If competitors all drop below 95, consider 94.
+2. **Quantity = full capacity (K = 20,250,967,164)** — always produce maximum since demand will exceed capacity at price 95.
+3. **Marketing = 0** — absolutely no marketing spend. The data proves conclusively that marketing reduces profit without increasing demand.
+
+**Contingency rules:**
+- If demand falls below capacity for two consecutive quarters at price 95, reduce price by 1 point (to 94, then 93).
+- If competitors all price below 93, hold at 93 and accept lower margins rather than engaging in a price war below 91.
+- Never spend on marketing regardless of circumstances.
+- Always produce at full capacity unless demand has been below capacity for 3+ consecutive quarters, in which case reduce production to match expected demand.

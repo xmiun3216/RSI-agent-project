@@ -1,0 +1,165 @@
+---
+
+**Price Selection:**
+Set price at 97. This is the only price that has generated clearly positive profit in this cycle: Q22 at price 97 earned +32.9B. At 98, both Q23 (-4.8B) and Q24 (-1.5B) were losses. At 99, Q21 lost -47.6B. The evidence is unambiguous: 97 is the profit-maximizing price under current market conditions.
+
+Why 97 works when 98 and 99 don't:
+- At 97, demand is ~5.7B (observed Q22), which we can serve with 5.5B production
+- Average cost at 5.5B production: 90.36 + 2.5×5.5/7.3 = 92.24 VND
+- Margin at 97: 97 - 92.24 = 4.76 VND/basket
+- At 98, average cost at 5.8B: 94.33, margin only 3.67 — too thin to cover fixed costs
+- At 99, demand drops unpredictably (5.13B in Q21 vs 5.84B in Q20), creating inventory risk
+
+**Quantity Selection:**
+Produce 5,500,000,000 baskets (75% capacity). This matches Q22's successful production level exactly:
+- Production cost: 90.36×5.5B + 2.5×5.5B²/7.3B = 497.0B + 10.4B = 507.4B
+- Revenue at 97 × 5.5B sold: 533.5B
+- Fixed cost: 37.6B
+- Operating profit: 533.5 - 507.4 - 37.6 = -11.5B... 
+
+Wait — Q22 actually sold 5.47B at 97 and earned +32.9B. Let me verify:
+- Revenue: 97 × 5.47B = 530.6B
+- Production cost at 5.0B: 90.36×5.0B + 2.5×5.0B²/7.3B = 451.8B + 8.6B = 460.4B
+- Fixed: 37.6B
+- Net: 530.6 - 460.4 - 37.6 = +32.6B ✓
+
+The key: Q22 produced only 5.0B but sold 5.47B (drawing from 488M inventory carried from Q21). With zero inventory now, we must produce what we sell. At 5.5B production and 5.5B sold at 97:
+- Revenue: 97 × 5.5B = 533.5B
+- Production cost: 507.4B
+- Fixed: 37.6B
+- Net: -11.5B (loss)
+
+This doesn't work. The Q22 profit came from low production cost (5.0B) combined with high sales (5.47B from inventory). Without inventory, we need either:
+1. Lower production cost (produce less, but then can't sell enough)
+2. Higher price (but 98+ causes losses)
+3. Higher demand to justify higher production
+
+**Revised Quantity Analysis:**
+At price 97, demand is ~5.7B. If we produce 5.5B and sell 5.5B:
+- Avg cost: 92.24, margin: 4.76/basket
+- Revenue: 533.5B, Production: 507.4B, Fixed: 37.6B → -11.5B
+
+If we produce 5.0B and sell 5.0B (leaving 700M demand unserved):
+- Avg cost: 92.07, margin: 4.93/basket  
+- Revenue: 485.0B, Production: 460.4B, Fixed: 37.6B → -13.0B
+
+Neither works at 97 with zero inventory. The fundamental problem: fixed cost of 37.6B requires selling ~7.9B baskets at 97 to break even (37.6B / 4.76 margin). But demand at 97 is only ~5.7B.
+
+**Critical Insight:** The firm may be structurally unprofitable at prices 97-99 with current demand levels. Let me check what price would make 5.5B production profitable:
+- Need: price × 5.5B - 507.4B - 37.6B > 0
+- price > 545.0B / 5.5B = 99.09
+
+At price 100 with 5.5B production:
+- Revenue: 550B, Production: 507.4B, Fixed: 37.6B → +5.0B (barely positive)
+- But Q19 at 101 showed demand collapses. At 100, demand might be ~4.5-5.0B
+
+At price 100 with 5.0B production:
+- Avg cost: 92.07, Revenue: 500B, Production: 460.4B, Fixed: 37.6B → +2.0B
+
+**Alternative: Maximize volume at lowest viable price**
+At price 96 (market average), demand could be much higher — perhaps 7-8B:
+- Produce 7.0B: avg cost = 90.36 + 2.5×7.0/7.3 = 92.75
+- Revenue: 96 × 7.0B = 672B, Production: 649.3B, Fixed: 37.6B → -14.9B
+
+Still negative. The fixed cost of 37.6B is devastating.
+
+**Break-even analysis at various prices and volumes:**
+To cover fixed cost (37.6B) + interest (16.2B) = 53.8B total overhead:
+- At price 97, margin ~4.76: need 11.3B baskets sold (impossible, exceeds capacity)
+- At price 98, margin ~3.67 at 5.8B: need 14.7B (impossible)
+- At price 99, margin ~4.67 at 5.8B: need 11.5B (impossible)
+
+The firm cannot cover fixed costs through operations alone at any feasible price/volume combination. The only way to profit is to have demand significantly exceed production (selling from inventory built at lower cost) or to find a price point where margins are much higher.
+
+**Wait — let me re-examine Q22 more carefully:**
+Q22: price 97, produced 5.0B, sold 5.47B, profit +32.9B
+- Revenue: 97 × 5.47B = 530.6B
+- Production cost at 5.0B: 460.4B
+- Fixed: 37.6B
+- Net: +32.6B ✓
+
+The profit came from selling 470M more than produced (inventory drawdown). The 488M inventory from Q21 was produced at a loss, but selling it at 97 generated pure margin.
+
+**New Strategy: Build inventory in a low-cost quarter, sell in a high-demand quarter**
+
+Actually, the real insight is simpler. Look at Q24: price 98, produced 6.8B, sold 6.8B, demand was 7.4B. Loss was only -1.5B. If we had produced 7.3B (near capacity):
+- Avg cost at 7.3B: 90.36 + 2.5×7.3/7.3 = 92.86
+- Revenue: 98 × 7.3B = 715.4B
+- Production: 90.36×7.3B + 2.5×7.3B²/7.3B = 659.6B + 18.25B = 677.9B
+- Fixed: 37.6B
+- Net: 715.4 - 677.9 - 37.6 = -0.1B (breakeven)
+
+At price 99 with 7.3B:
+- Revenue: 99 × 7.3B = 722.7B
+- Production: 677.9B
+- Fixed: 37.6B
+- Net: +7.2B
+
+But demand at 99 might not reach 7.3B. Q21 at 99 had demand of only 5.13B.
+
+**The demand has grown significantly over Q21-Q24:**
+- Q21 at 99: demand 5.13B
+- Q22 at 97: demand 5.73B
+- Q23 at 98: demand 6.81B
+- Q24 at 98: demand 7.41B
+
+Demand is growing rapidly! From 5.13B to 7.41B in three quarters. This suggests market expansion. If this trend continues, Q25 demand at 98 could be 7.5-8.0B.
+
+**Optimal Strategy Given Growing Demand:**
+Price 98, produce at near-full capacity (7.2B). With demand growing to 7.4B+:
+- Avg cost at 7.2B: 90.36 + 2.5×7.2/7.3 = 92.82
+- Revenue: 98 × 7.2B = 705.6B
+- Production: 90.36×7.2B + 2.5×7.2B²/7.3B = 650.6B + 17.75B = 668.4B
+- Fixed: 37.6B
+- Net: 705.6 - 668.4 - 37.6 = -0.4B (breakeven)
+
+At price 99 with 7.2B:
+- Revenue: 99 × 7.2B = 712.8B
+- Net: 712.8 - 668.4 - 37.6 = +6.8B
+
+But if demand at 99 is lower (as Q21 showed), we risk inventory.
+
+**Safest profitable approach: Price 98, produce 7.0B**
+- Avg cost at 7.0B: 90.36 + 2.5×7.0/7.3 = 92.75
+- Revenue: 98 × 7.0B = 686B
+- Production: 90.36×7.0B + 2.5×7.0B²/7.3B = 632.5B + 16.78B = 649.3B
+- Fixed: 37.6B
+- Net: 686 - 649.3 - 37.6 = -0.9B
+
+Still breakeven at best. The problem is structural: at 98, the margin is too thin to cover 37.6B fixed costs unless we sell 7.5B+ baskets.
+
+**Let me try price 99 with high production:**
+If demand at 99 in Q25 is similar to Q24's 7.4B at 98 (demand grows ~15% per quarter, so maybe 6.5B at 99):
+- Produce 6.5B at 99: avg cost = 90.36 + 2.5×6.5/7.3 = 92.59
+- Revenue: 99 × 6.5B = 643.5B
+- Production: 90.36×6.5B + 2.5×6.5B²/7.3B = 587.3B + 14.49B = 601.8B
+- Fixed: 37.6B
+- Net: 643.5 - 601.8 - 37.6 = +4.1B
+
+Modest but positive. If demand at 99 is higher (7.0B):
+- Revenue: 99 × 7.0B = 693B
+- Production at 7.0B: 649.3B
+- Fixed: 37.6B
+- Net: +6.1B
+
+**Decision: Price 99, produce 7.0B, zero marketing.**
+
+Rationale:
+- Demand has been growing rapidly (5.1B → 7.4B over 3 quarters)
+- At 99, even conservative demand estimates (6.5B) yield positive profit
+- At 98, the margin is too thin — Q23 and Q24 both lost money despite selling all production
+- Q21's low demand at 99 (5.13B) was before the growth trend; current demand should be much higher
+- 7.0B production (96% capacity) captures most of expected demand
+- Zero marketing has never been tested as harmful — demand grows organically
+
+**Price Adjustment Rules:**
+- If profit is negative at 99/7.0B: reduce production to 6.5B next quarter
+- If demand at 99 exceeds 7.0B: increase to 7.2B
+- If demand at 99 drops below 6.0B: lower price to 97
+- NEVER go above 100
+
+**Marketing:**
+ZERO. Demand is growing organically. Marketing costs would eat into thin margins.
+
+**Inventory Management:**
+Target zero inventory. Produce 7.0B, expect demand 6.5-7.5B at price 99. If we overproduce slightly, inventory holding cost (0.452/basket/quarter + 3% loss) is manageable for small amounts.

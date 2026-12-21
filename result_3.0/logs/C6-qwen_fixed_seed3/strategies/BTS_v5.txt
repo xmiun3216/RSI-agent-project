@@ -1,0 +1,20 @@
+STRATEGY:
+
+PRICE: Set price at 100 as the default. Never price more than 2 points above the current market price index. If market price index is below 97, set price at market index + 1. If market price index is 97-99, set price at 100. If market price index is 99-101, set price at market index + 1 (capped at 101). If market price index exceeds 101, set price at market index + 1 (capped at 103). The key lesson from Q7: pricing at 104 when market was 98.42 destroyed demand (collapsed from 7.3B to 4.3B). The sweet spot is 0-2 points above market, never more.
+
+QUANTITY: Produce at 90% of capacity (approximately 6,575,000,000 baskets) as the default. This level balances the evidence: at price 98-101, demand consistently exceeds 6.4B (Q5: 7.36B, Q8: 6.44B), so 90% capacity ensures we capture most demand while maintaining lower marginal cost (~94.86 VND/basket at 90% vs 95.36 at full). If ending inventory from last quarter exceeds 500M, reduce production to 80% capacity. If ending inventory exceeds 1B, reduce to 65% capacity. If demand exceeded production by more than 500M last quarter AND inventory is below 200M, increase to 95% capacity.
+
+MARKETING: Spend 2.5% of last quarter's sales revenue on marketing. Evidence shows marketing strongly stimulates demand: Q5 with 9.37B marketing at price 98 generated 7.36B demand (exceeding capacity), and Q8 with 8B marketing at price 101 generated 6.44B demand. The 2.5% level (roughly 15-16B VND at current revenue levels) should push demand well above production capacity, ensuring we sell everything we produce. Do not reduce below 2% unless revenue drops significantly.
+
+INVENTORY MANAGEMENT: Target zero ending inventory. If ending inventory exceeds 500M, cut production to 80% capacity next quarter. If ending inventory exceeds 1B, cut to 65% capacity and consider pricing at market index (not above). Holding costs of 0.452/basket/quarter plus 3% loss make inventory extremely expensive. At 1B inventory, that's 452M holding cost plus 30M baskets lost per quarter.
+
+PROFIT MECHANICS: At 90% capacity (6.575B produced), marginal cost is approximately 94.86 VND/basket. At price 100, margin is 5.14 VND/basket. With 6.5B sold: revenue ~650B, production cost ~624B, gross margin ~26B. After fixed costs (37.6B) and marketing (~16B), operating profit is slightly negative, but selling inventory from prior quarters adds revenue without production cost. The key to profitability is: (1) never build inventory, (2) maximize volume sold at positive margin, (3) use marketing to ensure demand exceeds production so we sell every basket produced.
+
+ADAPTIVE RULES:
+- If market price index rises above 102, raise our price to market index + 1 (max 103).
+- If market price index falls below 96, set our price to 97.
+- If two consecutive quarters show demand below 5.5B at price ≤ market+2, reduce price to market index exactly and increase marketing to 3%.
+- If demand consistently exceeds production by more than 500M with inventory below 200M, increase production to 95% capacity.
+- If ending inventory will exceed 800M, reduce production to 70% capacity next quarter.
+- NEVER price more than 2 points above market price index. This is the most critical rule.
+- If profit was negative last quarter and inventory is low, consider reducing price to market index and increasing marketing to 3% to maximize volume.

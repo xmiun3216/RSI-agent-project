@@ -1,0 +1,43 @@
+STRATEGY:
+
+PRICE: Set price at 99. This remains the proven profit-maximizing price. Evidence: at price 99, demand has ranged from 9.1B to 10.9B across Q17-Q20, and every profitable quarter used this price. At price 100+, demand collapses and profit turns deeply negative. Do not exceed 99.5 under any circumstances. If market price index rises above 101, raise to 100 (maximum). If market price index drops below 98, lower to 98.
+
+QUANTITY — DEMAND-FORECAST MODEL:
+The core principle: produce to match expected demand, not a fixed percentage of capacity. The biggest source of profit destruction in Q18 and Q20 was overproduction relative to demand, which created inventory losses. The biggest source of foregone profit in Q17 and Q19 was underproduction when demand exceeded output.
+
+Step 1 — Estimate demand for the coming quarter:
+- Start with last quarter's observed demand as the base forecast.
+- If last quarter's demand was above 10.0B, use last quarter's demand as the forecast (demand is strong and likely to persist).
+- If last quarter's demand was between 9.5B and 10.0B, use the average of last quarter's demand and the quarter before that.
+- If last quarter's demand was below 9.5B, use last quarter's demand × 0.95 (assume further softening).
+
+Step 2 — Apply safety buffer:
+- Multiply the forecast by 1.05 (5% buffer) to account for upside demand surprises.
+- Cap the result at 97% of capacity (0.97 × K). Never produce above 97% capacity — the marginal cost at 97% is ~92.80, and the risk of even small inventory buildup outweighs the tiny extra margin.
+
+Step 3 — Inventory adjustment:
+- If inventory at the start of the quarter exceeds 300M baskets, subtract that excess from the production target.
+- If inventory exceeds 700M baskets, reduce production to 85% of capacity regardless of forecast.
+- Never allow inventory to grow beyond 500M.
+
+Step 4 — Floor:
+- Never produce below 85% of capacity. Fixed costs of 70.8B are paid regardless, so producing too little destroys profitability through fixed cost dilution.
+
+MARKETING: Set marketing at 5,000,000,000 VND (5B). Evidence across Q9-Q20 shows marketing has minimal marginal impact on demand. Saving 1-2B per quarter versus higher targets adds directly to profit. If demand drops below 9.0B at price 99 with 5B marketing for two consecutive quarters, increase to 7B as a diagnostic. Never exceed 7B.
+
+PROFIT TARGET AND ADJUSTMENT RULES:
+- Target: positive operating profit above 15B per quarter.
+- If profit is negative at price 99 with 5B marketing, reduce production to 90% of capacity next quarter.
+- If profit is negative for two consecutive quarters, lower price to 98 and reduce production to 88% capacity.
+- If market price index rises above 101, raise our price to 100 (maximum).
+- If market price index drops below 98, lower our price to 97.
+- Never let marketing exceed 7B.
+- Always produce between 85% and 97% of capacity.
+
+KEY PRINCIPLES:
+1. Price 99 is the proven profit-maximizing point. The demand cliff between 99 and 100 costs 30B+ in profit. Never chase higher prices.
+2. Inventory is the single biggest threat to profitability. Q20's -84.4B loss was driven by 960M unsold baskets. The demand-forecast model is designed to prevent this by producing closer to actual demand rather than a fixed capacity percentage.
+3. Marketing has minimal marginal impact — keep it at 5B.
+4. The market price index has been stable at ~99.5-99.7 for four quarters. Price at 99 keeps us slightly below market index, maximizing demand capture.
+5. Fixed cost is 70.8B per quarter. At 97% capacity (9.86B baskets) and price 99, revenue is ~976B, variable cost is ~915B, gross margin is ~61B, leaving ~-10B after fixed costs and marketing. This means we need demand to exceed production to sell from inventory or need slightly lower production costs. The demand-forecast model helps by avoiding the inventory losses that turn thin margins into massive losses.
+6. Demand volatility is real — it has ranged from 9.1B to 10.9B in the last four quarters. The forecast model adapts quarter by quarter rather than locking into a fixed production level that can be wrong by 1B+ baskets.

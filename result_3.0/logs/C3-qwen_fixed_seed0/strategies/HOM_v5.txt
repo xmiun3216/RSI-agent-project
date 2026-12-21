@@ -1,0 +1,15 @@
+STRATEGY:
+
+PRICE: Set price at exactly 98 every quarter. This is the only price tested that generated demand exceeding full capacity (4.64B baskets). At 101 and 103, demand fell well below capacity, creating costly inventory. At 98, demand was 4.75B-5.22B, comfortably above capacity. Do not raise price even if demand exceeds capacity — the extra margin per basket from a higher price is more than offset by lost sales volume and inventory holding costs.
+
+QUANTITY: Produce at full capacity (4,643,570,530 baskets) every quarter. Since demand at price 98 consistently exceeds capacity, there is no risk of unsold inventory from current production. Any existing inventory from prior quarters will be sold alongside current production since demand exceeds capacity.
+
+MARKETING: Set marketing at approximately 6,500,000,000 VND per quarter (roughly 50% of the previous ~13B level). Rationale: at price 98, demand already exceeds capacity by 100M-570M baskets without marketing being the binding constraint — the constraint is production capacity, not demand. Reducing marketing from 13B to 6.5B saves ~6.5B VND per quarter, which flows directly to profit. If in any quarter demand drops below capacity (indicating marketing was cut too far), increase marketing back toward 10B in the following quarter. But start at 6.5B and observe.
+
+INVENTORY MANAGEMENT: If inventory exists at the start of a quarter, it will be sold since demand at 98 exceeds capacity. No special action needed — just continue producing at full capacity at price 98. Do not lower price to clear inventory; at 98, inventory clears naturally through excess demand.
+
+ADAPTIVE RULES:
+- If demand falls below capacity at price 98 for two consecutive quarters, reduce price to 97 and check if demand recovers.
+- If marketing at 6.5B causes demand to fall below capacity, increase marketing to 9B next quarter.
+- Never price above 99. The data shows demand drops sharply above 98 (from 4.75B at 98 to 3.52B at 103). The revenue loss from unsold inventory and holding costs far outweighs any per-unit margin gain.
+- Never reduce production below full capacity unless demand has been below capacity for multiple quarters at price 97 or lower.

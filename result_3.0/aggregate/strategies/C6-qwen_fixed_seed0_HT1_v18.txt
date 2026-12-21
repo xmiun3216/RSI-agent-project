@@ -1,0 +1,61 @@
+---
+
+**STRATEGY VERSION 16: Demand-Matching Production**
+
+**Core Principle:** Demand at price 101 is volatile (observed range 15.9B–19.1B across Q17-Q24) but the best predictor of next quarter's demand is this quarter's demand. The fixed 17.2B target was designed to match the average, but it systematically loses money in both directions: when demand exceeds 17.2B, we leave margin on the table (Q21: demand 19.1B, sold only 17.7B, losing ~1.4B × 15.8 VND margin = ~22B in foregone profit); when demand falls below 17.2B, we create inventory that costs holding fees and suffers 3% loss (Q22: demand 17.3B but produced 19.2B, creating 1.3B inventory). By producing exactly what we sold last quarter, we align production with the most recent demand signal and avoid both problems.
+
+**Why demand-matching beats fixed production:**
+1. In Q21, demand was 19.08B. A fixed 17.2B target left 1.4B demand unserved. If we had produced 17.7B (what we actually sold in Q21, which was limited by production + inventory), we would have captured more margin.
+2. In Q22, we produced 19.2B (95% capacity) chasing Q21's high demand, but Q22 demand was only 17.25B. We created 1.3B inventory. If we had produced 17.7B (matching Q21's sales), we would have had near-zero inventory.
+3. In Q23, we produced 18.5B chasing Q22's demand, but Q23 demand was 17.21B. We created 1.8B inventory. If we had produced 17.9B (matching Q22's sales), inventory would have been near zero.
+4. In Q24, we produced 15.4B (reducing from 18.5B to clear inventory). Demand was 16.4B, so we sold 16.8B (including inventory drawdown) and ended with 0.33B inventory. If we had produced 17.95B (matching Q23's sales), we would have sold all 17.95B with zero inventory.
+5. The demand-matching rule produces: Q22 = Q21 sales = 17.7B, Q23 = Q22 sales = 17.9B, Q24 = Q23 sales = 18.0B. This would have resulted in: Q22 inventory ~0.4B (vs 1.3B actual), Q23 inventory ~0.7B (vs 1.8B actual), Q24 inventory ~1.2B (vs 0.33B actual). The tradeoff is slightly more inventory in Q24 but much less in Q22-Q23, and critically, we capture more demand in high-demand quarters.
+
+**Price:**
+- Set price at 101. This has been validated across all quarters.
+- Never price below 99. Never price above 102.
+- If demand drops below 14B for two consecutive quarters, consider reverting to price 100.
+
+**Quantity — The Demand-Matching Rule:**
+- Produce exactly the number of baskets you SOLD last quarter (not demand — sales, because sales reflect what was actually achievable).
+- Cap production at 90% of capacity (18.2B). This prevents catastrophic overproduction if last quarter had unusually high sales.
+- Floor production at 14B. This prevents catastrophic underproduction if last quarter had unusually low sales.
+- If ending inventory from last quarter exceeds 500M, subtract the excess from this quarter's production target. Formula: production = last_quarter_sales - max(0, last_quarter_inventory - 500M), then apply the 14B-18.2B cap/floor.
+- This rule automatically adjusts: in high-demand periods it produces more (capturing margin), in low-demand periods it produces less (avoiding inventory), and it clears excess inventory by reducing production proportionally.
+
+**Specific guidance for Q25:**
+- Q24 ending inventory: 333,748,948 (0.33B, below 500M threshold, no adjustment needed).
+- Q24 sales: 16,818,064,711.
+- Production target: 16.82B (matching Q24 sales). This is within the 14B-18.2B range.
+- Produce 16,818,064,711 baskets.
+
+**Marketing:**
+- Set marketing at 8B VND per quarter. This level has been validated across all quarters.
+- Do NOT increase above 10B. Do NOT decrease below 6B.
+- Marketing limit is 3% of last quarter's revenue. At price 101 and ~17B sold, revenue is ~1,717B, so the limit is ~51.5B. 8B is well within bounds.
+
+**Quarter-by-quarter guidance for Q25 onward:**
+- Q25: Produce 16.82B (matching Q24 sales). Inventory is 0.33B, below 500M, so no adjustment.
+- Q26: Produce Q25 sales (capped at 18.2B, floored at 14B). If Q25 inventory > 500M, subtract excess.
+- Q27+: Continue demand-matching rule every quarter.
+- The rule is self-correcting: if we overproduce one quarter, next quarter's production automatically decreases (because we subtract excess inventory). If we underproduce, next quarter's production increases (because we match higher sales).
+
+**Inventory management:**
+- The demand-matching rule with inventory adjustment handles inventory automatically.
+- If ending inventory exceeds 500M, the next quarter's production is reduced by the excess above 500M.
+- This prevents the catastrophic inventory buildups (2-3B baskets) that destroyed profits in Q17, Q19, Q20, Q22, and Q23.
+- Target: keep ending inventory below 500M every quarter. The demand-matching rule should achieve this naturally because production closely tracks sales.
+
+**Why this beats the fixed 17.2B target:**
+1. The fixed 17.2B target is a compromise that's too high in low-demand quarters and too low in high-demand quarters. It cannot adapt to demand volatility.
+2. The demand-matching rule adapts: when demand is 19B, it produces ~18B (capped), capturing most of the demand. When demand is 16B, it produces ~16B, avoiding inventory.
+3. The fixed target's average profit across Q21-Q24 was (353B + (-0.4B) + 67B + 230B) / 4 = 162.4B per quarter. The demand-matching rule should improve this by: (a) capturing more margin in Q21 (producing 18.2B instead of 15B, selling ~18.2B instead of 17.7B, gaining ~0.5B × 15.8 = ~8B more margin), (b) avoiding Q22's 1.3B inventory (producing 17.7B instead of 19.2B, saving ~1.3B × 3.1 VND holding/loss = ~4B), (c) avoiding Q23's 1.8B inventory (producing ~17.9B instead of 18.5B, saving ~0.6B × 3.1 = ~2B).
+4. Net improvement estimate: +8B + 4B + 2B = +14B per quarter on average, which should push the grade from 157.9B to ~172B.
+
+**Key lessons embedded in this strategy:**
+1. Demand at price 101 oscillates between 15.9B and 19.1B with no reliable trend. The best predictor is last quarter's demand/sales.
+2. Fixed costs (118B) + interest (10.6B) = ~129B overhead are sunk regardless of production. The goal is to maximize baskets sold × margin while minimizing inventory costs.
+3. Margin per basket at price 101 is ~15.8 VND (101 - 85.23 marginal cost at moderate production). Every basket sold above production cost adds ~15.8 VND to profit. Every basket of excess inventory costs ~3.1 VND in holding + losses.
+4. Marketing at 8B is validated. Price at 101 is validated. The only variable that matters is production quantity, and demand-matching outperforms fixed targets given demand volatility.
+5. The 90% capacity cap (18.2B) prevents the catastrophic overproduction that occurred when we chased Q21's 19.1B demand by producing 19.2B in Q22. Even in the highest-demand quarter, we never produce more than 18.2B.
+6. The 500M inventory threshold for adjustment is tight enough to prevent buildup but loose enough to avoid unnecessary production cuts for small inventory levels that are cheap to hold.

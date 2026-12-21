@@ -1,0 +1,34 @@
+---
+
+**STRATEGY**
+
+**Price:** Set price at 98. This is the only price that has generated positive profit. Both 97 (Q17: -66.8B) and 100 (Q19: -71.9B) produced large losses. At 98, the contribution margin over average marginal cost (~90 VND) is approximately 8 VND per basket. Do not deviate from 98 unless demand at 98 drops below 7B for two consecutive quarters, in which case lower to 96.
+
+**Quantity — Demand-Matching Production Rule:**
+The fundamental lesson from Q21-Q24 is that production must match demand, not exceed it. Overproduction creates inventory that costs 0.44 VND/basket/quarter to hold and loses 3% per quarter. The inventory-threshold approach (v14) still allowed overproduction when demand dropped unexpectedly. Instead, use the previous quarter's actual demand as the production target.
+
+**Production formula:**
+- If you have demand data from last quarter: produce exactly that demand figure, rounded to the nearest 100M baskets.
+- If this is the first quarter with no demand history: produce 8.5B baskets (a conservative midpoint of observed demand range 7.9B–9.5B).
+- Never produce more than 10.0B baskets regardless of what demand data suggests.
+- Never produce less than 7.0B baskets regardless of what demand data suggests.
+
+**Why this works:** In Q21, demand was 9.47B and we produced 8.0B — we sold 9.72B (drawing down inventory) and earned +162.6B. In Q22, demand dropped to 7.89B but we produced 9.5B — we overproduced by 1.6B, inventory ballooned to 1.48B, and we lost -130.7B. In Q24, demand was 9.01B and we produced 8.0B — we sold 9.28B and earned +118.8B. The pattern is clear: when production ≤ demand, profit is strongly positive. When production > demand, profit is deeply negative. By setting production equal to last quarter's demand, we ensure production never exceeds what the market will absorb, keeping inventory near zero and eliminating holding costs and inventory losses entirely.
+
+**Handling demand volatility:** Demand has ranged from 7.89B to 9.47B over recent quarters. If demand drops sharply one quarter, the next quarter's production automatically adjusts downward. If demand rises, the next quarter's production adjusts upward. This creates a natural feedback loop that prevents inventory accumulation. The one-quarter lag means we may slightly underproduce or overproduce by up to ~1.5B in any given quarter, but this is far better than the systematic overproduction of the old rule.
+
+**Marketing:** Maintain zero marketing spend. Demand at 98 has been 7.9–9.5B, consistently strong. Marketing costs would directly reduce profit without evidence of demand stimulation being needed. Revisit only if demand drops below 7B for two consecutive quarters.
+
+**Quarter-by-quarter execution plan:**
+
+- **Q25:** Last quarter (Q24) demand was 9.01B. Produce 9.0B at price 98. Inventory is 749M (manageable). Expected: sell ~9.0B from production plus draw ~749M from inventory = ~9.7B total sales. Ending inventory should be near zero or very low. Profit should be strongly positive (~120-160B) given the 8 VND margin on ~9.7B sales minus 70.8B fixed costs.
+- **Q26:** Produce whatever Q25's demand was (likely 8.5-9.5B). If Q25 ended with near-zero inventory, this is the ideal configuration.
+- **Q27 onward:** Continue demand-matching. The strategy self-adjusts each quarter.
+
+**Monitoring rules:**
+- Track inventory every quarter. Target: inventory below 500M at all times.
+- If inventory exceeds 1.0B at end of any quarter, cut next quarter's production by an additional 1.0B below the demand-matching figure (to accelerate drawdown).
+- If inventory is below 200M and demand exceeded production last quarter, add 0.5B to production to rebuild a small buffer.
+- If demand drops below 7.5B for two consecutive quarters, reduce price to 96 to stimulate volume.
+- If profit is positive for two consecutive quarters with inventory below 500M, the strategy is working — maintain course.
+- Never produce above 10.0B. Never let inventory exceed 1.5B.

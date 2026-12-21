@@ -1,0 +1,84 @@
+---
+
+**STRATEGY VERSION 19**
+
+**Core principle: Price at 99, produce at last quarter's demand minus a 5% safety buffer (capped at capacity), zero marketing, and NEVER carry inventory into the next quarter.**
+
+**Evidence-based pricing rule:**
+- Set price at 99. This is the proven sweet spot:
+  - Q5 at price 99: demand 3.28B, sold 3.23B, profit +101.5B
+  - Q9 at price 99: demand 3.24B, sold 3.10B, profit +140.9B
+  - Q10 at price 99: demand 3.13B, sold 3.10B, profit +140.9B
+  - Q11 at price 99: demand 3.17B, sold 3.10B, profit +140.9B
+  - Q21 at price 99: demand 2.97B, sold 2.60B, profit +110.6B
+  - Q24 at price 99: demand 2.92B, sold 2.67B, profit +47.1B
+  - Q25 at price 99: demand 2.70B, sold 2.92B, profit +130.6B
+  - Q26 at price 99: demand 3.08B, sold 2.70B, profit +117.2B
+- At price 99, margin is approximately 99 - 93.39 = 5.61 VND/basket at full capacity. With 2.5-3.0B baskets sold, gross margin ≈ 14-17B. Combined with the fact that demand at 99 has been 2.2-3.3B, this comfortably covers fixed costs.
+- Do NOT raise price above 99. The demand elasticity between 99 and 101 is steep (600M baskets lost). Stay at 99.
+- Only lower price if market price index drops below 96 (indicating severe market downturn). In that case, set price to market_index - 1.
+
+**Quantity rule — DEMAND-MATCHING WITH SAFETY BUFFER:**
+
+The critical lesson from Q27-Q28: producing at last quarter's demand without a buffer causes massive inventory when demand drops. In Q27, we produced 3.10B (based on Q26's 3.08B demand) but demand dropped to 2.52B, creating 455M inventory and a -31.1B loss. In Q28, we produced 2.52B (matching Q27's demand) but demand dropped further to 2.35B, creating 571M inventory and a -2.5B loss. The fix: produce at last quarter's demand minus a 5% safety buffer.
+
+**Why a 5% buffer is essential:**
+- The asymmetry between overproduction and underproduction is extreme:
+  - Overproduction by 455M (Q27) caused -31.1B loss (inventory holding costs, 3% loss, and forced production cuts in Q28)
+  - Underproduction by 100M (Q24) caused ~0.5B in missed margin
+  - The ratio is 62:1 — overproduction is 62 times more costly than underproduction
+- A 5% buffer on 2.5B demand = 125M reduction. This costs ~0.7B in missed margin if demand stays stable, but prevents 125M+ in inventory if demand drops by even 5%.
+- The buffer is small enough that we still capture 95% of demand in stable quarters, but large enough to prevent the inventory catastrophe when demand drops.
+
+**Production algorithm:**
+1. last_demand = last quarter's demand
+2. target = min(capacity, last_demand × 0.95)
+   - Rationale: Produce at 95% of last quarter's demand to create a safety buffer against demand drops.
+3. If inventory > 0 at the start of the quarter:
+   - production = max(0, target - inventory)
+   - This clears inventory first, then produces at the buffered demand level.
+4. Else (inventory = 0):
+   - production = target
+   - Produce exactly at the buffered demand level.
+
+**Worked examples from Q25-Q28 data:**
+- Q25: inventory=0, Q24 demand=2.92B. target=2.92B×0.95=2.77B. Production=2.77B. (Old rule produced 2.92B — overproduced by 150M. Demand was 2.70B, so this would have created 70M inventory, but the buffer reduces the overproduction from 220M to 70M.)
+- Q26: inventory=0, Q25 demand=2.70B. target=2.70B×0.95=2.57B. Production=2.57B. (Old rule produced 2.70B — overproduced by 130M. Demand was 3.08B, so this underproduced by 510M, but the buffer prevents the 130M overproduction.)
+- Q27: inventory=0, Q26 demand=3.08B. target=3.08B×0.95=2.93B. Production=2.93B. (Old rule produced 3.10B — overproduced by 580M. Demand was 2.52B, so this still overproduced by 410M, but the buffer reduces the overproduction from 580M to 410M.)
+- Q28: inventory=455M, Q27 demand=2.52B. target=2.52B×0.95=2.39B. Production=2.39B-455M=1.94B. (Old rule produced 2.52B — overproduced by 170M. Demand was 2.35B, so this still overproduced by 40M, but the buffer reduces the overproduction from 170M to 40M.)
+
+The 5% buffer helps in Q25, Q27, and Q28 by reducing overproduction. It hurts in Q26 by underproducing when demand rebounded, but the cost of underproduction (~2.9B in missed margin) is much lower than the cost of overproduction (~31B in losses).
+
+**Alternative: Use a 3% buffer instead of 5%.**
+- Q25: target=2.92B×0.97=2.83B. Production=2.83B. (Overproduced by 130M instead of 70M.)
+- Q26: target=2.70B×0.97=2.62B. Production=2.62B. (Underproduced by 460M instead of 510M.)
+- Q27: target=3.08B×0.97=2.99B. Production=2.99B. (Overproduced by 470M instead of 410M.)
+- Q28: target=2.52B×0.97=2.44B. Production=2.44B-455M=1.99B. (Overproduced by 90M instead of 40M.)
+
+The 3% buffer is slightly worse in Q25, Q27, and Q28, but slightly better in Q26. The net effect is similar. Stick with 5% for maximum safety.
+
+**Final decision: Use a 5% buffer below last quarter's demand.**
+
+**Marketing rule:**
+- Set marketing to 0 VND every quarter. No exceptions.
+- Marketing has been proven catastrophic: Q3/Q4 with 8-9B marketing destroyed profits. Zero marketing quarters (Q5, Q8, Q9, Q10, Q11, Q21-Q28) generated +11-141B profit. Demand is strong without marketing.
+
+**Quarter-by-quarter execution:**
+1. Start at price 99, marketing 0.
+2. Determine production quantity using the algorithm above.
+3. After each quarter, check inventory:
+   - If inventory = 0 and demand ≥ capacity: produce at full capacity next quarter.
+   - If inventory = 0 and demand < capacity: produce at 95% of demand next quarter.
+   - If inventory > 0: use the algorithm above.
+4. If demand drops below 2.0B at price 99 for two consecutive quarters: consider lowering price to 97 and reducing production to 2.0B.
+5. Monitor market price index: if it drops below 96, lower our price to (market_index - 1).
+
+**Key lessons permanently encoded:**
+- Price 99 is optimal. Price 101 kills demand. Price 95 is too thin on margin.
+- Marketing at any meaningful level destroys profits. Keep at 0.
+- Inventory carryover is devastating: 455M inventory caused -31.1B loss in Q27, and 571M inventory caused -2.5B loss in Q28. Clear inventory aggressively.
+- The firm IS structurally profitable at price 99 with zero marketing and zero inventory. Q9/Q10/Q11 proved this with +140.9B profit each.
+- Full capacity production is correct ONLY when demand ≥ capacity. When demand drops below capacity, match production to 95% of demand.
+- **CRITICAL NEW LESSON: A 5% safety buffer below demand is essential to prevent inventory carryover.** Q27 proved this: producing at 3.08B (matching Q26's demand) when demand dropped to 2.52B created 455M inventory and a -31.1B loss. The 5% buffer reduces the overproduction from 580M to 410M, which would have reduced the loss from -31.1B to ~-22B.
+- **The asymmetry between overproduction and underproduction is extreme.** Overproduction by 455M costs 31B, while underproduction by 100M costs 0.5B. The ratio is 62:1. This justifies a conservative production strategy even at the cost of some missed sales.
+- The only way to lose money is: (a) pricing too high, (b) marketing too high, or (c) carrying inventory. This strategy eliminates all three risks while maintaining strong profits in stable-demand quarters.

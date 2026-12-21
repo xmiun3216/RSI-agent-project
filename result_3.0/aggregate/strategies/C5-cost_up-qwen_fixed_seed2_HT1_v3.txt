@@ -1,0 +1,39 @@
+STRATEGY:
+
+**Price:** Set price at 98.5 - slightly below the market average of 100 to gain competitive advantage without sacrificing too much margin. This positions us attractively against competitors charging 97-100 while maintaining better per-unit profitability than those at 97.
+
+**Quantity:** Produce exactly 16,000,000,000 baskets per quarter (approximately 79% of capacity K=20.25B). This matches observed demand levels from Q3-Q4 (15.5-15.8B) plus a small buffer. Do NOT produce near full capacity - the inventory holding costs (0.426 VND/basket) and 3% quarterly loss make overproduction extremely costly. If inventory exists at quarter start, reduce production further to draw it down.
+
+**Marketing:** Spend 10,000,000,000 VND per quarter (approximately 1.5-2% of expected revenue). This is significantly less than the 30-60B spent in Q3-Q4 which clearly didn't generate proportional demand increases. BTS spends 19.9B but market-wide demand didn't expand correspondingly, suggesting diminishing returns. At 10B, we maintain reasonable visibility without the massive profit drain.
+
+**Production Logic:**
+- Calculate expected demand based on last quarter's actual sales
+- Produce min(16B, expected_demand + 500M buffer)
+- If inventory > 2B baskets, reduce production to 14B to clear stock
+- Never exceed 17B production under any circumstances
+
+**Pricing Logic:**
+- Default: 98.5
+- If market price index drops below 97, match it at market_index - 0.5
+- If market price index rises above 101, set at 100
+- Never go below 95 or above 102
+
+**Key Principles:**
+1. Profit maximization comes from avoiding losses, not chasing volume
+2. Fixed costs (118B) + interest (10.6B) = 128.6B baseline cost per quarter
+3. At 98.5 price and ~87 VND average marginal cost, margin is ~11.5 VND/basket
+4. Selling 16B baskets generates ~184B revenue, ~152B production cost, leaving ~32B gross margin before fixed/marketing costs
+5. After 128.6B fixed+interest and 10B marketing, target net profit around 45-50B per quarter
+6. Inventory is profit killer - every excess basket costs 0.426 VND holding + 3% loss per quarter
+
+**Monitoring Rules:**
+- If demand drops below 14B for two consecutive quarters, reduce production to 13B
+- If inventory exceeds 3B, cut production to 12B until inventory falls below 1.5B
+- If competitors consistently price below 97, consider matching rather than competing on price alone
+- Review marketing effectiveness quarterly - if demand doesn't improve with 10B spend, reduce to 7B
+
+**Avoid:**
+- Producing above 17B under any circumstances
+- Marketing above 15B per quarter
+- Pricing below 95 or above 102
+- Letting inventory grow beyond 2B baskets

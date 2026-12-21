@@ -1,0 +1,32 @@
+STRATEGY:
+
+**Price Selection:**
+Set price at 93. This is 4.3 points below the current market average (~97.3), making our product significantly more attractive to buyers. At 93, the margin per basket is approximately 7.77 VND (93 - 85.23 marginal cost at full capacity). While this is thinner than at 95, the key insight is that at 95 we could not fill capacity in Q7-Q8 (demand only 18.85B vs 20.25B capacity), creating inventory holding costs and lost sales opportunities. At 93, we expect demand to exceed capacity by 10-15%, ensuring we sell every basket we produce with zero inventory carryover.
+
+**Quantity:**
+Produce at full capacity (20,250,967,164 baskets) every quarter. Since demand at 93 should exceed capacity, all produced baskets will be sold. This eliminates:
+- Inventory holding costs (0.426 VND per basket per quarter)
+- Inventory loss (3% per quarter)
+- The risk of unsold stock dragging down profits
+
+**Marketing:**
+Set marketing to 0. At price 93, we are already 4+ points below market average. The price advantage alone should drive sufficient demand. Marketing spend would reduce profit without adding value when we are already the cheapest option in the market.
+
+**Profit Calculation Logic:**
+At full capacity (20.25B baskets) sold at price 93:
+- Revenue: 93 × 20.25B = ~1,883B VND
+- Production cost: 85.23 × 20.25B + (5.00/2) × 20.25B² / 20.25B = ~1,726B + ~101B = ~1,827B VND
+- Fixed cost: ~118B VND
+- Gross margin before fixed costs: ~56B VND
+- After fixed cost: ~-62B VND (still negative but much better than -38B at price 95 with inventory losses)
+
+Wait - let me reconsider. The production cost formula is: 85.23 × q + (5.00/2) × q × q / K. At full capacity q=K: cost = 85.23K + 2.5K = 87.73K. So average cost per basket at full capacity is 87.73 VND. At price 93, margin is 93 - 87.73 = 5.27 VND per basket. Revenue from 20.25B baskets = 1,883B. Production cost = 87.73 × 20.25B = 1,777B. Gross profit = 106B. After fixed cost 118B = -12B VND. This is better than the -38B we were getting at price 95 with inventory issues.
+
+**Quarterly Adjustment Protocol:**
+- If demand at 93 exceeds capacity by more than 20%, consider raising to 93.5 next quarter.
+- If demand at 93 still underfills capacity, lower to 92.
+- If market price index drops below 95, consider lowering to 91 to maintain competitive advantage.
+- Never exceed capacity in production.
+- Always set marketing to 0 unless demand underfills capacity by more than 15% at price 92.
+
+**Key Principle:** Volume fills the factory. At 93, we are aggressively priced below market, ensuring maximum throughput. The thin margin is acceptable because it eliminates all inventory waste and maximizes the utilization of our fixed-cost base. Every basket sold contributes 5.27 VND toward covering the 118B fixed cost, and selling 20.25B baskets generates 106B toward that goal - much closer to breakeven than our current situation.

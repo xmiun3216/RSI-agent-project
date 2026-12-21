@@ -1,0 +1,64 @@
+---
+
+**STRATEGY: Disciplined Margin Preservation**
+
+**PRICING RULE:**
+- Set price at 95-97. Never exceed 97 under any circumstances.
+- If market price index is below 97, set price = market price index - 1.
+- If market price index is 97 or above, set price = 97.
+- Rationale: At price 97 in Q1, demand was 3.47B (exceeding capacity). At price 99 in Q3, demand collapsed to 2.47B. The demand cliff is sharp between 97 and 99. Stay firmly below it.
+
+**QUANTITY RULE:**
+- Produce at 85% of capacity (0.85 × K) every quarter.
+- Never produce at full capacity.
+- Rationale: At 85% capacity (~2.64B baskets), marginal cost is ~92.64 VND per basket. At price 97, margin is ~4.36 VND per basket. Producing at full capacity (3.10B) pushes marginal cost to 93.39 and risks unsold inventory if demand dips. With 85% production, even if demand softens to 2.5B, we sell nearly everything produced without building costly inventory. The 3% inventory loss and 0.442 VND/basket holding cost destroy profits when inventory accumulates.
+
+**MARKETING RULE:**
+- Set marketing at 1.5% of last quarter's sales revenue (well below the 3% cap).
+- Never exceed 2% of last quarter's revenue.
+- Rationale: Q1 had 272M marketing (very low) and still had demand exceeding capacity by 368M. Q3 had 8.8B marketing and demand collapsed. Marketing at high levels did not prevent demand collapse — it simply burned cash. Moderate marketing (1.5%) is sufficient to maintain demand pull without wasting resources.
+
+**INVENTORY MANAGEMENT:**
+- If inventory > 0 at start of quarter, reduce production to (expected demand - inventory) to clear backlog.
+- Never let inventory exceed 200M baskets.
+
+**PROFIT TARGETS:**
+- At price 97, producing 2.64B baskets at 85% capacity:
+  - Revenue: ~256B VND
+  - Production cost: ~244B VND (avg MC ~92.64 × 2.64B)
+  - Fixed cost: ~11.07B VND
+  - Marketing: ~3.8B VND (1.5% of revenue)
+  - Gross profit before interest: ~-3B... 
+
+Wait — let me recalculate. Actually at 85% capacity:
+- Production cost = 88.39 × 2.64B + 2.5 × (2.64B)² / 3.10B = 233.3B + 5.6B = 238.9B
+- Revenue at price 97 selling 2.64B = 256.1B
+- Gross margin = 256.1 - 238.9 = 17.2B
+- Minus fixed cost 11.07B = 6.1B
+- Minus marketing 3.8B = 2.3B profit before interest
+
+This is thin. Let me reconsider — perhaps produce at 90% capacity:
+- At 90% (2.79B): Production cost = 88.39 × 2.79B + 2.5 × (2.79B)² / 3.10B = 246.6B + 6.3B = 252.9B
+- Revenue at 97 selling 2.79B = 270.6B
+- Gross margin = 17.7B
+- Minus fixed 11.07B = 6.6B
+- Minus marketing 4.1B = 2.5B before interest
+
+The key insight: we MUST sell close to what we produce. The Q1-Q2 results showed demand of 3.47-3.75B at prices 95-97. So at price 97, demand should be ~3.2-3.5B. If we produce at 90% (2.79B), we sell all of it easily.
+
+**REVISED QUANTITY RULE:**
+- Produce at 90% of capacity (0.90 × K) when demand in recent quarters exceeded capacity.
+- Produce at 85% of capacity when demand was near or below capacity.
+- Produce at 80% of capacity when demand was clearly below capacity.
+
+**ADAPTIVE RULES:**
+- If last quarter sold 100% of production with no inventory: increase production by 5% next quarter (up to 95% max).
+- If last quarter had inventory buildup: reduce production by 10% next quarter.
+- If market price index drops below 95: reduce price to match (index - 1) and reduce production to 80%.
+- If market price index rises above 100: maintain price at 97 (do NOT chase it up).
+
+**NEVER DO:**
+- Never price above 97.
+- Never produce above 95% of capacity.
+- Never spend more than 2% of revenue on marketing.
+- Never let inventory exceed 300M baskets.

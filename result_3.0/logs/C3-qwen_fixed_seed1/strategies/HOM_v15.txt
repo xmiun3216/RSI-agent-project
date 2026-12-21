@@ -1,0 +1,26 @@
+STRATEGY:
+
+PRICE: Set price at 97. This has been the optimal price across 12+ quarters. Demand at 97 averages 4.23B per quarter while competitors cluster at 95-97. Do not raise above 97 (Q8 at 105 proved catastrophic). Do not drop below 97 unless two consecutive quarters show demand below 3.5B.
+
+QUANTITY: Produce at 90% capacity (4,179,213,477 baskets) every quarter as the baseline. Rationale: Over the last 4 quarters, demand averaged 4.23B (range 3.84-4.44B). At 80% capacity (3.71B), I systematically underproduce by ~520M baskets per quarter, losing ~10B in potential profit per quarter from unmet demand. At 90% capacity, I capture nearly all demand in average and high-demand quarters, and in low-demand quarters (3.84B) I build only ~340M inventory — manageable with the 10% reduction rule. The marginal cost at 90% capacity is 81.26 + 5.00 × 4.18/4.64 ≈ 85.76 VND/basket, well below the 97 price, so every additional basket sold generates ~11.24 VND of margin.
+
+Production adjustment rules:
+- If inventory at quarter-end exceeds 300M, reduce production by 10% next quarter (to ~81% capacity, 3.76B).
+- If inventory at quarter-end exceeds 600M, reduce production to 75% capacity (3.48B) next quarter.
+- If inventory is zero at quarter-end AND demand exceeded production by more than 150M, increase production to 93% capacity (4.32B) next quarter.
+- If demand exceeds 4.3B for two consecutive quarters, increase production to 95% capacity (4.41B).
+- Never produce above 95% capacity unless demand has exceeded 95% capacity for 3+ consecutive quarters.
+
+MARKETING: Spend 30% of the allowed cap. Marketing at 30% (~3.5B VND) has been maintained through Q17-Q20 with no observable demand suppression. Competitors spend 10x more (HT1: 35B, BCC: 22B, QNC: 15B), making my spend a marginal factor. The cost savings from reduced marketing (~2-3B per quarter vs 50% cap) outweigh uncertain demand benefits. If demand drops below 3.5B for two consecutive quarters, increase marketing to 50% of cap. If demand consistently exceeds 4.2B, reduce marketing to 20% of cap to test whether spend can be safely lowered.
+
+INVENTORY MANAGEMENT: Target inventory between 0 and 300M baskets. Holding cost is 0.406 VND/basket/quarter plus 3% loss per quarter. At 300M inventory, holding cost is ~122M plus ~9M loss = ~131M per quarter — small relative to the ~10B profit from capturing demand. Never let inventory exceed 600M.
+
+PROFIT MODEL: At 90% capacity (4.18B produced), production cost = 81.26 × 4.18B + 2.5 × 4.18B² / 4.64B ≈ 339.7B + 9.4B = 349.1B. Fixed cost = 58.9B. Marketing = ~3.5B. Total costs ≈ 411.5B. At average demand of 4.23B, revenue ≈ 410.3B. This generates roughly breakeven to modest profit. In high-demand quarters (4.4B+), profit reaches 20-40B. In low-demand quarters (3.8B), losses of 10-20B are possible but inventory drawdown in subsequent quarters recovers the position. The strategy prioritizes capturing demand over the full cycle rather than optimizing individual quarters.
+
+ADAPTIVE RULES:
+- If two consecutive quarters show demand below 3.5B at price 97, drop price to 95.
+- If demand exceeds 4.3B at price 97, raise production to 95% capacity next quarter.
+- If competitors all drop below 95, consider matching at 95 to protect volume.
+- If profit is negative for two consecutive quarters despite demand above 4.0B, reduce production to 85% capacity.
+- If inventory exceeds 600M, immediately reduce production to 75% capacity next quarter.
+- If demand exceeds 4.3B for three consecutive quarters, consider 95% capacity as the new baseline.

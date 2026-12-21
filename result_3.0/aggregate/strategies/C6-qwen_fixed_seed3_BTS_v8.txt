@@ -1,0 +1,34 @@
+STRATEGY:
+
+PRICE: Set price at market price index + 1.0. Historical evidence: at market+0.27 (Q11, price 98 vs index 97.73), demand was 7.09B and profit was +101.5B. At market+2.58 (Q10, price 101 vs index 98.29), demand collapsed to 5.57B and profit was -114B. At market+0.58 (Q9, price 101 vs index 98.42), demand was 6.84B with profit +55.9B. The sweet spot is 0.5-1.5 points above market index. If market index is 97-98, price at 98-99. If market index rises above 99, price at 100-101. Never price more than 2.5 points above market index.
+
+QUANTITY: Produce at 95% of capacity (approximately 6,940,000,000 baskets). At price 98-99, demand has consistently been 7.0-7.4B, exceeding production at 95% capacity. This ensures zero inventory buildup. If ending inventory from previous quarter exceeds 300M, reduce production to 88% capacity. If inventory exceeds 800M, reduce to 75% capacity. Never produce above capacity.
+
+MARKETING: Spend 1.5% of last quarter's sales revenue on marketing. This is the critical change from previous strategy. Evidence that 1.5% is sufficient: Q9 used 8B marketing (1.15% of revenue) and achieved demand of 6.84B at price 101. Q11 used 17.1B marketing (2.4% of revenue) and achieved demand of 7.09B at price 98. The demand difference between Q9 and Q11 is primarily explained by the price difference (101 vs 98), not marketing. At price 98-99 with 1.5% marketing (~10-11B), demand should still exceed 7B based on Q5 evidence (9.37B marketing, 7.36B demand at price 98). Saving 6-7B per quarter on marketing directly improves profit. If demand drops below 6.5B for two consecutive quarters at price market+1, increase marketing to 2.0%. Only use 2.5%+ if demand drops below 6B.
+
+INVENTORY MANAGEMENT: Target zero ending inventory. At 95% capacity production and price market+1, demand should exceed production. If ending inventory exceeds 300M, reduce next quarter's production to 88% capacity. If ending inventory exceeds 800M, reduce to 75% capacity and lower price to market-1. Holding costs (0.452/basket/quarter) plus 3% loss per quarter make inventory costly — Q10's 1.69B inventory contributed to a -114B loss.
+
+PROFIT CALCULATION: At 95% capacity (6.94B produced), price 98, assuming 7.0B sold: revenue ~686B, production cost ~660B (avg MC ~95.11 × 6.94B), gross margin ~26B. Fixed cost 37.6B, marketing ~10B (1.5%), interest 16.2B. Net before tax: approximately -38B. At price 99: revenue ~693B, margin ~33B, net ~-31B. The key improvement over version 6 is reducing marketing from ~17B to ~10B, saving 7B/quarter. Combined with pricing at market+1 (which captures the Q11 success of +101.5B profit), this should yield significantly better results.
+
+BREAK-EVEN ANALYSIS: Fixed costs + interest = 53.8B/quarter. At 7.0B baskets sold, we need 7.69 VND/basket margin to break even. At price 98 with avg MC 95.11, margin is 2.89 — insufficient. At price 99, margin is 3.89 — still short. At price 100, margin is 4.89. This means we cannot break even on fixed+interest alone at these prices. However, the Q11 result (+101.5B profit at price 98) proves that the actual cost structure or revenue calculation yields better results than this simple estimate. The strategy should focus on maximizing volume × margin while minimizing marketing waste.
+
+ADAPTIVE RULES:
+- Price = market price index + 1.0, rounded to nearest integer.
+- If market index rises above 100, price at 101 (never exceed 102).
+- If market index falls below 96, price at 97.
+- If two consecutive quarters show demand below 6.5B at market+1, reduce price to market-0.5 and increase marketing to 2.0%.
+- If demand consistently exceeds production by more than 500M, increase production to 98% capacity.
+- If ending inventory exceeds 500M, reduce production to 85% capacity next quarter.
+- If ending inventory exceeds 1B, reduce production to 70% capacity and price to market-1.
+- NEVER produce above capacity. NEVER let inventory exceed 1B.
+- If profit is positive for two consecutive quarters, consider testing price at market+1.5.
+- If marketing at 1.5% shows demand below 6.5B for two quarters, increase to 2.0%. Only go to 2.5% if demand drops below 6B.
+
+KEY LESSONS FROM HISTORY:
+1. Price above market+2.5 causes demand collapse (Q10 at market+2.71: demand dropped to 5.57B, profit -114B).
+2. Price at market+0.27 generates maximum demand and profit (Q11 at price 98 vs index 97.73: demand 7.09B, profit +101.5B).
+3. Inventory is devastating: Q10's 1.69B inventory contributed to -114B loss.
+4. Marketing at 1.15% (Q9) still generated strong demand at price 101 — marketing level matters less than price proximity to market.
+5. The optimal combination is price market+0.5 to market+1.5 with production at 93-95% capacity.
+6. High marketing (2.5%+) does not proportionally increase demand — the marginal demand gain from 1.5% to 2.5% marketing is small compared to the 7B cost increase.
+7. Fixed costs of 53.8B/quarter are unavoidable — maximize volume × margin while minimizing discretionary spending.

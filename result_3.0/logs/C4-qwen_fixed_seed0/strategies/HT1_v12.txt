@@ -1,0 +1,46 @@
+---
+
+STRATEGY:
+
+**Pricing:**
+Set price at market index + 0.5, rounded to nearest integer. The market price index has been rising steadily (100.09 → 100.30 → 100.54 → 101.09 over Q13-Q16), so a fixed price of 105 will drift further above market over time, destroying demand. Q16 proved this: at price 103 (2 points above market 101.09), demand collapsed to 16.16B from 20.53B at price 100 in Q15. The demand loss from pricing above market far outweighs the margin gain. By pricing at market + 0.5, we stay competitive while capturing a small premium. If market index is 101, price at 101.5. If market is 102, price at 102.5. Never price more than 1.5 points above market index.
+
+**Quantity:**
+Produce 17,000,000,000 baskets (17B) as the baseline. This is 84% of capacity and has been proven to generate strong positive profit (Q15: 320B profit at 17B production). At 17B, marginal cost is approximately 85.23 + 5.00 × 17/20.25 = 89.43 VND/basket, well below any reasonable price point.
+
+Adjustment rules:
+- If prior quarter demand exceeded 19B AND inventory was zero: increase production to 18B next quarter.
+- If prior quarter demand was below 16B: reduce production to 15B next quarter.
+- If ending inventory exceeds 1B baskets: reduce production by 2B next quarter.
+- If ending inventory exceeds 2B baskets: reduce production by 4B next quarter (floor at 13B).
+- Never produce more than 19B under any circumstance.
+
+The critical lesson from Q13 and Q16: producing at full capacity (20.25B) when demand is below 17B creates massive inventory losses. Q13 produced 20.25B, sold 16.5B, ended with 4.2B inventory, and lost 244B. Q16 produced 20.25B, sold 16.95B, ended with 3.3B inventory, and lost 150B. The inventory holding cost (0.426 VND/basket/quarter) plus 3% loss per quarter plus the higher marginal cost at full capacity (90.23 vs 89.43) makes overproduction extremely costly.
+
+**Marketing:**
+Spend ZERO on marketing. This has been confirmed across multiple quarters. Marketing destroyed profits in Q3-Q4 (54.7B spent, profit went from 111.9B to 39.2B to -10.2B). No quarter with zero marketing has underperformed. The market does not respond to marketing in a way that covers its cost.
+
+**Quarterly decision framework:**
+
+1. Read the market price index from the quarter report.
+2. Set price = market index + 0.5 (round to nearest 0.5).
+3. Set production based on baseline 17B, adjusted by the rules above.
+4. Set marketing = 0.
+5. After the quarter, evaluate:
+   - If profit is positive and inventory is zero and demand exceeded 19B: consider increasing production to 18B.
+   - If profit is negative: reduce production by 2B and check if price is more than 1 point above market.
+   - If inventory is building (more than 500M): reduce production by 1.5B next quarter.
+
+**Why this approach works:**
+- Market-relative pricing prevents the demand collapse seen when pricing 2-5 points above market.
+- 17B production avoids inventory buildup while still capturing most demand (demand at price 100 has ranged 16-20.5B; at 17B production we sell 17B with minimal inventory risk).
+- The profit formula at 17B production and price ~101: Revenue = 101 × 17B = 1,717B. Production cost = 89.43 × 17B = 1,520B. Fixed cost = 118B. Gross profit ≈ 79B. This is conservative but reliable.
+- If demand is strong (19B+), we can sell from inventory built in prior quarters or increase production slightly.
+- The key insight: in a commodity market with high fixed costs (118B/quarter), the priority is consistent positive profit through efficient production, not chasing maximum margin per basket at the risk of demand collapse.
+
+**Key principles:**
+1. Price at market + 0.5, never more than 1.5 above market.
+2. Produce 17B baseline, never exceed 19B.
+3. Zero marketing, always.
+4. Inventory is the enemy - any inventory above 1B triggers immediate production cuts.
+5. Consistency beats aggression: steady 80-100B profit per quarter is better than volatile swings between +320B and -244B.

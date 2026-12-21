@@ -1,0 +1,31 @@
+STRATEGY:
+
+PRICE: Set price at 98 every quarter. This is the proven optimal price — demand at 98 has ranged from 3.30B to 5.04B, while at 99 demand collapsed. Never price above 99 or below 96.
+
+QUANTITY: Use a demand-responsive production rule based on the average demand from the last 3 quarters at price 98:
+- Calculate avg_demand = average of demand observed in the last 3 quarters at price 98 (exclude quarters where price was not 98).
+- If avg_demand ≥ 4,643,570,530 (capacity): produce at full capacity (4,643,570,530).
+- If avg_demand < capacity: produce at avg_demand × 0.95 (5% safety margin below expected demand).
+- Rationale: The 0.88 multiplier caused chronic underproduction in Q22-Q24, leaving 10% of demand unserved and generating losses of -14.8B, -2.2B, and -6.0B respectively. At 0.95, production closely tracks demand while still providing a buffer against inventory buildup. The breakeven volume at price 98 is approximately 3.6B baskets (to cover 58.9B fixed costs plus interest). Producing at 0.95 × 3.9B ≈ 3.7B exceeds breakeven, generating positive profit. The 5% margin prevents the catastrophic overproduction seen in Q20 (where 0.95 × 4.34B = 4.12B but demand dropped to 3.47B), but that was caused by a sudden 20% demand collapse — the current demand trend (3.30B → 3.87B → 3.97B → 3.99B) is stable and rising, making 0.95 safe.
+- Exception: If inventory is above 200M baskets at the start of a quarter, reduce production by the inventory amount (or to avg_demand × 0.95, whichever is lower) to clear the backlog faster.
+- Consecutive demand trigger: If demand has been below capacity for 3 consecutive quarters AND the most recent quarter's demand is below 3.5B, use avg_demand × 0.90 instead of 0.95 for moderate conservatism during sustained weakness. This trigger requires 3 quarters (not 2) and a lower threshold (3.5B not just "below capacity") to avoid activating during normal demand levels that still exceed breakeven.
+
+MARKETING: Set marketing to 0 VND. Evidence from multiple quarters confirms zero marketing has no negative impact on demand at price 98. Every VND of marketing is pure profit loss. Do NOT spend any marketing unless demand drops below 3.0B at price 98 for two consecutive quarters, which would suggest a structural collapse requiring intervention.
+
+INVENTORY MANAGEMENT:
+- If inventory exceeds 200M at quarter start, reduce production to clear it over 1 quarter.
+- Do NOT raise price to clear inventory — this causes demand collapse (proven at price 99).
+- Holding cost is 0.406 VND/basket/quarter plus 3% loss. For 600M baskets, that's ~243M + ~17.6B in lost product value per quarter. Production reduction is always cheaper than holding.
+
+MONITORING RULES:
+- Track demand at price 98 every quarter. If demand is below capacity for 3+ consecutive quarters AND below 3.5B, the consecutive demand trigger activates (0.90 multiplier).
+- If demand exceeds capacity by 10%+ (above 5.1B), consider testing price 99 ONLY if inventory is zero and the previous quarter also had demand above 5.0B.
+- If demand drops below 3.0B at price 98, investigate competitor pricing — if competitors are all at 95 or below, consider matching at 96.
+- Never price above 100. Never price below 96.
+- CRITICAL: If profit is negative for 2 consecutive quarters despite demand exceeding 3.5B, the issue is underproduction not overproduction — increase multiplier to 0.97 for the next quarter.
+
+PROFIT TARGET: With price 98, demand-responsive production (0.95 multiplier), and zero marketing:
+- In high-demand quarters (demand > capacity): profit ~+75B (full capacity sold, zero marketing cost).
+- In moderate-demand quarters (demand 3.5B-4.6B): produce at 0.95 × demand ≈ 3.5-4.4B. Revenue at 98 × 3.7B ≈ 363B, production cost at 3.7B ≈ 305B, fixed 58.9B → profit ~-1B to +5B. This is near breakeven but avoids the -6B to -15B losses from underproduction.
+- In low-demand quarters (demand < 3.5B): produce at 0.90 × demand to limit losses while maintaining some revenue.
+- The key improvement over version 14 is raising the production multiplier from 0.88 to 0.95, which adds ~400M baskets per quarter of production. At price 98 and marginal cost ~83, each additional basket sold generates ~15 VND margin. 400M extra baskets × 15 = ~6B additional profit per quarter, turning -6B losses into breakeven or small profits.

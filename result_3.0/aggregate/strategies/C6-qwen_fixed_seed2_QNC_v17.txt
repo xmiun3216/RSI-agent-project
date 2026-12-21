@@ -1,0 +1,91 @@
+---
+
+## STRATEGY VERSION 16: Price 109 with Demand-Adaptive Production Cap
+
+### Core Principle
+Price 109 is the optimal price point. It delivers the best combination of per-basket margin (~17.2 VND) and volume (~2.5B baskets). The single biggest profit killer is overproduction leading to inventory buildup. Q24 proved this: producing 2.66B when demand had dropped to 2.38B left 234M inventory, collapsing profit from 29.3B to 2.85B. The fix is a demand-decline guard that automatically caps production below recent demand when demand is falling.
+
+### Evidence for Price 109
+- Q21 at 109: demand 2.71B, profit 83.5B (excellent — inventory drawdown boosted this)
+- Q23 at 109: demand 2.66B, profit 29.3B (solid — zero inventory, clean quarter)
+- Q24 at 109: demand 2.38B, profit 2.85B (terrible — overproduced 2.66B, left 234M inventory)
+- Q22 at 107: demand 2.82B, profit 26.8B (decent but lower margin)
+- At 109, margin ≈ 17.2 VND/basket. At 107, margin ≈ 15.1 VND/basket. The 2.1 VND/basket advantage at 109 on ~2.5B baskets = ~5.3B extra gross margin per quarter.
+- Price 109 has delivered the two highest profits (83.5B and 29.3B) in this cycle.
+
+### Pricing Rule
+- **Default price: 109.**
+- Do NOT lower to 107 — the margin loss (2.1 VND/basket × 2.5B = 5.3B) is not recovered by the extra ~0.2B volume.
+- Do NOT raise to 111 — demand drops too steeply (observed 1.7-2.0B at 111 in earlier cycles).
+- **Exception:** If market price index rises above 100, consider 111. If market price index drops below 94, consider 107.
+
+### Production Rule — CRITICAL: Demand-Adaptive Cap
+The #1 lesson from Q24: when demand drops, you MUST reduce production immediately. Overproduction is catastrophic.
+
+**Step 1: Estimate demand for this quarter.**
+- Use the most recent quarter's observed demand at the same price (109) as the primary estimate.
+- If the last two quarters at 109 had different demand, use the LOWER value (conservative).
+- If demand has been declining for two consecutive quarters, apply a further 5% reduction to the latest demand.
+
+**Step 2: Apply the demand-decline guard.**
+- Compare this quarter's estimated demand to last quarter's actual demand at 109.
+- If demand has dropped more than 10% (e.g., from 2.66B to below 2.39B), cap production at 95% of the latest observed demand. This ensures you don't overproduce into a declining market.
+- If demand has been stable or rising, produce at 100% of estimated demand.
+
+**Step 3: Subtract inventory.**
+- If previous quarter ended with ANY inventory, reduce production by that inventory amount.
+- Never produce more than (estimated demand - inventory).
+
+**Step 4: Set quantity.**
+- quantity = min(estimated demand after decline guard, estimated demand minus inventory)
+- Round down to nearest 50M.
+- Never exceed 2.7B at price 109 (observed maximum demand).
+
+### Why the Demand-Decline Guard Fixes Q24
+In Q24, demand dropped from 2.66B (Q23) to 2.38B — a 10.5% decline. The strategy produced 2.66B (matching Q23's demand), leaving 234M unsold. With the new guard:
+- Demand decline = 10.5% > 10% threshold → cap at 95% × 2.38B = 2.26B
+- Produce 2.26B instead of 2.66B → zero inventory → no holding costs, no 3% loss
+- Margin: (109 - 91.44) × 2.26B = 39.8B gross margin
+- Operating profit: 39.8B - 17.76B fixed - 2.9B marketing = 19.1B (vs actual 2.85B)
+- This single change would have added ~16B to Q24's profit.
+
+### Marketing Rule
+- **Spend 1.0% of last quarter's revenue.**
+- At price 109 with ~2.5B sales, revenue ≈ 272B, so marketing ≈ 2.7B.
+- Marketing has minimal impact on demand at 109 (confirmed across Q21-Q24). Keep it at 1%.
+- If demand drops more than 20% quarter-over-quarter without a price change, increase to 1.5% as a diagnostic test.
+
+### Inventory Management — ZERO TOLERANCE
+- **Absolute zero inventory target.**
+- If previous quarter ended with ANY inventory, reduce production by that amount.
+- Holding cost: 0.446 VND/basket + 3% loss per quarter. On 234M inventory, that's 104M holding + 7M baskets lost = ~1.5B in hidden costs.
+- Better to miss 5% of demand than to hold inventory.
+
+### Quarterly Decision Algorithm
+1. Read market price index and last quarter's demand/sold/inventory figures.
+2. Set price: Default 109. Adjust only if market price index is extreme (>100 or <94).
+3. Estimate demand: Use the most recent quarter's demand at 109. If demand declined >10% from prior quarter, apply the demand-decline guard (cap at 95% of latest demand).
+4. Set quantity = estimated demand (after guard) minus any remaining inventory. Round down to nearest 50M. Cap at 2.7B.
+5. Set marketing = 1.0% of last quarter's revenue (price × baskets sold).
+
+### Break-Even and Profit Targets
+- Fixed costs: 17.76B per quarter.
+- At price 109, production 2.5B, MC ≈ 91.68: margin = (109 - 91.68) × 2.5B = 43.3B.
+- Operating profit = 43.3B - 17.76B - 2.7B marketing = 22.8B.
+- Target: 20-30B operating profit per quarter at steady state with zero inventory.
+- Q21 achieved 83.5B via inventory drawdown (one-time boost). Steady-state is ~20-30B.
+
+### Key Lessons Being Applied
+1. **Price 109 is optimal** — confirmed by Q21 (83.5B) and Q23 (29.3B). The margin-volume tradeoff favors 109 over 107 or 111.
+2. **Zero inventory is the single biggest profit driver** — Q24's 2.85B profit (vs potential 19B) was caused entirely by 234M inventory from overproduction.
+3. **The demand-decline guard prevents Q24-type disasters** — when demand drops >10%, produce at 95% of latest demand instead of matching prior quarter's production.
+4. **Marketing at 1% is sufficient** — no evidence that higher marketing increases demand at 109.
+5. **Demand at 109 is volatile (2.19-2.71B) but averages ~2.5B** — the guard handles volatility by being conservative when demand is falling.
+
+### Risk Mitigation
+- If demand at 109 drops below 2.0B for two consecutive quarters, lower to 107.
+- If market price index rises above 100, consider raising to 111.
+- If market price index drops below 94, consider lowering to 107.
+- If total market sales drop more than 10% (competitor collapse), lower price to 107 to capture share.
+- Always check inventory at start of quarter and adjust production downward accordingly.
+- The demand-decline guard is the primary defense against profit collapse — never ignore it.

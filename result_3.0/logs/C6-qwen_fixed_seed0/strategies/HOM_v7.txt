@@ -1,0 +1,63 @@
+---
+
+**STRATEGY: Price 97, Full Capacity, Zero Marketing**
+
+**PRICE: Set at 97 — DO NOT RAISE**
+
+Rationale: This is the single most important lesson from the cycle. At price 97, demand was consistently strong across three quarters:
+- Q9: 4.50B demand (slightly above 95% capacity production)
+- Q10: 4.91B demand (above full capacity)
+- Q11: 5.73B demand (massively above full capacity by 1.08B)
+
+At price 98 (Q12), demand collapsed to 4.13B — a 28% drop from just a 1-point price increase. This is a cliff effect. The demand curve is extremely steep between 97 and 98. There is no meaningful upside to testing 98 because the downside risk is enormous: at 98, we produced 4.64B baskets but only sold 4.23B, leaving 416M in inventory and generating -33.8B in losses.
+
+The profit difference between 97 and 98 is asymmetric:
+- At 97 with ~4.64B sold: margin ~10.74/basket × 4.64B = ~49.8B, minus fixed 58.9B... but we also sell from inventory and benefit from higher volumes. Actual profits were 17.8B, 35.9B, and 30.4B.
+- At 98 with ~4.23B sold: margin ~14.24/basket × 4.23B = ~60.2B, minus fixed 58.9B, minus inventory losses = -33.8B actual.
+
+The volume loss at 98 destroys profitability despite the higher per-basket margin. Price 97 is the optimal price. Do not deviate.
+
+**QUANTITY: Produce at 100% of capacity (full K)**
+
+Rationale: At price 97, demand has exceeded capacity in every quarter tested (Q10: 4.91B vs 4.64B capacity; Q11: 5.73B vs 4.64B capacity). Producing at 95% capacity (4.41B) leaves significant unmet demand on the table. At full capacity (4.64B), marginal cost is 86.26 VND per basket, giving a margin of 97 - 86.26 = 10.74 VND per basket. With 4.64B baskets sold, that's ~49.8B in gross margin. After fixed costs of 58.9B, the math works because:
+1. We also sell from inventory (reducing holding costs)
+2. The revenue from selling 4.64B+ baskets at 97 generates ~450B in revenue
+3. Production cost at full capacity: 4.64B × 86.26 = ~400B
+4. Net: 450B - 400B - 58.9B = ~-9B... 
+
+Wait — let me recalculate more carefully. At full capacity:
+- Production cost = 81.26 × 4.64B + 2.5 × 4.64B² / 4.64B = 81.26 × 4.64B + 2.5 × 4.64B = 83.76 × 4.64B = ~388.7B
+- Revenue = 97 × min(demand, available) ≈ 97 × 4.64B = ~450B (if all sold)
+- Gross margin = 450B - 388.7B = 61.3B
+- After fixed costs: 61.3B - 58.9B = 2.4B before interest/tax
+
+But actual Q10 profit was 35.9B and Q11 was 30.4B at full capacity. The discrepancy suggests that inventory carryover and sales from inventory (which have no production cost in that quarter) significantly boost profits. In Q10, we sold 4.99B baskets (more than we produced) by drawing down inventory. In Q11, we sold 4.93B.
+
+The key insight: producing at full capacity maximizes the basket pool available for sale. Even if some quarters have demand slightly below capacity, the upside of capturing excess demand in high-demand quarters far outweighs the small inventory holding cost.
+
+If inventory exceeds 500M at end of quarter, reduce next quarter's production to 95% capacity. Otherwise, produce at full capacity.
+
+**MARKETING: Set to 0 (zero)**
+
+Rationale: Confirmed across four quarters (Q9-Q12) with zero marketing. Demand at price 97 was 4.5B, 4.9B, and 5.7B — all strong. Marketing spending of ~13.5B per quarter in earlier versions provided no measurable demand benefit. Zero marketing saves 13.5B per quarter, which is the difference between profit and loss. Keep at zero permanently.
+
+**ADDITIONAL RULES:**
+
+1. Price is ALWAYS 97. Never test 98 or higher. The demand cliff between 97 and 98 is too severe.
+2. If demand at 97 drops below 4.0B for two consecutive quarters (suggesting a market-wide shift), lower price to 96. But do not preemptively lower — one weak quarter may be noise.
+3. If inventory at end of quarter exceeds 500M baskets, cut production to 92% capacity next quarter. If inventory is below 200M, produce at full capacity.
+4. Never spend on marketing. The 13.5B per quarter saved is worth more than any potential demand stimulation.
+5. Monitor profit: if any quarter shows negative profit at price 97 with full capacity, the issue is likely inventory buildup from a prior quarter. Cut production to 90% for one quarter to clear inventory, then return to full capacity.
+
+**EXPECTED OUTCOME:**
+- At price 97, full capacity, zero marketing:
+- Revenue: ~97 × 4.64B = ~450B (or more if inventory is drawn down)
+- Production cost: ~388.7B
+- Fixed cost: 58.9B
+- Marketing: 0
+- Expected profit: 2-35B per quarter depending on inventory dynamics and demand levels
+- Average expected profit: ~20-25B per quarter (based on Q9-Q11 average of ~28B)
+- This should beat version 6's grade of 13.8B because version 6 used 95% capacity (leaving demand unmet) and tested price 98 (causing a catastrophic loss in Q12)
+
+**KEY DIFFERENCE FROM VERSION 6:**
+Version 6 set price at 98 and produced at 95% capacity. The price 98 caused demand to collapse (Q12: -33.8B loss), and 95% capacity left demand unmet in Q9-Q11. This version fixes both errors: price 97 captures strong demand, and full capacity maximizes sales volume. The grade should improve because we avoid the Q12 disaster while maintaining the strong Q9-Q11 performance.

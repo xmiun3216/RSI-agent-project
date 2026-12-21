@@ -1,0 +1,17 @@
+STRATEGY:
+
+PRICE: Set price at 95.25. Q20 proved this works: demand was 3.57B (466M above capacity) at 95.25 with 3B marketing, while competitors averaged 97+. This captures ~775M extra revenue per quarter versus 95.0. Do not go to 95.5 (Q13 proved demand drops ~430M below capacity at that price). Do not go below 95.0 unless market price index drops below 94.5, in which case set price to market index minus 0.5.
+
+QUANTITY: Produce at 100% of capacity (3,102,549,447 baskets). Demand has exceeded capacity at 95.25 in Q20 and at 95.0 in Q17-Q19 with 300-690M unmet. Never reduce below capacity unless ending inventory from prior quarter exceeds 200M baskets, in which case reduce to 90% to draw down stock.
+
+MARKETING: Spend 2,500,000,000 VND per quarter. Q20 proved demand reaches 3.57B at 95.25 with 3B marketing. Since demand exceeds capacity by 466M, we have room to reduce marketing by 0.5B and still likely maintain demand above capacity. The 0.5B savings directly adds to profit. If demand drops below 3.1B at 2.5B marketing for two consecutive quarters, increase back to 3B. Never exceed 4B on marketing. Never go below 2B.
+
+INVENTORY MANAGEMENT: If ending inventory exceeds 200M baskets, reduce next quarter's production by 10% to draw down stock. Holding costs (0.442/basket/quarter) and 3% loss per quarter make excess inventory expensive. Target zero ending inventory by matching production to expected demand.
+
+ADAPTIVE RULES:
+- If demand falls below 3.1B at price 95.25 with 2.5B marketing for two consecutive quarters, increase marketing to 3B next quarter.
+- If demand falls below 2.8B at price 95.25 with 3B marketing for two consecutive quarters, reduce price to 95.0 and increase marketing to 5B.
+- If demand exceeds capacity by more than 500M for two consecutive quarters at 95.25, consider testing price 95.4 (but never 95.5).
+- If market price index drops below 94.5, reduce our price to match market index minus 0.5 points.
+- If demand falls below 2.5B at price 95.25 with 5B marketing, reduce price to 94.5 and increase marketing to 7B.
+- Never let marketing exceed 5B VND unless explicitly triggered by adaptive rules above.

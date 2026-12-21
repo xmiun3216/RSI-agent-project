@@ -1,0 +1,36 @@
+**Pricing:**
+- Set price at 98 as the default. This provides ~11.74 VND margin over marginal cost at full capacity, which is the minimum needed to approach breakeven given 58.9B fixed costs.
+- If last quarter sold out (inventory = 0 and demand exceeded capacity): hold at 98. Do not raise to 99 — version 3 proved 99 causes demand collapse and massive losses.
+- If last quarter had inventory buildup above 200M baskets: lower price to 97 to stimulate demand and clear inventory. The extra margin from 98 is worthless if unsold baskets incur holding costs and 3% spoilage.
+- Never price below 97. The margin destruction is catastrophic.
+- Never price at or above 99. Demand collapses above 98.
+
+**Quantity:**
+- Default: produce at full capacity (4,643,570,530 baskets) when last quarter sold out or demand exceeded capacity.
+- Demand-responsive production rule: if last quarter's demand was below capacity (meaning demand < 4,643,570,530), reduce production to match estimated demand for the coming quarter. Specifically, produce the average of the last two quarters' demand figures, capped at capacity. This prevents the catastrophic inventory buildup seen in Q10 (262M excess → -28B loss) and Q12 (650M excess → -62B loss).
+- Rationale: Fixed costs are paid regardless, but each unsold basket costs 0.406 VND holding + 3% spoilage per quarter. At 650M excess inventory, that's ~264M VND holding + ~19.5M baskets lost (worth ~1.9B at price 98). More critically, producing 4.64B when demand is only 3.86B means the marginal baskets cost 86.26 VND each but generate zero revenue — a pure loss of ~86 VND × 780M = ~67B. Reducing production to ~3.9B saves ~67B in production costs on unsold units.
+- If demand has been above capacity for 2+ consecutive quarters, always produce at full capacity.
+
+**Marketing:**
+- Baseline: 5,000,000,000 VND per quarter when demand exceeds or matches capacity (marketing doesn't help when we're capacity-constrained).
+- If last quarter's demand was below capacity: increase marketing to 6,000,000,000 VND to stimulate demand. The extra 1B is worth it if it pulls even 50M additional baskets into sales (50M × 11.74 margin = 587M additional gross, plus it reduces inventory holding costs).
+- Never exceed 7B on marketing. Marginal returns beyond 6B are negligible based on historical evidence.
+- Never reduce below 4B — some baseline marketing is needed to maintain market presence.
+
+**Quarterly decision rules (summary):**
+1. If last quarter sold out (inventory = 0, demand ≥ capacity): price 98, produce full capacity, marketing 5B.
+2. If last quarter had inventory buildup (inventory > 0): price 97, produce at min(capacity, average of last 2 quarters' demand), marketing 6B.
+3. If demand was below capacity but inventory was cleared (demand < capacity but all produced units sold): price 98, produce at last quarter's demand level, marketing 6B.
+4. If market price index drops below 97: hold at 97, produce at demand estimate, marketing 5B.
+
+**What to avoid:**
+- Never price below 97 or at/above 99.
+- Never produce full capacity when recent demand has been consistently below capacity — this is the single biggest source of losses (Q10 and Q12 together lost ~90B from excess inventory).
+- Never spend more than 7B on marketing.
+- Never reduce production below 3.5B unless demand has collapsed below that level.
+
+**Key principles:**
+1. The biggest risk to profitability is not thin margins — it's producing baskets that don't sell. Q12's -62B loss came from producing 4.64B when demand was only 3.86B. The 780M excess baskets cost ~67B in production with zero revenue.
+2. At price 98 with full capacity sold, profit is ~27B (proven in Q11). The goal is to replicate Q11 conditions by matching production to demand.
+3. Marketing is a tool for demand stimulation when demand is weak, not a constant expense. Save it when capacity-constrained.
+4. Price 98 is the sweet spot: enough margin to cover costs when selling full capacity, low enough to maintain demand above capacity in most quarters.

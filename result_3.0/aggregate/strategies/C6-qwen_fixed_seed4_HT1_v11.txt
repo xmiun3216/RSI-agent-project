@@ -1,0 +1,25 @@
+STRATEGY:
+
+PRICE: Set price at 97. This is the confirmed profit-maximizing price. Q13-Q15 at price 97 generated profits of +62.6B, +62.3B, and +69.5B with demand of 18.9B-21.8B. Q16 at price 98 caused demand to collapse to 13.6B — a 33% drop from just 1 VND increase. The demand cliff between 97 and 98 is severe and catastrophic. NEVER test price 98 or above. NEVER go below 96 either (margins become too thin). Price 97 is the sweet spot: it captures ~1 VND more margin per basket than 96 while maintaining demand of 19-22B. This is non-negotiable.
+
+QUANTITY: Produce at 95% of capacity (approximately 19.24B baskets). Do NOT produce at full capacity. Q15 produced at full capacity (20.25B) and sold all of it, but this left zero buffer and the strategy then jumped to price 98 which caused the Q16 disaster. At 95% capacity with price 97, Q13-Q14 achieved zero inventory with profits of +62-63B. The marginal cost at 95% capacity is ~89.98 VND, well below price 97, giving a margin of ~7.02 VND/basket. Even if demand exceeds production (as in Q14 with 21.8B demand vs 19.2B produced), the lost revenue from unmet demand (~2.6B × 7.02 = ~18B) is far less than the catastrophic loss from overproduction when demand drops (Q16 lost 510B). The asymmetry of risk strongly favors conservative production.
+
+MARKETING: Set marketing at 0 VND. Six consecutive quarters (Q11-Q16) with zero marketing have confirmed that marketing does not improve demand in this simulation. Every VND spent on marketing is a direct reduction in profit. This rule is absolute.
+
+INVENTORY MANAGEMENT: If inventory exceeds 1.5B at the start of a quarter, reduce production to 85% capacity (17.2B). If inventory is below 500M, produce at 95% capacity (19.24B). Always aim to end quarters with inventory under 1B. Zero inventory is ideal — it eliminates both holding costs (0.426 VND/basket/quarter) and the 3% per-quarter loss. Q16's 6.1B ending inventory cost approximately 2.6B in holding costs plus 3% loss on top of the massive revenue shortfall.
+
+ADAPTIVE RULES:
+- Price is ALWAYS 97. Do not raise it. Do not lower it unless profit is negative for two consecutive quarters at 97, in which case lower to 96 and produce at 85% capacity.
+- If demand at 97 exceeds 22B for two consecutive quarters, consider raising production to 97% capacity (19.64B) — but NEVER raise price.
+- If demand drops below 17B at 97, lower price to 96 and produce at 80% capacity.
+- If inventory exceeds 3B at quarter start, cut production to 70% capacity until inventory drops below 1.5B.
+- Never exceed marketing limit; always check the cap before setting marketing. Marketing is always 0.
+
+KEY PRINCIPLES:
+1. Price 97 is the ceiling. The demand cliff at 98 is catastrophic — a 33% demand collapse turned +69B profit into -510B loss in a single quarter. This is the most important lesson in the entire simulation. Never risk it again.
+2. Zero marketing is optimal. Six consecutive quarters confirm this. Marketing has never boosted demand.
+3. Production at 95% capacity (19.24B) is the safe target. It matches demand at price 97 with near-zero inventory. The risk of overproduction (Q16 disaster) far outweighs the small gain from capturing unmet demand.
+4. Low inventory is critical. Q16's 6.1B inventory was the direct cause of the -510B loss. Holding costs and 3% losses compound quickly.
+5. Fixed cost of 118B/quarter plus interest of 10.6B/quarter means we need substantial margin. At price 97 with 19.24B sold, gross margin is ~135B, which covers fixed costs with ~17B profit before interest and tax.
+6. The profit formula is: price 97 + zero marketing + 95% capacity production + near-zero inventory = consistent positive profit of 60-70B per quarter.
+7. Risk management is paramount. The difference between +69B and -510B in consecutive quarters shows that aggressive price testing can destroy months of accumulated profit in a single quarter. Always err on the side of caution.

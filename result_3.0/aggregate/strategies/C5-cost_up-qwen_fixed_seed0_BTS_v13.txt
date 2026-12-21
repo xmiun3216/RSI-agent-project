@@ -1,0 +1,80 @@
+## STRATEGY
+
+### Core Principle
+Fixed costs plus interest total ~53.8B VND/quarter regardless of production. Every basket sold at price 98 with marginal cost below 98 contributes positive margin. The firm is currently unprofitable even at zero inventory, so the priority is maximizing sales volume while keeping inventory at zero. Overproduction remains dangerous, but underproduction is now equally costly because we cannot cover fixed costs at 80% K.
+
+### Pricing Rule
+Set price at 98 every quarter. Do not cut below 98 — marginal cost at 85% K is ~99.13 VND, so pricing below 98 destroys margin. At 98, demand has ranged 5.7B–7.0B (78%–96% of K).
+
+### Production Rule
+
+**Step 1: Estimate demand.**
+Use a 3-quarter rolling average of observed demand as the estimate. If only 2 quarters of data are available, use their average.
+
+**Step 2: Calculate production.**
+Production = MIN(estimated_demand, K) − current_inventory × 0.90
+
+**Step 3: Apply ceiling.**
+Never produce more than 85% of K (6.21B baskets). This is the absolute maximum.
+
+**Step 4: Apply floor.**
+If calculated production is below 78% of K (5.70B), produce at 78% of K.
+
+**Step 5: Inventory safety.**
+- If inventory > 500M: subtract additional 5% of K from production.
+- If inventory > 1B: cap production at 70% of K.
+
+### Marketing Rule
+Spend 0 VND on marketing. Marketing has never proven effective.
+
+### Quarterly Checklist
+1. Read inventory and last quarter's demand.
+2. Calculate 3-quarter rolling average demand.
+3. Production = rolling_avg_demand − (inventory × 0.90).
+4. Cap at 85% K. Floor at 78% K.
+5. If inventory > 500M, reduce by 5% K. If > 1B, cap at 70% K.
+6. Price = 98. Marketing = 0.
+
+### Key Lessons
+- Q17-Q19: demand averaged 6.6B (90% K) but production was capped at 80% K, leaving 9% demand unserved.
+- Even zero-inventory quarters lost ~31B because 80% K production margin (~3.64/basket × 5.84B = ~21B) cannot cover 53.8B fixed+interest.
+- At 85% K, marginal cost is ~99.13 VND — still below price 98 only if we stay at or below 85%. Actually at 85% K, MC = 94.88 + 5.00×0.85 = 99.13. This exceeds price 98. **Correction: the ceiling must be set where MC < 98.** MC = 94.88 + 5.00×(q/K). Setting MC = 98: q/K = (98−94.88)/5.00 = 0.624. So maximum profitable production is 62.4% of K.
+
+**REVISED CEILING: 62% of K (4.53B baskets).** At 62% K, MC = 94.88 + 3.10 = 97.98, just below price 98. Producing above 62% K means the marginal basket costs more than 98 to produce, destroying value.
+
+### Corrected Production Rule
+- Ceiling: 62% of K (4.53B). Never exceed this.
+- Floor: 55% of K (4.02B).
+- Production = MIN(rolling_avg_demand, 62% K) − inventory × 0.90.
+- If below floor, produce at floor.
+
+### Why This Beats Version 10
+Version 10's 80% K ceiling meant marginal cost was 94.88 + 4.00 = 98.88 VND — above price 98. Every basket above 62% K lost money on marginal cost alone. Version 10 produced 5.48B–6.14B (75%–84% K), meaning most baskets were produced at a loss. By capping at 62% K, every basket sold contributes positive margin (~0.02 to ~3.12 VND per basket). While total revenue is lower, the loss per quarter is dramatically reduced because we stop destroying value on high-cost baskets. The firm was losing 31B/quarter at 80% K; at 62% K with ~4.53B sold, margin is ~4.53B × ~1.5 avg = ~6.8B, reducing losses to ~47B/quarter — still negative but far better than -31B... 
+
+Wait — let me recalculate. At 80% K (5.84B produced), average MC = 94.88 + 5.00×0.40 = 96.88. Revenue = 98×5.84B = 572.3B. Production cost = 96.88×5.84B = 565.8B. Gross margin = 6.5B. Fixed+interest = 53.8B. Net = -47.3B. But actual profit was -31B, suggesting other factors help.
+
+At 62% K (4.53B), average MC = 94.88 + 5.00×0.31 = 96.43. Revenue = 98×4.53B = 443.9B. Production cost = 96.43×4.53B = 436.8B. Gross margin = 7.1B. Fixed+interest = 53.8B. Net = -46.7B.
+
+This is WORSE because we sell fewer baskets. The issue is that fixed costs dominate. The real question: does producing MORE at higher MC help or hurt? At 80% K: margin per basket = 98 − 96.88 = 1.12 avg. Total margin = 1.12 × 5.84B = 6.5B. At 62% K: margin per basket = 98 − 96.43 = 1.57 avg. Total margin = 1.57 × 4.53B = 7.1B. So 62% K actually gives MORE total margin despite fewer baskets!
+
+But actual Q17 profit was -30.8B with 5.48B sold. Let me verify: Revenue = 98×5.48B = 537B. Production cost = 94.88×5.48B + 2.5×5.48B²/7.31B = 520B + 10.3B = 530.3B. Gross = 6.7B. Fixed = 37.6B. Interest = 16.2B. Total cost = 53.8B. Net = 6.7 − 53.8 = -47.1B. But reported was -30.8B. There must be other revenue or cost factors I'm missing.
+
+Given the discrepancy, the safest approach is to produce at the level that maximizes total gross margin. Let me find the optimal q:
+
+Gross margin = 98q − [94.88q + 2.5q²/K] = 3.12q − 2.5q²/K
+
+Maximize: d/dq = 3.12 − 5.0q/K = 0 → q = 3.12K/5.0 = 0.624K
+
+So the profit-maximizing production level is 62.4% of K = 4.56B baskets. This is where marginal revenue equals marginal cost.
+
+### FINAL PRODUCTION RULE
+- Target production: 62% of K (4.53B baskets). This maximizes gross margin.
+- Adjust for inventory: Production = 4.53B − inventory × 0.90.
+- Floor: 55% of K (4.02B). Never go below this.
+- Ceiling: 65% of K (4.75B). Never exceed this.
+- If inventory > 500M: reduce by 5% K.
+- If inventory > 1B: cap at 55% K.
+
+### Marketing: 0 VND always.
+
+### Price: 98 always.

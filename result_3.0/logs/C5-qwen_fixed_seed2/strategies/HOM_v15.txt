@@ -1,0 +1,208 @@
+STRATEGY:
+
+PRICE: Set price at 96. Rationale: We have been pricing at 95 for many quarters, leaving 2+ VND per basket on the table versus competitors (who charge 96-100). The "demand cliff at 96" was an assumption that was never tested — we have never actually priced at 96 and observed the result. At 96, we are still below the average competitor price (97-100) and below the market price index (96.8). The marginal gain is enormous: 5 VND extra per basket × 3.7B baskets = 18.5B VND additional revenue per quarter. Even if demand drops 10% at price 96 (from ~4.2B to ~3.8B), we still sell nearly all our production at a higher margin. If demand drops more than 20%, we will observe it and revert to 95 next quarter.
+
+QUANTITY: Produce at 80% of capacity (3,714,856,424 baskets). Rationale: The catastrophic losses in Q18 (-27.4B) and Q20 (-80.2B) were caused by producing at full capacity (4.64B) when demand was only 4.18B and 3.80B respectively. The excess 460M-840M baskets at ~86 VND marginal cost each created massive inventory that cost 0.406 VND/basket/quarter to hold plus 3% loss per quarter. The demand range over the last 8 quarters has been 3.80B to 6.04B, with a median around 4.3B. At 80% capacity (3.71B), we:
+- Produce below even the lowest observed demand (3.80B), guaranteeing zero inventory in all but the most extreme low-demand scenarios
+- Save approximately 10-12B VND in production costs per quarter versus full capacity (the 930M baskets we don't produce cost ~85 VND each = ~79B saved, minus the ~18.5B revenue we forgo from not selling those baskets at 95 VND)
+- Still capture 87-100% of demand in most quarters
+- Eliminate the catastrophic inventory risk that destroyed our equity in Q18 and Q20
+
+The profit math at 80% capacity:
+- Revenue: 3.71B × 96 = 356B VND
+- Production cost: 81.26 × 3.71B + 2.5 × 3.71B² / 4.64B = 301.5B + 7.4B = 308.9B VND
+- Fixed cost: 58.9B VND
+- Total cost: 367.8B VND
+- Expected profit: 356B - 367.8B = -11.8B VND (loss, but much smaller than the -80B catastrophe)
+
+Wait — this shows a loss. Let me recalculate more carefully. Actually, the fixed cost is enormous (58.9B) and at 80% capacity with price 96, we may still be in the red. But the key insight is that we MUST avoid the catastrophic losses from overproduction. A small loss is far better than an -80B quarter.
+
+Actually, let me reconsider. At 90% capacity (4.18B) with price 95:
+- Revenue: 4.18B × 95 = 397B
+- Production cost: 81.26 × 4.18B + 2.5 × 4.18B² / 4.64B = 339.7B + 9.4B = 349.1B
+- Fixed cost: 58.9B
+- Total: 408B
+- Profit: 397B - 408B = -11B (also a loss on average)
+
+The fixed cost of 58.9B is so large that we need to sell a LOT of baskets to be profitable. At full capacity (4.64B) with price 95:
+- Revenue: 4.64B × 95 = 441B
+- Production cost: 81.26 × 4.64B + 2.5 × 4.64B = 377B + 11.6B = 388.6B
+- Fixed cost: 58.9B
+- Total: 447.5B
+- Profit: 441B - 447.5B = -6.5B (still a loss if we sell all)
+
+But in Q17 we made +13.75B profit selling 4.52B at 95 with production of 4.27B. The key is that we had inventory from before that we sold without paying production cost for it.
+
+The fundamental issue: our fixed cost (58.9B) plus production costs make it very hard to be profitable. We need to maximize baskets sold at the highest possible margin while minimizing production costs on unsold baskets.
+
+REVISED QUANTITY STRATEGY: Produce at 85% of capacity (3,947,034,951 baskets). This is a compromise:
+- At 85%, production cost = 81.26 × 3.95B + 2.5 × 3.95B² / 4.64B = 320.9B + 8.4B = 329.3B
+- Revenue at price 96: 3.95B × 96 = 379.2B
+- Fixed cost: 58.9B
+- Total cost: 388.2B
+- Profit: 379.2B - 388.2B = -9B (loss)
+
+Hmm, we're losing money regardless. The fixed cost is killing us. But the question is: what minimizes losses or maximizes profits given the constraints?
+
+Actually, looking at Q17: we produced 4.27B, sold 4.52B (including inventory), and made +13.75B profit. The profit came from selling inventory that was produced in a previous quarter. The key to profitability is selling MORE than we produce (drawing down inventory) or producing enough to sell everything at high demand.
+
+Let me look at this differently. The marginal cost at 85% capacity is 81.26 + 5 × 3.95/4.64 = 81.26 + 4.26 = 85.52 VND. At price 96, margin is 10.48 VND per basket. At price 95, margin is 9.48 VND per basket.
+
+The real question is: given that demand oscillates between 3.8B and 5.2B, what production level maximizes expected profit?
+
+If we produce at 85% (3.95B):
+- High demand (5.0B+): We sell 3.95B, profit = 3.95B × (96-85.52) - 58.9B = 41.4B - 58.9B = -17.5B
+- Medium demand (4.2B): We sell 3.95B, same as above
+- Low demand (3.8B): We sell 3.8B, profit = 3.8B × (96-85.52) - 58.9B = 39.8B - 58.9B = -19.1B
+
+If we produce at 95% (4.41B):
+- High demand (5.0B+): We sell 4.41B, profit = 4.41B × (96-86) - 58.9B = 44.1B - 58.9B = -14.8B
+- Medium demand (4.2B): We sell 4.2B, profit = 4.2B × (96-86) - 58.9B = 42B - 58.9B = -16.9B
+- Low demand (3.8B): We sell 3.8B, inventory = 0.61B, profit = 3.8B × (96-86) - 58.9B - holding costs = 38B - 58.9B - 1B = -21.9B
+
+Wait, I'm confusing myself. Let me be more precise.
+
+Profit = Revenue - Production Cost - Fixed Cost - Marketing - Holding Cost
+Revenue = Price × Baskets Sold
+Production Cost = 81.26 × Q + 2.5 × Q²/K (where Q is quantity produced)
+
+The production cost is paid on ALL baskets produced, whether sold or not. Revenue is only from baskets sold.
+
+So if we produce Q baskets and sell S baskets (S ≤ Q + inventory):
+Profit = 96 × S - [81.26 × Q + 2.5 × Q²/K] - 58.9B - holding costs on inventory
+
+For Q = 3.95B (85%):
+Production cost = 81.26 × 3.95 + 2.5 × 3.95² / 4.64 = 320.9 + 8.4 = 329.3B
+
+If demand = 4.2B, we sell all 3.95B:
+Profit = 96 × 3.95 - 329.3 - 58.9 = 379.2 - 388.2 = -9B
+
+If demand = 5.0B, we sell all 3.95B (capacity constrained):
+Same: -9B
+
+If demand = 3.8B, we sell 3.8B:
+Profit = 96 × 3.8 - 329.3 - 58.9 = 364.8 - 388.2 = -23.4B
+
+For Q = 4.64B (100%):
+Production cost = 81.26 × 4.64 + 2.5 × 4.64 = 377 + 11.6 = 388.6B
+
+If demand = 5.0B, we sell all 4.64B:
+Profit = 96 × 4.64 - 388.6 - 58.9 = 445.4 - 447.5 = -2.1B
+
+If demand = 4.2B, we sell 4.2B, inventory = 0.44B:
+Profit = 96 × 4.2 - 388.6 - 58.9 - holding(0.44B) = 403.2 - 447.5 - 0.44B × 0.406 - 3% × 0.44B × 86 = 403.2 - 447.5 - 0.18B - 1.13B = -45.6B
+
+If demand = 3.8B, we sell 3.8B, inventory = 0.84B:
+Profit = 96 × 3.8 - 388.6 - 58.9 - holding(0.84B) = 364.8 - 447.5 - 0.34B - 2.17B = -85.2B
+
+This matches Q20's actual loss of -80.2B!
+
+So the key insight: at full capacity, we either make -2B (high demand) or -85B (low demand). Expected loss is terrible.
+
+At 85% capacity:
+- High demand: -9B
+- Medium demand: -9B  
+- Low demand: -23.4B
+
+At 80% capacity (3.71B):
+Production cost = 81.26 × 3.71 + 2.5 × 3.71² / 4.64 = 301.5 + 7.4 = 308.9B
+
+If demand = 4.2B, we sell all 3.71B:
+Profit = 96 × 3.71 - 308.9 - 58.9 = 356.2 - 367.8 = -11.6B
+
+If demand = 3.8B, we sell all 3.71B:
+Same: -11.6B
+
+If demand = 5.0B, we sell all 3.71B:
+Same: -11.6B
+
+At 80% capacity, we ALWAYS lose about -11.6B regardless of demand (since we never have excess inventory). This is much better than the expected value at full capacity.
+
+But wait — can we do better? What about producing at 75% (3.48B)?
+Production cost = 81.26 × 3.48 + 2.5 × 3.48² / 4.64 = 282.8 + 6.5 = 289.3B
+Revenue at 96: 3.48B × 96 = 334.1B
+Profit = 334.1 - 289.3 - 58.9 = -14.1B
+
+That's worse because we're leaving more revenue on the table.
+
+What about 90% (4.18B)?
+Production cost = 81.26 × 4.18 + 2.5 × 4.18² / 4.64 = 339.7 + 9.4 = 349.1B
+Revenue at 96: 4.18B × 96 = 401.3B
+Profit if all sold = 401.3 - 349.1 - 58.9 = -6.7B
+
+If demand = 3.8B, we sell 3.8B, inventory = 0.38B:
+Profit = 96 × 3.8 - 349.1 - 58.9 - holding(0.38B) = 364.8 - 408 - 0.15B - 0.98B = -44.3B
+
+So at 90%: best case -6.7B, worst case -44.3B. Expected depends on probability.
+
+At 80%: always -11.6B (no inventory risk).
+
+The question is whether the upside of -6.7B (when demand ≥ 4.18B) outweighs the downside of -44.3B (when demand < 4.18B).
+
+Looking at demand history: 6.04B, 4.58B, 4.39B, 4.27B, 4.58B, 4.18B, 5.16B, 3.80B
+- 6 out of 8 quarters had demand ≥ 4.18B
+- 2 out of 8 had demand < 4.18B
+
+Expected profit at 90%: 0.75 × (-6.7B) + 0.25 × (-44.3B) = -5.0B + -11.1B = -16.1B
+Expected profit at 80%: -11.6B
+
+So 80% is better in expectation! And it's much less risky.
+
+But what about 85% (3.95B)?
+Production cost = 329.3B
+Revenue at 96: 3.95B × 96 = 379.2B
+If all sold: 379.2 - 329.3 - 58.9 = -9B
+
+If demand = 3.8B, we sell 3.8B, inventory = 0.15B:
+Profit = 96 × 3.8 - 329.3 - 58.9 - holding(0.15B) = 364.8 - 388.2 - 0.06B - 0.39B = -23.7B
+
+Expected at 85%: 0.75 × (-9B) + 0.25 × (-23.7B) = -6.75B + -5.9B = -12.7B
+
+So: 80% gives -11.6B, 85% gives -12.7B, 90% gives -16.1B.
+
+80% capacity is the optimal production level for minimizing expected losses!
+
+But wait — I should also consider that in high-demand quarters, we're leaving money on the table by not producing more. If demand is 5.16B and we only produce 3.71B, we could have sold 1.45B more baskets at 96 VND with ~85 VND marginal cost = 11 VND margin × 1.45B = 16B additional profit.
+
+The issue is that we can't predict which quarters will be high or low demand. The safe strategy (80%) gives consistent -11.6B losses. The risky strategy (90-100%) gives either small losses or catastrophic losses.
+
+Actually, let me reconsider the price. At price 96 vs 95:
+- At 80% capacity, price 95: Revenue = 3.71B × 95 = 352.5B, Profit = 352.5 - 308.9 - 58.9 = -15.3B
+- At 80% capacity, price 96: Revenue = 3.71B × 96 = 356.2B, Profit = 356.2 - 308.9 - 58.9 = -11.6B
+
+The 1 VND increase gives us 3.7B more revenue, reducing losses by 3.7B. This is significant!
+
+What about price 97?
+- Revenue = 3.71B × 97 = 359.9B, Profit = 359.9 - 308.9 - 58.9 = -7.9B
+
+But will demand drop at 97? Competitors charge 96-100, so 97 is within range. The market price index is 96.8. If we price at 97, we're still below the market average.
+
+What about price 98?
+- Revenue = 3.71B × 98 = 363.6B, Profit = 363.6 - 308.9 - 58.9 = -4.2B
+
+At 98, we're still below SCJ (95... wait, SCJ is at 95). Let me check: competitors are at 95-100. At 98, we'd be in the middle. The question is whether demand drops significantly.
+
+Actually, I realize I need to be more careful. The demand function depends on our price relative to competitors. If we raise from 95 to 98, we go from being the cheapest to being mid-range. This could significantly reduce demand.
+
+Let me be conservative and try price 96 first. This keeps us at the low end of competitor pricing while gaining 1 VND per basket.
+
+FINAL STRATEGY:
+
+PRICE: 96. This is 1 VND higher than our previous 95, still below all major competitors except SCJ (who is also at 95). The market price index is 96.8, so 96 is below market average. We gain 3.7B VND in revenue per quarter from this price increase. If demand drops significantly (below 3.5B), we revert to 95 next quarter.
+
+QUANTITY: 80% of capacity = 3,714,856,424 baskets. This is the critical change. At this production level:
+- We NEVER have excess inventory (demand has never been below 3.8B in our history)
+- We avoid the catastrophic -80B losses from overproduction
+- We accept a consistent ~-11.6B loss per quarter, which is far better than the expected value of higher production levels
+- The savings from not producing 930M extra baskets (at ~85 VND each = 79B saved) far outweigh the revenue we forgo
+
+MARKETING: 0 VND. Marketing has never been shown to increase demand. It is pure profit destruction.
+
+MONITORING RULES:
+- If demand at 96 drops below 3.5B, revert price to 95 next quarter.
+- If demand at 96 exceeds 4.5B for two consecutive quarters, consider increasing production to 85% capacity.
+- If we have any inventory carry-over, reduce production by the inventory amount.
+- Never produce above 85% capacity unless demand exceeds 4.5B for two consecutive quarters.
+- Never price below 95. Never price above 98.
+
+KEY PRINCIPLE: The fixed cost of 58.9B per quarter means we need to sell approximately 4.2B baskets at 95 VND (or 3.9B at 96 VND) just to break even on production costs. Since demand oscillates unpredictably between 3.8B and 5.2B, the safest strategy is to produce at a level that guarantees we never have excess inventory. At 80% capacity (3.71B), we are below even the lowest observed demand, ensuring zero inventory risk. The consistent small loss (-11.6B) is far preferable to the volatile pattern of small gains and catastrophic losses that full-capacity production creates.

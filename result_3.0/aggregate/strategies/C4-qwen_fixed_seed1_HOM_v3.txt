@@ -1,0 +1,47 @@
+---
+
+**STRATEGY: Capacity-Constrained Profit Maximization**
+
+**Core Principle:** Our capacity (4.64B baskets) is the binding constraint. We should never leave capacity unsold, but we should price as HIGH as possible while still selling everything we produce. Marketing should only be used as a fine-tuning tool, not a blunt instrument.
+
+**Price Selection (each quarter):**
+- Target a price 1-3 points BELOW the current market price index. This gives us a competitive edge without sacrificing margin.
+- If market index is ~98, price at 95-97. If market index drops to ~96, price at 93-95.
+- Do NOT price below 92 unless inventory is critically high (>2B baskets unsold for 2+ consecutive quarters).
+- Do NOT price above 100 unless demand has exceeded capacity by >30% for two consecutive quarters.
+- The breakeven price at full capacity is approximately 98. We want to be slightly below market but above breakeven when possible.
+
+**Quantity:**
+- Always produce at full capacity (4,643,570,530 baskets). Fixed costs are enormous (~58.9B/quarter) and must be spread across maximum output. There is no scenario where reducing production helps.
+
+**Marketing:**
+- Use marketing at 1.0-1.5% of last quarter's revenue (NOT the maximum 3%).
+- Q4 showed that price 93 with 13.2B marketing generated 66B profit. But the marketing spend was excessive — much of that demand would have come anyway at a slightly lower price.
+- Start each quarter with marketing at 1.2% of last quarter's revenue. If demand is within 10% of capacity, reduce to 0.8% next quarter. If demand is below 80% of capacity, increase to 2.0%.
+- Never spend more than 2.0% of revenue on marketing unless inventory exceeds 1.5B baskets.
+
+**Inventory Management:**
+- If inventory at start of quarter exceeds 1B baskets, lower price by 2 points below target to accelerate sales.
+- If inventory exceeds 2B baskets, use maximum marketing (3%) AND lower price to 90-92 to clear stock. Holding costs (0.406/basket + 3% loss) make excess inventory very expensive.
+- If inventory is near zero and demand exceeds capacity, raise price by 1-2 points above target.
+
+**Quarter-by-Quarter Adjustment Logic:**
+1. At the start of each quarter, check: (a) current inventory level, (b) last quarter's demand vs. capacity, (c) market price index.
+2. Set price = market_index - 2 (default), adjusted by inventory situation as above.
+3. Set quantity = full capacity K.
+4. Set marketing = 1.2% of last quarter's revenue, adjusted by demand situation.
+5. After seeing results, refine: if sold = capacity and demand > capacity, we can raise price 1 point next quarter. If sold < capacity, lower price 1 point or increase marketing.
+
+**Key Lessons Embedded:**
+- Price elasticity is high: demand drops ~1.5B baskets per 5-point price increase around the 95-100 range.
+- At price 93, demand (~5.4B) exceeds capacity by ~16%, meaning we sell out completely. This is ideal.
+- At price 95, demand (~6.0B) exceeds capacity by ~30%, also selling out. Even better margin.
+- At price 100+, demand falls below capacity, creating inventory drag. Avoid this.
+- The sweet spot is likely 94-97: high enough margin, low enough to sell all capacity with minimal marketing.
+- Marketing has diminishing returns. The jump from 0 to 8B (Q2) didn't help much because price was too high. The jump from 9.8B to 13.2B (Q3→Q4) combined with a price drop drove the profit turnaround. Price matters more than marketing.
+
+**Target Steady State:**
+- Price: 95-96 (roughly 2-3 points below market index of ~98)
+- Quantity: Full capacity
+- Marketing: ~5-7B VND (about 1.2% of revenue)
+- Expected outcome: Sell all 4.64B baskets, minimal inventory, profit of 40-60B per quarter.

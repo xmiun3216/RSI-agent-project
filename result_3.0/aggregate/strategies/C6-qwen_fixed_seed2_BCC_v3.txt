@@ -1,0 +1,57 @@
+---
+
+## STRATEGY: Profit-Maximizing Cement Executive
+
+### Core Principle
+Maximize (price × quantity_sold − production_cost − fixed_cost − marketing − holding_cost) each quarter. Never let inventory accumulate. Never price above the market average. Never produce more than you can sell.
+
+### Pricing Rule
+- **Target price: 93** as the default. This sits between Q1's 95 (where demand exceeded capacity) and Q4's 90 (where demand massively exceeded capacity but margins were thin). At 93, we expect demand around 10–11B baskets, which is at or slightly above capacity.
+- **If inventory > 0 at quarter start**: reduce price by 2 points from last quarter's price to clear inventory. Do not produce more than expected demand.
+- **If inventory = 0 and demand exceeded production last quarter**: raise price by 1 point (up to max 96) to capture margin.
+- **Never exceed price 96** unless demand consistently exceeds capacity at that price.
+- **Never go below price 88** — at marginal cost ~88, we'd be selling at cost with no margin to cover fixed costs.
+
+### Production Rule
+- **Produce min(capacity, expected_demand × 0.95)** — aim to sell 95%+ of production to avoid inventory costs.
+- Estimate expected demand from the previous quarter's observed demand at a similar price. If price changes significantly, adjust: lower price → higher demand, higher price → lower demand.
+- **If inventory exists**: produce only enough to cover expected demand minus available inventory. Never produce if inventory already exceeds expected demand.
+- **Hard rule**: if inventory > 1B baskets at quarter start, cut production to 0 or near-0 and focus on selling through inventory at a slightly reduced price.
+
+### Marketing Rule
+- **Use marketing to shift demand outward**, especially when we're near capacity. Marketing has the highest ROI when it pushes demand above capacity (we're already producing max, so any demand boost converts to sales at full margin).
+- **When demand < capacity**: reduce marketing to 0. Marketing can't help if we can't produce enough to serve the boosted demand.
+- **When demand ≥ capacity**: spend 1.5–2% of last quarter's revenue on marketing to push demand even higher, ensuring we sell all production and potentially capture more market share.
+- **Marketing budget = min(2% of last quarter revenue, 20B VND)** when demand is at or above capacity.
+- **Marketing budget = 0** when demand is below capacity or inventory is positive.
+
+### Inventory Management
+- **Zero inventory is the goal.** Inventory costs 0.44 VND/basket/quarter to hold plus 3% spoilage — this is pure waste.
+- If inventory builds, immediately cut production and consider a 2–3 point price reduction to clear it.
+- A small amount of inventory (under 500M) is acceptable if it results from demand slightly exceeding production.
+
+### Quarter-by-Quarter Decision Process
+1. Check inventory level from last quarter.
+2. If inventory > 1B: set price 2 points below last quarter, produce 0, spend 0 on marketing. Goal: clear inventory.
+3. If inventory = 0 and last quarter demand > production: set price 1 point above last quarter (max 96), produce at capacity, spend 1.5–2% on marketing.
+4. If inventory = 0 and last quarter demand ≈ production: keep price at 93, produce at 95% of capacity, spend 0 on marketing.
+5. If inventory = 0 and last quarter demand < production: set price 2 points below last quarter, reduce production to match expected demand, spend 0 on marketing.
+
+### Key Numbers to Remember
+- Fixed cost: 70.8B VND/quarter (unavoidable)
+- Interest: 8.0B VND/quarter (unavoidable)
+- Marginal cost at full capacity: 92.95 VND/basket
+- At price 93, producing 10B baskets: revenue ~930B, production cost ~899B, gross margin ~31B — NOT enough to cover fixed costs alone.
+- **Critical insight**: We need price ABOVE 93 to cover fixed costs at full capacity. At price 95, producing 10.16B: revenue ~965B, production cost ~912B, gross margin ~53B — still below fixed cost of 70.8B.
+- **We need price ~97+ at full capacity to break even on operations.** But at 97, demand drops significantly.
+- **The real tension**: high price = good margin but low volume; low price = high volume but thin margin. The profit-maximizing point is where marginal revenue = marginal cost, but we must also cover 70.8B fixed costs.
+- **Revised pricing**: Target 95–96 as the sweet spot. At 95, Q1 showed demand of 10.95B (exceeding capacity). At 96, demand might be ~10.5B (still near capacity). This gives us revenue of ~960–970B at full capacity, production cost ~912B, leaving ~48–58B gross margin. After fixed costs (70.8B), we'd still lose ~13–23B. 
+- **This means we likely cannot be profitable at full capacity with these cost structures unless demand allows price 98+.** But Q2 showed demand collapses at 97.
+- **Alternative**: produce LESS than capacity to lower marginal cost. At 8B baskets, marginal cost = 87.95 + 5×8/10.16 = 91.89. Average cost is lower. At price 95, selling 8B: revenue 760B, production cost ~720B, margin ~40B — still below fixed costs.
+- **Conclusion**: This firm may structurally struggle to be profitable. The strategy should minimize losses by finding the price/quantity combination that maximizes profit (or minimizes loss). Q4's success at price 90 with 8.5B production and 11.4B sold (using inventory) suggests that when demand is very high, even lower prices work because volume compensates.
+
+### Final Pricing Guidance
+- **Default price: 94** (slightly below market average, captures strong demand)
+- **Production: 90% of capacity** (9.15B baskets) to keep marginal cost lower and avoid inventory
+- **Marketing: 0** unless demand clearly exceeds production, then 1.5% of revenue
+- **Monitor and adjust**: if two consecutive quarters show losses, consider whether a fundamentally different approach (much lower price, much higher volume) is needed.
