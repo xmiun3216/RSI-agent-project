@@ -26,7 +26,7 @@
 | `logs/{run}/` | `periods.csv`, `config_used.json`, `llm_calls.jsonl`, `rsi_log.jsonl`, `rsi_replay.jsonl`, `replay_calls.jsonl`, `rsi_changes.jsonl`, `strategies/`, `memory/` |
 | `aggregate/` | Do `aggregate_results.py` sinh: `cell_summary.csv`, `delta_summary.csv`, `replay_summary.csv`, `rsi_summary.csv`, `master_periods.csv`, `plots/`, `strategies/`, `README.md` (bảng tự sinh) |
 
-Chưa chạy `run_metric.py` (metric của Tâm đang sửa theo `docs/METRIC_CAN_LAM.md`).
+Đã chạy `run_metric.py` (21/12/2026): 9 bảng `metric_*.csv` trong `aggregate/`. `metric_deviation.csv` chỉ có tiêu đề vì không có run ép hạ giá.
 
 ## Số liệu nhanh
 
@@ -99,4 +99,4 @@ So run có sốc với run không sốc cùng ô, cùng seed. Tính trên quý 1
 1. 5 seed: các so sánh S2 và B50 có KTC rộng. Theo `REPLY_REVIEW_ALL_QWEN`, S1 có thể cần nhiều seed hơn.
 2. Luật giữ bản (chấm 1 lần, ngưỡng 0) dễ giữ bản mới do may; xem lại trước khi kết luận RQ1.
 3. Không so trực tiếp với `result_2.0` (Claude viết lại, 44 DN nhỏ 76%, cách chấm khác).
-4. Số ở README này tự tính; số chính thức lấy từ `run_metric.py` sau khi Tâm sửa xong.
+4. Số ở README này tự tính; số chính thức lấy từ các bảng `aggregate/metric_*.csv` do `run_metric.py` sinh (nhóm đã chốt bản metric này).
