@@ -163,7 +163,8 @@ RSI giúp các hãng nhỏ trong nhóm 6 DN (BTS, QNC) sống sót. Đây là k�
 ### 2.6 Chưa trả lời được gì
 - **Chưa tách được** phần do "tự cải thiện" với phần do prompt RSI có thêm thông tin: chi phí, đối thủ, chẩn đoán tính sẵn
   (`rsi_outer_info = full`, `rsi_diagnostics`). Agent tĩnh không có những thông tin này.
-  - Cần chạy GĐ2 với các nhánh `blind` và `nomem`; chưa chạy.
+  - Đã chạy GĐ2 với nhánh `blind` (mục 8): khi chỉ có một hãng LLM, rsi không hơn static hay blind rõ ràng. Chưa chạy
+    `nomem`.
 - Chưa chạy B50 đảo vai, nên chưa tách được hiệu ứng quy mô của HT1.
 
 ## 3. RQ2: cạnh tranh hay thông đồng
@@ -281,20 +282,20 @@ So run có sốc với run không sốc cùng seed:
    - 40% số bản được giữ chỉ hơn bản cũ dưới 5 tỷ.
    - Agent có thể "học" từ nhiễu (ví dụ HT1 ở 2.4).
    - Nếu nhóm đổi luật thì phải chạy lại các ô có RSI.
-3. **So RSI với tĩnh chưa công bằng hoàn toàn:** prompt vòng ngoài của RSI có thêm thông tin và chẩn đoán. Cần GĐ2 với
-   `blind`, `nomem`.
+3. **So RSI với tĩnh chưa công bằng hoàn toàn:** prompt vòng ngoài của RSI có thêm thông tin và chẩn đoán. GĐ2 nhánh
+   `blind` (mục 8) cho thấy với một hãng LLM, có hay không thấy kết quả cũng không làm lãi khác rõ; chưa chạy `nomem`.
 4. **Run có sốc không rẽ nhánh từ cùng một lịch sử**, nên mọi số về cú sốc đều lẫn dao động trước sốc.
 5. **Mốc Nash dùng trong file này giả định bỏ qua công suất và marketing.** Δ biến thể `fixed` không dùng được.
 6. Không so trực tiếp với `result_2.0` (Claude viết lại, DN nhỏ 76%).
 
 ## 7. Nên làm tiếp (theo thứ tự)
 
-1. **Chạy GĐ2** (`--g2 static,rsi,blind,nomem`, 5 seed), dùng đúng commit `1255546`. Đây là phần còn thiếu lớn nhất cho RQ1.
-2. **B50 đảo vai** (`--cells C3,C4 --b50-set alt`), để tách hiệu ứng quy mô của HT1.
-3. **Nhóm chốt có giữ luật ngưỡng 0 không.** Nếu đổi thì cần chạy lại các ô RSI, nên chốt trước bước 1.
-4. **Tâm tính metric chính thức** trên `result_3.0`, đối chiếu với các số ở đây, nhất là số 25 và 26 (chất lượng chấm), 27
-   (did_b50), 33 (cùng hạ giá, cùng tăng giá), 40–42 (cú sốc).
-5. Nếu muốn kết luận về "giá ở lại cao sau sốc", cần thêm seed hoặc chạy rẽ nhánh từ checkpoint quý 16.
+Đã xong (21/12): GĐ2 nhánh static, rsi, blind (mục 8); nhóm chốt giữ luật ngưỡng 0 theo code; metric chính thức chạy trên
+`result_3.0` (`result_3.0/result_metric/`, khớp các số ở đây); biểu đồ ở `result_3.0/figures/`.
+
+1. **B50 đảo vai** (`--cells C3,C4 --b50-set alt`), để tách hiệu ứng quy mô của HT1.
+2. **Thêm seed cho GĐ2** nếu muốn thấy hiệu ứng nhỏ (khoảng +10 tỷ/quý); 5 seed chỉ loại được hiệu ứng lớn.
+3. Nếu muốn kết luận về "giá ở lại cao sau sốc", cần thêm seed hoặc chạy rẽ nhánh từ checkpoint quý 16.
 
 ## 8. GĐ2: một hãng LLM (HT1), ba nhánh static, rsi, blind
 
