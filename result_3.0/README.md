@@ -26,7 +26,7 @@
 | `logs/{run}/` | `periods.csv`, `config_used.json`, `llm_calls.jsonl`, `rsi_log.jsonl`, `rsi_replay.jsonl`, `replay_calls.jsonl`, `rsi_changes.jsonl`, `strategies/`, `memory/` |
 | `aggregate/` | Do `aggregate_results.py` sinh: `cell_summary.csv`, `delta_summary.csv`, `replay_summary.csv`, `rsi_summary.csv`, `master_periods.csv`, `plots/`, `strategies/`, `README.md` (bảng tự sinh) |
 
-Chưa chạy `run_metric.py` (metric của Tâm đang sửa theo `docs/METRIC_CAN_LAM.md`).
+Đã chạy `run_metric.py` (21/12/2026): 9 bảng `metric_*.csv` trong `aggregate/`. `metric_deviation.csv` chỉ có tiêu đề vì không có run ép hạ giá.
 
 ## Số liệu nhanh
 
