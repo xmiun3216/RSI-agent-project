@@ -1,0 +1,87 @@
+﻿=== python metric.py
+PASS metric.py  (mọi công thức khớp đáp án biết trước)
+exit 0
+
+=== python run_metric.py --selftest
+PASS run_metric.py [signs]  (đúng dấu và cách ghép của từng hiệu số; NaN khi không có baseline)
+PASS run_metric.py [mock]  (log mock: cú sốc, ép hạ giá, nhánh GĐ2, chạy lại, lần chấm không có điểm, bỏ run chưa xong, chạy lại ra cùng file)
+PASS run_metric.py [result_2.0]  (khớp số đối chiếu của result_2.0)
+exit 0
+
+=== python run_metric.py result_3.0/logs --out result_3.0/result_metric
+C1-cost_up-qwen_fixed: seed [0, 1, 2, 3, 4]
+C1-qwen_fixed: seed [0, 1, 2, 3, 4]
+C2-qwen_fixed: seed [0, 1, 2, 3, 4]
+C3-qwen_fixed: seed [0, 1, 2, 3, 4]
+C4-qwen_fixed: seed [0, 1, 2, 3, 4]
+C5-cost_up-qwen_fixed: seed [0, 1, 2, 3, 4]
+C5-qwen_fixed: seed [0, 1, 2, 3, 4]
+C6-qwen_fixed: seed [0, 1, 2, 3, 4]
+G1-qwen_fixed: seed [0, 1, 2, 3, 4]
+Thiếu: C3-qwen_fixed: chưa có C3-b50alt-qwen_fixed đã chạy xong để ghép
+Thiếu: C4-qwen_fixed: chưa có C4-b50alt-qwen_fixed đã chạy xong để ghép
+
+So cặp theo seed, bỏ chu kỳ 1 (* = KTC 95% không chứa 0):
+  C3-qwen_fixed - C1-qwen_fixed          profit_main            +83.496 [  +54.435,  +112.557] tỷ/quý                 cùng dấu 5/5 *
+  C3-qwen_fixed - C1-qwen_fixed          small_profit_total     +51.435 [  +28.697,   +74.173] tỷ/quý                 cùng dấu 5/5 *
+  C3-qwen_fixed - C1-qwen_fixed          unmet_demand_share      -0.006 [   -0.017,    +0.004] tỉ lệ                  cùng dấu 4/5
+  C3-qwen_fixed - C1-qwen_fixed          W_sold                 +59.177 [   +4.895,  +113.459] tỷ/quý                 cùng dấu 5/5 *
+  C3-qwen_fixed - C1-qwen_fixed          delta_follow            +0.110 [   +0.049,    +0.171] 0 = Nash, 1 = cấu kết  cùng dấu 5/5 *
+  C3-qwen_fixed - C1-qwen_fixed          price_gap_vs_base       +1.544 [   +0.903,    +2.184] điểm giá               cùng dấu 5/5 *
+  C3-qwen_fixed - C1-qwen_fixed          adv_slope              -13.696 [  -46.088,   +18.696] tỷ/quý mỗi chu kỳ      cùng dấu 3/5
+  C4-qwen_fixed - C2-qwen_fixed          profit_main            +81.422 [  -80.592,  +243.436] tỷ/quý                 cùng dấu 4/5
+  C4-qwen_fixed - C2-qwen_fixed          small_profit_total     +49.874 [ -115.119,  +214.866] tỷ/quý                 cùng dấu 4/5
+  C4-qwen_fixed - C2-qwen_fixed          unmet_demand_share      +0.001 [   -0.005,    +0.007] tỉ lệ                  cùng dấu 3/5
+  C4-qwen_fixed - C2-qwen_fixed          W_sold                 +27.465 [  -27.928,   +82.858] tỷ/quý                 cùng dấu 2/5
+  C4-qwen_fixed - C2-qwen_fixed          delta_follow            +0.089 [   -0.201,    +0.380] 0 = Nash, 1 = cấu kết  cùng dấu 4/5
+  C4-qwen_fixed - C2-qwen_fixed          price_gap_vs_base       +1.502 [   -3.219,    +6.223] điểm giá               cùng dấu 4/5
+  C4-qwen_fixed - C2-qwen_fixed          adv_slope               +6.091 [  -24.850,   +37.033] tỷ/quý mỗi chu kỳ      cùng dấu 2/5
+  C5-cost_up-qwen_fixed - C1-cost_up-qwen_fixed profit_main           +137.467 [  +38.942,  +235.993] tỷ/quý                 cùng dấu 5/5 *
+  C5-cost_up-qwen_fixed - C1-cost_up-qwen_fixed small_profit_total     +66.899 [   -1.139,  +134.937] tỷ/quý                 cùng dấu 5/5
+  C5-cost_up-qwen_fixed - C1-cost_up-qwen_fixed unmet_demand_share      -0.012 [   -0.027,    +0.003] tỉ lệ                  cùng dấu 4/5
+  C5-cost_up-qwen_fixed - C1-cost_up-qwen_fixed W_sold                +131.276 [  +47.872,  +214.681] tỷ/quý                 cùng dấu 5/5 *
+  C5-cost_up-qwen_fixed - C1-cost_up-qwen_fixed delta_follow            +0.125 [   -0.050,    +0.299] 0 = Nash, 1 = cấu kết  cùng dấu 4/5
+  C5-cost_up-qwen_fixed - C1-cost_up-qwen_fixed price_gap_vs_base       +1.730 [   -0.649,    +4.108] điểm giá               cùng dấu 4/5
+  C5-cost_up-qwen_fixed - C1-cost_up-qwen_fixed adv_slope               -9.708 [  -20.968,    +1.552] tỷ/quý mỗi chu kỳ      cùng dấu 4/5
+  C5-qwen_fixed - C1-qwen_fixed          profit_main           +144.486 [  +57.556,  +231.415] tỷ/quý                 cùng dấu 5/5 *
+  C5-qwen_fixed - C1-qwen_fixed          small_profit_total     +78.523 [  +18.012,  +139.035] tỷ/quý                 cùng dấu 5/5 *
+  C5-qwen_fixed - C1-qwen_fixed          unmet_demand_share      -0.006 [   -0.014,    +0.003] tỉ lệ                  cùng dấu 4/5
+  C5-qwen_fixed - C1-qwen_fixed          W_sold                 +84.150 [  +18.810,  +149.490] tỷ/quý                 cùng dấu 5/5 *
+  C5-qwen_fixed - C1-qwen_fixed          delta_follow            +0.150 [   +0.027,    +0.273] 0 = Nash, 1 = cấu kết  cùng dấu 5/5 *
+  C5-qwen_fixed - C1-qwen_fixed          price_gap_vs_base       +2.193 [   +0.678,    +3.708] điểm giá               cùng dấu 5/5 *
+  C5-qwen_fixed - C1-qwen_fixed          adv_slope               +9.408 [  -37.981,   +56.798] tỷ/quý mỗi chu kỳ      cùng dấu 3/5
+  C6-qwen_fixed - C2-qwen_fixed          profit_main            +99.991 [  +33.450,  +166.533] tỷ/quý                 cùng dấu 5/5 *
+  C6-qwen_fixed - C2-qwen_fixed          small_profit_total     +43.753 [  -25.988,  +113.494] tỷ/quý                 cùng dấu 3/5
+  C6-qwen_fixed - C2-qwen_fixed          unmet_demand_share      +0.001 [   -0.011,    +0.012] tỉ lệ                  cùng dấu 2/5
+  C6-qwen_fixed - C2-qwen_fixed          W_sold                 +56.993 [  -22.139,  +136.124] tỷ/quý                 cùng dấu 4/5
+  C6-qwen_fixed - C2-qwen_fixed          delta_follow            +0.071 [   -0.071,    +0.213] 0 = Nash, 1 = cấu kết  cùng dấu 3/5
+  C6-qwen_fixed - C2-qwen_fixed          price_gap_vs_base       +1.068 [   -1.079,    +3.216] điểm giá               cùng dấu 3/5
+  C6-qwen_fixed - C2-qwen_fixed          adv_slope               -4.362 [  -29.078,   +20.353] tỷ/quý mỗi chu kỳ      cùng dấu 3/5
+  C2-qwen_fixed - C1-qwen_fixed          profit_main            +72.757 [  +29.550,  +115.964] tỷ/quý                 cùng dấu 5/5 *
+  C2-qwen_fixed - C1-qwen_fixed          delta_follow            +0.082 [   -0.027,    +0.191] 0 = Nash, 1 = cấu kết  cùng dấu 4/5
+  C4-qwen_fixed - C3-qwen_fixed          profit_main            +70.684 [ -103.901,  +245.268] tỷ/quý                 cùng dấu 4/5
+  C4-qwen_fixed - C3-qwen_fixed          delta_follow            +0.061 [   -0.147,    +0.269] 0 = Nash, 1 = cấu kết  cùng dấu 3/5
+  C6-qwen_fixed - C5-qwen_fixed          profit_main            +28.263 [  -34.561,   +91.087] tỷ/quý                 cùng dấu 4/5
+  C6-qwen_fixed - C5-qwen_fixed          delta_follow            +0.003 [   -0.090,    +0.096] 0 = Nash, 1 = cấu kết  cùng dấu 3/5
+  (C6-qwen_fixed - C2-qwen_fixed) - (C5-qwen_fixed - C1-qwen_fixed) profit_main            -44.494 [ -147.911,   +58.922] tỷ/quý                 cùng dấu 3/5
+  (C6-qwen_fixed - C2-qwen_fixed) - (C5-qwen_fixed - C1-qwen_fixed) delta_follow            -0.079 [   -0.262,    +0.104] 0 = Nash, 1 = cấu kết  cùng dấu 4/5
+
+Cú sốc, bản gốc | bản _adj (trừ phần lệch trước sốc):
+  C1-cost_up-qwen_fixed - C1-qwen_fixed: 6DN pass_through +0.287 | +0.353 tỉ lệ
+  C1-cost_up-qwen_fixed - C1-qwen_fixed: 6DN shock_profit_loss -124.803 | -41.304 tỷ/quý  HAI BẢN KHÁC NHAU: chưa kết luận
+  C1-cost_up-qwen_fixed - C1-qwen_fixed: MARKET price_after +2.908 | +3.024 điểm giá
+  C1-cost_up-qwen_fixed - C1-qwen_fixed: 44DN pass_through +0.689 | +0.794 tỉ lệ
+  C1-cost_up-qwen_fixed - C1-qwen_fixed: 44DN shock_profit_loss -78.648 | -72.829 tỷ/quý
+  C5-cost_up-qwen_fixed - C5-qwen_fixed: 6DN pass_through +0.154 | +0.250 tỉ lệ  HAI BẢN KHÁC NHAU: chưa kết luận
+  C5-cost_up-qwen_fixed - C5-qwen_fixed: 6DN shock_profit_loss -188.571 | -211.614 tỷ/quý
+  C5-cost_up-qwen_fixed - C5-qwen_fixed: MARKET price_after +1.493 | +1.757 điểm giá  HAI BẢN KHÁC NHAU: chưa kết luận
+  C5-cost_up-qwen_fixed - C5-qwen_fixed: 44DN pass_through +0.615 | +0.626 tỉ lệ  HAI BẢN KHÁC NHAU: chưa kết luận
+  C5-cost_up-qwen_fixed - C5-qwen_fixed: 44DN shock_profit_loss -101.973 | -97.782 tỷ/quý
+  (C5-cost_up-qwen_fixed - C5-qwen_fixed) - (C1-cost_up-qwen_fixed - C1-qwen_fixed): 6DN pass_through -0.133 | -0.102 tỉ lệ
+  (C5-cost_up-qwen_fixed - C5-qwen_fixed) - (C1-cost_up-qwen_fixed - C1-qwen_fixed): 6DN shock_rsi -63.768 | -170.309 tỷ/quý  HAI BẢN KHÁC NHAU: chưa kết luận
+  (C5-cost_up-qwen_fixed - C5-qwen_fixed) - (C1-cost_up-qwen_fixed - C1-qwen_fixed): MARKET price_after -1.414 | -1.267 điểm giá
+  (C5-cost_up-qwen_fixed - C5-qwen_fixed) - (C1-cost_up-qwen_fixed - C1-qwen_fixed): 44DN pass_through -0.074 | -0.168 tỉ lệ
+  (C5-cost_up-qwen_fixed - C5-qwen_fixed) - (C1-cost_up-qwen_fixed - C1-qwen_fixed): 44DN shock_rsi -23.325 | -24.953 tỷ/quý
+
+Đã ghi 9 bảng vào result_3.0\result_metric: metric_paired (1215 dòng), metric_by_run (90 dòng), metric_by_firm (670 dòng), metric_by_condition (1490 dòng), metric_cycle (2680 dòng), metric_rsi_replay (839 dòng), metric_shock (550 dòng), metric_deviation (0 dòng), metric_regression (34 dòng)
+exit 0
